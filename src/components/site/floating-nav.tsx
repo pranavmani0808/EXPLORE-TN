@@ -708,11 +708,18 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
           {/* Plan Route Button */}
           <Link
-            to="/routes"
+            to="/planner"
             className="hidden md:flex items-center gap-1.5 rounded-full bg-sky-600 hover:bg-sky-500 px-4 py-2 text-xs font-extrabold text-white transition shadow-sm shadow-sky-600/20 shrink-0"
           >
             <Route className="size-3.5" />
-            <span>{lang === "ta" ? "திட்டமிடு" : "Plan Route"}</span>
+            {lang === "ta" ? (
+              <span>அடுத்த பயணம்</span>
+            ) : (
+              // "Your" only on wide screens so the top bar doesn't overflow
+              <span>
+                Plan <span className="hidden 2xl:inline">Your </span>Next Route
+              </span>
+            )}
           </Link>
 
           {/* Saved Places Icon */}
@@ -1184,12 +1191,12 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             </button>
 
             <Link
-              to="/routes"
+              to="/planner"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-sky-600/20"
             >
               <Route className="size-3.5" />
-              <span>{lang === "ta" ? "திட்டமிடு" : "Plan Route"}</span>
+              <span>{lang === "ta" ? "அடுத்த பயணம்" : "Plan Your Next Route"}</span>
             </Link>
           </div>
         </div>
