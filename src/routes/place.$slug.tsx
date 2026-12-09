@@ -200,7 +200,8 @@ function PlacePage() {
               </span>
 
               <Link
-                to="/explore"
+                to="/routes"
+                search={{ place: place.slug }}
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-sky-300 bg-slate-900/80 backdrop-blur-md border border-sky-400/30 hover:bg-sky-950/60 transition shadow-md"
               >
                 <Map className="size-4" />
