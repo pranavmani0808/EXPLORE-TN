@@ -21,6 +21,8 @@ export const Route = createFileRoute("/routes")({
       mode: validatedMode,
       area: typeof search.area === "string" && search.area.trim().length > 0 ? search.area.trim() : undefined,
       place: typeof search.place === "string" && search.place.trim().length > 0 ? search.place.trim() : undefined,
+      // Comma-separated place ids visited between origin and destination.
+      stops: typeof search.stops === "string" && search.stops.trim().length > 0 ? search.stops.trim() : undefined,
     };
   },
   head: () => ({
@@ -66,6 +68,7 @@ function RoutesPage() {
       initialTravelMode={search.mode}
       initialArea={search.area}
       initialPlaceId={search.place}
+      initialStopIds={search.stops?.split(",")}
     />
   );
 }

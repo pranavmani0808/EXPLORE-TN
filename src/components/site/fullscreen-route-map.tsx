@@ -56,6 +56,7 @@ import {
 import { calculateRailwayTrackGeometry, TN_RAILWAY_STATIONS } from "@/lib/data/railway-network-data";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { getUserHomeLocation } from "@/lib/user-location-manager";
+import { getPlace } from "@/data/places";
 import { toast } from "sonner";
 
 export type ExtendedTravelMode = "driving" | "flight" | "train" | "bus" | "motorcycle" | "walking" | "cycling";
@@ -68,6 +69,7 @@ export interface FullscreenRouteMapProps {
   initialTravelMode?: ExtendedTravelMode;
   initialArea?: string;
   initialPlaceId?: string;
+  initialStopIds?: string[];
 }
 
 
@@ -116,6 +118,42 @@ const TN_DISTRICTS: { name: string; lat: number; lng: number; zoom: number }[] =
 
 const ROUTE_LEG_CACHE = new Map<string, { distanceKm: number; durationMins: number; polyline: [number, number][] }>();
 
+// Canonical id/slug first, then the site's own place pages (e.g. Arupadai Veedu temples),
+// then the fuzzy resolver, which falls back to a generic Madurai point for unknown names.
+function resolveRoutePlace(placeId: string): ExplorerPlace {
+  const raw = (placeId || "").toLowerCase().trim();
+  const known = CANONICAL_PLACES.find((p) => p.id.toLowerCase() === raw || p.slug.toLowerCase() === raw);
+  if (known) return known;
+  const local = getPlace(placeId);
+  if (local && Number.isFinite(local.latitude) && Number.isFinite(local.longitude)) {
+    return {
+      id: local.slug,
+      canonicalName: local.name,
+      name: local.name,
+      slug: local.slug,
+      district: local.district,
+      state: "Tamil Nadu",
+      country: "India",
+      latitude: local.latitude,
+      longitude: local.longitude,
+      categories: [local.category],
+      primaryCategory: local.category,
+      tagline: local.tagline,
+      image: local.image,
+      verified: true,
+    } as ExplorerPlace;
+  }
+  return resolvePlaceById(placeId);
+}
+
+// The user's saved home town as a route origin, or null when it is not set or not a known place.
+function resolveHomeOrigin(): ExplorerPlace | null {
+  const home = getUserHomeLocation();
+  if (!home.isConfigured || !home.name) return null;
+  const p = resolveRoutePlace(home.name);
+  return p.id === `p-${home.name.toLowerCase().trim()}` ? null : p;
+}
+
 export function FullscreenRouteMap({
   isOpen = true,
   onClose,
@@ -124,6 +162,7 @@ export function FullscreenRouteMap({
   initialTravelMode = "driving",
   initialArea,
   initialPlaceId,
+  initialStopIds,
 }: FullscreenRouteMapProps) {
   const { requireAuth } = useAuthGuard();
 
@@ -182,7 +221,7 @@ export function FullscreenRouteMap({
     selectedPOI?: ExplorerPlace | null;
   }>(() => {
     if (initialPlaceId) {
-      const p = resolvePlaceById(initialPlaceId);
+      const p = resolveRoutePlace(initialPlaceId);
       return { type: "POI", areaName: p.district || "Tamil Nadu", selectedPOI: p };
     }
     if (initialArea) {
@@ -208,56 +247,15 @@ export function FullscreenRouteMap({
   const [originQuery, setOriginQuery] = useState("");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [selectedDestination, setSelectedDestination] = useState<ExplorerPlace | null>(() => {
-    return initialDestinationPlaceId ? resolvePlaceById(initialDestinationPlaceId) : null;
+    return initialDestinationPlaceId ? resolveRoutePlace(initialDestinationPlaceId) : null;
   });
   const [selectedOrigin, setSelectedOrigin] = useState<ExplorerPlace | null>(() => {
-    if (initialOriginPlaceId) return resolvePlaceById(initialOriginPlaceId);
-    // Prioritize User Hometown configured in Explorer Profile / Settings
-    const homeLoc = getUserHomeLocation();
-    if (homeLoc?.name) {
-      try {
-        const homePlace = resolvePlaceById(homeLoc.name);
-        if (homePlace) return homePlace;
-      } catch {}
-    }
-    if (initialDestinationPlaceId) {
-      const p = resolvePlaceById(initialDestinationPlaceId);
-      if (p) {
-        const hubs = [
-          { name: "Madurai", lat: 9.9252, lng: 78.1198 },
-          { name: "Chennai", lat: 13.0827, lng: 80.2707 },
-          { name: "Coimbatore", lat: 11.0168, lng: 76.9558 },
-          { name: "Salem", lat: 11.6643, lng: 78.1460 },
-          { name: "Tiruchirappalli", lat: 10.7905, lng: 78.7047 },
-        ];
-        let closestHub = hubs[0];
-        let minDistance = Infinity;
-        for (const hub of hubs) {
-          const d = Math.hypot(hub.lat - p.latitude, hub.lng - p.longitude);
-          if (d < minDistance) {
-            minDistance = d;
-            closestHub = hub;
-          }
-        }
-        return {
-          id: `geo-${closestHub.name.toLowerCase()}`,
-          canonicalName: closestHub.name,
-          name: closestHub.name,
-          slug: closestHub.name.toLowerCase(),
-          district: closestHub.name,
-          state: "Tamil Nadu",
-          country: "India",
-          latitude: closestHub.lat,
-          longitude: closestHub.lng,
-          categories: ["all"],
-          primaryCategory: "all",
-          verified: true,
-        };
-      }
-    }
-    return null;
+    // Home town is read from localStorage in the effect below, so server and client first render match.
+    return initialOriginPlaceId ? resolveRoutePlace(initialOriginPlaceId) : null;
   });
-  const [waypoints, setWaypoints] = useState<ExplorerPlace[]>([]);
+  const [waypoints, setWaypoints] = useState<ExplorerPlace[]>(() =>
+    (initialStopIds || []).filter(Boolean).map((id) => resolveRoutePlace(id))
+  );
   const [waypointQuery, setWaypointQuery] = useState("");
   const [excludedStopIds, setExcludedStopIds] = useState<Set<string>>(new Set());
   const [travelMode, setTravelMode] = useState<ExtendedTravelMode>(initialTravelMode || "driving");
@@ -320,63 +318,30 @@ export function FullscreenRouteMap({
   // Sync initial props when passed
   useEffect(() => {
     if (initialOriginPlaceId) {
-      const p = resolvePlaceById(initialOriginPlaceId);
+      const p = resolveRoutePlace(initialOriginPlaceId);
       if (p) setSelectedOrigin(p);
     }
     if (initialDestinationPlaceId) {
-      const p = resolvePlaceById(initialDestinationPlaceId);
+      const p = resolveRoutePlace(initialDestinationPlaceId);
       if (p) {
         setSelectedDestination(p);
         if (!initialOriginPlaceId) {
-          // 1. Prioritize user's saved hometown in profile/settings
-          const homeLoc = getUserHomeLocation();
-          let chosenOrigin: ExplorerPlace | null = null;
-          if (homeLoc?.name) {
-            try {
-              chosenOrigin = resolvePlaceById(homeLoc.name);
-            } catch {}
+          const chosenOrigin = resolveHomeOrigin();
+          if (chosenOrigin) {
+            setSelectedOrigin(chosenOrigin);
+            setIsDirectionsFocusMode(false);
+            toast.success(`Generated route from ${chosenOrigin.name} to ${p.canonicalName || p.name} 🚗`);
+          } else {
+            // No home town saved: open the "Where are you starting your trip from?" prompt.
+            setSelectedOrigin(null);
+            setIsDirectionsFocusMode(true);
           }
-
-          if (!chosenOrigin) {
-            // Find closest major hub if no hometown configured
-            const hubs = [
-              { name: "Madurai", lat: 9.9252, lng: 78.1198 },
-              { name: "Chennai", lat: 13.0827, lng: 80.2707 },
-              { name: "Coimbatore", lat: 11.0168, lng: 76.9558 },
-              { name: "Salem", lat: 11.6643, lng: 78.1460 },
-              { name: "Tiruchirappalli", lat: 10.7905, lng: 78.7047 },
-            ];
-            let closestHub = hubs[0];
-            let minDistance = Infinity;
-            for (const hub of hubs) {
-              const d = Math.hypot(hub.lat - p.latitude, hub.lng - p.longitude);
-              if (d < minDistance) {
-                minDistance = d;
-                closestHub = hub;
-              }
-            }
-
-            chosenOrigin = {
-              id: `geo-${closestHub.name.toLowerCase()}`,
-              canonicalName: closestHub.name,
-              name: closestHub.name,
-              slug: closestHub.name.toLowerCase(),
-              district: closestHub.name,
-              state: "Tamil Nadu",
-              country: "India",
-              latitude: closestHub.lat,
-              longitude: closestHub.lng,
-              categories: ["all"],
-              primaryCategory: "all",
-              verified: true,
-            };
-          }
-
-          setSelectedOrigin(chosenOrigin);
-          setIsDirectionsFocusMode(false);
-          toast.success(`Generated route from ${chosenOrigin.name} to ${p.canonicalName || p.name} 🚗`);
         }
       }
+    }
+    if (!initialOriginPlaceId && !initialDestinationPlaceId) {
+      const home = resolveHomeOrigin();
+      if (home) setSelectedOrigin(home);
     }
   }, [initialOriginPlaceId, initialDestinationPlaceId]);
 
@@ -1320,7 +1285,7 @@ export function FullscreenRouteMap({
   useEffect(() => {
     const handleSetOrigin = (e: any) => {
       const placeId = e.detail;
-      const place = resolvePlaceById(placeId) || placesInScope.find((p) => p.id === placeId);
+      const place = resolveRoutePlace(placeId) || placesInScope.find((p) => p.id === placeId);
       if (place) {
         setSelectedOrigin(place);
         toast.success(`Set ${place.canonicalName || place.name} as Route Origin ✓`);
@@ -1328,7 +1293,7 @@ export function FullscreenRouteMap({
     };
     const handleSetDest = (e: any) => {
       const placeId = e.detail;
-      const place = resolvePlaceById(placeId) || placesInScope.find((p) => p.id === placeId);
+      const place = resolveRoutePlace(placeId) || placesInScope.find((p) => p.id === placeId);
       if (place) {
         setSelectedDestination(place);
         toast.success(`Set ${place.canonicalName || place.name} as Route Destination ✓`);
@@ -1336,21 +1301,21 @@ export function FullscreenRouteMap({
     };
     const handleSave = (e: any) => {
       const placeId = e.detail;
-      const place = resolvePlaceById(placeId) || placesInScope.find((p) => p.id === placeId);
+      const place = resolveRoutePlace(placeId) || placesInScope.find((p) => p.id === placeId);
       if (place) {
         toggleSavePlace(place);
       }
     };
     const handleDirections = (e: any) => {
       const placeId = e.detail;
-      const place = resolvePlaceById(placeId) || placesInScope.find((p) => p.id === placeId);
+      const place = resolveRoutePlace(placeId) || placesInScope.find((p) => p.id === placeId);
       if (place) {
         handleGetDirections(place);
       }
     };
     const handleAddCorridorStop = (e: any) => {
       const placeId = e.detail;
-      const place = resolvePlaceById(placeId) || CANONICAL_PLACES.find((p) => p.id === placeId);
+      const place = resolveRoutePlace(placeId) || CANONICAL_PLACES.find((p) => p.id === placeId);
       if (place) {
         if (!waypoints.some((w) => w.id === place.id)) {
           setWaypoints((prev) => [...prev, place]);
