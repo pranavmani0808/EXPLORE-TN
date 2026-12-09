@@ -120,6 +120,9 @@ const ROUTE_LEG_CACHE = new Map<string, { distanceKm: number; durationMins: numb
 
 // Canonical id/slug first, then the site's own place pages (e.g. Arupadai Veedu temples),
 // then the fuzzy resolver, which falls back to a generic Madurai point for unknown names.
+// Category chips shown in the side panel (keep in step with the chip list below).
+const SIDEBAR_CATEGORY_IDS = ["temples", "heritage", "waterfalls", "hills", "beaches", "food", "museums", "trekking"];
+
 function resolveRoutePlace(placeId: string): ExplorerPlace {
   const raw = (placeId || "").toLowerCase().trim();
   const known = CANONICAL_PLACES.find((p) => p.id.toLowerCase() === raw || p.slug.toLowerCase() === raw);
@@ -237,7 +240,13 @@ export function FullscreenRouteMap({
     return { type: "ALL_TAMIL_NADU", areaName: "Tamil Nadu", selectedArea: GEOGRAPHIC_AREAS["tamil-nadu"] };
   });
 
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<PlaceCategory>("all");
+  // Opened for one place ("View on Map"): start the side list on that place's category.
+  const [activeCategoryFilter, setActiveCategoryFilter] = useState<PlaceCategory>(() => {
+    if (!initialPlaceId) return "all";
+    const p = resolveRoutePlace(initialPlaceId);
+    const cats = [p.primaryCategory, ...(p.categories || [])] as string[];
+    return (cats.find((c) => SIDEBAR_CATEGORY_IDS.includes(c)) as PlaceCategory) || "all";
+  });
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
   const [showDistrictPicker, setShowDistrictPicker] = useState(false);
   const [globalQuery, setGlobalQuery] = useState("");
