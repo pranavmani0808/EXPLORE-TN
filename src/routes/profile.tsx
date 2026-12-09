@@ -38,7 +38,7 @@ import {
   SavedPlaceItem,
 } from "@/lib/explorer-gamification";
 import { useAuthGuard } from "@/lib/auth-guard-context";
-import { supabase } from "@/lib/supabase-client";
+import { useClerk, useUser } from "@clerk/tanstack-react-start";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/profile")({
@@ -68,6 +68,8 @@ const TN_38_DISTRICTS = [
 
 function ProfilePage() {
   const { openAuthModal } = useAuthGuard();
+  const { user: clerkUser } = useUser();
+  const clerk = useClerk();
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [visits, setVisits] = useState<PlaceVisit[]>([]);
   const [contributionsCount, setContributionsCount] = useState({ photos: 0, reviews: 0 });
@@ -92,8 +94,8 @@ function ProfilePage() {
       setPasswordStatusMsg({ type: "error", text: "Please enter your current password." });
       return;
     }
-    if (newPassword.length < 6) {
-      setPasswordStatusMsg({ type: "error", text: "New password must be at least 6 characters long." });
+    if (newPassword.length < 8) {
+      setPasswordStatusMsg({ type: "error", text: "New password must be at least 8 characters long." });
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -104,26 +106,12 @@ function ProfilePage() {
     setIsUpdatingPassword(true);
     try {
       if (currentUser?.email) {
-        // Verify old password by signing in
-        const { error: signInErr } = await supabase.auth.signInWithPassword({
-          email: currentUser.email,
-          password: oldPassword,
-        });
-
-        if (signInErr) {
+        if (!clerkUser) throw new Error("Please sign in again.");
+        try {
+          await clerkUser.updatePassword({ currentPassword: oldPassword, newPassword });
+        } catch (err: any) {
           setIsUpdatingPassword(false);
-          setPasswordStatusMsg({ type: "error", text: "Incorrect current password. Please try again." });
-          return;
-        }
-
-        // Update to new password
-        const { error: updateErr } = await supabase.auth.updateUser({
-          password: newPassword,
-        });
-
-        if (updateErr) {
-          setIsUpdatingPassword(false);
-          setPasswordStatusMsg({ type: "error", text: updateErr.message || "Failed to update password." });
+          setPasswordStatusMsg({ type: "error", text: err?.errors?.[0]?.longMessage || err?.message || "Failed to update password." });
           return;
         }
 
@@ -144,18 +132,10 @@ function ProfilePage() {
     if (!currentUser?.email) return;
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
-    try {
-      const { error } = await supabase.auth.resetPasswordForEmail(currentUser.email);
-      if (error && !error.message.includes("fetch")) {
-        console.warn("[Profile] Reset password error:", error.message);
-      }
-      setIsSendingResetEmail(false);
-      setResetEmailStatus(`Password reset link sent to ${currentUser.email}. Check your inbox.`);
-      toast.success("Reset link sent to your registered email!");
-    } catch (err: any) {
-      setIsSendingResetEmail(false);
-      setResetEmailStatus("Failed to send reset email. Please try again later.");
-    }
+    // Signed-in users set a new password from the Clerk account window's Security tab.
+    clerk.openUserProfile();
+    setIsSendingResetEmail(false);
+    setResetEmailStatus("Open the Security tab in the account window to set a new password.");
   };
 
   useEffect(() => {

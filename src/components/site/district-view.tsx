@@ -3,7 +3,6 @@ import { useGSAP } from "@gsap/react";
 import { DistrictData, DistrictCategoryKey, DistrictSpot } from "@/lib/data/districts";
 import { fetchDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
-import MaskedHeading from "@/components/ui/masked-heading";
 import { Skiper76Showcase, Skiper76Item } from "@/components/ui/skiper76";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,6 +69,11 @@ const CATEGORY_TABS: { key: DistrictCategoryKey; label: string; icon: string }[]
 ];
 
 export function DistrictView({ district }: DistrictViewProps) {
+  // A district without its own photo borrows a real photo of one of its spots instead of showing the placeholder.
+  const isPlaceholder = (src?: string) => !src || src.includes("photo-coming-soon");
+  const heroImage = isPlaceholder(district.heroImage)
+    ? district.spots.find((s) => !isPlaceholder(s.image))?.image ?? district.heroImage
+    : district.heroImage;
   const containerRef = useRef<HTMLDivElement>(null);
   const spotScrollRef = useRef<HTMLDivElement>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -270,7 +274,7 @@ export function DistrictView({ district }: DistrictViewProps) {
       {/* ============================================================ */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <img
-          src={district.heroImage}
+          src={heroImage}
           alt={`${district.name} Fixed Background`}
           onError={(e) => {
             e.currentTarget.src = "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80";
@@ -290,7 +294,7 @@ export function DistrictView({ district }: DistrictViewProps) {
         {/* Visible Background Hero Image Layer with Right-Side Showcase Gradient */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
           <img
-            src={district.heroImage}
+            src={heroImage}
             alt={`${district.name} Hero`}
             onError={(e) => {
               e.currentTarget.src = "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&q=80";
@@ -321,21 +325,9 @@ export function DistrictView({ district }: DistrictViewProps) {
                 {district.name}
               </h1>
               <div className="py-1">
-                <MaskedHeading
-                  text={district.title}
-                  tag="h2"
-                  src={district.heroImage}
-                  reveal="none"
-                  trigger="mount"
-                  fillScale={1.35}
-                  parallax={30}
-                  drift={16}
-                  align="left"
-                  textScale={0.065}
-                  brightness={0.9}
-                  saturation={1.3}
-                  className="font-display font-black tracking-tight uppercase text-slate-900 filter drop-shadow-[0_2px_8px_rgba(2,132,199,0.15)]"
-                />
+                <h2 className="font-display font-black tracking-tight uppercase text-2xl sm:text-3xl md:text-4xl leading-tight bg-gradient-to-r from-sky-800 via-sky-600 to-teal-600 bg-clip-text text-transparent">
+                  {district.title}
+                </h2>
               </div>
             </div>
           </div>
@@ -352,7 +344,7 @@ export function DistrictView({ district }: DistrictViewProps) {
           <div className="lg:col-span-7 space-y-6">
             {/* 🏔️ DESTINATION-LEVEL HILL INTELLIGENCE (IF HILL REGION) */}
             {hillDestinationIntel && (
-              <DestinationHillIntelligenceCard intel={hillDestinationIntel} />
+              <DestinationHillIntelligenceCard intel={hillDestinationIntel} coords={district.centerCoords} />
             )}
 
             <div className="gsap-hero-center-card bg-white border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl space-y-5">
@@ -821,7 +813,7 @@ export function DistrictView({ district }: DistrictViewProps) {
             {/* Background Texture Image Overlay */}
             <div 
               className="absolute inset-0 z-0 opacity-5 mix-blend-multiply bg-cover bg-center pointer-events-none transition-transform duration-1000 group-hover:scale-105" 
-              style={{ backgroundImage: `url(${district.spots.find(s => s.category === 'thrift-streets')?.image || district.heroImage})` }} 
+              style={{ backgroundImage: `url(${district.spots.find(s => s.category === 'thrift-streets')?.image || heroImage})` }} 
             />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
 
@@ -883,7 +875,7 @@ export function DistrictView({ district }: DistrictViewProps) {
             {/* Background Texture Image Overlay */}
             <div 
               className="absolute inset-0 z-0 opacity-5 mix-blend-multiply bg-cover bg-center pointer-events-none transition-transform duration-1000 group-hover:scale-105" 
-              style={{ backgroundImage: `url(${district.spots.find(s => s.category === 'food-spots')?.image || district.heroImage})` }} 
+              style={{ backgroundImage: `url(${district.spots.find(s => s.category === 'food-spots')?.image || heroImage})` }} 
             />
             <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
 

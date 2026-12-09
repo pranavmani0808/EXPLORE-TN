@@ -68,15 +68,9 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
   };
 
   const handleLogOut = async () => {
-    try {
-      const { supabase } = await import("@/lib/supabase-client");
-      await supabase.auth.signOut().catch(() => null);
-    } catch {
-      // ignore
-    }
     clearAuthSession();
     setCurrentUser(null);
-    authGuardLogout();
+    await authGuardLogout();
     setIsOpen(false);
     if (typeof window !== "undefined") {
       window.location.replace("/");
@@ -154,7 +148,7 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                   type="button"
                   onClick={() => {
                     setIsOpen(false);
-                    openAuthModal("Create an account to save your personalized AI route plans and unlock trails.");
+                    openAuthModal("Create an account to save your personalized AI route plans and unlock trails.", "signUp");
                   }}
                   className="flex items-center justify-center gap-1.5 rounded-xl bg-sky-500 px-3 py-2.5 text-xs font-extrabold text-white hover:bg-sky-600 transition cursor-pointer shadow-md shadow-sky-500/20"
                 >

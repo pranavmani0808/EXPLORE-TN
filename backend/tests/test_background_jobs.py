@@ -3,7 +3,7 @@ from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.core.redis_manager import redis_manager
 from backend.app.services.job_service import job_service
-from backend.app.core.security import decode_supabase_jwt, UserContext
+from backend.app.core.security import decode_clerk_jwt, UserContext
 from backend.app.core.exceptions import ValidationException, PermissionDeniedException
 
 client = TestClient(app)

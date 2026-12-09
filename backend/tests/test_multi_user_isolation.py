@@ -1,3 +1,4 @@
+from backend.tests.conftest import sign_test_token
 import pytest
 import jwt
 import time
@@ -12,11 +13,11 @@ def generate_test_jwt(user_id: str, email: str, role: str = "explorer") -> str:
     payload = {
         "sub": user_id,
         "email": email,
-        "app_metadata": {"role": role},
-        "user_metadata": {"full_name": f"User {user_id}"},
+        "app_role": role,
+        "name": f"User {user_id}",
         "exp": int(time.time()) + 3600
     }
-    return jwt.encode(payload, settings.SUPABASE_JWT_SECRET, algorithm=settings.ALGORITHM)
+    return sign_test_token(payload)
 
 # 1. Test IDOR Protection on User Trips
 def test_idor_trip_protection():

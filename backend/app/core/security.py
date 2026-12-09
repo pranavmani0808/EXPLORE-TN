@@ -1,3 +1,6 @@
+import base64
+import os
+from functools import lru_cache
 from typing import Optional, List, Set
 from pydantic import BaseModel
 import jwt
@@ -78,51 +81,66 @@ class UnauthorizedException(APIException):
             details={"type": "AuthenticationError"}
         )
 
-def decode_supabase_jwt(authorization: Optional[str] = Header(None)) -> UserContext:
+def _clerk_jwks_url() -> str:
+    if settings.CLERK_JWKS_URL:
+        return settings.CLERK_JWKS_URL
+    key = settings.CLERK_PUBLISHABLE_KEY or os.environ.get("VITE_CLERK_PUBLISHABLE_KEY", "")
+    if not key.startswith(("pk_test_", "pk_live_")):
+        return ""
+    encoded = key.split("_", 2)[2]
+    frontend_api = base64.b64decode(encoded + "=" * (-len(encoded) % 4)).decode().rstrip("$")
+    return f"https://{frontend_api}/.well-known/jwks.json"
+
+
+@lru_cache(maxsize=1)
+def _jwks_client(url: str) -> jwt.PyJWKClient:
+    return jwt.PyJWKClient(url)
+
+
+def decode_clerk_jwt(authorization: Optional[str] = Header(None)) -> UserContext:
     if not authorization or not authorization.startswith("Bearer "):
         raise UnauthorizedException("Authentication required. Missing or malformed Bearer authorization token.")
-    
-    if not settings.SUPABASE_JWT_SECRET:
-        raise UnauthorizedException("Server configuration error: SUPABASE_JWT_SECRET is not configured.")
+
+    jwks_url = _clerk_jwks_url()
+    if not jwks_url:
+        raise UnauthorizedException("Server configuration error: CLERK_PUBLISHABLE_KEY or CLERK_JWKS_URL is not configured.")
 
     token = authorization.split(" ")[1]
     try:
-        payload = jwt.decode(
-            token,
-            settings.SUPABASE_JWT_SECRET,
-            algorithms=[settings.ALGORITHM],
-            options={"verify_aud": False}
-        )
-
-        user_id = payload.get("sub") or payload.get("user_id") or payload.get("id")
-        if not user_id:
-            raise UnauthorizedException("Invalid JWT token: missing user ID claim.")
-            
-        email = payload.get("email", "explorer@explorertn.com")
-        assigned_role = payload.get("app_metadata", {}).get("role") or payload.get("user_metadata", {}).get("role") or "explorer"
-
-        return UserContext(
-            id=str(user_id),
-            name=payload.get("user_metadata", {}).get("full_name") or email.split("@")[0].title(),
-            email=email,
-            role=assigned_role
-        )
+        signing_key = _jwks_client(jwks_url).get_signing_key_from_jwt(token)
+        payload = jwt.decode(token, signing_key.key, algorithms=["RS256"], options={"verify_aud": False})
     except jwt.PyJWTError as err:
         raise UnauthorizedException(f"Invalid or expired JWT token: {str(err)}")
-    except Exception as err:
-        raise UnauthorizedException(f"Authentication failure: {str(err)}")
+
+    user_id = payload.get("sub")
+    if not user_id:
+        raise UnauthorizedException("Invalid JWT token: missing user ID claim.")
+    email = payload.get("email") or ""
+    # Only server-controlled claims grant privileges: "app_role" comes from the Clerk
+    # session token template ({{user.public_metadata.role}}), which users cannot edit.
+    assigned_role = payload.get("app_role") or "explorer"
+    if assigned_role not in ROLE_PERMISSIONS:
+        assigned_role = "explorer"
+
+    return UserContext(
+        id=str(user_id),
+        name=payload.get("name") or (email.split("@")[0].title() if email else "Explorer"),
+        email=email,
+        role=assigned_role,
+    )
+
 
 def get_optional_user(authorization: Optional[str] = Header(None)) -> Optional[UserContext]:
     """Helper for public endpoints that can optionally personalize if Bearer token is provided."""
     if not authorization or not authorization.startswith("Bearer "):
         return None
     try:
-        return decode_supabase_jwt(authorization)
+        return decode_clerk_jwt(authorization)
     except Exception:
         return None
 
 def check_permission(required_permission: str):
-    def permission_checker(current_user: UserContext = Depends(decode_supabase_jwt)) -> UserContext:
+    def permission_checker(current_user: UserContext = Depends(decode_clerk_jwt)) -> UserContext:
         user_perms = ROLE_PERMISSIONS.get(current_user.role, set())
         if required_permission not in user_perms:
             raise PermissionDeniedException(

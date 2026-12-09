@@ -138,7 +138,7 @@ function EventDetailPage() {
           <div className="absolute top-6 inset-x-4 sm:inset-x-8 max-w-7xl mx-auto flex items-center justify-between z-10">
             <Link
               to="/events"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-slate-900 backdrop-blur-md transition"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white backdrop-blur-md transition"
             >
               ← Back to Events
             </Link>
@@ -147,7 +147,7 @@ function EventDetailPage() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="size-9 rounded-full bg-zinc-950/80 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-slate-900 backdrop-blur-md transition cursor-pointer"
+                className="size-9 rounded-full bg-zinc-950/80 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white backdrop-blur-md transition cursor-pointer"
                 title="Share event"
               >
                 <Share2 className="size-4" />
@@ -157,8 +157,8 @@ function EventDetailPage() {
                 onClick={handleToggleSave}
                 className={`size-9 rounded-full border flex items-center justify-center backdrop-blur-md transition cursor-pointer ${
                   isSaved
-                    ? "bg-emerald-500 text-zinc-950 border-emerald-400 shadow-md shadow-emerald-500/30"
-                    : "bg-zinc-950/80 text-zinc-300 border-zinc-700 hover:text-slate-900"
+                    ? "bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-500/30"
+                    : "bg-zinc-950/80 text-zinc-300 border-zinc-700 hover:text-white"
                 }`}
                 title={isSaved ? "Saved" : "Save to bucket list"}
               >
@@ -170,7 +170,7 @@ function EventDetailPage() {
           {/* Hero Bottom Meta */}
           <div className="absolute bottom-6 inset-x-4 sm:inset-x-8 max-w-7xl mx-auto z-10 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-500/40 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
                 <span>{event.categoryIcon}</span>
                 <span>{event.categoryLabel}</span>
               </span>
@@ -193,11 +193,11 @@ function EventDetailPage() {
 
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300 font-medium">
               <span className="flex items-center gap-1.5">
-                <MapPin className="size-4 text-emerald-400" />
+                <MapPin className="size-4 text-sky-300" />
                 {event.locationName}, {event.district} District
               </span>
               <span className="flex items-center gap-1.5">
-                <CalendarDays className="size-4 text-emerald-400" />
+                <CalendarDays className="size-4 text-sky-300" />
                 {event.startDate} {event.endDate ? `– ${event.endDate}` : ""}
               </span>
               {event.timeText && (
@@ -224,10 +224,10 @@ function EventDetailPage() {
 
             {/* GROUP TRIP SPECIALIZED SECTION */}
             {event.groupTrip && (
-              <section className="space-y-6 rounded-3xl bg-zinc-900/60 border border-emerald-500/30 p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+              <section className="space-y-6 rounded-3xl bg-white border border-sky-200 p-6 sm:p-8">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                   <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-400 font-mono">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-sky-600 font-mono">
                       Curated Road Expedition
                     </span>
                     <h2 className="font-display font-bold text-xl text-slate-900">
@@ -235,8 +235,8 @@ function EventDetailPage() {
                     </h2>
                   </div>
                   <div className="text-right">
-                    <span className="text-xs text-zinc-400">Capacity</span>
-                    <p className="text-sm font-bold text-emerald-400">
+                    <span className="text-xs text-slate-500">Capacity</span>
+                    <p className="text-sm font-bold text-sky-600">
                       {event.groupTrip.joinedCount} / {event.groupTrip.totalSeats} Joined
                     </p>
                   </div>
@@ -244,26 +244,26 @@ function EventDetailPage() {
 
                 {/* Day-by-day Itinerary */}
                 <div className="space-y-4">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     Day-by-Day Schedule
                   </h3>
                   {event.groupTrip.itinerary.map((day) => (
                     <div
                       key={day.day}
-                      className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2"
+                      className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-emerald-500 text-zinc-950 text-xs font-black">
+                        <span className="px-2 py-0.5 rounded-md bg-sky-500 text-white text-xs font-black">
                           DAY {day.day}
                         </span>
                         <h4 className="font-bold text-sm text-slate-900">{day.title}</h4>
                       </div>
-                      <p className="text-xs text-zinc-300 leading-relaxed">{day.description}</p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{day.description}</p>
                       <div className="flex flex-wrap gap-2 pt-1">
                         {day.highlights.map((h, i) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded-lg bg-zinc-900 text-[11px] text-emerald-300 border border-zinc-800"
+                            className="px-2 py-0.5 rounded-lg bg-slate-50 text-[11px] text-sky-700 border border-slate-200"
                           >
                             ✓ {h}
                           </span>
@@ -275,28 +275,28 @@ function EventDetailPage() {
 
                 {/* Inclusions & Exclusions */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-zinc-950 border border-emerald-500/20 space-y-2">
-                    <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-sky-200 space-y-2">
+                    <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">
                       What's Included
                     </h4>
-                    <ul className="text-xs text-zinc-300 space-y-1.5">
+                    <ul className="text-xs text-slate-600 space-y-1.5">
                       {event.groupTrip.inclusions.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="size-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="size-3.5 text-sky-600 shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-zinc-950 border border-rose-500/20 space-y-2">
-                    <h4 className="text-xs font-bold text-rose-400 uppercase tracking-wider">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-rose-500/20 space-y-2">
+                    <h4 className="text-xs font-bold text-rose-600 uppercase tracking-wider">
                       Not Included
                     </h4>
-                    <ul className="text-xs text-zinc-400 space-y-1.5">
+                    <ul className="text-xs text-slate-500 space-y-1.5">
                       {event.groupTrip.exclusions.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="text-rose-400 font-bold shrink-0">✕</span>
+                          <span className="text-rose-600 font-bold shrink-0">✕</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -305,22 +305,22 @@ function EventDetailPage() {
                 </div>
 
                 {/* Transit & Stay Specs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-zinc-300 bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200">
                   <div className="space-y-1">
-                    <span className="text-zinc-500 font-semibold">🚍 Transportation:</span>
+                    <span className="text-slate-500 font-semibold">🚍 Transportation:</span>
                     <p className="font-medium text-slate-900">{event.groupTrip.transportation}</p>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-zinc-500 font-semibold">🏨 Accommodation:</span>
+                    <span className="text-slate-500 font-semibold">🏨 Accommodation:</span>
                     <p className="font-medium text-slate-900">{event.groupTrip.accommodation}</p>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-zinc-500 font-semibold">📍 Assembly Point:</span>
+                    <span className="text-slate-500 font-semibold">📍 Assembly Point:</span>
                     <p className="font-medium text-slate-900">{event.groupTrip.meetingPoint}</p>
                   </div>
                   <div className="space-y-1">
-                    <span className="text-zinc-500 font-semibold">⚠️ Cancellation:</span>
-                    <p className="font-medium text-zinc-400">{event.groupTrip.cancellationPolicy}</p>
+                    <span className="text-slate-500 font-semibold">⚠️ Cancellation:</span>
+                    <p className="font-medium text-slate-500">{event.groupTrip.cancellationPolicy}</p>
                   </div>
                 </div>
               </section>
@@ -328,9 +328,9 @@ function EventDetailPage() {
 
             {/* FESTIVAL DEEP DIVE SECTION */}
             {event.festival && (
-              <section className="space-y-6 rounded-3xl bg-zinc-900/60 border border-amber-500/30 p-6 sm:p-8">
-                <div className="border-b border-zinc-800 pb-4">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-amber-400 font-mono">
+              <section className="space-y-6 rounded-3xl bg-white border border-amber-500/30 p-6 sm:p-8">
+                <div className="border-b border-slate-200 pb-4">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-amber-600 font-mono">
                     Living Tamil Heritage
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
@@ -339,25 +339,25 @@ function EventDetailPage() {
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600">
                     History & Lore
                   </h3>
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {event.festival.history}
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600">
                     Major Rituals & Processions
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {event.festival.majorActivities.map((act, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 flex items-center gap-2"
+                        className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2"
                       >
-                        <Sparkles className="size-3.5 text-amber-400 shrink-0" />
+                        <Sparkles className="size-3.5 text-amber-600 shrink-0" />
                         <span>{act}</span>
                       </div>
                     ))}
@@ -365,10 +365,10 @@ function EventDetailPage() {
                 </div>
 
                 <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-                  <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                     <Compass className="size-4" /> Best Spots to Experience the Festival
                   </h4>
-                  <ul className="text-xs text-zinc-300 space-y-1">
+                  <ul className="text-xs text-slate-600 space-y-1">
                     {event.festival.bestPlacesToExperience.map((spot, idx) => (
                       <li key={idx} className="flex items-center gap-2">
                         <span>📍</span>
@@ -379,13 +379,13 @@ function EventDetailPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     Traveler Tips for Festival Season
                   </h4>
-                  <ul className="text-xs text-zinc-300 space-y-1.5">
+                  <ul className="text-xs text-slate-600 space-y-1.5">
                     {event.festival.travelTips.map((tip, idx) => (
                       <li key={idx} className="flex items-start gap-2">
-                        <span className="text-emerald-400 font-bold shrink-0">✓</span>
+                        <span className="text-sky-600 font-bold shrink-0">✓</span>
                         <span>{tip}</span>
                       </li>
                     ))}
@@ -396,9 +396,9 @@ function EventDetailPage() {
 
             {/* SEASONAL CELEBRATION SPECIALIZED SECTION */}
             {event.seasonal && (
-              <section className="space-y-6 rounded-3xl bg-zinc-900/60 border border-teal-500/30 p-6 sm:p-8">
-                <div className="border-b border-zinc-800 pb-4">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-teal-400 font-mono">
+              <section className="space-y-6 rounded-3xl bg-white border border-teal-500/30 p-6 sm:p-8">
+                <div className="border-b border-slate-200 pb-4">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-teal-600 font-mono">
                     Seasonal Destination Guide
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
@@ -407,11 +407,11 @@ function EventDetailPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
-                    <h4 className="text-xs font-bold text-teal-300 uppercase tracking-wider">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h4 className="text-xs font-bold text-teal-700 uppercase tracking-wider">
                       Illuminated Churches & Streets
                     </h4>
-                    <ul className="text-xs text-zinc-300 space-y-1.5">
+                    <ul className="text-xs text-slate-600 space-y-1.5">
                       {event.seasonal.festiveStreetsAndChurches.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span>✨</span>
@@ -421,11 +421,11 @@ function EventDetailPage() {
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 space-y-2">
-                    <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider">
                       Festive Local Flavors
                     </h4>
-                    <ul className="text-xs text-zinc-300 space-y-1.5">
+                    <ul className="text-xs text-slate-600 space-y-1.5">
                       {event.seasonal.localFoodHighlights.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span>🍰</span>
@@ -440,22 +440,22 @@ function EventDetailPage() {
 
             {/* Connected ExploreTN Destination Bar */}
             {event.districtSlug && (
-              <section className="p-5 rounded-3xl bg-gradient-to-r from-emerald-950/60 via-zinc-900 to-zinc-950 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <section className="p-5 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-emerald-400 font-mono">
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-sky-600 font-mono">
                     ExploreTN Destination Integration
                   </span>
                   <h4 className="font-display font-bold text-base text-slate-900">
                     Visiting {event.district} for this event?
                   </h4>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-slate-500">
                     Discover handpicked waterfalls, viewpoints, hotels & street food across {event.district} District.
                   </p>
                 </div>
                 <Link
                   to={`/districts/$districtSlug` as any}
                   params={{ districtSlug: event.districtSlug }}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
+                  className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
                 >
                   <span>Explore {event.district} Guide</span>
                   <ArrowRight className="size-3.5" />
@@ -466,34 +466,34 @@ function EventDetailPage() {
 
           {/* RIGHT COLUMN: STICKY BOOKING / REGISTRATION SIDEBAR */}
           <div className="space-y-6">
-            <div className="sticky top-28 rounded-3xl bg-zinc-900/90 border border-zinc-800 p-6 sm:p-7 space-y-6 shadow-2xl backdrop-blur-xl">
+            <div className="sticky top-28 rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-2xl backdrop-blur-xl">
               <div>
-                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                <span className="text-[10px] font-mono font-bold text-sky-600 uppercase tracking-wider">
                   Access & Participation
                 </span>
                 <div className="flex items-baseline justify-between mt-1">
                   <span className="text-2xl font-black text-slate-900 font-mono">
                     {event.priceDisplay}
                   </span>
-                  <span className="text-xs text-zinc-400">
+                  <span className="text-xs text-slate-500">
                     {event.isFree ? "Public Admission" : "Per Explorer"}
                   </span>
                 </div>
               </div>
 
               {/* Status & Available Seats */}
-              <div className="space-y-2 pt-2 border-t border-zinc-800 text-xs">
+              <div className="space-y-2 pt-2 border-t border-slate-200 text-xs">
                 {event.totalCapacity && (
-                  <div className="flex items-center justify-between text-zinc-300">
+                  <div className="flex items-center justify-between text-slate-600">
                     <span>Available Capacity:</span>
                     <strong className="text-slate-900 font-mono">
                       {event.availableSeats ?? event.totalCapacity} / {event.totalCapacity}
                     </strong>
                   </div>
                 )}
-                <div className="flex items-center justify-between text-zinc-300">
+                <div className="flex items-center justify-between text-slate-600">
                   <span>Location:</span>
-                  <span className="text-emerald-400 font-semibold">{event.district} District</span>
+                  <span className="text-sky-600 font-semibold">{event.district} District</span>
                 </div>
               </div>
 
@@ -505,7 +505,7 @@ function EventDetailPage() {
                     onClick={() => {
                       handleToggleSave();
                     }}
-                    className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
                   >
                     <Bookmark className="size-4" />
                     <span>{isSaved ? "Saved to Bucket List ✓" : "Add to My Festival Bucket List"}</span>
@@ -514,7 +514,7 @@ function EventDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowBookingModal(true)}
-                    className="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
                   >
                     <Sparkles className="size-4" />
                     <span>
@@ -529,31 +529,31 @@ function EventDetailPage() {
               </div>
 
               {/* Organizer Profile Card */}
-              <div className="pt-4 border-t border-zinc-800/80 space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <div className="pt-4 border-t border-slate-200 space-y-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Organized By
                 </span>
                 <div className="flex items-start gap-3">
                   <img
                     src={event.organizer.logo}
                     alt={event.organizer.name}
-                    className="size-11 rounded-2xl object-cover border border-zinc-700 shrink-0"
+                    className="size-11 rounded-2xl object-cover border border-slate-300 shrink-0"
                   />
                   <div className="space-y-0.5 min-w-0">
                     <p className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
                       <span className="truncate">{event.organizer.name}</span>
                       {event.organizer.verified && (
-                        <ShieldCheck className="size-3.5 text-emerald-400 shrink-0" />
+                        <ShieldCheck className="size-3.5 text-sky-600 shrink-0" />
                       )}
                     </p>
-                    <p className="text-xs text-zinc-400 leading-snug line-clamp-2">
+                    <p className="text-xs text-slate-500 leading-snug line-clamp-2">
                       {event.organizer.description}
                     </p>
                   </div>
                 </div>
 
                 {event.organizer.totalEventsHosted && (
-                  <div className="flex items-center gap-3 text-[11px] text-zinc-400 font-mono pt-1">
+                  <div className="flex items-center gap-3 text-[11px] text-slate-500 font-mono pt-1">
                     <span>★ {event.organizer.rating || 4.9} Rating</span>
                     <span>•</span>
                     <span>{event.organizer.totalEventsHosted} Hosted</span>
@@ -582,7 +582,7 @@ function EventDetailPage() {
         {showBookingModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
             <div
-              className="w-full max-w-md bg-[#0f172a] border border-emerald-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5"
+              className="w-full max-w-md bg-white border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
               <button
@@ -591,19 +591,19 @@ function EventDetailPage() {
                   setShowBookingModal(false);
                   setIsBookingSuccess(false);
                 }}
-                className="absolute top-5 right-5 text-zinc-400 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-800 transition"
+                className="absolute top-5 right-5 text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition"
               >
                 <X className="size-5" />
               </button>
 
               {isBookingSuccess ? (
                 <div className="text-center py-6 space-y-4">
-                  <CheckCircle2 className="size-14 text-emerald-400 mx-auto" />
+                  <CheckCircle2 className="size-14 text-sky-600 mx-auto" />
                   <h3 className="font-display font-bold text-xl text-slate-900">Booking Confirmed!</h3>
-                  <p className="text-xs text-zinc-300 leading-relaxed">
+                  <p className="text-xs text-slate-600 leading-relaxed">
                     You have successfully secured your spot for <strong>{event.title}</strong>. A confirmation summary has been saved to your ExploreTN account profile.
                   </p>
-                  <div className="p-3 rounded-xl bg-zinc-950 border border-emerald-500/20 text-xs text-emerald-300 font-mono">
+                  <div className="p-3 rounded-xl bg-slate-50 border border-sky-200 text-xs text-sky-700 font-mono">
                     Booking ID: ETN-{Math.floor(100000 + Math.random() * 900000)}
                   </div>
                   <button
@@ -612,7 +612,7 @@ function EventDetailPage() {
                       setShowBookingModal(false);
                       setIsBookingSuccess(false);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs transition"
+                    className="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition"
                   >
                     Done
                   </button>
@@ -620,27 +620,27 @@ function EventDetailPage() {
               ) : (
                 <>
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase">
+                    <span className="text-[11px] font-mono font-bold text-sky-600 uppercase">
                       Confirm Participation
                     </span>
                     <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
                       {event.title}
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       {event.startDate} • {event.locationName}
                     </p>
                   </div>
 
                   <form onSubmit={handleConfirmBooking} className="space-y-3.5 text-xs">
                     <div>
-                      <label className="block text-zinc-300 font-semibold mb-1">
+                      <label className="block text-slate-600 font-semibold mb-1">
                         Number of Travelers / Seats
                       </label>
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
                           onClick={() => setTicketCount(Math.max(1, ticketCount - 1))}
-                          className="size-8 rounded-lg bg-zinc-800 border border-zinc-700 text-slate-900 font-bold"
+                          className="size-8 rounded-lg bg-slate-100 border border-slate-300 text-slate-900 font-bold"
                         >
                           -
                         </button>
@@ -650,12 +650,12 @@ function EventDetailPage() {
                         <button
                           type="button"
                           onClick={() => setTicketCount(ticketCount + 1)}
-                          className="size-8 rounded-lg bg-zinc-800 border border-zinc-700 text-slate-900 font-bold"
+                          className="size-8 rounded-lg bg-slate-100 border border-slate-300 text-slate-900 font-bold"
                         >
                           +
                         </button>
                         {event.priceNumber && (
-                          <span className="ml-auto text-sm font-bold text-emerald-400 font-mono">
+                          <span className="ml-auto text-sm font-bold text-sky-600 font-mono">
                             Total: ₹{(event.priceNumber * ticketCount).toLocaleString("en-IN")}
                           </span>
                         )}
@@ -663,44 +663,44 @@ function EventDetailPage() {
                     </div>
 
                     <div>
-                      <label className="block text-zinc-300 font-semibold mb-1">Full Name *</label>
+                      <label className="block text-slate-600 font-semibold mb-1">Full Name *</label>
                       <input
                         type="text"
                         required
                         value={userName}
                         onChange={(e) => setUserName(e.target.value)}
                         placeholder="Your Name"
-                        className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-slate-900 focus:border-emerald-400 focus:outline-none"
+                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-zinc-300 font-semibold mb-1">Email Address *</label>
+                      <label className="block text-slate-600 font-semibold mb-1">Email Address *</label>
                       <input
                         type="email"
                         required
                         value={userEmail}
                         onChange={(e) => setUserEmail(e.target.value)}
                         placeholder="you@domain.com"
-                        className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-slate-900 focus:border-emerald-400 focus:outline-none"
+                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-zinc-300 font-semibold mb-1">Phone Number</label>
+                      <label className="block text-slate-600 font-semibold mb-1">Phone Number</label>
                       <input
                         type="tel"
                         value={userPhone}
                         onChange={(e) => setUserPhone(e.target.value)}
                         placeholder="+91 98765 43210"
-                        className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-slate-900 focus:border-emerald-400 focus:outline-none"
+                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
                       />
                     </div>
 
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-xs transition shadow-lg shadow-emerald-500/20"
+                        className="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs transition shadow-lg shadow-sky-500/20"
                       >
                         Confirm & Reserve ({ticketCount} {ticketCount === 1 ? "Seat" : "Seats"})
                       </button>

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { WifiOff, AlertTriangle, CheckCircle2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { ExplorerOnboardingModal } from "@/components/site/explorer-onboarding-modal";
+import { getCurrentAuthUser, subscribeToAuthChanges } from "@/lib/auth-rbac";
 
 export function UxStateListeners() {
   const [isOffline, setIsOffline] = useState(false);
@@ -36,21 +37,20 @@ export function UxStateListeners() {
       setIsOffline(true);
     }
 
-    // Auto-trigger onboarding modal pop-up on first visit if not completed
-    const completed = localStorage.getItem("etn_onboarding_completed");
-    if (!completed) {
-      const timer = setTimeout(() => {
-        setOnboardingOpen(true);
-      }, 1000);
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener("online", handleOnline);
-        window.removeEventListener("offline", handleOffline);
-        window.removeEventListener("etn_open_onboarding", handleOpenOnboarding);
-      };
-    }
+    // Offer profile setup once, right after a user first signs in. Guests are never
+    // interrupted; closing or skipping counts as done.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const maybeOpenOnboarding = (user: unknown) => {
+      if (user && !localStorage.getItem("etn_onboarding_completed")) {
+        timer = setTimeout(() => setOnboardingOpen(true), 800);
+      }
+    };
+    maybeOpenOnboarding(getCurrentAuthUser());
+    const unsubscribeAuth = subscribeToAuthChanges(maybeOpenOnboarding);
 
     return () => {
+      clearTimeout(timer);
+      unsubscribeAuth();
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
       window.removeEventListener("etn_open_onboarding", handleOpenOnboarding);
@@ -61,7 +61,10 @@ export function UxStateListeners() {
     <>
       <ExplorerOnboardingModal
         isOpen={onboardingOpen}
-        onClose={() => setOnboardingOpen(false)}
+        onClose={() => {
+          localStorage.setItem("etn_onboarding_completed", "true");
+          setOnboardingOpen(false);
+        }}
       />
 
       {isOffline && (

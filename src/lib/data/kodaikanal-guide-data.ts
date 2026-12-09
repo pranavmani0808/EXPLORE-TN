@@ -67,7 +67,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "🌸 Peak Summer",
     badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
     icon: "🌸",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     description: "Pleasant mountain weather, vibrant blooming Bryant Park flower beds, sunny days ideal for trekking, cycling around Kodaikanal Lake, and family outdoor sightseeing.",
     activities: [
       "Annual Summer Festival & Flower Show at Bryant Park",
@@ -88,7 +88,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "🌧️ Lush Monsoon",
     badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
     icon: "🌧️",
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     description: "Verdant green slopes, rolling thick cloud banks drifting through pine canopies, roaring cascades at Silver Cascade and Kumbakkarai, fewer crowds, and romantic solitude.",
     activities: [
       "Sipping hot artisan chocolate while watching rain clouds drift over pine forests",
@@ -109,7 +109,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "❄️ Cool & Peaceful",
     badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40",
     icon: "❄️",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     description: "Crisp cool mornings, peaceful crowd-free streets, crystal-clear blue horizons across Cumbum Valley from Dolphin's Nose, and chilly fireside nights.",
     activities: [
       "Clear sunrise viewing from Dolphin's Nose and Coaker's Walk",
@@ -154,7 +154,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "The Tamara Kodai, St. Mary's Road, Kodaikanal",
     latitude: 10.2295,
     longitude: 77.4985,
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.9,
     reviewsCount: 2900,
     verified: true
@@ -178,7 +178,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "PT Road, Near Seven Roads Junction, Kodaikanal",
     latitude: 10.2355,
     longitude: 77.4912,
-    image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.8,
     reviewsCount: 1850,
     verified: true
@@ -202,7 +202,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Bazaar Road, Near Lake Road, Kodaikanal",
     latitude: 10.2338,
     longitude: 77.4892,
-    image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.8,
     reviewsCount: 3400,
     verified: true
@@ -226,7 +226,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Noyce Road, Near Coaker's Walk, Kodaikanal",
     latitude: 10.2312,
     longitude: 77.4948,
-    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.7,
     reviewsCount: 2150,
     verified: true
@@ -250,7 +250,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Hospital Road & Woodville Road, Kodaikanal",
     latitude: 10.2342,
     longitude: 77.4875,
-    image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.6,
     reviewsCount: 3800,
     verified: true
@@ -274,7 +274,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Anna Salai, Kodaikanal Main Town",
     latitude: 10.2368,
     longitude: 77.4925,
-    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.7,
     reviewsCount: 1620,
     verified: true
@@ -298,7 +298,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Lake Road, Directly Opposite Kodaikanal Lake Boat Club",
     latitude: 10.2318,
     longitude: 77.4870,
-    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     rating: 4.6,
     reviewsCount: 4500,
     verified: true
@@ -347,7 +347,7 @@ export const KODAI_TRANSIT_OPTIONS: KodaiTransitOption[] = [
     title: "By Air — Madurai Airport (IXM)",
     route: "Madurai Airport ➔ Usilampatti ➔ Batlagundu ➔ Kodaikanal (~120 km / 3 hrs)",
     icon: "✈️",
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Indigo_ATR72_600_VT-IYB_Madurai_Sep22_R16_06288.jpg/1280px-Indigo_ATR72_600_VT-IYB_Madurai_Sep22_R16_06288.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     description: "Madurai International Airport (IXM) is the closest and most convenient airport to Kodaikanal (120 km away). Frequent flights connect from Chennai, Bangalore, Hyderabad, Mumbai, and Delhi. Taxis and prepaid cabs ascend the scenic Batlagundu Ghat Road in ~3 hours.",
     tips: [
       "Nearest airport: 120 km (Coimbatore is 175 km, Trichy is 195 km)",
@@ -360,7 +360,7 @@ export const KODAI_TRANSIT_OPTIONS: KodaiTransitOption[] = [
     title: "By Train — Kodai Road & Palani Railway Stations",
     route: "Kodai Road Railway Station (80 km) or Palani Railway Station (65 km via Palani Ghat)",
     icon: "🚂",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/63/Kodaikanal_Road_railway_station_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     description: "Kodai Road (Station Code: KQN) on the Chennai-Madurai main line is the primary railhead 80 km away, connected with regular taxis and TNSTC buses. Alternatively, Palani Railway Station (PLNI) on the Coimbatore-Dindigul line is 65 km away via the scenic Palani Ghat Pass.",
     tips: [
       "Kodai Road station has frequent connecting buses directly to Kodaikanal bus stand (2.5 hrs)",
@@ -373,7 +373,7 @@ export const KODAI_TRANSIT_OPTIONS: KodaiTransitOption[] = [
     title: "By Bus — Government & Private Buses",
     route: "Regular TNSTC & Private buses from Madurai, Dindigul, Palani, Chennai & Bangalore",
     icon: "🚌",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     description: "Frequent TNSTC buses operate every 30 minutes from Madurai (Arapalayam Bus Stand) and Dindigul Central Bus Stand. Overnight AC sleeper buses (SETC, KPN, SRM, Parveen) run daily from Chennai (520 km) and Bangalore (460 km) directly into Kodaikanal town.",
     tips: [
       "Buses every 30 mins from Madurai Arapalayam & Dindigul",

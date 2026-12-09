@@ -1,3 +1,4 @@
+from backend.tests.conftest import sign_test_token
 import json
 import pytest
 from fastapi.testclient import TestClient
@@ -47,7 +48,7 @@ import jwt, time
 from backend.app.core.config import settings
 
 def test_realtime_telemetry_endpoint():
-    token = jwt.encode({"sub": "usr-sa-1", "email": "admin@exploretn.com", "app_metadata": {"role": "super_admin"}, "exp": int(time.time()) + 3600}, settings.SUPABASE_JWT_SECRET, algorithm=settings.ALGORITHM)
+    token = sign_test_token({"sub": "usr-sa-1", "email": "admin@exploretn.com", "app_role": "super_admin", "exp": int(time.time()) + 3600})
     res = client.get("/api/v1/admin/telemetry", headers={"Authorization": f"Bearer {token}"})
     assert res.status_code == 200
     body = res.json()

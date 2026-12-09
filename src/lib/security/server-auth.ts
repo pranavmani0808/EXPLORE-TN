@@ -1,11 +1,12 @@
 /**
  * Server-only authentication helpers for the ExploreTN API layer.
- * Verifies Supabase access tokens presented by clients and resolves platform roles.
+ * Verifies Clerk sessions presented by clients and resolves platform roles.
  *
  * NEVER import this module from client components: it requires the
  * Supabase service key and must stay in the server bundle only.
  */
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
+import { clerkClient } from "@clerk/tanstack-react-start/server";
 
 let adminClient: SupabaseClient | null = null;
 
@@ -46,25 +47,19 @@ export function getBearerToken(request: Request): string | null {
 }
 
 /**
- * Validate a Supabase access token by resolving it against Supabase Auth.
- * The returned identity always comes from the token, never from the request body.
+ * Validate the caller's Clerk session (Bearer token, or the Clerk session cookie).
+ * The returned identity always comes from the verified token, never from the request body.
  */
-export async function verifySupabaseSession(request: Request): Promise<VerifiedSession | null> {
-  const token = getBearerToken(request);
-  const url = getSupabaseUrl();
-  const anonKey =
-    process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["VITE_SUPABASE_ANON_KEY"];
-  if (!token || !url || !anonKey) return null;
-
+export async function verifySession(request: Request): Promise<VerifiedSession | null> {
   try {
-    const res = await fetch(`${url}/auth/v1/user`, {
-      headers: { Authorization: `Bearer ${token}`, apikey: anonKey },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const user = (await res.json()) as { id?: string; email?: string };
-    if (!user?.id || !user?.email) return null;
-    return { userId: user.id, email: user.email.toLowerCase() };
+    const client = clerkClient();
+    const state = await client.authenticateRequest(request);
+    const userId = state.toAuth()?.userId;
+    if (!state.isAuthenticated || !userId) return null;
+    const user = await client.users.getUser(userId);
+    const email = user.primaryEmailAddress?.emailAddress?.toLowerCase();
+    if (!email) return null;
+    return { userId, email };
   } catch {
     return null;
   }
@@ -72,7 +67,7 @@ export async function verifySupabaseSession(request: Request): Promise<VerifiedS
 
 /**
  * Resolve the platform role for a user from public.users.
- * Matches on the auth UUID first, then falls back to email for legacy rows
+ * Matches on the Clerk user id first, then falls back to email for legacy rows
  * that were created with synthetic ids.
  */
 export async function getUserRole(userId: string, email?: string): Promise<string | null> {
@@ -90,7 +85,7 @@ export async function getUserRole(userId: string, email?: string): Promise<strin
 export function unauthorized(): Response {
   return new Response(
     JSON.stringify({
-      error: "Authentication required. Sign in and send the Supabase session token as a Bearer header.",
+      error: "Authentication required. Sign in and send the Clerk session token as a Bearer header.",
     }),
     { status: 401, headers: { "Content-Type": "application/json", "WWW-Authenticate": "Bearer" } }
   );
@@ -108,11 +103,11 @@ export type AdminGuardResult =
   | { ok: false; response: Response };
 
 /**
- * Guard for administrator-only endpoints: verifies the caller's Supabase
+ * Guard for administrator-only endpoints: verifies the caller's Clerk
  * session and confirms their role in public.users.
  */
 export async function requireAdmin(request: Request): Promise<AdminGuardResult> {
-  const session = await verifySupabaseSession(request);
+  const session = await verifySession(request);
   if (!session) return { ok: false, response: unauthorized() };
 
   const role = (await getUserRole(session.userId, session.email)) || "";

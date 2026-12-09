@@ -1,4 +1,4 @@
-import { getSupabaseAccessToken } from "./supabase-client";
+import { getClerkSessionToken } from "./supabase-client";
 import { UserProfile } from "./auth-rbac";
 
 export interface UserSyncResult {
@@ -19,7 +19,7 @@ export interface UserSyncResult {
 
 /**
  * Sync the signed-in user's profile to the server. The server derives identity
- * from the Supabase session token (Authorization header) — the payload only
+ * from the Clerk session token (Authorization header) — the payload only
  * carries profile fields, and its id/email are ignored server-side.
  *
  * Returns the parsed response, or null when the sync could not be completed.
@@ -29,7 +29,7 @@ export async function syncUserWithServer(
   isSignUp: boolean
 ): Promise<UserSyncResult | null> {
   try {
-    const accessToken = await getSupabaseAccessToken();
+    const accessToken = await getClerkSessionToken();
     const headers: Record<string, string> = { "Content-Type": "application/json" };
     if (accessToken) {
       headers["Authorization"] = `Bearer ${accessToken}`;

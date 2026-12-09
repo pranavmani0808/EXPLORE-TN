@@ -11,9 +11,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/explorer_tn"
     REDIS_URL: str = "redis://localhost:6379/0"
     
-    # Security & JWT
-    SUPABASE_JWT_SECRET: str = ""
-    ALGORITHM: str = "HS256"
+    # Security & JWT: user sign-in is Clerk; tokens are verified against Clerk's JWKS.
+    # Set CLERK_PUBLISHABLE_KEY (same value as VITE_CLERK_PUBLISHABLE_KEY) or CLERK_JWKS_URL.
+    CLERK_PUBLISHABLE_KEY: str = ""
+    CLERK_JWKS_URL: str = ""
     
     # AI API Configuration
     AI_API_KEY: str = ""
@@ -36,7 +37,7 @@ class Settings(BaseSettings):
     TTDC_BASE_URL: str = "https://api.ttdc.tn.gov.in/v1"
 
     # Mapbox / Geocoding & Places Autocomplete API Configuration
-    MAPBOX_API_KEY: str = "pk.eyJ1IjoicHJhbmF2dG4iLCJhIjoiY2x5eG56eDdtMDJxeTJrcjB4Nm1leWp2OSJ9"
+    MAPBOX_API_KEY: str = ""  # set in the backend environment, never in code
     GEOCODING_BASE_URL: str = "https://api.mapbox.com/geocoding/v5/mapbox.places"
 
     # Routing Engine Configuration

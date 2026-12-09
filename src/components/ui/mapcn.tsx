@@ -44,6 +44,8 @@ export interface MapContextType {
   setHoveredMarkerId: (id: string | null) => void;
   isLoaded: boolean;
   leafletMap: any;
+  /** Fits the view to the map's fitPoints, or resets to Tamil Nadu when there are none. */
+  resetView: () => void;
 }
 
 const MapContext = createContext<MapContextType | null>(null);
@@ -82,6 +84,10 @@ export interface MapProps {
   className?: string;
   children?: ReactNode;
   interactive?: boolean;
+  /** Points ([lat, lng]) the map zooms to fit on load and on reset, e.g. a route's stops. */
+  fitPoints?: Array<[number, number]>;
+  /** Change this number to re-fit the view to fitPoints. */
+  fitKey?: number;
 }
 
 export function Map({
@@ -91,7 +97,11 @@ export function Map({
   className,
   children,
   interactive = true,
+  fitPoints,
+  fitKey = 0,
 }: MapProps) {
+  const fitPointsRef = useRef(fitPoints);
+  fitPointsRef.current = fitPoints;
   const [center, setCenter] = useState<[number, number]>(initialCenter);
   const [zoom, setZoom] = useState<number>(initialZoom);
   const [style, setStyle] = useState<MapStyle>(initialStyle);
@@ -157,13 +167,16 @@ export function Map({
           setZoom(map.getZoom());
         };
 
-        map.on("move", handleMapMove);
-        map.on("zoomend", handleMapMove);
+        // Overlay markers are positioned from this state, so keep it in step with every view change.
+        map.on("move zoom zoomend moveend resize viewreset", handleMapMove);
 
-        // Force Leaflet viewport recalculation after mount
+        fitView(map, L, false);
+        // Force Leaflet viewport recalculation after mount, then re-fit to the final size
         setTimeout(() => {
-          if (map) {
+          if (map && leafletMapRef.current === map) {
             map.invalidateSize();
+            fitView(map, L, false);
+            handleMapMove();
           }
         }, 150);
 
@@ -192,6 +205,43 @@ export function Map({
       }
     };
   }, []);
+
+  function fitView(map: any, L: any, animate = true) {
+    const pts = fitPointsRef.current;
+    if (pts && pts.length > 1) {
+      map.fitBounds(L.latLngBounds(pts), { padding: [56, 56], maxZoom: 11, animate });
+    } else if (pts && pts.length === 1) {
+      map.setView(pts[0], 11, { animate });
+    } else {
+      map.setView(initialCenter, initialZoom, { animate });
+    }
+  }
+
+  const resetView = () => {
+    const map = leafletMapRef.current;
+    const L = leafletModuleRef.current;
+    if (map && L) fitView(map, L);
+  };
+
+  // Follow center/zoom prop changes (e.g. "Focus on map" for a stop)
+  const firstPropSync = useRef(true);
+  useEffect(() => {
+    if (firstPropSync.current) {
+      firstPropSync.current = false;
+      return;
+    }
+    leafletMapRef.current?.flyTo(initialCenter, initialZoom, { duration: 0.8 });
+  }, [initialCenter[0], initialCenter[1], initialZoom]);
+
+  // Re-fit when the caller bumps fitKey (e.g. a "Reset view" button)
+  const firstFitSync = useRef(true);
+  useEffect(() => {
+    if (firstFitSync.current) {
+      firstFitSync.current = false;
+      return;
+    }
+    resetView();
+  }, [fitKey]);
 
   // Update Leaflet Tile Layer on Style Switch
   useEffect(() => {
@@ -248,6 +298,7 @@ export function Map({
         setHoveredMarkerId,
         isLoaded,
         leafletMap: leafletMapRef.current,
+        resetView,
       }}
     >
       <div
@@ -529,7 +580,7 @@ export interface MapControlsProps {
 }
 
 export function MapControls({ position = "top-right", className }: MapControlsProps) {
-  const { setZoom, setCenter, style, setStyle } = useMap();
+  const { setZoom, style, setStyle, resetView } = useMap();
 
   const positionClasses = {
     "top-right": "top-4 right-4",
@@ -539,11 +590,11 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
   };
 
   return (
-    <div className={cn("absolute z-30 flex flex-col gap-2", positionClasses[position], className)}>
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card/80 shadow-md backdrop-blur-md">
+    <div className={cn("absolute z-30 flex flex-col items-end gap-2", positionClasses[position], className)}>
+      <div className="flex w-9 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/95 text-slate-700 shadow-md backdrop-blur-md">
         <button
-          onClick={() => setZoom((z) => Math.min(z + 1, 14))}
-          className="p-2 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          onClick={() => setZoom((z) => Math.min(z + 1, 18))}
+          className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
           aria-label="Zoom in"
         >
           <Plus className="size-4" />
@@ -551,25 +602,22 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
         <div className="h-px bg-border" />
         <button
           onClick={() => setZoom((z) => Math.max(z - 1, 4))}
-          className="p-2 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
           aria-label="Zoom out"
         >
           <Minus className="size-4" />
         </button>
         <div className="h-px bg-border" />
         <button
-          onClick={() => {
-            setCenter([10.5, 78.5]);
-            setZoom(7);
-          }}
-          className="p-2 text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          onClick={resetView}
+          className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
           aria-label="Reset map view"
         >
           <RotateCcw className="size-3.5" />
         </button>
       </div>
 
-      <div className="flex overflow-hidden rounded-2xl border border-border bg-card/80 p-0.5 shadow-md backdrop-blur-md">
+      <div className="flex overflow-hidden rounded-xl border border-slate-200 bg-white/95 p-0.5 shadow-md backdrop-blur-md">
         {(["dark", "outdoors", "satellite"] as MapStyle[]).map((s) => (
           <button
             key={s}
@@ -577,8 +625,8 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
             className={cn(
               "rounded-xl px-2 py-1 text-[10px] font-semibold capitalize transition-all",
               style === s
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-sky-600 text-white shadow-sm"
+                : "text-slate-600 hover:text-slate-900",
             )}
           >
             {s}

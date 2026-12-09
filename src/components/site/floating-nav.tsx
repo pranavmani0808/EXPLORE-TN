@@ -51,6 +51,7 @@ import { DistrictsMegaModal } from "@/components/site/districts-mega-modal";
 import { cn } from "@/lib/utils";
 import { checkBackendHealth } from "@/lib/api";
 import { getCurrentAuthUser, isAdminUser, clearAuthSession, subscribeToAuthChanges, UserProfile } from "@/lib/auth-rbac";
+import { getExplorerGamificationStats } from "@/lib/explorer-gamification";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 
 function useTheme() {
@@ -284,15 +285,9 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   ];
 
   const handleLogOut = async () => {
-    try {
-      const { supabase } = await import("@/lib/supabase-client");
-      await supabase.auth.signOut().catch(() => null);
-    } catch {
-      // ignore
-    }
     clearAuthSession();
     setCurrentUser(null);
-    authGuardLogout();
+    await authGuardLogout();
     setSettingsMenuOpen(false);
     if (typeof window !== "undefined") {
       window.location.replace("/");
@@ -897,7 +892,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                             type="button"
                             onClick={() => {
                               setSettingsMenuOpen(false);
-                              openAuthModal("Create an account to save your personalized AI route plans and unlock trails.");
+                              openAuthModal("Create an account to save your personalized AI route plans and unlock trails.", "signUp");
                             }}
                             className="flex items-center gap-1.5 rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-sky-600 transition cursor-pointer shadow-md shadow-sky-500/20"
                           >
@@ -929,12 +924,15 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                               <User className="size-3.5 text-sky-600" />
                               <span>Explorer Passport & Bio</span>
                             </div>
-                            <span className="text-[9px] font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
-                              Level 4
-                            </span>
+                            {currentUser && (
+                              <span className="text-[9px] font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
+                                Level {getExplorerGamificationStats().level}
+                              </span>
+                            )}
                           </Link>
                           <Link
-                            to="/profile"
+                            to="/settings"
+                            search={{ tab: "achievements" }}
                             onClick={() => setSettingsMenuOpen(false)}
                             className="flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition"
                           >

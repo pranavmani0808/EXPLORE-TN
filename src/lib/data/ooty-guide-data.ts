@@ -510,7 +510,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "09:00 AM – 12:00 PM (March to June for peak bloom)",
     rating: 4.7,
     reviewsCount: 29000,
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "/images/photo-coming-soon.svg",
     highlights: ["20,000+ Unique Rose Varieties", "Nila Maadam Viewpoint Observatory", "South Asia's Largest Specialized Rosary"],
     verified: true
   },
@@ -531,7 +531,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "Morning 09:30 AM – 12:00 PM & 03:30 PM – 05:30 PM",
     rating: 4.6,
     reviewsCount: 52000,
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg/1280px-Ooty_Lake_in_Tamil_Nadu_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     highlights: ["Pedal & Motor Boating on 65-acre Lake", "Lakeside Cycling Path & Pony Rides", "Surrounding Eucalyptus & Willow Groves"],
     verified: true
   },
@@ -552,7 +552,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "09:30 AM – 01:00 PM (Requires entry via Eco-Tourism centre)",
     rating: 4.9,
     reviewsCount: 16500,
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Avalanche_lake_ooty_1.jpg/1280px-Avalanche_lake_ooty_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     highlights: ["Untouched Forest Ecosystem", "Trout Hatchery & Fly-Fishing Streams", "Rare Magnolia & Rhododendron Blooms"],
     verified: true
   },
@@ -573,7 +573,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "Sunrise 06:30 AM – 09:00 AM & 03:30 PM – 05:30 PM",
     rating: 4.9,
     reviewsCount: 14200,
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "https://upload.wikimedia.org/wikipedia/commons/8/8e/Emerald_Lake_Nilgiris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     highlights: ["Serene Deep Blue Water Mirror", "Picturesque Tea Estate Shoreline", "Quiet Birdwatching Habitat"],
     verified: true
   },
@@ -678,7 +678,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "09:00 AM – 01:00 PM & 03:30 PM – 05:30 PM",
     rating: 4.8,
     reviewsCount: 22000,
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    image: "https://upload.wikimedia.org/wikipedia/commons/6/6e/Kodanad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     highlights: ["220° Valley & Canyon Panoramas", "Moyar River & Bhavanisagar Dam View", "Rangaswamy Peak & Pillar Vista", "Rolling Kodanad Tea Estates"],
     verified: true
   },
@@ -699,7 +699,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "Morning 08:30 AM – 11:30 AM & Golden Sunset 04:00 PM – 05:30 PM",
     rating: 4.8,
     reviewsCount: 17800,
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Needle_Rock_View_Point_IMG_20250630_153910241.jpg/1280px-Needle_Rock_View_Point_IMG_20250630_153910241.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     highlights: ["Sharp Needle-Shaped Rock Peak", "1 km Scenic Ridge Trail", "360° Sunset Horizon over Forests", "Kerala Border & Nilambur Valley Panoramas"],
     verified: true
   },
@@ -720,7 +720,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "Morning 07:30 AM – 11:00 AM & 04:00 PM – 06:00 PM",
     rating: 4.7,
     reviewsCount: 19400,
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Ketti_74.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     highlights: ["2nd Largest Inhabited Valley in World", "Telescope House Viewing", "Terraced Vegetable Slopes"],
     verified: true
   },
@@ -741,7 +741,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "08:30 AM – 11:30 AM (Clear mountain visibility)",
     rating: 4.8,
     reviewsCount: 23500,
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b4/Ketti_74.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     highlights: ["Dolphin-Shaped Rock Cliff", "Unobstructed Catherine Falls View", "Deep Canyon Ravine Vista"],
     verified: true
   },

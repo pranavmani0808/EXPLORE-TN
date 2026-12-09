@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -13,7 +14,8 @@ import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/app-error-reporting";
 import { AuthGuardProvider } from "../lib/auth-guard-context";
 import { Toaster } from "sonner";
-import { CookieBanner } from "../components/site/cookie-banner";
+// Not named "cookie-banner": Safari content blockers block that path, which stops the whole app in dev.
+import { CookieBanner } from "../components/site/site-preferences-prompt";
 import { UxStateListeners } from "../components/site/ux-state-listeners";
 import { GsapGlobalProvider } from "../components/site/gsap-provider";
 import { RouteLoadingBar } from "../components/site/route-loading-bar";
@@ -29,7 +31,8 @@ function NotFoundComponent() {
         <h1 className="text-6xl font-black text-sky-600 tracking-tight">404</h1>
         <h2 className="text-xl font-extrabold text-slate-900">Destination Off the Map</h2>
         <p className="text-xs text-slate-500 leading-relaxed">
-          The trail or route page you're looking for doesn't exist or has been relocated in Tamil Nadu.
+          The trail or route page you're looking for doesn't exist or has been relocated in Tamil
+          Nadu.
         </p>
         <div className="pt-4">
           <Link
@@ -61,7 +64,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           Route Loading Interrupted
         </h1>
         <p className="text-xs text-slate-500 leading-relaxed">
-          We encountered a temporary hiccup loading this page. You can retry refreshing or return to the main map.
+          We encountered a temporary hiccup loading this page. You can retry refreshing or return to
+          the main map.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -96,7 +100,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, ai-content" },
+      {
+        name: "robots",
+        content:
+          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, ai-content",
+      },
       { property: "og:site_name", content: "ExploreTN" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://explore-tn-ochre.vercel.app/" },
@@ -106,7 +114,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85" },
+      {
+        property: "og:image",
+        content:
+          "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85",
+      },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -118,7 +130,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
-      { name: "twitter:image", content: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85" },
+      {
+        name: "twitter:image",
+        content:
+          "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85",
+      },
     ],
     links: [
       { rel: "canonical", href: "https://explore-tn-ochre.vercel.app/" },
@@ -150,8 +166,10 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
-        <Scripts />
+        <ClerkProvider>
+          {children}
+          <Scripts />
+        </ClerkProvider>
       </body>
     </html>
   );

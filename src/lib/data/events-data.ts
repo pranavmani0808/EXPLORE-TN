@@ -114,7 +114,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 25,
     availableSeats: 7,
     attendeesCount: 18,
-    coverImage: "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     galleryImages: [
       "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&auto=format&fit=crop&q=80",
@@ -190,7 +190,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     address: "Meenakshi Amman Temple, Masi Streets & Goripalayam Vaigai Bridge, Madurai 625001",
     isFree: true,
     priceDisplay: "Free Public Cultural Celebration",
-    coverImage: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chithirai_Car_Festival_%40_Madurai.jpg/1280px-Chithirai_Car_Festival_%40_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     galleryImages: [
       "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&auto=format&fit=crop&q=80",
@@ -265,7 +265,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 600,
     availableSeats: 140,
     attendeesCount: 460,
-    coverImage: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     galleryImages: [
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1000&auto=format&fit=crop&q=80"
@@ -304,7 +304,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 2500,
     availableSeats: 480,
     attendeesCount: 2020,
-    coverImage: "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     galleryImages: [
       "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1000&auto=format&fit=crop&q=80"
@@ -340,7 +340,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     address: "St. Xavier's Cathedral (Kottar) & coastal towns across Kanniyakumari District",
     isFree: true,
     priceDisplay: "Free Public Travel Experience",
-    coverImage: "https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     galleryImages: [
       "https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1512474932049-78ac69eedec9?w=1000&auto=format&fit=crop&q=80"
@@ -402,7 +402,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 150,
     availableSeats: 58,
     attendeesCount: 92,
-    coverImage: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     organizer: SAMPLE_ORGANIZERS.cleanMarinaGreen,
     isExploreTnVerified: true,
     tags: ["Beach Cleanup", "Eco Friendly", "Volunteer", "Marina Beach", "Free"],
@@ -437,7 +437,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 20,
     availableSeats: 6,
     attendeesCount: 14,
-    coverImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Kodaikanal_Main_Town_with_Mist_Covered.jpg/1280px-Kodaikanal_Main_Town_with_Mist_Covered.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     organizer: SAMPLE_ORGANIZERS.kodaiPhotographyGuild,
     isExploreTnVerified: true,
     tags: ["Photography", "Workshop", "Kodaikanal", "Landscape", "Mist Walk"],
@@ -473,7 +473,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 20,
     availableSeats: 5,
     attendeesCount: 15,
-    coverImage: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     organizer: SAMPLE_ORGANIZERS.tnTravelClub,
     isExploreTnVerified: true,
     groupTrip: {
@@ -543,7 +543,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     address: "Arunachaleswarar Temple & Girivalam Path, Tiruvannamalai 606601",
     isFree: true,
     priceDisplay: "Free Public Cultural Celebration",
-    coverImage: "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Thiruvannamalai_Maha_Karthigai_Deepam_%285200919082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     organizer: SAMPLE_ORGANIZERS.maduraiHeritageTrust,
     isExploreTnVerified: true,
     festival: {
@@ -605,7 +605,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 15,
     availableSeats: 4,
     attendeesCount: 11,
-    coverImage: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=1200&auto=format&fit=crop&q=80",
+    coverImage: "/images/photo-coming-soon.svg",
     organizer: SAMPLE_ORGANIZERS.maduraiHeritageTrust,
     isExploreTnVerified: true,
     tags: ["Food Tour", "Madurai", "Street Food", "Jigarthanda", "Kari Dosa", "Bun Parotta"],

@@ -10,6 +10,19 @@ export default defineConfig({
   nitro: {
     preset: "vercel",
     inlineDynamicImports: true,
+    // Deployment is configured here, not in vercel.json: the Nitro "vercel" preset
+    // writes .vercel/output (Build Output API), and these rules end up in its config.json.
+    routeRules: {
+      "/**": {
+        headers: {
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+          "Permissions-Policy": "camera=(), microphone=(), geolocation=(self), payment=()",
+        },
+      },
+    },
   },
   vite: {
     build: {

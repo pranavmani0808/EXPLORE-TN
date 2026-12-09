@@ -4,7 +4,7 @@ from backend.app.main import app
 from backend.app.core.chaos_engine import chaos_engine, DatabaseUnavailableException, GatewayTimeoutException
 from backend.app.core.redis_manager import redis_manager
 from backend.app.services.job_service import job_service
-from backend.app.core.security import decode_supabase_jwt, UserContext
+from backend.app.core.security import decode_clerk_jwt, UserContext
 from backend.app.core.rate_limiter import rate_limiter, RateLimitExceededException
 
 client = TestClient(app)

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Photo coming soon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <path d="M0 620 L260 400 L420 520 L640 300 L900 560 L1040 450 L1200 580 L1200 800 L0 800 Z" fill="#bae6fd"/>
+  <path d="M0 700 L300 560 L560 660 L820 520 L1200 690 L1200 800 L0 800 Z" fill="#7dd3fc" opacity="0.6"/>
+  <text x="600" y="210" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="600" fill="#0369a1">Photo coming soon</text>
+</svg>
