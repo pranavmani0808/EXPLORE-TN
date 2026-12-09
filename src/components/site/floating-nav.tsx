@@ -595,31 +595,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     <span className="relative z-10">{lang === "ta" ? "வரைபட உலா" : "Map Explorer"}</span>
                   </Link>
 
-                  {/* 3. Trails & Routes */}
-                  <Link
-                    to="/routes"
-                    className={cn(
-                      "relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 outline-none shrink-0 select-none",
-                      pathname === "/routes" ? "text-white font-bold" : "text-slate-600 hover:text-slate-900"
-                    )}
-                  >
-                    {pathname === "/routes" && (
-                      <motion.div
-                        layoutId="explore-tn-active-pill"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                          mass: 0.9,
-                        }}
-                        className="absolute inset-0 rounded-full bg-sky-500 shadow-sm"
-                      />
-                    )}
-                    <Route className={cn("size-3.5 relative z-10 shrink-0", pathname === "/routes" ? "text-white" : "text-sky-600")} />
-                    <span className="relative z-10">{lang === "ta" ? "பயணப் பாதைகள்" : "Trails & Routes"}</span>
-                  </Link>
-
-                  {/* 4. Travel Guides */}
+                  {/* 3. Travel Guides */}
                   <Link
                     to="/community"
                     className={cn(
@@ -715,10 +691,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             {lang === "ta" ? (
               <span>அடுத்த பயணம்</span>
             ) : (
-              // "Your" only on wide screens so the top bar doesn't overflow
-              <span>
-                Plan <span className="hidden 2xl:inline">Your </span>Next Route
-              </span>
+              <span>Plan Your Next Route</span>
             )}
           </Link>
 
@@ -1133,14 +1106,6 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             >
               <Map className="size-4 text-sky-600" />
               <span>{lang === "ta" ? "வரைபட உலா" : "Map Explorer"}</span>
-            </Link>
-            <Link
-              to="/routes"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300"
-            >
-              <Route className="size-4 text-sky-600" />
-              <span>{lang === "ta" ? "பயணப் பாதைகள்" : "Trails & Routes"}</span>
             </Link>
             <Link
               to="/community"
