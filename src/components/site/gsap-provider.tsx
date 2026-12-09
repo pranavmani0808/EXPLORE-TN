@@ -62,6 +62,17 @@ export function GsapGlobalProvider({ children }: { children: ReactNode }) {
             const heading = sec.querySelector("h2");
             if (heading) tl.from(heading, { opacity: 0, y: 24, duration: 0.5, ease: "power2.out" }, "-=0.55");
           });
+
+          // Focus mode: the section crossing the middle of the screen gets "is-focused";
+          // styles.css blurs the other home sections while one is focused.
+          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => {
+            ScrollTrigger.create({
+              trigger: sec,
+              start: "top 55%",
+              end: "bottom 45%",
+              toggleClass: { targets: sec, className: "is-focused" },
+            });
+          });
         }
 
         // Cards Batch Reveal

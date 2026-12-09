@@ -358,3 +358,13 @@
   border: none !important;
   box-shadow: none !important;
 }
+
+/* Home scroll focus: while one section is in focus, soften the ones above and below it. */
+.gsap-pop {
+  transition: filter 0.5s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.gsap-pop.is-focused) .gsap-pop:not(.is-focused) {
+    filter: blur(4px) opacity(0.45);
+  }
+}
