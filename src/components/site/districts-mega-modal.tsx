@@ -318,7 +318,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     });
 
     // Sorting
+    // Places with a real photo come first so the first screen never looks unfinished.
+    const noPhoto = (sp: any) => (!sp.image || sp.image.includes("photo-coming-soon") ? 1 : 0);
     result.sort((a, b) => {
+      if (noPhoto(a) !== noPhoto(b)) return noPhoto(a) - noPhoto(b);
       if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "district") return a.district.localeCompare(b.district);
       return a.name.localeCompare(b.name);

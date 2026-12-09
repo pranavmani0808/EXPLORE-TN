@@ -7,7 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Scrollable panels, modals and maps keep their own native wheel/touch scrolling.
 const NATIVE_SCROLL_SELECTOR =
-  "[data-lenis-prevent], [role=dialog], .overflow-y-auto, .overflow-auto, .overflow-y-scroll, .gm-style, .mapboxgl-map, .maplibregl-map, .leaflet-container";
+  "[data-lenis-prevent], [role=dialog], .overflow-y-auto, .overflow-auto, .overflow-y-scroll, .gm-style, .mapboxgl-map, .maplibregl-map";
+// Leaflet maps are left out: the ones that zoom on wheel stop the event themselves.
 
 let lenis: Lenis | null = null;
 

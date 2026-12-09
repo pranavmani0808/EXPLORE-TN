@@ -544,7 +544,7 @@ function ExploreByExperiencePage() {
       }));
     }
 
-    return places.filter((p) => {
+    const matches = places.filter((p) => {
       if (!p) return false;
       const cats = p.categories || [];
       const primaryCat = (p.category || "").toLowerCase();
@@ -601,6 +601,9 @@ function ExploreByExperiencePage() {
 
       return matchCategory;
     });
+    // Places with a real photo first (stable sort keeps the existing order otherwise).
+    const noPhoto = (p: any) => (!p.image || String(p.image).includes("photo-coming-soon") ? 1 : 0);
+    return matches.sort((a: any, b: any) => noPhoto(a) - noPhoto(b));
   }, [places, selectedCategory, selectedDistrict, debouncedSearch]);
 
   // Route through every place in the current category: nearest-next order, capped because

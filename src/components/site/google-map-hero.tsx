@@ -37,6 +37,8 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
         zoom: 7.5,
         zoomControl: true,
         attributionControl: false,
+        // Page preview: the mouse wheel scrolls the page; zoom with the +/- buttons or pinch.
+        scrollWheelZoom: false,
       });
 
       // Add High-Clarity Google Maps / OpenStreetMap Tile Layer
