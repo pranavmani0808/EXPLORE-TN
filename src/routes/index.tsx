@@ -414,13 +414,17 @@ function Index() {
       </section>
 
       {/* THINGS TO DO WHEREVER YOU'RE GOING */}
-      <ThingsToDoSection />
+      <div className="gsap-pop">
+        <ThingsToDoSection />
+      </div>
 
       {/* ATTRACTIONS YOU CAN'T MISS (Full-Screen Sticky 3D Cylinder Reel) */}
-      <AttractionsYouCantMissSection />
+      <div className="gsap-pop">
+        <AttractionsYouCantMissSection />
+      </div>
 
       {/* SECTION 2: EXPLORE BY INTEREST (Classic 6-Category Cards) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -464,7 +468,7 @@ function Index() {
       </section>
 
       {/* SECTION 3: FEATURED DESTINATIONS UNEVEN BENTO GRID */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -715,7 +719,7 @@ function Index() {
       </section>
 
       {/* SECTION 4: DISCOVER BY DISTRICT (Popz Design Spec) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex items-end justify-between">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Discover by District</h2>
@@ -767,7 +771,7 @@ function Index() {
       </section>
 
       {/* SECTION 5: SIGNATURE TRAVEL TRAILS (Expandable Card Experience) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 mb-2 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold border border-sky-200/60">
@@ -796,7 +800,7 @@ function Index() {
       </section>
 
       {/* SECTION 6: MAP PREVIEW (Popz Design Spec: Non-wheel-hijacking lightweight preview) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">Interactive Map Explorer</h2>
@@ -817,7 +821,7 @@ function Index() {
       </section>
 
       {/* SECTION 7: TRIP PLANNER SPOTLIGHT (Popz Design Spec) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="rounded-3xl border border-sky-100 bg-white p-8 md:p-12 shadow-xl flex flex-col lg:flex-row items-stretch justify-between gap-8">
           <div className="max-w-xl flex flex-col justify-between">
             <div>
@@ -886,7 +890,7 @@ function Index() {
       </section>
 
       {/* SECTION 8: TRAVEL GUIDANCE (Popz Design Spec) */}
-      <section className="gsap-section mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <section className="gsap-pop mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <PeakTravelGuide />
       </section>
 

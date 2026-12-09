@@ -53,6 +53,17 @@ export function GsapGlobalProvider({ children }: { children: ReactNode }) {
           });
         });
 
+        // Home page sections pop up as they scroll into view: the block rises and settles,
+        // then its heading and cards follow. Skipped for reduced motion.
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => {
+            const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 85%", once: true } });
+            tl.from(sec, { opacity: 0, y: 70, scale: 0.96, duration: 0.8, ease: "power3.out" });
+            const heading = sec.querySelector("h2");
+            if (heading) tl.from(heading, { opacity: 0, y: 24, duration: 0.5, ease: "power2.out" }, "-=0.55");
+          });
+        }
+
         // Cards Batch Reveal
         ScrollTrigger.batch(".gsap-card, .gsap-stagger-card", {
           onEnter: (batch) => {
