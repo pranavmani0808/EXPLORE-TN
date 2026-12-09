@@ -51,6 +51,7 @@ import { DistrictsMegaModal } from "@/components/site/districts-mega-modal";
 import { cn } from "@/lib/utils";
 import { checkBackendHealth } from "@/lib/api";
 import { getCurrentAuthUser, isAdminUser, clearAuthSession, subscribeToAuthChanges, UserProfile } from "@/lib/auth-rbac";
+import { getExplorerGamificationStats } from "@/lib/explorer-gamification";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 
 function useTheme() {
@@ -923,9 +924,11 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                               <User className="size-3.5 text-sky-600" />
                               <span>Explorer Passport & Bio</span>
                             </div>
-                            <span className="text-[9px] font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
-                              Level 4
-                            </span>
+                            {currentUser && (
+                              <span className="text-[9px] font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
+                                Level {getExplorerGamificationStats().level}
+                              </span>
+                            )}
                           </Link>
                           <Link
                             to="/settings"
