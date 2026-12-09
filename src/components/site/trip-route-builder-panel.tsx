@@ -555,17 +555,11 @@ export function TripRouteBuilderPanel({
           <Link
             to="/routes"
             data-testid="panel-plan-route-btn"
-            search={
-              stops.length >= 2
-                ? {
-                    origin: stops[0]?.id,
-                    destination: stops[stops.length - 1]?.id,
-                  }
-                : {
-                    origin: "geo-chennai",
-                    destination: stops[0]?.id,
-                  }
-            }
+            // Start from the user's home town (or ask for it on the map); every added place is visited.
+            search={{
+              destination: stops[stops.length - 1]?.id,
+              stops: stops.length > 1 ? stops.slice(0, -1).map((s) => s.id).join(",") : undefined,
+            }}
             className="flex-1 py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs text-center transition shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>Plan Route</span>
