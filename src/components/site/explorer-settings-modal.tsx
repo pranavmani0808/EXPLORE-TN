@@ -1524,7 +1524,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <div>
                     <h3 className="text-base font-bold text-slate-900">Social & External Accounts</h3>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Connect your Google or Apple accounts to enable 1-click login and cross-device sync.
+                      Connect your Apple account to enable 1-click login and cross-device sync.
                     </p>
                   </div>
 
@@ -1534,6 +1534,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       const isGoogleConnected = Boolean(
                         clerkUser?.externalAccounts.some((a) => a.provider === "google")
                       );
+                      // Google sign-in is turned off in Clerk, so only show an account that's already linked.
+                      if (!isGoogleConnected) return null;
 
                       return (
                         <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center">
