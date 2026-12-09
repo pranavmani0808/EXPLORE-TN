@@ -18,7 +18,9 @@ import {
   Building2,
   ChevronDown,
   RotateCcw,
-  Check
+  Check,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -38,11 +40,33 @@ interface DistrictsMegaModalProps {
   lang?: "en" | "ta";
 }
 
-type CategoryFilter = "all" | "trending" | "october" | "hills" | "temples" | "beaches" | "shopping" | "ghats" | "heritage";
+type CategoryFilter =
+  | "all"
+  | "trending"
+  | "october"
+  | "hills"
+  | "temples"
+  | "beaches"
+  | "shopping"
+  | "ghats"
+  | "heritage";
 type ViewMode = "spots" | "regional";
 type SortOption = "rating" | "name" | "district";
 
-const DEFAULT_FALLBACK_IMAGE = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80";
+// Category rows for the spots list, in display order; anything unmatched goes to "More places".
+const SPOT_ROWS: { title: string; cats: string[] }[] = [
+  { title: "Temples", cats: ["temples"] },
+  { title: "Hills & Mountains", cats: ["hills", "mountains", "trekking"] },
+  { title: "Waterfalls, Rivers & Dams", cats: ["waterfalls", "rivers", "dams"] },
+  { title: "Beaches & Coast", cats: ["beaches", "coastal"] },
+  { title: "Heritage & Museums", cats: ["heritage", "museums"] },
+  { title: "Wildlife & Nature", cats: ["wildlife", "nature"] },
+  { title: "Adventure & Off-road", cats: ["adventure", "offroad"] },
+  { title: "Shopping & Food", cats: ["shopping", "thrift-streets", "food", "food-spots"] },
+];
+
+const DEFAULT_FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80";
 
 export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMegaModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
@@ -101,10 +125,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
 
       if (e.key === "Tab" && modalRef.current) {
         const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         const visibleFocusable = Array.from(focusableElements).filter(
-          (el) => !el.hasAttribute("disabled") && el.offsetParent !== null
+          (el) => !el.hasAttribute("disabled") && el.offsetParent !== null,
         );
 
         if (visibleFocusable.length === 0) return;
@@ -130,7 +154,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     return () => {
       clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
-      if (previouslyFocusedElementRef.current && typeof previouslyFocusedElementRef.current.focus === "function") {
+      if (
+        previouslyFocusedElementRef.current &&
+        typeof previouslyFocusedElementRef.current.focus === "function"
+      ) {
         previouslyFocusedElementRef.current.focus();
       }
     };
@@ -143,7 +170,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
       if (!cards || cards.length === 0) return;
       gsap.set(cards, { opacity: 1, y: 0, scale: 1 });
     },
-    { scope: modalRef, dependencies: [isOpen, activeCategory, searchQuery, selectedDistrict, sortBy, viewMode] }
+    {
+      scope: modalRef,
+      dependencies: [isOpen, activeCategory, searchQuery, selectedDistrict, sortBy, viewMode],
+    },
   );
 
   // Strictly deduplicated list of all spots across Tamil Nadu
@@ -196,7 +226,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
       if (!matchesSearch) return false;
 
       // District filter
-      if (selectedDistrict !== "all" && s.district.toLowerCase() !== selectedDistrict.toLowerCase()) {
+      if (
+        selectedDistrict !== "all" &&
+        s.district.toLowerCase() !== selectedDistrict.toLowerCase()
+      ) {
         return false;
       }
 
@@ -229,19 +262,37 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
       }
 
       if (activeCategory === "hills") {
-        return s.primaryCategory.includes("hill") || s.primaryCategory.includes("mountain") || s.tags.includes("peak") || s.slug.includes("ooty") || s.slug.includes("kodai");
+        return (
+          s.primaryCategory.includes("hill") ||
+          s.primaryCategory.includes("mountain") ||
+          s.tags.includes("peak") ||
+          s.slug.includes("ooty") ||
+          s.slug.includes("kodai")
+        );
       }
 
       if (activeCategory === "temples") {
-        return s.primaryCategory.includes("temple") || s.primaryCategory.includes("heritage") || s.tags.includes("temple");
+        return (
+          s.primaryCategory.includes("temple") ||
+          s.primaryCategory.includes("heritage") ||
+          s.tags.includes("temple")
+        );
       }
 
       if (activeCategory === "beaches") {
-        return s.primaryCategory.includes("beach") || s.primaryCategory.includes("coastal") || s.tags.includes("beach");
+        return (
+          s.primaryCategory.includes("beach") ||
+          s.primaryCategory.includes("coastal") ||
+          s.tags.includes("beach")
+        );
       }
 
       if (activeCategory === "shopping") {
-        return s.primaryCategory.includes("shopping") || s.tags.includes("shopping") || s.tags.includes("street-shopping");
+        return (
+          s.primaryCategory.includes("shopping") ||
+          s.tags.includes("shopping") ||
+          s.tags.includes("street-shopping")
+        );
       }
 
       if (activeCategory === "ghats") {
@@ -255,7 +306,11 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
       }
 
       if (activeCategory === "heritage") {
-        return s.primaryCategory.includes("heritage") || s.slug.includes("fort") || s.slug.includes("palace");
+        return (
+          s.primaryCategory.includes("heritage") ||
+          s.slug.includes("fort") ||
+          s.slug.includes("palace")
+        );
       }
 
       return true;
@@ -285,11 +340,44 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     if (!sentinel) return;
     const io = new IntersectionObserver(
       ([entry]) => entry.isIntersecting && setVisibleCount((n) => n + PAGE_SIZE),
-      { root: scrollBoxRef.current, rootMargin: "300px" }
+      { root: scrollBoxRef.current, rootMargin: "300px" },
     );
     io.observe(sentinel);
     return () => io.disconnect();
   }, [filteredSpots, visibleCount, isOpen, viewMode]);
+
+  // Group the filtered spots into category rows (each row scrolls left to right).
+  const spotRows = useMemo(() => {
+    const known = new Set(SPOT_ROWS.flatMap((r) => r.cats));
+    const rows = SPOT_ROWS.map((r) => ({
+      title: r.title,
+      spots: filteredSpots.filter((sp) => r.cats.includes(sp.primaryCategory)),
+    }));
+    rows.push({
+      title: "More places",
+      spots: filteredSpots.filter((sp) => !known.has(sp.primaryCategory)),
+    });
+    return rows.filter((r) => r.spots.length > 0);
+  }, [filteredSpots]);
+  const showRows = spotRows.length >= 2;
+
+  // The row crossing the middle of the list stays sharp; the others blur.
+  const [focusedRow, setFocusedRow] = useState<string | null>(null);
+  useEffect(() => {
+    const box = scrollBoxRef.current;
+    if (!showRows || !box) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((e) => e.isIntersecting);
+        if (hit) setFocusedRow((hit.target as HTMLElement).dataset.row || null);
+      },
+      { root: box, rootMargin: "-45% 0px -45% 0px" },
+    );
+    box.querySelectorAll("[data-row]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [spotRows, showRows, isOpen, viewMode]);
+  const reduceMotion =
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!isOpen) return null;
 
@@ -316,7 +404,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
               </span>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 id="districts-modal-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                  <h2
+                    id="districts-modal-title"
+                    className="font-display text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight"
+                  >
                     {lang === "ta" ? "தமிழ்நாடு சுற்றுலா இடங்கள்" : "Explore Places & Famous Spots"}
                   </h2>
                   <span className="rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-[11px] font-mono font-bold text-sky-700">
@@ -334,7 +425,11 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
             {/* Action Bar & Controls */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               {/* Mode Switcher */}
-              <div className="flex items-center gap-1 bg-slate-100 border border-slate-200 p-1 rounded-xl" role="group" aria-label="View mode">
+              <div
+                className="flex items-center gap-1 bg-slate-100 border border-slate-200 p-1 rounded-xl"
+                role="group"
+                aria-label="View mode"
+              >
                 <button
                   type="button"
                   aria-pressed={viewMode === "spots"}
@@ -343,7 +438,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                     "px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                     viewMode === "spots"
                       ? "bg-sky-600 text-white font-black shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-slate-600 hover:text-slate-900",
                   )}
                 >
                   <Compass className="size-3.5" aria-hidden="true" />
@@ -357,7 +452,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                     "px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                     viewMode === "regional"
                       ? "bg-sky-600 text-white font-black shadow-sm"
-                      : "text-slate-600 hover:text-slate-900"
+                      : "text-slate-600 hover:text-slate-900",
                   )}
                 >
                   <Compass className="size-3.5" aria-hidden="true" />
@@ -371,13 +466,18 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   <label htmlFor="spot-search-input" className="sr-only">
                     {lang === "ta" ? "இடங்களைத் தேடுக" : "Search spots"}
                   </label>
-                  <Search className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+                  <Search
+                    className="absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-400"
+                    aria-hidden="true"
+                  />
                   <input
                     ref={searchInputRef}
                     id="spot-search-input"
                     type="search"
                     aria-label={lang === "ta" ? "இடங்களைத் தேடுக" : "Search spots"}
-                    placeholder={lang === "ta" ? "இடங்களைத் தேடுக..." : "Search spot, district, tags..."}
+                    placeholder={
+                      lang === "ta" ? "இடங்களைத் தேடுக..." : "Search spot, district, tags..."
+                    }
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full rounded-full border border-slate-200 bg-slate-50 pl-9 pr-7 py-1.5 min-h-[36px] text-xs text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:bg-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-sky-500 transition shadow-inner"
@@ -407,14 +507,24 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                     onClick={() => setShowAdvanced((prev) => !prev)}
                     className={cn(
                       "relative grid size-9 sm:size-10 min-w-[36px] min-h-[36px] place-items-center rounded-xl border transition cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
-                      showAdvanced || selectedDistrict !== "all" || sortBy !== "rating" || minRating > 0 || activeCategory !== "all"
+                      showAdvanced ||
+                        selectedDistrict !== "all" ||
+                        sortBy !== "rating" ||
+                        minRating > 0 ||
+                        activeCategory !== "all"
                         ? "bg-sky-50 text-sky-700 border-sky-300 shadow-sm"
-                        : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                        : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50",
                     )}
                   >
                     <Filter className="size-4 text-sky-600" aria-hidden="true" />
-                    {(selectedDistrict !== "all" || sortBy !== "rating" || minRating > 0 || activeCategory !== "all") && (
-                      <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-sky-500 ring-2 ring-white" aria-hidden="true" />
+                    {(selectedDistrict !== "all" ||
+                      sortBy !== "rating" ||
+                      minRating > 0 ||
+                      activeCategory !== "all") && (
+                      <span
+                        className="absolute top-1.5 right-1.5 size-2 rounded-full bg-sky-500 ring-2 ring-white"
+                        aria-hidden="true"
+                      />
                     )}
                   </button>
 
@@ -476,7 +586,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                   onClick={() => setActiveCategory(cat.key as CategoryFilter)}
                                   className={cn(
                                     "w-full flex items-center gap-3 py-2 px-2.5 rounded-xl text-left transition cursor-pointer group",
-                                    isSelected ? "bg-sky-50/80" : "hover:bg-slate-50"
+                                    isSelected ? "bg-sky-50/80" : "hover:bg-slate-50",
                                   )}
                                 >
                                   <div
@@ -484,12 +594,17 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                       "size-5 rounded-full flex items-center justify-center border transition-all shrink-0",
                                       isSelected
                                         ? "bg-sky-500 border-sky-500 text-white shadow-sm"
-                                        : "border-slate-300 group-hover:border-sky-400 bg-white"
+                                        : "border-slate-300 group-hover:border-sky-400 bg-white",
                                     )}
                                   >
                                     {isSelected && <Check className="size-3.5 stroke-[3]" />}
                                   </div>
-                                  <span className={cn("text-xs font-semibold", isSelected ? "text-sky-900 font-bold" : "text-slate-700")}>
+                                  <span
+                                    className={cn(
+                                      "text-xs font-semibold",
+                                      isSelected ? "text-sky-900 font-bold" : "text-slate-700",
+                                    )}
+                                  >
                                     {cat.label}
                                   </span>
                                 </button>
@@ -499,7 +614,10 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                         </div>
 
                         {/* Custom White & Light-Blue District Dropdown */}
-                        <div className="py-4 border-b border-slate-100 relative" ref={districtDropdownRef}>
+                        <div
+                          className="py-4 border-b border-slate-100 relative"
+                          ref={districtDropdownRef}
+                        >
                           <div className="flex items-center justify-between mb-2">
                             <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                               {lang === "ta" ? "மாவட்டம்" : "District"}
@@ -523,13 +641,20 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                               "w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-bold transition text-left cursor-pointer shadow-sm",
                               selectedDistrict !== "all"
                                 ? "bg-sky-50 border-sky-300 text-sky-900"
-                                : "bg-white border-slate-200 hover:border-sky-300 text-slate-800"
+                                : "bg-white border-slate-200 hover:border-sky-300 text-slate-800",
                             )}
                           >
                             <span className="truncate">
-                              {selectedDistrict === "all" ? "📍 All 38 Districts" : `📍 ${selectedDistrict} District`}
+                              {selectedDistrict === "all"
+                                ? "📍 All 38 Districts"
+                                : `📍 ${selectedDistrict} District`}
                             </span>
-                            <ChevronDown className={cn("size-4 text-sky-600 shrink-0 transition-transform duration-200", isDistrictDropdownOpen && "rotate-180")} />
+                            <ChevronDown
+                              className={cn(
+                                "size-4 text-sky-600 shrink-0 transition-transform duration-200",
+                                isDistrictDropdownOpen && "rotate-180",
+                              )}
+                            />
                           </button>
 
                           {/* Custom Styled Dropdown List with white & light blue theme */}
@@ -545,14 +670,17 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                   "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-left transition cursor-pointer",
                                   selectedDistrict === "all"
                                     ? "bg-sky-500 text-white font-bold shadow-sm"
-                                    : "text-slate-700 hover:bg-sky-50 hover:text-sky-900"
+                                    : "text-slate-700 hover:bg-sky-50 hover:text-sky-900",
                                 )}
                               >
                                 <span>📍 All 38 Districts</span>
-                                {selectedDistrict === "all" && <Check className="size-3.5 stroke-[3]" />}
+                                {selectedDistrict === "all" && (
+                                  <Check className="size-3.5 stroke-[3]" />
+                                )}
                               </button>
                               {availableDistricts.map((d) => {
-                                const isDistSelected = selectedDistrict.toLowerCase() === d.toLowerCase();
+                                const isDistSelected =
+                                  selectedDistrict.toLowerCase() === d.toLowerCase();
                                 return (
                                   <button
                                     key={d}
@@ -565,7 +693,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                       "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-left transition cursor-pointer",
                                       isDistSelected
                                         ? "bg-sky-500 text-white font-bold shadow-sm"
-                                        : "text-slate-700 hover:bg-sky-50 hover:text-sky-900"
+                                        : "text-slate-700 hover:bg-sky-50 hover:text-sky-900",
                                     )}
                                   >
                                     <span>{d} District</span>
@@ -630,15 +758,51 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
               className="mx-auto mt-3 flex max-w-[1500px] items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none"
             >
               {[
-                { key: "all", label: lang === "ta" ? "அனைத்து இடங்கள்" : "All Famous Spots", icon: Compass },
-                { key: "trending", label: lang === "ta" ? "🔥 பிரபலமானவை" : "🔥 Trending Spots", icon: Sparkles },
-                { key: "october", label: lang === "ta" ? "📅 அக்டோபர் உலா" : "📅 Best for October", icon: Sparkles },
-                { key: "hills", label: lang === "ta" ? "மலைவாசல் ⛰️" : "Hill Stations ⛰️", icon: Mountain },
-                { key: "temples", label: lang === "ta" ? "கோவில்கள் 🛕" : "Heritage Temples 🛕", icon: Landmark },
-                { key: "beaches", label: lang === "ta" ? "கடற்கரைகள் 🏖️" : "Beaches & Coast 🏖️", icon: Waves },
-                { key: "shopping", label: lang === "ta" ? "வாங்குமிடம் 🛍️" : "Shopping & Bazaars 🛍️", icon: Sparkles },
-                { key: "ghats", label: lang === "ta" ? "மேற்குத் தொடர்ச்சி 🌲" : "Western Ghats 🌲", icon: Trees },
-                { key: "heritage", label: lang === "ta" ? "பாரம்பரியம் 🏰" : "Palaces & Forts 🏰", icon: Sparkles },
+                {
+                  key: "all",
+                  label: lang === "ta" ? "அனைத்து இடங்கள்" : "All Famous Spots",
+                  icon: Compass,
+                },
+                {
+                  key: "trending",
+                  label: lang === "ta" ? "🔥 பிரபலமானவை" : "🔥 Trending Spots",
+                  icon: Sparkles,
+                },
+                {
+                  key: "october",
+                  label: lang === "ta" ? "📅 அக்டோபர் உலா" : "📅 Best for October",
+                  icon: Sparkles,
+                },
+                {
+                  key: "hills",
+                  label: lang === "ta" ? "மலைவாசல் ⛰️" : "Hill Stations ⛰️",
+                  icon: Mountain,
+                },
+                {
+                  key: "temples",
+                  label: lang === "ta" ? "கோவில்கள் 🛕" : "Heritage Temples 🛕",
+                  icon: Landmark,
+                },
+                {
+                  key: "beaches",
+                  label: lang === "ta" ? "கடற்கரைகள் 🏖️" : "Beaches & Coast 🏖️",
+                  icon: Waves,
+                },
+                {
+                  key: "shopping",
+                  label: lang === "ta" ? "வாங்குமிடம் 🛍️" : "Shopping & Bazaars 🛍️",
+                  icon: Sparkles,
+                },
+                {
+                  key: "ghats",
+                  label: lang === "ta" ? "மேற்குத் தொடர்ச்சி 🌲" : "Western Ghats 🌲",
+                  icon: Trees,
+                },
+                {
+                  key: "heritage",
+                  label: lang === "ta" ? "பாரம்பரியம் 🏰" : "Palaces & Forts 🏰",
+                  icon: Sparkles,
+                },
               ].map((cat) => {
                 const Icon = cat.icon;
                 const isActive = activeCategory === cat.key;
@@ -652,10 +816,13 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                       "flex items-center gap-1.5 rounded-lg px-3 py-1.5 min-h-[36px] text-xs font-bold shrink-0 transition border cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                       isActive
                         ? "bg-sky-600 text-white border-sky-600 font-extrabold shadow-sm"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300 hover:bg-white hover:text-slate-900"
+                        : "bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300 hover:bg-white hover:text-slate-900",
                     )}
                   >
-                    <Icon className={cn("size-3.5", isActive ? "text-white" : "text-sky-600")} aria-hidden="true" />
+                    <Icon
+                      className={cn("size-3.5", isActive ? "text-white" : "text-sky-600")}
+                      aria-hidden="true"
+                    />
                     <span>{cat.label}</span>
                   </button>
                 );
@@ -682,7 +849,8 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
               <Search className="size-10 text-slate-300 mb-3" />
               <h3 className="text-base font-bold text-slate-800 mb-1">No matching spots found</h3>
               <p className="text-xs text-slate-500 max-w-sm">
-                We couldn't find any spot matching your criteria. Try adjusting your district or search keywords.
+                We couldn't find any spot matching your criteria. Try adjusting your district or
+                search keywords.
               </p>
               <button
                 onClick={() => {
@@ -697,28 +865,54 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
             </div>
           ) : (
             /* Compact Modern Spot Grid View */
-            <div ref={scrollBoxRef} className="districts-scroll-container h-full overflow-y-auto pr-2">
-              <div className="mx-auto max-w-[1500px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-6">
-                {filteredSpots.slice(0, visibleCount).map((spot, i) => (
-                  <motion.div
-                    key={spot.id}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: "easeOut", delay: (i % PAGE_SIZE) * 0.04 }}
-                    className="flex"
-                  >
-                    <SpotGridCard spot={spot} onClose={onClose} />
-                  </motion.div>
-                ))}
-              </div>
-              {visibleCount < filteredSpots.length ? (
-                <div ref={loadMoreRef} className="pb-10 text-center text-xs font-semibold text-slate-400">
-                  Showing {visibleCount} of {filteredSpots.length} · scroll for more
+            <div
+              ref={scrollBoxRef}
+              className="districts-scroll-container h-full overflow-y-auto pr-2"
+            >
+              {showRows ? (
+                <div className="mx-auto max-w-[1500px] space-y-8 pb-[40vh] pt-2">
+                  {spotRows.map((row) => (
+                    <SpotRow
+                      key={row.title}
+                      title={row.title}
+                      spots={row.spots}
+                      onClose={onClose}
+                      blurred={!reduceMotion && focusedRow !== null && focusedRow !== row.title}
+                    />
+                  ))}
                 </div>
               ) : (
-                <div className="pb-10 text-center text-xs font-semibold text-slate-400">
-                  All {filteredSpots.length} spots shown
-                </div>
+                <>
+                  <div className="mx-auto max-w-[1500px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-6">
+                    {filteredSpots.slice(0, visibleCount).map((spot, i) => (
+                      <motion.div
+                        key={spot.id}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.35,
+                          ease: "easeOut",
+                          delay: (i % PAGE_SIZE) * 0.04,
+                        }}
+                        className="flex"
+                      >
+                        <SpotGridCard spot={spot} onClose={onClose} />
+                      </motion.div>
+                    ))}
+                  </div>
+                  {visibleCount < filteredSpots.length ? (
+                    <div
+                      ref={loadMoreRef}
+                      className="pb-10 text-center text-xs font-semibold text-slate-400"
+                    >
+                      Showing {visibleCount} of {filteredSpots.length} · scroll for more
+                    </div>
+                  ) : (
+                    <div className="pb-10 text-center text-xs font-semibold text-slate-400">
+                      All {filteredSpots.length} spots shown
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -742,6 +936,70 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
   );
 }
 
+// One category row: title + count, cards scroll sideways, arrow buttons for mouse users.
+function SpotRow({
+  title,
+  spots,
+  onClose,
+  blurred,
+}: {
+  title: string;
+  spots: any[];
+  onClose: () => void;
+  blurred: boolean;
+}) {
+  const stripRef = useRef<HTMLDivElement>(null);
+  const scrollBy = (dir: number) =>
+    stripRef.current?.scrollBy({
+      left: dir * stripRef.current.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+
+  return (
+    <section
+      data-row={title}
+      aria-label={title}
+      className="transition-[filter] duration-500 ease-out"
+      style={{ filter: blurred ? "blur(4px) opacity(0.45)" : "none" }}
+    >
+      <div className="mb-3 flex items-center justify-between px-1">
+        <h3 className="font-display text-lg font-extrabold text-slate-900">
+          {title}{" "}
+          <span className="ml-1 text-xs font-mono font-bold text-sky-600">{spots.length}</span>
+        </h3>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => scrollBy(-1)}
+            aria-label={`Scroll ${title} left`}
+            className="grid size-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-600"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollBy(1)}
+            aria-label={`Scroll ${title} right`}
+            className="grid size-8 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-600"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
+      </div>
+      <div
+        ref={stripRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]"
+      >
+        {spots.map((spot) => (
+          <div key={spot.id} className="flex w-[280px] shrink-0 snap-start sm:w-[300px]">
+            <SpotGridCard spot={spot} onClose={onClose} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // Single Compact Spot Card with Fallback Image Handler
 function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
   const [imgSrc, setImgSrc] = useState<string>(spot.image || DEFAULT_FALLBACK_IMAGE);
@@ -762,7 +1020,10 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
           className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-80" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-80"
+          aria-hidden="true"
+        />
 
         {/* Category Badge */}
         <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 backdrop-blur-md border border-slate-200 px-2 py-0.5 text-[10px] font-extrabold text-sky-700 uppercase tracking-wider shadow-sm">
@@ -791,14 +1052,18 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
             </span>
             <span className="rounded-md bg-sky-50 border border-sky-100 px-2 py-0.5 font-bold text-sky-700 flex items-center gap-0.5">
               <Star className="size-3 fill-amber-400 text-amber-500" aria-hidden="true" />
-              <span className="sr-only">Rating: </span>{spot.rating}
+              <span className="sr-only">Rating: </span>
+              {spot.rating}
             </span>
           </div>
         </div>
 
         <div className="mt-3.5 flex items-center justify-between text-xs font-bold text-sky-600 pt-2.5 border-t border-slate-100 group-hover:text-sky-700">
           <span>Plan Route to Spot</span>
-          <ArrowRight className="size-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+          <ArrowRight
+            className="size-3.5 group-hover:translate-x-1 transition-transform"
+            aria-hidden="true"
+          />
         </div>
       </div>
     </Link>
