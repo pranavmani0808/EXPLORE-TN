@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     TTDC_BASE_URL: str = "https://api.ttdc.tn.gov.in/v1"
 
     # Mapbox / Geocoding & Places Autocomplete API Configuration
-    MAPBOX_API_KEY: str = "pk.eyJ1IjoicHJhbmF2dG4iLCJhIjoiY2x5eG56eDdtMDJxeTJrcjB4Nm1leWp2OSJ9"
+    MAPBOX_API_KEY: str = ""  # set in the backend environment, never in code
     GEOCODING_BASE_URL: str = "https://api.mapbox.com/geocoding/v5/mapbox.places"
 
     # Routing Engine Configuration
