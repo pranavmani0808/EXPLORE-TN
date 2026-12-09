@@ -8,7 +8,6 @@ import {
   Car,
   Bike,
   Bus,
-  Footprints,
   Check,
   ChevronRight,
   ChevronLeft,
@@ -301,102 +300,67 @@ export function ExplorerOnboardingModal({
 
         {/* Scrollable Step Content Body */}
         <div className="p-5 sm:p-7 overflow-y-auto flex-1 space-y-6">
-          {/* STEP 1: PERSONAL PROFILE IDENTITY */}
+          {/* STEP 1: HOME TOWN & HOW YOU TRAVEL (name, phone etc. live in Settings, all optional) */}
           {step === 1 && (
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.2 }}
-              className="space-y-4"
+              className="space-y-5"
             >
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <User className="size-4 text-sky-600" />
-                  <span>Step 1: Your Explorer Identity</span>
+                  <span>Step 1: Your Home Town & How You Travel</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Tell us who you are so the route planner can personalize your travel itineraries.
+                  We plan routes from your home town using the way you like to travel.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-                  <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Pranav Mani"
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Explorer Username</label>
-                  <input
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="e.g. ghat_explorer_99"
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Email Address</label>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="e.g. yourname@gmail.com"
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="e.g. +91 98765 43210"
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Home Location / Base City</label>
-                  <input
-                    type="text"
-                    value={homeLocation}
-                    onChange={(e) => setHomeLocation(e.target.value)}
-                    placeholder="e.g. Chennai, Coimbatore, Madurai..."
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Emergency Contact Number</label>
-                  <input
-                    type="tel"
-                    value={emergencyContact}
-                    onChange={(e) => setEmergencyContact(e.target.value)}
-                    placeholder="e.g. +91 98765 00000"
-                    className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
-                  />
-                </div>
-              </div>
-
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Explorer Bio & Travel Vision</label>
-                <textarea
-                  rows={2}
-                  value={bio}
-                  onChange={(e) => setBio(e.target.value)}
-                  placeholder="Share a short line about your favorite travel style in Tamil Nadu..."
-                  className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white resize-none"
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Home Town</label>
+                <input
+                  type="text"
+                  value={homeLocation}
+                  onChange={(e) => setHomeLocation(e.target.value)}
+                  placeholder="e.g. Chennai, Coimbatore, Madurai..."
+                  className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
                 />
               </div>
+
+              {/* Preferred Transport Mode */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">
+                  How do you usually travel? (pick one or more)
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  {[
+                    { mode: "Car", icon: Car, label: "Car / SUV" },
+                    { mode: "Bike", icon: Bike, label: "Motorbike" },
+                    { mode: "Public transport", icon: Bus, label: "Bus / Train" },
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    const selected = transportMode.includes(t.mode);
+                    return (
+                      <button
+                        key={t.mode}
+                        type="button"
+                        onClick={() => toggleTransport(t.mode)}
+                        className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-bold transition ${
+                          selected
+                            ? "bg-sky-100 border-sky-500 text-sky-700"
+                            : "bg-slate-50 border-slate-200 text-slate-600 hover:border-sky-300 hover:bg-white"
+                        }`}
+                      >
+                        <Icon className="size-4" />
+                        <span>{t.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
             </motion.div>
           )}
 
@@ -411,7 +375,7 @@ export function ExplorerOnboardingModal({
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <Compass className="size-4 text-sky-600" />
-                  <span>Step 2: Travel Style & Preferred Transport</span>
+                  <span>Step 2: Travel Style & Pace</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
                   How do you like to explore Tamil Nadu's ghat roads, heritage sites, and trails?
@@ -441,39 +405,6 @@ export function ExplorerOnboardingModal({
                       <span className="text-[10px] text-slate-500 leading-relaxed">{item.desc}</span>
                     </button>
                   ))}
-                </div>
-              </div>
-
-              {/* Preferred Transport Mode */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">
-                  Preferred Transport Modes (Select all that apply)
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {[
-                    { mode: "Car", icon: Car, label: "Car / SUV" },
-                    { mode: "Bike", icon: Bike, label: "Motorbike" },
-                    { mode: "Public transport", icon: Bus, label: "Bus / Train" },
-                    { mode: "Walking", icon: Footprints, label: "Trekking" },
-                  ].map((t) => {
-                    const Icon = t.icon;
-                    const selected = transportMode.includes(t.mode);
-                    return (
-                      <button
-                        key={t.mode}
-                        type="button"
-                        onClick={() => toggleTransport(t.mode)}
-                        className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-bold transition ${
-                          selected
-                            ? "bg-sky-100 border-sky-500 text-sky-700"
-                            : "bg-slate-50 border-slate-200 text-slate-600 hover:border-sky-300 hover:bg-white"
-                        }`}
-                      >
-                        <Icon className="size-4" />
-                        <span>{t.label}</span>
-                      </button>
-                    );
-                  })}
                 </div>
               </div>
 
