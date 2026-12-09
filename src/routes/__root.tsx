@@ -17,6 +17,7 @@ import { Toaster } from "sonner";
 // Not named "cookie-banner": Safari content blockers block that path, which stops the whole app in dev.
 import { CookieBanner } from "../components/site/site-preferences-prompt";
 import { UxStateListeners } from "../components/site/ux-state-listeners";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { GsapGlobalProvider } from "../components/site/gsap-provider";
 import { RouteLoadingBar } from "../components/site/route-loading-bar";
 import { SeoStructuredData } from "../components/site/seo-structured-data";
@@ -183,6 +184,7 @@ function RootComponent() {
       <SeoStructuredData />
       <AuthGuardProvider>
         <GsapGlobalProvider>
+          <SmoothScroll />
           <RouteLoadingBar />
           <UxStateListeners />
           <Toaster position="top-right" theme="dark" richColors />
