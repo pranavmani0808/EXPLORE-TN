@@ -237,6 +237,8 @@ export function DedicatedMapModal({
     geoMarkersRef.current = {};
 
     districts.forEach((dist) => {
+      // Skip entries without coordinates; Leaflet throws on them and takes the whole map down.
+      if (!Number.isFinite(dist.latitude) || !Number.isFinite(dist.longitude)) return;
       const isSelected = selectedGeoNode?.id === dist.id;
       const icon = L.divIcon({
         className: `custom-geo-pin-${dist.id}`,
@@ -285,6 +287,7 @@ export function DedicatedMapModal({
     markersRef.current = {};
 
     filteredPlaces.forEach((place) => {
+      if (!Number.isFinite(place.latitude) || !Number.isFinite(place.longitude)) return;
       const isSelected = selectedPlace?.id === place.id;
 
       const customIcon = L.divIcon({
