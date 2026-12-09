@@ -603,6 +603,35 @@ function ExploreByExperiencePage() {
     });
   }, [places, selectedCategory, selectedDistrict, debouncedSearch]);
 
+  // Route through every place in the current category: nearest-next order, capped because
+  // routing providers accept a limited number of waypoints.
+  const MAX_CATEGORY_ROUTE_STOPS = 25;
+  const categoryRouteSearch = useMemo(() => {
+    const pts = categoryFilteredPlaces
+      .filter((p: any) => Number.isFinite(p.latitude) && Number.isFinite(p.longitude))
+      .map((p: any) => ({
+        id: CANONICAL_PLACES.find((cp) => cp.id === p.id || cp.slug === p.slug)?.id || p.id || p.slug,
+        lat: p.latitude as number,
+        lng: p.longitude as number,
+      }));
+    if (pts.length === 0) return null;
+    const ordered = [pts.shift()!];
+    while (pts.length && ordered.length < MAX_CATEGORY_ROUTE_STOPS) {
+      const last = ordered[ordered.length - 1];
+      let best = 0;
+      pts.forEach((p, i) => {
+        if (Math.hypot(p.lat - last.lat, p.lng - last.lng) < Math.hypot(pts[best].lat - last.lat, pts[best].lng - last.lng)) best = i;
+      });
+      ordered.push(pts.splice(best, 1)[0]);
+    }
+    const ids = ordered.map((p) => p.id);
+    return {
+      count: ids.length,
+      search: { destination: ids[ids.length - 1], stops: ids.length > 1 ? ids.slice(0, -1).join(",") : undefined },
+    };
+  }, [categoryFilteredPlaces]);
+
+
   const categoryTiles = useMemo(() => {
     return getLiveCategoryTiles();
   }, []);
@@ -730,6 +759,22 @@ function ExploreByExperiencePage() {
                     <h2 className="text-2xl font-black text-slate-900 tracking-tight font-display mt-2">
                       {selectedCategoryTile.title}
                     </h2>
+                    {categoryRouteSearch && (
+                      <Link
+                        to="/routes"
+                        search={categoryRouteSearch.search}
+                        data-testid="category-route-all-btn"
+                        className="mt-3 inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-500 px-4 py-2 text-xs font-extrabold text-white shadow-sm shadow-sky-600/20 transition"
+                      >
+                        <RouteIcon className="size-4" />
+                        <span>
+                          {categoryRouteSearch.count < categoryFilteredPlaces.length
+                            ? `Route through ${categoryRouteSearch.count} of ${categoryFilteredPlaces.length} places`
+                            : `Route through all ${categoryRouteSearch.count} places`}
+                        </span>
+                        <ArrowRight className="size-4" />
+                      </Link>
+                    )}
                   </div>
 
                   {/* Filter Toolbar */}
