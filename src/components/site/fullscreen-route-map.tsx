@@ -47,7 +47,7 @@ import { RouteApiRepository, IsolatedRouteResultDTO, RouteOption } from "@/lib/a
 import { RouteStopRecommendationEngine, RouteStopCandidate } from "@/lib/routing/stop-recommendation-engine";
 import { getSavedPlaces, savePlaceToCollection, removeSavedPlace } from "@/lib/explorer-gamification";
 import {
-  getMultiModalJourney,
+  getMultiStopJourney,
   MultiModalJourneyResult,
   MultiModalOption,
   CorridorPlace,
@@ -128,7 +128,10 @@ function resolveRoutePlace(placeId: string): ExplorerPlace {
   const known = CANONICAL_PLACES.find((p) => p.id.toLowerCase() === raw || p.slug.toLowerCase() === raw);
   if (known) return known;
   const local = getPlace(placeId);
-  if (local && Number.isFinite(local.latitude) && Number.isFinite(local.longitude)) {
+  // getPlace never returns undefined: unknown names get a made-up place (district "Tamil Nadu",
+  // centre of the state). Skip that one so towns like "Chennai" resolve to their real location.
+  const isMadeUp = local?.district === "Tamil Nadu";
+  if (local && !isMadeUp && Number.isFinite(local.latitude) && Number.isFinite(local.longitude)) {
     return {
       id: local.slug,
       canonicalName: local.name,
@@ -150,7 +153,7 @@ function resolveRoutePlace(placeId: string): ExplorerPlace {
 }
 
 // The user's saved home town as a route origin, or null when it is not set or not a known place.
-function resolveHomeOrigin(): ExplorerPlace | null {
+export function resolveHomeOrigin(): ExplorerPlace | null {
   const home = getUserHomeLocation();
   if (!home.isConfigured || !home.name) return null;
   const p = resolveRoutePlace(home.name);
@@ -472,19 +475,11 @@ export function FullscreenRouteMap({
   // Multi-Modal Journey Options & En-Route Corridor Discovery
   const multiModalData: MultiModalJourneyResult | null = useMemo(() => {
     if (!selectedOrigin || !selectedDestination) return null;
-    return getMultiModalJourney(
-      {
-        name: selectedOrigin.canonicalName || selectedOrigin.name,
-        lat: selectedOrigin.latitude,
-        lng: selectedOrigin.longitude,
-      },
-      {
-        name: selectedDestination.canonicalName || selectedDestination.name,
-        lat: selectedDestination.latitude,
-        lng: selectedDestination.longitude,
-      }
+    // Every stop counts: origin -> waypoints -> destination, legs added up per mode.
+    return getMultiStopJourney(
+      stops.map((p) => ({ name: p.canonicalName || p.name, lat: p.latitude, lng: p.longitude }))
     );
-  }, [selectedOrigin, selectedDestination]);
+  }, [selectedOrigin, selectedDestination, stops]);
 
   const activeTransitOption = useMemo(() => {
     if (!multiModalData) return null;
