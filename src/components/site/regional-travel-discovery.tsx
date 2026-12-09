@@ -45,7 +45,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
         (o) =>
           o.name.toLowerCase() === homeLoc.name.toLowerCase() ||
           o.id.toLowerCase() === homeLoc.name.toLowerCase() ||
-          o.district.toLowerCase() === homeLoc.name.toLowerCase()
+          (o.district || "").toLowerCase() === homeLoc.name.toLowerCase()
       );
       if (match) return match.id;
     }
@@ -115,7 +115,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
       if (tripType === "overnight" && distKm < 200) return false;
 
       // District filter
-      if (selectedDistrict !== "all" && place.district.toLowerCase() !== selectedDistrict.toLowerCase()) {
+      if (selectedDistrict !== "all" && (place.district || "").toLowerCase() !== selectedDistrict.toLowerCase()) {
         return false;
       }
 
@@ -135,7 +135,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesName = place.canonicalName.toLowerCase().includes(q) || place.name.toLowerCase().includes(q);
-        const matchesDistrict = place.district.toLowerCase().includes(q);
+        const matchesDistrict = (place.district || "").toLowerCase().includes(q);
         const matchesState = place.state.toLowerCase().includes(q);
         const matchesTag = place.tags.some((t) => t.toLowerCase().includes(q));
         const matchesRegion = place.geographicRegion?.toLowerCase().includes(q);
@@ -167,7 +167,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
       return (
         o.name.toLowerCase().includes(q) ||
         o.canonicalName.toLowerCase().includes(q) ||
-        o.district.toLowerCase().includes(q) ||
+        (o.district || "").toLowerCase().includes(q) ||
         o.state.toLowerCase().includes(q)
       );
     }).sort((a, b) => {

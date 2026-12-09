@@ -309,7 +309,7 @@ function Index() {
         <div className="absolute inset-0 bg-gradient-to-b from-sky-100/60 via-white/80 to-slate-50" />
       </div>
 
-      <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
+      <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} hotkey={false} />
 
       <DedicatedMapModal
         isOpen={isDedicatedMapOpen}

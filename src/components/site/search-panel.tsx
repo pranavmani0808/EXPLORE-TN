@@ -27,7 +27,16 @@ const aiSuggestions = [
   { label: "Hidden Tea Estates", blurb: "Offbeat ridge trails in Nilgiris", targetArea: "Nilgiris" },
 ];
 
-export function SearchPanel({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
+export function SearchPanel({
+  open,
+  onOpenChange,
+  hotkey = true,
+}: {
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+  /** Off for a second panel on the same page, so Cmd+K doesn't open two at once. */
+  hotkey?: boolean;
+}) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [backendSuggestions, setBackendSuggestions] = useState<BackendSearchSuggestion[]>([]);
@@ -36,14 +45,16 @@ export function SearchPanel({ open, onOpenChange }: { open: boolean; onOpenChang
   // Global Cmd+K / Ctrl+K listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (hotkey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         onOpenChange(!open);
+      } else if (open && e.key === "Escape") {
+        onOpenChange(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onOpenChange]);
+  }, [open, onOpenChange, hotkey]);
 
   useEffect(() => {
     if (!query.trim()) {
@@ -69,7 +80,7 @@ export function SearchPanel({ open, onOpenChange }: { open: boolean; onOpenChang
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/65 backdrop-blur-md animate-in fade-in duration-200">
+      <div role="dialog" aria-modal="true" aria-label="Search" className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/65 backdrop-blur-md animate-in fade-in duration-200">
         {/* Backdrop click listener */}
         <div className="absolute inset-0" onClick={() => onOpenChange(false)} />
 
@@ -180,9 +191,10 @@ export function SearchPanel({ open, onOpenChange }: { open: boolean; onOpenChang
                             <button
                               onClick={() => {
                                 onOpenChange(false);
-                                navigate({ to: "/routes", search: { area: s.district || s.name } });
+                                // Center the map on this place (falls back to its district).
+                                navigate({ to: "/routes", search: slug ? { place: slug } : { area: s.district || s.name } });
                               }}
-                              className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-bold text-xs transition cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 transition cursor-pointer"
                             >
                               View on Map
                             </button>

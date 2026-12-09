@@ -476,10 +476,26 @@ export function FullscreenRouteMap({
   const multiModalData: MultiModalJourneyResult | null = useMemo(() => {
     if (!selectedOrigin || !selectedDestination) return null;
     // Every stop counts: origin -> waypoints -> destination, legs added up per mode.
-    return getMultiStopJourney(
+    const journey = getMultiStopJourney(
       stops.map((p) => ({ name: p.canonicalName || p.name, lat: p.latitude, lng: p.longitude }))
     );
-  }, [selectedOrigin, selectedDestination, stops]);
+    // When driving, the map has the real road route: show its distance and time on the Car card
+    // so the card and the route summary agree.
+    if (!journey || travelMode !== "driving" || totalDistanceKm <= 0 || totalDurationMins <= 0) return journey;
+    return {
+      ...journey,
+      options: journey.options.map((o) =>
+        o.mode !== "car"
+          ? o
+          : {
+              ...o,
+              distanceKm: Math.round(totalDistanceKm),
+              totalDurationMinutes: totalDurationMins,
+              totalDurationText: `${Math.floor(totalDurationMins / 60)}h ${totalDurationMins % 60}m`,
+            }
+      ),
+    };
+  }, [selectedOrigin, selectedDestination, stops, travelMode, totalDistanceKm, totalDurationMins]);
 
   const activeTransitOption = useMemo(() => {
     if (!multiModalData) return null;
@@ -1149,7 +1165,9 @@ export function FullscreenRouteMap({
       }
 
       if (bounds.isValid()) {
-        map.fitBounds(bounds, { paddingTopLeft: [420, 100], paddingBottomRight: [80, 80], maxZoom: 14 });
+        map.fitBounds(bounds, window.innerWidth < 640
+          ? { paddingTopLeft: [24, 290], paddingBottomRight: [24, window.innerHeight * 0.4 + 24], maxZoom: 14 }
+          : { paddingTopLeft: [420, 100], paddingBottomRight: [80, 80], maxZoom: 14 });
       }
       return;
     }
@@ -1281,7 +1299,9 @@ export function FullscreenRouteMap({
     if (mapScope.type === "POI" && mapScope.selectedPOI) {
       map.flyTo([mapScope.selectedPOI.latitude, mapScope.selectedPOI.longitude], 14, { animate: true });
     } else if (bounds.isValid() && placesInScope.length > 0) {
-      map.fitBounds(bounds, { paddingTopLeft: [400, 80], paddingBottomRight: [60, 60], maxZoom: 13 });
+      map.fitBounds(bounds, window.innerWidth < 640
+        ? { paddingTopLeft: [24, 290], paddingBottomRight: [24, window.innerHeight * 0.4 + 24], maxZoom: 13 }
+        : { paddingTopLeft: [400, 80], paddingBottomRight: [60, 60], maxZoom: 13 });
     }
   };
 
@@ -1475,13 +1495,13 @@ export function FullscreenRouteMap({
       </div>
 
       {/* Top Header Bar */}
-      <header className="absolute top-4 left-4 right-4 z-30 flex flex-wrap items-center justify-between pointer-events-none gap-3">
+      <header className="absolute top-4 max-sm:top-14 left-4 right-4 z-30 flex flex-wrap items-center justify-between pointer-events-none gap-3">
 
         {/* Top Center: Draggable Plan Custom Route Corridor */}
         <motion.div
           drag
           dragMomentum={false}
-          className="relative pointer-events-auto flex-1 max-w-md w-full mx-auto flex flex-col gap-2 transition-shadow duration-300 touch-none"
+          className="relative pointer-events-auto flex-1 max-sm:basis-full max-w-md w-full mx-auto flex flex-col gap-2 transition-shadow duration-300 touch-none"
         >
           <div className="bg-white/95 backdrop-blur-2xl border border-sky-100 rounded-2xl p-2.5 shadow-xl space-y-2">
             {/* Visual Drag Handle Bar */}
@@ -1944,7 +1964,7 @@ export function FullscreenRouteMap({
             ? "-left-96 top-20"
             : panelState === "compact"
             ? "left-4 top-20 w-84 sm:w-96 max-h-48"
-            : "left-4 top-20 w-88 sm:w-[420px] h-[calc(100dvh-100px)] max-h-[calc(100dvh-100px)] max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto max-sm:h-[70vh] max-sm:max-h-[70vh]"
+            : "left-4 top-20 w-88 sm:w-[420px] h-[calc(100dvh-100px)] max-h-[calc(100dvh-100px)] max-sm:top-auto max-sm:bottom-4 max-sm:left-4 max-sm:right-4 max-sm:w-auto max-sm:h-[40vh] max-sm:max-h-[40vh]"
         }`}
       >
         {/* Polite Live Region for dynamic screen reader updates */}
