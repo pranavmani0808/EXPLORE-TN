@@ -271,6 +271,26 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     return result;
   }, [allSpots, searchQuery, activeCategory, selectedDistrict, sortBy, minRating]);
 
+  // Show spots in pages of 12 and add more as the list is scrolled, so the grid isn't a wall of cards.
+  const PAGE_SIZE = 12;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const scrollBoxRef = useRef<HTMLDivElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+    scrollBoxRef.current?.scrollTo({ top: 0 });
+  }, [filteredSpots]);
+  useEffect(() => {
+    const sentinel = loadMoreRef.current;
+    if (!sentinel) return;
+    const io = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setVisibleCount((n) => n + PAGE_SIZE),
+      { root: scrollBoxRef.current, rootMargin: "300px" }
+    );
+    io.observe(sentinel);
+    return () => io.disconnect();
+  }, [filteredSpots, visibleCount, isOpen, viewMode]);
+
   if (!isOpen) return null;
 
   return (
@@ -677,12 +697,29 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
             </div>
           ) : (
             /* Compact Modern Spot Grid View */
-            <div className="districts-scroll-container h-full overflow-y-auto pr-2">
-              <div className="mx-auto max-w-[1500px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-10">
-                {filteredSpots.map((spot) => (
-                  <SpotGridCard key={spot.id} spot={spot} onClose={onClose} />
+            <div ref={scrollBoxRef} className="districts-scroll-container h-full overflow-y-auto pr-2">
+              <div className="mx-auto max-w-[1500px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 pb-6">
+                {filteredSpots.slice(0, visibleCount).map((spot, i) => (
+                  <motion.div
+                    key={spot.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: "easeOut", delay: (i % PAGE_SIZE) * 0.04 }}
+                    className="flex"
+                  >
+                    <SpotGridCard spot={spot} onClose={onClose} />
+                  </motion.div>
                 ))}
               </div>
+              {visibleCount < filteredSpots.length ? (
+                <div ref={loadMoreRef} className="pb-10 text-center text-xs font-semibold text-slate-400">
+                  Showing {visibleCount} of {filteredSpots.length} · scroll for more
+                </div>
+              ) : (
+                <div className="pb-10 text-center text-xs font-semibold text-slate-400">
+                  All {filteredSpots.length} spots shown
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -715,7 +752,7 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
       search={{ destination: spot.name }}
       onClick={onClose}
       aria-label={`${spot.name}, ${spot.district} District — Plan Route to Spot`}
-      className="gsap-district-card group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 cursor-pointer min-h-[44px] min-w-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
+      className="gsap-district-card group relative flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-300 hover:border-sky-400 hover:shadow-md hover:-translate-y-0.5 cursor-pointer min-h-[44px] min-w-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
     >
       <div className="relative h-36 w-full overflow-hidden rounded-xl bg-slate-100 shrink-0">
         <img
