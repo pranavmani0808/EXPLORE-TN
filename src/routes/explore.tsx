@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { orderStops } from "@/lib/order-stops";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -544,7 +545,7 @@ function ExploreByExperiencePage() {
       }));
     }
 
-    return places.filter((p) => {
+    const matches = places.filter((p) => {
       if (!p) return false;
       const cats = p.categories || [];
       const primaryCat = (p.category || "").toLowerCase();
@@ -601,11 +602,24 @@ function ExploreByExperiencePage() {
 
       return matchCategory;
     });
+    // Places with a real photo first (stable sort keeps the existing order otherwise).
+    const noPhoto = (p: any) => (!p.image || String(p.image).includes("photo-coming-soon") ? 1 : 0);
+    return matches.sort((a: any, b: any) => noPhoto(a) - noPhoto(b));
   }, [places, selectedCategory, selectedDistrict, debouncedSearch]);
 
   // Route through every place in the current category: nearest-next order, capped because
   // routing providers accept a limited number of waypoints.
   const MAX_CATEGORY_ROUTE_STOPS = 25;
+  // Home town (read after mount: it lives in localStorage) so the category route starts near home.
+  const [homePoint, setHomePoint] = useState<{ lat: number; lng: number } | null>(null);
+  useEffect(() => {
+    // Loaded on demand so the route map module stays out of this page's bundle.
+    import("@/components/site/fullscreen-route-map").then(({ resolveHomeOrigin }) => {
+      const h = resolveHomeOrigin();
+      if (h) setHomePoint({ lat: h.latitude, lng: h.longitude });
+    });
+  }, []);
+
   const categoryRouteSearch = useMemo(() => {
     const pts = categoryFilteredPlaces
       .filter((p: any) => Number.isFinite(p.latitude) && Number.isFinite(p.longitude))
@@ -615,21 +629,13 @@ function ExploreByExperiencePage() {
         lng: p.longitude as number,
       }));
     if (pts.length === 0) return null;
-    const ordered = [pts.shift()!];
-    while (pts.length && ordered.length < MAX_CATEGORY_ROUTE_STOPS) {
-      const last = ordered[ordered.length - 1];
-      let best = 0;
-      pts.forEach((p, i) => {
-        if (Math.hypot(p.lat - last.lat, p.lng - last.lng) < Math.hypot(pts[best].lat - last.lat, pts[best].lng - last.lng)) best = i;
-      });
-      ordered.push(pts.splice(best, 1)[0]);
-    }
+    const ordered = orderStops(pts, MAX_CATEGORY_ROUTE_STOPS, homePoint);
     const ids = ordered.map((p) => p.id);
     return {
       count: ids.length,
       search: { destination: ids[ids.length - 1], stops: ids.length > 1 ? ids.slice(0, -1).join(",") : undefined },
     };
-  }, [categoryFilteredPlaces]);
+  }, [categoryFilteredPlaces, homePoint]);
 
 
   const categoryTiles = useMemo(() => {

@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { useScrollAnimations } from "@/components/site/gsap-provider";
 import { FloatingNav, MobileTabBar } from "@/components/site/floating-nav";
 import { SearchPanel } from "@/components/site/search-panel";
 import { cn } from "@/lib/utils";
@@ -15,8 +16,10 @@ export function AppShell({
   hideFooter?: boolean;
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useScrollAnimations(rootRef);
   return (
-    <div className={cn("min-h-screen bg-background overflow-x-hidden", className)}>
+    <div ref={rootRef} className={cn("min-h-screen bg-background overflow-x-hidden", className)}>
       <FloatingNav onSearch={() => setSearchOpen(true)} />
       <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
       <main className="pb-24 sm:pb-0">{children}</main>

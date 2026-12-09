@@ -388,3 +388,45 @@ export function generateMultiModalJourney(
 }
 
 export const getMultiModalJourney = generateMultiModalJourney;
+
+type JourneyPoint = { name: string; lat: number; lng: number };
+
+/**
+ * Journey through stops: each leg is planned on its own and the legs are added up per mode.
+ * A mode that isn't offered on every leg (e.g. flight) is left out.
+ */
+export function getMultiStopJourney(points: JourneyPoint[]): MultiModalJourneyResult | null {
+  if (points.length < 2) return null;
+  const legs = points.slice(1).map((p, i) => generateMultiModalJourney(points[i], p));
+  if (legs.length === 1) return legs[0];
+
+  const costRange = (s: string) => (s.match(/[\d,]+/g) || ["0"]).map((n) => Number(n.replace(/,/g, "")));
+  const options = legs[0].options.flatMap((first) => {
+    const perLeg = legs.map((l) => l.options.find((o) => o.id === first.id));
+    if (perLeg.some((o) => !o)) return [];
+    const opts = perLeg as MultiModalOption[];
+    const mins = opts.reduce((a, o) => a + o.totalDurationMinutes, 0);
+    const lo = opts.reduce((a, o) => a + costRange(o.totalCostEstimate)[0], 0);
+    const hi = opts.reduce((a, o) => a + (costRange(o.totalCostEstimate)[1] ?? costRange(o.totalCostEstimate)[0]), 0);
+    return [
+      {
+        ...first,
+        totalDurationMinutes: mins,
+        totalDurationText: `${Math.floor(mins / 60)}h ${mins % 60}m`,
+        totalCostEstimate: `₹${lo}–₹${hi}`,
+        distanceKm: opts.reduce((a, o) => a + o.distanceKm, 0),
+        summary: `${first.summary} (${legs.length} legs)`,
+        steps: opts.flatMap((o) => o.steps),
+        routePolyline: opts.flatMap((o) => o.routePolyline || []),
+        flightArc: undefined,
+      },
+    ];
+  });
+
+  return {
+    origin: points[0],
+    destination: points[points.length - 1],
+    options,
+    corridorPlaces: legs.flatMap((l) => l.corridorPlaces),
+  };
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, type ReactNode } from "react";
+import React, { useEffect, useState, useRef, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -31,11 +31,23 @@ export function GsapGlobalProvider({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(raf);
   }, [pathname, mounted]);
 
-  // Global ScrollTrigger Animations (Scoped & Post-Hydration)
+
+  return (
+    <div ref={containerRef} className="gsap-global-root w-full">
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Scroll reveal / focus animations for the page content. Called from AppShell so it runs after
+ * the route has hydrated: running it from the root provider touched the server HTML of the
+ * lazily loaded page before React hydrated it, which caused hydration mismatch errors.
+ */
+export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null>) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   useGSAP(
     () => {
-      if (!mounted || typeof window === "undefined") return;
-
       try {
         // Section Entrance Reveal (Play once, unbind scroll listener for maximum FPS)
         const sections = gsap.utils.toArray<HTMLElement>(".gsap-section");
@@ -98,12 +110,6 @@ export function GsapGlobalProvider({ children }: { children: ReactNode }) {
         console.warn("GSAP ScrollTrigger notice:", err);
       }
     },
-    { scope: containerRef, dependencies: [pathname, mounted] }
-  );
-
-  return (
-    <div ref={containerRef} className="gsap-global-root w-full">
-      {children}
-    </div>
+    { scope: scopeRef, dependencies: [pathname] }
   );
 }
