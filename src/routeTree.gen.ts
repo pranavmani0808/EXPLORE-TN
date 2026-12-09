@@ -44,6 +44,7 @@ import { Route as ExploreCategoryRouteImport } from './routes/explore.$category'
 import { Route as LegalCommunityGuidelinesRouteImport } from './routes/legal.community-guidelines'
 import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
 import { Route as LegalDisclaimerRouteImport } from './routes/legal.disclaimer'
+import { Route as LegalPhotoCreditsRouteImport } from './routes/legal.photo-credits'
 import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalRefundsRouteImport } from './routes/legal.refunds'
 import { Route as LegalSecurityRouteImport } from './routes/legal.security'
@@ -233,6 +234,11 @@ const LegalDisclaimerRoute = LegalDisclaimerRouteImport.update({
   path: '/legal/disclaimer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalPhotoCreditsRoute = LegalPhotoCreditsRouteImport.update({
+  id: '/legal/photo-credits',
+  path: '/legal/photo-credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
   id: '/legal/privacy',
   path: '/legal/privacy',
@@ -328,6 +334,7 @@ export interface FileRoutesByFullPath {
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
+  '/legal/photo-credits': typeof LegalPhotoCreditsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
@@ -377,6 +384,7 @@ export interface FileRoutesByTo {
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
+  '/legal/photo-credits': typeof LegalPhotoCreditsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
@@ -427,6 +435,7 @@ export interface FileRoutesById {
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
+  '/legal/photo-credits': typeof LegalPhotoCreditsRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
@@ -478,6 +487,7 @@ export interface FileRouteTypes {
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
+    | '/legal/photo-credits'
     | '/legal/privacy'
     | '/legal/refunds'
     | '/legal/security'
@@ -527,6 +537,7 @@ export interface FileRouteTypes {
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
+    | '/legal/photo-credits'
     | '/legal/privacy'
     | '/legal/refunds'
     | '/legal/security'
@@ -576,6 +587,7 @@ export interface FileRouteTypes {
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
+    | '/legal/photo-credits'
     | '/legal/privacy'
     | '/legal/refunds'
     | '/legal/security'
@@ -625,6 +637,7 @@ export interface RootRouteChildren {
   LegalCommunityGuidelinesRoute: typeof LegalCommunityGuidelinesRoute
   LegalCookiesRoute: typeof LegalCookiesRoute
   LegalDisclaimerRoute: typeof LegalDisclaimerRoute
+  LegalPhotoCreditsRoute: typeof LegalPhotoCreditsRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
   LegalRefundsRoute: typeof LegalRefundsRoute
   LegalSecurityRoute: typeof LegalSecurityRoute
@@ -887,6 +900,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalDisclaimerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal/photo-credits': {
+      id: '/legal/photo-credits'
+      path: '/legal/photo-credits'
+      fullPath: '/legal/photo-credits'
+      preLoaderRoute: typeof LegalPhotoCreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/privacy': {
       id: '/legal/privacy'
       path: '/legal/privacy'
@@ -1030,6 +1050,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalCommunityGuidelinesRoute: LegalCommunityGuidelinesRoute,
   LegalCookiesRoute: LegalCookiesRoute,
   LegalDisclaimerRoute: LegalDisclaimerRoute,
+  LegalPhotoCreditsRoute: LegalPhotoCreditsRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
   LegalRefundsRoute: LegalRefundsRoute,
   LegalSecurityRoute: LegalSecurityRoute,

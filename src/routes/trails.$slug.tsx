@@ -138,6 +138,7 @@ function TrailPage() {
 
   const [mapCenter, setMapCenter] = useState<[number, number]>(initialCenter);
   const [mapZoom, setMapZoom] = useState<number>(8);
+  const [fitKey, setFitKey] = useState(0);
   const [activeStopIndex, setActiveStopIndex] = useState<number>(0);
 
   const routeCoordinates: Array<[number, number]> = trail.stops.map((s) => [s.latitude, s.longitude]);
@@ -222,6 +223,7 @@ function TrailPage() {
                 onClick={() => {
                   setMapCenter(initialCenter);
                   setMapZoom(8);
+                  setFitKey((k) => k + 1);
                 }}
                 className="text-xs font-semibold text-slate-500 hover:text-sky-600 cursor-pointer"
               >
@@ -232,7 +234,7 @@ function TrailPage() {
 
           {/* Map Container */}
           <div className="h-[440px] w-full rounded-2xl overflow-hidden border border-sky-100 relative">
-            <Map center={mapCenter} zoom={mapZoom} style="outdoors" className="h-full w-full">
+            <Map center={mapCenter} zoom={mapZoom} fitPoints={routeCoordinates} fitKey={fitKey} style="outdoors" className="h-full w-full">
               <MapControls position="top-right" />
 
               {routeCoordinates.length > 1 && (

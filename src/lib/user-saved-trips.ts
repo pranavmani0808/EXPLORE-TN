@@ -13,6 +13,22 @@ export interface SavedTripPlan {
   totalDurationMins: number;
   routePolylinePoints?: Array<[number, number]>;
   savedAt: string;
+  // Lifecycle: a saved plan starts as a draft, gets a date (upcoming), then is marked completed.
+  status?: TripStatus;
+  startDate?: string;
+  completedAt?: string;
+  travelMode?: TravelMode;
+  /** Distance actually travelled, entered when the trip is marked completed. */
+  actualDistanceKm?: number;
+}
+
+export type TripStatus = "draft" | "upcoming" | "completed";
+export type TravelMode = "Bike" | "Car" | "Bus" | "Train" | "Walk / Trek" | "Cycle";
+export const TRAVEL_MODES: TravelMode[] = ["Bike", "Car", "Bus", "Train", "Walk / Trek", "Cycle"];
+export const TRIPS_UPDATED_EVENT = "etn_user_trips_updated";
+
+export function tripStatus(t: SavedTripPlan): TripStatus {
+  return t.status ?? "draft";
 }
 
 const GUEST_DRAFT_KEY = "explore_tn_guest_ai_plan";
@@ -152,6 +168,7 @@ export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan 
     totalDurationMins: plan.total_driving_time_mins || 0,
     routePolylinePoints: plan.route_polyline_points || [],
     savedAt: new Date().toISOString(),
+    status: plan.status || "draft",
   };
 
   const updatedTrips = [savedItem, ...existingTrips.filter((t) => t.id !== tripId)];
@@ -159,6 +176,7 @@ export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan 
     localStorage.setItem(`${USER_SAVED_TRIPS_KEY}_${userId}`, JSON.stringify(updatedTrips));
     // Clear guest draft once saved to user account
     localStorage.removeItem(GUEST_DRAFT_KEY);
+    window.dispatchEvent(new CustomEvent(TRIPS_UPDATED_EVENT));
   }
 
   // Write directly to Supabase Primary Database Memory
@@ -204,3 +222,22 @@ export function getUserSavedTrips(userId: string): SavedTripPlan[] {
   }
 }
 
+
+function writeUserTrips(userId: string, trips: SavedTripPlan[]) {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(`${USER_SAVED_TRIPS_KEY}_${userId}`, JSON.stringify(trips));
+  window.dispatchEvent(new CustomEvent(TRIPS_UPDATED_EVENT));
+}
+
+/** Updates one saved trip (status, dates, mode, distance) and returns the new list. */
+export function updateUserTrip(userId: string, tripId: string, patch: Partial<SavedTripPlan>): SavedTripPlan[] {
+  const trips = getUserSavedTrips(userId).map((t) => (t.id === tripId ? { ...t, ...patch } : t));
+  writeUserTrips(userId, trips);
+  return trips;
+}
+
+export function deleteUserTrip(userId: string, tripId: string): SavedTripPlan[] {
+  const trips = getUserSavedTrips(userId).filter((t) => t.id !== tripId);
+  writeUserTrips(userId, trips);
+  return trips;
+}

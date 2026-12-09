@@ -34,6 +34,8 @@ import { DynamicItineraryManager } from "@/lib/trip-intelligence/itinerary/dynam
 import { Button } from "@/components/ui/button";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { toast } from "sonner";
+import { getCurrentAuthUser } from "@/lib/auth-rbac";
+import { saveTripToUserAccount } from "@/lib/user-saved-trips";
 import { PlannerApiRepository, PlannerChatResponseDTO, SuggestedCategoryItem } from "@/lib/api-client/planner";
 import { resolvePlace, searchEntities, CategorizedSearchResult } from "@/lib/data/canonical-places";
 import { getUserHomeLocation } from "@/lib/user-location-manager";
@@ -1386,7 +1388,9 @@ function PlannerPage() {
                     type="button"
                     onClick={() => {
                       requireAuth(() => {
-                        toast.success("Trip itinerary saved to your account ✓");
+                        const user = getCurrentAuthUser();
+                        if (user) saveTripToUserAccount(aiPlanData ?? { title: `${destName} Trip`, destination: destName }, user.id);
+                        toast.success("Trip saved to My Trips as a draft ✓");
                       }, "Sign in to save this trip itinerary to your account.");
                     }}
                     className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-xl shadow-md shadow-sky-500/20 cursor-pointer flex items-center gap-2"

@@ -13,7 +13,8 @@ import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/app-error-reporting";
 import { AuthGuardProvider } from "../lib/auth-guard-context";
 import { Toaster } from "sonner";
-import { CookieBanner } from "../components/site/cookie-banner";
+// Not named "cookie-banner": Safari content blockers block that path, which stops the whole app in dev.
+import { CookieBanner } from "../components/site/site-preferences-prompt";
 import { UxStateListeners } from "../components/site/ux-state-listeners";
 import { GsapGlobalProvider } from "../components/site/gsap-provider";
 import { RouteLoadingBar } from "../components/site/route-loading-bar";

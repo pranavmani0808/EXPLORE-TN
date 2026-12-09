@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
   CloudSun,
@@ -79,7 +79,41 @@ export function DataTrustBadge({ verification }: { verification: DataVerificatio
 // ---------------------------------------------------------
 // 2. DESTINATION-LEVEL HILL INTELLIGENCE CARD (REGION OVERVIEW)
 // ---------------------------------------------------------
-export function DestinationHillIntelligenceCard({ intel }: { intel: HillDestinationIntelligence }) {
+// Live weather straight from Open-Meteo (free, no key) so the card never shows stale demo numbers.
+const WMO: Record<number, string> = { 0: "Clear Sky", 1: "Mainly Clear", 2: "Partly Cloudy", 3: "Overcast", 45: "Fog", 48: "Freezing Fog", 51: "Light Drizzle", 53: "Drizzle", 55: "Heavy Drizzle", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 80: "Rain Showers", 81: "Heavy Showers", 82: "Violent Showers", 95: "Thunderstorm", 96: "Thunderstorm & Hail", 99: "Thunderstorm & Hail" };
+type LiveWeather = { temperatureC: number; condition: string; humidityPercent: number; windSpeedKmh: number; visibility: string; rainCondition: string; updatedAt: string };
+export function liveWeatherFromOpenMeteo(c: { temperature_2m: number; relative_humidity_2m: number; wind_speed_10m: number; weather_code: number; precipitation: number; visibility?: number; time: string }): LiveWeather {
+  const v = c.visibility ?? 10000;
+  return {
+    temperatureC: Math.round(c.temperature_2m * 10) / 10,
+    condition: WMO[c.weather_code] ?? "Mixed Conditions",
+    humidityPercent: Math.round(c.relative_humidity_2m),
+    windSpeedKmh: Math.round(c.wind_speed_10m),
+    visibility: v > 10000 ? "Excellent (>10 km)" : v > 5000 ? "Good (5-10 km)" : v > 2000 ? "Moderate (2-5 km)" : v > 500 ? "Low (0.5-2 km)" : "Dense Fog (<500 m)",
+    rainCondition: c.precipitation <= 0 ? "No Rain" : c.precipitation < 2.5 ? "Light Rain" : c.precipitation < 7.6 ? "Moderate Rain" : "Heavy Rain",
+    updatedAt: c.time,
+  };
+}
+function useLiveWeather(coords?: [number, number]) {
+  const [live, setLive] = useState<LiveWeather | null>(null);
+  useEffect(() => {
+    if (!coords) return;
+    let cancelled = false;
+    const load = () =>
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,precipitation,visibility&timezone=Asia%2FKolkata`)
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => { if (!cancelled && d?.current) setLive(liveWeatherFromOpenMeteo(d.current)); })
+        .catch(() => {}); // keep the typical values if the service is unreachable
+    load();
+    const id = setInterval(load, 10 * 60 * 1000);
+    return () => { cancelled = true; clearInterval(id); };
+  }, [coords?.[0], coords?.[1]]);
+  return live;
+}
+
+export function DestinationHillIntelligenceCard({ intel, coords }: { intel: HillDestinationIntelligence; coords?: [number, number] }) {
+  const live = useLiveWeather(coords);
+  const weather = live ?? intel.weather;
   return (
     <div className="rounded-3xl border border-border bg-card p-6 shadow-xl space-y-6 font-sans">
       {/* Title & Trust Header */}
@@ -147,12 +181,15 @@ export function DestinationHillIntelligenceCard({ intel }: { intel: HillDestinat
           <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <CloudSun className="size-3.5 text-amber-400" /> Weather & Temperature
           </p>
-          <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black font-display text-foreground">{intel.weather.temperatureC}°C</span>
-            <span className="text-xs font-semibold text-muted-foreground">{intel.weather.condition}</span>
+          <p className={`text-[10px] font-mono font-bold ${live ? "text-emerald-600" : "text-muted-foreground"}`}>
+            {live ? `● Live · updated ${live.updatedAt.slice(11, 16)} IST` : "Typical conditions"}
+          </p>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="text-2xl font-black font-display text-foreground">{weather.temperatureC}°C</span>
+            <span className="text-xs font-semibold text-muted-foreground">{weather.condition}</span>
           </div>
           <p className="text-[11px] text-muted-foreground font-mono">
-            Humidity: {intel.weather.humidityPercent}% · Wind: {intel.weather.windSpeedKmh} km/h
+            Humidity: {weather.humidityPercent}% · Wind: {weather.windSpeedKmh} km/h
           </p>
         </div>
 
@@ -161,8 +198,8 @@ export function DestinationHillIntelligenceCard({ intel }: { intel: HillDestinat
           <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <Eye className="size-3.5 text-cyan-400" /> Visibility & Rain
           </p>
-          <p className="text-sm font-bold text-foreground">{intel.weather.visibility}</p>
-          <p className="text-[11px] text-muted-foreground font-mono">Rain: {intel.weather.rainCondition}</p>
+          <p className="text-sm font-bold text-foreground">{weather.visibility}</p>
+          <p className="text-[11px] text-muted-foreground font-mono">Rain: {weather.rainCondition}</p>
         </div>
 
         {/* General & Hill Road Status */}

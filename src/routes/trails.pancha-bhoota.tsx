@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { SafeImage } from "@/components/ui/safe-image";
 import { panchaBhootaTemples, DEFAULT_PANCHA_BHOOTA_TEMPLES, type Place } from "@/data/places";
 import { cn } from "@/lib/utils";
+import { fetchTrailRoadRoute } from "@/lib/trail-road-route";
 import {
   Map,
   MapMarker,
@@ -58,6 +59,7 @@ function PanchaBhootaTrailPage() {
   const [selectedStopIndex, setSelectedStopIndex] = useState<number>(0);
   const [mapCenter, setMapCenter] = useState<[number, number]>([12.2, 79.2]);
   const [mapZoom, setMapZoom] = useState<number>(7);
+  const [fitKey, setFitKey] = useState(0);
 
   const handleSelectStop = (index: number) => {
     setSelectedStopIndex(index);
@@ -91,28 +93,9 @@ function PanchaBhootaTrailPage() {
   useEffect(() => {
     let active = true;
 
-    async function fetchTrailRoute() {
-      try {
-        const waypointsStr = panchaBhootaTemples
-          .map((t) => `${t.longitude},${t.latitude}`)
-          .join(";");
-        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${waypointsStr}?overview=full&geometries=geojson`;
-        const response = await fetch(osrmUrl);
-        if (response.ok) {
-          const json = await response.json();
-          const coords = json.routes?.[0]?.geometry?.coordinates;
-          if (active && coords && Array.isArray(coords) && coords.length > 0) {
-            const pts: Array<[number, number]> = coords.map(([lng, lat]: [number, number]) => [lat, lng]);
-            setOsrmRoutePoints(pts);
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn("OSRM direct multi-waypoint fetch notice, fallback to static sequential points", err);
-      }
-    }
-
-    fetchTrailRoute();
+    fetchTrailRoadRoute(panchaBhootaTemples.map((t) => [t.latitude, t.longitude] as [number, number])).then((pts) => {
+      if (active) setOsrmRoutePoints(pts);
+    });
 
     return () => {
       active = false;
@@ -270,6 +253,7 @@ function PanchaBhootaTrailPage() {
                   onClick={() => {
                     setMapCenter([12.2, 79.2]);
                     setMapZoom(7);
+                    setFitKey((k) => k + 1);
                   }}
                   className="text-[11px] font-semibold text-slate-500 hover:text-orange-600 transition cursor-pointer"
                 >
@@ -333,7 +317,7 @@ function PanchaBhootaTrailPage() {
 
             {/* RIGHT SIDE WORKSPACE: MAP CANVAS */}
             <div className="lg:col-span-8 rounded-3xl border border-orange-200/80 bg-white p-2 shadow-sm relative overflow-hidden flex flex-col justify-between">
-              <Map center={mapCenter} zoom={mapZoom} style="outdoors" className="h-[520px] w-full rounded-2xl border border-orange-100">
+              <Map center={mapCenter} zoom={mapZoom} fitPoints={displayRoutePoints} fitKey={fitKey} style="outdoors" className="h-[520px] w-full rounded-2xl border border-orange-100">
                 <MapControls position="top-right" />
 
                 {/* Render Animated OSRM Multi-Waypoint Road Route Line */}

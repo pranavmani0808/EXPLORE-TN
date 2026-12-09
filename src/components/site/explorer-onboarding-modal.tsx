@@ -31,6 +31,13 @@ export interface UserTravelPreferences {
   homeLocation: string;
   bio: string;
   emergencyContact: string;
+  age?: string;
+  heightCm?: string;
+  weightKg?: string;
+  bloodGroup?: string;
+  addressLine?: string;
+  addressCity?: string;
+  pincode?: string;
   travelStyle: "Relaxed" | "Balanced" | "Adventure";
   transportMode: string[];
   tripPace: "Slow" | "Moderate" | "Fast";

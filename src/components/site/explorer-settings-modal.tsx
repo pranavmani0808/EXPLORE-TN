@@ -35,6 +35,7 @@ import {
   Key,
   RefreshCw,
   AlertCircle,
+  Trophy,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skiper96, TabItemOrSeparator } from "@/components/ui/skiper96";
@@ -64,6 +65,7 @@ import {
   UserLocation,
 } from "@/lib/user-location-manager";
 import { toast } from "sonner";
+import { MyTripsPanel, TripAchievementsPanel } from "@/components/site/my-trips-panel";
 
 export interface ExplorerSettingsModalProps {
   isOpen: boolean;
@@ -88,6 +90,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   const [homeLocation, setHomeLocation] = useState("");
   const [language, setLanguage] = useState("English");
   const [emergencyContact, setEmergencyContact] = useState("");
+  const [age, setAge] = useState("");
+  const [heightCm, setHeightCm] = useState("");
+  const [weightKg, setWeightKg] = useState("");
+  const [bloodGroup, setBloodGroup] = useState("");
+  const [addressLine, setAddressLine] = useState("");
+  const [addressCity, setAddressCity] = useState("");
+  const [pincode, setPincode] = useState("");
   const [visibility, setVisibility] = useState<"Public" | "Private">("Public");
 
   // Travel Preferences
@@ -266,6 +275,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     setBio(stored.bio || "");
     setHomeLocation(stored.homeLocation || "");
     setEmergencyContact(stored.emergencyContact || "");
+    setAge(stored.age || "");
+    setHeightCm(stored.heightCm || "");
+    setWeightKg(stored.weightKg || "");
+    setBloodGroup(stored.bloodGroup || "");
+    setAddressLine(stored.addressLine || "");
+    setAddressCity(stored.addressCity || "");
+    setPincode(stored.pincode || "");
 
     setTravelStyle(stored.travelStyle || "Balanced");
     setTransportMode(stored.transportMode.length ? stored.transportMode : ["Car"]);
@@ -317,6 +333,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       bio,
       homeLocation,
       emergencyContact,
+      age,
+      heightCm,
+      weightKg,
+      bloodGroup,
+      addressLine,
+      addressCity,
+      pincode,
       travelStyle,
       transportMode,
       tripPace,
@@ -326,7 +349,18 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       preferOptions: aiPreferOptions,
     });
     if (currentUser) {
-      updateProfileUser({ name, email });
+      // Personal details live in the Supabase account's metadata; a new email needs confirming from the inbox.
+      const emailChanged = !!email && email !== currentUser.email;
+      const { error: authErr } = await supabase.auth.updateUser({
+        ...(emailChanged ? { email } : {}),
+        data: { full_name: name, username, phone, age, height_cm: heightCm, weight_kg: weightKg, blood_group: bloodGroup, address_line: addressLine, address_city: addressCity, pincode },
+      });
+      if (authErr) {
+        toast.error(`Couldn't update your account: ${authErr.message}`);
+        return;
+      }
+      if (emailChanged) toast.info(`Confirmation link sent to ${email}. Your email changes once you confirm it.`);
+      updateProfileUser({ name });
 
       // Persist profile updates directly to Supabase (identity comes from the
       // session token attached by the sync helper).
@@ -334,7 +368,6 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
         {
           ...currentUser,
           name,
-          email,
           phone,
           bio,
           city: homeLocation,
@@ -388,13 +421,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
         { id: "profile", label: "Profile & Identity", icon: User },
         { id: "preferences", label: "Travel Preferences", icon: Compass },
         { id: "collections", label: "Saved & Collections", icon: Bookmark },
+        { id: "achievements", label: "Trip Achievements", icon: Trophy },
       ],
     },
     {
       title: "TRAVEL",
       items: [
         { id: "ai_planner", label: "AI Planner Controls", icon: Bot },
-        { id: "trips_routes", label: "Trips & Saved Routes", icon: RouteIcon },
+        { id: "trips_routes", label: "My Trips (Draft & Past)", icon: RouteIcon },
         { id: "map_prefs", label: "Map Preferences", icon: Map },
       ],
     },
@@ -736,6 +770,47 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           onChange={(e) => setEmergencyContact(e.target.value)}
                           className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none"
                         />
+                      </div>
+                    </div>
+
+                    <p className="pt-2 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700">Health details (shared only in emergencies)</p>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">Age</label>
+                        <input type="number" min={1} max={120} value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">Height (cm)</label>
+                        <input type="number" min={50} max={250} value={heightCm} onChange={(e) => setHeightCm(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">Weight (kg)</label>
+                        <input type="number" min={10} max={300} value={weightKg} onChange={(e) => setWeightKg(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">Blood Group</label>
+                        <select value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)} className="h-[46px] appearance-none w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none">
+                          <option value="">Select</option>
+                          {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
+                            <option key={g}>{g}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <p className="pt-2 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700">Address</p>
+                    <div>
+                      <label className="block text-slate-500 mb-1 font-bold">Street Address</label>
+                      <input type="text" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">City / Town</label>
+                        <input type="text" value={addressCity} onChange={(e) => setAddressCity(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                      </div>
+                      <div>
+                        <label className="block text-slate-500 mb-1 font-bold">PIN Code</label>
+                        <input type="text" inputMode="numeric" pattern="[0-9]{6}" title="6-digit PIN code" value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                     </div>
 
@@ -1196,75 +1271,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               )}
 
               {/* TAB 5: TRIPS & ROUTES */}
-              {activeTab === "trips_routes" && (
-                <div className="space-y-6 max-w-3xl text-xs font-sans">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-base font-bold text-slate-900">Upcoming & Saved Trips</h3>
-                      <p className="text-slate-500">Custom routes and itineraries created with AI Trip Copilot</p>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-600 font-mono font-bold">
-                      {savedRoutes.length} Trips
-                    </span>
-                  </div>
-
-                  {savedRoutes.length === 0 ? (
-                    <div className="rounded-3xl border border-slate-200 bg-slate-100/50 p-8 text-center space-y-4">
-                      <div className="grid size-14 place-items-center rounded-2xl bg-zinc-800 text-sky-600 mx-auto">
-                        <RouteIcon className="size-7" />
-                      </div>
-                      <div className="max-w-md mx-auto">
-                        <h4 className="text-sm font-bold text-slate-900">No saved trips or custom routes</h4>
-                        <p className="text-xs text-slate-500 mt-1">
-                          Generate a personalized itinerary using AI Trip Planner or save a route from Trails & Routes to see it here!
-                        </p>
-                      </div>
-                      <div>
-                        <a
-                          href="/planner"
-                          onClick={onClose}
-                          className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-bold text-slate-900 hover:bg-sky-600 transition shadow-md shadow-sky-500/20"
-                        >
-                          <Sparkles className="size-4" />
-                          <span>Plan My First Trip with AI →</span>
-                        </a>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {savedRoutes.map((trip) => (
-                        <div
-                          key={trip.id}
-                          className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center"
-                        >
-                          <div>
-                            <p className="font-bold text-slate-900 text-sm">{trip.title}</p>
-                            <p className="text-slate-500 mt-0.5">
-                              {trip.date} • {trip.stops} stops {trip.district ? `• ${trip.district}` : ""}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            <span className="px-3 py-1 rounded-full bg-sky-500/15 text-sky-600 font-mono font-bold text-[10px]">
-                              {trip.status}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                removeSavedRoute(trip.id);
-                                toast.success(`Removed trip ${trip.title}`);
-                              }}
-                              className="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
-                              title="Delete route"
-                            >
-                              <Trash2 className="size-4" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
+              {activeTab === "trips_routes" && <MyTripsPanel onClose={onClose} />}
+              {activeTab === "achievements" && <TripAchievementsPanel />}
 
               {/* TAB 6: MAP PREFERENCES */}
               {activeTab === "map_prefs" && (

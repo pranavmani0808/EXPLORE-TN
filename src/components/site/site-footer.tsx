@@ -51,6 +51,9 @@ export function SiteFooter() {
               <Link to="/legal/security" className="hover:text-sky-600 transition flex items-center gap-1.5">
                 <Shield className="size-3 text-sky-600" /> Security & Trust
               </Link>
+              <Link to="/legal/photo-credits" className="hover:text-sky-600 transition flex items-center gap-1.5">
+                <FileText className="size-3 text-sky-600" /> Photo Credits
+              </Link>
               <Link to="/support" className="hover:text-sky-600 transition flex items-center gap-1.5">
                 <Heart className="size-3 text-sky-600" /> Traveler Support & FAQs
               </Link>
