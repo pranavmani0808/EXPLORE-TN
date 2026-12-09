@@ -246,7 +246,8 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
           s.slug.includes("kodai") ||
           s.slug.includes("meenakshi") ||
           s.slug.includes("hogenakkal") ||
-          s.rating >= 4.7
+          // 4.7 is the default rating for unrated places, so it would match almost everything.
+          s.rating >= 4.8
         );
       }
 
@@ -359,7 +360,8 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     });
     return rows.filter((r) => r.spots.length > 0);
   }, [filteredSpots]);
-  const showRows = spotRows.length >= 2;
+  // Category rows only for the full list (or a search across it); a chip like Trending shows its own grid.
+  const showRows = activeCategory === "all" && spotRows.length >= 2;
 
   // The row crossing the middle of the list stays sharp; the others blur.
   const [focusedRow, setFocusedRow] = useState<string | null>(null);
