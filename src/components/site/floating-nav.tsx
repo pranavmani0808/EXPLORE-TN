@@ -1091,14 +1091,18 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             {lang === "ta" ? "பயண வழிசெலுத்தல்" : "TRAVEL NAVIGATION"}
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <Link
-              to="/madurai"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300"
+            {/* Same as desktop: open the Explore Places popup (it used to jump to the Madurai page). */}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                setDistrictsModalOpen(true);
+              }}
+              className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300 text-left"
             >
               <Landmark className="size-4 text-sky-600" />
               <span>{lang === "ta" ? "மாவட்டங்கள்" : "Destinations"}</span>
-            </Link>
+            </button>
             <Link
               to="/explore"
               onClick={() => setOpen(false)}
