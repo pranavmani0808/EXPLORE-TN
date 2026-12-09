@@ -39,6 +39,7 @@ import { saveTripToUserAccount } from "@/lib/user-saved-trips";
 import { PlannerApiRepository, PlannerChatResponseDTO, SuggestedCategoryItem } from "@/lib/api-client/planner";
 import { resolvePlace, searchEntities, CategorizedSearchResult } from "@/lib/data/canonical-places";
 import { getUserHomeLocation } from "@/lib/user-location-manager";
+import { getStoredPreferences } from "@/components/site/explorer-onboarding-modal";
 import {
   Map,
   MapMarker,
@@ -143,7 +144,12 @@ function PlannerPage() {
     "🛕 Temples & Heritage",
     "🍲 Local Tamil Food"
   ]);
-  const [customTransport, setCustomTransport] = useState<string>("Car");
+  // Start with the travel mode the user picked in the welcome setup.
+  const [customTransport, setCustomTransport] = useState<string>(() => {
+    if (typeof window === "undefined") return "Car";
+    const first = getStoredPreferences().transportMode[0];
+    return first === "Public transport" ? "Bus" : first === "Bike" ? "Bike" : "Car";
+  });
 
   // Autocomplete Suggestions State & Outside Click Refs
   const [showDestDropdown, setShowDestDropdown] = useState(false);
@@ -328,7 +334,8 @@ function PlannerPage() {
     if (urlDest && !urlPrompt) {
       initializedRef.current = true;
       setSelectedDestination(urlDest);
-      setCustomOrigin(urlDest);
+      // Start from the user's home town, not the destination itself.
+      setCustomOrigin(getUserHomeLocation().name);
       setShowCustomizer(true);
     } else if (urlPrompt) {
       initializedRef.current = true;
