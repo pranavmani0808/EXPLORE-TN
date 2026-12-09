@@ -42,7 +42,7 @@ import { Skiper96, TabItemOrSeparator } from "@/components/ui/skiper96";
 import { getCurrentAuthUser, UserProfile, updateProfileUser, clearAuthSession } from "@/lib/auth-rbac";
 import { syncUserWithServer } from "@/lib/user-sync";
 import { getStoredPreferences, saveStoredPreferences } from "@/components/site/explorer-onboarding-modal";
-import { supabase } from "@/lib/supabase-client";
+import { useClerk, useUser } from "@clerk/tanstack-react-start";
 import {
   getSavedPlaces,
   removeSavedPlace,
@@ -75,6 +75,8 @@ export interface ExplorerSettingsModalProps {
 
 export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" }: ExplorerSettingsModalProps) {
   const [activeTab, setActiveTab] = useState(defaultTab);
+  const { user: clerkUser } = useUser();
+  const clerk = useClerk();
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
   useEffect(() => {
@@ -194,8 +196,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       setPasswordStatusMsg({ type: "error", text: "Please enter your current password." });
       return;
     }
-    if (newPassword.length < 6) {
-      setPasswordStatusMsg({ type: "error", text: "New password must be at least 6 characters long." });
+    if (newPassword.length < 8) {
+      setPasswordStatusMsg({ type: "error", text: "New password must be at least 8 characters long." });
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -207,26 +209,12 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     try {
       const emailToUse = email || currentUser?.email;
       if (emailToUse) {
-        // Verify old password
-        const { error: signInErr } = await supabase.auth.signInWithPassword({
-          email: emailToUse,
-          password: oldPassword,
-        });
-
-        if (signInErr) {
+        if (!clerkUser) throw new Error("Please sign in again.");
+        try {
+          await clerkUser.updatePassword({ currentPassword: oldPassword, newPassword });
+        } catch (err: any) {
           setIsUpdatingPassword(false);
-          setPasswordStatusMsg({ type: "error", text: "Incorrect current password. Please try again." });
-          return;
-        }
-
-        // Update password
-        const { error: updateErr } = await supabase.auth.updateUser({
-          password: newPassword,
-        });
-
-        if (updateErr) {
-          setIsUpdatingPassword(false);
-          setPasswordStatusMsg({ type: "error", text: updateErr.message || "Failed to update password." });
+          setPasswordStatusMsg({ type: "error", text: err?.errors?.[0]?.longMessage || err?.message || "Failed to update password." });
           return;
         }
 
@@ -248,18 +236,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     if (!emailToUse) return;
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
-    try {
-      const { error } = await supabase.auth.resetPasswordForEmail(emailToUse);
-      if (error && !error.message.includes("fetch")) {
-        console.warn("[ExplorerSettingsModal] Reset password error:", error.message);
-      }
-      setIsSendingResetEmail(false);
-      setResetEmailStatus(`Password reset link sent to ${emailToUse}. Check your inbox.`);
-      toast.success("Reset link sent to your registered email!");
-    } catch (err: any) {
-      setIsSendingResetEmail(false);
-      setResetEmailStatus("Failed to send reset email. Please try again later.");
-    }
+    // Clerk resets a forgotten password from its sign-in screen; signed-in users
+    // set a new one from the account window's Security tab.
+    clerk.openUserProfile();
+    setIsSendingResetEmail(false);
+    setResetEmailStatus("Open the Security tab in the account window to set a new password.");
   };
 
   useEffect(() => {
@@ -349,17 +330,25 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       preferOptions: aiPreferOptions,
     });
     if (currentUser) {
-      // Personal details live in the Supabase account's metadata; a new email needs confirming from the inbox.
+      // Personal details live in the Clerk user's metadata.
       const emailChanged = !!email && email !== currentUser.email;
-      const { error: authErr } = await supabase.auth.updateUser({
-        ...(emailChanged ? { email } : {}),
-        data: { full_name: name, username, phone, age, height_cm: heightCm, weight_kg: weightKg, blood_group: bloodGroup, address_line: addressLine, address_city: addressCity, pincode },
-      });
-      if (authErr) {
-        toast.error(`Couldn't update your account: ${authErr.message}`);
+      try {
+        const [firstName, ...rest] = name.trim().split(/\s+/);
+        await clerkUser?.update({
+          firstName: firstName || undefined,
+          lastName: rest.join(" ") || undefined,
+          unsafeMetadata: { ...clerkUser.unsafeMetadata, username, phone, age, height_cm: heightCm, weight_kg: weightKg, blood_group: bloodGroup, address_line: addressLine, address_city: addressCity, pincode },
+        });
+      } catch (err: any) {
+        toast.error(`Couldn't update your account: ${err?.errors?.[0]?.longMessage || err?.message}`);
         return;
       }
-      if (emailChanged) toast.info(`Confirmation link sent to ${email}. Your email changes once you confirm it.`);
+      // Clerk verifies a new email with a code, which its account window handles.
+      if (emailChanged) {
+        setEmail(currentUser.email);
+        toast.info("To change your email, add and verify it in the account window that just opened.");
+        clerk.openUserProfile();
+      }
       updateProfileUser({ name });
 
       // Persist profile updates directly to Supabase (identity comes from the
@@ -1543,9 +1532,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     {/* Google Account */}
                     {(() => {
                       const isGoogleConnected = Boolean(
-                        currentUser?.authProvider === "google" ||
-                        currentUser?.id?.startsWith("usr-g-") ||
-                        (currentUser?.email && !currentUser?.authProvider?.includes("apple"))
+                        clerkUser?.externalAccounts.some((a) => a.provider === "google")
                       );
 
                       return (
@@ -1568,10 +1555,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           ) : (
                             <button
                               type="button"
-                              onClick={async () => {
-                                const { triggerGoogleSignIn } = await import("@/lib/google-auth");
-                                await triggerGoogleSignIn();
-                              }}
+                              onClick={() => clerk.openUserProfile()}
                               className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-900 font-bold text-[11px] hover:bg-white hover:text-black transition cursor-pointer"
                             >
                               Connect Google

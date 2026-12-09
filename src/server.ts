@@ -22,7 +22,7 @@ import { checkRateLimit, getClientIp } from "./lib/security/rate-limiter";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
-  verifySupabaseSession,
+  verifySession,
   unauthorized,
   forbidden,
   requireAdmin,
@@ -167,9 +167,9 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     }
 
-    // Writes require a verified Supabase session; identity is derived from the
+    // Writes require a verified Clerk session; identity is derived from the
     // token, never from the request body.
-    const verified = await verifySupabaseSession(request);
+    const verified = await verifySession(request);
 
     let supabaseAdmin;
     try {
@@ -410,7 +410,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   if (path === "/api/v1/places" && method === "POST") {
     // Writes require a signed-in explorer: the service key bypasses RLS, so
     // this endpoint must never be anonymous.
-    const placeSession = await verifySupabaseSession(request);
+    const placeSession = await verifySession(request);
     if (!placeSession) return unauthorized();
 
     // Rate limit write endpoint: 20 creations per hour per IP
@@ -710,10 +710,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 // 'unsafe-eval' is only needed by Vite's dev runtime (HMR/module transforms);
-// production builds never receive it. Firebase domains were dropped after the
-// Google auth migration to Supabase OAuth.
+// production builds never receive it. Clerk (sign-in) loads its script from the
+// instance's Frontend API host and uses Cloudflare Turnstile for bot protection.
+function clerkFrontendApiHost(): string | null {
+  const key = process.env["VITE_CLERK_PUBLISHABLE_KEY"] || process.env["CLERK_PUBLISHABLE_KEY"] || "";
+  const encoded = key.split("_")[2];
+  if (!encoded) return null;
+  try {
+    return Buffer.from(encoded, "base64").toString("utf8").replace(/\$$/, "") || null;
+  } catch {
+    return null;
+  }
+}
+
 function buildContentSecurityPolicy(): string {
   const isDev = process.env["NODE_ENV"] !== "production";
+  const clerkHost = clerkFrontendApiHost();
+  const clerkSrc = [...(clerkHost ? [`https://${clerkHost}`] : []), "https://challenges.cloudflare.com", "https://*.protect.clerk.com"];
   const scriptSrc = [
     "'self'",
     "'unsafe-inline'",
@@ -721,6 +734,7 @@ function buildContentSecurityPolicy(): string {
     "https://apis.google.com",
     "https://maps.googleapis.com",
     "https://unpkg.com",
+    ...clerkSrc,
   ].join(" ");
   return [
     "default-src 'self'",
@@ -729,7 +743,8 @@ function buildContentSecurityPolicy(): string {
     "img-src 'self' data: blob: https:",
     "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https: wss:",
-    "frame-src 'self' https://apis.google.com https://*.google.com",
+    "frame-src 'self' https://apis.google.com https://*.google.com https://challenges.cloudflare.com",
+    "worker-src 'self' blob:",
   ].join("; ");
 }
 

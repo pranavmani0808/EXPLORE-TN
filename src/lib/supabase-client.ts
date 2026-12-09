@@ -1,22 +1,24 @@
 // src/lib/supabase-client.ts
 import { createClient } from "@supabase/supabase-js"
 
-const supabaseUrl = process.env.VITE_SUPABASE_URL!
-const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY!
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
-
-/**
- * Returns the access token of the currently authenticated Supabase session, if available.
- */
-export async function getSupabaseAccessToken(): Promise<string | null> {
+/** Clerk session token of the signed-in user (null when signed out or on the server). */
+export async function getClerkSessionToken(): Promise<string | null> {
+  if (typeof window === "undefined") return null;
   try {
-    const { data } = await supabase.auth.getSession();
-    return data?.session?.access_token || null;
+    return (await (window as any).Clerk?.session?.getToken()) ?? null;
   } catch {
     return null;
   }
 }
+
+// Sign-in is handled by Clerk. Supabase accepts the Clerk session token through its
+// Clerk third-party auth integration, so RLS sees the Clerk user id in auth.jwt()->>'sub'.
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  accessToken: getClerkSessionToken,
+})
 
 /**
  * Create a Supabase client that uses the service‑role key.

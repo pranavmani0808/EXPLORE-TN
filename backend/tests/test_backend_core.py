@@ -1,12 +1,13 @@
+from backend.tests.conftest import sign_test_token
 import pytest
 import jwt, time
 from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.core.config import settings
-from backend.app.core.security import decode_supabase_jwt, UserContext
+from backend.app.core.security import decode_clerk_jwt, UserContext
 
 client = TestClient(app)
-ADMIN_TOKEN = jwt.encode({"sub": "usr-sa-1", "email": "admin@exploretn.com", "app_metadata": {"role": "super_admin"}, "exp": int(time.time()) + 3600}, settings.SUPABASE_JWT_SECRET, algorithm=settings.ALGORITHM)
+ADMIN_TOKEN = sign_test_token({"sub": "usr-sa-1", "email": "admin@exploretn.com", "app_role": "super_admin", "exp": int(time.time()) + 3600})
 
 # 1. Test Infrastructure Health & Readiness
 def test_health_and_readiness():
@@ -66,7 +67,7 @@ def test_permission_rbac_enforcement():
     def mock_explorer_auth():
         return UserContext(id="usr-99", name="Anand", email="anand@gmail.com", role="explorer")
 
-    app.dependency_overrides[decode_supabase_jwt] = mock_explorer_auth
+    app.dependency_overrides[decode_clerk_jwt] = mock_explorer_auth
 
     payload = {
         "name": "Yercaud Peak",
@@ -88,7 +89,7 @@ def test_self_approval_restriction():
     def mock_place_manager_auth():
         return UserContext(id="usr-manager-2", name="Arun", email="arun@exploretn.com", role="place_manager")
 
-    app.dependency_overrides[decode_supabase_jwt] = mock_place_manager_auth
+    app.dependency_overrides[decode_clerk_jwt] = mock_place_manager_auth
 
     # Place Manager trying to verify a place created by himself (usr-manager-2)
     res = client.post("/api/v1/places/p-1/verify")

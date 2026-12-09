@@ -11,9 +11,10 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/explorer_tn"
     REDIS_URL: str = "redis://localhost:6379/0"
     
-    # Security & JWT
-    SUPABASE_JWT_SECRET: str = ""
-    ALGORITHM: str = "HS256"
+    # Security & JWT: user sign-in is Clerk; tokens are verified against Clerk's JWKS.
+    # Set CLERK_PUBLISHABLE_KEY (same value as VITE_CLERK_PUBLISHABLE_KEY) or CLERK_JWKS_URL.
+    CLERK_PUBLISHABLE_KEY: str = ""
+    CLERK_JWKS_URL: str = ""
     
     # AI API Configuration
     AI_API_KEY: str = ""

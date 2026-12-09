@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, Request
 from typing import List, Optional
 from backend.app.schemas.places import PlaceCreate, PlaceResponse, PlaceFeedbackCreate
 from backend.app.schemas.envelope import ResponseEnvelope, MetaInfo
-from backend.app.core.security import decode_supabase_jwt, check_permission, UserContext, verify_self_approval_restriction
+from backend.app.core.security import decode_clerk_jwt, check_permission, UserContext, verify_self_approval_restriction
 from backend.app.services.places_service import places_service
 from backend.app.services.weather_service import weather_service
 

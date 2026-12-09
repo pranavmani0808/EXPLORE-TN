@@ -54,6 +54,8 @@ import { Route as PaymentPendingRouteImport } from './routes/payment.pending'
 import { Route as PaymentSuccessRouteImport } from './routes/payment.success'
 import { Route as PlaceSlugRouteImport } from './routes/place.$slug'
 import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
+import { Route as SignInSplatRouteImport } from './routes/sign-in.$'
+import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
 import { Route as TrailsSlugRouteImport } from './routes/trails.$slug'
 import { Route as TrailsArupadaiVeeduRouteImport } from './routes/trails.arupadai-veedu'
 import { Route as TrailsPanchaBhootaRouteImport } from './routes/trails.pancha-bhoota'
@@ -284,6 +286,16 @@ const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => SettingsRoute,
 } as any)
+const SignInSplatRoute = SignInSplatRouteImport.update({
+  id: '/sign-in/$',
+  path: '/sign-in/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpSplatRoute = SignUpSplatRouteImport.update({
+  id: '/sign-up/$',
+  path: '/sign-up/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrailsSlugRoute = TrailsSlugRouteImport.update({
   id: '/trails/$slug',
   path: '/trails/$slug',
@@ -344,6 +356,8 @@ export interface FileRoutesByFullPath {
   '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/settings/security': typeof SettingsSecurityRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
   '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
   '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
@@ -394,6 +408,8 @@ export interface FileRoutesByTo {
   '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/settings/security': typeof SettingsSecurityRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
   '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
   '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
@@ -445,6 +461,8 @@ export interface FileRoutesById {
   '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
   '/settings/security': typeof SettingsSecurityRoute
+  '/sign-in/$': typeof SignInSplatRoute
+  '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
   '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
   '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
@@ -497,6 +515,8 @@ export interface FileRouteTypes {
     | '/payment/success'
     | '/place/$slug'
     | '/settings/security'
+    | '/sign-in/$'
+    | '/sign-up/$'
     | '/trails/$slug'
     | '/trails/arupadai-veedu'
     | '/trails/pancha-bhoota'
@@ -547,6 +567,8 @@ export interface FileRouteTypes {
     | '/payment/success'
     | '/place/$slug'
     | '/settings/security'
+    | '/sign-in/$'
+    | '/sign-up/$'
     | '/trails/$slug'
     | '/trails/arupadai-veedu'
     | '/trails/pancha-bhoota'
@@ -597,6 +619,8 @@ export interface FileRouteTypes {
     | '/payment/success'
     | '/place/$slug'
     | '/settings/security'
+    | '/sign-in/$'
+    | '/sign-up/$'
     | '/trails/$slug'
     | '/trails/arupadai-veedu'
     | '/trails/pancha-bhoota'
@@ -646,6 +670,8 @@ export interface RootRouteChildren {
   PaymentPendingRoute: typeof PaymentPendingRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
+  SignInSplatRoute: typeof SignInSplatRoute
+  SignUpSplatRoute: typeof SignUpSplatRoute
   TrailsSlugRoute: typeof TrailsSlugRoute
   TrailsArupadaiVeeduRoute: typeof TrailsArupadaiVeeduRoute
   TrailsPanchaBhootaRoute: typeof TrailsPanchaBhootaRoute
@@ -970,6 +996,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsSecurityRouteImport
       parentRoute: typeof SettingsRoute
     }
+    '/sign-in/$': {
+      id: '/sign-in/$'
+      path: '/sign-in/$'
+      fullPath: '/sign-in/$'
+      preLoaderRoute: typeof SignInSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up/$': {
+      id: '/sign-up/$'
+      path: '/sign-up/$'
+      fullPath: '/sign-up/$'
+      preLoaderRoute: typeof SignUpSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trails/$slug': {
       id: '/trails/$slug'
       path: '/trails/$slug'
@@ -1059,6 +1099,8 @@ const rootRouteChildren: RootRouteChildren = {
   PaymentPendingRoute: PaymentPendingRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   PlaceSlugRoute: PlaceSlugRoute,
+  SignInSplatRoute: SignInSplatRoute,
+  SignUpSplatRoute: SignUpSplatRoute,
   TrailsSlugRoute: TrailsSlugRoute,
   TrailsArupadaiVeeduRoute: TrailsArupadaiVeeduRoute,
   TrailsPanchaBhootaRoute: TrailsPanchaBhootaRoute,

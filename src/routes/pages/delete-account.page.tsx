@@ -1,7 +1,6 @@
 // src/routes/pages/delete-account.page.tsx
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { supabase } from "@/lib/supabase-client"
 
 export default function DeleteAccountPage() {
   const [loading, setLoading] = useState(false)
@@ -16,8 +15,7 @@ export default function DeleteAccountPage() {
     setLoading(true)
     setError(null)
     try {
-      const { error: delErr } = await supabase.auth.signOut()
-      if (delErr) throw delErr
+      await (window as any).Clerk?.signOut()
       // OPTIONAL: call a server endpoint to delete the Supabase row if needed.
       const res = await fetch("/api/v1/user/delete", {
         method: "DELETE",

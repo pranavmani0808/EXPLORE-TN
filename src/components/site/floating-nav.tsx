@@ -284,15 +284,9 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   ];
 
   const handleLogOut = async () => {
-    try {
-      const { supabase } = await import("@/lib/supabase-client");
-      await supabase.auth.signOut().catch(() => null);
-    } catch {
-      // ignore
-    }
     clearAuthSession();
     setCurrentUser(null);
-    authGuardLogout();
+    await authGuardLogout();
     setSettingsMenuOpen(false);
     if (typeof window !== "undefined") {
       window.location.replace("/");
@@ -897,7 +891,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                             type="button"
                             onClick={() => {
                               setSettingsMenuOpen(false);
-                              openAuthModal("Create an account to save your personalized AI route plans and unlock trails.");
+                              openAuthModal("Create an account to save your personalized AI route plans and unlock trails.", "signUp");
                             }}
                             className="flex items-center gap-1.5 rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-sky-600 transition cursor-pointer shadow-md shadow-sky-500/20"
                           >
