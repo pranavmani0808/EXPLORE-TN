@@ -285,6 +285,25 @@ function TripPlannerPage() {
     const originParam = params.get("origin") || params.get("start") || params.get("from");
     const hometownParam = params.get("hometown");
 
+    // No trip in the link: open the plan kept in this browser (e.g. places added on the Explore page).
+    const plan = getActiveTrip();
+    if (plan && !destParam && !originParam) {
+      if (plan.originName) {
+        setOriginText(plan.originName);
+        setOriginName(plan.originName);
+        setOriginCoords({ lat: plan.originLat, lng: plan.originLng });
+      }
+      if (plan.destinationName) {
+        setDestText(plan.destinationName);
+        setDestName(plan.destinationName);
+        setDestCoords({ lat: plan.destinationLat, lng: plan.destinationLng });
+      }
+      setExtraStops(plan.stops);
+      setTravelMode(plan.travelMode);
+      if (plan.travelDate) setTravelDate(plan.travelDate);
+      if (plan.departureTime) setDepartureTime(plan.departureTime);
+    }
+
     if (destParam) {
       setDestText(destParam);
       setDestName(destParam);
@@ -350,6 +369,7 @@ function TripPlannerPage() {
   // ── Map
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const leafletMapRef = useRef<any>(null);
+  const [mapReady, setMapReady] = useState(false);
   const leafletModRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
   const polylineRef = useRef<any>(null);
@@ -430,6 +450,8 @@ function TripPlannerPage() {
       addedAt: new Date().toISOString(),
     };
     setExtraStops((prev) => prev.some((p) => p.id === s.id) ? prev : [...prev, stop]);
+    addStopToTrip(stop);
+    setActiveTrip(getActiveTrip());
     setStopText("");
     setShowStopDrop(false);
   }, []);
@@ -492,11 +514,13 @@ function TripPlannerPage() {
     let map: any;
     (async () => {
       const L = await import("leaflet");
+      await import("leaflet/dist/leaflet.css");
       leafletModRef.current = L;
       if (!mapContainerRef.current || leafletMapRef.current) return;
 
       map = L.map(mapContainerRef.current, { zoomControl: false, attributionControl: false })
         .setView([10.5, 78.5], 7);
+      leafletMapRef.current = map;
 
       try {
         const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
@@ -507,7 +531,7 @@ function TripPlannerPage() {
       }
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
-      leafletMapRef.current = map;
+      setMapReady(true);
     })();
 
     return () => {
@@ -572,7 +596,7 @@ function TripPlannerPage() {
     if (bounds.isValid()) {
       map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
     }
-  }, [originCoords, destCoords, extraStops, routeResult]);
+  }, [mapReady, originCoords, destCoords, extraStops, routeResult]);
 
   // ─────────────────────────────────────────────────────
   // Add to trip handler (from nearby section)
@@ -635,9 +659,9 @@ function TripPlannerPage() {
 
   return (
     <AppShell>
-      <div className="min-h-screen bg-[#080d14] text-white">
+      <div className="mt-24 min-h-screen bg-[#080d14] text-white">
         {/* ── Header ──────────────────────────────────────────── */}
-        <div className="bg-[#0d1520]/90 backdrop-blur-xl border-b border-white/10 sticky top-0 z-30 px-4 py-3 flex items-center gap-3">
+        <div className="bg-[#0d1520]/90 backdrop-blur-xl border-b border-white/10 px-4 py-3 flex items-center gap-3">
           <Compass className="w-5 h-5 text-sky-500" />
           <div>
             <h1 className="text-sm font-extrabold text-white">Smart Trip Planner</h1>
@@ -646,7 +670,7 @@ function TripPlannerPage() {
           {activeTrip && (
             <div className="ml-auto flex items-center gap-2">
               <span className="text-[10px] font-semibold text-sky-500 bg-sky-500/15 border border-sky-500/30 px-2 py-1 rounded-full">
-                🗺️ {activeTrip.originName} → {activeTrip.destinationName}
+                🗺️ {[activeTrip.originName, activeTrip.destinationName].filter(Boolean).join(" → ") || "My plan"}
               </span>
               <button
                 type="button"
@@ -744,7 +768,7 @@ function TripPlannerPage() {
                           <span className="w-4 h-4 bg-amber-500 text-black rounded-full flex items-center justify-center text-[9px] font-black">{i + 1}</span>
                           {stop.name}
                         </span>
-                        <button type="button" onClick={() => setExtraStops((prev) => prev.filter((_, idx) => idx !== i))} className="text-slate-500 hover:text-rose-400">
+                        <button type="button" onClick={() => handleRemoveStop(stop.id)} className="text-slate-500 hover:text-rose-400">
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -886,7 +910,7 @@ function TripPlannerPage() {
                         <span className="w-3 h-3 border-l-2 border-white/20 ml-1 mr-1 inline-block" />
                         <span className="w-5 h-5 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-[9px] shrink-0">{i + 1}</span>
                         <span className="text-amber-300 font-semibold truncate">{stop.name}</span>
-                        <button type="button" onClick={() => setExtraStops((p) => p.filter((_, idx) => idx !== i))} className="ml-auto text-slate-600 hover:text-rose-400">
+                        <button type="button" onClick={() => handleRemoveStop(stop.id)} className="ml-auto text-slate-600 hover:text-rose-400">
                           <X className="w-3 h-3" />
                         </button>
                       </div>
@@ -933,7 +957,7 @@ function TripPlannerPage() {
             <div className="lg:col-span-3">
               <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl h-[500px] lg:h-[640px] relative">
                 <div ref={mapContainerRef} className="w-full h-full" />
-                {!originCoords && !destCoords && (
+                {!originCoords && !destCoords && !extraStops.length && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="bg-black/70 backdrop-blur-md rounded-2xl px-6 py-4 text-center space-y-2">
                       <MapPin className="w-8 h-8 text-sky-500 mx-auto" />
