@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, Clock, MapPin, Navigation, Ticket } from "lucide-react";
+import { ChevronDown, Clock, DoorOpen, MapPin, Navigation, Ticket } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
 import { AppShell } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
 import { Map, MapMarker, MapRoute } from "@/components/ui/mapcn";
 import { supabase } from "@/lib/supabase-client";
+import { tripPlace } from "@/lib/trip-place";
 
 // A trip plan that staff built for a client in the admin portal. Anyone with the link can read it.
 export const Route = createFileRoute("/trip/$id")({
@@ -31,6 +32,9 @@ type TripPlace = {
   image_url?: string;
   time?: string | null;
   fare?: string | null;
+  hours?: string | null;
+  address?: string | null;
+  highlights?: string[];
 };
 type ClientTrip = {
   title: string;
@@ -106,8 +110,7 @@ const rise = {
 function TripStory({ trip }: { trip: ClientTrip }) {
   const [active, setActive] = useState(0);
   const days = useRef<(HTMLElement | null)[]>([]);
-  // Plans may be titled "3 days in Munnar"; the greeting needs only "Munnar".
-  const place = trip.title.replace(/^\d+\s*days?\s+(trip\s+)?(in|to|at)\s+/i, "");
+  const place = tripPlace(trip.title);
   const places = trip.days.flatMap((d) => d.places);
   const cover = places.find((p) => p.image_url)?.image_url;
 
@@ -245,7 +248,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                 Day {i + 1}
               </h2>
               {!day.places.length && <p className="mt-3 text-slate-600">A free day.</p>}
-              <ol className="mt-5 space-y-5">
+              <ol className="group/day mt-5 space-y-5">
                 {day.places.map((p, n) => (
                   <motion.li
                     key={n}
@@ -253,36 +256,62 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                     transition={{ duration: 0.6, delay: 0.05 * Math.min(n, 4) }}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:flex"
+                    className={`group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-[translate,filter,border-color,box-shadow] duration-300 motion-reduce:transition-none sm:flex ${
+                      i === active
+                        ? "hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl motion-reduce:hover:translate-y-0 [@media(hover:hover)]:group-has-[>li:hover]/day:not-hover:blur-[2px]"
+                        : ""
+                    }`}
                   >
-                    <SafeImage
-                      src={p.image_url}
-                      alt={p.name}
-                      className="h-44 w-full shrink-0 object-cover sm:h-auto sm:w-52"
-                    />
+                    <div className="relative h-44 shrink-0 overflow-hidden sm:h-auto sm:w-52">
+                      <SafeImage
+                        src={p.image_url}
+                        alt={p.name}
+                        className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transform-none"
+                      />
+                      {p.time && (
+                        <p className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-slate-950/55 px-3 py-1 text-sm font-semibold text-white backdrop-blur-md">
+                          <Clock className="size-4 shrink-0" aria-hidden />
+                          <span className="sr-only">Visit time</span> {p.time}
+                        </p>
+                      )}
+                    </div>
                     <div className="min-w-0 p-4">
                       <h3 className="text-lg font-bold text-slate-900">
                         {n + 1}. {p.name}
                       </h3>
-                      {(p.time || p.fare) && (
-                        <dl className="mt-2 flex flex-wrap gap-2 text-sm font-semibold">
-                          {p.time && (
-                            <div className="flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-sky-800">
-                              <Clock className="size-4" aria-hidden />
-                              <dt className="sr-only">Time</dt>
-                              <dd>{p.time}</dd>
-                            </div>
-                          )}
-                          {p.fare && (
-                            <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-emerald-800">
-                              <Ticket className="size-4" aria-hidden />
-                              <dt className="sr-only">Fare</dt>
-                              <dd>{p.fare}</dd>
-                            </div>
-                          )}
-                        </dl>
+                      {p.description && (
+                        <p className="mt-2 text-sm text-slate-600">{p.description}</p>
                       )}
-                      <p className="mt-2 text-sm text-slate-600">{p.description}</p>
+                      {!!p.highlights?.length && (
+                        <ul aria-label="Highlights" className="mt-3 flex flex-wrap gap-1.5">
+                          {p.highlights.map((h) => (
+                            <li
+                              key={h}
+                              className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-800"
+                            >
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <dl className="mt-3 space-y-1.5 text-sm text-slate-700">
+                        {(
+                          [
+                            [DoorOpen, "Open", p.hours],
+                            [Ticket, "Fare", p.fare],
+                            [MapPin, "Address", p.address],
+                          ] as const
+                        ).map(
+                          ([Icon, label, value]) =>
+                            value && (
+                              <div key={label} className="flex gap-2">
+                                <Icon className="mt-0.5 size-4 shrink-0 text-sky-600" aria-hidden />
+                                <dt className="font-semibold text-slate-900">{label}:</dt>
+                                <dd className="min-w-0">{value}</dd>
+                              </div>
+                            ),
+                        )}
+                      </dl>
                       <a
                         href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
                         target="_blank"
