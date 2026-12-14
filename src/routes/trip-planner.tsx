@@ -25,6 +25,7 @@ import {
   addStopToTrip, removeStopFromTrip, estimateFuelCost, formatDuration,
   ActiveTrip, TripStop
 } from "@/lib/trip-store";
+import { loadTnPlaces, suggestPlaces, type TnPlaceList } from "@/lib/tn-places";
 import { savePlaceToCollection, getSavedPlaces } from "@/lib/explorer-gamification";
 
 export const Route = createFileRoute("/trip-planner")({
@@ -94,16 +95,16 @@ const CAT_COLOR: Record<string, string> = {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function buildSuggestions(query: string): LocationSuggestion[] {
+function buildSuggestions(query: string, tnPlaces: TnPlaceList | null): LocationSuggestion[] {
   if (!query.trim()) return [];
-  const results = searchEntities(query).slice(0, 8);
-  return results.map((r) => ({
+  const own = searchEntities(query).map((r) => ({
     id: r.id,
     name: r.name,
     sublabel: r.sublabel,
     lat: r.place?.latitude ?? r.area?.latitude ?? 0,
     lng: r.place?.longitude ?? r.area?.longitude ?? 0,
   })).filter((s) => s.lat !== 0);
+  return suggestPlaces(query, own, tnPlaces);
 }
 
 function catColorClass(cat: string) {
@@ -333,6 +334,9 @@ function TripPlannerPage() {
   }, []);
 
   // ── Autocomplete suggestions
+  const [tnPlaces, setTnPlaces] = useState<TnPlaceList | null>(null);
+  // If the list can't load, the boxes still suggest the site's own places.
+  const loadPlaces = () => { loadTnPlaces().then(setTnPlaces, () => {}); };
   const [originSugs, setOriginSugs] = useState<LocationSuggestion[]>([]);
   const [hometownSugs, setHometownSugs] = useState<LocationSuggestion[]>([]);
   const [destSugs, setDestSugs] = useState<LocationSuggestion[]>([]);
@@ -407,20 +411,20 @@ function TripPlannerPage() {
   // Autocomplete handlers
   // ─────────────────────────────────────────────────────
   useEffect(() => {
-    setOriginSugs(buildSuggestions(originText));
-  }, [originText]);
+    setOriginSugs(buildSuggestions(originText, tnPlaces));
+  }, [originText, tnPlaces]);
 
   useEffect(() => {
-    setHometownSugs(buildSuggestions(hometownText));
-  }, [hometownText]);
+    setHometownSugs(buildSuggestions(hometownText, tnPlaces));
+  }, [hometownText, tnPlaces]);
 
   useEffect(() => {
-    setDestSugs(buildSuggestions(destText));
-  }, [destText]);
+    setDestSugs(buildSuggestions(destText, tnPlaces));
+  }, [destText, tnPlaces]);
 
   useEffect(() => {
-    setStopSugs(buildSuggestions(stopText));
-  }, [stopText]);
+    setStopSugs(buildSuggestions(stopText, tnPlaces));
+  }, [stopText, tnPlaces]);
 
   const handleSelectHometown = useCallback((s: LocationSuggestion) => {
     setHometownText(s.name);
@@ -704,7 +708,7 @@ function TripPlannerPage() {
                   onSelect={handleSelectOrigin}
                   suggestions={originSugs}
                   showDropdown={showOriginDrop && originSugs.length > 0}
-                  onFocus={() => setShowOriginDrop(true)}
+                  onFocus={() => { loadPlaces(); setShowOriginDrop(true); }}
                   onBlur={() => setShowOriginDrop(false)}
                 />
 
@@ -741,7 +745,7 @@ function TripPlannerPage() {
                   onSelect={handleSelectHometown}
                   suggestions={hometownSugs}
                   showDropdown={showHometownDrop && hometownSugs.length > 0}
-                  onFocus={() => setShowHometownDrop(true)}
+                  onFocus={() => { loadPlaces(); setShowHometownDrop(true); }}
                   onBlur={() => setShowHometownDrop(false)}
                 />
 
@@ -755,7 +759,7 @@ function TripPlannerPage() {
                   onSelect={handleSelectDest}
                   suggestions={destSugs}
                   showDropdown={showDestDrop && destSugs.length > 0}
-                  onFocus={() => setShowDestDrop(true)}
+                  onFocus={() => { loadPlaces(); setShowDestDrop(true); }}
                   onBlur={() => setShowDestDrop(false)}
                 />
 
@@ -787,10 +791,17 @@ function TripPlannerPage() {
                     onSelect={handleAddStop}
                     suggestions={stopSugs}
                     showDropdown={showStopDrop && stopSugs.length > 0}
-                    onFocus={() => setShowStopDrop(true)}
+                    onFocus={() => { loadPlaces(); setShowStopDrop(true); }}
                     onBlur={() => setShowStopDrop(false)}
                   />
                 </div>
+
+                <p className="text-[10px] text-slate-600">
+                  Place names ©{" "}
+                  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
+                    OpenStreetMap contributors
+                  </a>
+                </p>
 
                 {/* Date & Time */}
                 <div className="grid grid-cols-2 gap-3">
