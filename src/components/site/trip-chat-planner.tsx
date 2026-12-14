@@ -576,7 +576,10 @@ function Itinerary({
         const road = roads?.[d];
         return (
           <section key={d} aria-label={`Day ${d + 1}`}>
-            <h3 className="font-display text-xl font-bold" style={{ color: dayColor(d) }}>
+            <h3
+              className="break-after-avoid font-display text-xl font-bold"
+              style={{ color: dayColor(d) }}
+            >
               Day {d + 1} at a glance
               {firstDay && (
                 <span className="ml-2 text-sm font-semibold text-slate-600">
@@ -585,7 +588,7 @@ function Itinerary({
               )}
             </h3>
             {road && (
-              <p className="text-sm text-slate-600">
+              <p className="break-after-avoid text-sm text-slate-600">
                 About {road.km} km and {formatDuration(road.minutes)} of driving between stops
               </p>
             )}
