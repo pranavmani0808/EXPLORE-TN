@@ -996,7 +996,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <div className="space-y-6 max-w-3xl text-xs">
                   <div>
                     <h3 className="text-base font-bold text-slate-900 mb-1">Travel Style</h3>
-                    <p className="text-slate-500 mb-3">Controls how AI Trip Copilot plans your daily pace and itinerary complexity.</p>
+                    <p className="text-slate-500 mb-3">Controls how the trip planner plans your daily pace and itinerary complexity.</p>
                     <div className="grid grid-cols-3 gap-3">
                       {(["Relaxed", "Balanced", "Adventure"] as const).map((style) => (
                         <button

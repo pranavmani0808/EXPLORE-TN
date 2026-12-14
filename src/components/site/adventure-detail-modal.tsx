@@ -35,7 +35,6 @@ export function AdventureDetailModal({
   if (!activity) return null;
 
   const currentImg = imgSrc || activity.image;
-  const plannerPrompt = `Plan a ${activity.name} trip to ${activity.destination}, ${activity.state}`;
 
   return (
     <AnimatePresence>
@@ -289,7 +288,7 @@ export function AdventureDetailModal({
 
           </div>
 
-          {/* Modal Footer with AI Trip Copilot CTA */}
+          {/* Modal Footer with trip planner CTA */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#121821]/90 rounded-b-3xl">
             <div>
               <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium">Estimated Package Rate</div>
@@ -298,13 +297,13 @@ export function AdventureDetailModal({
 
             <Link
               to="/planner"
-              search={{ prompt: plannerPrompt }}
+              search={{ destination: activity.destination }}
               onClick={onClose}
               className="w-full sm:w-auto"
             >
               <Button className="w-full sm:w-auto rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-6 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 text-sm">
                 <Sparkles className="size-4" />
-                <span>Plan Adventure with AI Copilot</span>
+                <span>Plan this trip</span>
                 <ArrowRight className="size-4" />
               </Button>
             </Link>

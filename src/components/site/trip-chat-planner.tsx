@@ -52,7 +52,7 @@ const FIRST_IDEAS = [
 ];
 
 /** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
-export function TripChatPlanner({ onUseForm }: { onUseForm: () => void }) {
+export function TripChatPlanner({ ask }: { ask?: string }) {
   const queryClient = useQueryClient();
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -177,6 +177,14 @@ export function TripChatPlanner({ onUseForm }: { onUseForm: () => void }) {
     }
   };
 
+  // A link can open the planner with its first message already asked.
+  const asked = useRef(false);
+  useEffect(() => {
+    if (!ask || asked.current) return;
+    asked.current = true;
+    send(ask);
+  }, []);
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     send(input);
@@ -193,13 +201,6 @@ export function TripChatPlanner({ onUseForm }: { onUseForm: () => void }) {
         >
           <header className="border-b border-slate-100 px-5 py-4">
             <h1 className="font-display text-xl font-bold text-slate-900">Plan your trip</h1>
-            <button
-              type="button"
-              onClick={onUseForm}
-              className="mt-0.5 cursor-pointer text-sm font-semibold text-sky-700 hover:underline"
-            >
-              Use the detailed form instead
-            </button>
           </header>
           <div
             ref={log}

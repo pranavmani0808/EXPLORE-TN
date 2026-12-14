@@ -37,7 +37,6 @@ export function AdventureCard({
     }
   };
 
-  const plannerPrompt = `Plan a ${activity.name} trip to ${activity.destination}, ${activity.state}`;
 
   return (
     <motion.div
@@ -144,7 +143,7 @@ export function AdventureCard({
 
             <Link
               to="/planner"
-              search={{ prompt: plannerPrompt }}
+              search={{ destination: activity.destination }}
               className="col-span-7"
             >
               <Button
