@@ -5818,4 +5818,12 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
+  {
+    "subject": "Thanjavur Big Temple (home page)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Gopuram_Corner_View_of_Thanjavur_Brihadeeswara_Temple..JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Gopuram_Corner_View_of_Thanjavur_Brihadeeswara_Temple..JPG",
+    "author": "KARTY JazZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
 ];

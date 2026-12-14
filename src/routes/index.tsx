@@ -28,6 +28,7 @@ import {
   Activity,
 } from "lucide-react";
 import heroImg from "@/assets/hero-ghats.jpg";
+import bigTempleImg from "@/assets/thanjavur-big-temple.jpg";
 import { AppShell } from "@/components/site/app-shell";
 import { HeroParticles } from "@/components/site/hero-particles";
 import { GoogleMapHero } from "@/components/site/google-map-hero";
@@ -320,8 +321,8 @@ function Index() {
         {/* SECTION 1: HERO & SEARCH (Airbnb / Popz Design Spec) */}
         <section className="relative min-h-[70vh] overflow-hidden bg-transparent pt-20 sm:pt-28">
           <HeroParticles className="absolute inset-0 -z-0" />
-          <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14">
-          <div className="max-w-3xl">
+          <div className="relative mx-auto flex max-w-6xl items-center gap-10 px-4 py-8 sm:px-6 sm:py-14">
+          <div className="min-w-0 max-w-3xl flex-1">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -343,7 +344,7 @@ function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl md:text-7xl leading-[1.05]"
+              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl leading-[1.05]"
             >
               Explore Tamil Nadu.
               <br />
@@ -410,6 +411,29 @@ function Index() {
               </Link>
             </motion.div>
           </div>
+
+          <motion.figure
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="hidden w-72 shrink-0 overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-xl lg:block xl:w-80"
+          >
+            <img
+              src={bigTempleImg}
+              alt="The carved stone tower of the Thanjavur Big Temple"
+              width={800}
+              height={1200}
+              loading="lazy"
+              className="aspect-[3/4] w-full object-cover object-top"
+            />
+            <figcaption className="p-4">
+              <p className="text-sm font-bold text-slate-900">Thanjavur Big Temple</p>
+              <p className="mt-0.5 text-xs text-slate-600">Built by Raja Raja Chola I, around 1010 CE</p>
+              <Link to="/legal/photo-credits" className="mt-1 inline-block text-[11px] text-sky-700 underline">
+                Photo: KARTY JazZ, CC BY-SA 4.0
+              </Link>
+            </figcaption>
+          </motion.figure>
         </div>
       </section>
 
