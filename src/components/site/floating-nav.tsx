@@ -73,7 +73,6 @@ const DESTINATION_CATEGORIES = [
   {
     title: "Popular Districts",
     icon: Landmark,
-    badge: "38 Available",
     items: [
       { to: "/districts/madurai", label: "Madurai District", subtitle: "Temple City & Nayak Heritage" },
       { to: "/districts/chennai", label: "Chennai District", subtitle: "Capital City & Marina Coast" },
@@ -86,7 +85,6 @@ const DESTINATION_CATEGORIES = [
   {
     title: "Hill Stations & Ghats",
     icon: Mountain,
-    badge: "Cool Escapes",
     items: [
       { to: "/districts/the-nilgiris", label: "Ooty & Coonoor", subtitle: "Toy Train & Tea Gardens" },
       { to: "/districts/dindigul", label: "Kodaikanal Hills", subtitle: "Pine Forests & Star Lake" },
@@ -99,7 +97,6 @@ const DESTINATION_CATEGORIES = [
   {
     title: "Heritage & Temples",
     icon: Landmark,
-    badge: "Sacred Sites",
     items: [
       { to: "/madurai", label: "Meenakshi Amman Temple", subtitle: "14 Painted Towers & Sculptures" },
       { to: "/districts/thanjavur", label: "Brihadeeswarar Big Temple", subtitle: "1000-Yr Chola Architecture" },
@@ -112,7 +109,6 @@ const DESTINATION_CATEGORIES = [
   {
     title: "Waterfalls & Beaches",
     icon: Waves,
-    badge: "Nature Havens",
     items: [
       { to: "/districts/dharmapuri", label: "Hogenakkal Falls", subtitle: "Niagara of South India" },
       { to: "/districts/tenkasi", label: "Courtallam Falls", subtitle: "Herbal Spa Waterfalls" },
@@ -436,11 +432,11 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 6, scale: 0.98 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 w-[840px] rounded-3xl border border-sky-100 bg-white/98 backdrop-blur-2xl p-6 shadow-2xl z-50 text-slate-800"
+                          className="absolute top-full left-0 mt-2.5 w-[720px] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-sky-100 bg-white p-4 shadow-2xl z-50 text-slate-800"
                         >
                           {/* Header Banner: Best Places for October & Trending Spots */}
-                          <div className="mb-4 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200 p-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                          <div className="mb-3 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200 p-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                               <div className="flex items-center gap-2">
                                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-500/15 text-sky-700 border border-sky-300 flex items-center gap-1">
                                   <Sparkles className="size-3 text-sky-600" /> Best for October & Trending
@@ -531,7 +527,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           </div>
 
                           {/* Categorized 4-Column Grid */}
-                          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+                          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                             {DESTINATION_CATEGORIES.map((cat) => {
                               const Icon = cat.icon;
                               return (
@@ -541,23 +537,17 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                       <Icon className="size-3.5 text-sky-600" />
                                       <span>{cat.title}</span>
                                     </span>
-                                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-mono text-slate-500">
-                                      {cat.badge}
-                                    </span>
                                   </div>
 
-                                  <div className="flex flex-col gap-1 mt-1">
+                                  <div className="flex flex-col">
                                     {cat.items.map((item) => (
                                       <Link
                                         key={item.label}
                                         to={item.to}
                                         onClick={() => setDestMenuOpen(false)}
-                                        className="group flex flex-col rounded-xl p-2 hover:bg-sky-50 transition"
+                                        className="group flex flex-col rounded-xl px-2 py-1.5 hover:bg-sky-50 transition"
                                       >
-                                        <span className="text-xs font-bold text-slate-800 group-hover:text-sky-600 transition-colors flex items-center justify-between">
-                                          <span>{item.label}</span>
-                                          <span className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-sky-600">→</span>
-                                        </span>
+                                        <span className="text-xs font-bold text-slate-800 group-hover:text-sky-600 transition-colors">{item.label}</span>
                                         <span className="text-[10px] text-slate-500 truncate mt-0.5">{item.subtitle}</span>
                                       </Link>
                                     ))}
