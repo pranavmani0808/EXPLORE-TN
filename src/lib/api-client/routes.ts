@@ -39,7 +39,7 @@ export interface IsolatedRouteResultDTO {
 
 export class RouteApiRepository {
   static async calculateRoute(request: IsolatedRouteRequestDTO): Promise<IsolatedRouteResultDTO> {
-    const { origin, destination, travelMode = "driving", requestId } = request;
+    const { origin, waypoints = [], destination, travelMode = "driving", requestId } = request;
 
     // 1. Try calling Backend API route calculation service first
     try {
@@ -89,26 +89,31 @@ export class RouteApiRepository {
       cycling: "bike",
     };
     const osrmProfile = profileMap[travelMode] || "driving";
-    const osrmUrl = `https://router.project-osrm.org/route/v1/${osrmProfile}/${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}?overview=full&geometries=geojson`;
+    // One request per leg: with a stop in between, OSRM can move a hill destination such as
+    // Yercaud 29 km away to reach a better connected road.
+    const points = [origin, ...waypoints, destination];
+    let metres = 0;
+    let seconds = 0;
+    const osrmPolyline: number[][] = []; // [lat, lng] for Leaflet
+    for (let i = 1; i < points.length; i++) {
+      const [from, to] = [points[i - 1], points[i]];
+      const res = await fetch(
+        `https://router.project-osrm.org/route/v1/${osrmProfile}/${from.longitude},${from.latitude};${to.longitude},${to.latitude}?overview=full&geometries=geojson`
+      );
+      if (!res.ok) {
+        throw new Error("Road route unavailable. Could not fetch road network geometry from routing engine.");
+      }
 
-    const res = await fetch(osrmUrl);
-    if (!res.ok) {
-      throw new Error("Road route unavailable. Could not fetch road network geometry from routing engine.");
+      const route = (await res.json()).routes?.[0];
+      if (!route?.geometry) {
+        throw new Error("Road route unavailable. No valid road network path found between locations.");
+      }
+      metres += route.distance;
+      seconds += route.duration;
+      for (const [lng, lat] of route.geometry.coordinates) osrmPolyline.push([lat, lng]);
     }
-
-    const data = await res.json();
-    if (!data.routes || data.routes.length === 0 || !data.routes[0].geometry) {
-      throw new Error("Road route unavailable. No valid road network path found between locations.");
-    }
-
-    const route = data.routes[0];
-    const distKm = Math.round((route.distance / 1000) * 10) / 10;
-    const durMins = Math.round(route.duration / 60);
-
-    // Convert OSRM GeoJSON [lng, lat] to Leaflet [lat, lng]
-    const osrmPolyline: number[][] = route.geometry.coordinates.map(
-      (pt: [number, number]) => [pt[1], pt[0]]
-    );
+    const distKm = Math.round(metres / 100) / 10;
+    const durMins = Math.round(seconds / 60);
 
     return {
       requestId,
