@@ -1,3 +1,4 @@
+import { WMO } from "@/lib/trip-overview";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {
@@ -80,7 +81,6 @@ export function DataTrustBadge({ verification }: { verification: DataVerificatio
 // 2. DESTINATION-LEVEL HILL INTELLIGENCE CARD (REGION OVERVIEW)
 // ---------------------------------------------------------
 // Live weather straight from Open-Meteo (free, no key) so the card never shows stale demo numbers.
-const WMO: Record<number, string> = { 0: "Clear Sky", 1: "Mainly Clear", 2: "Partly Cloudy", 3: "Overcast", 45: "Fog", 48: "Freezing Fog", 51: "Light Drizzle", 53: "Drizzle", 55: "Heavy Drizzle", 61: "Light Rain", 63: "Rain", 65: "Heavy Rain", 80: "Rain Showers", 81: "Heavy Showers", 82: "Violent Showers", 95: "Thunderstorm", 96: "Thunderstorm & Hail", 99: "Thunderstorm & Hail" };
 type LiveWeather = { temperatureC: number; condition: string; humidityPercent: number; windSpeedKmh: number; visibility: string; rainCondition: string; updatedAt: string };
 export function liveWeatherFromOpenMeteo(c: { temperature_2m: number; relative_humidity_2m: number; wind_speed_10m: number; weather_code: number; precipitation: number; visibility?: number; time: string }): LiveWeather {
   const v = c.visibility ?? 10000;

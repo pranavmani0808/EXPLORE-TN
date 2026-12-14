@@ -86,6 +86,8 @@ export interface MapProps {
   interactive?: boolean;
   /** Points ([lat, lng]) the map zooms to fit on load and on reset, e.g. a route's stops. */
   fitPoints?: Array<[number, number]>;
+  /** Closest zoom when fitting; raise it for stops inside one town. */
+  fitMaxZoom?: number;
   /** Change this number to re-fit the view to fitPoints. */
   fitKey?: number;
 }
@@ -98,6 +100,7 @@ export function Map({
   children,
   interactive = true,
   fitPoints,
+  fitMaxZoom = 11,
   fitKey = 0,
 }: MapProps) {
   const fitPointsRef = useRef(fitPoints);
@@ -209,9 +212,9 @@ export function Map({
   function fitView(map: any, L: any, animate = true) {
     const pts = fitPointsRef.current;
     if (pts && pts.length > 1) {
-      map.fitBounds(L.latLngBounds(pts), { padding: [56, 56], maxZoom: 11, animate });
+      map.fitBounds(L.latLngBounds(pts), { padding: [56, 56], maxZoom: fitMaxZoom, animate });
     } else if (pts && pts.length === 1) {
-      map.setView(pts[0], 11, { animate });
+      map.setView(pts[0], fitMaxZoom, { animate });
     } else {
       map.setView(initialCenter, initialZoom, { animate });
     }

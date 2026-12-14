@@ -174,6 +174,17 @@ const TYPO_DICTIONARY: Record<string, string> = {
   "chetpet lake": "Chetpet Eco-Park & Sport Fishing Lake"
 };
 
+/** True for a spelling, Tamil name, slug or alias we have on file, so not a fuzzy guess. */
+export function isKnownName(name: string): boolean {
+  return (
+    Object.hasOwn(TYPO_DICTIONARY, name) ||
+    Object.hasOwn(TAMIL_DESTINATION_MAP, name) ||
+    CANONICAL_PLACES.some(
+      (p) => p.slug.toLowerCase() === name || p.aliases?.some((a) => a.toLowerCase() === name),
+    )
+  );
+}
+
 export interface ResolvedDestinationResult {
   success: boolean;
   destination?: {

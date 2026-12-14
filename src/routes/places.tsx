@@ -6,17 +6,15 @@ import { toast } from "sonner";
 import { AppShell, PageHeader } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
-import { CANONICAL_PLACES } from "@/lib/data/canonical-places";
-import { DISTRICT_DETAILS, type DistrictSpot } from "@/lib/data/districts";
+import type { DistrictSpot } from "@/lib/data/districts";
 import {
   byDistance,
   groupByCategory,
   placesForDestination,
   type Centre,
 } from "@/lib/destination-places";
-import { findNearbyTown } from "@/lib/nearby-towns";
-import { resolveDestination } from "@/lib/planner-engine/destination-resolver";
-import { fetchAllDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
+import { findDestination, titleCase } from "@/lib/find-destination";
+import { placesCatalogue } from "@/lib/supabase-places-service";
 import {
   addStopToTrip,
   clearActiveTrip,
@@ -58,49 +56,13 @@ export const Route = createFileRoute("/places")({
   component: PlacesPage,
 });
 
-const titleCase = (s: string) => s.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase());
-
-/** Name and centre for what the user typed; centre is null for a place we have no coordinates for. */
-function findDestination(q: string): { name: string; centre: Centre | null } {
-  const n = q.toLowerCase();
-  // Districts first: some attractions carry a town's name as their slug or alias (Suruli Waterfalls is "theni").
-  const district = DISTRICT_DETAILS.find((d) =>
-    [d.name, d.slug, d.hq].some((a) => a.toLowerCase() === n),
-  );
-  if (district)
-    return { name: district.name, centre: { lat: district.coords[0], lng: district.coords[1] } };
-  const town = findNearbyTown(q);
-  if (town) return town;
-  const place = CANONICAL_PLACES.find(
-    (p) => p.name.toLowerCase() === n || p.canonicalName.toLowerCase() === n,
-  );
-  if (place) return { name: place.name, centre: { lat: place.latitude, lng: place.longitude } };
-  // Typos and Tamil names. The resolver returns Kodaikanal's coordinates for a name it knows but cannot locate.
-  const d = resolveDestination(q).destination;
-  if (!d) return { name: titleCase(q), centre: null };
-  const unlocated =
-    d.latitude === 10.2381 && d.longitude === 77.4892 && d.canonicalName !== "Kodaikanal";
-  return {
-    name: d.canonicalName,
-    centre: unlocated ? null : { lat: d.latitude, lng: d.longitude },
-  };
-}
-
 function PlacesPage() {
   const { q } = Route.useSearch();
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q ?? "");
   useEffect(() => setText(q ?? ""), [q]);
 
-  const catalogue = useQuery({
-    queryKey: ["all-district-places"],
-    queryFn: async () => {
-      const spots = await fetchAllDistrictSpotsFromSupabase();
-      if (!spots.length) throw new Error("The places catalogue did not load");
-      return spots;
-    },
-    staleTime: 10 * 60_000,
-  });
+  const catalogue = useQuery(placesCatalogue);
 
   const destination = useMemo(() => (q ? findDestination(q) : null), [q]);
   const groups = useMemo(
