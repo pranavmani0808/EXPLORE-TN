@@ -109,6 +109,7 @@ const rise = {
 
 function TripStory({ trip }: { trip: ClientTrip }) {
   const [active, setActive] = useState(0);
+  const [hovered, setHovered] = useState<TripPlace | null>(null);
   const days = useRef<(HTMLElement | null)[]>([]);
   const place = tripPlace(trip.title);
   const places = trip.days.flatMap((d) => d.places);
@@ -210,7 +211,12 @@ function TripStory({ trip }: { trip: ClientTrip }) {
 
       <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-[30vh] pt-24 sm:px-6 lg:grid-cols-[1fr_26rem] lg:gap-10">
         <div className="sticky top-20 z-10 self-start rounded-3xl bg-white/95 p-2 shadow-lg lg:top-28 lg:order-2">
-          <DayMap key={active} places={trip.days[active].places} />
+          <DayMap
+            key={active}
+            places={trip.days[active].places}
+            hovered={hovered}
+            onHover={setHovered}
+          />
           <nav aria-label="Days" className="mt-2 flex gap-2 overflow-x-auto">
             {trip.days.map((_, i) => (
               <button
@@ -252,6 +258,10 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                 {day.places.map((p, n) => (
                   <motion.li
                     key={n}
+                    onMouseEnter={() => setHovered(p)}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => setHovered(p)}
+                    onBlur={() => setHovered(null)}
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -333,8 +343,16 @@ function TripStory({ trip }: { trip: ClientTrip }) {
   );
 }
 
-/** The day's stops in order. The line joins them straight; it is not the road. */
-function DayMap({ places }: { places: TripPlace[] }) {
+/** The day's stops in order, with the hovered one named and enlarged. The line joins them straight; it is not the road. */
+function DayMap({
+  places,
+  hovered,
+  onHover,
+}: {
+  places: TripPlace[];
+  hovered: TripPlace | null;
+  onHover: (place: TripPlace | null) => void;
+}) {
   const points = useMemo(
     () => places.map((p): [number, number] => [p.latitude, p.longitude]),
     [places],
@@ -345,9 +363,11 @@ function DayMap({ places }: { places: TripPlace[] }) {
         <MapPin className="size-4" aria-hidden /> No stops this day
       </div>
     );
+  const shown = hovered ? places.indexOf(hovered) : -1;
   return (
     <Map
       fitPoints={points}
+      fitMaxZoom={points.length > 1 ? 16 : 14}
       center={points[0]}
       zoom={11}
       style="outdoors"
@@ -355,19 +375,43 @@ function DayMap({ places }: { places: TripPlace[] }) {
       className="h-40 rounded-2xl lg:h-[22rem]"
     >
       <MapRoute coordinates={points} color="#0284c7" casingColor="#ffffff" weight={4} animated />
-      {places.map((p, n) => (
-        <MapMarker key={n} latitude={p.latitude} longitude={p.longitude} className="cursor-default">
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.25 + n * 0.15, type: "spring", stiffness: 260, damping: 16 }}
-            title={p.name}
-            className="flex size-7 items-center justify-center rounded-full border-2 border-white bg-sky-700 text-xs font-bold text-white shadow-md"
+      {places.map((p, n) => {
+        // Places at the same spot sit side by side instead of hiding each other.
+        const sameSpot = places
+          .slice(0, n)
+          .filter((q) => q.latitude === p.latitude && q.longitude === p.longitude).length;
+        return (
+          <MapMarker
+            key={n}
+            latitude={p.latitude}
+            longitude={p.longitude}
+            className={`cursor-default ${n === shown ? "z-30" : ""}`}
           >
-            {n + 1}
-          </motion.span>
-        </MapMarker>
-      ))}
+            <motion.span
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ delay: 0.25 + n * 0.15, type: "spring", stiffness: 260, damping: 16 }}
+              onMouseEnter={() => onHover(p)}
+              onMouseLeave={() => onHover(null)}
+              style={{ left: sameSpot * 30 }}
+              className={`relative flex size-7 items-center justify-center rounded-full border-2 border-white text-xs font-bold text-white shadow-md transition-[scale,opacity,background-color] duration-300 motion-reduce:transition-none ${
+                n === shown
+                  ? "scale-150 bg-orange-700"
+                  : shown < 0
+                    ? "bg-sky-700"
+                    : "bg-sky-700 opacity-60"
+              }`}
+            >
+              {n + 1}
+            </motion.span>
+          </MapMarker>
+        );
+      })}
+      {shown >= 0 && (
+        <p className="pointer-events-none absolute inset-x-2 top-2 z-40 truncate rounded-xl bg-white/95 px-3 py-1.5 text-sm font-bold text-slate-900 shadow-md">
+          {shown + 1}. {places[shown].name}
+        </p>
+      )}
     </Map>
   );
 }
