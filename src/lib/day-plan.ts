@@ -79,7 +79,7 @@ export function readPlanRequest(message: string): PlanRequest {
   };
 }
 
-type PlanPlace = CataloguePlace & { timings?: string };
+type PlanPlace = CataloguePlace & { timings?: string; categoryLabel?: string };
 
 // Written on rows whose opening hours nobody checked.
 const DEFAULT_HOURS = ["6:00 AM – 6:00 PM", "Open Daily: 6:00 AM – 6:00 PM"];
@@ -89,6 +89,16 @@ export const realHours = (p: PlanPlace) =>
 /** Some eateries are filed under other categories. */
 const categoryOf = (p: PlanPlace) =>
   /\b(restaurants?|cafe|hotel)\b/i.test(p.name) ? "market" : (p.dbCategory ?? "other");
+
+/** Places to eat and to shop within 12 km, nearest first: further off can be a different town up a ghat road. */
+export function foodAndMarkets<T extends PlanPlace>(catalogue: T[], destination: Destination) {
+  const found = placesForDestination(catalogue, [destination.name], destination.centre).filter(
+    (p) => categoryOf(p) === "market" && p.distanceKm <= 12 && !/\btown\b/i.test(p.name),
+  );
+  const isShop = (p: PlanPlace) =>
+    /shop|market|bazaar|silk|thrift|retail|boutique|mall\b/i.test(`${p.name} ${p.categoryLabel}`);
+  return { restaurants: found.filter((p) => !isShop(p)), markets: found.filter(isShop) };
+}
 
 /** True when the last time in the opening hours is before 5 PM, too early for an evening visit. */
 function closesEarly(p: PlanPlace) {

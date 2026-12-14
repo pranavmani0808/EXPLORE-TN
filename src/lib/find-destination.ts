@@ -4,7 +4,12 @@ import type { Centre } from "./destination-places";
 import { findNearbyTown } from "./nearby-towns";
 import { resolveDestination } from "./planner-engine/destination-resolver";
 
-export type Destination = { name: string; centre: Centre | null };
+export type Destination = {
+  name: string;
+  centre: Centre | null;
+  /** Set when the name is a Tamil Nadu district or its main town. */
+  district?: string;
+};
 
 export const titleCase = (s: string) => s.replace(/(^|\s)\p{L}/gu, (c) => c.toUpperCase());
 
@@ -21,6 +26,7 @@ export function findExactDestination(q: string): Destination | null {
       // "The Nilgiris District (Ooty)" reads badly in a sentence.
       name: district.name.includes("(") ? titleCase(q) : district.name,
       centre: { lat: district.coords[0], lng: district.coords[1] },
+      district: district.slug,
     };
   const town = findNearbyTown(q);
   if (town) return town;

@@ -14,6 +14,7 @@ import {
   Sunrise,
 } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
+import { TripOverview } from "@/components/site/trip-overview";
 import { Button } from "@/components/ui/button";
 import { Map, MapControls, MapMarker, MapRoute, MarkerTooltip } from "@/components/ui/mapcn";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -22,6 +23,7 @@ import {
   MAX_DAYS,
   SLOTS,
   categoryLabel,
+  foodAndMarkets,
   planDays,
   readPlanRequest,
   realHours,
@@ -31,7 +33,12 @@ import { findDestination, type Destination } from "@/lib/find-destination";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { formatDuration } from "@/lib/trip-store";
 
-type Plan = { destination: Destination; days: DistrictSpot[][] };
+export type Plan = {
+  destination: Destination;
+  days: DistrictSpot[][];
+  restaurants: DistrictSpot[];
+  markets: DistrictSpot[];
+};
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
 
 const DAY_COLORS = ["#2563eb", "#15803d", "#7c3aed", "#c2410c", "#be185d", "#0f766e"];
@@ -137,7 +144,11 @@ export function TripChatPlanner({ onUseForm }: { onUseForm: () => void }) {
           .slice(0, 3)
           .map((g) => g.label),
       ],
-      plan: { destination: next.destination, days },
+      plan: {
+        destination: next.destination,
+        days,
+        ...foodAndMarkets(catalogue, next.destination),
+      },
     };
   };
 
@@ -299,6 +310,7 @@ async function fetchRoad(stops: DistrictSpot[]): Promise<Road> {
 function TripResult({ plan }: { plan: Plan }) {
   const { destination, days } = plan;
   const [view, setView] = useState<"map" | "text">("map");
+  const [side, setSide] = useState<"days" | "detail">("days");
   const [start, setStart] = useState("");
   const [day, setDay] = useState<number | null>(null);
   useEffect(() => setDay(null), [plan]);
@@ -368,13 +380,42 @@ function TripResult({ plan }: { plan: Plan }) {
       {view === "map" ? (
         <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <TripMap plan={plan} roads={roads.data} day={shown} onDay={setDay} />
-          <div
-            tabIndex={0}
-            role="region"
-            aria-label="Daily itinerary"
-            className="min-h-0 overflow-y-auto p-5 lg:border-l lg:border-slate-100"
-          >
-            <Itinerary {...itinerary} only={shown} />
+          <div className="flex min-h-0 flex-col lg:border-l lg:border-slate-100">
+            <div
+              role="group"
+              aria-label="Trip information"
+              className="grid grid-cols-2 border-b border-slate-100"
+            >
+              {(
+                [
+                  ["days", "Daily itinerary"],
+                  ["detail", "Detail"],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={side === key}
+                  onClick={() => setSide(key)}
+                  className={`cursor-pointer border-b-2 py-3 text-sm font-bold ${side === key ? "border-sky-700 bg-sky-50 text-slate-900" : "border-transparent text-slate-600 hover:bg-slate-50"}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div
+              key={side}
+              tabIndex={0}
+              role="region"
+              aria-label={side === "days" ? "Daily itinerary" : "Trip details"}
+              className="min-h-0 flex-1 overflow-y-auto p-5"
+            >
+              {side === "days" ? (
+                <Itinerary {...itinerary} only={shown} />
+              ) : (
+                <TripOverview plan={plan} firstDay={firstDay} />
+              )}
+            </div>
           </div>
         </div>
       ) : (
@@ -384,6 +425,7 @@ function TripResult({ plan }: { plan: Plan }) {
           aria-label="Daily itinerary"
           className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8"
         >
+          <TripOverview plan={plan} firstDay={firstDay} />
           <Itinerary {...itinerary} photos />
         </div>
       )}
@@ -396,6 +438,7 @@ function TripResult({ plan }: { plan: Plan }) {
             {dates}
             {length}. Made with ExploreTN.
           </p>
+          <TripOverview plan={plan} firstDay={firstDay} />
           <Itinerary {...itinerary} />
         </div>,
         document.body,
@@ -534,7 +577,7 @@ function Itinerary({
         return (
           <section key={d} aria-label={`Day ${d + 1}`}>
             <h3 className="font-display text-xl font-bold" style={{ color: dayColor(d) }}>
-              Day {d + 1}
+              Day {d + 1} at a glance
               {firstDay && (
                 <span className="ml-2 text-sm font-semibold text-slate-600">
                   {format(addDays(firstDay, d), "EEE, d MMM")}

@@ -1,7 +1,7 @@
 // Self-check (the place lists import images, so bundle first):
 // npx esbuild src/lib/day-plan.check.ts --bundle --platform=node --format=esm --loader:.jpg=empty --alias:@=./src | node --input-type=module
 import assert from "node:assert";
-import { planDays, readPlanRequest } from "./day-plan";
+import { foodAndMarkets, planDays, readPlanRequest } from "./day-plan";
 
 const read = (s: string) => {
   const r = readPlanRequest(s);
@@ -52,4 +52,19 @@ assert(names(2).every((d) => d[2] !== "Sanctuary"));
 assert(names(1, ["market"])[0].includes("Cafe"));
 assert.equal(names(7).length, 7);
 assert.deepEqual(planDays([], ooty, 2, []), [[], []]);
+
+const eat = foodAndMarkets(
+  [
+    ...all,
+    p("Silk Bazaar", "market", 11.412, 76.702),
+    p("Punjabi Restaurant", "fort", 11.413, 76.7),
+    p("Far Cafe", "market", 11.41, 76.88),
+  ],
+  ooty,
+);
+assert.deepEqual(eat.restaurants.map((x) => x.name).sort(), ["Cafe", "Punjabi Restaurant"]);
+assert.deepEqual(
+  eat.markets.map((x) => x.name),
+  ["Silk Bazaar"],
+);
 console.log("ok");
