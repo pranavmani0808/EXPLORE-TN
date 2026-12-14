@@ -27,7 +27,7 @@ import {
   Bell,
   Activity,
 } from "lucide-react";
-import heroImg from "@/assets/hero-ghats.jpg";
+import heroImg from "@/assets/thanjavur-temple-gateway.jpg";
 import { AppShell } from "@/components/site/app-shell";
 import { HeroParticles } from "@/components/site/hero-particles";
 import { GoogleMapHero } from "@/components/site/google-map-hero";
@@ -295,16 +295,6 @@ function Index() {
     <AppShell className="bg-slate-50">
       {/* Background Subtle Gradient & Light Backdrop */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <motion.img
-          src={heroImg}
-          alt="Scenic Western Ghats backdrop"
-          width={1920}
-          height={1200}
-          initial={{ scale: 1.05, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.18 }}
-          transition={{ duration: 1.8, ease: "easeOut" }}
-          className="size-full object-cover filter brightness-110 saturate-120"
-        />
         {/* Soft Sky & Crisp White Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-sky-100/60 via-white/80 to-slate-50" />
       </div>
@@ -319,6 +309,18 @@ function Index() {
       <div className="relative z-10">
         {/* SECTION 1: HERO & SEARCH (Airbnb / Popz Design Spec) */}
         <section className="relative min-h-[70vh] overflow-hidden bg-transparent pt-20 sm:pt-28">
+          {/* The photo's sky runs into the page's light blue on the left and white at the bottom. */}
+          <div className="absolute inset-0 bg-gradient-to-b from-sky-200/80 via-sky-100/60 to-transparent" />
+          <motion.img
+            src={heroImg}
+            alt=""
+            width={1600}
+            height={1200}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="absolute bottom-0 right-0 top-14 w-full object-cover object-top [mask-composite:intersect] h-[calc(100%-3.5rem)] [mask-image:linear-gradient(to_bottom,transparent,rgb(0_0_0/0.25)_12%,transparent)] lg:w-[60%] lg:[mask-image:linear-gradient(to_right,transparent_10%,rgb(0_0_0/0.25)_35%,black_65%),linear-gradient(to_bottom,transparent,black_18%,black_60%,transparent_95%)]"
+          />
           <HeroParticles className="absolute inset-0 -z-0" />
           <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14">
           <div className="max-w-3xl">
@@ -343,11 +345,11 @@ function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl md:text-7xl leading-[1.05]"
+              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl leading-[1.05]"
             >
               Explore Tamil Nadu.
               <br />
-              <span className="text-sky-500">Beyond the usual.</span>
+              <span className="text-sky-600">Beyond the usual.</span>
             </motion.h1>
 
             {/* Clear Benefit-Driven Value Proposition Above the Fold */}
@@ -355,7 +357,7 @@ function Index() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="aeo-value-proposition mt-5 max-w-2xl text-base text-slate-700 sm:text-lg leading-relaxed font-normal"
+              className="aeo-value-proposition mt-5 max-w-2xl text-base text-slate-800 lg:max-w-xl xl:max-w-2xl sm:text-lg leading-relaxed font-normal"
             >
               ExploreTN <strong>helps</strong> travelers discover 1,240+ verified heritage temples, secret waterfalls, and Western Ghats viewpoints across all 38 districts. It <strong>automates</strong> personalized itinerary planning with real road distances and elevation profiles, and <strong>reduces</strong> travel preparation time.
             </motion.p>
@@ -410,6 +412,12 @@ function Index() {
               </Link>
             </motion.div>
           </div>
+          <Link
+            to="/legal/photo-credits"
+            className="mt-8 block text-[11px] text-slate-600 hover:text-sky-700 lg:absolute lg:bottom-3 lg:right-6 lg:mt-0"
+          >
+            Thanjavur Big Temple, around 1010 CE · Photo: Sarath1989, CC BY-SA 4.0
+          </Link>
         </div>
       </section>
 

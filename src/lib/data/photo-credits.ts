@@ -5818,4 +5818,12 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
+  {
+    "subject": "Thanjavur Big Temple gateway (home page)",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Gopuram_of_the_Brihadisvara_Temple%2C_Thanjavur%2C_Tamil_Nadu%2C_India_%282016%29_02.jpg/500px-Gopuram_of_the_Brihadisvara_Temple%2C_Thanjavur%2C_Tamil_Nadu%2C_India_%282016%29_02.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Gopuram_of_the_Brihadisvara_Temple,_Thanjavur,_Tamil_Nadu,_India_(2016)_02.jpg",
+    "author": "Sarath1989",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
 ];
