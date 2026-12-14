@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { LocateFixed, MapPin, Navigation, Search } from "lucide-react";
+import { Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell, PageHeader } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -17,6 +17,13 @@ import {
 import { findNearbyTown } from "@/lib/nearby-towns";
 import { resolveDestination } from "@/lib/planner-engine/destination-resolver";
 import { fetchAllDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
+import {
+  addStopToTrip,
+  clearActiveTrip,
+  createNewTrip,
+  getActiveTrip,
+  removeStopFromTrip,
+} from "@/lib/trip-store";
 import {
   DEFAULT_USER_LOCATION,
   detectBrowserGPSLocation,
@@ -200,6 +207,11 @@ function PlacesPage() {
                 <PlaceGrid
                   places={g.places}
                   from={destination.centre ? destination.name : undefined}
+                  to={
+                    destination.centre
+                      ? { name: destination.name, centre: destination.centre }
+                      : undefined
+                  }
                 />
               </section>
             ))}
@@ -212,12 +224,14 @@ function PlacesPage() {
                 <PlaceGrid
                   places={byDistance(catalogue.data, destination.centre).slice(0, 6)}
                   from={destination.name}
+                  to={{ name: destination.name, centre: destination.centre }}
                 />
               </section>
             )}
           </>
         )}
       </div>
+      <PlanBar />
     </AppShell>
   );
 }
@@ -269,18 +283,101 @@ function NearbySuggestions({ spots }: { spots: DistrictSpot[] }) {
           {locating ? "Finding you..." : "Use my location"}
         </Button>
       </div>
-      <PlaceGrid places={byDistance(spots, near.centre).slice(0, 12)} from={near.name} />
+      <PlaceGrid
+        places={byDistance(spots, near.centre).slice(0, 12)}
+        from={near.name}
+        to={near.name === "you" ? undefined : near}
+      />
     </section>
+  );
+}
+
+/** The trip plan kept in this browser; the trip planner page opens the same one. */
+function usePlan() {
+  const [plan, setPlan] = useState<ReturnType<typeof getActiveTrip>>(null);
+  useEffect(() => {
+    const read = () => setPlan(getActiveTrip());
+    read();
+    window.addEventListener("etn_trip_updated", read);
+    window.addEventListener("storage", read);
+    return () => {
+      window.removeEventListener("etn_trip_updated", read);
+      window.removeEventListener("storage", read);
+    };
+  }, []);
+  return plan;
+}
+
+const stopId = (p: DistrictSpot) => `${p.district}-${p.id}`;
+
+/** Adds the place, starting a plan from the home town (when set) to `to` if there is none yet. */
+function addToPlan(p: DistrictSpot, to?: { name: string; centre: Centre }) {
+  if (!getActiveTrip()) {
+    const home = getUserHomeLocation();
+    const origin = home.isConfigured ? findDestination(home.name.split(",")[0].trim()) : null;
+    createNewTrip({
+      originName: origin?.centre ? origin.name : "",
+      originLat: origin?.centre?.lat ?? 0,
+      originLng: origin?.centre?.lng ?? 0,
+      destinationName: to?.name ?? "",
+      destinationLat: to?.centre.lat ?? 0,
+      destinationLng: to?.centre.lng ?? 0,
+    });
+  }
+  addStopToTrip({
+    id: stopId(p),
+    name: p.name,
+    latitude: p.latitude,
+    longitude: p.longitude,
+    district: p.district,
+    category: p.category,
+    addedAt: new Date().toISOString(),
+  });
+  // Private browsing or full storage: the store swallows the write error.
+  if (!getActiveTrip()?.stops.some((s) => s.id === stopId(p)))
+    toast.error("Could not save your plan in this browser.");
+}
+
+function PlanBar() {
+  const count = usePlan()?.stops.length ?? 0;
+  return (
+    <div
+      role="status"
+      className="pointer-events-none fixed inset-x-3 bottom-24 z-40 flex justify-center sm:bottom-6"
+    >
+      {count > 0 && (
+        <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-sky-100 bg-white py-2 pl-5 pr-2 shadow-xl">
+          <span className="text-sm font-bold text-slate-900">
+            {count} {count === 1 ? "place" : "places"} in your plan
+          </span>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={clearActiveTrip}
+            className="rounded-full px-3 text-slate-600"
+          >
+            Clear
+          </Button>
+          <Button asChild className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500">
+            <Link to="/trip-planner">View plan</Link>
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }
 
 function PlaceGrid({
   places,
   from,
+  to,
 }: {
   places: (DistrictSpot & { distanceKm: number })[];
   from?: string;
+  /** Destination for a plan started from this list. */
+  to?: { name: string; centre: Centre };
 }) {
+  const planned = new Set(usePlan()?.stops.map((s) => s.id));
   return (
     <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {places.map((p) => (
@@ -299,15 +396,37 @@ function PlaceGrid({
               </p>
             )}
             <p className="mt-2 line-clamp-3 text-sm text-slate-600">{p.description}</p>
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Directions to ${p.name}`}
-              className="mt-auto flex w-fit items-center gap-1.5 pt-3 text-sm font-semibold text-sky-700 hover:underline"
-            >
-              <Navigation className="size-4" aria-hidden /> Directions
-            </a>
+            <div className="mt-auto flex items-center justify-between gap-3 pt-3">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Directions to ${p.name}`}
+                className="flex w-fit items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline"
+              >
+                <Navigation className="size-4" aria-hidden /> Directions
+              </a>
+              {planned.has(stopId(p)) ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => removeStopFromTrip(stopId(p))}
+                  aria-label={`Remove ${p.name} from plan`}
+                  className="rounded-full border-emerald-200 bg-emerald-50 font-bold text-emerald-800 hover:bg-emerald-100"
+                >
+                  <Check className="size-4" aria-hidden /> In plan
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={() => addToPlan(p, to)}
+                  aria-label={`Add ${p.name} to plan`}
+                  className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500"
+                >
+                  <Plus className="size-4" aria-hidden /> Add to plan
+                </Button>
+              )}
+            </div>
           </div>
         </li>
       ))}
