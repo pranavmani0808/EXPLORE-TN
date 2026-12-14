@@ -14,6 +14,7 @@ import {
   placesForDestination,
   type Centre,
 } from "@/lib/destination-places";
+import { findNearbyTown } from "@/lib/nearby-towns";
 import { resolveDestination } from "@/lib/planner-engine/destination-resolver";
 import { fetchAllDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
 import {
@@ -61,6 +62,8 @@ function findDestination(q: string): { name: string; centre: Centre | null } {
   );
   if (district)
     return { name: district.name, centre: { lat: district.coords[0], lng: district.coords[1] } };
+  const town = findNearbyTown(q);
+  if (town) return town;
   const place = CANONICAL_PLACES.find(
     (p) => p.name.toLowerCase() === n || p.canonicalName.toLowerCase() === n,
   );
@@ -129,7 +132,7 @@ function PlacesPage() {
               onChange={(e) => setText(e.target.value)}
               maxLength={80}
               aria-label="Destination"
-              placeholder="Munnar, Ooty, Kodaikanal..."
+              placeholder="Ooty, Munnar, Wayanad, Coorg..."
               className="h-12 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-base text-slate-900 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
             />
           </div>

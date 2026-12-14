@@ -73,7 +73,7 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     name: row.name,
     category,
     categoryLabel: row.sub_category || row.category || "Must-Visit Attraction",
-    tagline: row.description?.slice(0, 100) || `${row.name} in Tamil Nadu`,
+    tagline: row.description?.slice(0, 100) || row.name,
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
     longitude: Number(row.longitude) || 0,
@@ -117,7 +117,7 @@ export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Prom
 }
 
 /**
- * Fetches all places across all 38 districts, plus Idukki (Munnar) in Kerala, from Supabase
+ * Fetches all places across all 38 districts, plus places_around (more of Tamil Nadu and the neighbouring states), from Supabase
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
   const districtSlugs = [
@@ -128,7 +128,7 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
     "ramanathapuram", "ranipet", "salem", "sivaganga", "tenkasi",
     "thanjavur", "theni", "thoothukudi", "tiruchirappalli", "tirunelveli",
     "tirupathur", "tiruppur", "tiruvallur", "tiruvannamalai", "tiruvarur",
-    "vellore", "viluppuram", "virudhunagar", "idukki"
+    "vellore", "viluppuram", "virudhunagar", "around"
   ];
 
   try {
