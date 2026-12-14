@@ -1,0 +1,91 @@
+import { haversineKm } from "./geo-radius";
+
+// Values allowed by the category CHECK on every places_<district> table, in display order.
+export const PLACE_GROUPS: [category: string, label: string][] = [
+  ["falls", "Waterfalls"],
+  ["viewpoint", "Viewpoints"],
+  ["hill", "Hills & peaks"],
+  ["lake", "Lakes & dams"],
+  ["wildlife", "Wildlife & forests"],
+  ["park", "Parks & gardens"],
+  ["beach", "Beaches"],
+  ["adventure", "Adventure"],
+  ["cave", "Caves"],
+  ["temple", "Temples & worship"],
+  ["fort", "Forts"],
+  ["heritage", "Heritage"],
+  ["museum", "Museums"],
+  ["market", "Markets & food"],
+  ["other", "More places"],
+];
+
+export interface CataloguePlace {
+  name: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  /** Raw category column. */
+  dbCategory?: string;
+  /** District slug of the table the row came from. */
+  district?: string;
+}
+
+export type Centre = { lat: number; lng: number };
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+    .replace(/^the /, "")
+    .trim();
+
+/** Catalogue places sorted by distance from a point; repeated names keep the nearest row. */
+export function byDistance<T extends CataloguePlace>(
+  places: T[],
+  centre: Centre,
+): (T & { distanceKm: number })[] {
+  const seen = new Set<string>();
+  return places
+    .filter((p) => p.latitude && p.longitude)
+    .map((p) => ({
+      ...p,
+      distanceKm: Math.round(haversineKm(centre.lat, centre.lng, p.latitude, p.longitude)),
+    }))
+    .sort((a, b) => a.distanceKm - b.distanceKm)
+    .filter((p) => !seen.has(norm(p.name)) && seen.add(norm(p.name)));
+}
+
+/**
+ * Places for a typed destination: within 25 km of its centre, in the district of that name,
+ * or with the destination in their name or address (address matches stop at 60 km).
+ */
+export function placesForDestination<T extends CataloguePlace>(
+  places: T[],
+  names: string[],
+  centre: Centre | null,
+) {
+  const wanted = names.map(norm).filter((n) => n.length > 2);
+  const hit = (text: string) => wanted.some((n) => ` ${norm(text)} `.includes(` ${n} `));
+  const matches = (p: T) => hit(p.name) || wanted.includes(norm(p.district ?? ""));
+  if (!centre) {
+    const found = places.filter((p) => matches(p) || hit(p.address));
+    return found.length
+      ? byDistance(found, { lat: found[0].latitude, lng: found[0].longitude })
+      : [];
+  }
+  return byDistance(places, centre).filter(
+    (p) => p.distanceKm <= 25 || matches(p) || (p.distanceKm <= 60 && hit(p.address)),
+  );
+}
+
+export function groupByCategory<T extends CataloguePlace>(
+  places: T[],
+): { key: string; label: string; places: T[] }[] {
+  const known = new Set(PLACE_GROUPS.map(([k]) => k));
+  const keyOf = (p: T) => (known.has(p.dbCategory ?? "") ? p.dbCategory! : "other");
+  return PLACE_GROUPS.map(([key, label]) => ({
+    key,
+    label,
+    places: places.filter((p) => keyOf(p) === key),
+  })).filter((g) => g.places.length);
+}

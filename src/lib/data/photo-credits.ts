@@ -1785,5 +1785,141 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "author": "Yercaud-elango",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Attukad Waterfalls",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Attukad_Waterfalls1.jpg/1280px-Attukad_Waterfalls1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Attukad_Waterfalls1.jpg",
+    "author": "Amal94nath",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Lakkam Waterfalls",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Lakkam_waterfalls_-_munnar.jpg/1280px-Lakkam_waterfalls_-_munnar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Lakkam_waterfalls_-_munnar.jpg",
+    "author": "Sajith Erattupetta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Cheeyappara Waterfalls",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Cheeyappara_Falls_in_2021.jpg/1280px-Cheeyappara_Falls_in_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Cheeyappara_Falls_in_2021.jpg",
+    "author": "Augustus Binu : flickr : Instagram",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Thoovanam Waterfalls",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Thoovanam_Waterfalls.jpg/1280px-Thoovanam_Waterfalls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Thoovanam_Waterfalls.jpg",
+    "author": "Ajith U",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    "subject": "Pothamedu Viewpoint",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pothamedu_Viewpoint%2C_Munnar.jpg/1280px-Pothamedu_Viewpoint%2C_Munnar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Pothamedu_Viewpoint,_Munnar.jpg",
+    "author": "Vasant944",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Top Station",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Munnar_Top_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar_Top_station.jpg",
+    "author": "Bimal K C from Cochin, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    "subject": "Echo Point",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Echo_Point_Munnar-Kerala.jpg/1280px-Echo_Point_Munnar-Kerala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Echo_Point_Munnar-Kerala.jpg",
+    "author": "Ruben Joseph",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Mattupetty Dam",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Mattupetty_Dam.jpg/1280px-Mattupetty_Dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Mattupetty_Dam.jpg",
+    "author": "DdraconiandevilL",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Kundala Dam & Lake",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Kundala_Dam_and_Lake.JPG/1280px-Kundala_Dam_and_Lake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Kundala_Dam_and_Lake.JPG",
+    "author": "Ranjithsiji",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Anayirangal Dam",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Anayirankal-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Anayirankal-1.jpg",
+    "author": "KSEB",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+  },
+  {
+    "subject": "Eravikulam National Park",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Eravikulam_National_Park-WUS07189.jpg/1280px-Eravikulam_National_Park-WUS07189.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Eravikulam_National_Park-WUS07189.jpg",
+    "author": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Chinnar Wildlife Sanctuary",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Chinnar5175.jpg/1280px-Chinnar5175.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinnar5175.jpg",
+    "author": "Vengolis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Anamudi Shola National Park",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Anamudi_shola_national_park.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Anamudi_shola_national_park.JPG",
+    "author": "Fotokannan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Pampadum Shola National Park",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Pampadum_Shola_National_Park-WUS07337.jpg/1280px-Pampadum_Shola_National_Park-WUS07337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Pampadum_Shola_National_Park-WUS07337.jpg",
+    "author": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Anamudi",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Anamudi_peak_-_Elephants_head.jpg/1280px-Anamudi_peak_-_Elephants_head.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Anamudi_peak_-_Elephants_head.jpg",
+    "author": "Sreedevi512",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Meesapulimala",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Meesapulimala.jpg/1280px-Meesapulimala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Meesapulimala.jpg",
+    "author": "Sivakumar1605",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "KDHP Tea Museum",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Munnar_Tea_Museum_-_Model_Tea_Factory_-_3.jpg/1280px-Munnar_Tea_Museum_-_Model_Tea_Factory_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar_Tea_Museum_-_Model_Tea_Factory_-_3.jpg",
+    "author": "Ingo Mehling",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 ];

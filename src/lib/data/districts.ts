@@ -20,6 +20,8 @@ export interface DistrictSpot {
   mustTry?: string[]; // for food spots & thrift markets
   verified: boolean;
   regionGroup?: string;
+  dbCategory?: string; // raw places_<district>.category
+  district?: string; // slug of the table the row came from
 }
 
 export interface DistrictData {

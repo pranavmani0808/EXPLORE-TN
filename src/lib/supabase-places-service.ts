@@ -1,4 +1,5 @@
 import { supabase } from "./supabase-client";
+import { getCategoryFallback } from "@/components/ui/safe-image";
 import { DistrictSpot, DistrictCategoryKey } from "./data/districts";
 
 /**
@@ -76,7 +77,7 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
     longitude: Number(row.longitude) || 0,
-    image: row.image_url || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
+    image: row.image_url || getCategoryFallback(row.category),
     rating: Number(row.rating) || 4.7,
     reviewsCount: Number(row.review_count) || 500,
     address: row.address || "",
@@ -84,6 +85,7 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     highlights: Array.isArray(row.tags) && row.tags.length > 0 ? row.tags : [row.category || "Heritage", "Scenic View"],
     mustTry: Array.isArray(row.tags) ? row.tags.filter((t: string) => !t.includes("_")) : undefined,
     verified: row.is_verified ?? true,
+    dbCategory: row.category ?? undefined,
   };
 }
 
@@ -107,7 +109,7 @@ export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Prom
       return [];
     }
 
-    return data.map(mapSupabaseRowToDistrictSpot);
+    return data.map((row) => ({ ...mapSupabaseRowToDistrictSpot(row), district: districtSlug }));
   } catch (err: any) {
     console.warn(`[SupabasePlacesService] Exception querying district spots:`, err?.message);
     return [];
@@ -115,7 +117,7 @@ export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Prom
 }
 
 /**
- * Fetches all places across all 38 districts dynamically from Supabase
+ * Fetches all places across all 38 districts, plus Idukki (Munnar) in Kerala, from Supabase
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
   const districtSlugs = [
@@ -126,7 +128,7 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
     "ramanathapuram", "ranipet", "salem", "sivaganga", "tenkasi",
     "thanjavur", "theni", "thoothukudi", "tiruchirappalli", "tirunelveli",
     "tirupathur", "tiruppur", "tiruvallur", "tiruvannamalai", "tiruvarur",
-    "vellore", "viluppuram", "virudhunagar"
+    "vellore", "viluppuram", "virudhunagar", "idukki"
   ];
 
   try {

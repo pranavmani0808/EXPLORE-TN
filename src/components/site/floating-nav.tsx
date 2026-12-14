@@ -571,6 +571,30 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     </AnimatePresence>
                   </div>
 
+                  {/* Explore: places of one destination by category */}
+                  <Link
+                    to="/places"
+                    className={cn(
+                      "relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 outline-none shrink-0 select-none",
+                      pathname === "/places" ? "text-white font-bold" : "text-slate-600 hover:text-slate-900"
+                    )}
+                  >
+                    {pathname === "/places" && (
+                      <motion.div
+                        layoutId="explore-tn-active-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                          mass: 0.9,
+                        }}
+                        className="absolute inset-0 rounded-full bg-sky-500 shadow-sm"
+                      />
+                    )}
+                    <Compass className={cn("size-3.5 relative z-10 shrink-0", pathname === "/places" ? "text-white" : "text-sky-600")} />
+                    <span className="relative z-10">{lang === "ta" ? "ஆராயுங்கள்" : "Explore"}</span>
+                  </Link>
+
                   {/* 2. Map Explorer */}
                   <Link
                     to="/explore"
@@ -660,8 +684,8 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             )}
           >
             <Search className="size-3.5 text-slate-500" />
-            <span className="font-medium">{lang === "ta" ? "தேடுக..." : "Search..."}</span>
-            <kbd className={cn("rounded px-1.5 py-0.5 text-[10px] font-mono border", !scrolled ? "bg-white/60 text-slate-600 border-white/50" : "bg-white text-slate-500 border-slate-200")}>
+            <span className="font-medium sr-only 2xl:not-sr-only">{lang === "ta" ? "தேடுக..." : "Search..."}</span>
+            <kbd className={cn("hidden 2xl:inline rounded px-1.5 py-0.5 text-[10px] font-mono border", !scrolled ? "bg-white/60 text-slate-600 border-white/50" : "bg-white text-slate-500 border-slate-200")}>
               {typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || "") ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
@@ -689,9 +713,9 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
           >
             <Route className="size-3.5" />
             {lang === "ta" ? (
-              <span>அடுத்த பயணம்</span>
+              <span className="lg:sr-only xl:not-sr-only">அடுத்த பயணம்</span>
             ) : (
-              <span>Plan Your Next Route</span>
+              <span className="lg:sr-only xl:not-sr-only">Plan Your Next Route</span>
             )}
           </Link>
 
@@ -1103,6 +1127,14 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
               <Landmark className="size-4 text-sky-600" />
               <span>{lang === "ta" ? "மாவட்டங்கள்" : "Destinations"}</span>
             </button>
+            <Link
+              to="/places"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300"
+            >
+              <Compass className="size-4 text-sky-600" />
+              <span>{lang === "ta" ? "ஆராயுங்கள்" : "Explore"}</span>
+            </Link>
             <Link
               to="/explore"
               onClick={() => setOpen(false)}
