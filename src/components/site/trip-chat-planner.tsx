@@ -1,0 +1,612 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { addDays, format } from "date-fns";
+import {
+  CloudSun,
+  Download,
+  List,
+  Map as MapIcon,
+  MapPin,
+  Moon,
+  Navigation,
+  Send,
+  Sunrise,
+} from "lucide-react";
+import { MotionConfig, motion } from "motion/react";
+import { Button } from "@/components/ui/button";
+import { Map, MapControls, MapMarker, MapRoute, MarkerTooltip } from "@/components/ui/mapcn";
+import { SafeImage } from "@/components/ui/safe-image";
+import type { DistrictSpot } from "@/lib/data/districts";
+import {
+  MAX_DAYS,
+  SLOTS,
+  categoryLabel,
+  planDays,
+  readPlanRequest,
+  realHours,
+} from "@/lib/day-plan";
+import { groupByCategory, placesForDestination } from "@/lib/destination-places";
+import { findDestination, type Destination } from "@/lib/find-destination";
+import { placesCatalogue } from "@/lib/supabase-places-service";
+import { formatDuration } from "@/lib/trip-store";
+
+type Plan = { destination: Destination; days: DistrictSpot[][] };
+type Message = { from: "user" | "planner"; text: string; plan?: boolean };
+
+const DAY_COLORS = ["#2563eb", "#15803d", "#7c3aed", "#c2410c", "#be185d", "#0f766e"];
+const dayColor = (d: number) => DAY_COLORS[d % DAY_COLORS.length];
+const SLOT_ICONS = [Sunrise, CloudSun, Moon];
+const FIRST_IDEAS = [
+  "3 days in Ooty",
+  "2 days in Munnar",
+  "Weekend in Kodaikanal",
+  "Madurai temples, 2 days",
+];
+
+/** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
+export function TripChatPlanner({ onUseForm }: { onUseForm: () => void }) {
+  const queryClient = useQueryClient();
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      from: "planner",
+      text: "Hi! Tell me where you want to go, for how many days, and what you like. For example: 3 days in Ooty, waterfalls and lakes.",
+    },
+  ]);
+  const [ideas, setIdeas] = useState(FIRST_IDEAS);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [wanted, setWanted] = useState<{
+    destination?: Destination;
+    days?: number;
+    interests: string[];
+  }>({ interests: [] });
+  const [plan, setPlan] = useState<Plan | null>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const result = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    log.current?.scrollTo({ top: log.current.scrollHeight });
+  }, [messages, busy]);
+
+  const answer = async (text: string): Promise<{ say: string; ideas: string[]; plan?: Plan }> => {
+    const asked = readPlanRequest(text);
+    if (asked.unknown && (!wanted.destination || asked.days)) {
+      const guess = findDestination(asked.unknown);
+      setWanted({ ...wanted, days: asked.days ?? wanted.days, destination: undefined });
+      return guess.centre
+        ? {
+            say: `I do not know "${asked.unknown}". Did you mean ${guess.name}?`,
+            ideas: [guess.name],
+          }
+        : {
+            say: `I do not know "${asked.unknown}". I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
+            ideas: FIRST_IDEAS,
+          };
+    }
+    const next = {
+      destination: asked.destination ?? wanted.destination,
+      days: asked.days ?? wanted.days,
+      // A new place starts over; otherwise keep what they liked unless they say something new.
+      interests: asked.destination || asked.interests.length ? asked.interests : wanted.interests,
+    };
+    setWanted(next);
+    if (!next.destination) return { say: "Where do you want to go?", ideas: FIRST_IDEAS };
+    if (!next.days)
+      return {
+        say: `${next.destination.name}, good choice. How many days do you have?`,
+        ideas: ["1 day", "2 days", "3 days", "5 days"],
+      };
+    if (!asked.destination && !asked.days && !asked.interests.length)
+      return {
+        say: "I can change the place, the number of days, or what you like to see. What should I change?",
+        ideas: [`${Math.min(MAX_DAYS, next.days + 1)} days`, "Waterfalls", "Temples"],
+      };
+
+    const catalogue = await queryClient.ensureQueryData(placesCatalogue);
+    const days = planDays(catalogue, next.destination, next.days, next.interests);
+    const total = days.flat().length;
+    if (!total)
+      return {
+        say: `We have no places listed for ${next.destination.name} yet.`,
+        ideas: FIRST_IDEAS,
+      };
+
+    const groups = groupByCategory(
+      placesForDestination(catalogue, [next.destination.name], next.destination.centre),
+    );
+    const missing = next.interests.filter((i) => !groups.some((g) => g.key === i));
+    const say = [
+      `Here is your ${next.days} day plan for ${next.destination.name}, with ${total} ${total === 1 ? "place" : "places"}.`,
+      next.interests.length > missing.length &&
+        `I put ${next.interests
+          .filter((i) => !missing.includes(i))
+          .map(categoryLabel)
+          .join(" and ")} first.`,
+      missing.length > 0 && `I found no ${missing.map(categoryLabel).join(" or ")} there.`,
+      total < next.days * SLOTS.length &&
+        "We do not list enough places to fill every day, so some parts are free.",
+    ];
+    return {
+      say: say.filter(Boolean).join(" "),
+      ideas: [
+        ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
+        ...groups
+          .filter((g) => g.key !== "other" && !next.interests.includes(g.key))
+          .sort((a, b) => b.places.length - a.places.length)
+          .slice(0, 3)
+          .map((g) => g.label),
+      ],
+      plan: { destination: next.destination, days },
+    };
+  };
+
+  const send = async (raw: string) => {
+    const text = raw.trim();
+    if (!text || busy) return;
+    setInput("");
+    setBusy(true);
+    setMessages((m) => [...m, { from: "user", text }]);
+    try {
+      const reply = await answer(text);
+      setMessages((m) => [...m, { from: "planner", text: reply.say, plan: !!reply.plan }]);
+      setIdeas(reply.ideas);
+      if (reply.plan) setPlan(reply.plan);
+    } catch {
+      setMessages((m) => [
+        ...m,
+        {
+          from: "planner",
+          text: "The places could not be loaded. Check your connection and send it again.",
+        },
+      ]);
+      setIdeas([text]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    send(input);
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`mx-auto grid gap-4 px-3 pb-8 pt-24 sm:px-5 ${plan ? "max-w-[1600px] lg:grid-cols-[22rem_minmax(0,1fr)]" : "max-w-3xl"}`}
+      >
+        <section
+          aria-label="Trip planner chat"
+          className={`flex max-h-[calc(100svh-12rem)] min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${plan ? "h-[calc(100svh-12rem)] lg:h-[calc(100svh-8rem)] lg:max-h-none" : "h-[32rem]"}`}
+        >
+          <header className="border-b border-slate-100 px-5 py-4">
+            <h1 className="font-display text-xl font-bold text-slate-900">Plan your trip</h1>
+            <button
+              type="button"
+              onClick={onUseForm}
+              className="mt-0.5 cursor-pointer text-sm font-semibold text-sky-700 hover:underline"
+            >
+              Use the detailed form instead
+            </button>
+          </header>
+          <div
+            ref={log}
+            role="log"
+            aria-label="Messages"
+            tabIndex={0}
+            className="flex-1 space-y-3 overflow-y-auto p-4"
+          >
+            {messages.map((m, i) => (
+              <motion.div
+                key={i}
+                initial={i ? { opacity: 0, y: 12 } : false}
+                animate={{ opacity: 1, y: 0 }}
+                className={m.from === "user" ? "ml-auto w-fit max-w-[85%]" : "w-fit max-w-[90%]"}
+              >
+                <p
+                  className={`break-words rounded-2xl px-4 py-2.5 text-sm ${
+                    m.from === "user" ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-800"
+                  }`}
+                >
+                  {m.text}
+                </p>
+                {m.plan && i === messages.findLastIndex((x) => x.plan) && (
+                  <button
+                    type="button"
+                    onClick={() => result.current?.scrollIntoView({ block: "start" })}
+                    className="mt-2 flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-sky-600 p-3 text-left hover:bg-sky-50 lg:hidden"
+                  >
+                    <MapIcon className="size-5 text-sky-700" aria-hidden />
+                    <span className="text-sm font-bold text-slate-900">View trip details</span>
+                  </button>
+                )}
+              </motion.div>
+            ))}
+            {busy && (
+              <p className="w-fit rounded-2xl bg-slate-100 px-4 py-2.5 text-sm text-slate-600">
+                Planning...
+              </p>
+            )}
+          </div>
+          <div className="border-t border-slate-100 p-3">
+            <div aria-label="Suggestions" role="group" className="mb-2 flex flex-wrap gap-2">
+              {ideas.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => send(s)}
+                  className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            <form onSubmit={onSubmit} className="flex gap-2">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                maxLength={200}
+                aria-label="Your message"
+                placeholder="3 days in Ooty, waterfalls"
+                className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              />
+              <Button
+                type="submit"
+                disabled={busy || !input.trim()}
+                aria-label="Send"
+                className="size-11 shrink-0 rounded-full bg-sky-700 p-0 text-white hover:bg-sky-600"
+              >
+                <Send className="size-4" aria-hidden />
+              </Button>
+            </form>
+          </div>
+        </section>
+
+        {plan && (
+          <section ref={result} aria-label="Your trip" className="min-w-0 scroll-mt-24">
+            <TripResult plan={plan} />
+          </section>
+        )}
+      </div>
+    </MotionConfig>
+  );
+}
+
+type Road = { line: [number, number][]; km: number; minutes: number } | null;
+
+/** The road through a day's stops, or null when there is none or the routing service fails. */
+async function fetchRoad(stops: DistrictSpot[]): Promise<Road> {
+  if (stops.length < 2) return null;
+  try {
+    const points = stops.map((p) => `${p.longitude},${p.latitude}`).join(";");
+    const res = await fetch(
+      `https://router.project-osrm.org/route/v1/driving/${points}?overview=full&geometries=geojson`,
+      { signal: AbortSignal.timeout(10_000) },
+    );
+    const route = (await res.json()).routes[0];
+    return {
+      line: route.geometry.coordinates.map(([lng, lat]: [number, number]) => [lat, lng]),
+      km: Math.round(route.distance / 1000),
+      minutes: Math.round(route.duration / 60),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function TripResult({ plan }: { plan: Plan }) {
+  const { destination, days } = plan;
+  const [view, setView] = useState<"map" | "text">("map");
+  const [start, setStart] = useState("");
+  const [day, setDay] = useState<number | null>(null);
+  useEffect(() => setDay(null), [plan]);
+  // The day stays set for one render after a new, shorter plan arrives.
+  const shown = day !== null && day < days.length ? day : null;
+
+  const roads = useQuery({
+    queryKey: ["day-roads", days.map((d) => d.map((p) => `${p.latitude},${p.longitude}`))],
+    queryFn: () => Promise.all(days.map(fetchRoad)),
+    staleTime: Infinity,
+  });
+  const firstDay = start ? new Date(`${start}T00:00`) : null;
+  const dates = firstDay
+    ? `${format(firstDay, "d MMM yyyy")} to ${format(addDays(firstDay, days.length - 1), "d MMM yyyy")}, `
+    : "";
+  const length = `${days.length} ${days.length === 1 ? "day" : "days"}`;
+  const itinerary = { days, roads: roads.data, firstDay };
+
+  return (
+    <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:h-[calc(100svh-8rem)]">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <div>
+          <h2 className="font-display text-3xl font-black text-slate-900">{destination.name}</h2>
+          <p role="status" className="text-sm text-slate-600">
+            {dates}
+            {length}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+            Start date
+            <input
+              type="date"
+              value={start}
+              onChange={(e) => setStart(e.target.value)}
+              className="h-10 rounded-full border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            />
+          </label>
+          <div role="group" aria-label="View" className="flex rounded-full bg-slate-100 p-1">
+            {(
+              [
+                ["text", "Text", List],
+                ["map", "Map", MapIcon],
+              ] as const
+            ).map(([key, label, Icon]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={view === key}
+                onClick={() => setView(key)}
+                className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${view === key ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
+              >
+                <Icon className="size-4" aria-hidden /> {label}
+              </button>
+            ))}
+          </div>
+          <Button
+            type="button"
+            onClick={() => window.print()}
+            className="rounded-full bg-sky-700 font-bold text-white hover:bg-sky-600"
+          >
+            <Download className="size-4" aria-hidden /> Download PDF
+          </Button>
+        </div>
+      </header>
+
+      {view === "map" ? (
+        <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <TripMap plan={plan} roads={roads.data} day={shown} onDay={setDay} />
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Daily itinerary"
+            className="min-h-0 overflow-y-auto p-5 lg:border-l lg:border-slate-100"
+          >
+            <Itinerary {...itinerary} only={shown} />
+          </div>
+        </div>
+      ) : (
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Daily itinerary"
+          className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8"
+        >
+          <Itinerary {...itinerary} photos />
+        </div>
+      )}
+
+      {createPortal(
+        <div id="trip-print" className="hidden p-6 print:block">
+          <style>{"@media print { body > *:not(#trip-print) { display: none !important } }"}</style>
+          <h1 className="text-2xl font-bold">{destination.name} trip plan</h1>
+          <p className="mb-6">
+            {dates}
+            {length}. Made with ExploreTN.
+          </p>
+          <Itinerary {...itinerary} />
+        </div>,
+        document.body,
+      )}
+    </div>
+  );
+}
+
+function TripMap({
+  plan,
+  roads,
+  day,
+  onDay,
+}: {
+  plan: Plan;
+  roads?: Road[];
+  day: number | null;
+  onDay: (day: number | null) => void;
+}) {
+  const visible = plan.days
+    .map((stops, d) => ({ stops, d }))
+    .filter(({ d }) => day === null || d === day);
+  const points = visible.flatMap(({ stops }) =>
+    stops.map((p): [number, number] => [p.latitude, p.longitude]),
+  );
+  const all = plan.days.flat();
+  const lines = useMemo(
+    () =>
+      plan.days.map(
+        (stops, d) =>
+          roads?.[d]?.line ?? stops.map((p): [number, number] => [p.latitude, p.longitude]),
+      ),
+    [plan, roads],
+  );
+  const planId = all.map((p) => p.id).join();
+
+  return (
+    <div className="relative h-[45svh] min-h-72 lg:h-auto">
+      <Map
+        key={planId}
+        center={[all[0].latitude, all[0].longitude]}
+        zoom={11}
+        fitPoints={points}
+        fitMaxZoom={14}
+        fitKey={day === null ? 0 : day + 1}
+        style="outdoors"
+        className="size-full rounded-none border-0 shadow-none"
+      >
+        {visible.map(
+          ({ stops, d }) =>
+            // Wait for the roads, so a straight line does not flash first.
+            roads &&
+            stops.length > 1 && (
+              <MapRoute
+                key={d}
+                coordinates={lines[d]}
+                color={dayColor(d)}
+                casingColor="#ffffff"
+                weight={4}
+                casingWeight={7}
+                animated={!roads[d]}
+              />
+            ),
+        )}
+        {visible.flatMap(({ stops, d }) =>
+          stops.map((p, n) => {
+            const Icon = SLOT_ICONS[n];
+            return (
+              <MapMarker
+                key={`${d}-${p.id}`}
+                latitude={p.latitude}
+                longitude={p.longitude}
+                onClick={() => onDay(d)}
+              >
+                <span
+                  style={{ borderColor: dayColor(d), color: dayColor(d) }}
+                  className="flex items-center gap-1 whitespace-nowrap rounded-full border-2 bg-white px-2 py-1 text-xs font-bold shadow-md transition-transform hover:scale-110 motion-reduce:transform-none"
+                >
+                  <Icon className="size-3.5" aria-hidden />
+                  {day === null ? `Day ${d + 1}` : SLOTS[n]}
+                </span>
+                <MarkerTooltip>
+                  {p.name}, {SLOTS[n].toLowerCase()}
+                </MarkerTooltip>
+              </MapMarker>
+            );
+          }),
+        )}
+        <MapControls className="[&>div:last-child]:hidden" />
+      </Map>
+      <nav
+        aria-label="Days on the map"
+        className="absolute inset-x-3 bottom-3 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-lg"
+      >
+        {[null, ...plan.days.keys()].map((d) => (
+          <button
+            key={d ?? "all"}
+            type="button"
+            aria-pressed={day === d}
+            onClick={() => onDay(d)}
+            className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${day === d ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"}`}
+          >
+            {d !== null && (
+              <span
+                className="size-2 rounded-full"
+                style={{ background: dayColor(d) }}
+                aria-hidden
+              />
+            )}
+            {d === null ? "All" : `Day ${d + 1}`}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+function Itinerary({
+  days,
+  roads,
+  firstDay,
+  only = null,
+  photos = false,
+}: {
+  days: DistrictSpot[][];
+  roads?: Road[];
+  firstDay: Date | null;
+  only?: number | null;
+  photos?: boolean;
+}) {
+  return (
+    <div className="space-y-8">
+      {days.map((stops, d) => {
+        if (only !== null && only !== d) return null;
+        const road = roads?.[d];
+        return (
+          <section key={d} aria-label={`Day ${d + 1}`}>
+            <h3 className="font-display text-xl font-bold" style={{ color: dayColor(d) }}>
+              Day {d + 1}
+              {firstDay && (
+                <span className="ml-2 text-sm font-semibold text-slate-600">
+                  {format(addDays(firstDay, d), "EEE, d MMM")}
+                </span>
+              )}
+            </h3>
+            {road && (
+              <p className="text-sm text-slate-600">
+                About {road.km} km and {formatDuration(road.minutes)} of driving between stops
+              </p>
+            )}
+            {!stops.length && <p className="mt-2 text-sm text-slate-600">A free day.</p>}
+            <ol className="mt-4 space-y-6 border-l-2 border-slate-200">
+              {stops.map((p, n) => {
+                const Icon = SLOT_ICONS[n];
+                const hours = realHours(p);
+                return (
+                  <li key={p.id} className="relative break-inside-avoid pl-5">
+                    <span
+                      className="absolute -left-[7px] top-1 size-3 rounded-full border-2 bg-white"
+                      style={{ borderColor: dayColor(d) }}
+                      aria-hidden
+                    />
+                    <p
+                      className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide"
+                      style={{ color: dayColor(d) }}
+                    >
+                      <Icon className="size-4" aria-hidden /> {SLOTS[n]}
+                    </p>
+                    <div className={photos ? "mt-1 gap-5 sm:flex" : "mt-1"}>
+                      {/* The catalogue's Unsplash pictures are stock photos of other places. */}
+                      {photos && !p.image.includes("images.unsplash.com") && (
+                        <SafeImage
+                          src={p.image}
+                          alt={p.name}
+                          className="mb-3 h-40 w-full shrink-0 rounded-2xl object-cover sm:w-60"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <h4 className="font-bold text-slate-900">{p.name}</h4>
+                        <p className="mt-1 text-sm text-slate-700">{p.description}</p>
+                        {hours && (
+                          <p className="mt-1 text-sm text-slate-700">
+                            <span className="font-semibold">Hours:</span> {hours}
+                          </p>
+                        )}
+                        {p.address && (
+                          <p className="mt-1 flex gap-1 text-sm text-slate-600">
+                            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {p.address}
+                          </p>
+                        )}
+                        <a
+                          href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Directions to ${p.name}`}
+                          className="mt-2 flex w-fit items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline print:hidden"
+                        >
+                          <Navigation className="size-4" aria-hidden /> Directions
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        );
+      })}
+      <p className="text-xs text-slate-600">
+        Morning, afternoon and evening are suggestions. Check opening hours before you go.
+      </p>
+    </div>
+  );
+}

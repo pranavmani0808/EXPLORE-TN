@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/site/app-shell";
 import { AITravelPlannerInput } from "@/components/site/ai-travel-planner-input";
+import { TripChatPlanner } from "@/components/site/trip-chat-planner";
 import { ExploreMoreWorkspace } from "@/components/site/explore-more-workspace";
 import { GeofenceManager } from "@/lib/trip-intelligence/arrival/geofence-manager";
 import { DynamicItineraryManager } from "@/lib/trip-intelligence/itinerary/dynamic-itinerary";
@@ -93,17 +94,6 @@ const CITY_COORDINATES: Record<string, { lat: number; lng: number; desc: string 
   gulmarg: { lat: 34.0484, lng: 74.3805, desc: "Gulmarg Gondola & Alpine Snow Peak" },
   "elephant beach": { lat: 11.9961, lng: 92.9515, desc: "Elephant Beach Sea Walk" },
 };
-
-const POPULAR_DESTINATIONS = [
-  { name: "Madurai", tagline: "Meenakshi Temple & Heritage", icon: "🛕", category: "Heritage" },
-  { name: "Kodaikanal", tagline: "Princess of Hill Stations", icon: "⛰️", category: "Hills & Nature" },
-  { name: "Ooty", tagline: "Queen of Nilgiri Mountains", icon: "🌿", category: "Hills & Tea" },
-  { name: "Kanyakumari", tagline: "Coastal Triveni Sangam", icon: "🌅", category: "Coastal & Sunset" },
-  { name: "Thanjavur", tagline: "Great Living Chola Temples", icon: "🏛️", category: "Architecture" },
-  { name: "Rishikesh", tagline: "Ganges Rafting & Adventure", icon: "🌊", category: "Adventure Sports" },
-  { name: "Valparai", tagline: "70 Hairpin Pass & Wildlife", icon: "🛣️", category: "Scenic Pass" },
-  { name: "Pondicherry", tagline: "French Quarter Promenade", icon: "🏖️", category: "Coastal & Cafes" },
-];
 
 function PlannerPage() {
   const { requireAuth } = useAuthGuard();
@@ -233,29 +223,6 @@ function PlannerPage() {
     setCustomInterests((prev) =>
       prev.includes(interest) ? prev.filter((i) => i !== interest) : [...prev, interest]
     );
-  };
-
-  const handleSelectDestination = (destName: string) => {
-    setSelectedDestination(destName);
-    const userHometown = getUserHomeLocation().name;
-    if (!customOrigin) {
-      setCustomOrigin(userHometown || "Madurai");
-    }
-    setShowCustomizer(true);
-  };
-
-  const handleStartPlanning = (targetDest?: string) => {
-    const destToUse = targetDest || selectedDestination || input.trim();
-    if (!destToUse) {
-      toast.error("Please select or enter a destination to start planning!");
-      return;
-    }
-    setSelectedDestination(destToUse);
-    if (!customOrigin) {
-      const userHometown = getUserHomeLocation().name;
-      setCustomOrigin(userHometown || "Madurai");
-    }
-    setShowCustomizer(true);
   };
 
   const handleGenerateCustomPlan = () => {
@@ -492,6 +459,13 @@ function PlannerPage() {
   const isDiscoveryPhase = plannerData?.plannerState?.discoveryPhase === "DISCOVER_INTERESTS" || (plannerData?.suggestedCategories && plannerData.suggestedCategories.length > 0);
   const hasValidPlan = Boolean(plannerData || aiPlanData);
 
+  if (!showCustomizer && !hasValidPlan && !loading && !errorMsg)
+    return (
+      <AppShell>
+        <TripChatPlanner onUseForm={() => setShowCustomizer(true)} />
+      </AppShell>
+    );
+
   return (
     <AppShell>
       <PageHeader
@@ -501,102 +475,23 @@ function PlannerPage() {
       />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
-        {/* VIEW 1: INITIAL LANDING STATE (No trip initiated yet & no plan generated) */}
         {!showCustomizer && !hasValidPlan && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-8 py-2"
-          >
-            {/* Landing Hero Card */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-zinc-900 to-emerald-950 p-8 sm:p-12 border border-white/10 shadow-2xl text-center space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-extrabold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" /> AI Trip Intelligence & Route Optimization
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-                Where do you want to explore?
-              </h1>
-
-              <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 font-medium leading-relaxed">
-                Discover Tamil Nadu destinations and create a personalized travel itinerary with PostGIS spatial evidence, OSRM highway routing, and AI route feasibility.
-              </p>
-
-              {/* Destination Search & Quick Start Bar */}
-              <div className="max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-2 p-2 bg-slate-800/90 border border-slate-700/90 rounded-2xl shadow-2xl backdrop-blur-md">
-                <div className="flex items-center gap-2 w-full px-2">
-                  <MapPin className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <input
-                    type="text"
-                    placeholder="Enter a destination (e.g. Madurai, Kodaikanal, Ooty)..."
-                    value={selectedDestination || input}
-                    onChange={(e) => {
-                      setSelectedDestination(e.target.value);
-                      setInput(e.target.value);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") handleStartPlanning();
-                    }}
-                    className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none py-2 font-medium"
-                  />
-                </div>
+          <div role="status" className="py-16 text-center text-slate-600">
+            {loading ? (
+              "Planning your trip..."
+            ) : (
+              <>
+                <p>{errorMsg}</p>
                 <Button
-                  onClick={() => handleStartPlanning()}
-                  className="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-6 py-3 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer shadow-lg shadow-emerald-500/20"
+                  variant="outline"
+                  className="mt-4 rounded-full"
+                  onClick={() => setShowCustomizer(true)}
                 >
-                  <span>Plan a Trip</span>
-                  <ArrowRight className="w-4 h-4" />
+                  Try again
                 </Button>
-              </div>
-            </div>
-
-            {/* Popular Suggested Destinations */}
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Compass className="w-5 h-5 text-emerald-500" />
-                    Popular Destinations to Explore
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Select any location to open the customizer & configure your trip preferences</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {POPULAR_DESTINATIONS.map((dest) => (
-                  <motion.div
-                    key={dest.name}
-                    whileHover={{ y: -4, scale: 1.02 }}
-                    onClick={() => handleSelectDestination(dest.name)}
-                    className="group cursor-pointer rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821] p-5 shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition-all flex flex-col justify-between"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-2xl">{dest.icon}</span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                          {dest.category}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
-                          {dest.name}
-                        </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                          {dest.tagline}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      <span>Plan Trip</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+              </>
+            )}
+          </div>
         )}
 
         {/* VIEW 2: TRIP CUSTOMIZER PHASE (Revealed when user selects a destination or clicks "Plan a Trip") */}

@@ -1,3 +1,4 @@
+import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "./supabase-client";
 import { getCategoryFallback } from "@/components/ui/safe-image";
 import { DistrictSpot, DistrictCategoryKey } from "./data/districts";
@@ -141,3 +142,13 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
   }
 }
 
+/** Every place, shared by the pages that search or plan across all of them. */
+export const placesCatalogue = queryOptions({
+  queryKey: ["all-district-places"],
+  queryFn: async () => {
+    const spots = await fetchAllDistrictSpotsFromSupabase();
+    if (!spots.length) throw new Error("The places catalogue did not load");
+    return spots;
+  },
+  staleTime: 10 * 60_000,
+});
