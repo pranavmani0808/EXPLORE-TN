@@ -37,6 +37,7 @@ import {
   type NavStep,
   type Snap,
 } from "@/lib/live-navigation";
+import { getPlacesWithinRadius } from "@/lib/geo-radius";
 
 type Fix = {
   lat: number;
@@ -577,6 +578,31 @@ export function LiveDriveNavigator({
   const speedKmh = fix?.speed != null && fix.speed >= 0 ? Math.round(fix.speed * 3.6) : null;
   const finalStop = plan[plan.length - 1];
 
+  // Things to see at the destination: shown once it is 10 to 50 km away, and again on arrival.
+  const endAttractions = useMemo(
+    () =>
+      getPlacesWithinRadius(finalStop.lat, finalStop.lng, 15)
+        .filter((p) => !["DISTRICT", "CITY", "TOWN"].includes(p.entityType ?? ""))
+        .slice(0, 10),
+    [finalStop.lat, finalStop.lng],
+  );
+  const kmToEnd = guide ? guide.remaining / 1000 : null;
+  const inWindow = kmToEnd != null && kmToEnd >= 10 && kmToEnd <= 50;
+  const [attractionsClosed, setAttractionsClosed] = useState(false);
+  const showAttractions = endAttractions.length > 0 && !attractionsClosed && (inWindow || arrived);
+  const announcedAttractionsRef = useRef(false);
+  useEffect(() => {
+    if (inWindow && endAttractions.length && !announcedAttractionsRef.current) {
+      announcedAttractionsRef.current = true;
+      speak(
+        `${finalStop.name} is ${Math.round(kmToEnd ?? 0)} kilometres away. Here are some places to see there.`,
+      );
+    }
+  }, [inWindow, endAttractions.length, finalStop.name, kmToEnd, speak]);
+  useEffect(() => {
+    if (arrived) setAttractionsClosed(false);
+  }, [arrived]);
+
   return (
     <div
       className="fixed inset-0 bg-slate-900 text-slate-900 overflow-hidden select-none"
@@ -760,6 +786,63 @@ export function LiveDriveNavigator({
             </button>
           </div>
         </div>
+        {showAttractions && (
+          <div
+            className="pointer-events-auto max-w-xl mb-2 mx-3 sm:mx-auto rounded-2xl bg-white/97 backdrop-blur shadow-2xl border border-slate-200 p-3"
+            data-testid="end-attractions"
+          >
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <p className="text-sm font-extrabold text-slate-900 truncate">
+                {arrived ? "Things to see here" : `Things to see in ${finalStop.name}`}
+                <span className="ml-1.5 text-xs font-semibold text-slate-500">
+                  {arrived
+                    ? `· ${endAttractions.length} nearby`
+                    : `· ${Math.round(kmToEnd ?? 0)} km to go`}
+                </span>
+              </p>
+              <button
+                type="button"
+                onClick={() => setAttractionsClosed(true)}
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100"
+                aria-label="Hide places to see"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+              {endAttractions.map((p) => (
+                <a
+                  key={p.id}
+                  href={`/place/${p.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="shrink-0 w-36 rounded-xl border border-slate-200 overflow-hidden hover:border-sky-300 bg-white"
+                >
+                  <div className="h-16 bg-slate-100">
+                    {p.image && (
+                      <img
+                        src={p.image}
+                        alt=""
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                        onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
+                      />
+                    )}
+                  </div>
+                  <div className="px-2 py-1.5">
+                    <p className="text-xs font-bold text-slate-900 truncate">
+                      {p.canonicalName || p.name}
+                    </p>
+                    <p className="text-[10px] text-slate-500 truncate">
+                      <span className="capitalize">{p.primaryCategory.replace(/-/g, " ")}</span> ·{" "}
+                      {p.distanceKm} km
+                    </p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
         {notice && (
           <div
             role="status"
