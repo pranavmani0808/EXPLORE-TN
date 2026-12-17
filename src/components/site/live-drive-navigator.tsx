@@ -835,7 +835,7 @@ export function LiveDriveNavigator({
                     </p>
                     <p className="text-[10px] text-slate-500 truncate">
                       <span className="capitalize">{p.primaryCategory.replace(/-/g, " ")}</span> ·{" "}
-                      {p.distanceKm} km from {finalStop.name}
+                      {p.distanceKm} km
                     </p>
                   </div>
                 </a>
