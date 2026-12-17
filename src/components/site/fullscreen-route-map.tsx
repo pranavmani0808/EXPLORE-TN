@@ -58,6 +58,7 @@ import { useAuthGuard } from "@/lib/auth-guard-context";
 import { getUserHomeLocation } from "@/lib/user-location-manager";
 import { getPlace } from "@/data/places";
 import { toast } from "sonner";
+import { openLiveDrive } from "@/lib/live-navigation";
 
 export type ExtendedTravelMode = "driving" | "flight" | "train" | "bus" | "motorcycle" | "walking" | "cycling";
 
@@ -2272,6 +2273,25 @@ export function FullscreenRouteMap({
                   <span className="text-xs font-black text-amber-700">{stops.length} Stops</span>
                 </div>
               </div>
+
+              {/* Start trip: opens live GPS turn-by-turn navigation in a new window */}
+              {selectedOrigin && selectedDestination && (
+                <button
+                  type="button"
+                  data-testid="start-trip"
+                  onClick={() =>
+                    openLiveDrive(
+                      stops.map((p) => ({ name: p.canonicalName || p.name, lat: p.latitude, lng: p.longitude })),
+                      ["driving", "motorcycle", "cycling", "walking"].includes(travelMode) ? travelMode : "driving",
+                    )
+                  }
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] cursor-pointer"
+                >
+                  <Navigation className="w-4 h-4" />
+                  Start trip
+                  <span className="text-[10px] font-semibold opacity-80">· live GPS</span>
+                </button>
+              )}
 
               {/* Multi-Modal Transit Comparison (Flight, Train, Bus, Drive) */}
               {multiModalData && multiModalData.options.length > 0 && (

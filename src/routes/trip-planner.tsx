@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
 import { toast } from "sonner";
+import { openLiveDrive } from "@/lib/live-navigation";
 import { PlaceQuickDetailsModal } from "@/components/site/place-quick-details-modal";
 import {
   CANONICAL_PLACES,
@@ -909,6 +910,26 @@ function TripPlannerPage() {
                       <p className="text-lg font-black text-purple-800">{extraStops.length + 2}</p>
                     </div>
                   </div>
+
+                  {originCoords && destCoords && (
+                    <button
+                      type="button"
+                      data-testid="start-trip"
+                      onClick={() =>
+                        openLiveDrive(
+                          [
+                            { name: originName || "Start", lat: originCoords.lat, lng: originCoords.lng },
+                            ...extraStops.map((st) => ({ name: st.name, lat: st.latitude, lng: st.longitude })),
+                            { name: destName || "Destination", lat: destCoords.lat, lng: destCoords.lng },
+                          ],
+                          travelMode,
+                        )
+                      }
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition shadow-lg shadow-emerald-600/25 cursor-pointer"
+                    >
+                      <Navigation className="w-4 h-4" /> Start trip · live GPS navigation
+                    </button>
+                  )}
 
                   {/* Route line: origin → stops → dest */}
                   <div className="space-y-1">

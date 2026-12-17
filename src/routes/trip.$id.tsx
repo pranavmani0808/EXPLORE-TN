@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Map, MapMarker, MapRoute } from "@/components/ui/mapcn";
 import { supabase } from "@/lib/supabase-client";
 import { tripPlace } from "@/lib/trip-place";
+import { openLiveDrive } from "@/lib/live-navigation";
 
 // A trip plan that staff built for a client in the admin portal. Anyone with the link can read it.
 export const Route = createFileRoute("/trip/$id")({
@@ -254,6 +255,18 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                 Day {i + 1}
               </h2>
               {!day.places.length && <p className="mt-3 text-slate-600">A free day.</p>}
+              {day.places.length >= 2 && (
+                <Button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openLiveDrive(day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })));
+                  }}
+                  className={`mt-3 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 ${i === active ? "" : "pointer-events-none"}`}
+                >
+                  <Navigation className="size-4" aria-hidden /> Start day {i + 1} trip
+                </Button>
+              )}
               <ol className="group/day mt-5 space-y-5">
                 {day.places.map((p, n) => (
                   <motion.li

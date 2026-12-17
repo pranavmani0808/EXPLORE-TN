@@ -19,6 +19,7 @@ import { Route as BillingRouteImport } from './routes/billing'
 import { Route as CoastalHeritageRouteImport } from './routes/coastal-heritage'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as DriveRouteImport } from './routes/drive'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HillEscapesRouteImport } from './routes/hill-escapes'
 import { Route as HillsOfTnRouteImport } from './routes/hills-of-tn'
@@ -110,6 +111,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const DiscoverRoute = DiscoverRouteImport.update({
   id: '/discover',
   path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriveRoute = DriveRouteImport.update({
+  id: '/drive',
+  path: '/drive',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -335,6 +341,7 @@ export interface FileRoutesByFullPath {
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
+  '/drive': typeof DriveRoute
   '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
+  '/drive': typeof DriveRoute
   '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
@@ -444,6 +452,7 @@ export interface FileRoutesById {
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
+  '/drive': typeof DriveRoute
   '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
@@ -500,6 +509,7 @@ export interface FileRouteTypes {
     | '/coastal-heritage'
     | '/community'
     | '/discover'
+    | '/drive'
     | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
@@ -554,6 +564,7 @@ export interface FileRouteTypes {
     | '/coastal-heritage'
     | '/community'
     | '/discover'
+    | '/drive'
     | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
@@ -608,6 +619,7 @@ export interface FileRouteTypes {
     | '/coastal-heritage'
     | '/community'
     | '/discover'
+    | '/drive'
     | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
@@ -663,6 +675,7 @@ export interface RootRouteChildren {
   CoastalHeritageRoute: typeof CoastalHeritageRoute
   CommunityRoute: typeof CommunityRoute
   DiscoverRoute: typeof DiscoverRoute
+  DriveRoute: typeof DriveRoute
   ExploreRoute: typeof ExploreRouteWithChildren
   HillEscapesRoute: typeof HillEscapesRoute
   HillsOfTnRoute: typeof HillsOfTnRoute
@@ -775,6 +788,13 @@ declare module '@tanstack/react-router' {
       path: '/discover'
       fullPath: '/discover'
       preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/drive': {
+      id: '/drive'
+      path: '/drive'
+      fullPath: '/drive'
+      preLoaderRoute: typeof DriveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -1108,6 +1128,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoastalHeritageRoute: CoastalHeritageRoute,
   CommunityRoute: CommunityRoute,
   DiscoverRoute: DiscoverRoute,
+  DriveRoute: DriveRoute,
   ExploreRoute: ExploreRouteWithChildren,
   HillEscapesRoute: HillEscapesRoute,
   HillsOfTnRoute: HillsOfTnRoute,
