@@ -1,0 +1,490 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type * as Leaflet from "leaflet";
+import type { Map as LeafletMap } from "leaflet";
+import {
+  ArrowUpDown,
+  Bike,
+  Car,
+  Footprints,
+  Loader2,
+  LocateFixed,
+  MapPin,
+  Navigation,
+  Plus,
+  X,
+} from "lucide-react";
+import { AppShell } from "@/components/site/app-shell";
+import { searchEntities } from "@/lib/data/canonical-places";
+import {
+  loadTnPlaces,
+  suggestPlaces,
+  type PlaceSuggestion,
+  type TnPlaceList,
+} from "@/lib/tn-places";
+import {
+  encodeStops,
+  fetchNavRoute,
+  formatDuration,
+  type DriveMode,
+  type DriveStop,
+  type NavRoute,
+} from "@/lib/live-navigation";
+
+// "Map" in the navbar: choose a start (your location by default), stops and an end, then start
+// live turn-by-turn navigation on /drive.
+export const Route = createFileRoute("/map")({
+  head: () => ({
+    meta: [
+      { title: "Map: plan a drive and start navigation — ExploreTN" },
+      {
+        name: "description",
+        content:
+          "Pick where you start, your stops and where you're going in Tamil Nadu, then start live GPS turn-by-turn navigation.",
+      },
+    ],
+  }),
+  ssr: false,
+  component: MapPage,
+});
+
+type Spot = DriveStop & { sublabel?: string };
+
+const MODES: { id: DriveMode; label: string; icon: typeof Car }[] = [
+  { id: "driving", label: "Car", icon: Car },
+  { id: "motorcycle", label: "Bike", icon: Bike },
+  { id: "walking", label: "Walk", icon: Footprints },
+];
+
+function suggestionsFor(query: string, list: TnPlaceList | null): PlaceSuggestion[] {
+  if (!query.trim()) return [];
+  const own = searchEntities(query)
+    .map((r) => ({
+      id: r.id,
+      name: r.name,
+      sublabel: r.sublabel,
+      lat: r.place?.latitude ?? r.area?.latitude ?? 0,
+      lng: r.place?.longitude ?? r.area?.longitude ?? 0,
+    }))
+    .filter((s) => s.lat !== 0);
+  return suggestPlaces(query, own, list, 8);
+}
+
+function PlaceBox({
+  value,
+  placeholder,
+  dot,
+  onPick,
+  onClear,
+  autoFocus,
+  testId,
+}: {
+  value: Spot | null;
+  placeholder: string;
+  dot: string;
+  onPick: (s: Spot) => void;
+  onClear?: () => void;
+  autoFocus?: boolean;
+  testId?: string;
+}) {
+  const [text, setText] = useState("");
+  const [focused, setFocused] = useState(false);
+  const [list, setList] = useState<TnPlaceList | null>(null);
+  const shown = useMemo(() => (focused ? suggestionsFor(text, list) : []), [focused, text, list]);
+
+  return (
+    <div className="relative flex items-center gap-2">
+      <span
+        className={`size-3 rounded-full shrink-0 ring-2 ring-white shadow ${dot}`}
+        aria-hidden
+      />
+      <input
+        data-testid={testId}
+        autoFocus={autoFocus}
+        value={focused ? text : (value?.name ?? "")}
+        placeholder={placeholder}
+        onFocus={() => {
+          setFocused(true);
+          setText("");
+          loadTnPlaces().then(setList, () => {});
+        }}
+        onBlur={() => setTimeout(() => setFocused(false), 150)}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && shown[0]) {
+            const s = shown[0];
+            onPick({ name: s.name, lat: s.lat, lng: s.lng, sublabel: s.sublabel });
+            (e.target as HTMLInputElement).blur();
+          }
+        }}
+        className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-500 focus:border-sky-400 focus:bg-white focus:outline-none"
+        aria-label={placeholder}
+      />
+      {onClear && (
+        <button
+          type="button"
+          onClick={onClear}
+          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
+          aria-label="Remove"
+        >
+          <X className="size-4" />
+        </button>
+      )}
+      {shown.length > 0 && (
+        <ul className="absolute left-5 right-0 top-full z-[1000] mt-1 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl">
+          {shown.map((s) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  onPick({ name: s.name, lat: s.lat, lng: s.lng, sublabel: s.sublabel });
+                  setFocused(false);
+                }}
+                className="w-full text-left px-3 py-2 hover:bg-sky-50 flex items-start gap-2"
+              >
+                <MapPin className="size-4 text-sky-600 mt-0.5 shrink-0" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-slate-900 truncate">
+                    {s.name}
+                  </span>
+                  <span className="block text-xs text-slate-500 truncate">{s.sublabel}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function MapPage() {
+  const navigate = useNavigate();
+  const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
+  const [locating, setLocating] = useState(true);
+  const [locError, setLocError] = useState<string | null>(null);
+  /** null start = "Your location" */
+  const [start, setStart] = useState<Spot | null>(null);
+  const [stops, setStops] = useState<(Spot | null)[]>([]);
+  const [end, setEnd] = useState<Spot | null>(null);
+  const [mode, setMode] = useState<DriveMode>("driving");
+  const [route, setRoute] = useState<NavRoute | null>(null);
+  const [routing, setRouting] = useState(false);
+  const [routeError, setRouteError] = useState<string | null>(null);
+
+  const locate = useCallback(() => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setLocating(false);
+      setLocError("This browser can't share your location. Choose a start instead.");
+      return;
+    }
+    setLocating(true);
+    setLocError(null);
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
+        setLocating(false);
+      },
+      () => {
+        setLocating(false);
+        setLocError("Location is off. Allow it, or choose a start.");
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
+    );
+  }, []);
+  useEffect(locate, [locate]);
+
+  const origin: Spot | null =
+    start ?? (me ? { name: "Your location", lat: me.lat, lng: me.lng } : null);
+  const plan: Spot[] = useMemo(
+    () => (origin && end ? [origin, ...stops.filter((s): s is Spot => !!s), end] : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [origin?.lat, origin?.lng, origin?.name, stops, end],
+  );
+
+  // Route preview
+  useEffect(() => {
+    if (plan.length < 2) {
+      setRoute(null);
+      return;
+    }
+    const ctrl = new AbortController();
+    setRouting(true);
+    setRouteError(null);
+    fetchNavRoute([plan[0].lat, plan[0].lng], plan.slice(1), mode, ctrl.signal)
+      .then((r) => setRoute(r))
+      .catch((e: Error) => {
+        if (e.name !== "AbortError") {
+          setRoute(null);
+          setRouteError(e.message || "Could not find a road route.");
+        }
+      })
+      .finally(() => !ctrl.signal.aborted && setRouting(false));
+    return () => ctrl.abort();
+  }, [plan, mode]);
+
+  // ── Map ──
+  const mapEl = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<LeafletMap | null>(null);
+  const Lref = useRef<typeof Leaflet | null>(null);
+  const overlay = useRef<Leaflet.LayerGroup | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const mod = await import("leaflet");
+      const L = ((mod as { default?: typeof Leaflet }).default ?? mod) as typeof Leaflet;
+      await import("leaflet/dist/leaflet.css");
+      if (cancelled || !mapEl.current || mapRef.current) return;
+      Lref.current = L;
+      const map = L.map(mapEl.current, { zoomControl: false }).setView([11.0, 78.6], 7);
+      mapRef.current = map;
+      let tiles = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+      try {
+        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
+        tiles = getGoogleTileUrl("roadmap");
+      } catch {
+        /* keep OpenStreetMap */
+      }
+      L.tileLayer(tiles, { maxZoom: 20, attribution: "Map data © Google / OpenStreetMap" }).addTo(
+        map,
+      );
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+      overlay.current = L.layerGroup().addTo(map);
+      setMapReady(true);
+    })();
+    return () => {
+      cancelled = true;
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    const group = overlay.current;
+    if (!mapReady || !L || !map || !group) return;
+    group.clearLayers();
+    const pin = (bg: string, label: string) =>
+      L.divIcon({
+        className: "",
+        iconSize: [0, 0],
+        html: `<div style="transform:translate(-50%,-50%);background:${bg};color:#fff;font:800 11px system-ui;min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${label}</div>`,
+      });
+    if (me) {
+      L.circleMarker([me.lat, me.lng], {
+        radius: 8,
+        color: "#fff",
+        weight: 3,
+        fillColor: "#2563eb",
+        fillOpacity: 1,
+      })
+        .bindTooltip("You are here")
+        .addTo(group);
+    }
+    if (route) {
+      L.polyline(route.coords, { color: "#1e40af", weight: 9, opacity: 0.9 }).addTo(group);
+      L.polyline(route.coords, { color: "#3b82f6", weight: 5 }).addTo(group);
+    }
+    const pts: [number, number][] = [];
+    plan.forEach((s, i) => {
+      const last = i === plan.length - 1;
+      if (i === 0 && !start) return; // "Your location" already has the blue dot
+      L.marker([s.lat, s.lng], {
+        icon: pin(
+          i === 0 ? "#16a34a" : last ? "#dc2626" : "#f59e0b",
+          i === 0 ? "S" : last ? "🏁" : String(i),
+        ),
+      })
+        .bindTooltip(s.name)
+        .addTo(group);
+    });
+    if (!plan.length) {
+      if (start) pts.push([start.lat, start.lng]);
+      if (end) pts.push([end.lat, end.lng]);
+    }
+    const wide = window.innerWidth >= 768;
+    const pad = {
+      paddingTopLeft: (wide ? [420, 60] : [30, 450]) as [number, number],
+      paddingBottomRight: (wide ? [60, 60] : [30, 110]) as [number, number],
+    };
+    if (route) map.fitBounds(route.coords, pad);
+    else if (plan.length)
+      map.fitBounds(
+        plan.map((s) => [s.lat, s.lng] as [number, number]),
+        pad,
+      );
+    else if (pts.length) map.setView(pts[0], 12);
+    else if (me) map.setView([me.lat, me.lng], 13);
+  }, [mapReady, me, route, plan, start, end]);
+
+  const swap = () => {
+    if (!end) return;
+    const from = origin;
+    setStart(end);
+    setEnd(from);
+  };
+
+  const startDrive = () => {
+    if (plan.length < 2) return;
+    navigate({
+      to: "/drive",
+      search: { stops: encodeStops(plan), mode },
+    });
+  };
+
+  const needsStart = !origin;
+
+  return (
+    <AppShell hideFooter>
+      <div className="relative h-[100dvh] w-full overflow-hidden">
+        <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Map" />
+
+        <div className="absolute z-[600] left-3 right-3 top-20 sm:top-24 md:right-auto md:w-[380px] space-y-2">
+          <div className="rounded-3xl bg-white/97 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between">
+              <h1 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <Navigation className="size-4 text-emerald-600" /> Plan a drive
+              </h1>
+              <div className="flex gap-1" role="radiogroup" aria-label="Travel mode">
+                {MODES.map((m) => {
+                  const Icon = m.icon;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={mode === m.id}
+                      onClick={() => setMode(m.id)}
+                      title={m.label}
+                      className={`p-2 rounded-xl transition ${mode === m.id ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                    >
+                      <Icon className="size-4" aria-hidden />
+                      <span className="sr-only">{m.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex items-stretch gap-2">
+              <div className="flex-1 min-w-0 space-y-2">
+                <PlaceBox
+                  testId="map-start"
+                  value={origin}
+                  placeholder={locating ? "Finding your location…" : "Choose start"}
+                  dot="bg-emerald-600"
+                  onPick={setStart}
+                  onClear={start ? () => setStart(null) : undefined}
+                />
+                {stops.map((s, i) => (
+                  <PlaceBox
+                    key={i}
+                    testId={`map-stop-${i}`}
+                    value={s}
+                    autoFocus={!s}
+                    placeholder={`Stop ${i + 1}`}
+                    dot="bg-amber-500"
+                    onPick={(p) => setStops((all) => all.map((x, j) => (j === i ? p : x)))}
+                    onClear={() => setStops((all) => all.filter((_, j) => j !== i))}
+                  />
+                ))}
+                <PlaceBox
+                  testId="map-end"
+                  value={end}
+                  placeholder="Where to?"
+                  dot="bg-rose-600"
+                  onPick={setEnd}
+                  onClear={end ? () => setEnd(null) : undefined}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={swap}
+                disabled={!end}
+                className="self-center p-2 rounded-xl text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                aria-label="Swap start and end"
+              >
+                <ArrowUpDown className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setStops((all) => [...all, null])}
+                disabled={stops.length >= 8}
+                className="flex items-center gap-1 text-sky-700 hover:underline disabled:opacity-40"
+              >
+                <Plus className="size-3.5" /> Add stop
+              </button>
+              {start ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStart(null);
+                    if (!me) locate();
+                  }}
+                  className="flex items-center gap-1 text-slate-600 hover:text-sky-700"
+                >
+                  <LocateFixed className="size-3.5" /> Start from my location
+                </button>
+              ) : (
+                locError && <span className="text-rose-600 text-right">{locError}</span>
+              )}
+            </div>
+
+            {plan.length >= 2 && (
+              <div
+                className="rounded-2xl bg-sky-50 border border-sky-100 px-3 py-2 text-sm"
+                data-testid="map-summary"
+              >
+                {routing ? (
+                  <span className="flex items-center gap-2 text-slate-600">
+                    <Loader2 className="size-4 animate-spin" /> Finding the road route…
+                  </span>
+                ) : route ? (
+                  <span className="font-semibold text-slate-800">
+                    <span className="text-emerald-700 font-extrabold">
+                      {formatDuration(route.totalDuration)}
+                    </span>{" "}
+                    · {(route.totalDistance / 1000).toFixed(1)} km
+                    {stops.filter(Boolean).length > 0 &&
+                      ` · ${stops.filter(Boolean).length} stop${stops.filter(Boolean).length > 1 ? "s" : ""}`}
+                  </span>
+                ) : (
+                  <span className="text-rose-700">{routeError}</span>
+                )}
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-testid="map-start-drive"
+              onClick={startDrive}
+              disabled={plan.length < 2}
+              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition disabled:opacity-40 disabled:shadow-none"
+            >
+              <Navigation className="size-4" />
+              {!end ? "Choose where you're going" : needsStart ? "Choose a start" : "Start drive"}
+            </button>
+          </div>
+        </div>
+
+        {me && (
+          <button
+            type="button"
+            onClick={() => mapRef.current?.setView([me.lat, me.lng], 15)}
+            className="absolute z-[600] right-3 bottom-48 sm:bottom-28 size-11 rounded-full bg-white shadow-xl flex items-center justify-center text-sky-700"
+            aria-label="Show my location"
+          >
+            <LocateFixed className="size-5" />
+          </button>
+        )}
+      </div>
+    </AppShell>
+  );
+}

@@ -3,6 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import {
   Compass,
   Map,
+  Navigation,
   Route,
   Sparkles,
   Users,
@@ -609,6 +610,30 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     <span className="relative z-10">{lang === "ta" ? "வரைபட உலா" : "Map Explorer"}</span>
                   </Link>
 
+                  {/* Map: plan a drive and start live navigation */}
+                  <Link
+                    to="/map"
+                    className={cn(
+                      "relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors duration-200 outline-none shrink-0 select-none",
+                      pathname === "/map" ? "text-white font-bold" : "text-slate-600 hover:text-slate-900"
+                    )}
+                  >
+                    {pathname === "/map" && (
+                      <motion.div
+                        layoutId="explore-tn-active-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                          mass: 0.9,
+                        }}
+                        className="absolute inset-0 rounded-full bg-sky-500 shadow-sm"
+                      />
+                    )}
+                    <Navigation className={cn("size-3.5 relative z-10 shrink-0", pathname === "/map" ? "text-white" : "text-emerald-600")} />
+                    <span className="relative z-10">{lang === "ta" ? "வரைபடம்" : "Map"}</span>
+                  </Link>
+
                   {/* 3. Travel Guides */}
                   <Link
                     to="/community"
@@ -1134,6 +1159,14 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
               <span>{lang === "ta" ? "வரைபட உலா" : "Map Explorer"}</span>
             </Link>
             <Link
+              to="/map"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300"
+            >
+              <Navigation className="size-4 text-emerald-600" />
+              <span>{lang === "ta" ? "வரைபடம்" : "Map"}</span>
+            </Link>
+            <Link
               to="/community"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-2xl px-3 py-2.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-300"
@@ -1230,6 +1263,7 @@ export function MobileTabBar() {
       {[
         { to: "/", label: "Home", icon: Compass, isActive: pathname === "/" },
         { to: "/explore", label: "Explore", icon: Map, isActive: isExploreActive },
+        { to: "/map", label: "Map", icon: Navigation, isActive: pathname === "/map" },
         { to: "/routes", label: "Routes", icon: Route, isActive: pathname === "/routes" },
         { to: "/planner", label: "AI Planner", icon: Sparkles, isActive: pathname === "/planner" },
       ].map((l) => {
@@ -1239,7 +1273,7 @@ export function MobileTabBar() {
             key={l.to}
             to={l.to}
             className={cn(
-              "flex min-h-11 min-w-16 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-medium transition-colors",
+              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] font-medium whitespace-nowrap transition-colors",
               l.isActive
                 ? "text-sky-600 font-bold"
                 : "text-slate-500 hover:text-sky-600",
@@ -1262,7 +1296,7 @@ export function MobileTabBar() {
           }
         }}
         className={cn(
-          "flex min-h-11 min-w-16 flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+          "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors cursor-pointer",
           pathname === "/settings"
             ? "text-sky-600 font-bold"
             : "text-slate-500 hover:text-sky-600"

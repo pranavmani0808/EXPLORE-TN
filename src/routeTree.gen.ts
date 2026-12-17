@@ -26,6 +26,7 @@ import { Route as HillsOfTnRouteImport } from './routes/hills-of-tn'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MaduraiRouteImport } from './routes/madurai'
 import { Route as MaintenanceRouteImport } from './routes/maintenance'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as OpsRouteImport } from './routes/ops'
 import { Route as PlacesRouteImport } from './routes/places'
@@ -146,6 +147,11 @@ const MaduraiRoute = MaduraiRouteImport.update({
 const MaintenanceRoute = MaintenanceRouteImport.update({
   id: '/maintenance',
   path: '/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnboardingRoute = OnboardingRouteImport.update({
@@ -348,6 +354,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/madurai': typeof MaduraiRoute
   '/maintenance': typeof MaintenanceRoute
+  '/map': typeof MapRoute
   '/onboarding': typeof OnboardingRoute
   '/ops': typeof OpsRoute
   '/places': typeof PlacesRoute
@@ -403,6 +410,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/madurai': typeof MaduraiRoute
   '/maintenance': typeof MaintenanceRoute
+  '/map': typeof MapRoute
   '/onboarding': typeof OnboardingRoute
   '/ops': typeof OpsRoute
   '/places': typeof PlacesRoute
@@ -459,6 +467,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/madurai': typeof MaduraiRoute
   '/maintenance': typeof MaintenanceRoute
+  '/map': typeof MapRoute
   '/onboarding': typeof OnboardingRoute
   '/ops': typeof OpsRoute
   '/places': typeof PlacesRoute
@@ -516,6 +525,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/madurai'
     | '/maintenance'
+    | '/map'
     | '/onboarding'
     | '/ops'
     | '/places'
@@ -571,6 +581,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/madurai'
     | '/maintenance'
+    | '/map'
     | '/onboarding'
     | '/ops'
     | '/places'
@@ -626,6 +637,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/madurai'
     | '/maintenance'
+    | '/map'
     | '/onboarding'
     | '/ops'
     | '/places'
@@ -682,6 +694,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MaduraiRoute: typeof MaduraiRoute
   MaintenanceRoute: typeof MaintenanceRoute
+  MapRoute: typeof MapRoute
   OnboardingRoute: typeof OnboardingRoute
   OpsRoute: typeof OpsRoute
   PlacesRoute: typeof PlacesRoute
@@ -837,6 +850,13 @@ declare module '@tanstack/react-router' {
       path: '/maintenance'
       fullPath: '/maintenance'
       preLoaderRoute: typeof MaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onboarding': {
@@ -1135,6 +1155,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MaduraiRoute: MaduraiRoute,
   MaintenanceRoute: MaintenanceRoute,
+  MapRoute: MapRoute,
   OnboardingRoute: OnboardingRoute,
   OpsRoute: OpsRoute,
   PlacesRoute: PlacesRoute,
