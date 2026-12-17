@@ -30,7 +30,7 @@ import {
   realHours,
   tripStops,
 } from "@/lib/day-plan";
-import { planTripWithAi, understandTrip, type UnderstandResult } from "@/lib/ai/trip-planner-ai.client";
+import { planTripWithAi, understandTrip, type UnderstandResult } from "@/lib/ai/trip-planner-ai-browser";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { placesCatalogue } from "@/lib/supabase-places-service";

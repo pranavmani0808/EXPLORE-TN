@@ -1,8 +1,13 @@
 /** Browser side of the AI planner. Every call returns null when the AI is not available, so the caller falls back. */
 import type { DistrictSpot } from "@/lib/data/districts";
 import { categoryOf, realHours } from "@/lib/day-plan";
-import { INTEREST_KEYS, MAX_STOPS_PER_DAY, PLANNER_AI_PATH } from "./trip-planner-ai.shared";
-import type { PlanResult, UnderstandResult } from "./trip-planner-ai.server";
+import {
+  INTEREST_KEYS,
+  MAX_STOPS_PER_DAY,
+  PLANNER_AI_PATH,
+  type PlanResult,
+  type UnderstandResult,
+} from "./trip-planner-ai.shared";
 
 export type { PlanResult, UnderstandResult };
 

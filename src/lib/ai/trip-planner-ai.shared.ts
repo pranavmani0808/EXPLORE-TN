@@ -18,3 +18,17 @@ export const INTEREST_KEYS = [
 export const MAX_AI_DAYS = 10;
 export const MAX_STOPS_PER_DAY = 3;
 export const PLANNER_AI_PATH = "/api/v1/planner/ai";
+
+export type UnderstandResult = {
+  action: "plan" | "ask" | "chat";
+  destination: string | null;
+  days: number | null;
+  interests: string[];
+  wishes: string;
+  reply: string;
+};
+
+export type PlanResult = {
+  summary: string;
+  days: { title: string; stops: { id: string; note: string }[] }[];
+};

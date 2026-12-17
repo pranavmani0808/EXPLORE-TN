@@ -6,7 +6,13 @@
  */
 import { z } from "zod";
 import { generateJson } from "./gemini.server";
-import { INTEREST_KEYS, MAX_AI_DAYS, MAX_STOPS_PER_DAY } from "./trip-planner-ai.shared";
+import {
+  INTEREST_KEYS,
+  MAX_AI_DAYS,
+  MAX_STOPS_PER_DAY,
+  type PlanResult,
+  type UnderstandResult,
+} from "./trip-planner-ai.shared";
 
 const text = (max: number) => z.string().trim().max(max);
 
@@ -67,14 +73,6 @@ const UNDERSTAND_SCHEMA = {
   required: ["action", "destination", "days", "interests", "wishes", "reply"],
 };
 
-export type UnderstandResult = {
-  action: "plan" | "ask" | "chat";
-  destination: string | null;
-  days: number | null;
-  interests: string[];
-  wishes: string;
-  reply: string;
-};
 
 async function understand(input: z.infer<typeof UnderstandInput>): Promise<UnderstandResult> {
   const { current } = input;
@@ -139,10 +137,6 @@ const PLAN_SCHEMA = {
   required: ["summary", "days"],
 };
 
-export type PlanResult = {
-  summary: string;
-  days: { title: string; stops: { id: string; note: string }[] }[];
-};
 
 async function plan(input: z.infer<typeof PlanInput>): Promise<PlanResult> {
   const out = await generateJson<PlanResult>({
