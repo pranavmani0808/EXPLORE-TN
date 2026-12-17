@@ -4,6 +4,9 @@ import type * as Leaflet from "leaflet";
 import type { Map as LeafletMap } from "leaflet";
 import {
   ArrowUpDown,
+  Bookmark,
+  BookmarkCheck,
+  Trash2,
   Bike,
   Car,
   Footprints,
@@ -30,6 +33,14 @@ import {
   type DriveStop,
   type NavRoute,
 } from "@/lib/live-navigation";
+import {
+  findSavedDrive,
+  getSavedDrives,
+  removeSavedDrive,
+  saveDrive,
+  SAVED_DRIVES_EVENT,
+  type SavedDrive,
+} from "@/lib/saved-drives";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
 // live turn-by-turn navigation on /drive.
@@ -338,6 +349,32 @@ function MapPage() {
 
   const needsStart = !origin;
 
+  // Saved trips: save the planned drive, or load one saved earlier (here or on /drive).
+  const [saved, setSaved] = useState<SavedDrive[]>([]);
+  useEffect(() => {
+    const load = () => setSaved(getSavedDrives());
+    load();
+    window.addEventListener(SAVED_DRIVES_EVENT, load);
+    return () => window.removeEventListener(SAVED_DRIVES_EVENT, load);
+  }, []);
+  const savedMatch = plan.length >= 2 ? findSavedDrive(plan, mode) : undefined;
+  const isSaved = !!savedMatch;
+  const toggleSave = () => {
+    if (plan.length < 2) return;
+    if (savedMatch) removeSavedDrive(savedMatch.id);
+    else saveDrive(plan, mode);
+  };
+  const loadSaved = (d: SavedDrive) => {
+    const [first, ...rest] = d.stops;
+    const last = rest.pop();
+    if (!first || !last) return;
+    // A trip saved from "Your location" starts from wherever you are now.
+    setStart(first.name === "Your location" ? null : first);
+    setStops(rest);
+    setEnd(last);
+    setMode(d.mode === "cycling" ? "driving" : d.mode);
+  };
+
   return (
     <AppShell hideFooter>
       <div className="relative h-[100dvh] w-full overflow-hidden">
@@ -461,16 +498,73 @@ function MapPage() {
               </div>
             )}
 
-            <button
-              type="button"
-              data-testid="map-start-drive"
-              onClick={startDrive}
-              disabled={plan.length < 2}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition disabled:opacity-40 disabled:shadow-none"
-            >
-              <Navigation className="size-4" />
-              {!end ? "Choose where you're going" : needsStart ? "Choose a start" : "Start drive"}
-            </button>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                data-testid="map-start-drive"
+                onClick={startDrive}
+                disabled={plan.length < 2}
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition disabled:opacity-40 disabled:shadow-none"
+              >
+                <Navigation className="size-4" />
+                {!end ? "Choose where you're going" : needsStart ? "Choose a start" : "Start drive"}
+              </button>
+              {plan.length >= 2 && (
+                <button
+                  type="button"
+                  onClick={toggleSave}
+                  data-testid="map-save-trip"
+                  aria-pressed={isSaved}
+                  aria-label={isSaved ? "Remove from saved trips" : "Save this trip"}
+                  title={isSaved ? "Saved" : "Save trip"}
+                  className={`shrink-0 px-3 rounded-2xl border flex items-center gap-1.5 text-sm font-bold ${
+                    isSaved
+                      ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                      : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {isSaved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
+                  {isSaved ? "Saved" : "Save"}
+                </button>
+              )}
+            </div>
+
+            {!end && saved.length > 0 && (
+              <div className="pt-1" data-testid="map-saved-trips">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                  Saved trips
+                </p>
+                <ul className="space-y-1 max-h-40 overflow-y-auto">
+                  {saved.slice(0, 8).map((d) => (
+                    <li key={d.id} className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => loadSaved(d)}
+                        className="flex-1 min-w-0 text-left px-2 py-1.5 rounded-xl hover:bg-sky-50"
+                      >
+                        <span className="block text-sm font-semibold text-slate-800 truncate">
+                          {d.title}
+                        </span>
+                        <span className="block text-[11px] text-slate-500">
+                          {d.stops.length > 2
+                            ? `${d.stops.length - 2} stop${d.stops.length > 3 ? "s" : ""} · `
+                            : ""}
+                          saved {new Date(d.savedAt).toLocaleDateString()}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeSavedDrive(d.id)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                        aria-label={`Delete saved trip ${d.title}`}
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 

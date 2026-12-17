@@ -44,6 +44,7 @@ import { Route as DistrictsDistrictSlugRouteImport } from './routes/districts.$d
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
 import { Route as ExploreCategoryRouteImport } from './routes/explore.$category'
+import { Route as FollowIdRouteImport } from './routes/follow.$id'
 import { Route as LegalCommunityGuidelinesRouteImport } from './routes/legal.community-guidelines'
 import { Route as LegalCookiesRouteImport } from './routes/legal.cookies'
 import { Route as LegalDisclaimerRouteImport } from './routes/legal.disclaimer'
@@ -239,6 +240,11 @@ const ExploreCategoryRoute = ExploreCategoryRouteImport.update({
   path: '/$category',
   getParentRoute: () => ExploreRoute,
 } as any)
+const FollowIdRoute = FollowIdRouteImport.update({
+  id: '/follow/$id',
+  path: '/follow/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LegalCommunityGuidelinesRoute =
   LegalCommunityGuidelinesRouteImport.update({
     id: '/legal/community-guidelines',
@@ -370,6 +376,7 @@ export interface FileRoutesByFullPath {
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
+  '/follow/$id': typeof FollowIdRoute
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -426,6 +433,7 @@ export interface FileRoutesByTo {
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
+  '/follow/$id': typeof FollowIdRoute
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -483,6 +491,7 @@ export interface FileRoutesById {
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
+  '/follow/$id': typeof FollowIdRoute
   '/legal/community-guidelines': typeof LegalCommunityGuidelinesRoute
   '/legal/cookies': typeof LegalCookiesRoute
   '/legal/disclaimer': typeof LegalDisclaimerRoute
@@ -541,6 +550,7 @@ export interface FileRouteTypes {
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
+    | '/follow/$id'
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
+    | '/follow/$id'
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
@@ -653,6 +664,7 @@ export interface FileRouteTypes {
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
+    | '/follow/$id'
     | '/legal/community-guidelines'
     | '/legal/cookies'
     | '/legal/disclaimer'
@@ -709,6 +721,7 @@ export interface RootRouteChildren {
   WesternGhatsRoute: typeof WesternGhatsRoute
   DistrictsDistrictSlugRoute: typeof DistrictsDistrictSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
+  FollowIdRoute: typeof FollowIdRoute
   LegalCommunityGuidelinesRoute: typeof LegalCommunityGuidelinesRoute
   LegalCookiesRoute: typeof LegalCookiesRoute
   LegalDisclaimerRoute: typeof LegalDisclaimerRoute
@@ -978,6 +991,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExploreCategoryRouteImport
       parentRoute: typeof ExploreRoute
     }
+    '/follow/$id': {
+      id: '/follow/$id'
+      path: '/follow/$id'
+      fullPath: '/follow/$id'
+      preLoaderRoute: typeof FollowIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/legal/community-guidelines': {
       id: '/legal/community-guidelines'
       path: '/legal/community-guidelines'
@@ -1170,6 +1190,7 @@ const rootRouteChildren: RootRouteChildren = {
   WesternGhatsRoute: WesternGhatsRoute,
   DistrictsDistrictSlugRoute: DistrictsDistrictSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
+  FollowIdRoute: FollowIdRoute,
   LegalCommunityGuidelinesRoute: LegalCommunityGuidelinesRoute,
   LegalCookiesRoute: LegalCookiesRoute,
   LegalDisclaimerRoute: LegalDisclaimerRoute,

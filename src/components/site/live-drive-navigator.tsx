@@ -20,6 +20,14 @@ import {
   VolumeX,
   X,
   CheckCircle2,
+  Bookmark,
+  BookmarkCheck,
+  Copy,
+  Fuel,
+  Radio,
+  Share2,
+  Toilet,
+  Zap,
 } from "lucide-react";
 import {
   bearing,
@@ -42,6 +50,27 @@ import { useQuery } from "@tanstack/react-query";
 import { getPlacesWithinRadius } from "@/lib/geo-radius";
 import { buildPhotoIndex, photoFor, photoPlacesNear, samePlace } from "@/lib/place-photos";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { getCurrentAuthUser } from "@/lib/auth-rbac";
+import {
+  fetchRouteAmenities,
+  matchesKind,
+  type AmenityKind,
+  type RouteAmenity,
+} from "@/lib/route-amenities";
+import {
+  findSavedDrive,
+  removeSavedDrive,
+  saveDrive,
+  SAVED_DRIVES_EVENT,
+} from "@/lib/saved-drives";
+import {
+  followUrl,
+  getActiveShare,
+  pushLiveShare,
+  startLiveShare,
+  stopLiveShare,
+  type LiveShare,
+} from "@/lib/live-share";
 
 /** A place to see at the destination: from the site's own list or the Supabase catalogue. */
 type Attraction = {
@@ -54,7 +83,20 @@ type Attraction = {
   primaryCategory: string;
   distanceKm: number;
   photo?: string;
+  /** Plan index to insert this place at when added as a stop (default: just before the end). */
+  insertAt?: number;
+  /** Text under the name in the map popup, in place of the category. */
+  detail?: string;
 };
+
+const AMENITY_KINDS: { id: AmenityKind; label: string; icon: typeof Fuel; color: string }[] = [
+  { id: "fuel", label: "Fuel", icon: Fuel, color: "#ea580c" },
+  { id: "restroom", label: "Restrooms", icon: Toilet, color: "#0284c7" },
+  { id: "ev", label: "EV charging", icon: Zap, color: "#16a34a" },
+];
+/** Look this far ahead for fuel and restrooms, and fetch again after driving this much of it. */
+const AMENITY_LOOKAHEAD = 80_000;
+const AMENITY_REFETCH_AFTER = 50_000;
 
 type Fix = {
   lat: number;
@@ -603,7 +645,9 @@ export function LiveDriveNavigator({
     const cur = planRef.current;
     if (isInPlan(p.latitude, p.longitude)) return;
     const stop: DriveStop = { name: p.name, lat: p.latitude, lng: p.longitude };
-    const next = [...cur.slice(0, -1), stop, cur[cur.length - 1]];
+    const at =
+      p.insertAt != null ? Math.max(1, Math.min(cur.length - 1, p.insertAt)) : cur.length - 1;
+    const next = [...cur.slice(0, at), stop, ...cur.slice(at)];
     setPlan(next);
     planRef.current = next;
     // Keep the new stop list in the address so a reload keeps it.
@@ -642,7 +686,7 @@ export function LiveDriveNavigator({
     }
     const title = document.createElement("div");
     title.innerHTML = `${name}
-      <div style="font:400 11px system-ui;color:#64748b;text-transform:capitalize;margin:2px 0 8px">${p.primaryCategory.replace(/-/g, " ")}</div>`;
+      <div style="font:400 11px system-ui;color:#64748b;${p.detail ? "" : "text-transform:capitalize;"}margin:2px 0 8px">${p.detail ? p.detail.replace(/[<>&]/g, "") : p.primaryCategory.replace(/-/g, " ")}</div>`;
     box.append(title);
     const row = document.createElement("div");
     row.style.cssText = "display:flex;align-items:center;gap:10px";
@@ -724,6 +768,7 @@ export function LiveDriveNavigator({
 
   const exitTrip = () => {
     window.speechSynthesis?.cancel();
+    if (shareRef.current) stopLiveShare(shareRef.current).catch(() => {});
     window.close();
     // A tab that the script did not open cannot close itself; go back to the planner instead.
     setTimeout(() => window.location.assign("/routes"), 150);
@@ -784,6 +829,206 @@ export function LiveDriveNavigator({
   useEffect(() => {
     if (arrived) setAttractionsClosed(false);
   }, [arrived]);
+
+  // ── Fuel, restrooms and EV chargers along the road ahead ─────────────
+  const [amenityKind, setAmenityKind] = useState<AmenityKind | null>(null);
+  const [amenities, setAmenities] = useState<RouteAmenity[]>([]);
+  const [amenityLoading, setAmenityLoading] = useState(false);
+  const [amenityError, setAmenityError] = useState<string | null>(null);
+  /** The route and the stretch of it [from, to] that `amenities` covers. */
+  const amenityWindowRef = useRef<{ route: NavRoute; from: number; to: number } | null>(null);
+  const amenityAbortRef = useRef<AbortController | null>(null);
+  const loadAmenities = useCallback(async (r: NavRoute, from: number) => {
+    amenityAbortRef.current?.abort();
+    const ctrl = new AbortController();
+    amenityAbortRef.current = ctrl;
+    const to = from + AMENITY_LOOKAHEAD;
+    amenityWindowRef.current = { route: r, from, to };
+    setAmenityLoading(true);
+    setAmenityError(null);
+    try {
+      const list = await fetchRouteAmenities(r, from, to, ctrl.signal);
+      if (ctrl.signal.aborted) return;
+      setAmenities(list);
+    } catch (e) {
+      if ((e as Error)?.name === "AbortError") return;
+      amenityWindowRef.current = null;
+      setAmenityError("Couldn't load fuel and restroom stops. Check your connection.");
+    } finally {
+      if (!ctrl.signal.aborted) setAmenityLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (!amenityKind || !route || arrived) return;
+    const w = amenityWindowRef.current;
+    const stale =
+      !w ||
+      w.route !== route ||
+      (along > w.from + AMENITY_REFETCH_AFTER && w.to < route.totalDistance);
+    if (stale && !amenityLoading) loadAmenities(route, along);
+  }, [amenityKind, route, along, arrived, amenityLoading, loadAmenities]);
+  useEffect(() => () => amenityAbortRef.current?.abort(), []);
+
+  const amenitiesAhead = useMemo(() => {
+    if (!amenityKind || !route || amenityWindowRef.current?.route !== route) return [];
+    return amenities
+      .filter((a) => matchesKind(a, amenityKind) && a.along >= along - 30)
+      .slice(0, 12);
+  }, [amenities, amenityKind, along, route]);
+
+  const amenityToAttraction = (a: RouteAmenity): Attraction => {
+    const ahead = Math.max(0, a.along - along);
+    const r = routeRef.current;
+    const legIdx = r ? r.legEnds.findIndex((end) => a.along < end) : -1;
+    const extras = [
+      a.kind === "fuel" && a.hasToilets ? "restroom" : "",
+      a.open24 ? "open 24 hours" : "",
+    ].filter(Boolean);
+    return {
+      id: `amenity-${a.id}`,
+      name: a.name,
+      latitude: a.lat,
+      longitude: a.lng,
+      primaryCategory: a.kind === "fuel" ? "fuel" : a.kind === "ev" ? "ev charging" : "restroom",
+      distanceKm: Math.round(ahead / 100) / 10,
+      insertAt: legIdx === -1 ? undefined : routeBase + legIdx,
+      detail: `In ${formatMetres(ahead).replace("Now", "0 m")} · ${Math.round(a.offRoad) < 150 ? "on the road" : `${formatMetres(a.offRoad)} off the road`}${extras.length ? ` · ${extras.join(", ")}` : ""}`,
+    };
+  };
+
+  // Small markers for the stops in the list while it is open.
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    layers.current.amenities?.remove();
+    layers.current.amenities = undefined;
+    if (!mapReady || !L || !map || !amenityKind || !amenitiesAhead.length) return;
+    const meta = AMENITY_KINDS.find((k) => k.id === amenityKind)!;
+    const glyph = amenityKind === "fuel" ? "⛽" : amenityKind === "ev" ? "⚡" : "🚻";
+    const group = L.layerGroup();
+    amenitiesAhead.forEach((a) => {
+      L.marker([a.lat, a.lng], {
+        icon: L.divIcon({
+          className: "",
+          iconSize: [0, 0],
+          html: `<div style="transform:translate(-50%,-50%);width:28px;height:28px;border-radius:14px;background:#fff;border:2px solid ${meta.color};display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.3)">${glyph}</div>`,
+        }),
+        title: a.name,
+      })
+        .on("click", () => locatePlace(amenityToAttraction(a)))
+        .addTo(group);
+    });
+    group.addTo(map);
+    layers.current.amenities = group;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapReady, amenityKind, amenitiesAhead]);
+
+  // ── Saved trips ───────────────────────────────────────────
+  const [savedId, setSavedId] = useState<string | null>(null);
+  useEffect(() => {
+    const check = () => setSavedId(findSavedDrive(plan, mode)?.id ?? null);
+    check();
+    window.addEventListener(SAVED_DRIVES_EVENT, check);
+    return () => window.removeEventListener(SAVED_DRIVES_EVENT, check);
+  }, [plan, mode]);
+  const toggleSaved = () => {
+    if (savedId) {
+      removeSavedDrive(savedId);
+      flash("Removed from your saved trips");
+    } else {
+      saveDrive(plan, mode);
+      flash("Trip saved. Find it under Map or Saved.");
+    }
+  };
+
+  // ── Share live location with family ───────────────────────
+  const [share, setShare] = useState<LiveShare | null>(() => getActiveShare());
+  const shareRef = useRef(share);
+  shareRef.current = share;
+  const [sharing, setSharing] = useState(false);
+  const [sharePanel, setSharePanel] = useState(false);
+  const lastPushRef = useRef(0);
+  const shareLink = share ? followUrl(share.id) : "";
+  const shareText = `Follow my trip to ${finalStop.name} live on ExploreTN`;
+
+  const offerLink = async (link: string) => {
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "My live location", text: shareText, url: link });
+        return;
+      }
+    } catch {
+      /* closed the share sheet: fall back to copying */
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      flash("Link copied. Send it to your family.");
+    } catch {
+      flash("Copy the link below and send it to your family.");
+    }
+  };
+  const beginShare = async () => {
+    if (share) {
+      setSharePanel(true);
+      return;
+    }
+    setSharing(true);
+    try {
+      const s = await startLiveShare({
+        name: getCurrentAuthUser()?.name?.trim().split(/\s+/)[0] ?? "",
+        destination: finalStop.name,
+        destLat: finalStop.lat,
+        destLng: finalStop.lng,
+        mode,
+      });
+      setShare(s);
+      setSharePanel(true);
+      lastPushRef.current = 0;
+      await offerLink(followUrl(s.id));
+    } catch (e) {
+      flash((e as Error).message);
+    } finally {
+      setSharing(false);
+    }
+  };
+  const endShare = () => {
+    if (share) stopLiveShare(share).catch(() => {});
+    setShare(null);
+    setSharePanel(false);
+    flash("Stopped sharing your location");
+  };
+  // Send the position every 10 seconds while sharing (right away on the first fix and on arrival).
+  useEffect(() => {
+    if (!share || !fix) return;
+    const now = Date.now();
+    if (now - lastPushRef.current < 10_000 && !arrived) return;
+    if (arrived && lastPushRef.current < 0) return;
+    lastPushRef.current = arrived ? -1 : now;
+    const remaining = arrived ? 0 : guide ? guide.remaining : null;
+    const eta = arrived ? new Date() : guide ? new Date(now + guide.remainingSecs * 1000) : null;
+    pushLiveShare(share, {
+      lat: fix.lat,
+      lng: fix.lng,
+      heading: fix.heading,
+      speed: fix.speed,
+      accuracy: fix.accuracy,
+      remainingM: remaining,
+      etaAt: eta,
+    })
+      .then((result) => {
+        if (arrived && shareRef.current?.id === share.id) {
+          // Family now see "has arrived"; the link stops updating.
+          stopLiveShare(share).catch(() => {});
+          setShare(null);
+          flash("You've arrived, so location sharing has stopped");
+        } else if (result === "ended" && shareRef.current?.id === share.id) {
+          // Expired or stopped elsewhere.
+          setShare(null);
+          flash("Live location sharing has ended");
+        }
+      })
+      .catch(() => {});
+  }, [share, fix, guide, arrived, flash]);
 
   return (
     <div
@@ -940,6 +1185,36 @@ export function LiveDriveNavigator({
           <div className="flex flex-col gap-2 pointer-events-auto">
             <button
               type="button"
+              onClick={() => setAmenityKind((k) => (k ? null : "fuel"))}
+              className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
+                amenityKind ? "bg-orange-500 text-white" : "bg-white text-orange-600"
+              }`}
+              aria-label={amenityKind ? "Hide fuel and restroom stops" : "Fuel and restroom stops"}
+              aria-pressed={!!amenityKind}
+              data-testid="amenities-toggle"
+            >
+              <Fuel className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={beginShare}
+              disabled={sharing}
+              className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
+                share ? "bg-sky-600 text-white" : "bg-white text-sky-700"
+              }`}
+              aria-label={share ? "Live location sharing is on" : "Share live location with family"}
+              data-testid="share-live"
+            >
+              {sharing ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : share ? (
+                <Radio className="w-5 h-5" />
+              ) : (
+                <Share2 className="w-5 h-5" />
+              )}
+            </button>
+            <button
+              type="button"
               onClick={() => setVoiceOn((v) => !v)}
               className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
               aria-label={voiceOn ? "Mute voice guidance" : "Turn on voice guidance"}
@@ -968,7 +1243,143 @@ export function LiveDriveNavigator({
             </button>
           </div>
         </div>
-        {showAttractions && (
+        {share && sharePanel && (
+          <div
+            className="pointer-events-auto max-w-xl mb-2 mx-3 sm:mx-auto rounded-2xl bg-white shadow-2xl border border-sky-200 p-3"
+            data-testid="share-panel"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span className="relative flex w-2.5 h-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-sky-600" />
+                </span>
+                Sharing your live location
+              </p>
+              <button
+                type="button"
+                onClick={() => setSharePanel(false)}
+                className="p-1 rounded-lg text-slate-500 hover:bg-slate-100"
+                aria-label="Hide sharing panel"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-slate-600 mt-1">
+              Anyone with this link can see where you are until you stop sharing, reach{" "}
+              {finalStop.name}, or 12 hours pass.
+            </p>
+            <div className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 border px-2 py-1.5">
+              <span className="text-xs font-mono truncate flex-1" data-testid="share-link">
+                {shareLink}
+              </span>
+              <button
+                type="button"
+                onClick={() => offerLink(shareLink)}
+                className="shrink-0 p-1.5 rounded-lg bg-white border text-slate-700"
+                aria-label="Copy or send the link"
+              >
+                <Copy className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="mt-2 flex gap-2">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`${shareText}: ${shareLink}`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold"
+              >
+                Send on WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={endShare}
+                className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold"
+                data-testid="stop-sharing"
+              >
+                Stop sharing
+              </button>
+            </div>
+          </div>
+        )}
+        {amenityKind && (
+          <div
+            className="pointer-events-auto max-w-xl mb-2 mx-3 sm:mx-auto rounded-2xl bg-white/97 backdrop-blur shadow-2xl border border-slate-200 p-3"
+            data-testid="amenities-panel"
+          >
+            <div className="flex items-center gap-1.5 mb-2">
+              {AMENITY_KINDS.map((k) => (
+                <button
+                  key={k.id}
+                  type="button"
+                  onClick={() => setAmenityKind(k.id)}
+                  aria-pressed={amenityKind === k.id}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border ${
+                    amenityKind === k.id
+                      ? "bg-slate-900 text-white border-slate-900"
+                      : "bg-white text-slate-700 border-slate-200"
+                  }`}
+                >
+                  <k.icon className="w-3.5 h-3.5" /> {k.label}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setAmenityKind(null)}
+                className="ml-auto p-1 rounded-lg text-slate-500 hover:bg-slate-100"
+                aria-label="Hide fuel and restroom stops"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {amenityLoading && !amenitiesAhead.length ? (
+              <p className="text-xs text-slate-500 flex items-center gap-2 py-2">
+                <Loader2 className="w-4 h-4 animate-spin" /> Looking along your route…
+              </p>
+            ) : amenityError ? (
+              <p className="text-xs text-rose-700 py-2">{amenityError}</p>
+            ) : !amenitiesAhead.length ? (
+              <p className="text-xs text-slate-500 py-2">
+                None found within 1.5 km of the road in the next{" "}
+                {Math.round(AMENITY_LOOKAHEAD / 1000)} km.
+              </p>
+            ) : (
+              <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+                {amenitiesAhead.map((a) => {
+                  const ahead = Math.max(0, a.along - along);
+                  const secs = route ? secondsBetween(route, along, a.along) : 0;
+                  const id = `amenity-${a.id}`;
+                  return (
+                    <button
+                      type="button"
+                      key={a.id}
+                      onClick={() => locatePlace(amenityToAttraction(a))}
+                      className={`shrink-0 w-40 text-left rounded-xl border px-2.5 py-2 bg-white ${
+                        focusedPlaceId === id
+                          ? "border-violet-500 ring-2 ring-violet-400"
+                          : "border-slate-200 hover:border-sky-300"
+                      }`}
+                      data-testid="amenity-card"
+                    >
+                      <p className="text-xs font-bold text-slate-900 truncate">{a.name}</p>
+                      <p className="text-[11px] font-semibold text-sky-700 tabular-nums">
+                        {formatMetres(ahead).replace("Now", "Here")}
+                        {ahead >= 50 ? ` · ${formatDuration(secs)}` : ""}
+                      </p>
+                      <p className="text-[10px] text-slate-500 truncate">
+                        {a.offRoad < 150 ? "On the road" : `${formatMetres(a.offRoad)} off road`}
+                        {a.kind === "fuel" && a.hasToilets ? " · 🚻" : ""}
+                        {a.open24 ? " · 24h" : ""}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <p className="mt-1 text-[10px] text-slate-400">Data © OpenStreetMap contributors</p>
+          </div>
+        )}
+        {showAttractions && !amenityKind && (
           <div
             className="pointer-events-auto max-w-xl mb-2 mx-3 sm:mx-auto rounded-2xl bg-white/97 backdrop-blur shadow-2xl border border-slate-200 p-3"
             data-testid="end-attractions"
@@ -1072,7 +1483,20 @@ export function LiveDriveNavigator({
                 </p>
               )}
             </div>
-            <div className="w-12 h-12 shrink-0" />
+            <button
+              type="button"
+              onClick={toggleSaved}
+              className={`w-12 h-12 rounded-full border flex items-center justify-center shrink-0 ${
+                savedId
+                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                  : "bg-slate-50 border-slate-200 text-slate-700"
+              }`}
+              aria-label={savedId ? "Remove from saved trips" : "Save this trip"}
+              aria-pressed={!!savedId}
+              data-testid="save-trip"
+            >
+              {savedId ? <BookmarkCheck className="w-6 h-6" /> : <Bookmark className="w-6 h-6" />}
+            </button>
           </div>
 
           {/* Stops */}
