@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   bearing,
+  encodeStops,
   currentStepIndex,
   fetchNavRoute,
   formatDuration,
@@ -37,7 +38,23 @@ import {
   type NavStep,
   type Snap,
 } from "@/lib/live-navigation";
+import { useQuery } from "@tanstack/react-query";
 import { getPlacesWithinRadius } from "@/lib/geo-radius";
+import { buildPhotoIndex, photoFor, photoPlacesNear, samePlace } from "@/lib/place-photos";
+import { placesCatalogue } from "@/lib/supabase-places-service";
+
+/** A place to see at the destination: from the site's own list or the Supabase catalogue. */
+type Attraction = {
+  id: string;
+  /** Only places with their own page on the site have a slug. */
+  slug?: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  primaryCategory: string;
+  distanceKm: number;
+  photo?: string;
+};
 
 type Fix = {
   lat: number;
@@ -90,7 +107,7 @@ function pointAt(route: NavRoute, along: number): { p: [number, number]; idx: nu
 }
 
 export function LiveDriveNavigator({
-  plan,
+  plan: initialPlan,
   mode,
   simulate = false,
 }: {
@@ -98,6 +115,10 @@ export function LiveDriveNavigator({
   mode: DriveMode;
   simulate?: boolean;
 }) {
+  // Stops can be added during the drive ("Add stop" on a suggested place), so the plan is state.
+  const [plan, setPlan] = useState<DriveStop[]>(initialPlan);
+  const planRef = useRef(plan);
+  planRef.current = plan;
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const Lref = useRef<typeof Leaflet | null>(null);
@@ -161,8 +182,8 @@ export function LiveDriveNavigator({
 
   // ── Routing ───────────────────────────────────────────────
   const buildRoute = useCallback(
-    async (from: [number, number], base: number) => {
-      const targets = plan.slice(base);
+    async (from: [number, number], base: number, planArg?: DriveStop[]) => {
+      const targets = (planArg ?? planRef.current).slice(base);
       if (!targets.length) return;
       abortRef.current?.abort();
       const ctrl = new AbortController();
@@ -179,6 +200,12 @@ export function LiveDriveNavigator({
         spokenRef.current = new Set();
         setRouteBase(base);
         setRoute(r);
+        // Place you on the new route now: the last snap belongs to the old route, and
+        // a phone standing still may not send another fix for a while.
+        const last = lastFixRef.current;
+        const s = last ? snapToRoute(r, [last.lat, last.lng], 0) : null;
+        if (s) snapIdxRef.current = s.idx;
+        setSnap(s);
       } catch (e) {
         if ((e as Error)?.name === "AbortError") return;
         setRouteError((e as Error)?.message || "Could not get a route.");
@@ -186,7 +213,7 @@ export function LiveDriveNavigator({
         if (!ctrl.signal.aborted) setRouting(false);
       }
     },
-    [plan, mode],
+    [mode],
   );
 
   // First route: from the planned start, so the trip shows while GPS warms up.
@@ -568,18 +595,83 @@ export function LiveDriveNavigator({
     setFollowing(false);
     if (route && mapRef.current) mapRef.current.fitBounds(route.coords, { padding: [80, 80] });
   };
+  const isInPlan = (lat: number, lng: number) =>
+    planRef.current.some((s) => Math.abs(s.lat - lat) < 1e-4 && Math.abs(s.lng - lng) < 1e-4);
+
+  // "Add stop" on a suggested place: visit it just before the destination, re-routing from here.
+  const addStop = (p: Attraction) => {
+    const cur = planRef.current;
+    if (isInPlan(p.latitude, p.longitude)) return;
+    const stop: DriveStop = { name: p.name, lat: p.latitude, lng: p.longitude };
+    const next = [...cur.slice(0, -1), stop, cur[cur.length - 1]];
+    setPlan(next);
+    planRef.current = next;
+    // Keep the new stop list in the address so a reload keeps it.
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("stops", encodeStops(next));
+      window.history.replaceState(window.history.state, "", url);
+    } catch {
+      /* ignore */
+    }
+    const r = routeRef.current;
+    let base = baseRef.current;
+    if (r && snap) {
+      const legIdx = r.legEnds.findIndex((end) => snap.along < end - ARRIVE_METRES);
+      base = baseRef.current + (legIdx === -1 ? r.legEnds.length - 1 : legIdx);
+    }
+    const from: [number, number] = fix ? [fix.lat, fix.lng] : [cur[0].lat, cur[0].lng];
+    buildRoute(from, fix ? base : 1, next);
+    flash(`Added ${stop.name} as a stop`);
+    speak(`Added ${stop.name} as a stop. Re-routing.`);
+    mapRef.current?.closePopup();
+    recenter();
+  };
+
+  const popupFor = (p: Attraction, name: string) => {
+    const box = document.createElement("div");
+    box.style.cssText = "font:600 13px system-ui;min-width:170px;max-width:220px";
+    if (p.photo) {
+      const img = document.createElement("img");
+      img.src = p.photo;
+      img.alt = "";
+      img.style.cssText =
+        "display:block;width:100%;height:96px;object-fit:cover;border-radius:10px;margin-bottom:8px;background:#f1f5f9";
+      img.onerror = () => img.remove();
+      box.append(img);
+    }
+    const title = document.createElement("div");
+    title.innerHTML = `${name}
+      <div style="font:400 11px system-ui;color:#64748b;text-transform:capitalize;margin:2px 0 8px">${p.primaryCategory.replace(/-/g, " ")}</div>`;
+    box.append(title);
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;gap:10px";
+    const add = document.createElement("button");
+    add.type = "button";
+    add.dataset.testid = "popup-add-stop";
+    const added = isInPlan(p.latitude, p.longitude);
+    add.textContent = added ? "✓ In your trip" : "+ Add stop";
+    add.disabled = added;
+    add.style.cssText = `font:800 12px system-ui;color:#fff;background:${added ? "#64748b" : "#059669"};border:0;border-radius:999px;padding:6px 12px;cursor:${added ? "default" : "pointer"}`;
+    add.onclick = () => addStop(p);
+    const link = document.createElement("a");
+    // Places from the Supabase catalogue have no page yet: open them in Google Maps instead.
+    link.href = p.slug
+      ? `/place/${encodeURIComponent(p.slug)}`
+      : `https://www.google.com/maps/search/?api=1&query=${p.latitude},${p.longitude}`;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = p.slug ? "Open page ↗" : "Google Maps ↗";
+    link.style.cssText = "font:700 12px system-ui;color:#0369a1";
+    row.append(add, link);
+    box.append(row);
+    return box;
+  };
+
   // Tapping a "things to see" card: zoom out to show you and the place, then fly in and pin it.
   const [focusedPlaceId, setFocusedPlaceId] = useState<string | null>(null);
   const flyTokenRef = useRef(0);
-  const locatePlace = (p: {
-    id: string;
-    slug: string;
-    name: string;
-    canonicalName?: string;
-    latitude: number;
-    longitude: number;
-    primaryCategory: string;
-  }) => {
+  const locatePlace = (p: Attraction) => {
     const L = Lref.current;
     const map = mapRef.current;
     if (!L || !map) return;
@@ -595,7 +687,7 @@ export function LiveDriveNavigator({
     };
 
     layers.current.focus?.remove();
-    const name = (p.canonicalName || p.name).replace(
+    const name = p.name.replace(
       /[<>&"]/g,
       (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c] ?? c,
     );
@@ -610,12 +702,13 @@ export function LiveDriveNavigator({
         </div>`,
       }),
     })
-      .bindPopup(
-        `<div style="font:600 13px system-ui;min-width:150px">${name}
-          <div style="font:400 11px system-ui;color:#64748b;text-transform:capitalize;margin:2px 0 6px">${p.primaryCategory.replace(/-/g, " ")}</div>
-          <a href="/place/${encodeURIComponent(p.slug)}" target="_blank" rel="noreferrer" style="font:700 12px system-ui;color:#0369a1">Open place page ↗</a></div>`,
-        { offset: [0, -40], closeButton: true },
-      )
+      .bindPopup(popupFor(p, name), {
+        offset: [0, -40],
+        closeButton: true,
+        // Keep the photo clear of the turn banner.
+        autoPanPaddingTopLeft: [20, 200],
+        autoPanPaddingBottomRight: [20, 120],
+      })
       .addTo(map);
     layers.current.focus = marker;
 
@@ -644,13 +737,37 @@ export function LiveDriveNavigator({
   const finalStop = plan[plan.length - 1];
 
   // Things to see at the destination: shown once it is 10 to 50 km away, and again on arrival.
-  const endAttractions = useMemo(
-    () =>
-      getPlacesWithinRadius(finalStop.lat, finalStop.lng, 15)
-        .filter((p) => !["DISTRICT", "CITY", "TOWN"].includes(p.entityType ?? ""))
-        .slice(0, 10),
-    [finalStop.lat, finalStop.lng],
-  );
+  // Real place photos from the Supabase catalogue, in place of "Photo coming soon".
+  const catalogue = useQuery({ ...placesCatalogue, retry: 1 });
+  const photoIndex = useMemo(() => buildPhotoIndex(catalogue.data), [catalogue.data]);
+  const endAttractions = useMemo(() => {
+    const own: Attraction[] = getPlacesWithinRadius(finalStop.lat, finalStop.lng, 15)
+      .filter((p) => !["DISTRICT", "CITY", "TOWN"].includes(p.entityType ?? ""))
+      .map((p) => ({
+        id: p.id,
+        slug: p.slug,
+        name: p.canonicalName || p.name,
+        latitude: p.latitude,
+        longitude: p.longitude,
+        primaryCategory: p.primaryCategory,
+        distanceKm: p.distanceKm,
+        photo: photoFor(photoIndex, {
+          name: p.canonicalName || p.name,
+          lat: p.latitude,
+          lng: p.longitude,
+          image: p.image,
+          altNames: [p.name, ...(p.aliases ?? [])],
+        }),
+      }));
+    // Places from the Supabase catalogue that have their own photo, when they are not already listed.
+    const extra = photoPlacesNear(catalogue.data, finalStop.lat, finalStop.lng, 15).filter(
+      (c) => !own.some((o) => samePlace(o, c)),
+    );
+    // Places with a photo first, nearest first within each group.
+    return [...own, ...extra]
+      .sort((a, b) => Number(!a.photo) - Number(!b.photo) || a.distanceKm - b.distanceKm)
+      .slice(0, 10);
+  }, [finalStop.lat, finalStop.lng, photoIndex, catalogue.data]);
   const kmToEnd = guide ? guide.remaining / 1000 : null;
   const inWindow = kmToEnd != null && kmToEnd >= 10 && kmToEnd <= 50;
   const [attractionsClosed, setAttractionsClosed] = useState(false);
@@ -880,7 +997,7 @@ export function LiveDriveNavigator({
                   type="button"
                   key={p.id}
                   onClick={() => locatePlace(p)}
-                  aria-label={`Show ${p.canonicalName || p.name} on the map`}
+                  aria-label={`Show ${p.name} on the map`}
                   className={`shrink-0 w-36 text-left rounded-xl border overflow-hidden bg-white transition ${
                     focusedPlaceId === p.id
                       ? "border-violet-500 ring-2 ring-violet-400"
@@ -888,20 +1005,22 @@ export function LiveDriveNavigator({
                   }`}
                 >
                   <div className="h-16 bg-slate-100">
-                    {p.image && (
+                    {p.photo ? (
                       <img
-                        src={p.image}
+                        src={p.photo}
                         alt=""
                         loading="lazy"
                         className="w-full h-full object-cover"
                         onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
                       />
+                    ) : (
+                      <div className="w-full h-full grid place-items-center bg-gradient-to-br from-sky-100 to-emerald-100 text-sky-600">
+                        <MapPin className="w-5 h-5" />
+                      </div>
                     )}
                   </div>
                   <div className="px-2 py-1.5">
-                    <p className="text-xs font-bold text-slate-900 truncate">
-                      {p.canonicalName || p.name}
-                    </p>
+                    <p className="text-xs font-bold text-slate-900 truncate">{p.name}</p>
                     <p className="text-[10px] text-slate-500 truncate">
                       <span className="capitalize">{p.primaryCategory.replace(/-/g, " ")}</span> ·{" "}
                       {p.distanceKm} km
