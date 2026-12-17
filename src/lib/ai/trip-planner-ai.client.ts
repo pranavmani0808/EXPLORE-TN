@@ -1,0 +1,106 @@
+/** Browser side of the AI planner. Every call returns null when the AI is not available, so the caller falls back. */
+import type { DistrictSpot } from "@/lib/data/districts";
+import { categoryOf, realHours } from "@/lib/day-plan";
+import { INTEREST_KEYS, MAX_STOPS_PER_DAY, PLANNER_AI_PATH } from "./trip-planner-ai.shared";
+import type { PlanResult, UnderstandResult } from "./trip-planner-ai.server";
+
+export type { PlanResult, UnderstandResult };
+
+// Once the server says the AI is off (no key), stop asking for this page load.
+let disabled = false;
+
+async function call<T>(body: unknown): Promise<T | null> {
+  if (disabled) return null;
+  try {
+    const res = await fetch(PLANNER_AI_PATH, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (res.status === 503 && (await res.clone().json().catch(() => ({}))).error?.includes("configured"))
+      disabled = true;
+    if (!res.ok) return null;
+    return ((await res.json()) as { data?: T }).data ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export const understandTrip = (input: {
+  messages: { from: "user" | "planner"; text: string }[];
+  current: {
+    destination?: string | undefined;
+    days?: number | undefined;
+    interests: string[];
+    wishes?: string | undefined;
+  };
+}) =>
+  call<UnderstandResult>({
+    step: "understand",
+    messages: input.messages.slice(-12).map((m) => ({ ...m, text: m.text.slice(0, 600) })),
+    current: {
+      ...input.current,
+      interests: input.current.interests.filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
+      wishes: input.current.wishes?.slice(0, 200) || undefined,
+    },
+  });
+
+type Candidate = DistrictSpot & { distanceKm: number };
+
+/**
+ * Asks the AI to arrange candidate places into days. Returns the days as catalogue places plus a
+ * note per stop, or null when the answer is missing or uses no real place.
+ */
+export async function planTripWithAi(input: {
+  request: string;
+  destination: string;
+  days: number;
+  interests: string[];
+  wishes?: string | undefined;
+  candidates: Candidate[];
+}): Promise<{
+  days: Candidate[][];
+  notes: Record<string, string>;
+  titles: string[];
+  summary: string;
+} | null> {
+  const byId = new Map(input.candidates.map((p) => [p.id, p]));
+  const out = await call<PlanResult>({
+    step: "plan",
+    request: input.request.slice(0, 600),
+    destination: input.destination,
+    days: input.days,
+    interests: input.interests,
+    wishes: input.wishes?.slice(0, 200) || undefined,
+    places: input.candidates.map((p) => ({
+      id: p.id,
+      name: p.name.slice(0, 120),
+      category: categoryOf(p),
+      km: p.distanceKm,
+      hours: realHours(p)?.slice(0, 80),
+      about: (p.description || p.tagline || "").slice(0, 200) || undefined,
+    })),
+  });
+  if (!out?.days) return null;
+
+  // Check everything again here: only real places, each once, at most three a day.
+  const used = new Set<string>();
+  const notes: Record<string, string> = {};
+  const days = Array.from({ length: input.days }, (_, d) =>
+    (out.days[d]?.stops ?? [])
+      .filter((s) => byId.has(s.id) && !used.has(s.id) && used.add(s.id))
+      .slice(0, MAX_STOPS_PER_DAY)
+      .map((s) => {
+        if (s.note) notes[s.id] = s.note;
+        return byId.get(s.id)!;
+      }),
+  );
+  if (!used.size) return null;
+  return {
+    days,
+    notes,
+    titles: Array.from({ length: input.days }, (_, d) => out.days[d]?.title ?? ""),
+    summary: out.summary,
+  };
+}

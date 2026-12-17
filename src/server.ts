@@ -19,6 +19,9 @@ import {
   sanitizePiiResponse,
 } from "./lib/security";
 import { checkRateLimit, getClientIp } from "./lib/security/rate-limiter";
+import { AiUnavailableError, aiConfigured } from "./lib/ai/gemini.server";
+import { PlannerAiInput, runPlannerAi } from "./lib/ai/trip-planner-ai.server";
+import { PLANNER_AI_PATH } from "./lib/ai/trip-planner-ai.shared";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
@@ -500,6 +503,40 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
+  }
+
+  // 1z. AI trip planner for /planner: Gemini on the server, the key never reaches the browser.
+  // 503 tells the browser to use its rule-based planner instead.
+  if (path === PLANNER_AI_PATH && method === "POST") {
+    const json = (body: unknown, status: number, extra: Record<string, string> = {}) =>
+      new Response(JSON.stringify(body), {
+        status,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...extra },
+      });
+    if (!aiConfigured()) return json({ error: "AI planner is not configured" }, 503);
+    const rateLimit = await checkRateLimit(`planner-ai:${getClientIp(request)}`, {
+      limit: 20,
+      windowMs: 60000,
+    });
+    if (!rateLimit.allowed)
+      return json({ error: "Too many requests" }, 429, {
+        "Retry-After": String(rateLimit.retryAfterSeconds),
+      });
+    const raw = await request.text();
+    if (raw.length > 40_000) return json({ error: "Request too large" }, 413);
+    let parsed;
+    try {
+      parsed = PlannerAiInput.safeParse(JSON.parse(raw));
+    } catch {
+      return json({ error: "Invalid JSON" }, 400);
+    }
+    if (!parsed.success) return json({ error: "Validation Error" }, 400);
+    try {
+      return json({ data: await runPlannerAi(parsed.data) }, 200);
+    } catch (err) {
+      console.error("[planner-ai]", err instanceof Error ? err.message : err);
+      return json({ error: "AI planner is unavailable" }, err instanceof AiUnavailableError ? 503 : 500);
+    }
   }
 
   // 2. AI Trip Copilot Endpoint: POST /api/v1/planner/chat
