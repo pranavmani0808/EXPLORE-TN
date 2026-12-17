@@ -229,7 +229,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "mountains",
     tagline: "Sacred 1,868m Western Ghats peak, birthplace of Tamil language & UNESCO Biosphere Reserve",
     description: "Standing at 1,868m MSL in the Agasthyamalai Biosphere Reserve, Agastheyarkoodam (Pothigai Malai) is revered as the spiritual abode of Sage Agastya and cradle of the Tamil language. Famed for rare medicinal herbs, Neelakurinji blooms, and cloud forest trekking.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Agasthyakoodam_-_panoramio.jpg/1280px-Agasthyakoodam_-_panoramio.jpg",
     verified: true,
     source: "UNESCO Biosphere Reserve & Kerala/TN Forest Depts",
     sourceType: "OFFICIAL_GOVERNMENT",
