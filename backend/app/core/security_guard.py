@@ -1,4 +1,6 @@
+import ipaddress
 import re
+import socket
 import urllib.parse
 from backend.app.core.exceptions import ValidationException
 
@@ -36,9 +38,18 @@ class SecurityGuard:
         if hostname in PROHIBITED_HOSTS:
             raise ValidationException(f"SSRF Protection: Prohibited target host '{hostname}'. Request rejected.")
 
-        # Check internal IP subnet ranges (10.x, 192.168.x, 172.16.x)
-        if hostname.startswith("10.") or hostname.startswith("192.168.") or hostname.startswith("172.16."):
-            raise ValidationException(f"SSRF Protection: Private IP subnet target '{hostname}' is forbidden.")
+        # Resolve the host and refuse every non-public address (private, loopback,
+        # link-local/metadata, CGNAT, multicast, reserved), for IPv4 and IPv6.
+        # String prefix checks miss 172.17-31.x, decimal/hex IP forms and DNS names
+        # that point at internal addresses.
+        try:
+            infos = socket.getaddrinfo(hostname, parsed.port or (443 if parsed.scheme == "https" else 80))
+        except socket.gaierror:
+            raise ValidationException(f"SSRF Protection: Host '{hostname}' could not be resolved.")
+        for info in infos:
+            ip = ipaddress.ip_address(info[4][0].split("%")[0])
+            if not ip.is_global or ip.is_multicast:
+                raise ValidationException(f"SSRF Protection: Host '{hostname}' resolves to a non-public address. Request rejected.")
 
         return url_str
 

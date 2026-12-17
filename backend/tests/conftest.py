@@ -19,3 +19,21 @@ security._jwks_client = lambda _url: _TestJWKSClient()
 
 def sign_test_token(payload: dict) -> str:
     return jwt.encode(payload, _TEST_KEY, algorithm="RS256")
+
+
+# The SSRF guard resolves hostnames. Test machines without DNS (CI sandboxes) would
+# reject every public host, so fall back to a public documentation address when a
+# name can't be resolved. IP literals and real resolutions are left untouched.
+import socket as _socket
+
+_real_getaddrinfo = _socket.getaddrinfo
+
+
+def _getaddrinfo_with_offline_fallback(host, port, *args, **kwargs):
+    try:
+        return _real_getaddrinfo(host, port, *args, **kwargs)
+    except _socket.gaierror:
+        return [(_socket.AF_INET, _socket.SOCK_STREAM, 6, "", ("93.184.215.14", port or 443))]
+
+
+_socket.getaddrinfo = _getaddrinfo_with_offline_fallback

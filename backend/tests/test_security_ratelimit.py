@@ -23,9 +23,13 @@ def test_rate_limiter_throttling():
     assert exc_info.value.code == "RATE_LIMIT_EXCEEDED"
 
 # 2. Test SSRF Protection Engine
-def test_ssrf_protection_engine():
-    # Valid External Public URLs
+def test_ssrf_protection_engine(monkeypatch):
+    # Valid External Public URLs (DNS stubbed to a public address so the test runs offline)
+    import socket
+    monkeypatch.setattr(socket, "getaddrinfo", lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", 443))])
     assert security_guard.validate_external_url("https://api.openweathermap.org/data/2.5/weather") == "https://api.openweathermap.org/data/2.5/weather"
+
+    monkeypatch.undo()
 
     # Prohibited Localhost Target (http://127.0.0.1:8000/internal)
     with pytest.raises(ValidationException) as exc1:
@@ -40,7 +44,7 @@ def test_ssrf_protection_engine():
     # Prohibited Private IP Subnet Target (http://10.0.0.1/admin)
     with pytest.raises(ValidationException) as exc3:
         security_guard.validate_external_url("http://10.0.0.1/admin")
-    assert "Private IP subnet target" in str(exc3.value)
+    assert "non-public address" in str(exc3.value)
 
     # Prohibited Non-HTTP Scheme (ftp://malicious.com/file)
     with pytest.raises(ValidationException) as exc4:

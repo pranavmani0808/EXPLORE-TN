@@ -61,7 +61,8 @@ import {
   AuditLogEntry,
   EntityPerformance
 } from "@/lib/api/admin-dashboard-api";
-import { getCurrentAuthUser, isAdminUser, isSectionAuthorized } from "@/lib/auth-rbac";
+import { getCurrentAuthUser, isAdminUser, isSectionAuthorized, type UserProfile } from "@/lib/auth-rbac";
+import { syncUserWithServer } from "@/lib/user-sync";
 import { toast } from "sonner";
 import { HelpCircle, TrendingUp } from "lucide-react";
 
@@ -129,7 +130,7 @@ export type AdminSection =
   | "security";
 
 function AdminOperationsCenter() {
-  const [currentUser, setCurrentUser] = useState(() => getCurrentAuthUser());
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [activeSection, setActiveSection] = useState<AdminSection>("dashboard");
   const [attractionCategoryFilter, setAttractionCategoryFilter] = useState<string>("All");
   const [eventStatusFilter, setEventStatusFilter] = useState<string>("All");
@@ -239,13 +240,30 @@ function AdminOperationsCenter() {
   };
 
   useEffect(() => {
-    const user = getCurrentAuthUser();
-    if (!user || !isAdminUser(user)) {
+    const cached = getCurrentAuthUser();
+    const deny = () => {
       toast.error("Unauthorized Access: Admin privileges required.");
       window.location.href = "/login";
+    };
+    if (!cached || !isAdminUser(cached)) {
+      deny();
       return;
     }
-    setCurrentUser(user);
+
+    // The cached profile lives in localStorage, where anyone can edit their role.
+    // Ask the server (which checks the Clerk session token) for the real role
+    // before showing any admin screen.
+    let cancelled = false;
+    (async () => {
+      const result = await syncUserWithServer(cached, false);
+      const serverRole = result?.user?.role as UserProfile["role"] | undefined;
+      if (cancelled) return;
+      const user: UserProfile = { ...cached, role: serverRole ?? "explorer" };
+      if (!serverRole || !isAdminUser(user)) {
+        deny();
+        return;
+      }
+      setCurrentUser(user);
 
     // If initial dashboard section is restricted for role (e.g. Content Editor, Moderator, Support Agent), select their first authorized section
     if (!isSectionAuthorized(user.role, "dashboard")) {
@@ -255,7 +273,21 @@ function AdminOperationsCenter() {
     }
 
     loadAdminData();
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
+
+  if (!currentUser) {
+    return (
+      <AppShell>
+        <div className="mx-auto max-w-md px-4 pt-40 pb-16 text-center text-sm text-muted-foreground">
+          Checking admin access…
+        </div>
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

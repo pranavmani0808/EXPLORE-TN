@@ -41,10 +41,12 @@ class ExternalApiService:
 
         method = (payload.method or "GET").upper()
         headers = payload.headers or {"User-Agent": "ExplorerTN-API-Connector/1.0"}
-        timeout = payload.timeoutSeconds or 3.0
+        timeout = min(max(payload.timeoutSeconds or 3.0, 0.5), 10.0)
 
         try:
-            with httpx.Client(timeout=timeout) as client:
+            # Redirects are not followed: a redirect could point at an internal host
+            # that skipped the SSRF check above.
+            with httpx.Client(timeout=timeout, follow_redirects=False) as client:
                 res = client.request(
                     method=method,
                     url=target_url,

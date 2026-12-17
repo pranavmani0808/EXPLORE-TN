@@ -1,6 +1,7 @@
 import time
 from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, Request, HTTPException, Query
+from fastapi import APIRouter, Depends, Request, HTTPException, Query
+from backend.app.core.security import UserContext, check_permission
 from backend.app.schemas.envelope import ResponseEnvelope, MetaInfo
 from backend.app.services.weather_service import weather_service, WeatherForecastDTO
 from backend.app.services.ttdc_service import ttdc_service, TTDCAdvisoryDTO
@@ -63,8 +64,13 @@ async def search_geocoding(
     )
 
 # 4. Generic REST & GraphQL External API Proxy Endpoint
+# Staff only (super_admin): an open proxy lets anyone send requests from our server.
 @router.post("/external/proxy", response_model=ResponseEnvelope[ExternalApiResponseDTO])
-async def proxy_external_api(payload: ExternalApiProxyRequestDTO, request: Request = None):
+async def proxy_external_api(
+    payload: ExternalApiProxyRequestDTO,
+    request: Request = None,
+    _user: UserContext = Depends(check_permission("settings.update")),
+):
     trace_id = getattr(request.state, "trace_id", "tr-proxy") if request else "tr-proxy"
     try:
         res = external_api_service.execute_proxy_request(payload, trace_id=trace_id)
