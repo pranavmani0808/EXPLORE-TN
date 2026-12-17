@@ -3035,7 +3035,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "Praising in Tevaram hymns. Features a 5-tier Rajagopuram and 100-pillar hall with remarkable stone reliefs.",
         latitude: 10.9589,
         longitude: 78.0812,
-        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Aavoor6.JPG/1280px-Aavoor6.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Kalyana_Pasupatheewarar_Temple.JPG/1280px-Kalyana_Pasupatheewarar_Temple.JPG",
         rating: 4.8,
         reviewsCount: 12800,
         address: "Karur Main Town, Karur 639001",

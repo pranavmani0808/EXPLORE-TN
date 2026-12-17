@@ -72,7 +72,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Amirthi_Forest_and_Zoological_Park,_Vellore.jpg",
     "author": "Owais (Sayowais at en.wikipedia)",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Anaikatti",
@@ -264,7 +264,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:24Dindigul.jpg",
     "author": "A.D.G. Shelley",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Doddabetta Peak",
@@ -328,7 +328,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Cauvery_at_Erode.JPG",
     "author": "Kamal Chid",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Explore Chengalpattu — Mahabalipuram Coastal Monuments & Vedanthangal Sanctuary",
@@ -888,7 +888,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Manora1.JPG",
     "author": "Sdsenthilkumar at English Wikipedia",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Marina Beach",
@@ -928,7 +928,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Meghamalai_seen_from_the_Thousand_Lingam_Temple,_Theni_District.jpg",
     "author": "Mprabaharan",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Moir View Point",
@@ -1148,9 +1148,9 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "subject": "Pasupatheeswarar Temple",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Aavoor6.JPG/1280px-Aavoor6.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Aavoor6.JPG",
-    "author": "Ssriram mt",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Kalyana_Pasupatheewarar_Temple.JPG/1280px-Kalyana_Pasupatheewarar_Temple.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalyana_Pasupatheewarar_Temple.JPG",
+    "author": "Balaji",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
@@ -1304,7 +1304,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Salem_city_from_Hills.jpg",
     "author": "Arulmuru182002",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Samayapuram Mariamman Temple",
@@ -1312,7 +1312,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Samayapuram_Mariyamman_Temple_Entrance-1.jpg",
     "author": "TRYPPN P.Periyannan, Tiruchirappalli",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Santhome Beach",
@@ -1320,7 +1320,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Santhome_beach_by_LMB.jpg",
     "author": "LMB",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Saraswathi Mahal Library",
@@ -1352,7 +1352,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Sikkal_temple.jpg",
     "author": "Sathiyam2k",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Silver Beach",
@@ -1440,7 +1440,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Suruli_Falls.jpg",
     "author": "Mprabaharan",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Swamimalai Peak Trek (4,338 ft)",
@@ -1504,7 +1504,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Vaigai_Dam,_Theni_district,_Tamil_Nadu,_India.jpg",
     "author": "Kujaal (talk) (Uploads)",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Thillai Nataraja Temple",
@@ -1672,7 +1672,7 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Vedanthangal_Lake.JPG",
     "author": "Phoenix bangalore",
     "license": "Public domain",
-    "licenseUrl": ""
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Velankanni Basilica of Our Lady of Good Health",
@@ -3396,11 +3396,11 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "subject": "Linganamakki Dam",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Krishna_raja_sagara_dam.JPG/1280px-Krishna_raja_sagara_dam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Krishna_raja_sagara_dam.JPG",
-    "author": "Vaishu2",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Linganamakki_dam.jpg/1280px-Linganamakki_dam.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg",
+    "author": "Unknown author",
     "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Krishna_raja_sagara_dam.JPG"
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
   {
     "subject": "Madiwala Lake",
@@ -6569,5 +6569,181 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "author": "Jaseem Hamza",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    "subject": "Gangaikonda Cholapuram Temple",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Gangai_konda_cholapuram_temple_entrance_view.jpg/1280px-Gangai_konda_cholapuram_temple_entrance_view.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gangai_konda_cholapuram_temple_entrance_view.jpg",
+    "author": "Mumbailensman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Sadras Beach & 17th-Century Dutch Fort",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Dutch_Fort_Sadras.JPG/1280px-Dutch_Fort_Sadras.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Dutch_Fort_Sadras.JPG",
+    "author": "Arjun Duvvuru",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Besant Nagar Beach (Elliot's Beach / Bessie)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Elliots_Beach_at_Besant_Nagar%2C_Chennai.JPG/1280px-Elliots_Beach_at_Besant_Nagar%2C_Chennai.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Elliots_Beach_at_Besant_Nagar,_Chennai.JPG",
+    "author": "KARTY JazZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Besant Nagar Beach (Elliot's Beach)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Besant_Nagar_Beach_Chennai_india.jpg/1280px-Besant_Nagar_Beach_Chennai_india.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Besant_Nagar_Beach_Chennai_india.jpg",
+    "author": "N. Vivekananthamoorthy",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "subject": "Mylapore Cultural Neighborhood",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kabalieswarar_East_Tank_Street%2C_Mylapore.jpg/1280px-Kabalieswarar_East_Tank_Street%2C_Mylapore.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kabalieswarar_East_Tank_Street,_Mylapore.jpg",
+    "author": "Jaisakthivel unom",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Velliangiri Hills & Poondi Temple (South Kailash)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Velliangiri_hills.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Velliangiri_hills.jpg",
+    "author": "Nancy Anburaj",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Fairy Falls",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Kodai_Fairy_Falls.JPG/1280px-Kodai_Fairy_Falls.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Kodai_Fairy_Falls.JPG",
+    "author": "Marcus334",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Liril Falls",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Liril_Waterfalls.jpg/1280px-Liril_Waterfalls.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Liril_Waterfalls.jpg",
+    "author": "JVN5871",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Pambar Falls (Grand Cascade)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Pambar_Falls.JPG/1280px-Pambar_Falls.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Pambar_Falls.JPG",
+    "author": "Marcus334",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Kodaikanal Solar Observatory",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Kodaikanal_Observatory.jpg/1280px-Kodaikanal_Observatory.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Observatory.jpg",
+    "author": "Anirvan Shukla",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Vattakanal",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Evening.jpg/1280px-Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Evening.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vattakanal_(Kodaikanal)_2025_-_Monsoon_Evening.jpg",
+    "author": "Amitbalani",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0"
+  },
+  {
+    "subject": "Palani Murugan Temple",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Palani_Murugan_Hill_Temple.jpg/1280px-Palani_Murugan_Hill_Temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Palani_Murugan_Hill_Temple.jpg",
+    "author": "Spsarvana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Green Valley View (Suicide Point)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Green_valley_view_point.jpg/1280px-Green_valley_view_point.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Green_valley_view_point.jpg",
+    "author": "Sarankanth",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    "subject": "Mayuranathaswamy Temple & Poompuhar Beach",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Gopura_of_the_Mayuranathaswamy_Temple.jpg/1280px-Gopura_of_the_Mayuranathaswamy_Temple.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gopura_of_the_Mayuranathaswamy_Temple.jpg",
+    "author": "En.saravanan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Emerald Lake & Tea Valley",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Ooty_Emerald_Lake_01.jpg/1280px-Ooty_Emerald_Lake_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ooty_Emerald_Lake_01.jpg",
+    "author": "AmirthaJawaharlal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Toda Village & Tribal Settlement",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Toda_Hut.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Toda_Hut.JPG",
+    "author": "Pratheepps",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    "subject": "Ramanathapuram Palace & Hub",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Ramanathapuram_Palace_Outside.jpg/1280px-Ramanathapuram_Palace_Outside.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramanathapuram_Palace_Outside.jpg",
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Karaikudi Chettinad Palace & Heritage Mansions",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Karaikkudi-Chettinad_Mansion_in_MM_Street-WUS04547.jpg/1280px-Karaikkudi-Chettinad_Mansion_in_MM_Street-WUS04547.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Karaikkudi-Chettinad_Mansion_in_MM_Street-WUS04547.jpg",
+    "author": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Megamalai (High Wavy Mountains)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Megamalai_-_3.jpg/1280px-Megamalai_-_3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Megamalai_-_3.jpg",
+    "author": "Shanmugam. M",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Marina Beach (aerial view)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Marina_beach%2C_Chennai_aerial_view.jpg/1280px-Marina_beach%2C_Chennai_aerial_view.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_beach,_Chennai_aerial_view.jpg",
+    "author": "Saiphani02",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Marina Beach Promenade",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Marina_Beach_in_Chennai.jpg/1280px-Marina_Beach_in_Chennai.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Beach_in_Chennai.jpg",
+    "author": "Dey.sandip",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "subject": "Silent Valley View",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg/1280px-Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kodaikanal_Wildlife_Sanctuary-Kodaikanal-Silent_Valley_View-WUS05168.jpg",
+    "author": "Rainer Halama",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
 ];
