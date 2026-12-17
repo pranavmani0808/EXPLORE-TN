@@ -1,0 +1,845 @@
+import type * as Leaflet from "leaflet";
+import type { Map as LeafletMap } from "leaflet";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  ArrowUp,
+  ArrowUpLeft,
+  ArrowUpRight,
+  CornerUpLeft,
+  CornerUpRight,
+  Flag,
+  Layers,
+  LocateFixed,
+  Loader2,
+  MapPin,
+  Navigation,
+  PlayCircle,
+  RotateCw,
+  Undo2,
+  Volume2,
+  VolumeX,
+  X,
+  CheckCircle2,
+} from "lucide-react";
+import {
+  bearing,
+  currentStepIndex,
+  fetchNavRoute,
+  formatDuration,
+  formatMetres,
+  haversine,
+  instructionFor,
+  secondsBetween,
+  snapToRoute,
+  type DriveMode,
+  type DriveStop,
+  type NavRoute,
+  type NavStep,
+  type Snap,
+} from "@/lib/live-navigation";
+
+type Fix = {
+  lat: number;
+  lng: number;
+  heading: number | null;
+  speed: number | null;
+  accuracy: number;
+  at: number;
+};
+type GpsState = "waiting" | "ok" | "denied" | "unsupported" | "preview";
+
+const OFF_ROUTE_METRES = 60;
+const ARRIVE_METRES = 45;
+const NEAR_START_METRES = 3000;
+
+function ManeuverIcon({ step, className }: { step?: NavStep; className?: string }) {
+  if (!step) return <ArrowUp className={className} />;
+  if (step.type === "arrive") return <Flag className={className} />;
+  if (step.type === "roundabout" || step.type === "rotary")
+    return <RotateCw className={className} />;
+  const m = step.modifier ?? "straight";
+  if (m === "uturn") return <Undo2 className={className} />;
+  if (m === "right" || m === "sharp right") return <CornerUpRight className={className} />;
+  if (m === "left" || m === "sharp left") return <CornerUpLeft className={className} />;
+  if (m === "slight right") return <ArrowUpRight className={className} />;
+  if (m === "slight left") return <ArrowUpLeft className={className} />;
+  return <ArrowUp className={className} />;
+}
+
+function clockIn(secs: number): string {
+  return new Date(Date.now() + secs * 1000).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
+function pointAt(route: NavRoute, along: number): { p: [number, number]; idx: number } {
+  const { cum, coords } = route;
+  let lo = 0;
+  let hi = cum.length - 1;
+  while (lo < hi - 1) {
+    const mid = (lo + hi) >> 1;
+    if (cum[mid] <= along) lo = mid;
+    else hi = mid;
+  }
+  const seg = Math.max(1e-6, cum[hi] - cum[lo]);
+  const t = Math.max(0, Math.min(1, (along - cum[lo]) / seg));
+  const [a, b] = [coords[lo], coords[hi]];
+  return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], idx: lo };
+}
+
+export function LiveDriveNavigator({
+  plan,
+  mode,
+  simulate = false,
+}: {
+  plan: DriveStop[];
+  mode: DriveMode;
+  simulate?: boolean;
+}) {
+  const mapEl = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<LeafletMap | null>(null);
+  const Lref = useRef<typeof Leaflet | null>(null);
+  // Leaflet layers kept between renders (tile layers, route lines, markers).
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const layers = useRef<Record<string, any>>({});
+  const [mapReady, setMapReady] = useState(false);
+
+  const [route, setRoute] = useState<NavRoute | null>(null);
+  /** Plan index of the first target of `route` (leg 0 drives to plan[routeBase]). */
+  const [routeBase, setRouteBase] = useState(1);
+  const [routing, setRouting] = useState(false);
+  const [routeError, setRouteError] = useState<string | null>(null);
+
+  const [fix, setFix] = useState<Fix | null>(null);
+  const [gps, setGps] = useState<GpsState>(simulate ? "preview" : "waiting");
+  const [snap, setSnap] = useState<Snap | null>(null);
+  const [following, setFollowing] = useState(true);
+  const [voiceOn, setVoiceOn] = useState(true);
+  const [arrived, setArrived] = useState(false);
+  const [farFromStart, setFarFromStart] = useState<number | null>(null);
+  const [satellite, setSatellite] = useState(false);
+
+  const routeRef = useRef<NavRoute | null>(null);
+  const baseRef = useRef(1);
+  const snapIdxRef = useRef(0);
+  const offCountRef = useRef(0);
+  const lastRouteAtRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const spokenRef = useRef<Set<string>>(new Set());
+  const firstFixRef = useRef(true);
+  const lastFixRef = useRef<Fix | null>(null);
+  const passedLegRef = useRef(0);
+
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<number | undefined>(undefined);
+  const flash = useCallback((text: string) => {
+    setNotice(text);
+    window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 5000);
+  }, []);
+
+  routeRef.current = route;
+  baseRef.current = routeBase;
+
+  const speak = useCallback(
+    (text: string) => {
+      if (!voiceOn || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-IN";
+        u.rate = 1;
+        window.speechSynthesis.speak(u);
+      } catch {
+        /* speech not available */
+      }
+    },
+    [voiceOn],
+  );
+
+  // ── Routing ───────────────────────────────────────────────
+  const buildRoute = useCallback(
+    async (from: [number, number], base: number) => {
+      const targets = plan.slice(base);
+      if (!targets.length) return;
+      abortRef.current?.abort();
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      lastRouteAtRef.current = Date.now();
+      setRouting(true);
+      setRouteError(null);
+      try {
+        const r = await fetchNavRoute(from, targets, mode, ctrl.signal);
+        if (ctrl.signal.aborted) return;
+        snapIdxRef.current = 0;
+        offCountRef.current = 0;
+        passedLegRef.current = 0;
+        spokenRef.current = new Set();
+        setRouteBase(base);
+        setRoute(r);
+      } catch (e) {
+        if ((e as Error)?.name === "AbortError") return;
+        setRouteError((e as Error)?.message || "Could not get a route.");
+      } finally {
+        if (!ctrl.signal.aborted) setRouting(false);
+      }
+    },
+    [plan, mode],
+  );
+
+  // First route: from the planned start, so the trip shows while GPS warms up.
+  useEffect(() => {
+    if (plan.length >= 2) buildRoute([plan[0].lat, plan[0].lng], 1);
+    return () => abortRef.current?.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ── Each GPS fix ──────────────────────────────────────────
+  const onFix = useCallback(
+    (f: Fix) => {
+      const prev = lastFixRef.current;
+      if (f.heading == null && prev && haversine([prev.lat, prev.lng], [f.lat, f.lng]) > 3) {
+        f = { ...f, heading: bearing([prev.lat, prev.lng], [f.lat, f.lng]) };
+      } else if (f.heading == null && prev) {
+        f = { ...f, heading: prev.heading };
+      }
+      lastFixRef.current = f;
+      setFix(f);
+      const here: [number, number] = [f.lat, f.lng];
+
+      if (firstFixRef.current) {
+        firstFixRef.current = false;
+        const dStart = haversine(here, [plan[0].lat, plan[0].lng]);
+        if (dStart > NEAR_START_METRES) setFarFromStart(dStart);
+        const r = routeRef.current;
+        if (!r || haversine(r.coords[0], here) > 150) {
+          buildRoute(here, 1);
+          return;
+        }
+      }
+
+      const r = routeRef.current;
+      if (!r || r.coords.length < 2) return;
+      const s = snapToRoute(r, here, snapIdxRef.current);
+      snapIdxRef.current = s.idx;
+      setSnap(s);
+
+      // Off the route for a few fixes in a row: get a new route from here.
+      const limit = Math.max(OFF_ROUTE_METRES, Math.min(f.accuracy * 1.5, 150));
+      if (s.offRoute > limit) {
+        offCountRef.current += 1;
+        if (offCountRef.current >= 3 && Date.now() - lastRouteAtRef.current > 8000) {
+          flash("Re-routing…");
+          speak("Re-routing");
+          const leg = r.legEnds.findIndex((end) => s.along < end - ARRIVE_METRES);
+          buildRoute(here, baseRef.current + Math.max(0, leg));
+        }
+      } else {
+        offCountRef.current = 0;
+      }
+
+      // Arrived at a stop?
+      const legIdx = r.legEnds.findIndex((end) => s.along < end - ARRIVE_METRES);
+      const leg = legIdx === -1 ? r.legEnds.length - 1 : legIdx;
+      const finalStop = plan[plan.length - 1];
+      const onLastLeg = baseRef.current + leg === plan.length - 1;
+      if (
+        legIdx === -1 ||
+        (onLastLeg && haversine(here, [finalStop.lat, finalStop.lng]) < ARRIVE_METRES)
+      ) {
+        setArrived(true);
+        if (!spokenRef.current.has("arrived")) {
+          spokenRef.current.add("arrived");
+          speak(`You have arrived at ${finalStop.name}`);
+        }
+        return;
+      }
+      if (leg > passedLegRef.current) {
+        const reached = plan[baseRef.current + passedLegRef.current];
+        passedLegRef.current = leg;
+        if (reached) {
+          flash(`Reached ${reached.name}. Next: ${plan[baseRef.current + leg]?.name}`);
+          speak(
+            `You have reached ${reached.name}. Continuing to ${plan[baseRef.current + leg]?.name}.`,
+          );
+        }
+      }
+    },
+    [plan, buildRoute, speak, flash],
+  );
+
+  // ── Live GPS (or the preview drive) ──────────────────────
+  const [previewOn, setPreviewOn] = useState(simulate);
+  useEffect(() => {
+    if (previewOn) return;
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setGps("unsupported");
+      return;
+    }
+    const id = navigator.geolocation.watchPosition(
+      (p) => {
+        setGps("ok");
+        onFix({
+          lat: p.coords.latitude,
+          lng: p.coords.longitude,
+          heading:
+            p.coords.heading != null && !Number.isNaN(p.coords.heading) && (p.coords.speed ?? 0) > 1
+              ? p.coords.heading
+              : null,
+          speed: p.coords.speed,
+          accuracy: p.coords.accuracy,
+          at: p.timestamp,
+        });
+      },
+      (err) => setGps(err.code === err.PERMISSION_DENIED ? "denied" : "waiting"),
+      { enableHighAccuracy: true, maximumAge: 1000, timeout: 20000 },
+    );
+    return () => navigator.geolocation.clearWatch(id);
+  }, [onFix, previewOn]);
+
+  // Preview drive: moves a pretend car along the route so people can see how the trip goes.
+  const simPathRef = useRef<NavRoute | null>(null);
+  useEffect(() => {
+    if (!previewOn || !route) return;
+    if (!simPathRef.current) simPathRef.current = route;
+    const path = simPathRef.current;
+    const fast =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("sim") === "fast";
+    const metresPerTick = fast ? 400 : 28; // ~100 km/h at one tick a second
+    let along = 0;
+    firstFixRef.current = false;
+    const id = window.setInterval(() => {
+      along = Math.min(path.totalDistance, along + metresPerTick);
+      const { p, idx } = pointAt(path, along);
+      const a = path.coords[idx];
+      const b = path.coords[Math.min(path.coords.length - 1, idx + 1)];
+      onFix({
+        lat: p[0],
+        lng: p[1],
+        heading: haversine(a, b) > 0.5 ? bearing(a, b) : null,
+        speed: 27.8,
+        accuracy: 8,
+        at: Date.now(),
+      });
+      if (along >= path.totalDistance) window.clearInterval(id);
+    }, 1000);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [previewOn, route ? 1 : 0]);
+
+  // Keep the screen on while driving.
+  useEffect(() => {
+    let lock: WakeLockSentinel | null = null;
+    const ask = async () => {
+      try {
+        lock = (await navigator.wakeLock?.request("screen")) ?? null;
+      } catch {
+        /* not allowed */
+      }
+    };
+    ask();
+    const onVis = () => document.visibilityState === "visible" && ask();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      lock?.release?.();
+    };
+  }, []);
+
+  // ── Derived guidance ──────────────────────────────────────
+  const along = snap?.along ?? 0;
+  const guide = useMemo(() => {
+    if (!route || !route.steps.length) return null;
+    const i = currentStepIndex(route, along);
+    const next = route.steps[i + 1] ?? route.steps[i];
+    const after = route.steps[i + 2];
+    const toNext = Math.max(0, (route.steps[i + 1]?.startAlong ?? route.totalDistance) - along);
+    const legIdx = Math.max(
+      0,
+      route.legEnds.findIndex((end) => along < end - ARRIVE_METRES),
+    );
+    const target = plan[routeBase + legIdx];
+    const targetName = next.type === "arrive" ? plan[routeBase + next.leg]?.name : undefined;
+    const remaining = Math.max(0, route.totalDistance - along);
+    const remainingSecs = secondsBetween(route, along, route.totalDistance);
+    const toTarget = Math.max(0, route.legEnds[legIdx] - along);
+    const toTargetSecs = secondsBetween(route, along, route.legEnds[legIdx]);
+    const thenStep = after && after.startAlong - (next.startAlong ?? 0) < 300 ? after : undefined;
+    return {
+      stepIdx: i,
+      next,
+      thenStep,
+      toNext,
+      text: instructionFor(next, targetName),
+      thenText: thenStep ? instructionFor(thenStep, plan[routeBase + thenStep.leg]?.name) : "",
+      target,
+      legIdx,
+      remaining,
+      remainingSecs,
+      toTarget,
+      toTargetSecs,
+    };
+  }, [route, along, plan, routeBase]);
+
+  // Voice prompts: once when a new turn comes up, once more close to it.
+  useEffect(() => {
+    if (!guide || !fix || arrived) return;
+    const key = `${guide.stepIdx}`;
+    if (!spokenRef.current.has(`far-${key}`) && guide.toNext > 250) {
+      spokenRef.current.add(`far-${key}`);
+      speak(
+        `In ${formatMetres(guide.toNext).replace(" m", " metres").replace(" km", " kilometres")}, ${guide.text}`,
+      );
+    } else if (!spokenRef.current.has(`near-${key}`) && guide.toNext <= 150) {
+      spokenRef.current.add(`near-${key}`);
+      spokenRef.current.add(`far-${key}`);
+      speak(guide.text);
+    }
+  }, [guide, fix, arrived, speak]);
+
+  // ── Map ───────────────────────────────────────────────────
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const mod = await import("leaflet");
+      const L = ((mod as { default?: typeof Leaflet }).default ?? mod) as typeof Leaflet;
+      await import("leaflet/dist/leaflet.css");
+      if (cancelled || !mapEl.current || mapRef.current) return;
+      Lref.current = L;
+      const map = L.map(mapEl.current, { zoomControl: false, attributionControl: true }).setView(
+        [plan[0]?.lat ?? 11, plan[0]?.lng ?? 78.6],
+        13,
+      );
+      mapRef.current = map;
+      let roadUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+      let satUrl =
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+      try {
+        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
+        roadUrl = getGoogleTileUrl("roadmap");
+        satUrl = getGoogleTileUrl("hybrid");
+      } catch {
+        /* keep OpenStreetMap */
+      }
+      layers.current.road = L.tileLayer(roadUrl, {
+        maxZoom: 20,
+        attribution: "Map data © Google / OpenStreetMap",
+      });
+      layers.current.sat = L.tileLayer(satUrl, { maxZoom: 20 });
+      layers.current.road.addTo(map);
+      map.on("dragstart", () => setFollowing(false));
+      setMapReady(true);
+    })();
+    return () => {
+      cancelled = true;
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map) return;
+    const { road, sat } = layers.current;
+    if (satellite) {
+      map.removeLayer(road);
+      sat.addTo(map);
+    } else {
+      map.removeLayer(sat);
+      road.addTo(map);
+    }
+  }, [satellite, mapReady]);
+
+  // Stops
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!mapReady || !L || !map) return;
+    layers.current.stops?.remove();
+    const group = L.layerGroup();
+    plan.forEach((s, i) => {
+      const isStart = i === 0;
+      const isEnd = i === plan.length - 1;
+      const done = i < routeBase + (guide?.legIdx ?? 0) && i !== 0;
+      const bg = isEnd ? "#dc2626" : isStart ? "#16a34a" : done ? "#94a3b8" : "#f59e0b";
+      const label = isEnd ? "🏁" : isStart ? "S" : String(i);
+      L.marker([s.lat, s.lng], {
+        icon: L.divIcon({
+          className: "",
+          html: `<div style="transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center">
+            <div style="background:${bg};color:#fff;font:800 12px system-ui;min-width:26px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${label}</div>
+            <div style="width:2px;height:8px;background:${bg}"></div></div>`,
+          iconSize: [0, 0],
+        }),
+        title: s.name,
+      })
+        .bindTooltip(s.name, { direction: "top", offset: [0, -34] })
+        .addTo(group);
+    });
+    group.addTo(map);
+    layers.current.stops = group;
+  }, [mapReady, plan, routeBase, guide?.legIdx]);
+
+  // Route line, split into the part already driven (grey) and the part ahead (blue).
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!mapReady || !L || !map || !route) return;
+    const idx = snap ? snap.idx : 0;
+    const p = snap ? snap.point : route.coords[0];
+    const done = [...route.coords.slice(0, idx + 1), p];
+    const ahead = [p, ...route.coords.slice(idx + 1)];
+    if (!layers.current.casing) {
+      layers.current.passed = L.polyline(done, { color: "#9ca3af", weight: 7, opacity: 0.9 }).addTo(
+        map,
+      );
+      layers.current.casing = L.polyline(ahead, {
+        color: "#1e40af",
+        weight: 11,
+        opacity: 0.9,
+      }).addTo(map);
+      layers.current.line = L.polyline(ahead, { color: "#3b82f6", weight: 7, opacity: 1 }).addTo(
+        map,
+      );
+    } else {
+      layers.current.passed.setLatLngs(done);
+      layers.current.casing.setLatLngs(ahead);
+      layers.current.line.setLatLngs(ahead);
+    }
+  }, [mapReady, route, snap]);
+
+  // Fit the whole trip when a new route arrives and we are not following a live position yet.
+  const fittedRef = useRef(false);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || !route || fittedRef.current) return;
+    fittedRef.current = true;
+    if (!fix) map.fitBounds(route.coords, { padding: [60, 60] });
+  }, [mapReady, route, fix]);
+
+  // The car marker
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!mapReady || !L || !map || !fix) return;
+    // Show the car on the road when it is close to the route, like Google Maps does.
+    const onRoad =
+      snap && snap.offRoute < 25 ? snap.point : ([fix.lat, fix.lng] as [number, number]);
+    const heading = fix.heading ?? 0;
+    const html = `<div style="transform:translate(-50%,-50%) rotate(${heading}deg);width:44px;height:44px;display:flex;align-items:center;justify-content:center">
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="rgba(59,130,246,.18)"/>
+      <path d="M22 6 L33 34 L22 28 L11 34 Z" fill="#2563eb" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>`;
+    if (!layers.current.me) {
+      layers.current.acc = L.circle(onRoad, {
+        radius: fix.accuracy,
+        color: "#3b82f6",
+        weight: 1,
+        fillOpacity: 0.08,
+      }).addTo(map);
+      layers.current.me = L.marker(onRoad, {
+        icon: L.divIcon({ className: "", html, iconSize: [0, 0] }),
+        zIndexOffset: 1000,
+      }).addTo(map);
+    } else {
+      layers.current.me.setLatLng(onRoad);
+      layers.current.me.setIcon(L.divIcon({ className: "", html, iconSize: [0, 0] }));
+      layers.current.acc.setLatLng(onRoad).setRadius(fix.accuracy);
+    }
+    if (following) {
+      const speedKmh = (fix.speed ?? 0) * 3.6;
+      const zoom = speedKmh > 70 ? 15 : speedKmh > 35 ? 16 : 17;
+      map.setView(onRoad, zoom, { animate: true });
+    }
+  }, [mapReady, fix, snap, following]);
+
+  const recenter = () => {
+    setFollowing(true);
+    if (fix && mapRef.current) mapRef.current.setView([fix.lat, fix.lng], 17, { animate: true });
+  };
+  const overview = () => {
+    setFollowing(false);
+    if (route && mapRef.current) mapRef.current.fitBounds(route.coords, { padding: [80, 80] });
+  };
+  const exitTrip = () => {
+    window.speechSynthesis?.cancel();
+    window.close();
+    // A tab that the script did not open cannot close itself; go back to the planner instead.
+    setTimeout(() => window.location.assign("/routes"), 150);
+  };
+  const goToStartFirst = () => {
+    setFarFromStart(null);
+    if (fix) buildRoute([fix.lat, fix.lng], 0);
+  };
+
+  const speedKmh = fix?.speed != null && fix.speed >= 0 ? Math.round(fix.speed * 3.6) : null;
+  const finalStop = plan[plan.length - 1];
+
+  return (
+    <div
+      className="fixed inset-0 bg-slate-900 text-slate-900 overflow-hidden select-none"
+      data-testid="live-drive"
+    >
+      <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Navigation map" />
+
+      {/* ── Turn banner ─────────────────────────────── */}
+      <div className="absolute top-0 inset-x-0 z-[500] p-3 pointer-events-none">
+        <div className="max-w-xl mx-auto pointer-events-auto">
+          {arrived ? (
+            <div className="rounded-2xl bg-emerald-700 text-white shadow-2xl p-4 flex items-center gap-3">
+              <CheckCircle2 className="w-10 h-10 shrink-0" />
+              <div>
+                <p className="text-xl font-extrabold leading-tight">You have arrived</p>
+                <p className="text-sm opacity-90">{finalStop.name}</p>
+              </div>
+            </div>
+          ) : guide ? (
+            <div
+              className="rounded-2xl bg-[#0f6b45] text-white shadow-2xl overflow-hidden"
+              role="status"
+              aria-live="polite"
+            >
+              <div className="p-4 flex items-center gap-4">
+                <ManeuverIcon step={guide.next} className="w-12 h-12 shrink-0" />
+                <div className="min-w-0">
+                  <p
+                    className="text-3xl font-extrabold leading-none tabular-nums"
+                    data-testid="turn-distance"
+                  >
+                    {formatMetres(guide.toNext)}
+                  </p>
+                  <p
+                    className="text-lg font-semibold leading-snug mt-1 line-clamp-2"
+                    data-testid="turn-text"
+                  >
+                    {guide.text}
+                  </p>
+                </div>
+              </div>
+              {guide.thenStep && (
+                <div className="bg-[#0b5234] px-4 py-1.5 text-sm font-semibold flex items-center gap-2">
+                  Then <ManeuverIcon step={guide.thenStep} className="w-4 h-4" />
+                  <span className="truncate opacity-90">{guide.thenText}</span>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-white shadow-xl p-4 flex items-center gap-3">
+              {routeError ? (
+                <p className="text-sm font-semibold text-rose-700">{routeError}</p>
+              ) : (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin text-sky-600" />
+                  <p className="text-sm font-semibold">Finding the best road route…</p>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* GPS state */}
+          {gps !== "ok" && !arrived && (
+            <div className="mt-2 rounded-xl bg-white/95 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
+              {gps === "preview" ? (
+                <>
+                  <PlayCircle className="w-4 h-4 text-violet-600" /> Preview drive. This is a
+                  simulation, not your real location.
+                </>
+              ) : gps === "denied" || gps === "unsupported" ? (
+                <>
+                  <MapPin className="w-4 h-4 text-rose-600" />
+                  {gps === "denied"
+                    ? "Location is blocked. Allow location for this site to track your drive."
+                    : "This browser can't share your location."}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGps("preview");
+                      setPreviewOn(true);
+                    }}
+                    className="ml-auto px-2 py-1 rounded-lg bg-violet-600 text-white"
+                  >
+                    Preview drive
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-sky-600" /> Waiting for GPS… keep
+                  this page open.
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGps("preview");
+                      setPreviewOn(true);
+                    }}
+                    className="ml-auto px-2 py-1 rounded-lg bg-slate-100 text-slate-700"
+                  >
+                    Preview drive
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+
+          {farFromStart != null && !arrived && (
+            <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
+              <span>
+                You're {formatMetres(farFromStart)} from the start ({plan[0].name}). Driving from
+                your location to {plan[1]?.name}.
+              </span>
+              <span className="ml-auto flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={goToStartFirst}
+                  className="px-2 py-1 rounded-lg bg-amber-500 text-white"
+                >
+                  Go to start first
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFarFromStart(null)}
+                  className="px-2 py-1 rounded-lg bg-white border"
+                >
+                  OK
+                </button>
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ── Bottom sheet ────────────────────────────── */}
+      <div className="absolute bottom-0 inset-x-0 z-[500] pointer-events-none">
+        <div className="flex items-end justify-between px-3 mb-3 pointer-events-none">
+          <div className="flex flex-col items-start gap-2">
+            {speedKmh != null && gps !== "preview" && (
+              <div className="pointer-events-auto w-16 h-16 rounded-full bg-white shadow-xl flex flex-col items-center justify-center border-4 border-slate-200">
+                <span className="text-xl font-black leading-none tabular-nums">{speedKmh}</span>
+                <span className="text-[9px] font-bold text-slate-500">km/h</span>
+              </div>
+            )}
+            {!following && fix && (
+              <button
+                type="button"
+                onClick={recenter}
+                className="pointer-events-auto px-4 h-12 rounded-full bg-white shadow-xl flex items-center gap-2 font-bold text-sm text-sky-700"
+              >
+                <LocateFixed className="w-5 h-5" /> Re-centre
+              </button>
+            )}
+          </div>
+          <div className="flex flex-col gap-2 pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => setVoiceOn((v) => !v)}
+              className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
+              aria-label={voiceOn ? "Mute voice guidance" : "Turn on voice guidance"}
+            >
+              {voiceOn ? (
+                <Volume2 className="w-5 h-5" />
+              ) : (
+                <VolumeX className="w-5 h-5 text-rose-600" />
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSatellite((v) => !v)}
+              className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
+              aria-label="Switch map view"
+            >
+              <Layers className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={overview}
+              className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
+              aria-label="Show the whole route"
+            >
+              <Navigation className="w-5 h-5 rotate-45" />
+            </button>
+          </div>
+        </div>
+        {notice && (
+          <div
+            role="status"
+            className="mx-auto mb-2 w-fit max-w-[90%] rounded-full bg-slate-900/90 text-white text-sm font-semibold px-4 py-2 shadow-xl"
+          >
+            {notice}
+          </div>
+        )}
+        <div className="pointer-events-auto max-w-xl mx-auto bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,.25)] px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-3" />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={exitTrip}
+              className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0"
+              aria-label="End trip"
+            >
+              <X className="w-6 h-6" />
+            </button>
+            <div className="flex-1 text-center min-w-0">
+              {guide && !arrived ? (
+                <>
+                  <p
+                    className="text-2xl font-extrabold text-emerald-700 tabular-nums"
+                    data-testid="eta"
+                  >
+                    {formatDuration(guide.remainingSecs)}
+                  </p>
+                  <p className="text-sm text-slate-600 font-semibold tabular-nums">
+                    {formatMetres(guide.remaining).replace("Now", "0 m")} · arrive{" "}
+                    {clockIn(guide.remainingSecs)}
+                  </p>
+                </>
+              ) : arrived ? (
+                <p className="text-lg font-extrabold text-emerald-700">Trip complete</p>
+              ) : (
+                <p className="text-sm text-slate-500 font-semibold">
+                  {routing ? "Calculating…" : "Getting ready"}
+                </p>
+              )}
+            </div>
+            <div className="w-12 h-12 shrink-0" />
+          </div>
+
+          {/* Stops */}
+          <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+            {plan.map((s, i) => {
+              const reached =
+                arrived ||
+                (i > 0 && i < routeBase + (guide?.legIdx ?? 0)) ||
+                (i === 0 && (routeBase > 0 || !!fix));
+              const isNext = !arrived && guide && i === routeBase + guide.legIdx;
+              return (
+                <div
+                  key={`${s.name}-${i}`}
+                  className={`shrink-0 rounded-xl border px-3 py-2 text-xs max-w-[11rem] ${
+                    isNext
+                      ? "border-sky-400 bg-sky-50"
+                      : reached
+                        ? "border-slate-200 bg-slate-50 text-slate-400"
+                        : "border-slate-200"
+                  }`}
+                >
+                  <p className="font-bold truncate flex items-center gap-1">
+                    {reached && <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />}
+                    {i === 0 ? "Start" : i === plan.length - 1 ? "End" : `Stop ${i}`}
+                  </p>
+                  <p className="truncate">{s.name}</p>
+                  {isNext && guide && (
+                    <p className="text-sky-700 font-semibold tabular-nums">
+                      {formatMetres(guide.toTarget).replace("Now", "here")} ·{" "}
+                      {formatDuration(guide.toTargetSecs)}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
