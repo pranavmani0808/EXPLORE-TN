@@ -510,7 +510,7 @@ export const OOTY_MUST_VISIT_PLACES: OotyMustVisitPlace[] = [
     bestTime: "09:00 AM – 12:00 PM (March to June for peak bloom)",
     rating: 4.7,
     reviewsCount: 29000,
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg/1280px-Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg",
     highlights: ["20,000+ Unique Rose Varieties", "Nila Maadam Viewpoint Observatory", "South Asia's Largest Specialized Rosary"],
     verified: true
   },
