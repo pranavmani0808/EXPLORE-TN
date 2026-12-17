@@ -557,6 +557,10 @@ export function LiveDriveNavigator({
   }, [mapReady, fix, snap, following]);
 
   const recenter = () => {
+    flyTokenRef.current++;
+    setFocusedPlaceId(null);
+    layers.current.focus?.remove();
+    layers.current.focus = undefined;
     setFollowing(true);
     if (fix && mapRef.current) mapRef.current.setView([fix.lat, fix.lng], 17, { animate: true });
   };
@@ -564,6 +568,67 @@ export function LiveDriveNavigator({
     setFollowing(false);
     if (route && mapRef.current) mapRef.current.fitBounds(route.coords, { padding: [80, 80] });
   };
+  // Tapping a "things to see" card: zoom out to show you and the place, then fly in and pin it.
+  const [focusedPlaceId, setFocusedPlaceId] = useState<string | null>(null);
+  const flyTokenRef = useRef(0);
+  const locatePlace = (p: {
+    id: string;
+    slug: string;
+    name: string;
+    canonicalName?: string;
+    latitude: number;
+    longitude: number;
+    primaryCategory: string;
+  }) => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!L || !map) return;
+    setFollowing(false);
+    setFocusedPlaceId(p.id);
+    const token = ++flyTokenRef.current;
+    const place: [number, number] = [p.latitude, p.longitude];
+    const from: [number, number] = fix ? [fix.lat, fix.lng] : [finalStop.lat, finalStop.lng];
+    // Keep the place clear of the turn banner at the top and the cards and trip panel at the bottom.
+    const pad = {
+      paddingTopLeft: [40, 190] as [number, number],
+      paddingBottomRight: [40, 430] as [number, number],
+    };
+
+    layers.current.focus?.remove();
+    const name = (p.canonicalName || p.name).replace(
+      /[<>&"]/g,
+      (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c] ?? c,
+    );
+    const marker = L.marker(place, {
+      zIndexOffset: 2000,
+      icon: L.divIcon({
+        className: "",
+        iconSize: [0, 0],
+        html: `<div style="position:relative;transform:translate(-50%,-100%)">
+          <span class="animate-ping" style="position:absolute;left:50%;bottom:-6px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:rgba(124,58,237,.35)"></span>
+          <svg width="34" height="44" viewBox="0 0 34 44" style="position:relative;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))"><path d="M17 1C8.2 1 1 8 1 16.7 1 28.5 17 43 17 43s16-14.5 16-26.3C33 8 25.8 1 17 1z" fill="#7c3aed" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16.5" r="6" fill="#fff"/></svg>
+        </div>`,
+      }),
+    })
+      .bindPopup(
+        `<div style="font:600 13px system-ui;min-width:150px">${name}
+          <div style="font:400 11px system-ui;color:#64748b;text-transform:capitalize;margin:2px 0 6px">${p.primaryCategory.replace(/-/g, " ")}</div>
+          <a href="/place/${encodeURIComponent(p.slug)}" target="_blank" rel="noreferrer" style="font:700 12px system-ui;color:#0369a1">Open place page ↗</a></div>`,
+        { offset: [0, -40], closeButton: true },
+      )
+      .addTo(map);
+    layers.current.focus = marker;
+
+    // Step 1: zoom out so both you and the place are on screen.
+    map.flyToBounds(L.latLngBounds([from, place]), { ...pad, maxZoom: 13, duration: 1 });
+    map.once("moveend", () => {
+      if (token !== flyTokenRef.current) return;
+      // Step 2: fly in to the place.
+      map.flyToBounds(L.latLngBounds([place, place]), { ...pad, maxZoom: 16, duration: 1.6 });
+      map.once("moveend", () => token === flyTokenRef.current && marker.openPopup());
+    });
+  };
+
   const exitTrip = () => {
     window.speechSynthesis?.cancel();
     window.close();
@@ -811,12 +876,16 @@ export function LiveDriveNavigator({
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
               {endAttractions.map((p) => (
-                <a
+                <button
+                  type="button"
                   key={p.id}
-                  href={`/place/${p.slug}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="shrink-0 w-36 rounded-xl border border-slate-200 overflow-hidden hover:border-sky-300 bg-white"
+                  onClick={() => locatePlace(p)}
+                  aria-label={`Show ${p.canonicalName || p.name} on the map`}
+                  className={`shrink-0 w-36 text-left rounded-xl border overflow-hidden bg-white transition ${
+                    focusedPlaceId === p.id
+                      ? "border-violet-500 ring-2 ring-violet-400"
+                      : "border-slate-200 hover:border-sky-300"
+                  }`}
                 >
                   <div className="h-16 bg-slate-100">
                     {p.image && (
@@ -838,7 +907,7 @@ export function LiveDriveNavigator({
                       {p.distanceKm} km
                     </p>
                   </div>
-                </a>
+                </button>
               ))}
             </div>
           </div>
