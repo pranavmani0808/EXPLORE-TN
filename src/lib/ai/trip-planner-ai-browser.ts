@@ -21,7 +21,8 @@ async function call<T>(body: unknown): Promise<T | null> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(30_000),
+      // Two Gemini calls can each take a while; the server gives up on one after 40 seconds.
+      signal: AbortSignal.timeout(60_000),
     });
     if (res.status === 503 && (await res.clone().json().catch(() => ({}))).error?.includes("configured"))
       disabled = true;

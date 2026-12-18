@@ -535,7 +535,12 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       return json({ data: await runPlannerAi(parsed.data) }, 200);
     } catch (err) {
       console.error("[planner-ai]", err instanceof Error ? err.message : err);
-      return json({ error: "AI planner is unavailable" }, err instanceof AiUnavailableError ? 503 : 500);
+      // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
+      const known = err instanceof AiUnavailableError;
+      return json(
+        { error: "AI planner is unavailable", reason: known ? err.reason : "error" },
+        known ? 503 : 500,
+      );
     }
   }
 
