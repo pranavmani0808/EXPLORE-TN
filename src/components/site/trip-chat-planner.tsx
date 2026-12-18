@@ -23,11 +23,14 @@ import {
   MAX_DAYS,
   SLOTS,
   categoryLabel,
+  categoryOf,
   foodAndMarkets,
   planDays,
   readPlanRequest,
   realHours,
+  tripStops,
 } from "@/lib/day-plan";
+import { planTripWithAi, understandTrip, type UnderstandResult } from "@/lib/ai/trip-planner-ai-browser";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { placesCatalogue } from "@/lib/supabase-places-service";
@@ -38,7 +41,17 @@ export type Plan = {
   days: DistrictSpot[][];
   restaurants: DistrictSpot[];
   markets: DistrictSpot[];
+  /** Set when the AI arranged the days: why each stop fits (by place id) and a theme per day. */
+  notes?: Record<string, string>;
+  titles?: string[];
 };
+type Wanted = {
+  destination?: Destination | undefined;
+  days?: number | undefined;
+  interests: string[];
+  wishes?: string | undefined;
+};
+type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
 
 const DAY_COLORS = ["#2563eb", "#15803d", "#7c3aed", "#c2410c", "#be185d", "#0f766e"];
@@ -63,11 +76,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const [ideas, setIdeas] = useState(FIRST_IDEAS);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [wanted, setWanted] = useState<{
-    destination?: Destination;
-    days?: number;
-    interests: string[];
-  }>({ interests: [] });
+  const [wanted, setWanted] = useState<Wanted>({ interests: [] });
   const [plan, setPlan] = useState<Plan | null>(null);
   const log = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLElement>(null);
@@ -76,7 +85,54 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy]);
 
-  const answer = async (text: string): Promise<{ say: string; ideas: string[]; plan?: Plan }> => {
+  /** Free-form requests go to the AI first; without it (no key, offline, error) the rule-based reader answers. */
+  const answer = async (text: string): Promise<Answer> => {
+    const ai = await understandTrip({
+      messages: [...messages.map(({ from, text }) => ({ from, text })), { from: "user", text }],
+      current: {
+        destination: wanted.destination?.name,
+        days: wanted.days,
+        interests: wanted.interests,
+        wishes: wanted.wishes,
+      },
+    });
+    return ai ? aiAnswer(text, ai) : ruleAnswer(text);
+  };
+
+  const aiAnswer = async (text: string, ai: UnderstandResult): Promise<Answer> => {
+    if (ai.action === "chat" && ai.reply) return { say: ai.reply, ideas };
+    let destination = wanted.destination;
+    if (ai.destination && ai.destination.toLowerCase() !== destination?.name.toLowerCase()) {
+      const read = readPlanRequest(ai.destination).destination;
+      const found = read ?? findDestination(ai.destination);
+      if (!read && !found.centre) {
+        setWanted({ ...wanted, days: ai.days ?? wanted.days, destination: undefined });
+        return {
+          say: `I do not know "${ai.destination}" yet. I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
+          ideas: FIRST_IDEAS,
+        };
+      }
+      destination = read ?? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") };
+    }
+    const next: Wanted = {
+      destination,
+      days: ai.days ?? wanted.days,
+      interests: ai.interests,
+      wishes: ai.wishes || undefined,
+    };
+    setWanted(next);
+    if (!next.destination)
+      return { say: ai.reply || "Where do you want to go?", ideas: FIRST_IDEAS };
+    if (!next.days)
+      return {
+        say: ai.reply || `${next.destination.name}, good choice. How many days do you have?`,
+        ideas: ["1 day", "2 days", "3 days", "5 days"],
+      };
+    if (ai.action !== "plan" && ai.reply) return { say: ai.reply, ideas };
+    return makePlan({ ...next, destination: next.destination, days: next.days }, text);
+  };
+
+  const ruleAnswer = async (text: string): Promise<Answer> => {
     const asked = readPlanRequest(text);
     if (asked.unknown && (!wanted.destination || asked.days)) {
       const guess = findDestination(asked.unknown);
@@ -110,8 +166,26 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         ideas: [`${Math.min(MAX_DAYS, next.days + 1)} days`, "Waterfalls", "Temples"],
       };
 
+    return makePlan({ ...next, destination: next.destination, days: next.days });
+  };
+
+  /** The plan for a known place and length: the AI picks and explains the stops when it can. */
+  const makePlan = async (
+    next: Wanted & { destination: Destination; days: number },
+    request?: string,
+  ): Promise<Answer> => {
     const catalogue = await queryClient.ensureQueryData(placesCatalogue);
-    const days = planDays(catalogue, next.destination, next.days, next.interests);
+    const made = request
+      ? await planTripWithAi({
+          request,
+          destination: next.destination.name,
+          days: next.days,
+          interests: next.interests,
+          wishes: next.wishes,
+          candidates: aiCandidates(tripStops(catalogue, next.destination), next.interests),
+        })
+      : null;
+    const days = made?.days ?? planDays(catalogue, next.destination, next.days, next.interests);
     const total = days.flat().length;
     if (!total)
       return {
@@ -135,7 +209,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         "We do not list enough places to fill every day, so some parts are free.",
     ];
     return {
-      say: say.filter(Boolean).join(" "),
+      say: made?.summary || say.filter(Boolean).join(" "),
       ideas: [
         ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
         ...groups
@@ -148,6 +222,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         destination: next.destination,
         days,
         ...foodAndMarkets(catalogue, next.destination),
+        ...(made && { notes: made.notes, titles: made.titles }),
       },
     };
   };
@@ -286,6 +361,20 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   );
 }
 
+/**
+ * What the AI may choose from: places matching the interests first, then the nearest others, with
+ * few eateries unless food was asked for. Kept short so the request stays small.
+ */
+function aiCandidates<T extends DistrictSpot & { distanceKm: number }>(pool: T[], interests: string[]) {
+  const wanted = pool.filter((p) => interests.includes(categoryOf(p))).slice(0, 25);
+  const eateryLimit = interests.includes("market") ? Infinity : 6;
+  let eateries = 0;
+  const rest = pool.filter(
+    (p) => !wanted.includes(p) && (categoryOf(p) !== "market" || eateries++ < eateryLimit),
+  );
+  return [...wanted, ...rest].slice(0, 50);
+}
+
 type Road = { line: [number, number][]; km: number; minutes: number } | null;
 
 /** The road through a day's stops, or null when there is none or the routing service fails. */
@@ -328,7 +417,7 @@ function TripResult({ plan }: { plan: Plan }) {
     ? `${format(firstDay, "d MMM yyyy")} to ${format(addDays(firstDay, days.length - 1), "d MMM yyyy")}, `
     : "";
   const length = `${days.length} ${days.length === 1 ? "day" : "days"}`;
-  const itinerary = { days, roads: roads.data, firstDay };
+  const itinerary = { days, roads: roads.data, firstDay, notes: plan.notes, titles: plan.titles };
 
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:h-[calc(100svh-8rem)]">
@@ -563,8 +652,12 @@ function Itinerary({
   firstDay,
   only = null,
   photos = false,
+  notes,
+  titles,
 }: {
   days: DistrictSpot[][];
+  notes?: Record<string, string>;
+  titles?: string[];
   roads?: Road[];
   firstDay: Date | null;
   only?: number | null;
@@ -588,6 +681,9 @@ function Itinerary({
                 </span>
               )}
             </h3>
+            {titles?.[d] && (
+              <p className="break-after-avoid text-sm font-semibold text-slate-800">{titles[d]}</p>
+            )}
             {road && (
               <p className="break-after-avoid text-sm text-slate-600">
                 About {road.km} km and {formatDuration(road.minutes)} of driving between stops
@@ -622,6 +718,9 @@ function Itinerary({
                       )}
                       <div className="min-w-0">
                         <h4 className="font-bold text-slate-900">{p.name}</h4>
+                        {notes?.[p.id] && (
+                          <p className="mt-1 text-sm font-medium text-sky-800">{notes[p.id]}</p>
+                        )}
                         <p className="mt-1 text-sm text-slate-700">{p.description}</p>
                         {hours && (
                           <p className="mt-1 text-sm text-slate-700">

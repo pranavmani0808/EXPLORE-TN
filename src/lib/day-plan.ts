@@ -86,8 +86,8 @@ const DEFAULT_HOURS = ["6:00 AM – 6:00 PM", "Open Daily: 6:00 AM – 6:00 PM"]
 export const realHours = (p: PlanPlace) =>
   p.timings && !DEFAULT_HOURS.includes(p.timings) ? p.timings : undefined;
 
-/** Some eateries are filed under other categories. */
-const categoryOf = (p: PlanPlace) =>
+/** Category key of a place; some eateries are filed under other categories. */
+export const categoryOf = (p: PlanPlace) =>
   /\b(restaurants?|cafe|hotel)\b/i.test(p.name) ? "market" : (p.dbCategory ?? "other");
 
 /** Places to eat and to shop within 12 km, nearest first: further off can be a different town up a ghat road. */
@@ -107,16 +107,8 @@ function closesEarly(p: PlanPlace) {
   return (Number(last[1]) % 12) + (last[2].toUpperCase() === "P" ? 12 : 0) < 17;
 }
 
-/**
- * Up to three stops a day: places matching the interests first, then a mix of categories close to
- * the destination. Neighbouring stops share a day.
- */
-export function planDays<T extends PlanPlace>(
-  catalogue: T[],
-  destination: Destination,
-  days: number,
-  interests: string[],
-): (T & { distanceKm: number })[][] {
+/** Places that can be a stop on a trip to the destination, nearest first. */
+export function tripStops<T extends PlanPlace>(catalogue: T[], destination: Destination) {
   const found = placesForDestination(catalogue, [destination.name], destination.centre);
   // The catalogue lists some places twice under different names; keep the row with checked hours.
   const bySpot = new Map<string, (typeof found)[number]>();
@@ -127,8 +119,20 @@ export function planDays<T extends PlanPlace>(
     const other = bySpot.get(spot);
     if (!other || (!realHours(other) && realHours(p))) bySpot.set(spot, p);
   }
+  return [...bySpot.values()];
+}
 
-  const pool = [...bySpot.values()];
+/**
+ * Up to three stops a day: places matching the interests first, then a mix of categories close to
+ * the destination. Neighbouring stops share a day.
+ */
+export function planDays<T extends PlanPlace>(
+  catalogue: T[],
+  destination: Destination,
+  days: number,
+  interests: string[],
+): (T & { distanceKm: number })[][] {
+  const pool = tripStops(catalogue, destination);
   const used: Record<string, number> = {};
   const picked: typeof pool = [];
   const score = (p: (typeof pool)[number]) => {
