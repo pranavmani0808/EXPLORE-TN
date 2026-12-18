@@ -37,6 +37,13 @@ import { getSavedEventIds } from "@/lib/events-state-manager";
 import { getEventsList } from "@/lib/data/events-data";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { toast } from "sonner";
+import {
+  driveHref,
+  getSavedDrives,
+  removeSavedDrive,
+  SAVED_DRIVES_EVENT,
+  type SavedDrive,
+} from "@/lib/saved-drives";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({
@@ -70,6 +77,13 @@ function SavedPlacesPage() {
   const [savedPlaces, setSavedPlaces] = useState<SavedPlaceItem[]>([]);
   const [savedRoutes, setSavedRoutes] = useState<SavedRouteItem[]>([]);
   const [savedEventIds, setSavedEventIds] = useState<string[]>([]);
+  const [savedDrives, setSavedDrives] = useState<SavedDrive[]>([]);
+  useEffect(() => {
+    const load = () => setSavedDrives(getSavedDrives());
+    load();
+    window.addEventListener(SAVED_DRIVES_EVENT, load);
+    return () => window.removeEventListener(SAVED_DRIVES_EVENT, load);
+  }, []);
   const [activeTab, setActiveTab] = useState<"places" | "routes" | "events">("places");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -256,7 +270,7 @@ function SavedPlacesPage() {
                     : "bg-slate-200 text-slate-700"
                 }`}
               >
-                {savedRoutes.length}
+                {savedRoutes.length + savedDrives.length}
               </span>
             </button>
 
@@ -501,7 +515,50 @@ function SavedPlacesPage() {
         {/* TAB 2: SAVED ROUTES & TRIPS */}
         {activeTab === "routes" && (
           <div className="space-y-6">
-            {savedRoutes.length === 0 ? (
+            {savedDrives.length > 0 && (
+              <div className="space-y-3" data-testid="saved-drives">
+                <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <Navigation className="size-4 text-emerald-600" /> Saved drives
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {savedDrives.map((d) => (
+                    <div
+                      key={d.id}
+                      className="p-4 rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821] shadow-sm flex items-center gap-3"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-black text-slate-900 dark:text-white truncate">
+                          {d.title}
+                        </p>
+                        <p className="text-[11px] text-slate-500 truncate">
+                          {d.stops.map((s) => s.name).join(" → ")}
+                        </p>
+                      </div>
+                      <a
+                        href={driveHref(d)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="shrink-0 px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                      >
+                        Start drive
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          removeSavedDrive(d.id);
+                          toast.success(`Removed "${d.title}" from saved drives`);
+                        }}
+                        className="shrink-0 p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                        aria-label={`Delete saved drive ${d.title}`}
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            {savedRoutes.length === 0 && savedDrives.length > 0 ? null : savedRoutes.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821] p-12 text-center shadow-sm space-y-4">
                 <div className="inline-flex size-16 place-items-center rounded-3xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
                   <RouteIcon className="size-8" />
