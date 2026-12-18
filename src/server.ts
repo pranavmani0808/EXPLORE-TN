@@ -1,3 +1,4 @@
+import { clerkClient } from "@clerk/tanstack-react-start/server";
 import { getPlaceTravelIntelligence } from "./lib/data/travel-intelligence";
 import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality";
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
@@ -411,10 +412,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   }
 
   if (path === "/api/v1/places" && method === "POST") {
-    // Writes require a signed-in explorer: the service key bypasses RLS, so
-    // this endpoint must never be anonymous.
-    const placeSession = await verifySession(request);
-    if (!placeSession) return unauthorized();
+    // Creating a place publishes it as verified, so only staff may call this.
+    // Explorers suggest places through place_suggestions instead.
+    const placeGuard = await requireAdmin(request);
+    if (!placeGuard.ok) return placeGuard.response;
 
     // Rate limit write endpoint: 20 creations per hour per IP
     const clientIp = getClientIp(request);
@@ -442,9 +443,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         { status: 201, headers: { "Content-Type": "application/json" } }
       );
     } catch (err: any) {
+      console.error("[places:create]", err instanceof Error ? err.message : err);
       return new Response(
-        JSON.stringify({ error: { message: err?.message || "Failed to create place" } }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
+        JSON.stringify({ error: { message: "Failed to create place" } }),
+        { status: 500, headers: { "Content-Type": "application/json" } }
       );
     }
   }
@@ -691,10 +693,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
     } catch (err: any) {
+      console.error("[planner-chat]", err instanceof Error ? err.message : err);
       return new Response(
         JSON.stringify({
           error: {
-            message: err?.message || "Internal Planner Server Error",
+            message: "The trip planner hit an error. Please try again.",
             traceId: `tr-err-${Date.now()}`
           }
         }),
@@ -704,21 +707,30 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   }
 
   
-    // 1e. User Delete Endpoint (soft delete)
+    // 1e. Account deletion: a signed-in user deletes their own account.
+    // The identity comes from the verified Clerk session, never the request.
     if (path === "/api/v1/user/delete" && method === "DELETE") {
-      const guard = await requireAdmin(request)
-      if (!guard.ok) return guard.response
+      const session = await verifySession(request)
+      if (!session) return unauthorized()
 
-      const userId = guard.session.userId
+      const userId = session.userId
       const supabase = getSupabaseAdminClient()
       const { error } = await supabase.from("users").update({ status: "deleted" }).eq("id", userId)
-      if (error) return new Response(JSON.stringify({ error: error.message }), { status: 500 })
-
-      // Also delete related profile and stats rows
+      if (error) {
+        console.error("[user:delete]", error.message)
+        return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
+      }
       await supabase.from("user_profiles").delete().eq("user_id", userId)
       await supabase.from("user_stats").delete().eq("user_id", userId)
 
-      return new Response(JSON.stringify({ status: "deleted" }), { status: 200 })
+      try {
+        await clerkClient().users.deleteUser(userId)
+      } catch (err) {
+        console.error("[user:delete] Clerk", err instanceof Error ? err.message : err)
+        return new Response(JSON.stringify({ error: "Could not delete sign-in" }), { status: 500, headers: { "Content-Type": "application/json" } })
+      }
+
+      return new Response(JSON.stringify({ status: "deleted" }), { status: 200, headers: { "Content-Type": "application/json" } })
     }
 
     return null;

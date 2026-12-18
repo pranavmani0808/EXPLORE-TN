@@ -39,7 +39,9 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skiper96, TabItemOrSeparator } from "@/components/ui/skiper96";
-import { getCurrentAuthUser, UserProfile, updateProfileUser, clearAuthSession } from "@/lib/auth-rbac";
+import { getCurrentAuthUser, UserProfile, updateProfileUser } from "@/lib/auth-rbac";
+import { useAuthGuard } from "@/lib/auth-guard-context";
+import { getClerkSessionToken } from "@/lib/supabase-client";
 import { syncUserWithServer } from "@/lib/user-sync";
 import { getStoredPreferences, saveStoredPreferences } from "@/components/site/explorer-onboarding-modal";
 import { useClerk, useUser } from "@clerk/tanstack-react-start";
@@ -74,6 +76,28 @@ export interface ExplorerSettingsModalProps {
 }
 
 export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" }: ExplorerSettingsModalProps) {
+  const { logout } = useAuthGuard();
+  const [deletingAccount, setDeletingAccount] = useState(false);
+
+  const handleDeleteAccount = async () => {
+    if (!window.confirm("Delete your ExploreTN account permanently? This cannot be undone.")) return;
+    setDeletingAccount(true);
+    try {
+      const token = await getClerkSessionToken();
+      const res = await fetch("/api/v1/user/delete", {
+        method: "DELETE",
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        credentials: "include",
+      });
+      if (!res.ok) throw new Error("delete failed");
+      await logout();
+      onClose();
+      window.location.href = "/";
+    } catch {
+      toast.error("Could not delete your account. Please try again or contact support.");
+      setDeletingAccount(false);
+    }
+  };
   const [activeTab, setActiveTab] = useState(defaultTab);
   const { user: clerkUser } = useUser();
   const clerk = useClerk();
@@ -511,8 +535,10 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 </div>
               </div>
               <button
-                onClick={() => {
-                  clearAuthSession();
+                onClick={async () => {
+                  // Sign out of Clerk too; clearing only the local profile left the
+                  // Clerk session alive, so the next page load signed the user back in.
+                  await logout();
                   onClose();
                   window.location.href = "/";
                 }}
@@ -1466,6 +1492,21 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         )}
                       </div>
                     ))}
+                  </div>
+
+                  <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
+                    <h3 className="text-sm font-bold text-rose-700">Delete account</h3>
+                    <p className="text-slate-600 text-xs mt-1">
+                      Permanently deletes your ExploreTN sign-in and profile. This cannot be undone.
+                    </p>
+                    <button
+                      type="button"
+                      disabled={deletingAccount}
+                      onClick={handleDeleteAccount}
+                      className="mt-3 text-white font-bold px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-xs transition cursor-pointer"
+                    >
+                      {deletingAccount ? "Deleting…" : "Delete my account"}
+                    </button>
                   </div>
                 </div>
               )}
