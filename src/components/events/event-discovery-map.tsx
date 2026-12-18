@@ -3,6 +3,7 @@ import { ExploreTNEvent } from "@/lib/types/events";
 import { getGoogleTileUrl } from "@/lib/google-maps-loader";
 import { Link } from "@tanstack/react-router";
 import { MapPin, CalendarDays, ExternalLink, ArrowRight } from "lucide-react";
+import { escapeHtml } from "@/lib/html-escape";
 
 interface EventDiscoveryMapProps {
   events: ExploreTNEvent[];
@@ -109,7 +110,7 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
             cursor: pointer;
             transition: all 0.2s ease;
           ">
-            <span>${event.categoryIcon}</span>
+            <span>${escapeHtml(event.categoryIcon)}</span>
           </div>
         `,
         iconSize: [isSelected ? 44 : 36, isSelected ? 44 : 36],
@@ -132,15 +133,15 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
             ${event.categoryLabel}
           </div>
           <div style="font-weight: 800; font-size: 13px; line-height: 1.3; margin-bottom: 6px; color: #ffffff;">
-            ${event.title}
+            ${escapeHtml(event.title)}
           </div>
           <div style="font-size: 11px; color: #a1a1aa; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;">
-            📍 ${event.locationName}, ${event.district}
+            📍 ${escapeHtml(event.locationName)}, ${escapeHtml(event.district)}
           </div>
           <div style="font-size: 11px; color: #d4d4d8; font-weight: 600; margin-bottom: 8px;">
-            📅 ${event.startDate} • ${event.priceDisplay}
+            📅 ${escapeHtml(event.startDate)} • ${escapeHtml(event.priceDisplay)}
           </div>
-          <a href="/events/${event.slug}" style="
+          <a href="/events/${escapeHtml(event.slug)}" style="
             display: block;
             text-align: center;
             background: #10b981;

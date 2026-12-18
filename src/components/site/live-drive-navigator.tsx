@@ -685,8 +685,13 @@ export function LiveDriveNavigator({
       box.append(img);
     }
     const title = document.createElement("div");
-    title.innerHTML = `${name}
-      <div style="font:400 11px system-ui;color:#64748b;${p.detail ? "" : "text-transform:capitalize;"}margin:2px 0 8px">${p.detail ? p.detail.replace(/[<>&]/g, "") : p.primaryCategory.replace(/-/g, " ")}</div>`;
+    // Built with textContent: place names and details come from data we don't
+    // control, so they must never be parsed as HTML.
+    title.textContent = name;
+    const sub = document.createElement("div");
+    sub.style.cssText = `font:400 11px system-ui;color:#64748b;${p.detail ? "" : "text-transform:capitalize;"}margin:2px 0 8px`;
+    sub.textContent = p.detail ? p.detail : p.primaryCategory.replace(/-/g, " ");
+    title.append(sub);
     box.append(title);
     const row = document.createElement("div");
     row.style.cssText = "display:flex;align-items:center;gap:10px";

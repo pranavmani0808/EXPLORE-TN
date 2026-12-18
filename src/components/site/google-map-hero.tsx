@@ -3,6 +3,7 @@ import { places, Place } from "@/data/places";
 import { MapPin, Star, ShieldCheck, ExternalLink } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { getGoogleTileUrl } from "@/lib/google-maps-loader";
+import { escapeHtml } from "@/lib/html-escape";
 
 export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
   const [selectedPlace, setSelectedPlace] = useState<Place | null>(places[0]);
@@ -80,7 +81,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
       const customIcon = L.divIcon({
         className: `custom-hero-pin-${place.slug}`,
         html: `
-          <div role="button" tabindex="0" aria-label="${place.name} map pin" title="${place.name}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
+          <div role="button" tabindex="0" aria-label="${escapeHtml(place.name)} map pin" title="${escapeHtml(place.name)}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
             ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(16,185,129,0.35); animation: ping 1.5s infinite;"></span>' : ''}
             <div style="
               background: ${isSelected ? '#10b981' : '#0f172a'};
@@ -96,7 +97,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
               transition: all 0.2s ease;
             ">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: ${isSelected ? '#000000' : '#38bdf8'};"></span>
-              <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">${place.name}</span>
+              <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">${escapeHtml(place.name)}</span>
             </div>
           </div>
         `,

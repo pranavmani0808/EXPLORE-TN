@@ -41,6 +41,7 @@ import {
   SAVED_DRIVES_EVENT,
   type SavedDrive,
 } from "@/lib/saved-drives";
+import { escapeHtml } from "@/lib/html-escape";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
 // live turn-by-turn navigation on /drive.
@@ -283,7 +284,7 @@ function MapPage() {
       L.divIcon({
         className: "",
         iconSize: [0, 0],
-        html: `<div style="transform:translate(-50%,-50%);background:${bg};color:#fff;font:800 11px system-ui;min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${label}</div>`,
+        html: `<div style="transform:translate(-50%,-50%);background:${bg};color:#fff;font:800 11px system-ui;min-width:24px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)">${escapeHtml(label)}</div>`,
       });
     if (me) {
       L.circleMarker([me.lat, me.lng], {
