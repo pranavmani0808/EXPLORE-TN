@@ -4,8 +4,10 @@
  */
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
-// Used once when the configured model is gone (404), so a retired model name does not break the planner.
-const BACKUP_MODEL = "gemini-flash-latest";
+// Tried in order when the model before is busy (429/503), slow, gone (404) or failing (5xx).
+// Gemini 3.8 Flash often answers 503 "high demand"; lighter models are usually free.
+const FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-flash-latest"];
+const PER_MODEL_TIMEOUT_MS = 15_000;
 
 export class AiUnavailableError extends Error {
   /** A short code that is safe to show in the API response, e.g. "timeout" or "gemini_403". */
@@ -52,27 +54,44 @@ export async function generateJson<T>(opts: {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": key },
           body: request(model, lowThinking),
-          signal: AbortSignal.timeout(opts.timeoutMs ?? 40_000),
+          signal: AbortSignal.timeout(opts.timeoutMs ?? PER_MODEL_TIMEOUT_MS),
         },
       );
     } catch (err) {
       const timedOut = err instanceof Error && /timeout|abort/i.test(`${err.name} ${err.message}`);
       throw new AiUnavailableError(
-        timedOut ? `Gemini did not answer within ${(opts.timeoutMs ?? 40_000) / 1000}s` : `Could not reach Gemini: ${err}`,
+        timedOut ? `Gemini did not answer within ${(opts.timeoutMs ?? PER_MODEL_TIMEOUT_MS) / 1000}s` : `Could not reach Gemini: ${err}`,
         timedOut ? "timeout" : "network",
       );
     }
   };
 
-  let model = configured;
-  let res = await call(model);
-  if (res.status === 404 && model !== BACKUP_MODEL) res = await call((model = BACKUP_MODEL));
-  // A model that does not know thinking levels answers 400; ask again without it.
-  if (res.status === 400) res = await call(model, false);
-  if (!res.ok) {
+  const models = [configured, ...FALLBACK_MODELS.filter((m) => m !== configured)];
+  let res: Response | undefined;
+  let last: AiUnavailableError | undefined;
+  // Stop trying more models after 45 s, so the browser (60 s) still gets an answer to fall back on.
+  const deadline = Date.now() + 45_000;
+  for (const model of models) {
+    if (Date.now() > deadline) break;
+    try {
+      res = await call(model);
+      // A model that does not know thinking levels answers 400; ask again without it.
+      if (res.status === 400) res = await call(model, false);
+    } catch (err) {
+      // Timeout or network trouble: try the next model.
+      last = err instanceof AiUnavailableError ? err : new AiUnavailableError(String(err));
+      res = undefined;
+      continue;
+    }
+    if (res.ok) break;
     const detail = (await res.text().catch(() => "")).slice(0, 300);
-    throw new AiUnavailableError(`Gemini answered ${res.status}: ${detail}`, `gemini_${res.status}`);
+    last = new AiUnavailableError(`Gemini ${model} answered ${res.status}: ${detail}`, `gemini_${res.status}`);
+    console.warn("[gemini]", last.message);
+    // A bad key or a blocked request fails on every model the same way.
+    if (res.status === 400 || res.status === 401 || res.status === 403) throw last;
+    res = undefined;
   }
+  if (!res) throw last ?? new AiUnavailableError("No Gemini model answered");
   const data = (await res.json()) as {
     candidates?: { content?: { parts?: { text?: string }[] } }[];
   };
