@@ -59,6 +59,7 @@ import { getUserHomeLocation } from "@/lib/user-location-manager";
 import { getPlace } from "@/data/places";
 import { toast } from "sonner";
 import { openLiveDrive } from "@/lib/live-navigation";
+import { escapeHtml } from "@/lib/html-escape";
 
 export type ExtendedTravelMode = "driving" | "flight" | "train" | "bus" | "motorcycle" | "walking" | "cycling";
 
@@ -839,7 +840,7 @@ export function FullscreenRouteMap({
                 gap: 4px;
               ">
                 <span style="width: 7px; height: 7px; border-radius: 50%; background: ${isSelected ? '#000000' : '#10b981'};"></span>
-                ${numberLabel} · ${place.canonicalName || place.name}
+                ${escapeHtml(numberLabel)} · ${escapeHtml(place.canonicalName || place.name)}
               </div>
             </div>
           `,
@@ -851,9 +852,9 @@ export function FullscreenRouteMap({
 
         marker.bindPopup(`
           <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
-            <strong style="font-size: 14px; display: block; color: #34d399;">${place.canonicalName || place.name}</strong>
-            <span style="font-size: 11px; color: #a1a1aa;">${place.district} District</span>
-            <p style="font-size: 12px; margin: 4px 0; color: #e4e4e7;">${place.tagline || place.description}</p>
+            <strong style="font-size: 14px; display: block; color: #34d399;">${escapeHtml(place.canonicalName || place.name)}</strong>
+            <span style="font-size: 11px; color: #a1a1aa;">${escapeHtml(place.district)} District</span>
+            <p style="font-size: 12px; margin: 4px 0; color: #e4e4e7;">${escapeHtml(place.tagline || place.description)}</p>
           </div>
         `, { className: "custom-mapcn-popup-window" });
 
@@ -958,7 +959,7 @@ export function FullscreenRouteMap({
                   gap: 4px;
                 ">
                   <span>✈️</span>
-                  <span>${destAirport.code} Airport ➔ Road to ${selectedDestination.canonicalName || selectedDestination.name}</span>
+                  <span>${escapeHtml(destAirport.code)} Airport ➔ Road to ${escapeHtml(selectedDestination.canonicalName || selectedDestination.name)}</span>
                 </div>
               </div>
             `,
@@ -968,9 +969,9 @@ export function FullscreenRouteMap({
           const airportMarker = L.marker(to, { icon: airportIcon }).addTo(map);
           airportMarker.bindPopup(`
             <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
-              <strong style="font-size: 13px; display: block; color: #38bdf8;">${destAirport.name} (${destAirport.code})</strong>
+              <strong style="font-size: 13px; display: block; color: #38bdf8;">${escapeHtml(destAirport.name)} (${escapeHtml(destAirport.code)})</strong>
               <p style="font-size: 11px; margin: 4px 0; color: #94a3b8;">Flight Arrival Hub</p>
-              <p style="font-size: 11px; color: #34d399; font-weight: bold;">🚗 Continues via Highway to ${selectedDestination.canonicalName || selectedDestination.name}</p>
+              <p style="font-size: 11px; color: #34d399; font-weight: bold;">🚗 Continues via Highway to ${escapeHtml(selectedDestination.canonicalName || selectedDestination.name)}</p>
             </div>
           `, { className: "custom-mapcn-popup-window" });
           markersRef.current.push(airportMarker);
@@ -1048,8 +1049,8 @@ export function FullscreenRouteMap({
               const stMarker = L.marker(coord, { icon: stationIcon }).addTo(map);
               stMarker.bindPopup(`
                 <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
-                  <strong style="font-size: 13px; display: block; color: #f59e0b;">${stationName}</strong>
-                  <p style="font-size: 11px; margin: 4px 0; color: #94a3b8;">${divisionName} · Southern Railway</p>
+                  <strong style="font-size: 13px; display: block; color: #f59e0b;">${escapeHtml(stationName)}</strong>
+                  <p style="font-size: 11px; margin: 4px 0; color: #94a3b8;">${escapeHtml(divisionName)} · Southern Railway</p>
                   <p style="font-size: 11px; color: #38bdf8;">Mainline Rail Track Node</p>
                 </div>
               `, { className: "custom-mapcn-popup-window" });
@@ -1136,16 +1137,16 @@ export function FullscreenRouteMap({
           poiMarker.bindPopup(`
             <div style="font-family: system-ui, sans-serif; width: 230px; color: #fff; padding: 2px;">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <strong style="font-size: 13px; color: #fde047;">${poi.canonicalName || poi.name}</strong>
+                <strong style="font-size: 13px; color: #fde047;">${escapeHtml(poi.canonicalName || poi.name)}</strong>
                 <span style="font-size: 9px; font-weight: 800; background: rgba(234,179,8,0.2); color: #fde047; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(234,179,8,0.4);">
-                  +${poi.detourKm} km Detour
+                  +${escapeHtml(poi.detourKm)} km Detour
                 </span>
               </div>
-              <span style="font-size: 10px; color: #94a3b8; display: block;">${poi.district} District · Near ${poi.highwayNear}</span>
-              <p style="font-size: 11px; margin: 4px 0 8px 0; color: #e2e8f0; line-height: 1.35;">${poi.tagline || poi.description}</p>
+              <span style="font-size: 10px; color: #94a3b8; display: block;">${escapeHtml(poi.district)} District · Near ${escapeHtml(poi.highwayNear)}</span>
+              <p style="font-size: 11px; margin: 4px 0 8px 0; color: #e2e8f0; line-height: 1.35;">${escapeHtml(poi.tagline || poi.description)}</p>
               
               <button
-                onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: '${poi.id}' }))"
+                onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: ${escapeHtml(JSON.stringify(poi.id))} }))"
                 style="width: 100%; padding: 6px 10px; border-radius: 8px; background: ${isAlreadyWaypoint ? 'rgba(16,185,129,0.3)' : 'rgba(16,185,129,0.9)'}; border: 1px solid #34d399; color: ${isAlreadyWaypoint ? '#34d399' : '#000'}; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
               >
                 ${isAlreadyWaypoint ? '✓ Added to Route Stops' : '+ Add to Trip Itinerary'}
@@ -1223,7 +1224,7 @@ export function FullscreenRouteMap({
         place.primaryCategory === "food" ? "🍲" : "📍";
 
       marker.bindTooltip(
-        `<div style="font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff;background:#121821cc;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.5);">${categoryEmoji} ${place.canonicalName || place.name}</div>`,
+        `<div style="font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff;background:#121821cc;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.5);">${categoryEmoji} ${escapeHtml(place.canonicalName || place.name)}</div>`,
         {
           permanent: false,
           direction: "top",
@@ -1237,19 +1238,19 @@ export function FullscreenRouteMap({
 
       marker.bindPopup(`
         <div style="font-family: system-ui, -apple-system, sans-serif; width: 250px; color: #ffffff; padding: 4px;">
-          <strong style="font-size: 15px; color: #34d399; display: block; margin-bottom: 2px;">${place.canonicalName || place.name}</strong>
-          <span style="font-size: 11px; color: #a1a1aa;">${place.primaryCategory?.toUpperCase()} · ${place.district} District</span>
-          <p style="font-size: 12px; margin: 6px 0; color: #d4d4d8; line-height: 1.4;">${place.tagline || place.description}</p>
+          <strong style="font-size: 15px; color: #34d399; display: block; margin-bottom: 2px;">${escapeHtml(place.canonicalName || place.name)}</strong>
+          <span style="font-size: 11px; color: #a1a1aa;">${escapeHtml(place.primaryCategory?.toUpperCase())} · ${escapeHtml(place.district)} District</span>
+          <p style="font-size: 12px; margin: 6px 0; color: #d4d4d8; line-height: 1.4;">${escapeHtml(place.tagline || place.description)}</p>
           
           <div style="display: flex; gap: 6px; margin-top: 10px;">
             <button
-              onclick="window.dispatchEvent(new CustomEvent('directions-place-event', { detail: '${place.id}' }))"
+              onclick="window.dispatchEvent(new CustomEvent('directions-place-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
               style="flex: 1; padding: 6px; border-radius: 8px; background: rgba(59,130,246,0.25); border: 1px solid rgba(59,130,246,0.5); color: #60a5fa; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
             >
               🧭 Directions
             </button>
             <button
-              onclick="window.dispatchEvent(new CustomEvent('save-place-event', { detail: '${place.id}' }))"
+              onclick="window.dispatchEvent(new CustomEvent('save-place-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
               style="flex: 1; padding: 6px; border-radius: 8px; background: ${isSaved ? 'rgba(16,185,129,0.3)' : 'rgba(255,255,255,0.1)'}; border: 1px solid ${isSaved ? 'rgba(16,185,129,0.6)' : 'rgba(255,255,255,0.2)'}; color: ${isSaved ? '#34d399' : '#e4e4e7'}; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
             >
               ${isSaved ? '★ Saved' : '🔖 Save'}
@@ -1259,20 +1260,20 @@ export function FullscreenRouteMap({
           <div style="display: flex; gap: 6px; margin-top: 6px;">
             ${selectedOrigin && selectedDestination ? `
               <button
-                onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: '${place.id}' }))"
+                onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
                 style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.5); color: #fde047; font-size: 10px; font-weight: 700; cursor: pointer;"
               >
                 + Stop
               </button>
             ` : ''}
             <button
-              onclick="window.dispatchEvent(new CustomEvent('set-origin-event', { detail: '${place.id}' }))"
+              onclick="window.dispatchEvent(new CustomEvent('set-origin-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
               style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; font-size: 10px; font-weight: 600; cursor: pointer;"
             >
               + Origin
             </button>
             <button
-              onclick="window.dispatchEvent(new CustomEvent('set-dest-event', { detail: '${place.id}' }))"
+              onclick="window.dispatchEvent(new CustomEvent('set-dest-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
               style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd; font-size: 10px; font-weight: 600; cursor: pointer;"
             >
               + Dest

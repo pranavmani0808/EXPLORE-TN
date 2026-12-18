@@ -5,6 +5,7 @@ import { getGoogleTileUrl, loadGoogleMapsScript } from "@/lib/google-maps-loader
 import { getStoredUserLocation } from "@/lib/user-location-manager";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Star, Clock, X, Layers } from "lucide-react";
+import { escapeHtml } from "@/lib/html-escape";
 
 interface DistrictExplorerMapProps {
   spots: DistrictSpot[];
@@ -234,7 +235,7 @@ export function DistrictExplorerMap({
       });
 
       const userMarker = LModule.marker([userLoc.coords.lat, userLoc.coords.lng], { icon: userIcon }).addTo(map);
-      userMarker.bindTooltip(`Your Current Location (${userLoc.city})`, { direction: "top", offset: [0, -10] });
+      userMarker.bindTooltip(`Your Current Location (${escapeHtml(userLoc.city)})`, { direction: "top", offset: [0, -10] });
       markersRef.current.set("user-current-location", userMarker);
     }
 

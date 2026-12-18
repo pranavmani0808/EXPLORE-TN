@@ -29,6 +29,7 @@ import heroImg from "@/assets/hero-ghats.jpg";
 import {
   getStoredUserLocation,
 } from "@/lib/user-location-manager";
+import { escapeHtml } from "@/lib/html-escape";
 
 export interface ExplorePlanStop {
   placeId: string;
@@ -282,7 +283,7 @@ export function ExplorePlanMap({
               box-shadow: 0 4px 14px rgba(0,0,0,0.4);
               white-space: nowrap;
             ">
-              START: ${selectedOrigin.name.split(" ")[0]}
+              START: ${escapeHtml(selectedOrigin.name.split(" ")[0])}
             </div>
           `,
           iconSize: [80, 24],
@@ -290,7 +291,7 @@ export function ExplorePlanMap({
         });
 
         const originMarker = L.marker([selectedOrigin.latitude, selectedOrigin.longitude], { icon: originIcon }).addTo(map);
-        originMarker.bindTooltip(`START HUB: ${selectedOrigin.name}`, { direction: "top", offset: [0, -12] });
+        originMarker.bindTooltip(`START HUB: ${escapeHtml(selectedOrigin.name)}`, { direction: "top", offset: [0, -12] });
         markersRef.current.push(originMarker);
       }
 
@@ -330,7 +331,7 @@ export function ExplorePlanMap({
 
         const marker = L.marker([place.latitude, place.longitude], { icon: customIcon }).addTo(map);
 
-        marker.bindTooltip(`${stopNumber}. ${place.canonicalName || place.name}`, {
+        marker.bindTooltip(`${stopNumber}. ${escapeHtml(place.canonicalName || place.name)}`, {
           permanent: isSelected,
           direction: "top",
           offset: [0, -16],
@@ -342,9 +343,9 @@ export function ExplorePlanMap({
 
         marker.bindPopup(`
           <div style="font-family: system-ui, sans-serif; padding: 4px; max-width: 220px;">
-            <div style="font-size: 10px; font-weight: 700; color: #10b981; text-transform: uppercase;">Stop #${stop.order} · ${place.district}</div>
-            <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 2px;">${place.canonicalName || place.name}</div>
-            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${place.tagline}</div>
+            <div style="font-size: 10px; font-weight: 700; color: #10b981; text-transform: uppercase;">Stop #${stop.order} · ${escapeHtml(place.district)}</div>
+            <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(place.canonicalName || place.name)}</div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${escapeHtml(place.tagline)}</div>
             <div style="margin-top: 8px; font-size: 11px; background: #f1f5f9; padding: 6px; border-radius: 6px; display: flex; justify-content: space-between;">
               <span>Drive: <strong>${legDist}</strong></span>
               <span>ETA: <strong>${legDuration}</strong></span>

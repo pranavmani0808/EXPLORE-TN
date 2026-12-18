@@ -29,6 +29,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { getCurrentAuthUser } from "@/lib/auth-rbac";
 import { recordAuditLog } from "@/lib/audit-trail-store";
+import { escapeHtml } from "@/lib/html-escape";
 
 export interface Waypoint {
   id: string;
@@ -225,7 +226,7 @@ export function RoutesManagementModule() {
 
       const iconHtml = `
         <div style="background: ${color}; color: #000; font-weight: 900; font-size: 11px; padding: 4px 10px; border-radius: 9999px; border: 2px solid #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.6); white-space: nowrap; font-family: sans-serif;">
-          ${idx + 1}. ${wp.name} (${wp.elevation}m)
+          ${idx + 1}. ${escapeHtml(wp.name)} (${wp.elevation}m)
         </div>
       `;
 
@@ -242,7 +243,7 @@ export function RoutesManagementModule() {
     selectedRoute.hazards.forEach((h) => {
       const hazardIconHtml = `
         <div style="background: #ef4444; color: #fff; font-weight: 800; font-size: 10px; padding: 3px 8px; border-radius: 8px; border: 1.5px solid #fff; box-shadow: 0 8px 20px rgba(239,68,68,0.5); white-space: nowrap; font-family: monospace;">
-          ⚠️ ${h.name}
+          ⚠️ ${escapeHtml(h.name)}
         </div>
       `;
       const icon = L.divIcon({

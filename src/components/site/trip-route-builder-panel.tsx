@@ -24,6 +24,7 @@ import {
 import { getGoogleTileUrl } from "@/lib/google-maps-loader";
 import { getDistanceBetweenCoordinates, optimizeRouteOrder } from "@/lib/utils";
 import type { ExplorerPlace } from "@/lib/data/canonical-places";
+import { escapeHtml } from "@/lib/html-escape";
 
 export interface TripRouteBuilderPanelProps {
   stops: ExplorerPlace[];
@@ -214,8 +215,8 @@ export function TripRouteBuilderPanel({
               white-space: nowrap;
               transition: transform 0.2s ease;
             ">
-              <span style="display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; color: #0284c7; font-weight: 900; font-size: 10px;">${numBadge}</span>
-              <span>${place.name || place.canonicalName}</span>
+              <span style="display: flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #ffffff; color: #0284c7; font-weight: 900; font-size: 10px;">${escapeHtml(numBadge)}</span>
+              <span>${escapeHtml(place.name || place.canonicalName)}</span>
             </div>
           </div>
         `,

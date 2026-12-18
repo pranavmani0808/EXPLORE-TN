@@ -36,6 +36,7 @@ import {
 import { useNavigate } from "@tanstack/react-router";
 import { LocationMiniExplorer } from "@/components/site/location-mini-explorer";
 import { TNGeoApiRepository, TNGeoNode, TNGeoAreaDetail } from "@/lib/api/tn-geo-api";
+import { escapeHtml } from "@/lib/html-escape";
 
 export interface CategoryConfig {
   id: string;
@@ -260,7 +261,7 @@ export function DedicatedMapModal({
             white-space: nowrap;
           ">
             <span style="width: 6px; height: 6px; border-radius: 50%; background: #60a5fa;"></span>
-            <span>${dist.nameEn}</span>
+            <span>${escapeHtml(dist.nameEn)}</span>
           </div>
         `,
         iconSize: [110, 24],
