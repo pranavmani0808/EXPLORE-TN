@@ -42,7 +42,13 @@ def test_external_api_proxy_ssrf_protection():
         url="https://api.openserp.com/v1/search?q=TamilNadu",
         method="GET"
     )
-    res_safe = external_api_service.execute_proxy_request(payload_safe)
+    import socket
+    real_getaddrinfo = socket.getaddrinfo
+    socket.getaddrinfo = lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", 443))]
+    try:
+        res_safe = external_api_service.execute_proxy_request(payload_safe)
+    finally:
+        socket.getaddrinfo = real_getaddrinfo
     assert res_safe.statusCode in [200, 502]
     assert res_safe.latencyMs >= 0
 
@@ -69,6 +75,13 @@ def test_integrations_api_endpoints():
     assert res_g.status_code == 200
     assert len(res_g.json()["data"]) >= 1
 
+    # The proxy is staff-only: no token means 401.
     res_p = client.post("/api/v1/integrations/external/proxy", json={"url": "https://api.ttdc.tn.gov.in/v1/status", "method": "GET"})
-    assert res_p.status_code == 200
-    assert "statusCode" in res_p.json()["data"]
+    assert res_p.status_code == 401
+
+
+@pytest.mark.parametrize("host", ["172.20.0.5", "127.1", "0x7f000001", "[::1]", "100.64.0.1", "10.0.0.1"])
+def test_ssrf_blocks_internal_addresses(host):
+    payload = ExternalApiProxyRequestDTO(url=f"http://{host}/", method="GET")
+    with pytest.raises(ValueError):
+        external_api_service.execute_proxy_request(payload)
