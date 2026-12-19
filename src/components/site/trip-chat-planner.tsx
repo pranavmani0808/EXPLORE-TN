@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import { useUser } from "@clerk/tanstack-react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import {
@@ -7,6 +8,7 @@ import {
   CloudSun,
   Download,
   List,
+  LogIn,
   Map as MapIcon,
   MapPin,
   Moon,
@@ -31,10 +33,12 @@ import {
   tripStops,
 } from "@/lib/day-plan";
 import {
+  SignInNeededError,
   planTripWithAi,
   understandTrip,
   type UnderstandResult,
 } from "@/lib/ai/trip-planner-ai-browser";
+import { useAuthGuard } from "@/lib/auth-guard-context";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { haversineKm } from "@/lib/geo-radius";
@@ -86,8 +90,14 @@ const FIRST_IDEAS = [
 ];
 
 /** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
+const SIGN_IN_ASK = "Sign in to use the AI trip planner.";
+
 export function TripChatPlanner({ ask }: { ask?: string }) {
   const queryClient = useQueryClient();
+  // The AI planner is for signed-in travellers only; the server checks this too.
+  const { isLoaded, isSignedIn } = useUser();
+  const { openAuthModal } = useAuthGuard();
+  const signedOut = isLoaded && !isSignedIn;
   const [messages, setMessages] = useState<Message[]>([
     {
       from: "planner",
@@ -297,6 +307,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || busy) return;
+    if (!isSignedIn) {
+      openAuthModal(SIGN_IN_ASK);
+      return;
+    }
     setInput("");
     setBusy(true);
     setMessages((m) => [...m, { from: "user", text }]);
@@ -305,12 +319,16 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       setMessages((m) => [...m, { from: "planner", text: reply.say, plan: !!reply.plan }]);
       setIdeas(reply.ideas);
       if (reply.plan) setPlan(reply.plan);
-    } catch {
+    } catch (err) {
+      const signIn = err instanceof SignInNeededError;
+      if (signIn) openAuthModal(SIGN_IN_ASK);
       setMessages((m) => [
         ...m,
         {
           from: "planner",
-          text: "The places could not be loaded. Check your connection and send it again.",
+          text: signIn
+            ? "Please sign in to use the AI trip planner, then send your message again."
+            : "The places could not be loaded. Check your connection and send it again.",
         },
       ]);
       setIdeas([text]);
@@ -319,13 +337,21 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     }
   };
 
-  // A link can open the planner with its first message already asked.
+  // Signed out: offer the sign-in straight away, once per visit.
+  const offered = useRef(false);
+  useEffect(() => {
+    if (!signedOut || offered.current) return;
+    offered.current = true;
+    openAuthModal(SIGN_IN_ASK);
+  }, [signedOut]);
+
+  // A link can open the planner with its first message already asked, once they are signed in.
   const asked = useRef(false);
   useEffect(() => {
-    if (!ask || asked.current) return;
+    if (!ask || asked.current || !isSignedIn) return;
     asked.current = true;
     send(ask);
-  }, []);
+  }, [isSignedIn]);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -383,39 +409,68 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
               </p>
             )}
           </div>
-          <div className="border-t border-slate-100 p-3">
-            <div aria-label="Suggestions" role="group" className="mb-2 flex flex-wrap gap-2">
-              {ideas.map((s) => (
-                <button
-                  key={s}
+          {signedOut ? (
+            <div className="border-t border-slate-100 p-4 text-center">
+              <p className="text-sm font-semibold text-slate-900">
+                Sign in to plan your trip with AI
+              </p>
+              <p className="mt-1 text-sm text-slate-600">
+                It is free. Your plans are saved to your account.
+              </p>
+              <div className="mt-3 flex justify-center gap-2">
+                <Button
                   type="button"
-                  disabled={busy}
-                  onClick={() => send(s)}
-                  className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
+                  onClick={() => openAuthModal(undefined, "signIn")}
+                  className="h-11 rounded-full bg-sky-700 px-5 text-white hover:bg-sky-600"
                 >
-                  {s}
-                </button>
-              ))}
+                  <LogIn className="size-4" aria-hidden />
+                  Sign in
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => openAuthModal(undefined, "signUp")}
+                  className="h-11 rounded-full px-5"
+                >
+                  Sign up
+                </Button>
+              </div>
             </div>
-            <form onSubmit={onSubmit} className="flex gap-2">
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                maxLength={200}
-                aria-label="Your message"
-                placeholder="3 days in Ooty, waterfalls"
-                className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-              />
-              <Button
-                type="submit"
-                disabled={busy || !input.trim()}
-                aria-label="Send"
-                className="size-11 shrink-0 rounded-full bg-sky-700 p-0 text-white hover:bg-sky-600"
-              >
-                <Send className="size-4" aria-hidden />
-              </Button>
-            </form>
-          </div>
+          ) : (
+            <div className="border-t border-slate-100 p-3">
+              <div aria-label="Suggestions" role="group" className="mb-2 flex flex-wrap gap-2">
+                {ideas.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    disabled={busy}
+                    onClick={() => send(s)}
+                    className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <form onSubmit={onSubmit} className="flex gap-2">
+                <input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  maxLength={200}
+                  aria-label="Your message"
+                  placeholder="3 days in Ooty, waterfalls"
+                  className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                />
+                <Button
+                  type="submit"
+                  disabled={busy || !input.trim()}
+                  aria-label="Send"
+                  className="size-11 shrink-0 rounded-full bg-sky-700 p-0 text-white hover:bg-sky-600"
+                >
+                  <Send className="size-4" aria-hidden />
+                </Button>
+              </form>
+            </div>
+          )}
         </section>
 
         {plan && (

@@ -66,6 +66,19 @@ export async function verifySession(request: Request): Promise<VerifiedSession |
 }
 
 /**
+ * The signed-in Clerk user id (Bearer token or session cookie), or null. Lighter than
+ * verifySession: no user lookup, for endpoints that only need someone to be signed in.
+ */
+export async function verifySignedIn(request: Request): Promise<string | null> {
+  try {
+    const state = await clerkClient().authenticateRequest(request);
+    return (state.isAuthenticated && state.toAuth()?.userId) || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Resolve the platform role for a user from public.users.
  * Matches on the Clerk user id first, then falls back to email for legacy rows
  * that were created with synthetic ids.

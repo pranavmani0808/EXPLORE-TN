@@ -15,16 +15,36 @@ export type { PlanResult, UnderstandResult };
 // Once the server says the AI is off (no key), stop asking for this page load.
 let disabled = false;
 
+/** The server only answers signed-in travellers. */
+export class SignInNeededError extends Error {
+  constructor() {
+    super("sign_in");
+  }
+}
+
 async function call<T>(body: unknown): Promise<T | null> {
   if (disabled) return null;
+  let res: Response;
   try {
-    const res = await fetch(PLANNER_AI_PATH, {
+    const token: string | null =
+      (await (
+        globalThis as { Clerk?: { session?: { getToken: () => Promise<string | null> } } }
+      ).Clerk?.session?.getToken()) ?? null;
+    res = await fetch(PLANNER_AI_PATH, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
       body: JSON.stringify(body),
-      // The server stops trying Gemini models after 45 seconds.
+      // The server stops trying models after 45 seconds.
       signal: AbortSignal.timeout(75_000),
     });
+  } catch {
+    return null;
+  }
+  if (res.status === 401) throw new SignInNeededError();
+  try {
     if (
       res.status === 503 &&
       (
