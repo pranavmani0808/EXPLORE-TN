@@ -24,7 +24,15 @@ async function call<T>(body: unknown): Promise<T | null> {
       // The server stops trying Gemini models after 45 seconds.
       signal: AbortSignal.timeout(75_000),
     });
-    if (res.status === 503 && (await res.clone().json().catch(() => ({}))).error?.includes("configured"))
+    if (
+      res.status === 503 &&
+      (
+        await res
+          .clone()
+          .json()
+          .catch(() => ({}))
+      ).error?.includes("configured")
+    )
       disabled = true;
     if (!res.ok) return null;
     return ((await res.json()) as { data?: T }).data ?? null;
@@ -49,7 +57,9 @@ export const understandTrip = (input: {
     messages: input.messages.slice(-12).map((m) => ({ ...m, text: m.text.slice(0, 600) })),
     current: {
       ...input.current,
-      interests: input.current.interests.filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
+      interests: input.current.interests.filter((i) =>
+        (INTEREST_KEYS as readonly string[]).includes(i),
+      ),
       wishes: input.current.wishes?.slice(0, 200) || undefined,
       origin: input.current.origin?.slice(0, 80) || undefined,
       stops: (input.current.stops ?? []).slice(0, 3).map((x) => x.slice(0, 80)),
@@ -68,6 +78,8 @@ export async function planTripWithAi(input: {
   days: number;
   interests: string[];
   wishes?: string | undefined;
+  /** Place ids of the plan they have now, so a "different plan" can avoid them. */
+  previous?: string[];
   candidates: Candidate[];
 }): Promise<{
   days: Candidate[][];
@@ -83,6 +95,7 @@ export async function planTripWithAi(input: {
     days: input.days,
     interests: input.interests,
     wishes: input.wishes?.slice(0, 200) || undefined,
+    previous: (input.previous ?? []).slice(0, 40),
     places: input.candidates.map((p) => ({
       id: p.id,
       name: p.name.slice(0, 120),

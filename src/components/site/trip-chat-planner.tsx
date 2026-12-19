@@ -164,6 +164,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     const planned = await makePlan(
       { ...next, destination: next.destination, days: next.days },
       text,
+      ai.tip,
     );
     return unplaced.length
       ? {
@@ -177,6 +178,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const makePlan = async (
     next: Wanted & { destination: Destination; days: number },
     request: string,
+    tip = "",
   ): Promise<Answer> => {
     const catalogue = await queryClient.ensureQueryData(placesCatalogue);
     const trip = roadShape(next);
@@ -194,6 +196,11 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         days: placeDays,
         interests: next.interests,
         wishes: next.wishes,
+        // The plan on screen, when it is for the same place, so "a different plan" can change it.
+        previous:
+          plan?.destination.name === next.destination.name
+            ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
+            : [],
         candidates,
       });
     // One more try before giving up: the model is sometimes busy for a moment.
@@ -213,10 +220,12 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       say: [
         made.summary || `Here is your ${next.days} day plan for ${next.destination.name}.`,
         drive?.say,
+        tip,
       ]
         .filter(Boolean)
         .join(" "),
       ideas: [
+        "A different plan",
         ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
         ...groups
           .filter((g) => g.key !== "other" && !next.interests.includes(g.key))
