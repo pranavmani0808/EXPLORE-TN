@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import {
+  Car,
   CloudSun,
   Download,
   List,
@@ -25,12 +26,15 @@ import {
   categoryLabel,
   categoryOf,
   foodAndMarkets,
-  planDays,
   readPlanRequest,
   realHours,
   tripStops,
 } from "@/lib/day-plan";
-import { planTripWithAi, understandTrip, type UnderstandResult } from "@/lib/ai/trip-planner-ai-browser";
+import {
+  planTripWithAi,
+  understandTrip,
+  type UnderstandResult,
+} from "@/lib/ai/trip-planner-ai-browser";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { haversineKm } from "@/lib/geo-radius";
@@ -45,6 +49,8 @@ export type Plan = {
   /** Set when the AI arranged the days: why each stop fits (by place id) and a theme per day. */
   notes?: Record<string, string>;
   titles?: string[];
+  /** Road trips: a clock time to show instead of morning, afternoon or evening (by place id). */
+  times?: Record<string, string>;
 };
 type Wanted = {
   destination?: Destination | undefined;
@@ -61,6 +67,15 @@ type Message = { from: "user" | "planner"; text: string; plan?: boolean };
 const DAY_COLORS = ["#2563eb", "#15803d", "#7c3aed", "#c2410c", "#be185d", "#0f766e"];
 const dayColor = (d: number) => DAY_COLORS[d % DAY_COLORS.length];
 const SLOT_ICONS = [Sunrise, CloudSun, Moon];
+/** The label and icon of a stop: its clock time on a drive, else morning, afternoon or evening. */
+function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>) {
+  const time = times?.[stops[n]!.id];
+  if (time) return { label: time, Icon: Car };
+  const i = Math.min(SLOTS.length - 1, stops.slice(0, n).filter((p) => !times?.[p.id]).length);
+  return { label: SLOTS[i]!, Icon: SLOT_ICONS[i]! };
+}
+const AI_DOWN =
+  "The AI planner is not answering right now. Please send your message again in a minute.";
 const FIRST_IDEAS = [
   "3 days in Ooty",
   "2 days in Munnar",
@@ -89,7 +104,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy]);
 
-  /** Free-form requests go to the AI first; without it (no key, offline, error) the rule-based reader answers. */
+  /** Every request goes to the AI. When it does not answer, the person is asked to try again. */
   const answer = async (text: string): Promise<Answer> => {
     const ai = await understandTrip({
       messages: [...messages.map(({ from, text }) => ({ from, text })), { from: "user", text }],
@@ -102,7 +117,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         stops: wanted.stops?.map((s) => s.name) ?? [],
       },
     });
-    return ai ? aiAnswer(text, ai) : ruleAnswer(text);
+    return ai ? aiAnswer(text, ai) : { say: AI_DOWN, ideas: [text] };
   };
 
   const aiAnswer = async (text: string, ai: UnderstandResult): Promise<Answer> => {
@@ -146,70 +161,46 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         ideas: ["1 day", "2 days", "3 days", "5 days"],
       };
     if (ai.action !== "plan" && ai.reply) return { say: ai.reply, ideas };
-    const planned = await makePlan({ ...next, destination: next.destination, days: next.days }, text);
+    const planned = await makePlan(
+      { ...next, destination: next.destination, days: next.days },
+      text,
+    );
     return unplaced.length
-      ? { ...planned, say: `${planned.say} I could not find ${unplaced.join(" or ")} on the map, so I left it out.` }
+      ? {
+          ...planned,
+          say: `${planned.say} I could not find ${unplaced.join(" or ")} on the map, so I left it out.`,
+        }
       : planned;
   };
 
-  const ruleAnswer = async (text: string): Promise<Answer> => {
-    const asked = readPlanRequest(text);
-    if (asked.unknown && (!wanted.destination || asked.days)) {
-      const guess = findDestination(asked.unknown);
-      setWanted({ ...wanted, days: asked.days ?? wanted.days, destination: undefined });
-      return guess.centre
-        ? {
-            say: `I do not know "${asked.unknown}". Did you mean ${guess.name}?`,
-            ideas: [guess.name],
-          }
-        : {
-            say: `I do not know "${asked.unknown}". I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
-            ideas: FIRST_IDEAS,
-          };
-    }
-    const next = {
-      destination: asked.destination ?? wanted.destination,
-      days: asked.days ?? wanted.days,
-      // A new place starts over; otherwise keep what they liked unless they say something new.
-      interests: asked.destination || asked.interests.length ? asked.interests : wanted.interests,
-    };
-    setWanted(next);
-    if (!next.destination) return { say: "Where do you want to go?", ideas: FIRST_IDEAS };
-    if (!next.days)
-      return {
-        say: `${next.destination.name}, good choice. How many days do you have?`,
-        ideas: ["1 day", "2 days", "3 days", "5 days"],
-      };
-    if (!asked.destination && !asked.days && !asked.interests.length)
-      return {
-        say: "I can change the place, the number of days, or what you like to see. What should I change?",
-        ideas: [`${Math.min(MAX_DAYS, next.days + 1)} days`, "Waterfalls", "Temples"],
-      };
-
-    return makePlan({ ...next, destination: next.destination, days: next.days });
-  };
-
-  /** The plan for a known place and length: the AI picks and explains the stops when it can. */
+  /** The plan for a known place and length: the AI picks and explains the stops from our catalogue. */
   const makePlan = async (
     next: Wanted & { destination: Destination; days: number },
-    request?: string,
+    request: string,
   ): Promise<Answer> => {
     const catalogue = await queryClient.ensureQueryData(placesCatalogue);
-    const made = request
-      ? await planTripWithAi({
-          request,
-          destination: next.destination.name,
-          days: next.days,
-          interests: next.interests,
-          wishes: next.wishes,
-          candidates: aiCandidates(tripStops(catalogue, next.destination), next.interests),
-        })
-      : null;
-    const atPlace = made?.days ?? planDays(catalogue, next.destination, next.days, next.interests);
-    const drive = roadTrip(catalogue, next, atPlace, made?.titles);
-    const days = drive?.days ?? atPlace;
-    const total = atPlace.flat().length;
-    if (!total)
+    const trip = roadShape(next);
+    const placeDays = trip?.placeDays ?? next.days;
+    const candidates = aiCandidates(tripStops(catalogue, next.destination), next.interests);
+    if (!candidates.length)
+      return {
+        say: `We have no places listed for ${next.destination.name} yet.`,
+        ideas: FIRST_IDEAS,
+      };
+    const ask = () =>
+      planTripWithAi({
+        request,
+        destination: next.destination.name,
+        days: placeDays,
+        interests: next.interests,
+        wishes: next.wishes,
+        candidates,
+      });
+    // One more try before giving up: the model is sometimes busy for a moment.
+    const made = (await ask()) ?? (await ask());
+    if (!made) return { say: AI_DOWN, ideas: [request] };
+    const drive = trip ? await roadTrip(catalogue, next, trip, made.days, made.titles) : null;
+    if (!made.days.flat().length)
       return {
         say: `We have no places listed for ${next.destination.name} yet.`,
         ideas: FIRST_IDEAS,
@@ -218,20 +209,13 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     const groups = groupByCategory(
       placesForDestination(catalogue, [next.destination.name], next.destination.centre),
     );
-    const missing = next.interests.filter((i) => !groups.some((g) => g.key === i));
-    const say = [
-      `Here is your ${next.days} day plan for ${next.destination.name}, with ${total} ${total === 1 ? "place" : "places"}.`,
-      next.interests.length > missing.length &&
-        `I put ${next.interests
-          .filter((i) => !missing.includes(i))
-          .map(categoryLabel)
-          .join(" and ")} first.`,
-      missing.length > 0 && `I found no ${missing.map(categoryLabel).join(" or ")} there.`,
-      total < next.days * SLOTS.length &&
-        "We do not list enough places to fill every day, so some parts are free.",
-    ];
     return {
-      say: [made?.summary || say.filter(Boolean).join(" "), drive?.say].filter(Boolean).join(" "),
+      say: [
+        made.summary || `Here is your ${next.days} day plan for ${next.destination.name}.`,
+        drive?.say,
+      ]
+        .filter(Boolean)
+        .join(" "),
       ideas: [
         ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
         ...groups
@@ -242,12 +226,11 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       ],
       plan: {
         destination: next.destination,
-        days,
+        days: drive?.days ?? made.days,
         ...foodAndMarkets(catalogue, next.destination),
-        ...((made || drive) && {
-          notes: { ...made?.notes, ...drive?.notes },
-          titles: drive?.titles ?? made?.titles ?? [],
-        }),
+        notes: { ...made.notes, ...drive?.notes },
+        titles: drive?.titles ?? made.titles,
+        ...(drive && { times: drive.times }),
       },
     };
   };
@@ -391,32 +374,101 @@ function findTown(name: string): Destination | undefined {
   const read = readPlanRequest(name).destination;
   if (read?.centre) return read;
   const found = findDestination(name);
-  return found.centre ? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") } : undefined;
+  return found.centre
+    ? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") }
+    : undefined;
 }
 
-/** Straight-line distance times 1.2, rounded to 10 km: a rough road distance for the day titles. */
-function roughRoadKm(a: Destination, b: Destination) {
-  if (!a.centre || !b.centre) return null;
-  const km = haversineKm(a.centre.lat, a.centre.lng, b.centre.lat, b.centre.lng) * 1.2;
-  return Math.max(10, Math.round(km / 10) * 10);
-}
+type Leg = { km: number; minutes: number };
+type RoadShape = {
+  start: Destination;
+  via: Destination[];
+  /** True when the trip starts from home: the last evening drives back there. */
+  returning: boolean;
+  placeDays: number;
+  /** A last day that only has the arrival home. */
+  homeDay: boolean;
+};
 
-/** A map point for where the trip starts; it is not a place to visit. */
-function startPoint(origin: Destination, next: Destination): DistrictSpot {
-  const km = roughRoadKm(origin, next);
+/**
+ * How a road trip uses its days. With a start city and 5 days: day 1 drives there through the rest
+ * stops, days 2 to 4 are at the destination, the evening of day 4 drives back, day 5 arrives home.
+ */
+function roadShape(next: Wanted & { days: number }): RoadShape | null {
+  const stops = next.stops ?? [];
+  const start = next.origin ?? stops[0];
+  if (!start) return null;
+  const returning = !!next.origin;
+  const homeDay = returning && next.days >= 3;
   return {
-    id: `start:${origin.name.toLowerCase()}`,
-    name: `Start from ${origin.name}`,
+    start,
+    via: next.origin ? stops : stops.slice(1),
+    returning,
+    homeDay,
+    placeDays: Math.max(1, next.days - 1 - (homeDay ? 1 : 0)),
+  };
+}
+
+/** Straight-line distance times 1.25: a rough road distance when the routing service is down. */
+const roughLeg = (a: Destination, b: Destination): Leg => {
+  const km =
+    a.centre && b.centre
+      ? haversineKm(a.centre.lat, a.centre.lng, b.centre.lat, b.centre.lng) * 1.25
+      : 0;
+  return { km: Math.round(km), minutes: Math.round((km / 45) * 60) };
+};
+
+/**
+ * Road distance and driving time of each leg. The routing service assumes speed limits, so its times
+ * get a quarter more for traffic, towns and ghat roads.
+ */
+async function driveLegs(towns: Destination[]): Promise<Leg[]> {
+  const pairs = towns.slice(1).map((t, i) => [towns[i]!, t] as const);
+  try {
+    const points = towns.map((t) => `${t.centre!.lng},${t.centre!.lat}`).join(";");
+    const res = await fetch(
+      `https://router.project-osrm.org/route/v1/driving/${points}?overview=false`,
+      {
+        signal: AbortSignal.timeout(10_000),
+      },
+    );
+    const legs: { distance: number; duration: number }[] = (await res.json()).routes[0].legs;
+    if (legs.length !== pairs.length) throw new Error("legs");
+    return legs.map((l) => ({
+      km: Math.round(l.distance / 1000),
+      minutes: Math.round((l.duration / 60) * 1.25),
+    }));
+  } catch {
+    return pairs.map(([a, b]) => roughLeg(a, b));
+  }
+}
+
+/** Minutes after midnight on the first day, as a clock time rounded to a quarter hour. */
+function clock(minutes: number) {
+  const m = Math.round(minutes / 15) * 15;
+  const h = Math.floor(m / 60) % 24;
+  return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
+const LEAVE = 5 * 60;
+const REST = 60;
+const LEAVE_BACK = 20 * 60;
+
+/** A point on the drive: it is shown on the map and in the days, but it is not a place to visit. */
+function drivePoint(id: string, name: string, at: Destination, description: string): DistrictSpot {
+  return {
+    id: `trip:${id}`,
+    name,
     category: "tourist-spots",
-    categoryLabel: "Start",
+    categoryLabel: "Drive",
     tagline: "",
-    description: `Your drive to ${next.name} starts here${km ? `, roughly ${km} km by road` : ""}. Leave early to arrive in daylight.`,
-    latitude: origin.centre!.lat,
-    longitude: origin.centre!.lng,
+    description,
+    latitude: at.centre!.lat,
+    longitude: at.centre!.lng,
     image: "",
     rating: 0,
     reviewsCount: 0,
-    address: origin.name,
+    address: at.name,
     timings: "",
     highlights: [],
     verified: false,
@@ -424,47 +476,107 @@ function startPoint(origin: Destination, next: Destination): DistrictSpot {
 }
 
 /**
- * Road trips: a day for each stop on the way, with up to two places to rest and see there, before
- * the days at the destination. The start town opens the first day on the map. Null when the trip
- * has no start or stops.
+ * Road trips: day 1 drives from the start through the rest stops with leave and arrival times, the
+ * AI's days at the destination follow, and when the trip starts from home the last evening drives
+ * back, arriving on a day of its own.
  */
-function roadTrip(
+async function roadTrip(
   catalogue: DistrictSpot[],
   next: Wanted & { destination: Destination; days: number },
+  shape: RoadShape,
   atPlace: DistrictSpot[][],
-  titles: string[] | undefined,
-): { days: DistrictSpot[][]; titles: string[]; notes: Record<string, string>; say: string } | null {
-  const stops = next.stops ?? [];
-  if (!next.origin && !stops.length) return null;
-  const legs = [next.origin, ...stops, next.destination];
-  const leg = (from: Destination | undefined, to: Destination) => {
-    const km = from && roughRoadKm(from, to);
-    return from ? `Drive ${from.name} to ${to.name}${km ? `, roughly ${km} km` : ""}` : "";
-  };
-  const notes: Record<string, string> = {};
-  const stopDays = stops.map((stop, i) => {
-    const places = (planDays(catalogue, stop, 1, next.interests)[0] ?? []).slice(0, 2);
-    for (const p of places) notes[p.id] = `A break in ${stop.name} on the way to ${next.destination.name}.`;
-    const from = legs[i];
-    return from && i === 0 && next.origin ? [startPoint(next.origin, stop), ...places] : places;
-  });
-  const placeDays = atPlace.map((d) => [...d]);
-  // With no stops, the drive from the start town opens the first day at the destination.
-  if (!stops.length && next.origin && placeDays[0])
-    placeDays[0] = [startPoint(next.origin, next.destination), ...placeDays[0]].slice(0, SLOTS.length);
-  const lastBefore = stops.at(-1) ?? next.origin;
-  return {
-    days: [...stopDays, ...placeDays],
-    notes,
-    titles: [
-      ...stops.map((stop, i) => leg(legs[i], stop) || `Stop in ${stop.name}`),
-      ...placeDays.map((_, d) =>
-        [d === 0 ? leg(lastBefore, next.destination) : "", titles?.[d] ?? ""].filter(Boolean).join(". "),
+  aiTitles: string[],
+) {
+  const { start, via, returning, homeDay } = shape;
+  const dest = next.destination;
+  const towns = [start, ...via, dest, ...(returning ? [start] : [])];
+  const legs = await driveLegs(towns);
+  const out = legs.slice(0, via.length + 1);
+  const back = returning ? legs.at(-1) : undefined;
+  const outKm = out.reduce((n, l) => n + l.km, 0);
+  const outMin = out.reduce((n, l) => n + l.minutes, 0);
+  const times: Record<string, string> = {};
+  const viaNames = via.map((v) => v.name).join(" and ");
+
+  times["trip:start"] = clock(LEAVE);
+  const long = outMin > 11 * 60;
+  const drive: DistrictSpot[] = [
+    drivePoint(
+      "start",
+      `Leave ${start.name}`,
+      start,
+      `Start early. ${dest.name} is about ${outKm} km away, around ${formatDuration(outMin)} of driving${
+        via.length ? ` with a break in ${viaNames}` : ""
+      }.${long ? " That is a long day at the wheel: share the driving, or start earlier." : ""}`,
+    ),
+  ];
+  let t = LEAVE;
+  via.forEach((v, i) => {
+    t += out[i]!.minutes;
+    const nearby = tripStops(catalogue, v)[0];
+    times[`trip:via${i}`] = `Around ${clock(t)}`;
+    drive.push(
+      drivePoint(
+        `via${i}`,
+        `Rest stop in ${v.name}`,
+        v,
+        `Reach ${v.name} around ${clock(t)}, about ${out[i]!.km} km. Take an hour for food and rest.${
+          nearby ? ` Close by: ${nearby.name}.` : ""
+        }`,
       ),
-    ],
-    say: stops.length
-      ? `I added ${stops.length === 1 ? "a day" : `${stops.length} days`} on the way, in ${stops.map((s) => s.name).join(" and ")}${next.origin ? `, starting from ${next.origin.name}` : ""}.`
-      : `The first day starts with the drive from ${next.origin!.name}.`,
+    );
+    t += REST;
+  });
+  t += out.at(-1)!.minutes;
+  times["trip:arrive"] = `Around ${clock(t)}`;
+  drive.push(
+    drivePoint(
+      "arrive",
+      `Reach ${dest.name}`,
+      dest,
+      `Arrive around ${clock(t)}${t >= 24 * 60 ? " (after midnight)" : ""}. Check in and rest; sightseeing starts the next day.`,
+    ),
+  );
+
+  const placeDays = atPlace.map((d) => [...d]);
+  const titles = [
+    `Drive ${start.name} to ${dest.name}${via.length ? ` via ${viaNames}` : ""}, about ${outKm} km`,
+    ...placeDays.map((_, d) => aiTitles[d] ?? ""),
+  ];
+  const home = homeDay ? ([] as DistrictSpot[]) : undefined;
+  if (back) {
+    const arrive = LEAVE_BACK + back.minutes;
+    const nextDay = arrive >= 24 * 60;
+    times["trip:back"] = `Leave around ${clock(LEAVE_BACK)}`;
+    const last = placeDays.length - 1;
+    placeDays[last] = [
+      ...placeDays[last]!,
+      drivePoint(
+        "back",
+        `Drive back to ${start.name}`,
+        start,
+        `Leave ${dest.name} after an early dinner. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
+          nextDay ? " overnight" : ""
+        }. You reach ${start.name} around ${clock(arrive)}${nextDay ? " the next morning" : ""}.`,
+      ),
+    ];
+    titles[last + 1] = [titles[last + 1], `Night drive back to ${start.name}`]
+      .filter(Boolean)
+      .join(". ");
+    if (home) {
+      times["trip:home"] = `Around ${clock(arrive)}`;
+      home.push(drivePoint("home", `Back in ${start.name}`, start, "Home again. End of the trip."));
+      titles.push(`Back in ${start.name}`);
+    }
+  }
+  return {
+    days: [drive, ...placeDays, ...(home ? [home] : [])],
+    titles,
+    times,
+    notes: {} as Record<string, string>,
+    say: `Day 1 is the drive from ${start.name}${via.length ? ` with a rest stop in ${viaNames}` : ""}, reaching ${dest.name} around ${clock(t)}.${
+      back ? ` The last evening you drive back to ${start.name}.` : ""
+    }`,
   };
 }
 
@@ -472,7 +584,10 @@ function roadTrip(
  * What the AI may choose from: places matching the interests first, then the nearest others, with
  * few eateries unless food was asked for. Kept short so the request stays small.
  */
-function aiCandidates<T extends DistrictSpot & { distanceKm: number }>(pool: T[], interests: string[]) {
+function aiCandidates<T extends DistrictSpot & { distanceKm: number }>(
+  pool: T[],
+  interests: string[],
+) {
   const wanted = pool.filter((p) => interests.includes(categoryOf(p))).slice(0, 25);
   const eateryLimit = interests.includes("market") ? Infinity : 6;
   let eateries = 0;
@@ -524,7 +639,14 @@ function TripResult({ plan }: { plan: Plan }) {
     ? `${format(firstDay, "d MMM yyyy")} to ${format(addDays(firstDay, days.length - 1), "d MMM yyyy")}, `
     : "";
   const length = `${days.length} ${days.length === 1 ? "day" : "days"}`;
-  const itinerary = { days, roads: roads.data, firstDay, notes: plan.notes, titles: plan.titles };
+  const itinerary = {
+    days,
+    roads: roads.data,
+    firstDay,
+    notes: plan.notes,
+    titles: plan.titles,
+    times: plan.times,
+  };
 
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:h-[calc(100svh-8rem)]">
@@ -702,7 +824,7 @@ function TripMap({
         )}
         {visible.flatMap(({ stops, d }) =>
           stops.map((p, n) => {
-            const Icon = SLOT_ICONS[n];
+            const { label, Icon } = slotOf(stops, n, plan.times);
             return (
               <MapMarker
                 key={`${d}-${p.id}`}
@@ -715,10 +837,10 @@ function TripMap({
                   className="flex items-center gap-1 whitespace-nowrap rounded-full border-2 bg-white px-2 py-1 text-xs font-bold shadow-md transition-transform hover:scale-110 motion-reduce:transform-none"
                 >
                   <Icon className="size-3.5" aria-hidden />
-                  {day === null ? `Day ${d + 1}` : SLOTS[n]}
+                  {day === null ? `Day ${d + 1}` : label}
                 </span>
                 <MarkerTooltip>
-                  {p.name}, {SLOTS[n].toLowerCase()}
+                  {p.name}, {label.toLowerCase()}
                 </MarkerTooltip>
               </MapMarker>
             );
@@ -761,10 +883,12 @@ function Itinerary({
   photos = false,
   notes,
   titles,
+  times,
 }: {
   days: DistrictSpot[][];
   notes?: Record<string, string>;
   titles?: string[];
+  times?: Record<string, string>;
   roads?: Road[];
   firstDay: Date | null;
   only?: number | null;
@@ -791,7 +915,8 @@ function Itinerary({
             {titles?.[d] && (
               <p className="break-after-avoid text-sm font-semibold text-slate-800">{titles[d]}</p>
             )}
-            {road && (
+            {/* Drive days give their own distance and times. */}
+            {road && !stops[0]?.id.startsWith("trip:") && (
               <p className="break-after-avoid text-sm text-slate-600">
                 About {road.km} km and {formatDuration(road.minutes)} of driving between stops
               </p>
@@ -799,7 +924,7 @@ function Itinerary({
             {!stops.length && <p className="mt-2 text-sm text-slate-600">A free day.</p>}
             <ol className="mt-4 space-y-6 border-l-2 border-slate-200">
               {stops.map((p, n) => {
-                const Icon = SLOT_ICONS[n];
+                const { label, Icon } = slotOf(stops, n, times);
                 const hours = realHours(p);
                 return (
                   <li key={p.id} className="relative break-inside-avoid pl-5">
@@ -812,7 +937,7 @@ function Itinerary({
                       className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide"
                       style={{ color: dayColor(d) }}
                     >
-                      <Icon className="size-4" aria-hidden /> {SLOTS[n]}
+                      <Icon className="size-4" aria-hidden /> {label}
                     </p>
                     <div className={photos ? "mt-1 gap-5 sm:flex" : "mt-1"}>
                       {/* The catalogue's Unsplash pictures are stock photos of other places. */}
