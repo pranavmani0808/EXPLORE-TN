@@ -10,32 +10,70 @@ const TIMEOUT_MS = 40_000;
 
 export const nvidiaConfigured = () => Boolean(process.env["NVIDIA_API_KEY"]);
 
-/** The JSON object in a reply, also when the model wraps it in a code fence or adds words around it. */
+/** The top-level {...} blocks of a text, in order, skipping braces inside strings. */
+function jsonObjects(text: string): string[] {
+  const found: string[] = [];
+  let depth = 0;
+  let start = -1;
+  let inString = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inString) {
+      if (c === "\\") i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = depth > 0;
+    else if (c === "{") {
+      if (depth++ === 0) start = i;
+    } else if (c === "}" && depth > 0 && --depth === 0) found.push(text.slice(start, i + 1));
+  }
+  return found;
+}
+
+/** A copy of the schema rather than an answer: models sometimes echo the instructions back. */
+const isSchema = (value: unknown) =>
+  typeof value === "object" && value !== null && "properties" in value && "type" in value;
+
+/**
+ * The answer in a reply: the last JSON object in it that is not an echo of the schema, also when the
+ * model thinks aloud first, wraps it in a code fence, or leaves a comma before a closing bracket.
+ */
 function extractJson(text: string): unknown {
-  // Reasoning comes first in <think> tags, sometimes without the closing tag.
-  const cleaned = text
-    .replace(/<think>[\s\S]*?<\/think>/g, "")
-    .replace(/^[\s\S]*<\/think>/, "")
-    .trim();
-  const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/);
-  const body = fenced?.[1] ?? cleaned;
-  const end = body.lastIndexOf("}");
-  // Words before the object can hold braces too, so try each "{" until one starts valid JSON.
-  for (
-    let start = body.indexOf("{");
-    start >= 0 && start < end;
-    start = body.indexOf("{", start + 1)
-  ) {
-    const object = body.slice(start, end + 1);
+  const cleaned = text.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/^[\s\S]*<\/think>/, "");
+  for (const object of jsonObjects(cleaned).reverse()) {
     for (const candidate of [object, object.replace(/,\s*([}\]])/g, "$1")]) {
       try {
-        return JSON.parse(candidate);
+        const value: unknown = JSON.parse(candidate);
+        if (!isSchema(value)) return value;
+        break;
       } catch {
-        // A comma before a closing bracket is a common slip; otherwise try the next "{".
+        // Try the repaired text, then the object before it.
       }
     }
   }
   throw new Error("no JSON object");
+}
+
+type Schema = {
+  type?: string;
+  enum?: string[];
+  nullable?: boolean;
+  items?: Schema;
+  properties?: Record<string, Schema>;
+};
+
+/**
+ * The answer's shape in words, e.g. {"action":"plan | ask | chat","days":"integer or null"}. Models
+ * fill this in more reliably than a formal schema, which they sometimes copy back instead.
+ */
+function shapeOf(schema: Schema): unknown {
+  const orNull = schema.nullable ? " or null" : "";
+  if (schema.type === "OBJECT")
+    return Object.fromEntries(
+      Object.entries(schema.properties ?? {}).map(([k, v]) => [k, shapeOf(v)]),
+    );
+  if (schema.type === "ARRAY") return [shapeOf(schema.items ?? {})];
+  if (schema.enum) return schema.enum.join(" | ") + orNull;
+  return (schema.type ?? "string").toLowerCase() + orNull;
 }
 
 /** Asks the NVIDIA-hosted model for JSON that follows `schema` and returns it parsed. */
@@ -54,8 +92,8 @@ export async function generateJsonWithNvidia<T>(opts: {
   // the answer is parsed and checked here.
   const system = `${opts.system}
 
-Answer with ONE JSON object and nothing else: no code fence, no words before or after. It must follow this schema (OpenAPI style; "nullable" fields may be null):
-${JSON.stringify(opts.schema)}`;
+Answer with ONE JSON object and nothing else: no code fence, no words before or after. It has these fields; each value here only says what kind of value to write, so put your real answer in its place and never copy this description:
+${JSON.stringify(shapeOf(opts.schema as Schema))}`;
 
   const call = (lowEffort: boolean, temperature = Math.min(1, opts.temperature ?? 0.6)) =>
     fetch(`${base}/v1/chat/completions`, {
