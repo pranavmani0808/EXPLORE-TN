@@ -25,6 +25,10 @@ export type UnderstandResult = {
   days: number | null;
   interests: string[];
   wishes: string;
+  /** Where the trip starts, when they said so. */
+  origin: string | null;
+  /** Towns to stop at on the way, in order. */
+  stops: string[];
   reply: string;
 };
 

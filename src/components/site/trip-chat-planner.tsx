@@ -33,6 +33,7 @@ import {
 import { planTripWithAi, understandTrip, type UnderstandResult } from "@/lib/ai/trip-planner-ai-browser";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
+import { haversineKm } from "@/lib/geo-radius";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { formatDuration } from "@/lib/trip-store";
 
@@ -50,6 +51,9 @@ type Wanted = {
   days?: number | undefined;
   interests: string[];
   wishes?: string | undefined;
+  /** Road trips: where they start and the towns they stop at on the way. */
+  origin?: Destination | undefined;
+  stops?: Destination[];
 };
 type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
@@ -94,6 +98,8 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         days: wanted.days,
         interests: wanted.interests,
         wishes: wanted.wishes,
+        origin: wanted.origin?.name,
+        stops: wanted.stops?.map((s) => s.name) ?? [],
       },
     });
     return ai ? aiAnswer(text, ai) : ruleAnswer(text);
@@ -114,11 +120,22 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       }
       destination = read ?? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") };
     }
+    // A start or stop we cannot place on the map is left out, and the reply says so.
+    const origin = ai.origin ? findTown(ai.origin) : undefined;
+    const stops = ai.stops.map((n) => [n, findTown(n)] as const);
+    const unplaced = [
+      ...(ai.origin && !origin ? [ai.origin] : []),
+      ...stops.filter(([, d]) => !d).map(([n]) => n),
+    ];
     const next: Wanted = {
       destination,
       days: ai.days ?? wanted.days,
       interests: ai.interests,
       wishes: ai.wishes || undefined,
+      origin: origin ?? undefined,
+      stops: stops.flatMap(([, d]) =>
+        d && d.name.toLowerCase() !== destination?.name.toLowerCase() ? [d] : [],
+      ),
     };
     setWanted(next);
     if (!next.destination)
@@ -129,7 +146,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         ideas: ["1 day", "2 days", "3 days", "5 days"],
       };
     if (ai.action !== "plan" && ai.reply) return { say: ai.reply, ideas };
-    return makePlan({ ...next, destination: next.destination, days: next.days }, text);
+    const planned = await makePlan({ ...next, destination: next.destination, days: next.days }, text);
+    return unplaced.length
+      ? { ...planned, say: `${planned.say} I could not find ${unplaced.join(" or ")} on the map, so I left it out.` }
+      : planned;
   };
 
   const ruleAnswer = async (text: string): Promise<Answer> => {
@@ -185,8 +205,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
           candidates: aiCandidates(tripStops(catalogue, next.destination), next.interests),
         })
       : null;
-    const days = made?.days ?? planDays(catalogue, next.destination, next.days, next.interests);
-    const total = days.flat().length;
+    const atPlace = made?.days ?? planDays(catalogue, next.destination, next.days, next.interests);
+    const drive = roadTrip(catalogue, next, atPlace, made?.titles);
+    const days = drive?.days ?? atPlace;
+    const total = atPlace.flat().length;
     if (!total)
       return {
         say: `We have no places listed for ${next.destination.name} yet.`,
@@ -209,7 +231,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         "We do not list enough places to fill every day, so some parts are free.",
     ];
     return {
-      say: made?.summary || say.filter(Boolean).join(" "),
+      say: [made?.summary || say.filter(Boolean).join(" "), drive?.say].filter(Boolean).join(" "),
       ideas: [
         ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
         ...groups
@@ -222,7 +244,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         destination: next.destination,
         days,
         ...foodAndMarkets(catalogue, next.destination),
-        ...(made && { notes: made.notes, titles: made.titles }),
+        ...((made || drive) && {
+          notes: { ...made?.notes, ...drive?.notes },
+          titles: drive?.titles ?? made?.titles ?? [],
+        }),
       },
     };
   };
@@ -359,6 +384,88 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       </div>
     </MotionConfig>
   );
+}
+
+/** A town or place we can put on the map, or undefined. */
+function findTown(name: string): Destination | undefined {
+  const read = readPlanRequest(name).destination;
+  if (read?.centre) return read;
+  const found = findDestination(name);
+  return found.centre ? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") } : undefined;
+}
+
+/** Straight-line distance times 1.2, rounded to 10 km: a rough road distance for the day titles. */
+function roughRoadKm(a: Destination, b: Destination) {
+  if (!a.centre || !b.centre) return null;
+  const km = haversineKm(a.centre.lat, a.centre.lng, b.centre.lat, b.centre.lng) * 1.2;
+  return Math.max(10, Math.round(km / 10) * 10);
+}
+
+/** A map point for where the trip starts; it is not a place to visit. */
+function startPoint(origin: Destination, next: Destination): DistrictSpot {
+  const km = roughRoadKm(origin, next);
+  return {
+    id: `start:${origin.name.toLowerCase()}`,
+    name: `Start from ${origin.name}`,
+    category: "tourist-spots",
+    categoryLabel: "Start",
+    tagline: "",
+    description: `Your drive to ${next.name} starts here${km ? `, roughly ${km} km by road` : ""}. Leave early to arrive in daylight.`,
+    latitude: origin.centre!.lat,
+    longitude: origin.centre!.lng,
+    image: "",
+    rating: 0,
+    reviewsCount: 0,
+    address: origin.name,
+    timings: "",
+    highlights: [],
+    verified: false,
+  };
+}
+
+/**
+ * Road trips: a day for each stop on the way, with up to two places to rest and see there, before
+ * the days at the destination. The start town opens the first day on the map. Null when the trip
+ * has no start or stops.
+ */
+function roadTrip(
+  catalogue: DistrictSpot[],
+  next: Wanted & { destination: Destination; days: number },
+  atPlace: DistrictSpot[][],
+  titles: string[] | undefined,
+): { days: DistrictSpot[][]; titles: string[]; notes: Record<string, string>; say: string } | null {
+  const stops = next.stops ?? [];
+  if (!next.origin && !stops.length) return null;
+  const legs = [next.origin, ...stops, next.destination];
+  const leg = (from: Destination | undefined, to: Destination) => {
+    const km = from && roughRoadKm(from, to);
+    return from ? `Drive ${from.name} to ${to.name}${km ? `, roughly ${km} km` : ""}` : "";
+  };
+  const notes: Record<string, string> = {};
+  const stopDays = stops.map((stop, i) => {
+    const places = (planDays(catalogue, stop, 1, next.interests)[0] ?? []).slice(0, 2);
+    for (const p of places) notes[p.id] = `A break in ${stop.name} on the way to ${next.destination.name}.`;
+    const from = legs[i];
+    return from && i === 0 && next.origin ? [startPoint(next.origin, stop), ...places] : places;
+  });
+  const placeDays = atPlace.map((d) => [...d]);
+  // With no stops, the drive from the start town opens the first day at the destination.
+  if (!stops.length && next.origin && placeDays[0])
+    placeDays[0] = [startPoint(next.origin, next.destination), ...placeDays[0]].slice(0, SLOTS.length);
+  const lastBefore = stops.at(-1) ?? next.origin;
+  return {
+    days: [...stopDays, ...placeDays],
+    notes,
+    titles: [
+      ...stops.map((stop, i) => leg(legs[i], stop) || `Stop in ${stop.name}`),
+      ...placeDays.map((_, d) =>
+        [d === 0 ? leg(lastBefore, next.destination) : "", titles?.[d] ?? ""].filter(Boolean).join(". "),
+      ),
+    ],
+    say: stops.length
+      ? `I added ${stops.length === 1 ? "a day" : `${stops.length} days`} on the way, in ${stops.map((s) => s.name).join(" and ")}${next.origin ? `, starting from ${next.origin.name}` : ""}.`
+      : `The first day starts with the drive from ${next.origin!.name}.`,
+  };
 }
 
 /**
@@ -709,7 +816,7 @@ function Itinerary({
                     </p>
                     <div className={photos ? "mt-1 gap-5 sm:flex" : "mt-1"}>
                       {/* The catalogue's Unsplash pictures are stock photos of other places. */}
-                      {photos && !p.image.includes("images.unsplash.com") && (
+                      {photos && p.image && !p.image.includes("images.unsplash.com") && (
                         <SafeImage
                           src={p.image}
                           alt={p.name}

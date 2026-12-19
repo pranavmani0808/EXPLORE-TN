@@ -28,8 +28,10 @@ const UnderstandInput = z.object({
       days: z.number().int().min(1).max(MAX_AI_DAYS).optional(),
       interests: z.array(text(20)).max(14).default([]),
       wishes: text(200).optional(),
+      origin: text(80).optional(),
+      stops: z.array(text(80)).max(3).default([]),
     })
-    .default({ interests: [] }),
+    .default({ interests: [], stops: [] }),
 });
 
 const PlanInput = z.object({
@@ -68,9 +70,11 @@ const UNDERSTAND_SCHEMA = {
     days: { type: "INTEGER", nullable: true },
     interests: { type: "ARRAY", items: { type: "STRING", enum: [...INTEREST_KEYS] } },
     wishes: { type: "STRING" },
+    origin: { type: "STRING", nullable: true },
+    stops: { type: "ARRAY", items: { type: "STRING" } },
     reply: { type: "STRING" },
   },
-  required: ["action", "destination", "days", "interests", "wishes", "reply"],
+  required: ["action", "destination", "days", "interests", "wishes", "origin", "stops", "reply"],
 };
 
 
@@ -84,6 +88,9 @@ Read the chat and fill the fields for the trip the traveller wants now.
 - days: 1 to ${MAX_AI_DAYS}. A weekend is 2, "3 nights" is 4. Keep the current number when they do not change it. null when unknown.
 - interests: only these keys, for what they asked to see: ${INTEREST_KEYS.join(", ")}. "food" or "shopping" is market. Empty when they named nothing.
 - wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet" or "with kids, little walking"), keeping earlier wishes unless they change them. Empty if none.
+- origin: the town they start from when they say so ("from Chennai" gives "Chennai"), keeping the current one unless they change it. null when not said.
+- stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself.
+- days: the days at the destination; the planner adds a day for each stop on the way by itself.
 - action: "plan" when destination and days are known and the last message asks for a trip or a change to it; "ask" when the destination or days are still missing; "chat" for a question that does not change the trip.
 - reply: one or two sentences. For "ask", ask for what is missing. For "plan", say what you are planning. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here.`,
     prompt: `Current trip: ${JSON.stringify({
@@ -91,6 +98,8 @@ Read the chat and fill the fields for the trip the traveller wants now.
       days: current.days ?? null,
       interests: current.interests,
       wishes: current.wishes ?? "",
+      origin: current.origin ?? null,
+      stops: current.stops,
     })}
 
 Chat so far (the last line is the newest):
@@ -106,6 +115,11 @@ ${chat.join("\n")}`,
       Number(out.days) >= 1 ? Math.min(MAX_AI_DAYS, Math.round(Number(out.days))) : null,
     interests: (Array.isArray(out.interests) ? out.interests : []).filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
     wishes: String(out.wishes ?? "").slice(0, 200),
+    origin: typeof out.origin === "string" && out.origin.trim() ? out.origin.trim().slice(0, 80) : null,
+    stops: (Array.isArray(out.stops) ? out.stops : [])
+      .map((x) => String(x ?? "").trim().slice(0, 80))
+      .filter(Boolean)
+      .slice(0, 3),
     reply: String(out.reply ?? "").slice(0, 600),
   };
 }
