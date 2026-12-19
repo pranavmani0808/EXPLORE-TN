@@ -1,7 +1,8 @@
 // Generated from Wikimedia Commons metadata. Each photo is freely licensed; attribution is shown on /legal/photo-credits.
+import { DEC19_CREDITS } from "./photo-credits-dec19";
 export interface PhotoCredit { subject: string; url: string; source: string; author: string; license: string; licenseUrl: string }
 
-export const PHOTO_CREDITS: PhotoCredit[] = [
+const BASE_CREDITS: PhotoCredit[] = [
   {
     "subject": "9th Mile Shooting Spot (Wenlock Downs)",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nilgiri_Biosphere_Reserve-Wenlock_Downs-WUS06098.jpg/1280px-Nilgiri_Biosphere_Reserve-Wenlock_Downs-WUS06098.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -6746,4 +6747,23 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
+];
+
+function licenseUrl(license: string): string {
+  const m = license.match(/^CC (BY(?:-SA)?) (\d\.\d)$/);
+  if (m) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}`;
+  if (license === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0";
+  return "";
+}
+
+export const PHOTO_CREDITS: PhotoCredit[] = [
+  ...BASE_CREDITS,
+  ...DEC19_CREDITS.map(([subject, file, author, license]) => ({
+    subject,
+    url: `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=1280`,
+    source: `https://commons.wikimedia.org/wiki/File:${file}`,
+    author,
+    license,
+    licenseUrl: licenseUrl(license),
+  })),
 ];
