@@ -182,10 +182,10 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
                     alt={s.name}
                     className="h-full w-full object-cover transition duration-300 hover:scale-105"
                   />
-                  <div className="absolute top-3 left-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-[11px] font-mono font-bold text-emerald-400 capitalize">
+                  <div className="absolute top-3 left-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-xs font-mono font-bold text-emerald-400 capitalize">
                     {s.category}
                   </div>
-                  <div className="absolute top-3 right-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-[11px] font-mono text-amber-400">
+                  <div className="absolute top-3 right-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-xs font-mono text-amber-400">
                     {s.district}
                   </div>
                 </div>
@@ -198,9 +198,9 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
                 <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-3 space-y-1 text-xs">
                   <div className="flex items-center justify-between text-zinc-400">
                     <span>Scout: <strong className="text-white">{s.submittedBy}</strong></span>
-                    <span className="text-[10px] text-amber-400">{s.scoutBadge}</span>
+                    <span className="text-xs text-amber-400">{s.scoutBadge}</span>
                   </div>
-                  <div className="flex items-center gap-1 font-mono text-[11px] text-emerald-400">
+                  <div className="flex items-center gap-1 font-mono text-xs text-emerald-400">
                     <MapPin className="size-3" />
                     {s.latitude.toFixed(4)}, {s.longitude.toFixed(4)}
                   </div>

@@ -244,7 +244,7 @@ function TabItem({
       {count > 0 && (
         <span
           className={cn(
-            "flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold tabular-nums",
+            "flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-xs font-bold tabular-nums",
             "bg-muted text-muted-foreground",
           )}
         >
@@ -310,7 +310,7 @@ function UpdateRow({ update }: { update: TeamUpdate }) {
             <Badge
               variant="outline"
               className={cn(
-                "h-4 shrink-0 rounded-full border-0 px-1.5 text-[10px] font-bold",
+                "h-4 shrink-0 rounded-full border-0 px-1.5 text-xs font-bold",
                 PriorityBadgeMap[update.priority],
               )}
             >

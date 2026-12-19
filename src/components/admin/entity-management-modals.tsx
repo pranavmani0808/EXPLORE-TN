@@ -229,7 +229,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                 You are about to soft-delete user account <strong>"{userToDelete.name}"</strong> ({userToDelete.email}). This action will revoke platform access while preserving historical audit logs.
               </p>
               <div className="pt-2">
-                <label className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">
+                <label className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase">
                   Type <span className="font-bold text-rose-600">DELETE</span> to confirm:
                 </label>
                 <input
@@ -261,7 +261,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Add New Platform User</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">User Name</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">User Name</label>
                 <input
                   type="text"
                   required
@@ -272,7 +272,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">Email Address</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">Email Address</label>
                 <input
                   type="email"
                   required
@@ -284,7 +284,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
               </div>
             </div>
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase">Platform Role</label>
+              <label className="text-xs font-mono text-slate-400 uppercase">Platform Role</label>
               <select
                 value={newUserRole}
                 onChange={(e) => setNewUserRole(e.target.value as any)}
@@ -407,7 +407,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
             <div className="overflow-x-auto border border-slate-200 dark:border-white/10 rounded-2xl">
               <table className="w-full text-left text-xs font-sans">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-[10px] uppercase">
+                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-xs uppercase">
                     <th className="py-2.5 px-3">User</th>
                     <th className="py-2.5 px-3">Platform Role</th>
                     <th className="py-2.5 px-3">Status</th>
@@ -423,14 +423,14 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                       <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-white/5">
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="grid size-7 place-items-center rounded-lg bg-emerald-600 text-white font-black text-[10px]">
+                            <span className="grid size-7 place-items-center rounded-lg bg-emerald-600 text-white font-black text-xs">
                               {u.name.slice(0, 2).toUpperCase()}
                             </span>
                             <div>
                               <p className="font-bold text-slate-900 dark:text-white font-sans flex items-center gap-1.5">
-                                {u.name} {isSelf && <span className="text-[9px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">(You)</span>}
+                                {u.name} {isSelf && <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">(You)</span>}
                               </p>
-                              <p className="text-[10px] text-slate-500">{u.email}</p>
+                              <p className="text-xs text-slate-500">{u.email}</p>
                             </div>
                           </div>
                         </td>
@@ -439,7 +439,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                             disabled={currentUser?.role !== "super_admin"}
                             value={u.role}
                             onChange={(e) => handleRoleChange(u.id, e.target.value as any)}
-                            className="bg-transparent border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="bg-transparent border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             title={currentUser?.role !== "super_admin" ? "Only Super Admin can change roles" : "Change User Role"}
                           >
                             <option value="super_admin">Super Admin / Platform Owner</option>
@@ -453,11 +453,11 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                           </select>
                         </td>
                         <td className="py-3 px-3">
-                          <span className={`px-2 py-0.5 text-[9px] font-bold rounded-full border ${u.status === "ACTIVE" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30" : "bg-rose-500/10 text-rose-600 border-rose-500/30"}`}>
+                          <span className={`px-2 py-0.5 text-xs font-bold rounded-full border ${u.status === "ACTIVE" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30" : "bg-rose-500/10 text-rose-600 border-rose-500/30"}`}>
                             {u.status}
                           </span>
                         </td>
-                        <td className="py-3 px-3 text-slate-400 text-[11px]">{u.lastLogin}</td>
+                        <td className="py-3 px-3 text-slate-400 text-xs">{u.lastLogin}</td>
                         <td className="py-3 px-3 text-right space-x-1 font-sans">
                           <button
                             onClick={() => setSelectedUser(u)}
@@ -669,7 +669,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Ingest Verified Destination Node</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">Place Name</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">Place Name</label>
                 <input
                   type="text"
                   required
@@ -680,7 +680,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">District</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">District</label>
                 <input
                   type="text"
                   required
@@ -693,7 +693,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">Category</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">Category</label>
                 <select
                   value={newPlaceCategory}
                   onChange={(e) => setNewPlaceCategory(e.target.value)}
@@ -707,7 +707,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                 </select>
               </div>
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">Latitude (8.0°–13.6°N)</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">Latitude (8.0°–13.6°N)</label>
                 <input
                   type="text"
                   value={newPlaceLat}
@@ -716,7 +716,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-slate-400 uppercase">Longitude (76.0°–80.5°E)</label>
+                <label className="text-xs font-mono text-slate-400 uppercase">Longitude (76.0°–80.5°E)</label>
                 <input
                   type="text"
                   value={newPlaceLng}
@@ -726,7 +726,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
               </div>
             </div>
             <div>
-              <label className="text-[10px] font-mono text-slate-400 uppercase">Tagline / Short Summary</label>
+              <label className="text-xs font-mono text-slate-400 uppercase">Tagline / Short Summary</label>
               <input
                 type="text"
                 placeholder="70 hairpin bends mountain trail"
@@ -756,7 +756,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
             <div className="relative h-36 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
               <img src={selectedPlace.image} alt={selectedPlace.name} className="size-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 flex flex-col justify-end text-white">
-                <span className="px-2.5 py-0.5 bg-emerald-500 text-black text-[10px] font-mono font-bold rounded-full w-fit uppercase">
+                <span className="px-2.5 py-0.5 bg-emerald-500 text-black text-xs font-mono font-bold rounded-full w-fit uppercase">
                   VERIFIED DESTINATION
                 </span>
                 <h3 className="text-xl font-extrabold mt-1">{selectedPlace.name}</h3>
@@ -804,7 +804,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                   <p className="text-xs text-slate-500 font-mono">Edit exact WGS84 latitude & longitude coordinates:</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[10px] font-mono text-slate-400 uppercase">Latitude</label>
+                      <label className="text-xs font-mono text-slate-400 uppercase">Latitude</label>
                       <input
                         type="text"
                         value={lat}
@@ -813,7 +813,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-mono text-slate-400 uppercase">Longitude</label>
+                      <label className="text-xs font-mono text-slate-400 uppercase">Longitude</label>
                       <input
                         type="text"
                         value={lng}
@@ -858,7 +858,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
             <div className="overflow-x-auto border border-slate-200 dark:border-white/10 rounded-2xl">
               <table className="w-full text-left text-xs font-sans">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-[10px] uppercase">
+                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-xs uppercase">
                     <th className="py-2.5 px-3">Destination</th>
                     <th className="py-2.5 px-3">District</th>
                     <th className="py-2.5 px-3">Category</th>
@@ -873,7 +873,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                       <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{p.district}</td>
                       <td className="py-3 px-3 text-blue-600 dark:text-blue-400 capitalize">{p.category}</td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[9px] font-bold rounded-full border border-emerald-500/30 uppercase">
+                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-bold rounded-full border border-emerald-500/30 uppercase">
                           VERIFIED
                         </span>
                       </td>

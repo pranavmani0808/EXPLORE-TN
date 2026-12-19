@@ -245,11 +245,11 @@ function ProfilePage() {
           </span>
           <div className="min-w-52 flex-1 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-3 py-1 bg-sky-50 text-sky-700 font-mono text-[11px] font-bold rounded-full border border-sky-200 flex items-center gap-1">
+              <span className="px-3 py-1 bg-sky-50 text-sky-700 font-mono text-xs font-bold rounded-full border border-sky-200 flex items-center gap-1">
                 <Shield className="size-3 text-sky-600" /> Platform Role: {user.role.replace("_", " ").toUpperCase()}
               </span>
 
-              <span className="px-3 py-1 bg-amber-50 text-amber-700 font-mono text-[11px] font-bold rounded-full border border-amber-200">
+              <span className="px-3 py-1 bg-amber-50 text-amber-700 font-mono text-xs font-bold rounded-full border border-amber-200">
                 🏕️ Explorer Rank: {rankTitle}
               </span>
             </div>
@@ -310,7 +310,7 @@ function ProfilePage() {
               className="rounded-3xl border border-sky-100 bg-white p-6 shadow-sm text-slate-900 flex flex-col justify-between"
             >
               <div>
-                <p className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-slate-500">
+                <p className="flex items-center gap-2 text-xs font-mono uppercase tracking-wide text-slate-500">
                   <s.icon className="size-4 text-sky-600" aria-hidden /> {s.label}
                 </p>
                 <p className="mt-3 font-bold text-4xl text-slate-900 tracking-tight">{s.value}</p>
@@ -329,7 +329,7 @@ function ProfilePage() {
                 <p className="text-sm font-bold flex items-center gap-2 text-slate-900">
                   <MapPin className="size-4 text-sky-600" /> Exploration Map
                 </p>
-                <span className="text-[10px] font-mono text-slate-500">{placesVisited} Pins Logged</span>
+                <span className="text-xs font-mono text-slate-500">{placesVisited} Pins Logged</span>
               </div>
 
               {placesVisited === 0 && (
@@ -445,7 +445,7 @@ function ProfilePage() {
                               >
                                 {place.name}
                               </Link>
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
+                              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">
                                 {place.category} • {place.district}
                               </p>
                             </div>
@@ -503,7 +503,7 @@ function ProfilePage() {
                     Update your password using current credentials or request a recovery link.
                   </p>
                 </div>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-bold border border-sky-200">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-bold border border-sky-200">
                   Auth Vault
                 </span>
               </div>
@@ -538,7 +538,7 @@ function ProfilePage() {
               {activePasswordTab === "change" && (
                 <form onSubmit={handleUpdatePasswordWithOld} className="space-y-3.5">
                   <div>
-                    <label className="text-[11px] font-mono uppercase font-bold text-slate-600">
+                    <label className="text-xs font-mono uppercase font-bold text-slate-600">
                       Current (Old) Password
                     </label>
                     <div className="relative mt-1">
@@ -556,7 +556,7 @@ function ProfilePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="text-[11px] font-mono uppercase font-bold text-slate-600">
+                      <label className="text-xs font-mono uppercase font-bold text-slate-600">
                         New Password
                       </label>
                       <div className="relative mt-1">
@@ -573,7 +573,7 @@ function ProfilePage() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] font-mono uppercase font-bold text-slate-600">
+                      <label className="text-xs font-mono uppercase font-bold text-slate-600">
                         Confirm New Password
                       </label>
                       <div className="relative mt-1">
@@ -624,7 +624,7 @@ function ProfilePage() {
                     <p className="text-xs text-slate-600 dark:text-slate-300 font-mono">
                       Logged in account email: <strong className="text-emerald-600 dark:text-emerald-400">{currentUser.email}</strong>
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       If you have forgotten your password or want to reset it without entering your old password, click below. A secure one-time password reset link will be dispatched to your email.
                     </p>
                   </div>

@@ -137,7 +137,7 @@ export function LocationExplorerPanel({
             <span>Location Discovery</span>
           </div>
           <h2 className="text-lg font-black text-slate-900 leading-tight mt-0.5">{location.canonicalName || location.name}</h2>
-          <p className="text-[11px] text-slate-400">{location.district}, {location.state} · {nearbyPlaces.length} places nearby</p>
+          <p className="text-xs text-slate-400">{location.district}, {location.state} · {nearbyPlaces.length} places nearby</p>
         </div>
         {onClose && (
           <button
@@ -152,35 +152,35 @@ export function LocationExplorerPanel({
 
       {/* Quick Plan Presets Bar */}
       <div className="py-3 border-b border-slate-200">
-        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mb-2">
+        <div className="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono mb-2">
           ⚡ 1-Click Quick Plan Presets
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
             onClick={() => handleQuickPlan("temple")}
-            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-amber-500/40 text-[11px] font-bold text-amber-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-amber-500/40 text-xs font-bold text-amber-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
           >
             🛕 Temple Trail
           </button>
           <button
             type="button"
             onClick={() => handleQuickPlan("heritage")}
-            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-purple-500/40 text-[11px] font-bold text-purple-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-purple-500/40 text-xs font-bold text-purple-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
           >
             🏰 Heritage Walk
           </button>
           <button
             type="button"
             onClick={() => handleQuickPlan("food")}
-            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-[11px] font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-xs font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
           >
             🍲 Local Food
           </button>
           <button
             type="button"
             onClick={() => handleQuickPlan("nature")}
-            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-[11px] font-bold text-sky-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-xs font-bold text-sky-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
           >
             🌲 Nature & Views
           </button>
@@ -240,15 +240,15 @@ export function LocationExplorerPanel({
                     <h4 className="text-xs font-extrabold text-slate-900">{place.canonicalName || place.name}</h4>
                     {place.verified && <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />}
                   </div>
-                  <p className="text-[10px] text-slate-400 mt-0.5 line-clamp-1">{place.tagline}</p>
+                  <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{place.tagline}</p>
                 </div>
-                <span className="text-[10px] text-sky-600 font-mono font-bold shrink-0 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
+                <span className="text-xs text-sky-600 font-mono font-bold shrink-0 bg-sky-500/10 px-2 py-0.5 rounded-full border border-sky-500/20">
                   {distKm === 0 ? "Hub" : `${distKm} km`}
                 </span>
               </div>
 
               <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-slate-200">
-                <div className="flex items-center gap-2 text-[10px] text-slate-300">
+                <div className="flex items-center gap-2 text-xs text-slate-300">
                   <span className="flex items-center gap-0.5 text-amber-400 font-bold">
                     <Star className="w-3 h-3 fill-amber-400" /> {place.rating}
                   </span>
@@ -262,7 +262,7 @@ export function LocationExplorerPanel({
                     e.stopPropagation();
                     togglePlaceSelection(place.id);
                   }}
-                  className={`px-3 py-1 rounded-full text-[10px] font-bold transition flex items-center gap-1 cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
                     isAdded
                       ? "bg-sky-500/20 text-emerald-300 border border-sky-500/40"
                       : "bg-sky-500 hover:bg-emerald-400 text-black font-extrabold shadow-md"
@@ -298,7 +298,7 @@ export function LocationExplorerPanel({
                 setCustomOriginId(e.target.value);
               }
             }}
-            className="bg-white/10 border border-sky-200 rounded-lg px-2 py-1 text-[11px] text-slate-900 focus:outline-none cursor-pointer"
+            className="bg-white/10 border border-sky-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:outline-none cursor-pointer"
           >
             <option value="current" className="bg-white text-slate-900">📍 My Current Location</option>
             <option value="chennai" className="bg-white text-slate-900">📍 Chennai</option>

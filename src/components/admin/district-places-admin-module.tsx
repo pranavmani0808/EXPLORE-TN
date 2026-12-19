@@ -331,9 +331,9 @@ export function DistrictPlacesAdminModule() {
           <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
             <div>
               <h3 className="font-bold text-sm text-white">Select District Table</h3>
-              <p className="text-[11px] text-zinc-400">{districtList.length} Tamil Nadu Districts</p>
+              <p className="text-xs text-zinc-400">{districtList.length} Tamil Nadu Districts</p>
             </div>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold">
               38 Active
             </span>
           </div>
@@ -370,14 +370,14 @@ export function DistrictPlacesAdminModule() {
                       <p className={`text-xs truncate ${isSelected ? "text-zinc-950 font-bold" : "text-white font-medium"}`}>
                         {d.name.replace(/\s+District$/i, "")}
                       </p>
-                      <p className={`text-[10px] truncate ${isSelected ? "text-zinc-900/80" : "text-zinc-500"}`}>
+                      <p className={`text-xs truncate ${isSelected ? "text-zinc-900/80" : "text-zinc-500"}`}>
                         {d.region}
                       </p>
                     </div>
                   </div>
 
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 ${
+                    className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold shrink-0 ${
                       isSelected
                         ? "bg-zinc-950 text-amber-300"
                         : "bg-zinc-800 text-zinc-400"
@@ -456,7 +456,7 @@ export function DistrictPlacesAdminModule() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/80 text-[11px] font-mono uppercase text-zinc-400">
+                  <tr className="border-b border-zinc-800 bg-zinc-950/80 text-xs font-mono uppercase text-zinc-400">
                     <th className="py-3 px-4">Place Name & Image</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4 hidden md:table-cell">Coordinates</th>
@@ -470,7 +470,7 @@ export function DistrictPlacesAdminModule() {
                       <td colSpan={5} className="py-10 text-center text-zinc-400">
                         <Compass className="size-8 mx-auto text-zinc-600 mb-2" />
                         <p className="font-semibold">No places found in {currentDistrict.name} matching filter.</p>
-                        <p className="text-[11px] text-zinc-500 mt-1">Click "Add Place" above to add new tourist spots, food shops, or temples.</p>
+                        <p className="text-xs text-zinc-500 mt-1">Click "Add Place" above to add new tourist spots, food shops, or temples.</p>
                       </td>
                     </tr>
                   ) : (
@@ -497,7 +497,7 @@ export function DistrictPlacesAdminModule() {
                                 <p className="font-bold text-white text-sm hover:text-amber-400 transition-colors">
                                   {spot.name}
                                 </p>
-                                <p className="text-[11px] text-zinc-400 line-clamp-1 max-w-[220px]">
+                                <p className="text-xs text-zinc-400 line-clamp-1 max-w-[220px]">
                                   {spot.tagline}
                                 </p>
                               </div>
@@ -506,7 +506,7 @@ export function DistrictPlacesAdminModule() {
 
                           {/* Category Badge */}
                           <td className="py-3 px-4 whitespace-nowrap">
-                            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-800 border border-zinc-700 text-zinc-200">
+                            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-800 border border-zinc-700 text-zinc-200">
                               {spot.category === "tourist-spots" && "🏛️ Tourist"}
                               {spot.category === "food-spots" && "🍲 Food"}
                               {spot.category === "temples" && "🛕 Temple"}
@@ -518,7 +518,7 @@ export function DistrictPlacesAdminModule() {
                           </td>
 
                           {/* Coordinates */}
-                          <td className="py-3 px-4 hidden md:table-cell text-zinc-400 font-mono text-[11px] whitespace-nowrap">
+                          <td className="py-3 px-4 hidden md:table-cell text-zinc-400 font-mono text-xs whitespace-nowrap">
                             {spot.latitude.toFixed(4)}, {spot.longitude.toFixed(4)}
                           </td>
 
@@ -589,11 +589,11 @@ export function DistrictPlacesAdminModule() {
 
                 <div className="md:col-span-2 space-y-3 text-xs">
                   <div>
-                    <span className="text-zinc-500 uppercase tracking-widest text-[10px] font-mono">Description:</span>
+                    <span className="text-zinc-500 uppercase tracking-widest text-xs font-mono">Description:</span>
                     <p className="text-zinc-300 mt-0.5 leading-relaxed">{inspectSpot.description}</p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800 text-[11px]">
+                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800 text-xs">
                     <div>
                       <span className="text-zinc-500">Address:</span>
                       <p className="text-zinc-300 font-medium">{inspectSpot.address}</p>
@@ -605,10 +605,10 @@ export function DistrictPlacesAdminModule() {
                   </div>
 
                   <div className="pt-2 border-t border-zinc-800">
-                    <span className="text-zinc-500 text-[10px] font-mono uppercase">Highlights:</span>
+                    <span className="text-zinc-500 text-xs font-mono uppercase">Highlights:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {inspectSpot.highlights.map((h, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px]">
+                        <span key={i} className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-xs">
                           ✓ {h}
                         </span>
                       ))}

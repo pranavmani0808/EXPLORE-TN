@@ -282,7 +282,7 @@ function TrailPage() {
                             href={`https://www.google.com/maps/dir/?api=1&destination=${stop.latitude},${stop.longitude}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:underline"
                           >
                             <span>Google Maps</span>
                             <ExternalLink className="size-3" />
@@ -320,11 +320,11 @@ function TrailPage() {
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 font-mono text-[10px] font-bold border border-sky-100">
+                      <span className="px-2.5 py-0.5 rounded-md bg-sky-50 text-sky-700 font-mono text-xs font-bold border border-sky-100">
                         Stop #{i + 1}
                       </span>
                       {stop.code && (
-                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-mono text-[10px] font-bold border border-amber-200">
+                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-mono text-xs font-bold border border-amber-200">
                           🚂 {stop.code}
                         </span>
                       )}
@@ -335,17 +335,17 @@ function TrailPage() {
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">{stop.name}</h3>
                     {stop.stationType && (
-                      <span className="inline-block mt-1 text-[11px] font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                      <span className="inline-block mt-1 text-xs font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
                         {stop.stationType}
                       </span>
                     )}
                     <p className="text-xs text-slate-600 mt-1.5">{stop.description}</p>
                     {stop.heritageFact && (
-                      <p className="text-[11px] text-amber-800 bg-amber-50/70 border border-amber-200/60 rounded-xl p-2.5 mt-2">
+                      <p className="text-xs text-amber-800 bg-amber-50/70 border border-amber-200/60 rounded-xl p-2.5 mt-2">
                         💡 <strong>Rail Heritage:</strong> {stop.heritageFact}
                       </p>
                     )}
-                    <p className="text-[11px] font-mono text-slate-400 mt-2">
+                    <p className="text-xs font-mono text-slate-400 mt-2">
                       Coordinates: {stop.latitude.toFixed(4)}°N, {stop.longitude.toFixed(4)}°E
                     </p>
                   </div>

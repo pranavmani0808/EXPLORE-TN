@@ -41,7 +41,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
           </defs>
         </svg>
 
-        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-emerald-500/30 backdrop-blur-md">
+        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-emerald-500/30 backdrop-blur-md">
           <span>🗿 Vivekananda Rock & Thiruvalluvar Statue</span>
         </div>
       </div>
@@ -62,7 +62,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
           </g>
         </svg>
 
-        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-[11px] font-extrabold text-amber-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-amber-500/30 backdrop-blur-md">
+        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-xs font-extrabold text-amber-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-amber-500/30 backdrop-blur-md">
           <span>🛕 Meenakshi Temple Gopuram</span>
         </div>
       </div>
@@ -82,7 +82,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
           <line x1="330" y1="100" x2="330" y2="130" stroke="#0284c7" strokeWidth="6" />
         </svg>
 
-        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-[11px] font-extrabold text-cyan-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-cyan-500/30 backdrop-blur-md">
+        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-xs font-extrabold text-cyan-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-cyan-500/30 backdrop-blur-md">
           <span>🌉 Pamban Sea Bridge & Ocean Corridor</span>
         </div>
       </div>
@@ -93,7 +93,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
     <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 p-4 border border-emerald-500/30 shadow-xl text-white ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Tamil Nadu Discovery</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Tamil Nadu Discovery</span>
           <h4 className="font-bold text-sm text-white">Southern Coastal & Heritage Corridor</h4>
         </div>
         <span className="text-2xl">🌴</span>

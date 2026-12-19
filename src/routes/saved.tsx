@@ -242,7 +242,7 @@ function SavedPlacesPage() {
               <Bookmark className="size-4" />
               <span>Saved Places</span>
               <span
-                className={`ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "places"
                     ? "bg-white/20 text-white"
                     : "bg-slate-200 text-slate-700"
@@ -264,7 +264,7 @@ function SavedPlacesPage() {
               <RouteIcon className="size-4" />
               <span>Saved Routes & Trips</span>
               <span
-                className={`ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "routes"
                     ? "bg-white/20 text-white"
                     : "bg-slate-200 text-slate-700"
@@ -286,7 +286,7 @@ function SavedPlacesPage() {
               <Calendar className="size-4" />
               <span>Saved Events & Festivals</span>
               <span
-                className={`ml-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "events"
                     ? "bg-white/20 text-white"
                     : "bg-slate-200 text-slate-700"
@@ -423,10 +423,10 @@ function SavedPlacesPage() {
 
                         {/* Category & District Tags */}
                         <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-                          <span className="rounded-full bg-sky-500/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-black text-white uppercase shadow">
+                          <span className="rounded-full bg-sky-500/90 backdrop-blur-md px-2.5 py-1 text-xs font-mono font-black text-white uppercase shadow">
                             {place.category || "Place"}
                           </span>
-                          <span className="rounded-full bg-black/60 backdrop-blur-md border border-white/20 px-2.5 py-1 text-[10px] font-mono font-bold text-white shadow">
+                          <span className="rounded-full bg-black/60 backdrop-blur-md border border-white/20 px-2.5 py-1 text-xs font-mono font-bold text-white shadow">
                             {place.district}
                           </span>
                         </div>
@@ -530,7 +530,7 @@ function SavedPlacesPage() {
                         <p className="text-sm font-black text-slate-900 dark:text-white truncate">
                           {d.title}
                         </p>
-                        <p className="text-[11px] text-slate-500 truncate">
+                        <p className="text-xs text-slate-500 truncate">
                           {d.stops.map((s) => s.name).join(" → ")}
                         </p>
                       </div>
@@ -598,7 +598,7 @@ function SavedPlacesPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[10px] font-bold border border-emerald-500/20 mb-2">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold border border-emerald-500/20 mb-2">
                           <RouteIcon className="size-3" />
                           <span>{route.status}</span>
                         </div>

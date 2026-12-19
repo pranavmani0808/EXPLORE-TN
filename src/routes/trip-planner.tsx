@@ -150,11 +150,11 @@ function NearbyPlaceCard({
           <div className="flex items-center justify-center h-full text-4xl">{emoji}</div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <span className={`absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded-full border ${colorCls}`}>
+        <span className={`absolute top-2 left-2 text-xs font-bold px-2 py-0.5 rounded-full border ${colorCls}`}>
           {emoji} {place.primaryCategory}
         </span>
         {place.rating && (
-          <span className="absolute top-2 right-2 text-[10px] font-bold text-amber-300 flex items-center gap-0.5 bg-black/50 px-1.5 py-0.5 rounded-full">
+          <span className="absolute top-2 right-2 text-xs font-bold text-amber-300 flex items-center gap-0.5 bg-black/50 px-1.5 py-0.5 rounded-full">
             <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" /> {place.rating}
           </span>
         )}
@@ -165,14 +165,14 @@ function NearbyPlaceCard({
         <h4 className="font-bold text-slate-900 text-xs leading-tight line-clamp-2">
           {place.canonicalName || place.name}
         </h4>
-        <p className="text-[10px] text-slate-600 line-clamp-2">{place.tagline || place.description}</p>
+        <p className="text-xs text-slate-600 line-clamp-2">{place.tagline || place.description}</p>
 
         {/* Distance badges */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="flex items-center gap-1 text-[10px] text-sky-700 font-semibold bg-sky-100 px-1.5 py-0.5 rounded-full border border-sky-200">
+          <span className="flex items-center gap-1 text-xs text-sky-700 font-semibold bg-sky-100 px-1.5 py-0.5 rounded-full border border-sky-200">
             <Navigation className="w-2.5 h-2.5" /> {place.distanceKm} km
           </span>
-          <span className="flex items-center gap-1 text-[10px] text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full border border-sky-200">
+          <span className="flex items-center gap-1 text-xs text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded-full border border-sky-200">
             <Clock className="w-2.5 h-2.5" /> ~{formatDuration(place.estimatedDriveMins)}
           </span>
         </div>
@@ -182,14 +182,14 @@ function NearbyPlaceCard({
           <button
             type="button"
             onClick={() => onOpenDetails?.(place)}
-            className="flex-1 py-1.5 rounded-xl text-[11px] font-bold bg-sky-50 border border-sky-100 text-slate-700 hover:text-slate-900 hover:bg-sky-100 transition cursor-pointer"
+            className="flex-1 py-1.5 rounded-xl text-xs font-bold bg-sky-50 border border-sky-100 text-slate-700 hover:text-slate-900 hover:bg-sky-100 transition cursor-pointer"
           >
             Details
           </button>
           <button
             type="button"
             onClick={() => onAddToTrip(place)}
-            className={`flex-[1.4] py-1.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+            className={`flex-[1.4] py-1.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer ${
               isInTrip
                 ? "bg-sky-100 border border-sky-300 text-sky-700"
                 : "bg-sky-100 border border-sky-200 text-sky-700 hover:bg-sky-400 hover:text-black hover:border-sky-500"
@@ -221,7 +221,7 @@ function LocationInput({
 }) {
   return (
     <div className="relative">
-      <label className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">{label}</label>
+      <label className="text-xs font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">{label}</label>
       <div className="flex items-center gap-2 bg-sky-50 border border-sky-200 focus-within:border-sky-500 px-3 py-2.5 rounded-xl transition">
         <span className="text-sky-700 shrink-0">{icon}</span>
         <input
@@ -257,7 +257,7 @@ function LocationInput({
                 <MapPin className="w-3.5 h-3.5 text-sky-700 shrink-0" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-slate-900 truncate">{s.name}</p>
-                  <p className="text-[10px] text-slate-600 truncate">{s.sublabel}</p>
+                  <p className="text-xs text-slate-600 truncate">{s.sublabel}</p>
                 </div>
               </button>
             ))}
@@ -670,17 +670,17 @@ function TripPlannerPage() {
           <Compass className="w-5 h-5 text-sky-700" />
           <div>
             <h1 className="text-sm font-extrabold text-slate-900">Smart Trip Planner</h1>
-            <p className="text-[10px] text-slate-600">Plan · Discover · Explore Tamil Nadu</p>
+            <p className="text-xs text-slate-600">Plan · Discover · Explore Tamil Nadu</p>
           </div>
           {activeTrip && (
             <div className="ml-auto flex items-center gap-2">
-              <span className="text-[10px] font-semibold text-sky-700 bg-sky-100 border border-sky-200 px-2 py-1 rounded-full">
+              <span className="text-xs font-semibold text-sky-700 bg-sky-100 border border-sky-200 px-2 py-1 rounded-full">
                 🗺️ {[activeTrip.originName, activeTrip.destinationName].filter(Boolean).join(" → ") || "My plan"}
               </span>
               <button
                 type="button"
                 onClick={handleClearTrip}
-                className="text-[10px] text-rose-700 hover:text-rose-900 flex items-center gap-1 cursor-pointer"
+                className="text-xs text-rose-700 hover:text-rose-900 flex items-center gap-1 cursor-pointer"
               >
                 <Trash2 className="w-3 h-3" /> Clear
               </button>
@@ -727,7 +727,7 @@ function TripPlannerPage() {
                           setOriginCoords(coords);
                         }
                       }}
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                         originName === c ? "bg-sky-500 text-black" : "bg-sky-50 border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
                       }`}
                     >
@@ -770,7 +770,7 @@ function TripPlannerPage() {
                     {extraStops.map((stop, i) => (
                       <div key={stop.id} className="flex items-center justify-between bg-amber-50 border border-amber-500/25 px-3 py-1.5 rounded-xl text-xs">
                         <span className="flex items-center gap-2 text-amber-800">
-                          <span className="w-4 h-4 bg-amber-500 text-black rounded-full flex items-center justify-center text-[9px] font-black">{i + 1}</span>
+                          <span className="w-4 h-4 bg-amber-500 text-black rounded-full flex items-center justify-center text-xs font-black">{i + 1}</span>
                           {stop.name}
                         </span>
                         <button type="button" onClick={() => handleRemoveStop(stop.id)} className="text-slate-600 hover:text-rose-700">
@@ -797,7 +797,7 @@ function TripPlannerPage() {
                   />
                 </div>
 
-                <p className="text-[10px] text-slate-600">
+                <p className="text-xs text-slate-600">
                   Place names ©{" "}
                   <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">
                     OpenStreetMap contributors
@@ -807,7 +807,7 @@ function TripPlannerPage() {
                 {/* Date & Time */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">Travel Date</label>
+                    <label className="text-xs font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">Travel Date</label>
                     <div className="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2.5 rounded-xl">
                       <Calendar className="w-3.5 h-3.5 text-sky-700" />
                       <input
@@ -819,7 +819,7 @@ function TripPlannerPage() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">Departure</label>
+                    <label className="text-xs font-mono font-bold text-slate-600 uppercase tracking-widest block mb-1">Departure</label>
                     <div className="flex items-center gap-2 bg-sky-50 border border-sky-200 px-3 py-2.5 rounded-xl">
                       <Timer className="w-3.5 h-3.5 text-sky-700" />
                       <input
@@ -834,7 +834,7 @@ function TripPlannerPage() {
 
                 {/* Travel Mode */}
                 <div>
-                  <label className="text-[10px] font-mono font-bold text-slate-600 uppercase tracking-widest block mb-2">Travel Mode</label>
+                  <label className="text-xs font-mono font-bold text-slate-600 uppercase tracking-widest block mb-2">Travel Mode</label>
                   <div className="grid grid-cols-4 gap-2">
                     {([
                       { id: "driving", label: "Car", icon: <Car className="w-4 h-4" /> },
@@ -853,7 +853,7 @@ function TripPlannerPage() {
                         }`}
                       >
                         {mode.icon}
-                        <span className="text-[10px]">{mode.label}</span>
+                        <span className="text-xs">{mode.label}</span>
                       </button>
                     ))}
                   </div>
@@ -885,28 +885,28 @@ function TripPlannerPage() {
                   <div className="flex items-center gap-2 border-b border-sky-100 pb-3">
                     <CheckCircle2 className="w-4 h-4 text-sky-700" />
                     <h3 className="font-bold text-sm text-slate-900">Route Summary</h3>
-                    <span className="text-[9px] font-mono text-slate-600 ml-auto">via {routeResult.provider?.split(" ")[0] || "OSRM"}</span>
+                    <span className="text-xs font-mono text-slate-600 ml-auto">via {routeResult.provider?.split(" ")[0] || "OSRM"}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div className="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center">
                       <Navigation className="w-4 h-4 text-sky-700 mx-auto mb-1" />
-                      <p className="text-[10px] font-mono text-slate-600 uppercase">Distance</p>
+                      <p className="text-xs font-mono text-slate-600 uppercase">Distance</p>
                       <p className="text-lg font-black text-sky-700">{routeResult.distanceKm}<span className="text-xs font-bold ml-0.5">km</span></p>
                     </div>
                     <div className="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center">
                       <Clock className="w-4 h-4 text-sky-700 mx-auto mb-1" />
-                      <p className="text-[10px] font-mono text-slate-600 uppercase">Est. Time</p>
+                      <p className="text-xs font-mono text-slate-600 uppercase">Est. Time</p>
                       <p className="text-lg font-black text-sky-700">{formatDuration(routeResult.durationMinutes)}</p>
                     </div>
                     <div className="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center">
                       <Fuel className="w-4 h-4 text-amber-800 mx-auto mb-1" />
-                      <p className="text-[10px] font-mono text-slate-600 uppercase">Fuel Est.</p>
+                      <p className="text-xs font-mono text-slate-600 uppercase">Fuel Est.</p>
                       <p className="text-lg font-black text-amber-800">₹{fuelCost}</p>
                     </div>
                     <div className="bg-sky-50 border border-sky-100 rounded-2xl p-3 text-center">
                       <MapPin className="w-4 h-4 text-purple-800 mx-auto mb-1" />
-                      <p className="text-[10px] font-mono text-slate-600 uppercase">Stops</p>
+                      <p className="text-xs font-mono text-slate-600 uppercase">Stops</p>
                       <p className="text-lg font-black text-purple-800">{extraStops.length + 2}</p>
                     </div>
                   </div>
@@ -934,13 +934,13 @@ function TripPlannerPage() {
                   {/* Route line: origin → stops → dest */}
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-[9px] shrink-0">S</span>
+                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-xs shrink-0">S</span>
                       <span className="text-sky-700 font-semibold">{originName}</span>
                     </div>
                     {extraStops.map((stop, i) => (
                       <div key={stop.id} className="flex items-center gap-2 text-xs pl-1">
                         <span className="w-3 h-3 border-l-2 border-sky-200 ml-1 mr-1 inline-block" />
-                        <span className="w-5 h-5 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-[9px] shrink-0">{i + 1}</span>
+                        <span className="w-5 h-5 rounded-full bg-amber-500 text-black font-bold flex items-center justify-center text-xs shrink-0">{i + 1}</span>
                         <span className="text-amber-800 font-semibold truncate">{stop.name}</span>
                         <button type="button" onClick={() => handleRemoveStop(stop.id)} className="ml-auto text-slate-500 hover:text-rose-700">
                           <X className="w-3 h-3" />
@@ -948,7 +948,7 @@ function TripPlannerPage() {
                       </div>
                     ))}
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-[9px] shrink-0">E</span>
+                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-xs shrink-0">E</span>
                       <span className="text-sky-700 font-semibold">{destName}</span>
                     </div>
                   </div>
@@ -966,7 +966,7 @@ function TripPlannerPage() {
                     <h3 className="font-bold text-xs text-sky-700 flex items-center gap-2">
                       <Bookmark className="w-3.5 h-3.5" /> My Trip Stops ({activeTrip.stops.length})
                     </h3>
-                    <button type="button" onClick={handleClearTrip} className="text-[10px] text-slate-600 hover:text-rose-700 flex items-center gap-1">
+                    <button type="button" onClick={handleClearTrip} className="text-xs text-slate-600 hover:text-rose-700 flex items-center gap-1">
                       <Trash2 className="w-3 h-3" /> Clear All
                     </button>
                   </div>
@@ -974,7 +974,7 @@ function TripPlannerPage() {
                     {activeTrip.stops.map((stop) => (
                       <div key={stop.id} className="flex items-center justify-between bg-sky-50 border border-sky-100 px-3 py-2 rounded-xl text-xs">
                         <span className="text-slate-900 font-medium truncate flex-1">{stop.name}</span>
-                        <span className="text-slate-600 text-[10px] ml-2 shrink-0">{stop.district}</span>
+                        <span className="text-slate-600 text-xs ml-2 shrink-0">{stop.district}</span>
                         <button type="button" onClick={() => handleRemoveStop(stop.id)} className="ml-2 text-slate-500 hover:text-rose-700 shrink-0">
                           <X className="w-3 h-3" />
                         </button>
@@ -1002,7 +1002,7 @@ function TripPlannerPage() {
 
               {/* Map tip */}
               {routeResult && (
-                <p className="text-[10px] text-slate-600 text-center mt-2 flex items-center justify-center gap-1">
+                <p className="text-xs text-slate-600 text-center mt-2 flex items-center justify-center gap-1">
                   <Info className="w-3 h-3" /> Blue line = OSRM road network route · Green = Origin · Blue = Destination
                 </p>
               )}
@@ -1030,7 +1030,7 @@ function TripPlannerPage() {
                       key={c.id}
                       type="button"
                       onClick={() => setNearbyCategory(c.id)}
-                      className={`px-3 py-1 rounded-full text-[11px] font-bold shrink-0 transition cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition cursor-pointer ${
                         nearbyCategory === c.id
                           ? "bg-sky-500 text-black shadow"
                           : "bg-white border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
@@ -1090,7 +1090,7 @@ function TripPlannerPage() {
                       key={band.id}
                       type="button"
                       onClick={() => setExploreRangeKm(band.id)}
-                      className={`px-3 py-1 rounded-full text-[11px] font-bold shrink-0 transition cursor-pointer ${
+                      className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition cursor-pointer ${
                         exploreRangeKm === band.id
                           ? "bg-sky-500 text-slate-900 shadow"
                           : "bg-white border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
@@ -1127,7 +1127,7 @@ function TripPlannerPage() {
                       />
                     ))}
                   </div>
-                  <p className="text-[10px] text-slate-600 text-center">
+                  <p className="text-xs text-slate-600 text-center">
                     Distances shown are straight-line estimates. Road distances are approximately 28% longer.
                   </p>
                 </>

@@ -169,7 +169,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
             }}
           />
 
-          <div className="absolute top-4 left-4 text-[10px] text-emerald-400/80 uppercase tracking-widest font-mono select-none pointer-events-none z-10 bg-slate-900/80 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
+          <div className="absolute top-4 left-4 text-xs text-emerald-400/80 uppercase tracking-widest font-mono select-none pointer-events-none z-10 bg-slate-900/80 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
             Vector Spatial Canvas • WGS 84 • Tamil Nadu [11.1085° N, 78.3379° E]
           </div>
 

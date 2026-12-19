@@ -52,7 +52,7 @@ export const FestivalCalendarSection: React.FC = () => {
               }`}
             >
               <span className="tracking-tight">{m.monthName}</span>
-              <span className={`text-[10px] font-mono opacity-80 ${isSelected ? "text-zinc-900" : "text-amber-400/80"}`}>
+              <span className={`text-xs font-mono opacity-80 ${isSelected ? "text-zinc-900" : "text-amber-400/80"}`}>
                 {m.tamilMonth.split(" ")[0]}
               </span>
               {isCurrent && !isSelected && (
@@ -95,14 +95,14 @@ export const FestivalCalendarSection: React.FC = () => {
                   <span className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
                     {fest}
                   </span>
-                  <p className="text-[10px] text-zinc-400">Tamil Nadu Cultural Experience</p>
+                  <p className="text-xs text-zinc-400">Tamil Nadu Cultural Experience</p>
                 </div>
                 <Sparkles className="size-3.5 text-amber-400/60 group-hover:text-amber-400 group-hover:scale-110 transition-transform" />
               </div>
             ))}
           </div>
 
-          <div className="pt-2 text-[11px] text-zinc-400 font-mono">
+          <div className="pt-2 text-xs text-zinc-400 font-mono">
             * Note: Exact dates for annual temple festivals vary each year based on the traditional Tamil Panchangam and lunar alignment.
           </div>
         </div>

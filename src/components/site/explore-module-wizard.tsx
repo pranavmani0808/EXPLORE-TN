@@ -86,7 +86,7 @@ export function ExploreModuleWizard({
         <div className="relative z-10 mx-auto max-w-3xl px-4 space-y-3">
           <Badge
             variant="outline"
-            className="border-amber-500/40 bg-amber-500/10 text-amber-300 uppercase tracking-widest text-[11px] font-extrabold px-3.5 py-1 backdrop-blur-md"
+            className="border-amber-500/40 bg-amber-500/10 text-amber-300 uppercase tracking-widest text-xs font-extrabold px-3.5 py-1 backdrop-blur-md"
           >
             <Sparkles className="mr-1.5 size-3.5 text-amber-400 inline" />
             {moduleCategory}
@@ -111,7 +111,7 @@ export function ExploreModuleWizard({
 
               {/* Progress Header */}
               <div className="space-y-2 pb-5 border-b border-zinc-800">
-                <span className="text-[10px] uppercase tracking-widest font-extrabold text-zinc-400">
+                <span className="text-xs uppercase tracking-widest font-extrabold text-zinc-400">
                   Application Progress
                 </span>
                 <h2 className="text-lg font-bold text-white tracking-tight">
@@ -180,7 +180,7 @@ export function ExploreModuleWizard({
                             <Check className="size-3.5 text-emerald-400 shrink-0 ml-1" />
                           )}
                         </div>
-                        <p className="text-[11px] text-zinc-400 truncate mt-0.5">
+                        <p className="text-xs text-zinc-400 truncate mt-0.5">
                           {step.subtitle}
                         </p>
                       </div>
@@ -190,7 +190,7 @@ export function ExploreModuleWizard({
               </div>
 
               {/* Bottom Trust Badge */}
-              <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-[11px] text-zinc-400">
+              <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs text-zinc-400">
                 <Shield className="size-4 text-emerald-400 shrink-0" />
                 <span>Your data is encrypted end-to-end</span>
               </div>

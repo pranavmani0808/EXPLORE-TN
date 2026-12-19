@@ -415,11 +415,11 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   >
                     {lang === "ta" ? "தமிழ்நாடு சுற்றுலா இடங்கள்" : "Explore Places & Famous Spots"}
                   </h2>
-                  <span className="rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-[11px] font-mono font-bold text-sky-700">
+                  <span className="rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-xs font-mono font-bold text-sky-700">
                     {filteredSpots.length} {lang === "ta" ? "இடங்கள்" : "Spots"}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-500">
                   {lang === "ta"
                     ? "குற்றாலம், சுருளி, மீனாட்சி அம்மன் கோவில் போன்ற தமிழ்நாட்டின் சிறந்த தலங்கள்."
                     : "Discover tourist spots, waterfalls, hill stations, and heritage places across Tamil Nadu."}
@@ -631,7 +631,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                               <button
                                 type="button"
                                 onClick={() => setSelectedDistrict("all")}
-                                className="text-[11px] font-bold text-sky-600 hover:underline"
+                                className="text-xs font-bold text-sky-600 hover:underline"
                               >
                                 Clear
                               </button>
@@ -731,7 +731,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                             onChange={(e) => setMinRating(parseFloat(e.target.value))}
                             className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-500"
                           />
-                          <div className="flex justify-between text-[11px] font-mono text-slate-400 mt-1">
+                          <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
                             <span>0 ★</span>
                             <span>4.5 ★</span>
                             <span>4.8+ ★</span>
@@ -927,11 +927,11 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         <div className="shrink-0 border-t border-slate-200 bg-white px-6 py-2.5 flex items-center justify-between text-xs text-slate-500">
           <div className="flex items-center gap-2">
             <span className="inline-block size-2 rounded-full bg-sky-500 animate-pulse" />
-            <span className="font-medium text-slate-600 text-[11px] sm:text-xs">
+            <span className="font-medium text-slate-600 text-xs sm:text-xs">
               Click any spot card to open its trip planning & route details
             </span>
           </div>
-          <div className="hidden sm:flex items-center gap-4 font-mono text-[11px] text-slate-500">
+          <div className="hidden sm:flex items-center gap-4 font-mono text-xs text-slate-500">
             <span>ExploreTN Spatial GIS</span>
             <span className="text-sky-700 font-bold">{filteredSpots.length} Spots Available</span>
           </div>
@@ -1031,12 +1031,12 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
         />
 
         {/* Category Badge */}
-        <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 backdrop-blur-md border border-slate-200 px-2 py-0.5 text-[10px] font-extrabold text-sky-700 uppercase tracking-wider shadow-sm">
+        <span className="absolute top-2.5 left-2.5 rounded-md bg-white/95 backdrop-blur-md border border-slate-200 px-2 py-0.5 text-xs font-extrabold text-sky-700 uppercase tracking-wider shadow-sm">
           {spot.category || "ATTRACTION"}
         </span>
 
         {/* District Badge */}
-        <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md bg-sky-500 font-black px-2 py-0.5 text-[11px] text-white shadow-sm">
+        <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md bg-sky-500 font-black px-2 py-0.5 text-xs text-white shadow-sm">
           <MapPin className="size-3 fill-white" aria-hidden="true" />
           {spot.district}
         </span>
@@ -1047,11 +1047,11 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
           <h3 className="font-display text-sm font-extrabold text-slate-900 group-hover:text-sky-600 transition-colors tracking-tight line-clamp-1 group-focus-within:line-clamp-none">
             {spot.name}
           </h3>
-          <p className="text-[11px] text-slate-500 line-clamp-2 group-focus-within:line-clamp-none mt-1 leading-snug">
+          <p className="text-xs text-slate-500 line-clamp-2 group-focus-within:line-clamp-none mt-1 leading-snug">
             {spot.tagline}
           </p>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-[11px]">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-xs">
             <span className="rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 font-semibold text-slate-600">
               <span className="sr-only">Location: </span>📍 {spot.district}
             </span>

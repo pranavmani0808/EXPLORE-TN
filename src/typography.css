@@ -1,0 +1,103 @@
+/*
+ * Explore TN type scale — shared by the main site, Admin and Event (Dec 19 2026).
+ *
+ *                     Desktop      Mobile       rem
+ *   H1 main title     36–48px      28–36px      2.25–3rem
+ *   H2 section        24–32px      20–24px      1.5–2rem
+ *   H3 subheading     20–24px      18–20px      1.25–1.5rem
+ *   Body              16–18px      16px         1–1.125rem
+ *   Body (articles)   18–20px      16–18px      1.125–1.25rem
+ *   Buttons & nav     14–16px      14–16px      0.875–1rem
+ *   Captions          12–14px      12–14px      0.75–0.875rem
+ *
+ * Nothing on any of the three sites renders below 12px or above 48px.
+ * Keep this file identical in all three repos.
+ */
+
+@theme {
+  /* Tailwind's numbered scale, clamped into the ranges above (desktop). */
+  --text-xs: 0.75rem; /* 12px caption */
+  --text-sm: 0.875rem; /* 14px buttons, nav, captions */
+  --text-base: 1rem; /* 16px body */
+  --text-lg: 1.125rem; /* 18px large body */
+  --text-xl: 1.25rem; /* 20px H3 */
+  --text-2xl: 1.5rem; /* 24px H3 / H2 */
+  --text-3xl: 1.875rem; /* 30px H2 */
+  --text-4xl: 2.25rem; /* 36px H1 */
+  --text-5xl: 3rem; /* 48px H1 max */
+  --text-6xl: 3rem;
+  --text-6xl--line-height: 1.1;
+  --text-7xl: 3rem;
+  --text-7xl--line-height: 1.1;
+  --text-8xl: 3rem;
+  --text-8xl--line-height: 1.1;
+  --text-9xl: 3rem;
+  --text-9xl--line-height: 1.1;
+
+  /* Named roles: use text-h1, text-h2, text-h3, text-body, text-article,
+     text-button and text-caption in new code. Fluid between phone and desktop. */
+  --text-h1: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+  --text-h2--line-height: 1.25;
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --text-h3--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-article: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --text-article--line-height: 1.75;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1.25rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+}
+
+/* Phones: pull the heading sizes down into the mobile column. */
+@media (width < 40rem) {
+  :root {
+    --text-3xl: 1.5rem; /* 24px H2 max on mobile */
+    --text-4xl: 1.75rem; /* 28px H1 min on mobile */
+    --text-5xl: 2.25rem; /* 36px H1 max on mobile */
+    --text-6xl: 2.25rem;
+    --text-7xl: 2.25rem;
+    --text-8xl: 2.25rem;
+    --text-9xl: 2.25rem;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Headings without their own size class follow the scale. */
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+
+  .prose p {
+    font-size: var(--text-article);
+    line-height: var(--text-article--line-height);
+  }
+
+  small,
+  figcaption {
+    font-size: var(--text-sm);
+  }
+}

@@ -806,7 +806,7 @@ export function ThingsToDoSection() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
+            <span className="text-xs font-mono font-bold text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
               Active: {currentHubData.hubName}
             </span>
           </div>
@@ -863,22 +863,22 @@ export function ThingsToDoSection() {
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-white/90 backdrop-blur-md px-1.5 py-0.5 text-[9px] font-mono font-bold text-slate-800 border border-slate-200/80">
+                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-white/90 backdrop-blur-md px-1.5 py-0.5 text-xs font-mono font-bold text-slate-800 border border-slate-200/80">
                         ★ {place.rating}
                       </span>
-                      <span className="absolute top-2 right-2 rounded-full bg-slate-900/70 backdrop-blur-md px-2 py-0.5 text-[9px] font-mono font-semibold text-white">
+                      <span className="absolute top-2 right-2 rounded-full bg-slate-900/70 backdrop-blur-md px-2 py-0.5 text-xs font-mono font-semibold text-white">
                         {place.timeNeeded}
                       </span>
                     </div>
 
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-600">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-600">
                         {place.category}
                       </span>
                       <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors line-clamp-1 mt-0.5">
                         {place.name}
                       </h4>
-                      <p className="text-[11px] text-slate-500 line-clamp-2 mt-1 leading-relaxed">
+                      <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                         {place.description}
                       </p>
                     </div>
@@ -900,10 +900,10 @@ export function ThingsToDoSection() {
           {/* RIGHT SIDE: HUBS CAROUSEL */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div className="mb-2 px-1 flex items-center justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
                 TRAVEL HUBS (TAP TO SWITCH)
               </span>
-              <span className="text-[11px] text-sky-600 font-semibold">
+              <span className="text-xs text-sky-600 font-semibold">
                 {hubCarouselCards.length} Regional Hubs
               </span>
             </div>

@@ -227,7 +227,7 @@ function EventDetailPage() {
               <section className="space-y-6 rounded-3xl bg-white border border-sky-200 p-6 sm:p-8">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                   <div>
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-sky-600 font-mono">
+                    <span className="text-xs uppercase font-bold tracking-wider text-sky-600 font-mono">
                       Curated Road Expedition
                     </span>
                     <h2 className="font-display font-bold text-xl text-slate-900">
@@ -263,7 +263,7 @@ function EventDetailPage() {
                         {day.highlights.map((h, i) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded-lg bg-slate-50 text-[11px] text-sky-700 border border-slate-200"
+                            className="px-2 py-0.5 rounded-lg bg-slate-50 text-xs text-sky-700 border border-slate-200"
                           >
                             ✓ {h}
                           </span>
@@ -330,7 +330,7 @@ function EventDetailPage() {
             {event.festival && (
               <section className="space-y-6 rounded-3xl bg-white border border-amber-500/30 p-6 sm:p-8">
                 <div className="border-b border-slate-200 pb-4">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-amber-600 font-mono">
+                  <span className="text-xs uppercase font-bold tracking-wider text-amber-600 font-mono">
                     Living Tamil Heritage
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
@@ -398,7 +398,7 @@ function EventDetailPage() {
             {event.seasonal && (
               <section className="space-y-6 rounded-3xl bg-white border border-teal-500/30 p-6 sm:p-8">
                 <div className="border-b border-slate-200 pb-4">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-teal-600 font-mono">
+                  <span className="text-xs uppercase font-bold tracking-wider text-teal-600 font-mono">
                     Seasonal Destination Guide
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
@@ -442,7 +442,7 @@ function EventDetailPage() {
             {event.districtSlug && (
               <section className="p-5 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-sky-600 font-mono">
+                  <span className="text-xs uppercase tracking-wider font-bold text-sky-600 font-mono">
                     ExploreTN Destination Integration
                   </span>
                   <h4 className="font-display font-bold text-base text-slate-900">
@@ -468,7 +468,7 @@ function EventDetailPage() {
           <div className="space-y-6">
             <div className="sticky top-28 rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-2xl backdrop-blur-xl">
               <div>
-                <span className="text-[10px] font-mono font-bold text-sky-600 uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-sky-600 uppercase tracking-wider">
                   Access & Participation
                 </span>
                 <div className="flex items-baseline justify-between mt-1">
@@ -530,7 +530,7 @@ function EventDetailPage() {
 
               {/* Organizer Profile Card */}
               <div className="pt-4 border-t border-slate-200 space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                   Organized By
                 </span>
                 <div className="flex items-start gap-3">
@@ -553,7 +553,7 @@ function EventDetailPage() {
                 </div>
 
                 {event.organizer.totalEventsHosted && (
-                  <div className="flex items-center gap-3 text-[11px] text-slate-500 font-mono pt-1">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 font-mono pt-1">
                     <span>★ {event.organizer.rating || 4.9} Rating</span>
                     <span>•</span>
                     <span>{event.organizer.totalEventsHosted} Hosted</span>
@@ -620,7 +620,7 @@ function EventDetailPage() {
               ) : (
                 <>
                   <div>
-                    <span className="text-[11px] font-mono font-bold text-sky-600 uppercase">
+                    <span className="text-xs font-mono font-bold text-sky-600 uppercase">
                       Confirm Participation
                     </span>
                     <h3 className="font-display font-bold text-xl text-slate-900 mt-1">

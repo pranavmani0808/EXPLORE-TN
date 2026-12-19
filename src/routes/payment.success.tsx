@@ -23,7 +23,7 @@ function PaymentSuccessPage() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest">Payment Confirmed</span>
+            <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest">Payment Confirmed</span>
             <h1 className="text-2xl font-extrabold text-white">Welcome to Pro Adventurer!</h1>
             <p className="text-xs text-slate-400 leading-relaxed">
               Your payment was processed successfully. All premium OSRM route calculations, offline maps, and weather alerts are now unlocked.

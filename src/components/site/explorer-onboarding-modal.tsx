@@ -268,7 +268,7 @@ export function ExplorerOnboardingModal({
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
                   <span>Welcome to ExploreTN</span>
-                  <span className="px-2 py-0.5 text-[10px] font-mono font-bold bg-sky-100 text-sky-700 rounded-full border border-sky-200">
+                  <span className="px-2 py-0.5 text-xs font-mono font-bold bg-sky-100 text-sky-700 rounded-full border border-sky-200">
                     Step {step} of 4
                   </span>
                 </h2>
@@ -402,7 +402,7 @@ export function ExplorerOnboardingModal({
                       }`}
                     >
                       <span className="text-xs font-extrabold text-sky-600 mb-1">{item.style}</span>
-                      <span className="text-[10px] text-slate-500 leading-relaxed">{item.desc}</span>
+                      <span className="text-xs text-slate-500 leading-relaxed">{item.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -556,7 +556,7 @@ export function ExplorerOnboardingModal({
                   <Shield className="size-5 text-sky-600 shrink-0" />
                   <div>
                     <h4 className="text-xs font-bold text-slate-900">Ghat Road Safety Alerts</h4>
-                    <p className="text-[10px] text-slate-500">Hairpin bend, landslide & weather push alerts</p>
+                    <p className="text-xs text-slate-500">Hairpin bend, landslide & weather push alerts</p>
                   </div>
                 </div>
                 <input

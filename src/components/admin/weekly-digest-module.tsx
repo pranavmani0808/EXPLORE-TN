@@ -72,7 +72,7 @@ export function WeeklyDigestModule() {
               ● Live DB Profile
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-zinc-400">Admin & active accounts</div>
+          <div className="mt-1 text-xs text-zinc-400">Admin & active accounts</div>
         </div>
 
         <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
@@ -86,7 +86,7 @@ export function WeeklyDigestModule() {
               {verifiedCount} Verified
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-zinc-400">Hills, Waterfalls & Heritage</div>
+          <div className="mt-1 text-xs text-zinc-400">Hills, Waterfalls & Heritage</div>
         </div>
 
         <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
@@ -100,7 +100,7 @@ export function WeeklyDigestModule() {
               Online
             </span>
           </div>
-          <div className="mt-1 text-[11px] text-zinc-400">Supabase & Nitro SSR API</div>
+          <div className="mt-1 text-xs text-zinc-400">Supabase & Nitro SSR API</div>
         </div>
 
         <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
@@ -111,7 +111,7 @@ export function WeeklyDigestModule() {
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-3xl font-black text-emerald-400">100%</span>
           </div>
-          <div className="mt-1 text-[11px] text-zinc-400">Support ticket readiness</div>
+          <div className="mt-1 text-xs text-zinc-400">Support ticket readiness</div>
         </div>
       </div>
 
@@ -139,7 +139,7 @@ export function WeeklyDigestModule() {
                   </span>
                   <div>
                     <div className="text-xs font-bold text-white">{item.name}</div>
-                    <div className="text-[11px] text-zinc-400">
+                    <div className="text-xs text-zinc-400">
                       {item.district} • <span className="text-emerald-400 capitalize">{item.category}</span>
                     </div>
                   </div>
@@ -147,7 +147,7 @@ export function WeeklyDigestModule() {
 
                 <div className="text-right">
                   <div className="text-xs font-mono font-bold text-white">★ {item.rating || 4.9}</div>
-                  <div className="text-[10px] font-mono text-emerald-400 font-bold">{item.review_count || 100}+ reviews</div>
+                  <div className="text-xs font-mono text-emerald-400 font-bold">{item.review_count || 100}+ reviews</div>
                 </div>
               </div>
             ))}
@@ -161,7 +161,7 @@ export function WeeklyDigestModule() {
               <Radio className="size-4 text-emerald-400" />
               Weekly Product Digest Broadcaster
             </span>
-            <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-[10px] font-mono font-bold text-emerald-400">
+            <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-400">
               Live Banner
             </span>
           </div>
@@ -192,7 +192,7 @@ export function WeeklyDigestModule() {
             </div>
 
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 space-y-1">
-              <div className="text-[10px] font-mono font-bold text-emerald-400 uppercase">
+              <div className="text-xs font-mono font-bold text-emerald-400 uppercase">
                 PREVIEW BANNER ON USER HOMEPAGE:
               </div>
               <div className="text-xs font-bold text-white">{digestTitle}</div>

@@ -316,7 +316,7 @@ export function TripRouteBuilderPanel({
             <h3 className="font-display text-base font-extrabold text-slate-900 tracking-tight leading-none">
               Your Trip
             </h3>
-            <p className="text-[11px] text-slate-500 font-mono mt-0.5">
+            <p className="text-xs text-slate-500 font-mono mt-0.5">
               {stops.length === 0
                 ? "No places added yet"
                 : stops.length === 1
@@ -389,7 +389,7 @@ export function TripRouteBuilderPanel({
               <p className="text-xs text-slate-600 leading-relaxed">
                 📍 Added to your trip. Select a second destination to calculate road distance and estimated travel time.
               </p>
-              <div className="text-[11px] font-mono text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200">
+              <div className="text-xs font-mono text-slate-500 bg-white p-2.5 rounded-xl border border-slate-200">
                 Add a starting point or second stop to calculate route distance.
               </div>
             </div>
@@ -402,7 +402,7 @@ export function TripRouteBuilderPanel({
               {(() => {
                 const info = getVerifiedContextualInfo(stops[0]);
                 return (
-                  <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] text-slate-600">
+                  <div className="grid grid-cols-2 gap-2 pt-1 text-xs text-slate-600">
                     <div><span className="text-slate-400 block">Opening Hours:</span> {info.openingHours}</div>
                     <div><span className="text-slate-400 block">Entry Fee:</span> {info.entryFee}</div>
                     <div><span className="text-slate-400 block">Elevation:</span> {info.elevation}</div>
@@ -442,7 +442,7 @@ export function TripRouteBuilderPanel({
                           )}
                           <div className="min-w-0">
                             <h4 className="font-bold text-xs text-slate-900 truncate">{place.name || place.canonicalName}</h4>
-                            <p className="text-[11px] text-slate-500 font-mono truncate">{place.district}</p>
+                            <p className="text-xs text-slate-500 font-mono truncate">{place.district}</p>
                           </div>
                         </div>
 
@@ -486,7 +486,7 @@ export function TripRouteBuilderPanel({
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
-                          className="pt-2 border-t border-slate-100 text-[11px] text-slate-600 space-y-1.5"
+                          className="pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1.5"
                         >
                           <div className="grid grid-cols-2 gap-2">
                             <div><span className="text-slate-400 block">Hours:</span> {info.openingHours}</div>
@@ -502,7 +502,7 @@ export function TripRouteBuilderPanel({
 
                     {/* Distance & Travel Time to Next Stop */}
                     {nextSegment && (
-                      <div className="flex items-center justify-center gap-2 py-1 text-[11px] font-mono text-sky-600">
+                      <div className="flex items-center justify-center gap-2 py-1 text-xs font-mono text-sky-600">
                         <span className="h-4 w-px bg-sky-200" />
                         <span className="rounded-full bg-sky-50 border border-sky-200 px-3 py-0.5 font-bold">
                           ↓ {nextSegment.distanceStr} · {nextSegment.durationStr}
@@ -518,11 +518,11 @@ export function TripRouteBuilderPanel({
             {/* Total Summary */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs font-mono text-slate-900 shadow-xs">
               <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Total Route Metrics</p>
+                <p className="text-xs text-slate-500 uppercase tracking-wider font-semibold">Total Route Metrics</p>
                 <p className="text-sm font-extrabold text-sky-600 mt-0.5">{totalDistanceKm} km · {totalDurationStr}</p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Stops Count</p>
+                <p className="text-xs text-slate-500 uppercase tracking-wider font-semibold">Stops Count</p>
                 <p className="text-sm font-extrabold text-amber-600 mt-0.5">{stops.length} Locations</p>
               </div>
             </div>
@@ -541,7 +541,7 @@ export function TripRouteBuilderPanel({
                     Optimize
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-600 leading-snug">
+                <p className="text-xs text-slate-600 leading-snug">
                   Rearranges stops to minimize driving distance while keeping your start point fixed.
                 </p>
               </div>

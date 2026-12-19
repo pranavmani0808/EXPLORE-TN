@@ -98,7 +98,7 @@ function CookiePolicyPage() {
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-800/60 border border-slate-700/60">
               <div>
                 <h4 className="font-semibold text-white text-sm flex items-center gap-2">
-                  Essential & Security Cookies <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Mandatory</span>
+                  Essential & Security Cookies <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Mandatory</span>
                 </h4>
                 <p className="text-xs text-slate-400 mt-1">Used for user authentication, guest session drafts, map tile caching, and CSRF protection.</p>
               </div>

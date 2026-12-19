@@ -578,7 +578,7 @@ function CategoryExplorePage() {
 
                               {/* Top Primary Badge */}
                               <div className="absolute top-3 left-3">
-                                <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border backdrop-blur-md ${catMeta.badgeColor}`}>
+                                <span className={`text-xs font-bold px-2.5 py-1 rounded-full border backdrop-blur-md ${catMeta.badgeColor}`}>
                                   {p.category ? p.category.toUpperCase() : "DESTINATION"}
                                 </span>
                               </div>
@@ -598,7 +598,7 @@ function CategoryExplorePage() {
                                   <span>{p.district} District</span>
                                 </div>
                                 {p.difficulty && (
-                                  <span className="text-[10px] px-2 py-0.5 rounded bg-accent font-bold text-foreground">
+                                  <span className="text-xs px-2 py-0.5 rounded bg-accent font-bold text-foreground">
                                     {p.difficulty}
                                   </span>
                                 )}
@@ -617,7 +617,7 @@ function CategoryExplorePage() {
                                 {p.categories?.slice(0, 3).map((catTag) => (
                                   <span
                                     key={catTag}
-                                    className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-accent/60 text-muted-foreground border border-border/50 uppercase"
+                                    className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-accent/60 text-muted-foreground border border-border/50 uppercase"
                                   >
                                     {catTag}
                                   </span>

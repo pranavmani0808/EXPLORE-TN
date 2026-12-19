@@ -80,7 +80,7 @@ function BillingPage() {
         {/* Current Active Plan Banner */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">Active Subscription</span>
+            <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Active Subscription</span>
             <h3 className="text-xl font-bold text-white flex items-center gap-2 mt-0.5">
               Pro Adventurer Plan <Sparkles className="size-4 text-emerald-400 fill-emerald-400" />
             </h3>
@@ -126,7 +126,7 @@ function BillingPage() {
 
           {/* Pro Plan */}
           <div className="bg-gradient-to-b from-emerald-950/40 to-slate-900 border-2 border-emerald-500/80 rounded-2xl p-6 flex flex-col justify-between relative shadow-xl shadow-emerald-500/10">
-            <div className="absolute -top-3 right-4 bg-emerald-500 text-black text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+            <div className="absolute -top-3 right-4 bg-emerald-500 text-black text-xs font-black px-2.5 py-0.5 rounded-full uppercase">
               Most Popular
             </div>
             <div className="space-y-4">

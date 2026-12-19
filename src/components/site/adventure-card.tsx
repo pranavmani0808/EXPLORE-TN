@@ -86,7 +86,7 @@ export function AdventureCard({
               {activity.destination}, {activity.state}
             </span>
           </div>
-          <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
+          <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
             {activity.bestSeason}
           </span>
         </div>
@@ -110,7 +110,7 @@ export function AdventureCard({
           {activity.tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-md bg-slate-100 dark:bg-white/5 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-400"
+              className="inline-flex items-center rounded-md bg-slate-100 dark:bg-white/5 px-2 py-0.5 text-xs font-medium text-slate-600 dark:text-slate-400"
             >
               #{tag}
             </span>

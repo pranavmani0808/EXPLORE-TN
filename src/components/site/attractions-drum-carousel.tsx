@@ -173,7 +173,7 @@ export function AttractionsDrumCarousel({
               <span className="text-xs font-mono font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400">
                 Interactive 3D Motion Reel
               </span>
-              <span className="text-[11px] text-slate-400 dark:text-slate-500 font-sans">
+              <span className="text-xs text-slate-400 dark:text-slate-500 font-sans">
                 Drag reel or click cards to explore
               </span>
             </div>

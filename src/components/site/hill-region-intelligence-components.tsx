@@ -69,7 +69,7 @@ export function DataTrustBadge({ verification }: { verification: DataVerificatio
       : "bg-rose-500/15 text-rose-400 border-rose-500/30";
 
   return (
-    <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-mono font-bold ${statusColor}`}>
+    <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono font-bold ${statusColor}`}>
       <span>{verification.label}</span>
       <span className="opacity-60">•</span>
       <span className="opacity-80">{verification.lastUpdated}</span>
@@ -120,7 +120,7 @@ export function DestinationHillIntelligenceCard({ intel, coords }: { intel: Hill
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
               REGION HILL INTELLIGENCE
             </span>
             <DataTrustBadge verification={intel.verification} />
@@ -165,7 +165,7 @@ export function DestinationHillIntelligenceCard({ intel, coords }: { intel: Hill
       {/* Highlights Tag Cloud if present */}
       {intel.highlights && intel.highlights.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <span className="text-[11px] font-mono font-bold text-sky-700 mr-1 uppercase">Highlights:</span>
+          <span className="text-xs font-mono font-bold text-sky-700 mr-1 uppercase">Highlights:</span>
           {intel.highlights.map((h, i) => (
             <span key={i} className="text-xs px-2.5 py-1 rounded-xl bg-white border border-slate-200 text-slate-700 font-medium shadow-sm">
               ✨ {h}
@@ -178,46 +178,46 @@ export function DestinationHillIntelligenceCard({ intel, coords }: { intel: Hill
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Live Weather */}
         <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <CloudSun className="size-3.5 text-amber-400" /> Weather & Temperature
           </p>
-          <p className={`text-[10px] font-mono font-bold ${live ? "text-emerald-600" : "text-muted-foreground"}`}>
+          <p className={`text-xs font-mono font-bold ${live ? "text-emerald-600" : "text-muted-foreground"}`}>
             {live ? `● Live · updated ${live.updatedAt.slice(11, 16)} IST` : "Typical conditions"}
           </p>
           <div className="flex flex-wrap items-baseline gap-x-2">
             <span className="text-2xl font-black font-display text-foreground">{weather.temperatureC}°C</span>
             <span className="text-xs font-semibold text-muted-foreground">{weather.condition}</span>
           </div>
-          <p className="text-[11px] text-muted-foreground font-mono">
+          <p className="text-xs text-muted-foreground font-mono">
             Humidity: {weather.humidityPercent}% · Wind: {weather.windSpeedKmh} km/h
           </p>
         </div>
 
         {/* Visibility & Rain */}
         <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <Eye className="size-3.5 text-cyan-400" /> Visibility & Rain
           </p>
           <p className="text-sm font-bold text-foreground">{weather.visibility}</p>
-          <p className="text-[11px] text-muted-foreground font-mono">Rain: {weather.rainCondition}</p>
+          <p className="text-xs text-muted-foreground font-mono">Rain: {weather.rainCondition}</p>
         </div>
 
         {/* General & Hill Road Status */}
         <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <RouteIcon className="size-3.5 text-emerald-500" /> Hill-Road Condition
           </p>
           <p className="text-sm font-bold text-foreground">{intel.roadStatus.hillRoadCondition}</p>
-          <p className="text-[11px] text-muted-foreground font-mono">Ghat Quality: {intel.roadStatus.generalRoadCondition}</p>
+          <p className="text-xs text-muted-foreground font-mono">Ghat Quality: {intel.roadStatus.generalRoadCondition}</p>
         </div>
 
         {/* Network & Crowd */}
         <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
-          <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
             <Signal className="size-3.5 text-indigo-400" /> Network & Crowd Level
           </p>
           <p className="text-sm font-bold text-foreground">Crowd: {intel.crowdLevel}</p>
-          <p className="text-[11px] text-muted-foreground font-mono">
+          <p className="text-xs text-muted-foreground font-mono">
             Airtel {intel.networkAvailability.airtel} · Jio {intel.networkAvailability.jio}
           </p>
         </div>
@@ -229,7 +229,7 @@ export function DestinationHillIntelligenceCard({ intel, coords }: { intel: Hill
         <div>
           <p className="font-bold text-amber-500 uppercase tracking-wider font-mono">Regional Hill Safety Advisory</p>
           <p className="text-foreground mt-0.5 leading-relaxed">{intel.safetyAdvisory}</p>
-          <p className="text-muted-foreground font-mono text-[11px] mt-1">{intel.roadStatus.nightAdvisory}</p>
+          <p className="text-muted-foreground font-mono text-xs mt-1">{intel.roadStatus.nightAdvisory}</p>
         </div>
       </div>
 
@@ -260,7 +260,7 @@ export function ContextualPoiIntelligenceCard({ poi }: { poi: PoiHillIntelligenc
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
               {poi.category.toUpperCase()} SPECIFIC INTELLIGENCE
             </span>
             <DataTrustBadge verification={poi.verification} />
@@ -299,49 +299,49 @@ export function ContextualPoiIntelligenceCard({ poi }: { poi: PoiHillIntelligenc
           {/* Parking & Facilities Grid */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Car className="size-3.5 text-blue-400" /> Car Parking
               </p>
               <p className="text-sm font-bold text-foreground">{poi.parking.carParking}</p>
-              <p className="text-[11px] text-muted-foreground font-mono">{poi.parking.distanceFromAttraction}</p>
+              <p className="text-xs text-muted-foreground font-mono">{poi.parking.distanceFromAttraction}</p>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`parking in ${poi.name.split("&")[0].split("(")[0].trim()}`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[10px] font-bold font-mono text-blue-400 hover:underline pt-1"
+                className="inline-flex items-center gap-1 text-xs font-bold font-mono text-blue-400 hover:underline pt-1"
               >
                 <Navigation className="size-3" /> Map Parking Search →
               </a>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Bike className="size-3.5 text-emerald-400" /> Bike Parking
               </p>
               <p className="text-sm font-bold text-foreground">{poi.parking.bikeParking}</p>
-              <p className="text-[11px] text-muted-foreground font-mono">{poi.parking.parkingFee || "Free"}</p>
+              <p className="text-xs text-muted-foreground font-mono">{poi.parking.parkingFee || "Free"}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Bath className="size-3.5 text-purple-400" /> Restroom & Changing
               </p>
               <p className="text-xs font-bold text-foreground">
                 Restroom: {poi.facilities.restroom.available ? "Available" : "Not Available"}
               </p>
-              <p className="text-[11px] text-muted-foreground font-mono">
+              <p className="text-xs text-muted-foreground font-mono">
                 Changing Room: {poi.facilities.changingRoom?.available ? "Available" : "None"}
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Utensils className="size-3.5 text-amber-400" /> Food & Water
               </p>
               <p className="text-xs font-bold text-foreground">
                 Food Stalls: {poi.facilities.foodStalls.available ? "Available" : "None"}
               </p>
-              <p className="text-[11px] text-muted-foreground font-mono">
+              <p className="text-xs text-muted-foreground font-mono">
                 Drinking Water: {poi.facilities.drinkingWater.available ? "Available" : "Carry Water"}
               </p>
             </div>
@@ -370,15 +370,15 @@ export function ContextualPoiIntelligenceCard({ poi }: { poi: PoiHillIntelligenc
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Car className="size-3.5 text-blue-400" /> Parking & Walk
               </p>
               <p className="text-xs font-bold text-foreground">Car & Bike Parking Available</p>
-              <p className="text-[11px] text-muted-foreground font-mono">{poi.facilities.walkingDistance}</p>
+              <p className="text-xs text-muted-foreground font-mono">{poi.facilities.walkingDistance}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Coffee className="size-3.5 text-amber-400" /> Nearby Stalls
               </p>
               <p className="text-xs text-foreground font-medium">
@@ -387,7 +387,7 @@ export function ContextualPoiIntelligenceCard({ poi }: { poi: PoiHillIntelligenc
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase text-muted-foreground">
+              <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-muted-foreground">
                 <Camera className="size-3.5 text-indigo-400" /> Photography Spot
               </p>
               <p className="text-xs text-foreground font-medium">
@@ -486,7 +486,7 @@ export function RouteHillIntelligenceCard({ route }: { route: RouteHillIntellige
     <div className="rounded-3xl border border-border bg-card p-6 shadow-xl space-y-6 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
             LONG HILL JOURNEY ROUTE INTELLIGENCE
           </span>
           <h2 className="text-2xl font-bold font-display text-foreground mt-1.5">
@@ -527,28 +527,28 @@ export function RouteHillIntelligenceCard({ route }: { route: RouteHillIntellige
 
           {/* Last Available Services Box */}
           <div className="p-4 rounded-2xl bg-background/70 border border-amber-500/20 space-y-2">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400">
+            <p className="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">
               LAST AVAILABLE SERVICES BEFORE REMOTE HILL CLIMB
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-mono text-center">
               <div className="p-2 rounded-xl bg-accent/40 border border-border/40">
-                <p className="text-muted-foreground text-[10px]">⛽ Fuel</p>
+                <p className="text-muted-foreground text-xs">⛽ Fuel</p>
                 <p className="font-bold text-foreground">{stretch.lastAvailableServices.fuelKm} km</p>
               </div>
               <div className="p-2 rounded-xl bg-accent/40 border border-border/40">
-                <p className="text-muted-foreground text-[10px]">🍴 Food</p>
+                <p className="text-muted-foreground text-xs">🍴 Food</p>
                 <p className="font-bold text-foreground">{stretch.lastAvailableServices.foodKm} km</p>
               </div>
               <div className="p-2 rounded-xl bg-accent/40 border border-border/40">
-                <p className="text-muted-foreground text-[10px]">🚻 Restroom</p>
+                <p className="text-muted-foreground text-xs">🚻 Restroom</p>
                 <p className="font-bold text-foreground">{stretch.lastAvailableServices.restroomKm} km</p>
               </div>
               <div className="p-2 rounded-xl bg-accent/40 border border-border/40">
-                <p className="text-muted-foreground text-[10px]">🏥 Medical</p>
+                <p className="text-muted-foreground text-xs">🏥 Medical</p>
                 <p className="font-bold text-foreground">{stretch.lastAvailableServices.medicalKm} km</p>
               </div>
               <div className="p-2 rounded-xl bg-accent/40 border border-border/40 col-span-2 sm:col-span-1">
-                <p className="text-muted-foreground text-[10px]">🛒 Essentials</p>
+                <p className="text-muted-foreground text-xs">🛒 Essentials</p>
                 <p className="font-bold text-foreground">{stretch.lastAvailableServices.essentialsKm} km</p>
               </div>
             </div>
@@ -558,7 +558,7 @@ export function RouteHillIntelligenceCard({ route }: { route: RouteHillIntellige
 
       {/* Prioritized Stopping Points along Route */}
       <div className="space-y-3">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
           Recommended High-Quality Highway Stops & Rest Areas
         </p>
 
@@ -567,11 +567,11 @@ export function RouteHillIntelligenceCard({ route }: { route: RouteHillIntellige
             <div key={stop.id} className="p-3.5 rounded-2xl bg-accent/30 border border-border/40 space-y-1 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-foreground">{stop.name}</span>
-                <span className="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                <span className="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                   {stop.distanceFromStartKm} km
                 </span>
               </div>
-              <p className="text-[11px] text-muted-foreground">{stop.notes}</p>
+              <p className="text-xs text-muted-foreground">{stop.notes}</p>
             </div>
           ))}
         </div>
@@ -645,7 +645,7 @@ export function MapFacilityLayerToggle({
 
   return (
     <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2 font-sans">
-      <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+      <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
         <SlidersHorizontal className="size-3 text-sky-600" /> Interactive Map Facilities Overlays
       </p>
       <div className="flex flex-wrap gap-1.5">

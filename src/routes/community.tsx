@@ -162,7 +162,7 @@ function CommunityPage() {
                   <div key={p.slug} className="group relative rounded-xl overflow-hidden h-24 border border-white/10">
                     <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2 flex items-end">
-                      <span className="text-[10px] font-bold text-white truncate font-sans">{p.name}</span>
+                      <span className="text-xs font-bold text-white truncate font-sans">{p.name}</span>
                     </div>
                   </div>
                 ))}

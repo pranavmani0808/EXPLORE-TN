@@ -532,7 +532,7 @@ function MapPage() {
 
             {!end && saved.length > 0 && (
               <div className="pt-1" data-testid="map-saved-trips">
-                <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">
                   Saved trips
                 </p>
                 <ul className="space-y-1 max-h-40 overflow-y-auto">
@@ -546,7 +546,7 @@ function MapPage() {
                         <span className="block text-sm font-semibold text-slate-800 truncate">
                           {d.title}
                         </span>
-                        <span className="block text-[11px] text-slate-500">
+                        <span className="block text-xs text-slate-500">
                           {d.stops.length > 2
                             ? `${d.stops.length - 2} stop${d.stops.length > 3 ? "s" : ""} · `
                             : ""}

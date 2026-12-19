@@ -567,28 +567,28 @@ export function ExplorePlanMap({
       {/* Summary Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Driving Distance</span>
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Driving Distance</span>
           <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             {routeLoading ? "Calculating..." : `${totalDrivingKm} km`}
           </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Driving Time</span>
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Driving Time</span>
           <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             {routeLoading ? "..." : formatHours(totalDrivingMins)}
           </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Visit Duration</span>
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Visit Duration</span>
           <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
             {formatHours(totalVisitMins)}
           </div>
         </div>
 
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Total Trip Duration</span>
+          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Total Trip Duration</span>
           <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
             {routeLoading ? "..." : formatHours(totalTripMins)}
           </div>
@@ -602,7 +602,7 @@ export function ExplorePlanMap({
           <div ref={mapContainerRef} className="size-full" />
 
           {/* Map Legend Floating Banner */}
-          <div className="absolute top-3 left-3 z-[1000] flex flex-col gap-1 rounded-xl bg-slate-950/85 p-2.5 backdrop-blur-md text-[10px] text-white border border-slate-800 shadow-md">
+          <div className="absolute top-3 left-3 z-[1000] flex flex-col gap-1 rounded-xl bg-slate-950/85 p-2.5 backdrop-blur-md text-xs text-white border border-slate-800 shadow-md">
             <div className="flex items-center gap-2">
               <span className="size-2.5 rounded-full bg-[#0284c7]" /> <span>Start Hub</span>
             </div>
@@ -652,7 +652,7 @@ export function ExplorePlanMap({
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">{place.canonicalName || place.name}</h4>
-                          <span className="text-[10px] text-slate-500 font-mono">{stop.placeId}</span>
+                          <span className="text-xs text-slate-500 font-mono">{stop.placeId}</span>
                         </div>
 
                         <p className="text-xs text-slate-600 dark:text-slate-400">{place.tagline || place.description}</p>
@@ -661,7 +661,7 @@ export function ExplorePlanMap({
                         {stop.activities && stop.activities.length > 0 && (
                           <div className="flex flex-wrap gap-1 pt-1">
                             {stop.activities.map((act, i) => (
-                              <span key={i} className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-medium">
+                              <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-medium">
                                 {act}
                               </span>
                             ))}
@@ -680,7 +680,7 @@ export function ExplorePlanMap({
                     </a>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-200 dark:border-white/10 pt-2 font-mono">
+                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 dark:border-white/10 pt-2 font-mono">
                     <span>Rec. Visit: {stop.visitDurationMinutes || 60} min</span>
                     {isTripActive && itinerarySchedule[idx] && (
                       <span className="text-emerald-600 dark:text-emerald-400 font-bold">

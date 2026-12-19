@@ -116,7 +116,7 @@ export function ExpandableInterestCard({ item }: { item: InterestCategoryData })
 
         {/* Top Badges */}
         <div className="absolute top-3 left-3 z-10">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 shadow-sm">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 dark:bg-slate-950/80 backdrop-blur-md px-2.5 py-1 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 shadow-sm">
             <Sparkles className="size-2.5 text-sky-600 dark:text-sky-400" />
             {item.count}
           </span>
@@ -128,7 +128,7 @@ export function ExpandableInterestCard({ item }: { item: InterestCategoryData })
             <h3 className="text-white text-base sm:text-lg font-bold tracking-tight drop-shadow-md font-display truncate">
               {item.title}
             </h3>
-            <p className="text-white/80 text-[11px] font-sans font-medium mt-0.5 line-clamp-1">
+            <p className="text-white/80 text-xs font-sans font-medium mt-0.5 line-clamp-1">
               Curated trail collection
             </p>
           </div>
@@ -170,7 +170,7 @@ export function ExpandableInterestCard({ item }: { item: InterestCategoryData })
             {item.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 rounded-lg bg-black/6 dark:bg-white/10 text-slate-700 dark:text-slate-300 text-[11px] font-semibold border border-black/5 dark:border-white/5"
+                className="px-2.5 py-1 rounded-lg bg-black/6 dark:bg-white/10 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-black/5 dark:border-white/5"
               >
                 {tag}
               </span>
@@ -181,7 +181,7 @@ export function ExpandableInterestCard({ item }: { item: InterestCategoryData })
           <div className="h-px w-full bg-slate-400/25 dark:bg-white/10 my-2.5" />
 
           {/* Editorial Paragraph */}
-          <p className="text-slate-600 dark:text-slate-400 text-[11px] sm:text-xs leading-relaxed font-sans line-clamp-3">
+          <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-xs leading-relaxed font-sans line-clamp-3">
             {item.description}
           </p>
         </div>
@@ -321,11 +321,11 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
 
         {/* Top Badges */}
         <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between z-10">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-mono font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 shadow-sm">
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/95 dark:bg-slate-900/90 backdrop-blur-md px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800 dark:text-slate-200 border border-slate-200/80 shadow-sm">
             <Sparkles className="size-2.5 text-sky-600 dark:text-sky-400" />
             {trail.badge}
           </span>
-          <span className="rounded-full bg-slate-900/80 backdrop-blur-md px-2 py-0.5 text-[10px] font-mono text-sky-300 font-bold border border-white/15">
+          <span className="rounded-full bg-slate-900/80 backdrop-blur-md px-2 py-0.5 text-xs font-mono text-sky-300 font-bold border border-white/15">
             {trail.difficulty}
           </span>
         </div>
@@ -336,14 +336,14 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
             <h3 className="text-white text-base font-bold tracking-tight drop-shadow-md font-display line-clamp-1">
               {trail.title}
             </h3>
-            <p className="text-white/80 text-[11px] font-mono mt-0.5 line-clamp-1">
+            <p className="text-white/80 text-xs font-mono mt-0.5 line-clamp-1">
               {trail.stops} Places · {trail.distance}
             </p>
           </div>
 
           <Link
             to={trail.link}
-            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-white text-[11px] font-semibold border border-white/30 backdrop-blur-md bg-white/20 hover:bg-white/35 transition-all shadow-sm"
+            className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-white text-xs font-semibold border border-white/30 backdrop-blur-md bg-white/20 hover:bg-white/35 transition-all shadow-sm"
           >
             <span>View Trail</span>
             <ArrowUpRight className="size-3" />
@@ -352,7 +352,7 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
       </div>
 
       {/* Structured Stats Grid: Places, Distance, Best Season, Duration */}
-      <div className="mt-3 grid grid-cols-2 gap-1.5 p-2 rounded-2xl bg-sky-50/70 dark:bg-slate-800/60 border border-sky-100 dark:border-slate-800 text-[11px]">
+      <div className="mt-3 grid grid-cols-2 gap-1.5 p-2 rounded-2xl bg-sky-50/70 dark:bg-slate-800/60 border border-sky-100 dark:border-slate-800 text-xs">
         <div className="flex items-center gap-1.5 px-1 text-slate-700 dark:text-slate-300">
           <span className="text-sky-600 font-bold">📍 Places:</span>
           <span className="font-semibold text-slate-900 dark:text-white">{trail.stops} stops</span>
@@ -394,7 +394,7 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
             {trail.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 text-[10px] font-semibold border border-sky-100 dark:border-sky-800/40"
+                className="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 text-xs font-semibold border border-sky-100 dark:border-sky-800/40"
               >
                 {tag}
               </span>
@@ -402,11 +402,11 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
           </div>
 
           {/* Full Itinerary Overview */}
-          <p className="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed line-clamp-3">
+          <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed line-clamp-3">
             {trail.description}
           </p>
 
-          <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+          <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
             <span className="text-slate-400">Verified Itinerary</span>
             <Link to={trail.link} className="font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1">
               <span>Full Route Guide</span>
@@ -422,7 +422,7 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
           aria-expanded={isExpanded}
-          className="text-[11px] font-semibold text-slate-500 hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"
+          className="text-xs font-semibold text-slate-500 hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"
         >
           <span>{isExpanded ? "Show Less" : "More Details"}</span>
           <ChevronDown
@@ -434,7 +434,7 @@ export function ExpandableTrailCard({ trail }: { trail: SignatureTrailData }) {
 
         <Link
           to={trail.link}
-          className="text-[11px] font-bold text-sky-600 hover:text-sky-700 flex items-center gap-0.5"
+          className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-0.5"
         >
           <span>Explore Trail</span>
           <ArrowUpRight className="size-3" />

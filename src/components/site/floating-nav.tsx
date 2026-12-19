@@ -317,7 +317,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                 Explore<span className="text-sky-600">TN</span>
               </span>
             </Link>
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-mono font-bold text-sky-700">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-mono font-bold text-sky-700">
               <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
               ADMIN CONTROL CENTER
             </span>
@@ -439,7 +439,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           <div className="mb-3 rounded-2xl bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border border-sky-200 p-3">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                               <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-sky-500/15 text-sky-700 border border-sky-300 flex items-center gap-1">
+                                <span className="px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider bg-sky-500/15 text-sky-700 border border-sky-300 flex items-center gap-1">
                                   <Sparkles className="size-3 text-sky-600" /> Best for October & Trending
                                 </span>
                                 <span className="text-xs font-bold text-slate-700">
@@ -470,10 +470,10 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                 <div>
                                   <div className="flex items-center justify-between">
                                     <span className="text-sm">🌿</span>
-                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-100 text-sky-700">Oct Top Hill</span>
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-sky-100 text-sky-700">Oct Top Hill</span>
                                   </div>
                                   <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 mt-1">Ooty (Nilgiris)</h4>
-                                  <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">Doddabetta, Toy Train & Pykara</p>
+                                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">Doddabetta, Toy Train & Pykara</p>
                                 </div>
                               </Link>
 
@@ -486,10 +486,10 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                 <div>
                                   <div className="flex items-center justify-between">
                                     <span className="text-sm">⛰️</span>
-                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-100 text-sky-700">Cool Mist</span>
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-sky-100 text-sky-700">Cool Mist</span>
                                   </div>
                                   <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 mt-1">Kodaikanal</h4>
-                                  <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">Star Lake & Pillar Rocks</p>
+                                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">Star Lake & Pillar Rocks</p>
                                 </div>
                               </Link>
 
@@ -502,10 +502,10 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                 <div>
                                   <div className="flex items-center justify-between">
                                     <span className="text-sm">💧</span>
-                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-blue-100 text-blue-700">Cascades</span>
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-700">Cascades</span>
                                   </div>
                                   <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 mt-1">Hogenakkal Falls</h4>
-                                  <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">Kaveri Coracle Rafting</p>
+                                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">Kaveri Coracle Rafting</p>
                                 </div>
                               </Link>
 
@@ -518,10 +518,10 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                 <div>
                                   <div className="flex items-center justify-between">
                                     <span className="text-sm">🛕</span>
-                                    <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800">Culture & Spot</span>
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">Culture & Spot</span>
                                   </div>
                                   <h4 className="text-xs font-extrabold text-slate-900 group-hover:text-sky-600 mt-1">Madurai Heritage</h4>
-                                  <p className="text-[10px] text-slate-500 line-clamp-1 mt-0.5">Meenakshi Amman & Nayak Palace</p>
+                                  <p className="text-xs text-slate-500 line-clamp-1 mt-0.5">Meenakshi Amman & Nayak Palace</p>
                                 </div>
                               </Link>
                             </div>
@@ -549,7 +549,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                                         className="group flex flex-col rounded-xl px-2 py-1.5 hover:bg-sky-50 transition"
                                       >
                                         <span className="text-xs font-bold text-slate-800 group-hover:text-sky-600 transition-colors">{item.label}</span>
-                                        <span className="text-[10px] text-slate-500 truncate mt-0.5">{item.subtitle}</span>
+                                        <span className="text-xs text-slate-500 truncate mt-0.5">{item.subtitle}</span>
                                       </Link>
                                     ))}
                                   </div>
@@ -700,7 +700,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
           >
             <Search className="size-3.5 text-slate-500" />
             <span className="font-medium sr-only 2xl:not-sr-only">{lang === "ta" ? "தேடுக..." : "Search..."}</span>
-            <kbd className={cn("hidden 2xl:inline rounded px-1.5 py-0.5 text-[10px] font-mono border", !scrolled ? "bg-white/60 text-slate-600 border-white/50" : "bg-white text-slate-500 border-slate-200")}>
+            <kbd className={cn("hidden 2xl:inline rounded px-1.5 py-0.5 text-xs font-mono border", !scrolled ? "bg-white/60 text-slate-600 border-white/50" : "bg-white text-slate-500 border-slate-200")}>
               {typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || "") ? "⌘K" : "Ctrl K"}
             </kbd>
           </button>
@@ -835,11 +835,11 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
                               <h4 className="font-extrabold text-sm text-slate-900 truncate">{currentUser.name}</h4>
-                              <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-[9px] font-mono font-bold rounded-full border border-sky-200 shrink-0 uppercase">
+                              <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-xs font-mono font-bold rounded-full border border-sky-200 shrink-0 uppercase">
                                 {currentUser.role?.replace("_", " ") || "EXPLORER"}
                               </span>
                             </div>
-                            <p className="text-[11px] font-mono text-slate-500 truncate mt-0.5">{currentUser.email}</p>
+                            <p className="text-xs font-mono text-slate-500 truncate mt-0.5">{currentUser.email}</p>
                           </div>
                         </div>
 
@@ -847,14 +847,14 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           <Link
                             to="/settings"
                             onClick={() => setSettingsMenuOpen(false)}
-                            className="text-[11px] font-bold text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-full border border-sky-200 transition"
+                            className="text-xs font-bold text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 px-3 py-1.5 rounded-full border border-sky-200 transition"
                           >
                             Full Settings →
                           </Link>
                           <button
                             type="button"
                             onClick={handleLogOut}
-                            className="flex items-center gap-1 text-[11px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-full border border-rose-200 transition cursor-pointer"
+                            className="flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-full border border-rose-200 transition cursor-pointer"
                             title="Log Out"
                           >
                             <LogOut className="size-3.5 text-rose-500" />
@@ -875,7 +875,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                               <LayoutDashboard className="size-3.5" />
                               <span>Go to Admin Dashboard</span>
                             </div>
-                            <span className="text-[9px] font-mono uppercase bg-white/20 text-white px-1.5 py-0.5 rounded font-black">
+                            <span className="text-xs font-mono uppercase bg-white/20 text-white px-1.5 py-0.5 rounded font-black">
                               CONTROL
                             </span>
                           </Link>
@@ -891,7 +891,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                           </div>
                           <div>
                             <h4 className="text-xs font-extrabold text-slate-900">Explorer Account</h4>
-                            <p className="text-[10px] text-slate-500">Save trips, custom routes & sync preferences</p>
+                            <p className="text-xs text-slate-500">Save trips, custom routes & sync preferences</p>
                           </div>
                         </div>
 
@@ -929,7 +929,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     <div className="space-y-4">
                       {/* IDENTITY & EXPLORER PASSPORT */}
                       <div>
-                        <div className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <div className="px-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                           EXPLORER PROFILE & PASSPORT
                         </div>
                         <div className="space-y-0.5">
@@ -944,7 +944,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                               <span>Explorer Passport & Bio</span>
                             </div>
                             {currentUser && (
-                              <span className="text-[9px] font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
+                              <span className="text-xs font-mono font-bold bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full border border-sky-200">
                                 Level {getExplorerGamificationStats().level}
                               </span>
                             )}
@@ -986,7 +986,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
                       {/* TRAVEL ENGINE PREFERENCES */}
                       <div>
-                        <div className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <div className="px-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                           TRAVEL ENGINE PREFERENCES
                         </div>
                         <div className="space-y-0.5">
@@ -1025,7 +1025,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     <div className="space-y-4">
                       {/* SAFETY & PRIVACY */}
                       <div>
-                        <div className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <div className="px-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                           SAFETY & SECURITY
                         </div>
                         <div className="space-y-0.5">
@@ -1061,7 +1061,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
                       {/* APP & OTHER */}
                       <div>
-                        <div className="px-2 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                        <div className="px-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                           APP & SUPPORT
                         </div>
                         <div className="space-y-0.5">
@@ -1126,7 +1126,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
       {/* Structured Mobile Drawer */}
       {open && (
         <div className="mx-auto mt-3 max-w-[1400px] rounded-3xl p-5 lg:hidden border border-slate-200 bg-white/98 backdrop-blur-2xl text-slate-900 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
-          <div className="text-[10px] font-mono font-bold text-sky-600 uppercase tracking-wider mb-2">
+          <div className="text-xs font-mono font-bold text-sky-600 uppercase tracking-wider mb-2">
             {lang === "ta" ? "பயண வழிசெலுத்தல்" : "TRAVEL NAVIGATION"}
           </div>
           <div className="grid grid-cols-2 gap-2">
@@ -1273,7 +1273,7 @@ export function MobileTabBar() {
             key={l.to}
             to={l.to}
             className={cn(
-              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] font-medium whitespace-nowrap transition-colors",
+              "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-xs font-medium whitespace-nowrap transition-colors",
               l.isActive
                 ? "text-sky-600 font-bold"
                 : "text-slate-500 hover:text-sky-600",
@@ -1296,7 +1296,7 @@ export function MobileTabBar() {
           }
         }}
         className={cn(
-          "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+          "flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-xs font-medium transition-colors cursor-pointer",
           pathname === "/settings"
             ? "text-sky-600 font-bold"
             : "text-slate-500 hover:text-sky-600"

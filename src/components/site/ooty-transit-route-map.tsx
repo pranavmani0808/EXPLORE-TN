@@ -64,15 +64,15 @@ export function OotyTransitRouteMap() {
         {/* Quick Quick Stat Chips */}
         <div className="flex flex-wrap sm:flex-nowrap gap-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-center min-w-[110px]">
-            <p className="text-[10px] uppercase font-mono text-slate-400">Total Waypoints</p>
+            <p className="text-xs uppercase font-mono text-slate-400">Total Waypoints</p>
             <p className="text-xl font-black text-emerald-400">{OOTY_ROUTE_MAP_BRANCHES.length} Spots</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-center min-w-[110px]">
-            <p className="text-[10px] uppercase font-mono text-slate-400">Ghat Elevation</p>
+            <p className="text-xs uppercase font-mono text-slate-400">Ghat Elevation</p>
             <p className="text-xl font-black text-sky-400">2,240m MSL</p>
           </div>
           <div className="rounded-2xl border border-slate-800 bg-slate-900/90 px-4 py-3 text-center min-w-[110px]">
-            <p className="text-[10px] uppercase font-mono text-slate-400">Hairpin Bends</p>
+            <p className="text-xs uppercase font-mono text-slate-400">Hairpin Bends</p>
             <p className="text-xl font-black text-amber-400">36 Curves</p>
           </div>
         </div>
@@ -129,18 +129,18 @@ export function OotyTransitRouteMap() {
           <div className="flex flex-col items-center text-center relative z-10 -my-6">
             <div className="flex items-center gap-3 bg-slate-900 border border-slate-800 px-4 py-1.5 rounded-full shadow-md">
               <span className="text-xs font-bold text-white">KALLAR</span>
-              <span className="text-[11px] font-mono text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
+              <span className="text-xs font-mono text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
                 12 KM
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 mt-1">Start of 36 Ghat Hairpin Bends & Burliar slopes</p>
+            <p className="text-xs text-slate-500 mt-1">Start of 36 Ghat Hairpin Bends & Burliar slopes</p>
             <div className="w-1 h-16 bg-gradient-to-b from-emerald-600 to-sky-500" />
           </div>
 
           {/* SECTION 1: METTUPALAYAM TO KETTI SECTOR BRANCHES */}
           <div className="relative py-2">
             <div className="text-center mb-6">
-              <span className="px-3 py-1 rounded-lg bg-sky-950/70 border border-sky-500/30 text-sky-300 font-mono text-[11px] uppercase">
+              <span className="px-3 py-1 rounded-lg bg-sky-950/70 border border-sky-500/30 text-sky-300 font-mono text-xs uppercase">
                 🌲 Kallar – Coonoor – Ketti Sector
               </span>
             </div>
@@ -148,7 +148,7 @@ export function OotyTransitRouteMap() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 relative">
               {/* Left Side: Valley & Coonoor Viewpoints */}
               <div className="space-y-3">
-                <p className="text-[11px] uppercase font-mono tracking-wider text-slate-400 flex items-center gap-1.5">
+                <p className="text-xs uppercase font-mono tracking-wider text-slate-400 flex items-center gap-1.5">
                   <Navigation className="w-3 h-3 text-sky-400 rotate-180" /> Left Mountain Branches:
                 </p>
                 {OOTY_ROUTE_MAP_BRANCHES.filter(b => b.connectedHub === "mettupalayam-ketti" && b.side === "left").map((spot) => (
@@ -164,7 +164,7 @@ export function OotyTransitRouteMap() {
                           {spot.name}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-1">{spot.description}</p>
+                      <p className="text-xs text-slate-400 line-clamp-1">{spot.description}</p>
                     </div>
                     <span className="shrink-0 ml-3 px-2.5 py-1 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 font-mono text-xs font-bold">
                       {spot.distanceDisplay}
@@ -175,7 +175,7 @@ export function OotyTransitRouteMap() {
 
               {/* Right Side: Downs, Pine Forest, Lovedale */}
               <div className="space-y-3">
-                <p className="text-[11px] uppercase font-mono tracking-wider text-slate-400 flex items-center gap-1.5">
+                <p className="text-xs uppercase font-mono tracking-wider text-slate-400 flex items-center gap-1.5">
                   <Navigation className="w-3 h-3 text-emerald-400" /> Right Forest & Meadows Branches:
                 </p>
                 {OOTY_ROUTE_MAP_BRANCHES.filter(b => b.connectedHub === "mettupalayam-ketti" && b.side === "right").map((spot) => (
@@ -191,7 +191,7 @@ export function OotyTransitRouteMap() {
                           {spot.name}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 line-clamp-1">{spot.description}</p>
+                      <p className="text-xs text-slate-400 line-clamp-1">{spot.description}</p>
                     </div>
                     <span className="shrink-0 ml-3 px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-bold">
                       {spot.distanceDisplay}
@@ -211,7 +211,7 @@ export function OotyTransitRouteMap() {
           <div className="flex flex-col items-center text-center relative z-10 -my-4">
             <div className="flex items-center gap-3 bg-indigo-950 border border-indigo-500/40 px-5 py-2 rounded-full shadow-lg">
               <span className="text-sm font-extrabold text-white">KETTI VALLEY INTERCHANGE</span>
-              <span className="text-[11px] font-mono text-indigo-300">2,150m MSL</span>
+              <span className="text-xs font-mono text-indigo-300">2,150m MSL</span>
             </div>
             
             {/* Ketti Local branches: Shooting Spot & Horse Ride */}
@@ -224,7 +224,7 @@ export function OotyTransitRouteMap() {
                 >
                   <MapPin className="w-3 h-3 text-indigo-400" />
                   <span className="font-semibold">{spot.name}</span>
-                  <span className="font-mono text-[10px] text-amber-400 font-bold">({spot.distanceDisplay})</span>
+                  <span className="font-mono text-xs text-amber-400 font-bold">({spot.distanceDisplay})</span>
                 </div>
               ))}
             </div>
@@ -258,13 +258,13 @@ export function OotyTransitRouteMap() {
                       <span className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
                         {spot.name}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-[11px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
                         {spot.distanceDisplay}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1 line-clamp-1">{spot.description}</p>
+                    <p className="text-xs text-slate-400 mt-1 line-clamp-1">{spot.description}</p>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-2 flex items-center gap-1 font-mono">
+                  <div className="text-xs text-slate-500 mt-2 flex items-center gap-1 font-mono">
                     <span>From Ooty Bus Stand</span>
                   </div>
                 </div>
@@ -279,11 +279,11 @@ export function OotyTransitRouteMap() {
             <div className="flex items-center gap-3 bg-slate-900 border border-rose-500/40 px-5 py-2 rounded-full shadow-md">
               <Train className="w-4 h-4 text-rose-400" />
               <span className="text-xs font-extrabold text-white">OOTY RAILWAY STATION</span>
-              <span className="text-[11px] font-mono text-rose-300 font-semibold bg-rose-500/10 px-2 py-0.5 rounded-md border border-rose-500/20">
+              <span className="text-xs font-mono text-rose-300 font-semibold bg-rose-500/10 px-2 py-0.5 rounded-md border border-rose-500/20">
                 1.5 KM
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 mt-1">UNESCO Mountain Toy Train Terminus • 2,210m MSL</p>
+            <p className="text-xs text-slate-500 mt-1">UNESCO Mountain Toy Train Terminus • 2,210m MSL</p>
 
             <div className="w-1 h-16 bg-gradient-to-b from-rose-500 to-emerald-500 mt-4" />
           </div>
@@ -298,7 +298,7 @@ export function OotyTransitRouteMap() {
                   <span className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
                     <span>🍊</span> Coonoor & Burliar Spur
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">Southeastern Sector</span>
+                  <span className="text-xs text-slate-500 font-mono">Southeastern Sector</span>
                 </div>
 
                 {OOTY_ROUTE_MAP_BRANCHES.filter(b => b.connectedHub === "coonoor-spur").map((spot) => (
@@ -311,7 +311,7 @@ export function OotyTransitRouteMap() {
                       <span className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors">
                         {spot.name}
                       </span>
-                      <p className="text-[11px] text-slate-400 line-clamp-1">{spot.description}</p>
+                      <p className="text-xs text-slate-400 line-clamp-1">{spot.description}</p>
                     </div>
                     <span className="shrink-0 ml-3 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 font-mono text-xs font-bold">
                       {spot.distanceDisplay}
@@ -326,7 +326,7 @@ export function OotyTransitRouteMap() {
                   <span className="text-xs font-mono font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
                     <span>🌊</span> Pykara, Avalanche & Mudumalai
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono">Northwest Highway</span>
+                  <span className="text-xs text-slate-500 font-mono">Northwest Highway</span>
                 </div>
 
                 {OOTY_ROUTE_MAP_BRANCHES.filter(b => b.connectedHub === "ooty-gudalur").map((spot) => (
@@ -339,7 +339,7 @@ export function OotyTransitRouteMap() {
                       <span className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors">
                         {spot.name}
                       </span>
-                      <p className="text-[11px] text-slate-400 line-clamp-1">{spot.description}</p>
+                      <p className="text-xs text-slate-400 line-clamp-1">{spot.description}</p>
                     </div>
                     <span className="shrink-0 ml-3 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">
                       {spot.distanceDisplay}
@@ -393,8 +393,8 @@ export function OotyTransitRouteMap() {
               <div className="text-4xl animate-bounce-subtle">🚂</div>
               <div className="space-y-0.5">
                 <p className="text-xs font-bold text-white">Mettupalayam ➔ Ooty</p>
-                <p className="text-[11px] text-amber-400 font-mono">07:10 AM Daily Departure</p>
-                <p className="text-[10px] text-slate-400">Advance IRCTC Booking Recommended</p>
+                <p className="text-xs text-amber-400 font-mono">07:10 AM Daily Departure</p>
+                <p className="text-xs text-slate-400">Advance IRCTC Booking Recommended</p>
               </div>
             </div>
           </div>

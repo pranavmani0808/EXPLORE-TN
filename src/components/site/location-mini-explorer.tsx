@@ -141,7 +141,7 @@ export function LocationMiniExplorer({
             <div className="flex items-center gap-1.5 text-xs font-bold text-sky-600 font-mono">
               <MapPin className="w-3.5 h-3.5" /> {location.canonicalName || location.name}
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               {nearbyPlaces.length} places nearby · {selectedIds.length} in trip
             </p>
           </div>
@@ -179,7 +179,7 @@ export function LocationMiniExplorer({
           className="w-full flex flex-col items-center cursor-pointer py-1 group"
         >
           <div className="w-12 h-1.5 rounded-full bg-white/20 group-hover:bg-emerald-400 transition" />
-          <span className="text-[9px] text-slate-400 uppercase tracking-widest mt-1 font-mono">
+          <span className="text-xs text-slate-400 uppercase tracking-widest mt-1 font-mono">
             Drag / Click to Collapse
           </span>
         </div>
@@ -193,7 +193,7 @@ export function LocationMiniExplorer({
             <h3 className="text-base font-black text-slate-900 leading-tight mt-0.5">
               {location.canonicalName || location.name}
             </h3>
-            <p className="text-[10px] text-slate-400">
+            <p className="text-xs text-slate-400">
               {location.district}, {location.state} · {nearbyPlaces.length} places nearby
             </p>
           </div>
@@ -275,12 +275,12 @@ export function LocationMiniExplorer({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1">
                       <h4 className="text-xs font-bold text-slate-900 truncate">{place.canonicalName || place.name}</h4>
-                      <span className="text-[9px] text-sky-600 font-mono shrink-0 bg-sky-500/10 px-1.5 py-0.5 rounded border border-sky-500/20">
+                      <span className="text-xs text-sky-600 font-mono shrink-0 bg-sky-500/10 px-1.5 py-0.5 rounded border border-sky-500/20">
                         {distKm === 0 ? "Hub" : `${distKm} km`}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[10px] text-slate-300 mt-1">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-300 mt-1">
                       <span className="flex items-center gap-0.5 text-amber-400 font-bold">
                         <Star className="w-3 h-3 fill-amber-400" /> {place.rating}
                       </span>
@@ -291,7 +291,7 @@ export function LocationMiniExplorer({
                 </div>
 
                 <div className="mt-2 flex items-center justify-between pt-2 border-t border-slate-200">
-                  <span className="text-[10px] text-slate-400 font-mono truncate max-w-[180px]">
+                  <span className="text-xs text-slate-400 font-mono truncate max-w-[180px]">
                     {place.district}
                   </span>
 
@@ -303,7 +303,7 @@ export function LocationMiniExplorer({
                         toggleSelection(place.id);
                       }, `Sign in to add ${place.canonicalName || place.name} to your trip.`);
                     }}
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold transition flex items-center gap-1 cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
                       isAdded
                         ? "bg-sky-500/20 text-emerald-300 border border-sky-500/40"
                         : "bg-sky-500 hover:bg-emerald-400 text-black font-extrabold shadow-md"
@@ -339,7 +339,7 @@ export function LocationMiniExplorer({
                   setCustomOriginId(e.target.value);
                 }
               }}
-              className="bg-white/10 border border-sky-200 rounded-lg px-2 py-1 text-[11px] text-slate-900 focus:outline-none cursor-pointer"
+              className="bg-white/10 border border-sky-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:outline-none cursor-pointer"
             >
               <option value="current" className="bg-white text-slate-900">📍 Live GPS Location</option>
               <option value="chennai" className="bg-white text-slate-900">📍 Chennai</option>

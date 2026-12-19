@@ -429,28 +429,28 @@ export function DistrictView({ district }: DistrictViewProps) {
                 {/* Key Admin Metrics Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
-                    <div className="text-[10px] uppercase tracking-wider font-extrabold text-slate-500">Total Area</div>
+                    <div className="text-xs uppercase tracking-wider font-extrabold text-slate-500">Total Area</div>
                     <div className="text-sm sm:text-base font-black text-sky-700">
                       {district.adminDetails.areaKm2.toLocaleString()} <span className="text-xs font-medium text-slate-500">km²</span>
                     </div>
                   </div>
 
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
-                    <div className="text-[10px] uppercase tracking-wider font-extrabold text-slate-500">Population</div>
+                    <div className="text-xs uppercase tracking-wider font-extrabold text-slate-500">Population</div>
                     <div className="text-sm sm:text-base font-black text-slate-900">
                       {district.adminDetails.population.toLocaleString()}
                     </div>
                   </div>
 
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
-                    <div className="text-[10px] uppercase tracking-wider font-extrabold text-slate-500">Pop. Density</div>
+                    <div className="text-xs uppercase tracking-wider font-extrabold text-slate-500">Pop. Density</div>
                     <div className="text-sm sm:text-base font-black text-sky-600">
-                      {district.adminDetails.popDensityPerKm2.toLocaleString()} <span className="text-[10px] font-normal text-slate-500">/km²</span>
+                      {district.adminDetails.popDensityPerKm2.toLocaleString()} <span className="text-xs font-normal text-slate-500">/km²</span>
                     </div>
                   </div>
 
                   <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center space-y-0.5">
-                    <div className="text-[10px] uppercase tracking-wider font-extrabold text-slate-500">Established</div>
+                    <div className="text-xs uppercase tracking-wider font-extrabold text-slate-500">Established</div>
                     <div className="text-xs sm:text-sm font-bold text-slate-700">
                       {district.adminDetails.established}
                     </div>
@@ -491,7 +491,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {district.adminDetails.taluks.map((taluk, tIdx) => (
-                        <span key={tIdx} className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-700 border border-slate-200">
+                        <span key={tIdx} className="px-2 py-0.5 rounded text-xs font-medium bg-slate-50 text-slate-700 border border-slate-200">
                           {taluk}
                         </span>
                       ))}
@@ -501,7 +501,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                   {/* Lok Sabha & Assembly Constituencies */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                      <div className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                      <div className="text-xs font-bold text-slate-700 flex items-center gap-1">
                         <Vote className="size-3 text-sky-600" />
                         <span>Lok Sabha Constituencies ({district.adminDetails.lokSabhaConstituencies.length})</span>
                       </div>
@@ -511,7 +511,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                     </div>
 
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                      <div className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                      <div className="text-xs font-bold text-slate-700 flex items-center gap-1">
                         <FileText className="size-3 text-sky-600" />
                         <span>Assembly Constituencies ({district.adminDetails.assemblyConstituencies.length})</span>
                       </div>
@@ -535,10 +535,10 @@ export function DistrictView({ district }: DistrictViewProps) {
                   </span>
                   <div>
                     <h4 className="font-display font-bold text-sm text-slate-900">{district.name} Boundary Map</h4>
-                    <p className="text-[10px] text-slate-500">Centered at [{district.centerCoords.join(", ")}]</p>
+                    <p className="text-xs text-slate-500">Centered at [{district.centerCoords.join(", ")}]</p>
                   </div>
                 </div>
-                <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-[10px] font-bold">
+                <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-xs font-bold">
                   Live GIS Pins
                 </Badge>
               </div>
@@ -566,7 +566,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                 )}
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
+              <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
                 <span>📍 Boundary Locked</span>
                 <span className="text-sky-700 font-semibold">{dynamicSpots.length} Spots Mapped</span>
               </div>
@@ -701,7 +701,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                         className="size-full object-cover transition-transform duration-500 hover:scale-105"
                         loading="lazy"
                       />
-                      <Badge className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 border-sky-100 text-[10px] font-bold shadow-xs">
+                      <Badge className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 border-sky-100 text-xs font-bold shadow-xs">
                         {spot.categoryLabel}
                       </Badge>
                       <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md border border-slate-100 text-xs font-bold text-amber-600 shadow-xs">
@@ -721,7 +721,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                       </div>
 
                       {/* Address & Highlights */}
-                      <div className="space-y-1 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                      <div className="space-y-1 pt-2 border-t border-slate-100 text-xs text-slate-500">
                         <div className="flex items-center gap-1.5 truncate">
                           <MapPin className="size-3 text-sky-600 shrink-0" />
                           <span className="truncate">{spot.address}</span>
@@ -735,7 +735,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                       <div className="flex items-center justify-between pt-2">
                         <div className="flex flex-wrap gap-1">
                           {spot.highlights.slice(0, 2).map((h, idx) => (
-                            <span key={idx} className="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-sky-700 border border-sky-100 font-medium">
+                            <span key={idx} className="rounded bg-sky-50 px-2 py-0.5 text-xs text-sky-700 border border-sky-100 font-medium">
                               {h}
                             </span>
                           ))}
@@ -748,7 +748,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                               e.stopPropagation();
                               handleOpenSpotModal(spot);
                             }}
-                            className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition"
+                            className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition"
                           >
                             <span>Details</span>
                           </button>
@@ -760,7 +760,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                               handleSpotFocus(spot);
                             }}
                             className={cn(
-                              "flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold transition",
+                              "flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition",
                               isSelected
                                 ? "bg-sky-600 text-white font-extrabold"
                                 : "bg-slate-100 text-sky-700 hover:bg-sky-600 hover:text-white font-bold",
@@ -819,7 +819,7 @@ export function DistrictView({ district }: DistrictViewProps) {
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <Badge className="bg-sky-50 text-sky-700 border-sky-200 text-[10px] tracking-wider uppercase font-semibold px-3 py-1">
+                <Badge className="bg-sky-50 text-sky-700 border-sky-200 text-xs tracking-wider uppercase font-semibold px-3 py-1">
                   🛍️ {district.name} Shopping & Crafts
                 </Badge>
                 <h3 className="mt-3 font-display text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
@@ -841,21 +841,21 @@ export function DistrictView({ district }: DistrictViewProps) {
                     <p className="text-xs text-slate-600 leading-relaxed">
                       17th-century Nayak hall with 100+ tailors stitching custom apparel in 30 minutes, plus brass lamps and copper vessels.
                     </p>
-                    <span className="text-[11px] text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Adjacent to Meenakshi Temple East Tower</span>
+                    <span className="text-xs text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Adjacent to Meenakshi Temple East Tower</span>
                   </div>
                   <div className="group/item relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-2.5 hover:border-sky-300 hover:bg-white transition-all duration-300 hover:shadow-md">
                     <h4 className="font-display text-base font-bold text-slate-900 group-hover/item:text-sky-700 transition-colors">Vilakkuthoon Brassware Street</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       Historic lamp column circle famous for bronze statues, traditional Kuthuvilakku lamps, and antique Madurai handicrafts.
                     </p>
-                    <span className="text-[11px] text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Near East Veli Street</span>
+                    <span className="text-xs text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Near East Veli Street</span>
                   </div>
                   <div className="group/item relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-2.5 hover:border-sky-300 hover:bg-white transition-all duration-300 hover:shadow-md">
                     <h4 className="font-display text-base font-bold text-slate-900 group-hover/item:text-sky-700 transition-colors">Avani Moola & Town Hall Road</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
                       Bustling wholesale textile markets specializing in authentic Madurai Sungudi cotton sarees, tie-dye silks, and spices.
                     </p>
-                    <span className="text-[11px] text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Central Temple Concentric Street</span>
+                    <span className="text-xs text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 Central Temple Concentric Street</span>
                   </div>
                 </>
               ) : (
@@ -863,7 +863,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                   <div key={idx} className="group/item relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-2.5 hover:border-sky-300 hover:bg-white transition-all duration-300 hover:shadow-md">
                     <h4 className="font-display text-base font-bold text-slate-900 group-hover/item:text-sky-700 transition-colors">{spot.name}</h4>
                     <p className="text-xs text-slate-600 leading-relaxed">{spot.tagline}</p>
-                    <span className="text-[11px] text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 {spot.address}</span>
+                    <span className="text-xs text-sky-700 font-semibold flex items-center gap-1.5 pt-1">📍 {spot.address}</span>
                   </div>
                 ))
               )}
@@ -881,7 +881,7 @@ export function DistrictView({ district }: DistrictViewProps) {
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <Badge className="bg-amber-50 text-amber-800 border-amber-200 text-[10px] tracking-wider uppercase font-semibold px-3 py-1">
+                <Badge className="bg-amber-50 text-amber-800 border-amber-200 text-xs tracking-wider uppercase font-semibold px-3 py-1">
                   🍲 Culinary Highlights
                 </Badge>
                 <h3 className="mt-3 font-display text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">
@@ -900,7 +900,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                 <div key={idx} className="group/item relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 p-5 space-y-2 hover:border-amber-300 hover:bg-white transition-all duration-300 hover:shadow-md">
                   <div className="text-2xl transform transition-transform group-hover/item:scale-110 duration-300">✨</div>
                   <h4 className="font-bold text-sm text-slate-900 group-hover/item:text-amber-800 transition-colors">{item}</h4>
-                  <p className="text-[11px] text-slate-500 leading-normal">Curated highlight of {district.name}.</p>
+                  <p className="text-xs text-slate-500 leading-normal">Curated highlight of {district.name}.</p>
                 </div>
               ))}
             </div>
@@ -914,7 +914,7 @@ export function DistrictView({ district }: DistrictViewProps) {
               <div className="mt-12 rounded-3xl border border-sky-100 bg-white p-6 md:p-8 space-y-6 shadow-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <Badge className="bg-sky-50 text-sky-700 border-sky-200 text-[10px] tracking-wider uppercase font-semibold px-3 py-1 mb-2">
+                    <Badge className="bg-sky-50 text-sky-700 border-sky-200 text-xs tracking-wider uppercase font-semibold px-3 py-1 mb-2">
                       🎫 Experiences & Festivals
                     </Badge>
                     <h3 className="font-display text-2xl font-bold text-slate-900 tracking-tight">

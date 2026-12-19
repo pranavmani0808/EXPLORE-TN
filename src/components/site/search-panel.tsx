@@ -103,7 +103,7 @@ export function SearchPanel({
               className="w-full bg-transparent text-base font-medium text-slate-900 placeholder-[#A1A8B3] focus:outline-none"
               autoFocus
             />
-            <kbd className="hidden md:inline-flex items-center rounded bg-white/10 px-2 py-0.5 text-[10px] font-mono text-slate-600 border border-slate-200">
+            <kbd className="hidden md:inline-flex items-center rounded bg-white/10 px-2 py-0.5 text-xs font-mono text-slate-600 border border-slate-200">
               {isMac ? "⌘K" : "Ctrl K"}
             </kbd>
             <div className="flex items-center gap-2">
@@ -149,7 +149,7 @@ export function SearchPanel({
                   <p className="text-xs font-mono font-bold uppercase tracking-wider text-sky-600 flex items-center gap-2">
                     <Server className="size-3.5" /> LIVE BACKEND SEARCH RESULTS
                   </p>
-                  <span className="text-[10px] font-mono text-slate-500">{backendSuggestions.length} Matches Found</span>
+                  <span className="text-xs font-mono text-slate-500">{backendSuggestions.length} Matches Found</span>
                 </div>
 
                 {isSearching ? (

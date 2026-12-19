@@ -436,7 +436,7 @@ export function RoutesManagementModule() {
             <RouteIcon className="size-4" /> GIS ROUTE EDITOR
           </span>
           <h2 className="text-lg font-black text-white">{selectedRoute.name}</h2>
-          <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold rounded-full uppercase border border-emerald-500/30">
+          <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold rounded-full uppercase border border-emerald-500/30">
             {selectedRoute.status}
           </span>
         </div>
@@ -481,7 +481,7 @@ export function RoutesManagementModule() {
       <div className="grid lg:grid-cols-[280px_1fr_360px] gap-6">
         {/* LEFT SIDEBAR: Routes Selector & Waypoints List */}
         <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-4 h-fit">
-          <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">DIGITAL ROUTES LIST</p>
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">DIGITAL ROUTES LIST</p>
           <div className="space-y-2">
             {routesList.map((r) => (
               <div
@@ -494,18 +494,18 @@ export function RoutesManagementModule() {
                 }`}
               >
                 <p className="font-extrabold text-xs text-white">{r.name}</p>
-                <p className="text-[10px] text-slate-400 font-mono mt-1">{r.totalDistance} • {r.hairpinCount} Hairpins</p>
+                <p className="text-xs text-slate-400 font-mono mt-1">{r.totalDistance} • {r.hairpinCount} Hairpins</p>
               </div>
             ))}
           </div>
 
           <div className="pt-4 border-t border-white/10">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">WAYPOINT SEQUENCE ({selectedRoute.waypoints.length})</p>
+            <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">WAYPOINT SEQUENCE ({selectedRoute.waypoints.length})</p>
             <div className="space-y-1.5 font-mono text-xs">
               {selectedRoute.waypoints.map((w, idx) => (
                 <div key={w.id} className="p-2.5 bg-white/5 rounded-xl border border-white/5 flex items-center justify-between">
                   <span className="truncate text-slate-200 font-bold">{idx + 1}. {w.name}</span>
-                  <span className="text-[10px] text-emerald-400 shrink-0">{w.elevation}m</span>
+                  <span className="text-xs text-emerald-400 shrink-0">{w.elevation}m</span>
                 </div>
               ))}
             </div>
@@ -544,14 +544,14 @@ export function RoutesManagementModule() {
                   className="absolute top-0 bottom-0 w-0.5 bg-emerald-400"
                   style={{ left: `${(hoveredElevationPoint.distanceKm / 520) * 100}%` }}
                 >
-                  <div className="bg-emerald-500 text-black text-[9px] font-mono font-bold px-1.5 py-0.5 rounded -translate-x-1/2 -translate-y-full">
+                  <div className="bg-emerald-500 text-black text-xs font-mono font-bold px-1.5 py-0.5 rounded -translate-x-1/2 -translate-y-full">
                     {hoveredElevationPoint.altitudeMeters}m
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="flex justify-between font-mono text-[10px] text-slate-400">
+            <div className="flex justify-between font-mono text-xs text-slate-400">
               {selectedRoute.elevationPoints.map((ep) => (
                 <span
                   key={ep.distanceKm}
@@ -584,22 +584,22 @@ export function RoutesManagementModule() {
 
           {activeTab === "waypoints" && (
             <div className="space-y-3 text-xs animate-in fade-in duration-200">
-              <p className="text-[10px] font-mono text-emerald-400 font-bold uppercase">Route Key Telemetry</p>
+              <p className="text-xs font-mono text-emerald-400 font-bold uppercase">Route Key Telemetry</p>
               <div className="grid grid-cols-2 gap-2 font-mono">
                 <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-[9px] text-slate-400">TOTAL DISTANCE</p>
+                  <p className="text-xs text-slate-400">TOTAL DISTANCE</p>
                   <p className="font-bold text-emerald-400">{selectedRoute.totalDistance}</p>
                 </div>
                 <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-[9px] text-slate-400">RIDING TIME</p>
+                  <p className="text-xs text-slate-400">RIDING TIME</p>
                   <p className="font-bold text-white">{selectedRoute.totalTime}</p>
                 </div>
                 <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-[9px] text-slate-400">EST. FUEL COST</p>
+                  <p className="text-xs text-slate-400">EST. FUEL COST</p>
                   <p className="font-bold text-white">{selectedRoute.fuelEstimate}</p>
                 </div>
                 <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-[9px] text-slate-400">HAIRPIN TURNS</p>
+                  <p className="text-xs text-slate-400">HAIRPIN TURNS</p>
                   <p className="font-bold text-amber-400">{selectedRoute.hairpinCount} Curves</p>
                 </div>
               </div>
@@ -608,7 +608,7 @@ export function RoutesManagementModule() {
 
           {activeTab === "hairpins" && (
             <div className="space-y-3 text-xs font-mono animate-in fade-in duration-200">
-              <p className="text-[10px] text-emerald-400 font-bold uppercase">Automated Hairpin Detection Profiler</p>
+              <p className="text-xs text-emerald-400 font-bold uppercase">Automated Hairpin Detection Profiler</p>
               <div className="space-y-2">
                 {[
                   { bend: "Hairpin Bend #1", radius: "12m", gradient: "8.4%", danger: "Low" },
@@ -620,7 +620,7 @@ export function RoutesManagementModule() {
                       <span>{hb.bend}</span>
                       <span className={hb.danger === "High" ? "text-rose-400" : "text-amber-400"}>{hb.danger} Risk</span>
                     </div>
-                    <p className="text-[10px] text-slate-400">Radius: {hb.radius} • Gradient: {hb.gradient}</p>
+                    <p className="text-xs text-slate-400">Radius: {hb.radius} • Gradient: {hb.gradient}</p>
                   </div>
                 ))}
               </div>
@@ -629,14 +629,14 @@ export function RoutesManagementModule() {
 
           {activeTab === "hazards" && (
             <div className="space-y-3 text-xs font-mono animate-in fade-in duration-200">
-              <p className="text-[10px] text-emerald-400 font-bold uppercase">Active Road Hazards & Alerts</p>
+              <p className="text-xs text-emerald-400 font-bold uppercase">Active Road Hazards & Alerts</p>
               <div className="space-y-2">
                 {selectedRoute.hazards.map((hz) => (
                   <div key={hz.id} className="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300">
                     <p className="font-bold text-white flex items-center gap-1.5">
                       <AlertTriangle className="size-3.5 text-rose-400" /> {hz.name}
                     </p>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Severity: {hz.severity} • Coordinates: {hz.lat}, {hz.lng}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Severity: {hz.severity} • Coordinates: {hz.lat}, {hz.lng}</p>
                   </div>
                 ))}
               </div>

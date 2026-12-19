@@ -430,7 +430,7 @@ export function MarkerLabel({ children, className }: MarkerLabelProps) {
   return (
     <span
       className={cn(
-        "mt-1 block whitespace-nowrap rounded-md border border-border/50 bg-background/80 px-2 py-0.5 font-display text-[11px] font-medium tracking-wide shadow-sm backdrop-blur-md",
+        "mt-1 block whitespace-nowrap rounded-md border border-border/50 bg-background/80 px-2 py-0.5 font-display text-xs font-medium tracking-wide shadow-sm backdrop-blur-md",
         className,
       )}
     >
@@ -477,7 +477,7 @@ export function MarkerPopup({ children, title, rating, className }: MarkerPopupP
           <div className="mb-1.5 flex items-center justify-between pr-4">
             <h4 className="font-display text-xs font-semibold text-foreground">{title}</h4>
             {rating && (
-              <span className="flex items-center gap-1 text-[11px] font-semibold text-amber-500">
+              <span className="flex items-center gap-1 text-xs font-semibold text-amber-500">
                 <Star className="size-3 fill-amber-500" /> {rating}
               </span>
             )}
@@ -626,7 +626,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
             key={s}
             onClick={() => setStyle(s)}
             className={cn(
-              "rounded-xl px-2 py-1 text-[10px] font-semibold capitalize transition-all",
+              "rounded-xl px-2 py-1 text-xs font-semibold capitalize transition-all",
               style === s
                 ? "bg-sky-600 text-white shadow-sm"
                 : "text-slate-600 hover:text-slate-900",

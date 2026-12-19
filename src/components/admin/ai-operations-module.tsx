@@ -97,33 +97,33 @@ export function AIOperationsModule() {
       {/* AI Telemetry Metrics (Real Live Data) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono">
         <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
-          <p className="text-[10px] text-slate-400 font-bold uppercase">TODAY'S API COST</p>
+          <p className="text-xs text-slate-400 font-bold uppercase">TODAY'S API COST</p>
           <p className="text-2xl font-black text-emerald-400 mt-1">₹{estimatedCostINR}</p>
-          <p className="text-[10px] text-slate-400 mt-1">{requestCount} API calls logged</p>
+          <p className="text-xs text-slate-400 mt-1">{requestCount} API calls logged</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
-          <p className="text-[10px] text-slate-400 font-bold uppercase">TOKEN CONSUMPTION</p>
+          <p className="text-xs text-slate-400 font-bold uppercase">TOKEN CONSUMPTION</p>
           <p className="text-2xl font-black text-white mt-1">
             {totalTokens >= 1000 ? `${(totalTokens / 1000).toFixed(1)}k Tokens` : `${totalTokens} Tokens`}
           </p>
-          <p className="text-[10px] text-emerald-400 mt-1">
+          <p className="text-xs text-emerald-400 mt-1">
             ● {requestCount > 0 ? "100% Prompt Success" : "No requests yet"}
           </p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
-          <p className="text-[10px] text-slate-400 font-bold uppercase">CACHE LATENCY</p>
+          <p className="text-xs text-slate-400 font-bold uppercase">CACHE LATENCY</p>
           <p className="text-2xl font-black text-emerald-400 mt-1">
             {latencyMs !== null ? `${latencyMs} ms` : "Measuring..."}
           </p>
-          <p className="text-[10px] text-slate-400 mt-1">Live Endpoint Ping</p>
+          <p className="text-xs text-slate-400 mt-1">Live Endpoint Ping</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
-          <p className="text-[10px] text-slate-400 font-bold uppercase">ACTIVE ENGINE</p>
+          <p className="text-xs text-slate-400 font-bold uppercase">ACTIVE ENGINE</p>
           <p className="text-xl font-black text-white mt-1 truncate">Gemini 1.5 Pro</p>
-          <p className="text-[10px] text-emerald-400 mt-1">Nitro SSR Route</p>
+          <p className="text-xs text-emerald-400 mt-1">Nitro SSR Route</p>
         </div>
       </div>
 
@@ -142,7 +142,7 @@ export function AIOperationsModule() {
               <span className="text-white">ExploreTN Travel Copilot System Instructions</span>
               <span className="text-emerald-400">v12.4 (Active)</span>
             </div>
-            <p className="text-slate-300 text-[11px] font-sans">
+            <p className="text-slate-300 text-xs font-sans">
               System instructions enforce canonical Tamil Nadu district limits, real road driving distances (OSRM), ghat road safety guidelines, and opening timings.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function AIOperationsModule() {
           <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between">
             <div>
               <p className="font-bold text-white">Live Job Queue Execution</p>
-              <p className="text-slate-400 text-[11px] font-sans">
+              <p className="text-slate-400 text-xs font-sans">
                 {isTesting
                   ? "Executing AI Copilot route planner diagnostic probe..."
                   : lastProbeResult || "0 Active background jobs • Worker queue idle"}

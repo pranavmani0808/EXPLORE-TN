@@ -93,38 +93,38 @@ export function ContentHealthModule() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl text-white">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[9px] font-mono font-bold uppercase truncate">TOTAL PLACES</span>
+            <span className="text-xs font-mono font-bold uppercase truncate">TOTAL PLACES</span>
             <MapPin className="size-4 text-emerald-400" />
           </div>
           <p className="text-2xl font-black text-white">{totalPlaces}</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Primary Supabase DB</p>
+          <p className="text-xs text-slate-400 mt-0.5">Primary Supabase DB</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl text-white">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[9px] font-mono font-bold uppercase truncate">VERIFIED NODES</span>
+            <span className="text-xs font-mono font-bold uppercase truncate">VERIFIED NODES</span>
             <CheckCircle2 className="size-4 text-emerald-400" />
           </div>
           <p className="text-2xl font-black text-emerald-400">{verifiedCount}</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Publicly visible</p>
+          <p className="text-xs text-slate-400 mt-0.5">Publicly visible</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl text-white">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[9px] font-mono font-bold uppercase truncate">MISSING IMAGES</span>
+            <span className="text-xs font-mono font-bold uppercase truncate">MISSING IMAGES</span>
             <ImageIcon className="size-4 text-purple-400" />
           </div>
           <p className="text-2xl font-black text-purple-400">{missingMediaCount}</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Needs image upload</p>
+          <p className="text-xs text-slate-400 mt-0.5">Needs image upload</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl text-white">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[9px] font-mono font-bold uppercase truncate">DISTRICT COUNT</span>
+            <span className="text-xs font-mono font-bold uppercase truncate">DISTRICT COUNT</span>
             <Compass className="size-4 text-amber-400" />
           </div>
           <p className="text-2xl font-black text-amber-300">{districtHealthList.length}</p>
-          <p className="text-[10px] text-slate-400 mt-0.5">Active in database</p>
+          <p className="text-xs text-slate-400 mt-0.5">Active in database</p>
         </div>
       </div>
 

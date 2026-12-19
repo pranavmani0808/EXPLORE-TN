@@ -144,7 +144,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                     <span className="text-xs">📍</span>
                   )}
                 </div>
-                <div className="rounded-full bg-slate-100/80 px-2 py-0.5 text-[10px] font-mono font-bold text-slate-600 border border-slate-200">
+                <div className="rounded-full bg-slate-100/80 px-2 py-0.5 text-xs font-mono font-bold text-slate-600 border border-slate-200">
                   {card.value}
                 </div>
               </div>
@@ -154,7 +154,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                 <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-tight">
                   {card.title}
                 </h4>
-                <p className="text-[11px] text-slate-500 font-medium truncate mt-0.5">
+                <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
                   Tap to view activities
                 </p>
               </div>
