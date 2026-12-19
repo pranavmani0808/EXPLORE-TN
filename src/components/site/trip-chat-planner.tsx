@@ -610,7 +610,7 @@ async function roadTrip(
     notes: {} as Record<string, string>,
     say: `Day 1 ${short ? "starts with" : "is"} the drive from ${start.name}${via.length ? ` with a rest stop in ${viaNames}` : ""}, reaching ${dest.name} around ${clock(t)}.${
       back
-        ? ` ${placeDays.length === 1 ? "In the evening" : "The last evening"} you drive back to ${start.name}.`
+        ? ` On the evening of day ${placeDays.length + first} you drive back to ${start.name}.`
         : ""
     }`,
   };

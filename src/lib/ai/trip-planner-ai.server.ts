@@ -191,8 +191,8 @@ Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - note: one short sentence on why this stop fits this traveller, using only facts in the list.
 - If the request asks for a different, new or other plan, choose places that are not in "Previous plan" wherever the list allows.
 - If the request says a place is closed or unavailable, leave it out and say so in the summary.
-- "Days" counts only the days at the destination. When the traveller starts from another town, the drive there and back is planned separately, so never say the trip is shorter than they asked; describe the days at the destination.
-- summary: two sentences for the chat about the plan as a whole.`,
+- "Days" counts only the days at the destination; the app adds any drive to and from it.
+- summary: two sentences for the chat about the places and the feel of the plan. Do not mention how many days it is, or any drive or travel to and from the destination: the app writes that part.`,
     prompt: `Request: ${input.request}
 Destination: ${input.destination}
 Days: ${input.days}
