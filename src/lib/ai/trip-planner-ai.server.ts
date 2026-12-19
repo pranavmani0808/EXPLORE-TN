@@ -5,7 +5,7 @@
  * The browser checks every answer against its own data and falls back to the rule-based planner.
  */
 import { z } from "zod";
-import { generateJson } from "./gemini.server";
+import { generateJson } from "./llm.server";
 import {
   INTEREST_KEYS,
   MAX_AI_DAYS,
@@ -102,10 +102,9 @@ ${chat.join("\n")}`,
     action: ["plan", "ask", "chat"].includes(out.action) ? out.action : "ask",
     destination: typeof out.destination === "string" && out.destination.trim() ? out.destination.trim().slice(0, 80) : null,
     days:
-      typeof out.days === "number" && out.days >= 1
-        ? Math.min(MAX_AI_DAYS, Math.round(out.days))
-        : null,
-    interests: (out.interests ?? []).filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
+      // Some models write the number as text.
+      Number(out.days) >= 1 ? Math.min(MAX_AI_DAYS, Math.round(Number(out.days))) : null,
+    interests: (Array.isArray(out.interests) ? out.interests : []).filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
     wishes: String(out.wishes ?? "").slice(0, 200),
     reply: String(out.reply ?? "").slice(0, 600),
   };
@@ -163,12 +162,12 @@ ${input.places.map((p) => JSON.stringify(p)).join("\n")}`,
   });
   const known = new Set(input.places.map((p) => p.id));
   const used = new Set<string>();
-  const days = (out.days ?? []).slice(0, input.days).map((d) => ({
-    title: String(d.title ?? "").slice(0, 80),
-    stops: (d.stops ?? [])
+  const days = (Array.isArray(out.days) ? out.days : []).slice(0, input.days).map((d) => ({
+    title: String(d?.title ?? "").slice(0, 80),
+    stops: (Array.isArray(d?.stops) ? d.stops : [])
+      .map((s) => ({ id: String(s?.id ?? ""), note: String(s?.note ?? "").slice(0, 200) }))
       .filter((s) => known.has(s.id) && !used.has(s.id) && used.add(s.id))
-      .slice(0, MAX_STOPS_PER_DAY)
-      .map((s) => ({ id: s.id, note: String(s.note ?? "").slice(0, 200) })),
+      .slice(0, MAX_STOPS_PER_DAY),
   }));
   while (days.length < input.days) days.push({ title: "", stops: [] });
   return { summary: String(out.summary ?? "").slice(0, 600), days };

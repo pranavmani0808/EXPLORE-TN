@@ -2,6 +2,7 @@
  * Server-only Gemini client. The key is read from GEMINI_API_KEY on the server and never sent to
  * the browser. Optional GEMINI_MODEL picks another model; GEMINI_BASE_URL is for tests.
  */
+import { AiUnavailableError } from "./ai-error.server";
 
 const DEFAULT_MODEL = "gemini-3.8-flash";
 // Tried in order when the model before is busy (429/503), slow, gone (404) or failing (5xx).
@@ -13,20 +14,10 @@ const COOLDOWN_MS = 5 * 60_000;
 const coolingUntil = new Map<string, number>();
 const PER_MODEL_TIMEOUT_MS = 15_000;
 
-export class AiUnavailableError extends Error {
-  /** A short code that is safe to show in the API response, e.g. "timeout" or "gemini_403". */
-  constructor(
-    message: string,
-    readonly reason = "unavailable",
-  ) {
-    super(message);
-  }
-}
-
-export const aiConfigured = () => Boolean(process.env["GEMINI_API_KEY"]);
+export const geminiConfigured = () => Boolean(process.env["GEMINI_API_KEY"]);
 
 /** Asks Gemini for JSON that follows `schema` (an OpenAPI-style schema) and returns it parsed. */
-export async function generateJson<T>(opts: {
+export async function generateJsonWithGemini<T>(opts: {
   system: string;
   prompt: string;
   schema: Record<string, unknown>;
