@@ -130,10 +130,10 @@ export function CMSBuilderModule() {
             ].map((story) => (
               <div key={story.title} className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold rounded-full">
+                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold rounded-full">
                     {story.status}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">{story.date}</span>
+                  <span className="text-xs text-slate-400 font-mono">{story.date}</span>
                 </div>
                 <p className="font-bold text-sm text-white">{story.title}</p>
                 <p className="text-xs text-slate-400 font-mono">By {story.author}</p>

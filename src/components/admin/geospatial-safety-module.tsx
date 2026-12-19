@@ -118,38 +118,38 @@ export function GeospatialSafetyModule() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono">
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[10px] font-bold uppercase">OPENSTREETMAP (OSM)</span>
+            <span className="text-xs font-bold uppercase">OPENSTREETMAP (OSM)</span>
             <RouteIcon className="size-4 text-emerald-400" />
           </div>
           <p className="text-xl font-black text-white">Base Geometry</p>
-          <p className="text-[10px] text-emerald-400 mt-1">● Auto Curvature Engine</p>
+          <p className="text-xs text-emerald-400 mt-1">● Auto Curvature Engine</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[10px] font-bold uppercase">DEM ELEVATION MODEL</span>
+            <span className="text-xs font-bold uppercase">DEM ELEVATION MODEL</span>
             <TrendingUp className="size-4 text-amber-400" />
           </div>
           <p className="text-xl font-black text-amber-300">Gradient Sampling</p>
-          <p className="text-[10px] text-slate-400 mt-1">Elevation Δ / Distance</p>
+          <p className="text-xs text-slate-400 mt-1">Elevation Δ / Distance</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[10px] font-bold uppercase">GOVERNMENT ALERTS</span>
+            <span className="text-xs font-bold uppercase">GOVERNMENT ALERTS</span>
             <ShieldCheck className="size-4 text-sky-400" />
           </div>
           <p className="text-xl font-black text-sky-300">HIGH Confidence</p>
-          <p className="text-[10px] text-slate-400 mt-1">TN Highways & Forest Dept</p>
+          <p className="text-xs text-slate-400 mt-1">TN Highways & Forest Dept</p>
         </div>
 
         <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between text-slate-400 mb-1">
-            <span className="text-[10px] font-bold uppercase">WEATHER RADAR (IMD)</span>
+            <span className="text-xs font-bold uppercase">WEATHER RADAR (IMD)</span>
             <CloudRain className="size-4 text-purple-400" />
           </div>
           <p className="text-xl font-black text-purple-300">Live Warning Zones</p>
-          <p className="text-[10px] text-slate-400 mt-1">Short-lived Route Overlays</p>
+          <p className="text-xs text-slate-400 mt-1">Short-lived Route Overlays</p>
         </div>
       </div>
 
@@ -203,27 +203,27 @@ export function GeospatialSafetyModule() {
             {/* Derived Parameters Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-[10px] text-slate-400 font-bold uppercase">HAIRPIN BENDS</span>
+                <span className="text-xs text-slate-400 font-bold uppercase">HAIRPIN BENDS</span>
                 <p className="text-xl font-black text-amber-400">{elevationAnalysis.hairpinBendsCount} Bends</p>
-                <p className="text-[10px] text-slate-400">PostGIS Curvature &gt; 110°</p>
+                <p className="text-xs text-slate-400">PostGIS Curvature &gt; 110°</p>
               </div>
 
               <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-[10px] text-slate-400 font-bold uppercase">ELEVATION GAIN</span>
+                <span className="text-xs text-slate-400 font-bold uppercase">ELEVATION GAIN</span>
                 <p className="text-xl font-black text-emerald-400">+{elevationAnalysis.elevationGainMeters} m</p>
-                <p className="text-[10px] text-slate-400">{activeRoute.startElev}m → {activeRoute.endElev}m</p>
+                <p className="text-xs text-slate-400">{activeRoute.startElev}m → {activeRoute.endElev}m</p>
               </div>
 
               <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-[10px] text-slate-400 font-bold uppercase">MAX GRADIENT</span>
+                <span className="text-xs text-slate-400 font-bold uppercase">MAX GRADIENT</span>
                 <p className="text-xl font-black text-rose-400">{elevationAnalysis.maxGradientPercent}% Slope</p>
-                <p className="text-[10px] text-slate-400">{elevationAnalysis.steepSectionsCount} Steep Sections</p>
+                <p className="text-xs text-slate-400">{elevationAnalysis.steepSectionsCount} Steep Sections</p>
               </div>
 
               <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-[10px] text-slate-400 font-bold uppercase">SIGNAL COVERAGE</span>
+                <span className="text-xs text-slate-400 font-bold uppercase">SIGNAL COVERAGE</span>
                 <p className="text-xl font-black text-sky-400">{activeRoute.networkWeakKm} km Weak</p>
-                <p className="text-[10px] text-slate-400">Low/No Signal Stretch</p>
+                <p className="text-xs text-slate-400">Low/No Signal Stretch</p>
               </div>
             </div>
 
@@ -234,7 +234,7 @@ export function GeospatialSafetyModule() {
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="size-4" /> Official Forest Reserve Notice: {wildlifeInfo.reserveName}
                   </span>
-                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full text-[10px]">
+                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full text-xs">
                     Confidence: {(wildlifeInfo.confidence.score * 100).toFixed(0)}% ({wildlifeInfo.confidence.source})
                   </span>
                 </div>
@@ -254,16 +254,16 @@ export function GeospatialSafetyModule() {
           <div className="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3 font-mono text-xs">
             <h4 className="font-bold text-white border-b border-white/10 pb-2 flex items-center justify-between">
               <span>Confidence Matrix</span>
-              <span className="text-emerald-400 text-[10px]">Weighted Evaluation</span>
+              <span className="text-emerald-400 text-xs">Weighted Evaluation</span>
             </h4>
 
-            <div className="space-y-2 text-[11px]">
+            <div className="space-y-2 text-xs">
               <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
                 <div className="flex justify-between font-bold">
                   <span className="text-white">Government Official Alerts</span>
                   <span className="text-emerald-400">98% (HIGH)</span>
                 </div>
-                <p className="text-slate-400 text-[10px]">TN Highways & Forest Checkpost Feeds</p>
+                <p className="text-slate-400 text-xs">TN Highways & Forest Checkpost Feeds</p>
               </div>
 
               <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
@@ -271,7 +271,7 @@ export function GeospatialSafetyModule() {
                   <span className="text-white">OSM & DEM Geometry</span>
                   <span className="text-emerald-400">88% (HIGH)</span>
                 </div>
-                <p className="text-slate-400 text-[10px]">Automated Curvature & Slope Sampling</p>
+                <p className="text-slate-400 text-xs">Automated Curvature & Slope Sampling</p>
               </div>
 
               <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
@@ -279,7 +279,7 @@ export function GeospatialSafetyModule() {
                   <span className="text-white">Scout & Community Reports</span>
                   <span className="text-amber-300">75% (MEDIUM)</span>
                 </div>
-                <p className="text-slate-400 text-[10px]">Verified District Scout Submissions</p>
+                <p className="text-slate-400 text-xs">Verified District Scout Submissions</p>
               </div>
             </div>
           </div>
@@ -300,13 +300,13 @@ export function GeospatialSafetyModule() {
             <div key={a.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold rounded-full text-[10px]">
+                  <span className="px-2.5 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold rounded-full text-xs">
                     {a.alertType}
                   </span>
                   <span className="font-bold text-white text-sm">{a.title}</span>
                 </div>
 
-                <div className="flex items-center gap-2 text-[10px]">
+                <div className="flex items-center gap-2 text-xs">
                   <span className="px-2.5 py-0.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full font-bold">
                     Confidence: {(a.confidence.score * 100).toFixed(0)}% ({a.confidence.level})
                   </span>
@@ -314,9 +314,9 @@ export function GeospatialSafetyModule() {
                 </div>
               </div>
 
-              <p className="text-slate-300 text-[11px] font-sans">{a.description}</p>
+              <p className="text-slate-300 text-xs font-sans">{a.description}</p>
 
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-amber-300 font-bold flex items-center gap-1">
                   <AlertTriangle className="size-3.5" /> Action: {a.actionRequired}
                 </span>
@@ -374,7 +374,7 @@ export function GeospatialSafetyModule() {
                   <select
                     value={source}
                     onChange={(e) => setSource(e.target.value as any)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none font-mono text-[11px]"
+                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none font-mono text-xs"
                   >
                     <option value="Tamil Nadu Highways Department">Tamil Nadu Highways Department</option>
                     <option value="Tamil Nadu Forest Department">Tamil Nadu Forest Department</option>

@@ -179,7 +179,7 @@ export function UserQueriesSupportModule() {
             <HelpCircle className="size-4 text-emerald-400" />
           </div>
           <div className="mt-2 text-2xl font-extrabold text-white">{queries.length}</div>
-          <div className="mt-1 text-[11px] text-zinc-400">Live database tickets</div>
+          <div className="mt-1 text-xs text-zinc-400">Live database tickets</div>
         </div>
 
         <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4 backdrop-blur-xl">
@@ -190,7 +190,7 @@ export function UserQueriesSupportModule() {
           <div className="mt-2 text-2xl font-extrabold text-amber-300">
             {queries.filter((q) => q.status === "Open").length}
           </div>
-          <div className="mt-1 text-[11px] text-amber-400/80">Requires admin response</div>
+          <div className="mt-1 text-xs text-amber-400/80">Requires admin response</div>
         </div>
 
         <div className="rounded-2xl border border-sky-500/20 bg-sky-500/5 p-4 backdrop-blur-xl">
@@ -201,7 +201,7 @@ export function UserQueriesSupportModule() {
           <div className="mt-2 text-2xl font-extrabold text-sky-300">
             {queries.filter((q) => q.status === "In Progress").length}
           </div>
-          <div className="mt-1 text-[11px] text-sky-400/80">Under verification</div>
+          <div className="mt-1 text-xs text-sky-400/80">Under verification</div>
         </div>
 
         <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 backdrop-blur-xl">
@@ -212,7 +212,7 @@ export function UserQueriesSupportModule() {
           <div className="mt-2 text-2xl font-extrabold text-emerald-400">
             {queries.filter((q) => q.status === "Resolved").length}
           </div>
-          <div className="mt-1 text-[11px] text-emerald-400/80">
+          <div className="mt-1 text-xs text-emerald-400/80">
             {queries.length > 0
               ? `${Math.round((queries.filter((q) => q.status === "Resolved").length / queries.length) * 100)}% resolution rate`
               : "0 tickets in queue"}
@@ -240,7 +240,7 @@ export function UserQueriesSupportModule() {
                 <button
                   key={st}
                   onClick={() => setFilterStatus(st)}
-                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                     filterStatus === st
                       ? "bg-emerald-500 text-zinc-950"
                       : "text-zinc-400 hover:text-white"
@@ -272,7 +272,7 @@ export function UserQueriesSupportModule() {
                         {q.userName}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-mono font-bold ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-mono font-bold ${
                           q.status === "Open"
                             ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                             : q.status === "In Progress"
@@ -285,7 +285,7 @@ export function UserQueriesSupportModule() {
                     </div>
 
                     <div className="mt-2 text-xs font-bold text-zinc-200 line-clamp-1">{q.subject}</div>
-                    <div className="mt-1 flex items-center justify-between text-[11px] text-zinc-400">
+                    <div className="mt-1 flex items-center justify-between text-xs text-zinc-400">
                       <span className="flex items-center gap-1 text-emerald-400 font-mono">
                         <MapPin className="size-3" />
                         {q.locationContext}
@@ -299,7 +299,7 @@ export function UserQueriesSupportModule() {
               <div className="p-8 text-center border border-dashed border-zinc-800 rounded-3xl bg-[#09090b]/60">
                 <HelpCircle className="size-8 text-zinc-600 mx-auto mb-2" />
                 <p className="text-xs font-bold text-zinc-300">No user queries in database</p>
-                <p className="text-[11px] text-zinc-500 mt-1 mb-4">Click "Submit Real Query" above to test support ticketing.</p>
+                <p className="text-xs text-zinc-500 mt-1 mb-4">Click "Submit Real Query" above to test support ticketing.</p>
                 <Button
                   onClick={() => setShowNewModal(true)}
                   variant="outline"
@@ -319,7 +319,7 @@ export function UserQueriesSupportModule() {
               <div className="flex items-start justify-between border-b border-zinc-800 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-mono font-bold">
+                    <span className="rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-mono font-bold">
                       {selectedQuery.queryType}
                     </span>
                     <span className="text-xs font-mono text-zinc-400">ID: {selectedQuery.id}</span>

@@ -210,12 +210,12 @@ function UserSecurityCenterPage() {
                       <div className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
                         {session.device}
                         {session.current && (
-                          <span className="text-[10px] bg-sky-500/20 text-sky-500 px-1.5 py-0.2 rounded">Current</span>
+                          <span className="text-xs bg-sky-500/20 text-sky-500 px-1.5 py-0.2 rounded">Current</span>
                         )}
                       </div>
-                      <div className="text-[11px] text-zinc-400 mt-0.5">{session.location} • {session.ip}</div>
+                      <div className="text-xs text-zinc-400 mt-0.5">{session.location} • {session.ip}</div>
                     </div>
-                    <span className="text-[10px] text-zinc-400">{session.time}</span>
+                    <span className="text-xs text-zinc-400">{session.time}</span>
                   </div>
                 ))}
               </div>

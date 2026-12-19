@@ -58,7 +58,7 @@ export function KodaiFoodAndTravelGuide() {
             <div className="flex items-center gap-2.5 px-2">
               <span className="text-2xl">🌟</span>
               <div>
-                <p className="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Best Window</p>
+                <p className="text-xs text-slate-400 uppercase tracking-widest font-mono">Best Window</p>
                 <p className="text-xs font-bold text-amber-300">{KODAI_OVERALL_BEST_WINDOW.window}</p>
               </div>
             </div>
@@ -141,7 +141,7 @@ export function KodaiFoodAndTravelGuide() {
                     <span className="text-xs font-mono font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">
                       #{place.rank}
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                    <span className="text-xs font-mono text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                       {place.elevation} MSL
                     </span>
                   </div>
@@ -152,7 +152,7 @@ export function KodaiFoodAndTravelGuide() {
                       {place.name}
                     </h4>
                   </div>
-                  <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider block mt-1">
+                  <span className="text-xs text-slate-400 uppercase font-mono tracking-wider block mt-1">
                     {place.category}
                   </span>
 
@@ -161,7 +161,7 @@ export function KodaiFoodAndTravelGuide() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
                   <div className="flex items-center gap-1">
                     <Clock className="w-3 h-3 text-slate-500" />
                     <span>{place.timings}</span>
@@ -213,7 +213,7 @@ export function KodaiFoodAndTravelGuide() {
 
                   <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-xs text-white">
                     <span className="font-semibold text-amber-300">★ {spot.rating}</span>
-                    <span className="text-slate-300 text-[11px]">Cost: {spot.approxCostForTwo}</span>
+                    <span className="text-slate-300 text-xs">Cost: {spot.approxCostForTwo}</span>
                   </div>
                 </div>
 
@@ -232,17 +232,17 @@ export function KodaiFoodAndTravelGuide() {
 
                   {/* Specialties */}
                   <div className="space-y-1.5 pt-2 border-t border-slate-800/80">
-                    <p className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Signature Specialties:</p>
+                    <p className="text-xs uppercase font-mono tracking-wider text-slate-400">Signature Specialties:</p>
                     <div className="flex flex-wrap gap-1.5">
                       {spot.specialties.map((item, i) => (
-                        <span key={i} className="text-[11px] px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300">
+                        <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300">
                           {item}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
                     <div className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-slate-500" />
                       <span>{spot.timings}</span>
@@ -309,7 +309,7 @@ export function KodaiFoodAndTravelGuide() {
                   </p>
 
                   <div className="space-y-2">
-                    <p className="text-[11px] font-mono uppercase text-slate-400 tracking-wider">Top Activities & Experiences:</p>
+                    <p className="text-xs font-mono uppercase text-slate-400 tracking-wider">Top Activities & Experiences:</p>
                     <ul className="space-y-1.5">
                       {season.activities.map((act, i) => (
                         <li key={i} className="text-xs text-slate-300 flex items-start gap-2">
@@ -320,7 +320,7 @@ export function KodaiFoodAndTravelGuide() {
                     </ul>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 text-[11px] space-y-1">
+                  <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs space-y-1">
                     <div className="flex items-center justify-between text-slate-400">
                       <span>Conditions:</span>
                       <span className="text-slate-200 font-medium">{season.weather.condition}</span>
@@ -360,7 +360,7 @@ export function KodaiFoodAndTravelGuide() {
                     </span>
                     <div>
                       <h4 className="text-base font-bold text-white">{opt.title}</h4>
-                      <p className="text-[11px] text-indigo-400 font-mono mt-0.5">Recommended transit</p>
+                      <p className="text-xs text-indigo-400 font-mono mt-0.5">Recommended transit</p>
                     </div>
                   </div>
 
@@ -374,9 +374,9 @@ export function KodaiFoodAndTravelGuide() {
                 </div>
 
                 <div className="space-y-1.5 pt-3 border-t border-slate-800">
-                  <p className="text-[10px] uppercase font-mono tracking-wider text-slate-400">Transit Tips:</p>
+                  <p className="text-xs uppercase font-mono tracking-wider text-slate-400">Transit Tips:</p>
                   {opt.tips.map((tip, i) => (
-                    <div key={i} className="text-[11px] text-slate-300 flex items-start gap-1.5">
+                    <div key={i} className="text-xs text-slate-300 flex items-start gap-1.5">
                       <span className="text-emerald-400 mt-0.5">ℹ️</span>
                       <span>{tip}</span>
                     </div>

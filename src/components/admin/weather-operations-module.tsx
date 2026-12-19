@@ -46,11 +46,11 @@ export function WeatherOperationsModule() {
         ].map((m) => (
           <div key={m.label} className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
             <div className="flex items-center justify-between text-slate-400 mb-2">
-              <span className="text-[10px] font-mono font-bold uppercase">{m.label}</span>
+              <span className="text-xs font-mono font-bold uppercase">{m.label}</span>
               <m.icon className={`size-5 ${m.color}`} />
             </div>
             <p className="text-2xl font-black text-white">{m.val}</p>
-            <p className="text-[10px] font-mono text-slate-400 mt-1">{m.sub}</p>
+            <p className="text-xs font-mono text-slate-400 mt-1">{m.sub}</p>
           </div>
         ))}
       </div>

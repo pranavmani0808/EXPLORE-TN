@@ -10,7 +10,7 @@ export function KolamDivider({ className = "my-8" }: { className?: string }) {
           <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
           <path d="M5.636 5.636l2.122 2.122M16.243 16.243l2.121 2.121M5.636 18.364l2.122-2.122M16.243 7.757l2.121-2.121" />
         </svg>
-        <span className="text-[10px] font-mono tracking-widest uppercase text-sky-600 font-bold">❖ ❖ ❖</span>
+        <span className="text-xs font-mono tracking-widest uppercase text-sky-600 font-bold">❖ ❖ ❖</span>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4">
           <circle cx="12" cy="12" r="3" />
           <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />

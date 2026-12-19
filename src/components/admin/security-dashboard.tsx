@@ -288,12 +288,12 @@ export function SecurityDashboardModule() {
                     <div className="text-xs text-zinc-400 mt-0.5">{log.details}</div>
                   </div>
 
-                  <span className="text-[10px] font-mono text-zinc-400 bg-zinc-900 px-2 py-1 rounded border border-zinc-800">
+                  <span className="text-xs font-mono text-zinc-400 bg-zinc-900 px-2 py-1 rounded border border-zinc-800">
                     {new Date(log.timestamp).toLocaleTimeString()}
                   </span>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-zinc-900 grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] font-mono">
+                <div className="mt-3 pt-2 border-t border-zinc-900 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-mono">
                   <div className="truncate text-zinc-400">
                     <span className="text-zinc-400">Prev:</span> {log.previousHash.slice(0, 16)}...
                   </div>
@@ -303,7 +303,7 @@ export function SecurityDashboardModule() {
                 </div>
 
                 {log.signature && (
-                  <div className="mt-2 text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2.5 py-1 rounded flex items-center gap-1.5">
+                  <div className="mt-2 text-xs bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2.5 py-1 rounded flex items-center gap-1.5">
                     <Fingerprint className="w-3 h-3 text-amber-400" />
                     Signed by {log.signature.signedBy} ({log.signature.algorithm})
                   </div>
@@ -356,8 +356,8 @@ export function SecurityDashboardModule() {
                 </Button>
 
                 <div className="pt-2 border-t border-zinc-800">
-                  <div className="text-[11px] font-semibold text-zinc-400 mb-1">Backup Recovery Codes:</div>
-                  <div className="grid grid-cols-2 gap-1 text-[10px] font-mono text-zinc-300">
+                  <div className="text-xs font-semibold text-zinc-400 mb-1">Backup Recovery Codes:</div>
+                  <div className="grid grid-cols-2 gap-1 text-xs font-mono text-zinc-300">
                     {mfaConfig.backupCodes.map((code, idx) => (
                       <span key={idx} className="bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 text-center">
                         {code}
@@ -400,7 +400,7 @@ export function SecurityDashboardModule() {
                   : "bg-red-500/10 text-red-300 border-red-500/30"
               }`}>
                 <div className="font-semibold">{integrityResult.message}</div>
-                <div className="mt-1 font-mono text-[10px] text-zinc-400 truncate">
+                <div className="mt-1 font-mono text-xs text-zinc-400 truncate">
                   SHA256: {integrityResult.computedHash}
                 </div>
               </div>

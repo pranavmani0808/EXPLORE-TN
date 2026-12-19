@@ -224,12 +224,12 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
           >
             <div>
               <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-                <span className="text-[10px] font-mono font-bold uppercase truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400">{m.label}</span>
+                <span className="text-xs font-mono font-bold uppercase truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400">{m.label}</span>
                 <m.icon className={`size-4 ${m.color} group-hover:scale-110 transition-transform`} />
               </div>
               <p className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{m.val}</p>
             </div>
-            <p className="mt-2 text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate flex items-center justify-between">
+            <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400 truncate flex items-center justify-between">
               <span>{m.sub}</span>
               <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 text-emerald-600 transition-opacity" />
             </p>
@@ -257,13 +257,13 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
             {analyticsEvents.map((evt) => (
               <div key={evt.id} className="p-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold rounded-full text-[9px] uppercase border border-emerald-500/20">
+                  <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold rounded-full text-xs uppercase border border-emerald-500/20">
                     {evt.eventType.replace("_", " ")}
                   </span>
-                  <span className="text-[10px] text-slate-400">{evt.timestamp}</span>
+                  <span className="text-xs text-slate-400">{evt.timestamp}</span>
                 </div>
                 <p className="font-sans text-xs text-slate-800 dark:text-white font-bold truncate">{evt.details || evt.eventType}</p>
-                <p className="text-[10px] text-slate-500">User: {evt.userName}</p>
+                <p className="text-xs text-slate-500">User: {evt.userName}</p>
               </div>
             ))}
           </div>
@@ -299,7 +299,7 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
                       <strong className="text-emerald-700 dark:text-emerald-400">{log.performedBy}</strong> • <span className="font-mono text-xs text-amber-600 dark:text-amber-400 font-bold uppercase">{log.performedByRole}</span> • <span className="font-semibold">{log.action}</span> <span className="font-mono text-slate-600 dark:text-slate-300">"{log.entityName}"</span>
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 text-[9px] font-bold font-mono rounded-full border shrink-0 uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30">
+                  <span className="px-2 py-0.5 text-xs font-bold font-mono rounded-full border shrink-0 uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30">
                     {log.entityType}
                   </span>
                 </div>
@@ -327,14 +327,14 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
                   </span>
                   <div>
                     <p className="text-xs font-bold text-slate-900 dark:text-white">{currentUser.name}</p>
-                    <p className="text-[10px] font-mono text-slate-500">{currentUser.email}</p>
+                    <p className="text-xs font-mono text-slate-500">{currentUser.email}</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-[9px] font-bold rounded-full uppercase border border-emerald-500/20">
+                  <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold rounded-full uppercase border border-emerald-500/20">
                     {currentUser.role}
                   </span>
-                  <p className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1 font-bold">● Active Today</p>
+                  <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1 font-bold">● Active Today</p>
                 </div>
               </div>
             </div>

@@ -134,7 +134,7 @@ export function CategoriesManagementModule() {
             <div key={group} className="rounded-xl border border-border p-4 bg-background space-y-3">
               <div className="flex items-center justify-between border-b border-border pb-2">
                 <h4 className="font-bold text-sm text-foreground">{group}</h4>
-                <span className="text-[10px] font-mono text-muted-foreground">{items.length} categories</span>
+                <span className="text-xs font-mono text-muted-foreground">{items.length} categories</span>
               </div>
 
               <div className="space-y-2 text-xs">
@@ -142,7 +142,7 @@ export function CategoriesManagementModule() {
                   <div key={cat.id} className="flex items-center justify-between p-2.5 rounded-lg bg-card border border-border hover:border-emerald-500/30 transition">
                     <div>
                       <span className="font-bold text-foreground">{cat.title}</span>
-                      <p className="text-[10px] text-muted-foreground truncate max-w-[180px]">{cat.subtitle}</p>
+                      <p className="text-xs text-muted-foreground truncate max-w-[180px]">{cat.subtitle}</p>
                     </div>
 
                     <div className="flex items-center gap-1.5 shrink-0">

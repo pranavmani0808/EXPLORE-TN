@@ -146,13 +146,13 @@ export function MediaLibraryModule() {
             >
               <div className="aspect-video relative bg-slate-900 overflow-hidden">
                 <img src={item.url} alt={item.filename} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/70 backdrop-blur-md rounded-md text-[10px] font-mono text-emerald-400 uppercase">
+                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/70 backdrop-blur-md rounded-md text-xs font-mono text-emerald-400 uppercase">
                   {item.type}
                 </span>
               </div>
               <div className="p-3 space-y-1">
                 <p className="text-xs font-bold text-white truncate font-mono">{item.filename}</p>
-                <p className="text-[10px] text-slate-400 truncate">{item.exifGps.locationName}</p>
+                <p className="text-xs text-slate-400 truncate">{item.exifGps.locationName}</p>
               </div>
             </div>
           ))}
@@ -175,10 +175,10 @@ export function MediaLibraryModule() {
               <div className="space-y-3 font-mono text-xs">
                 <div>
                   <h4 className="font-bold text-white text-sm break-all">{selectedAsset.filename}</h4>
-                  <p className="text-[10px] text-emerald-400 mt-0.5">{selectedAsset.exifGps.locationName}</p>
+                  <p className="text-xs text-emerald-400 mt-0.5">{selectedAsset.exifGps.locationName}</p>
                 </div>
 
-                <div className="p-3 bg-white/5 rounded-2xl space-y-1.5 text-[11px]">
+                <div className="p-3 bg-white/5 rounded-2xl space-y-1.5 text-xs">
                   <div className="flex justify-between"><span className="text-slate-400">Format & Res:</span><span className="text-white">{selectedAsset.format} • {selectedAsset.resolution}</span></div>
                   <div className="flex justify-between"><span className="text-slate-400">Uploaded By:</span><span className="text-white">{selectedAsset.uploadedBy}</span></div>
                   <div className="flex justify-between"><span className="text-slate-400">GPS Coordinates:</span><span className="text-emerald-400">{selectedAsset.exifGps.lat.toFixed(4)}, {selectedAsset.exifGps.lng.toFixed(4)}</span></div>

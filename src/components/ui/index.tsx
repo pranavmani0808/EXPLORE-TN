@@ -89,7 +89,7 @@ export function Navigation5() {
                     Developers
                     <Badge
                       variant="secondary"
-                      className="bg-primary text-primary-foreground hover:bg-primary dark:bg-primary/20 dark:text-primary dark:hover:bg-primary/20 h-4 rounded-full px-1.5 text-[10px]"
+                      className="bg-primary text-primary-foreground hover:bg-primary dark:bg-primary/20 dark:text-primary dark:hover:bg-primary/20 h-4 rounded-full px-1.5 text-xs"
                     >
                       API
                     </Badge>

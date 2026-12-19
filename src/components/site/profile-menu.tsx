@@ -126,7 +126,7 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                   </div>
                   <div>
                     <h4 className="text-xs font-extrabold text-slate-900">Explorer Account</h4>
-                    <p className="text-[10px] text-slate-500">Save trips, custom routes & preferences</p>
+                    <p className="text-xs text-slate-500">Save trips, custom routes & preferences</p>
                   </div>
                 </div>
               </div>
@@ -262,11 +262,11 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
                     <h3 className="font-extrabold text-sm text-slate-900 truncate">{currentUser.name}</h3>
-                    <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-[9px] font-mono font-bold rounded-full border border-sky-200 shrink-0 uppercase">
+                    <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-xs font-mono font-bold rounded-full border border-sky-200 shrink-0 uppercase">
                       {currentUser.role.replace("_", " ")}
                     </span>
                   </div>
-                  <p className="text-[11px] font-mono text-slate-500 truncate mt-0.5">{currentUser.email}</p>
+                  <p className="text-xs font-mono text-slate-500 truncate mt-0.5">{currentUser.email}</p>
                 </div>
               </div>
             </div>
@@ -283,7 +283,7 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                     <LayoutDashboard className="size-4 shrink-0" />
                     <span>Admin Dashboard</span>
                   </div>
-                  <span className="text-[10px] font-mono uppercase bg-sky-600 text-white px-1.5 py-0.5 rounded font-black">
+                  <span className="text-xs font-mono uppercase bg-sky-600 text-white px-1.5 py-0.5 rounded font-black">
                     CONTROL
                   </span>
                 </Link>
@@ -305,7 +305,7 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {item.badge && (
-                      <span className="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold bg-sky-100 text-sky-700 border border-sky-200">
+                      <span className="px-1.5 py-0.2 rounded-full text-xs font-mono font-bold bg-sky-100 text-sky-700 border border-sky-200">
                         {item.badge}
                       </span>
                     )}
@@ -326,7 +326,7 @@ export function ProfileMenu({ dark, toggleTheme }: ProfileMenuProps) {
                   {dark ? <Moon className="size-4 text-emerald-400" /> : <Sun className="size-4 text-amber-500" />}
                   <span>Appearance</span>
                 </div>
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{dark ? "Dark" : "Light"}</span>
+                <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{dark ? "Dark" : "Light"}</span>
               </button>
             </div>
 

@@ -334,7 +334,7 @@ function Index() {
               <span>1,240 places · 38 districts · checked by locals</span>
               <Info className="size-3 text-sky-500 hover:text-sky-700 transition" />
               {/* Interactive Info Tooltip */}
-              <div className="absolute top-full left-0 mt-2 hidden w-80 rounded-2xl border border-sky-100 bg-white p-3 text-[11px] text-slate-600 shadow-2xl group-hover:block z-30">
+              <div className="absolute top-full left-0 mt-2 hidden w-80 rounded-2xl border border-sky-100 bg-white p-3 text-xs text-slate-600 shadow-2xl group-hover:block z-30">
                 <p className="font-bold text-sky-900 mb-1">Local Verification Protocol</p>
                 Coordinates, parking locations, entry fees, and opening hours are verified against local contributor reports and official district records.
               </div>
@@ -377,7 +377,7 @@ function Index() {
                 placeholder="Search places, districts, or trails..."
                 className="w-full bg-transparent px-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none cursor-pointer"
               />
-              <kbd className="hidden md:inline-flex items-center rounded bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-500 border border-slate-200 shrink-0">
+              <kbd className="hidden md:inline-flex items-center rounded bg-slate-100 px-2 py-0.5 text-xs font-mono text-slate-500 border border-slate-200 shrink-0">
                 {typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || "") ? "⌘K" : "Ctrl K"}
               </kbd>
               <Button
@@ -414,7 +414,7 @@ function Index() {
           </div>
           <Link
             to="/legal/photo-credits"
-            className="mt-8 block text-[11px] text-slate-600 hover:text-sky-700 lg:absolute lg:bottom-3 lg:right-6 lg:mt-0"
+            className="mt-8 block text-xs text-slate-600 hover:text-sky-700 lg:absolute lg:bottom-3 lg:right-6 lg:mt-0"
           >
             Thanjavur Big Temple, around 1010 CE · Photo: Sarath1989, CC BY-SA 4.0
           </Link>
@@ -467,7 +467,7 @@ function Index() {
                 </span>
                 <div className="mt-6">
                   <h3 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition">{cat.title}</h3>
-                  <p className="mt-0.5 text-[11px] font-mono text-slate-500">{cat.count}</p>
+                  <p className="mt-0.5 text-xs font-mono text-slate-500">{cat.count}</p>
                 </div>
               </Link>
             );
@@ -579,7 +579,7 @@ function Index() {
             </div>
 
             <div className="relative z-10 pt-4">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                 Princess of Hill Stations
               </span>
               <h3 className="mt-0.5 text-xl font-bold font-display text-white group-hover:text-sky-300 transition-colors drop-shadow-md">
@@ -617,7 +617,7 @@ function Index() {
             </div>
 
             <div className="relative z-10 pt-4">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                 Western Ghats Trail
               </span>
               <h3 className="mt-0.5 text-xl font-bold font-display text-white group-hover:text-sky-300 transition-colors drop-shadow-md">
@@ -657,7 +657,7 @@ function Index() {
             <div className="relative z-10 pt-4">
               <div className="flex items-end justify-between">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                     Granite Architectural Marvel
                   </span>
                   <h3 className="mt-0.5 text-xl sm:text-2xl font-bold font-display text-white group-hover:text-sky-300 transition-colors drop-shadow-md">
@@ -707,7 +707,7 @@ function Index() {
             <div className="relative z-10 pt-4">
               <div className="flex items-end justify-between">
                 <div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-300">
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                     Coastal Heritage
                   </span>
                   <h3 className="mt-0.5 text-xl sm:text-2xl font-bold font-display text-white group-hover:text-sky-300 transition-colors drop-shadow-md">

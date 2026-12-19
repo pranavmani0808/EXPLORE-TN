@@ -22,7 +22,7 @@ function MaintenancePage() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest flex items-center justify-center gap-1">
+            <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest flex items-center justify-center gap-1">
               <Clock className="size-3" /> Scheduled Map Infrastructure Maintenance
             </span>
             <h1 className="text-3xl font-black text-white">We'll Be Right Back!</h1>

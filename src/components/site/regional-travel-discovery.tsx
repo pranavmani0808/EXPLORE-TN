@@ -205,10 +205,10 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
       <div className="relative bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 p-4 sm:p-6 border-b border-emerald-500/20">
         <div className="relative z-10 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-[11px] font-semibold uppercase tracking-wider flex items-center gap-1">
+            <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1">
               <Sparkles className="w-3 h-3" /> Travel Origin Hub
             </span>
-            <span className="px-2.5 py-0.5 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-full text-[11px] font-medium">
+            <span className="px-2.5 py-0.5 bg-teal-500/20 text-teal-300 border border-teal-500/30 rounded-full text-xs font-medium">
               Real Driving Distances
             </span>
           </div>
@@ -229,7 +229,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                   {currentOrigin.name}
                   {currentOrigin.canonicalName.includes("District") && !currentOrigin.name.includes("District") ? " (District)" : ""}
                 </span>
-                <span className="text-[10px] bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider group-hover:bg-emerald-400/30">
+                <span className="text-xs bg-emerald-400/20 text-emerald-300 px-1.5 py-0.5 rounded font-mono uppercase tracking-wider group-hover:bg-emerald-400/30">
                   Change ▾
                 </span>
               </button>
@@ -274,7 +274,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                     Select Your Starting Origin
-                    <span className="text-[11px] font-normal text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-normal text-emerald-400 bg-emerald-950/80 border border-emerald-500/30 px-2 py-0.5 rounded-full">
                       {Object.keys(SUPPORTED_ORIGINS).length} Available
                     </span>
                   </h3>
@@ -410,12 +410,12 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                               {origin.name}
                             </span>
                             {isHub && (
-                              <span className="px-1.5 py-0.2 bg-amber-500/20 text-amber-300 text-[10px] font-bold rounded border border-amber-500/40 uppercase">
+                              <span className="px-1.5 py-0.2 bg-amber-500/20 text-amber-300 text-xs font-bold rounded border border-amber-500/40 uppercase">
                                 Major Hub
                               </span>
                             )}
                             {isDistrict && (
-                              <span className="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 text-[10px] font-medium rounded border border-emerald-500/40">
+                              <span className="px-1.5 py-0.2 bg-emerald-500/20 text-emerald-300 text-xs font-medium rounded border border-emerald-500/40">
                                 District
                               </span>
                             )}
@@ -483,7 +483,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
 
           {/* Quick Origin Hub Pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-            <span className="text-[11px] text-gray-400 font-semibold whitespace-nowrap">Hubs:</span>
+            <span className="text-xs text-gray-400 font-semibold whitespace-nowrap">Hubs:</span>
             {Object.values(PRIMARY_HUB_ORIGINS).map((origin) => (
               <button
                 key={origin.id}
@@ -521,7 +521,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
             <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
             <span>Advanced Filters</span>
             {activeFiltersCount > 0 && (
-              <span className="ml-1 w-4 h-4 bg-emerald-400 text-slate-950 rounded-full text-[10px] font-black flex items-center justify-center">
+              <span className="ml-1 w-4 h-4 bg-emerald-400 text-slate-950 rounded-full text-xs font-black flex items-center justify-center">
                 {activeFiltersCount}
               </span>
             )}
@@ -540,7 +540,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                 <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">
                   Refine Itineraries & Distances
                 </span>
-                <span className="text-[11px] text-gray-400">
+                <span className="text-xs text-gray-400">
                   ({filteredPlaces.length} destinations matching)
                 </span>
               </div>
@@ -580,7 +580,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                     </option>
                   ))}
                 </select>
-                <p className="text-[10px] text-gray-400 mt-1">Cross-district spots near {currentOrigin.name}</p>
+                <p className="text-xs text-gray-400 mt-1">Cross-district spots near {currentOrigin.name}</p>
               </div>
 
               {/* 2. Max Distance Range */}
@@ -604,7 +604,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                   <option value={200} className="bg-[#131c2d] text-white">🟠 Within 200 km (Weekend)</option>
                   <option value={300} className="bg-[#131c2d] text-white">🔵 Within 300 km (Extended)</option>
                 </select>
-                <p className="text-[10px] text-gray-400 mt-1">Direct computed route driving radius</p>
+                <p className="text-xs text-gray-400 mt-1">Direct computed route driving radius</p>
               </div>
 
               {/* 3. Trip Type Selector */}
@@ -627,7 +627,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                   <option value="weekend" className="bg-[#131c2d] text-white">🚗 Weekend Getaways (50-250 km)</option>
                   <option value="overnight" className="bg-[#131c2d] text-white">🌙 Overnight Stays (&gt; 200 km)</option>
                 </select>
-                <p className="text-[10px] text-gray-400 mt-1">Pacing & duration of travel</p>
+                <p className="text-xs text-gray-400 mt-1">Pacing & duration of travel</p>
               </div>
 
               {/* 4. Category Selector */}
@@ -655,13 +655,13 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
                   <option value="beaches" className="bg-[#131c2d] text-white">🏖️ Beaches & Coastal</option>
                   <option value="shopping" className="bg-[#131c2d] text-white">🛍️ Shopping & Bazaars</option>
                 </select>
-                <p className="text-[10px] text-gray-400 mt-1">Specific experience type</p>
+                <p className="text-xs text-gray-400 mt-1">Specific experience type</p>
               </div>
             </div>
 
             {/* Quick Segment Filter Chips for Common Scenarios */}
             <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-[11px] font-semibold text-gray-400">Quick Filters:</span>
+              <span className="text-xs font-semibold text-gray-400">Quick Filters:</span>
               <button
                 type="button"
                 onClick={() => { setMaxDistance(50); setTripType("day"); }}
@@ -783,7 +783,7 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
             {/* Modal Header */}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-[11px] font-semibold">
+                <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-semibold">
                   {inspectingPlace.district}, {inspectingPlace.state}
                 </span>
               </div>
@@ -796,12 +796,12 @@ export const RegionalTravelDiscovery: React.FC<RegionalTravelDiscoveryProps> = (
 
             {/* Description */}
             <div className="space-y-1">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Overview</h4>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400">Overview</h4>
               <p className="text-xs text-gray-300 leading-relaxed">{inspectingPlace.description}</p>
             </div>
 
             {/* Practical Intelligence */}
-            <div className="grid grid-cols-2 gap-2 bg-[#0c1018] p-3 rounded-xl border border-gray-800 text-[11px]">
+            <div className="grid grid-cols-2 gap-2 bg-[#0c1018] p-3 rounded-xl border border-gray-800 text-xs">
               <div>
                 <span className="text-gray-400 block font-semibold">Best Time</span>
                 <span className="text-emerald-300 font-medium">{inspectingPlace.metadata?.bestTime || "Year-round"}</span>
@@ -878,14 +878,14 @@ function SpotCardItem({
           <div className="absolute inset-0 bg-gradient-to-t from-[#121824] via-transparent to-black/30 opacity-90" />
 
           {/* Distance Badge */}
-          <div className="absolute top-2 left-2 bg-slate-950/90 backdrop-blur-md border border-emerald-500/40 px-2.5 py-0.5 rounded-lg text-[11px] font-bold text-emerald-300 flex items-center gap-1 shadow">
+          <div className="absolute top-2 left-2 bg-slate-950/90 backdrop-blur-md border border-emerald-500/40 px-2.5 py-0.5 rounded-lg text-xs font-bold text-emerald-300 flex items-center gap-1 shadow">
             <Navigation className="w-3 h-3 text-emerald-400" />
             <span>{distKm} km ({durationText})</span>
           </div>
 
           {/* District Badge */}
           <div
-            className={`absolute top-2 right-2 px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-wide border shadow ${
+            className={`absolute top-2 right-2 px-2 py-0.5 rounded-lg text-xs font-bold tracking-wide border shadow ${
               isKerala ? "bg-teal-950/90 text-teal-300 border-teal-500/40" : "bg-slate-950/90 text-sky-300 border-sky-500/40"
             }`}
           >
@@ -898,7 +898,7 @@ function SpotCardItem({
           <h3 className="text-sm font-extrabold text-white group-hover:text-emerald-300 transition-colors line-clamp-1">
             {place.canonicalName}
           </h3>
-          <p className="text-[11px] text-gray-300 line-clamp-2 leading-relaxed">{place.description}</p>
+          <p className="text-xs text-gray-300 line-clamp-2 leading-relaxed">{place.description}</p>
         </div>
       </div>
 

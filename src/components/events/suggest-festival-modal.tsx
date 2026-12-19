@@ -81,7 +81,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
         ) : (
           <>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-1.5 border border-amber-500/30">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1.5 border border-amber-500/30">
                 <Sparkles className="size-3" /> Community Curation
               </div>
               <h3 className="font-display font-bold text-xl text-white">
@@ -153,7 +153,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-zinc-400 text-[11px] mb-1">Your Name</label>
+                  <label className="block text-zinc-400 text-xs mb-1">Your Name</label>
                   <input
                     type="text"
                     placeholder="Explorer Name"
@@ -163,7 +163,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 text-[11px] mb-1">Your Email</label>
+                  <label className="block text-zinc-400 text-xs mb-1">Your Email</label>
                   <input
                     type="email"
                     placeholder="email@example.com"

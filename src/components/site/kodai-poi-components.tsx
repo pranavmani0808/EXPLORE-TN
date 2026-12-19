@@ -114,7 +114,7 @@ export function KodaiPoiCategoryTabs({
           >
             <span>{meta.icon}</span>
             <span>{meta.label}</span>
-            <span className={`px-1.5 py-0.5 rounded-md text-[10px] ${isSelected ? "bg-emerald-500/30 text-emerald-200" : "bg-slate-800 text-slate-500"}`}>
+            <span className={`px-1.5 py-0.5 rounded-md text-xs ${isSelected ? "bg-emerald-500/30 text-emerald-200" : "bg-slate-800 text-slate-500"}`}>
               {count}
             </span>
           </button>
@@ -149,7 +149,7 @@ export function KodaiPoiCard({ poi }: { poi: KodaiPoiRecord }) {
         </div>
 
         <div className="absolute top-3 right-3">
-          <span className="px-2 py-1 rounded-lg bg-slate-950/80 text-emerald-400 text-[11px] font-mono border border-emerald-500/30 flex items-center gap-1">
+          <span className="px-2 py-1 rounded-lg bg-slate-950/80 text-emerald-400 text-xs font-mono border border-emerald-500/30 flex items-center gap-1">
             <Mountain className="w-3 h-3 text-emerald-400" />
             {poi.elevation}m MSL
           </span>
@@ -175,7 +175,7 @@ export function KodaiPoiCard({ poi }: { poi: KodaiPoiRecord }) {
         </p>
 
         {/* Essential Signals Pills */}
-        <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800/60 text-[11px]">
+        <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800/60 text-xs">
           <div className="flex flex-col items-center justify-center p-1.5 rounded-lg bg-slate-950/50 border border-slate-800 text-center">
             <span className="text-slate-400 flex items-center gap-1 mb-0.5">
               <Car className="w-3 h-3 text-emerald-400" /> Parking
@@ -298,7 +298,7 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
           <div className="p-3.5 flex items-center gap-3">
             <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
             <div>
-              <div className="text-slate-500 text-[11px]">Visiting Hours</div>
+              <div className="text-slate-500 text-xs">Visiting Hours</div>
               <div className="font-semibold text-slate-200">{poi.openingHours}</div>
             </div>
           </div>
@@ -306,7 +306,7 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
           <div className="p-3.5 flex items-center gap-3">
             <Sun className="w-4 h-4 text-amber-400 shrink-0" />
             <div>
-              <div className="text-slate-500 text-[11px]">Best Time to Visit</div>
+              <div className="text-slate-500 text-xs">Best Time to Visit</div>
               <div className="font-semibold text-slate-200">{poi.bestTimeToVisit}</div>
             </div>
           </div>
@@ -314,7 +314,7 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
           <div className="p-3.5 flex items-center gap-3">
             <Car className="w-4 h-4 text-cyan-400 shrink-0" />
             <div>
-              <div className="text-slate-500 text-[11px]">Car Parking</div>
+              <div className="text-slate-500 text-xs">Car Parking</div>
               <div className="font-semibold text-slate-200">{poi.parking.carParking}</div>
             </div>
           </div>
@@ -322,7 +322,7 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
           <div className="p-3.5 flex items-center gap-3">
             <Navigation className="w-4 h-4 text-purple-400 shrink-0" />
             <div>
-              <div className="text-slate-500 text-[11px]">Est. Duration</div>
+              <div className="text-slate-500 text-xs">Est. Duration</div>
               <div className="font-semibold text-slate-200">{poi.estimatedVisitDuration}</div>
             </div>
           </div>
@@ -465,7 +465,7 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
                   <FileCheck className="w-4 h-4 text-emerald-400" />
                   Before You Go Verification
                 </h3>
-                <span className="text-[10px] font-mono text-slate-400">{poi.lastVerified}</span>
+                <span className="text-xs font-mono text-slate-400">{poi.lastVerified}</span>
               </div>
 
               <div className="space-y-3 text-xs">
@@ -552,16 +552,16 @@ export function KodaiPoiDetailView({ poi }: { poi: KodaiPoiRecord }) {
                   <div className="flex items-start justify-between">
                     <div>
                       <h4 className="font-bold text-xs text-slate-200">{service.name}</h4>
-                      <span className="text-[10px] text-slate-400 capitalize">{service.type} Service</span>
+                      <span className="text-xs text-slate-400 capitalize">{service.type} Service</span>
                     </div>
                     <span className="text-xs font-mono text-emerald-400">{service.distance} ({service.direction})</span>
                   </div>
 
                   {service.notes && (
-                    <p className="text-[11px] text-slate-400 italic line-clamp-2">{service.notes}</p>
+                    <p className="text-xs text-slate-400 italic line-clamp-2">{service.notes}</p>
                   )}
 
-                  <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[10px]">
+                  <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-xs">
                     <span className="text-emerald-400 font-semibold">{service.available ? "Available" : "Not Available"}</span>
                     <VerificationStatusBadge status={service.verificationStatus} />
                   </div>

@@ -23,7 +23,7 @@ function PaymentPendingPage() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-amber-400 uppercase tracking-widest">Awaiting Bank Settlement</span>
+            <span className="text-xs font-mono text-amber-400 uppercase tracking-widest">Awaiting Bank Settlement</span>
             <h1 className="text-2xl font-extrabold text-white">Payment Pending</h1>
             <p className="text-xs text-slate-400 leading-relaxed">
               We're waiting for final confirmation from your bank or UPI provider. This usually completes within 2 to 5 minutes.

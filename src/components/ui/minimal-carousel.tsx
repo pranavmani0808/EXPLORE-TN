@@ -168,11 +168,11 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                     </div>
 
                     <div className="mt-1 overflow-hidden">
-                      <h4 className={`${activeId && !hideExpandedCard ? "text-[10px] sm:text-xs" : "text-sm sm:text-base"} 
+                      <h4 className={`${activeId && !hideExpandedCard ? "text-xs sm:text-xs" : "text-sm sm:text-base"} 
                                      font-medium opacity-90 truncate leading-tight`}>
                         {card.title}
                       </h4>
-                      <p className={`${activeId && !hideExpandedCard ? "text-[10px] sm:text-xs" : "text-sm sm:text-base"} 
+                      <p className={`${activeId && !hideExpandedCard ? "text-xs sm:text-xs" : "text-sm sm:text-base"} 
                                      font-semibold text-white/60 truncate`}>
                         {card.value}
                       </p>

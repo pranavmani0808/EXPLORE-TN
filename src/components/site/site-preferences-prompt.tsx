@@ -132,7 +132,7 @@ export function CookieBanner() {
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="space-y-0.5">
                 <Label className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  Essential Cookies <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 font-mono font-bold">Always Active</span>
+                  Essential Cookies <span className="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 font-mono font-bold">Always Active</span>
                 </Label>
                 <p className="text-xs text-slate-500">Required for authentication, session saving, and map tiles.</p>
               </div>

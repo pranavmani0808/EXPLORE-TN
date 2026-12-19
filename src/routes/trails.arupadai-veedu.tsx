@@ -221,7 +221,7 @@ function ArupadaiVeeduTrailPage() {
                   </span>
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">Route Shrines Navigator</h3>
-                    <p className="text-[10px] text-slate-500">Click any stop to focus map pin</p>
+                    <p className="text-xs text-slate-500">Click any stop to focus map pin</p>
                   </div>
                 </div>
                 <button
@@ -230,7 +230,7 @@ function ArupadaiVeeduTrailPage() {
                     setMapZoom(7);
                     setFitKey((k) => k + 1);
                   }}
-                  className="text-[11px] font-semibold text-slate-500 hover:text-sky-600 transition cursor-pointer"
+                  className="text-xs font-semibold text-slate-500 hover:text-sky-600 transition cursor-pointer"
                 >
                   Reset View ↺
                 </button>
@@ -274,12 +274,12 @@ function ArupadaiVeeduTrailPage() {
                           >
                             {temple.name}
                           </h4>
-                          <span className="text-[10px] font-mono text-amber-600 font-bold shrink-0">
+                          <span className="text-xs font-mono text-amber-600 font-bold shrink-0">
                             ★ {temple.rating}
                           </span>
                         </div>
-                        <p className="text-[10px] text-slate-500 truncate mt-0.5">{temple.district} District</p>
-                        <p className="text-[11px] text-slate-600 line-clamp-1 mt-1 font-medium">{temple.tagline}</p>
+                        <p className="text-xs text-slate-500 truncate mt-0.5">{temple.district} District</p>
+                        <p className="text-xs text-slate-600 line-clamp-1 mt-1 font-medium">{temple.tagline}</p>
                       </div>
                     </button>
                   );
@@ -318,7 +318,7 @@ function ArupadaiVeeduTrailPage() {
                       <MarkerTooltip>{temple.tagline}</MarkerTooltip>
                       <MarkerPopup title={temple.name} rating={temple.rating}>
                         <p className="text-xs text-slate-600">{temple.district} District · Stop #{idx + 1}</p>
-                        <Button asChild size="sm" className="mt-2 w-full rounded-lg text-[11px] bg-sky-600 hover:bg-sky-700 text-white">
+                        <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-sky-600 hover:bg-sky-700 text-white">
                           <Link to="/place/$slug" params={{ slug: temple.slug }}>
                             View Place Details
                           </Link>
@@ -390,7 +390,7 @@ function ArupadaiVeeduTrailPage() {
                       {temple.tagline}
                     </p>
 
-                    <div className="mt-4 flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-100 pt-3">
+                    <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
                       <span className="font-semibold text-emerald-600">Verified Shrine</span>
                     </div>

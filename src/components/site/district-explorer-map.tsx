@@ -308,7 +308,7 @@ export function DistrictExplorerMap({
       <div ref={mapContainerRef} className={className} />
 
       {/* Google Maps / Mapcn Engine Indicator */}
-      <div className="pointer-events-none absolute top-3 left-3 z-[900] flex items-center gap-2 rounded-xl border border-sky-100 bg-white/95 px-3 py-1.5 backdrop-blur-md text-[11px] text-sky-700 font-mono shadow-md">
+      <div className="pointer-events-none absolute top-3 left-3 z-[900] flex items-center gap-2 rounded-xl border border-sky-100 bg-white/95 px-3 py-1.5 backdrop-blur-md text-xs text-sky-700 font-mono shadow-md">
         <span className="size-2 rounded-full bg-sky-500 animate-pulse" />
         <span className="font-bold">
           {mapStyle === "google-roadmap"
@@ -323,7 +323,7 @@ export function DistrictExplorerMap({
       </div>
 
       {/* Map Style Selector Controls (Google Roadmap / Satellite / Terrain / Light Map) */}
-      <div className="absolute top-3 right-3 z-[900] flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 p-1 backdrop-blur-md text-[10px] shadow-md">
+      <div className="absolute top-3 right-3 z-[900] flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 p-1 backdrop-blur-md text-xs shadow-md">
         <button
           onClick={() => setMapStyle("google-roadmap")}
           className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
@@ -362,7 +362,7 @@ export function DistrictExplorerMap({
       {activeOrHoveredSpot && !isPopupDismissed && (
         <div className="absolute bottom-4 left-4 z-[1000] w-72 md:w-80 rounded-2xl border border-sky-100 bg-white/95 p-3.5 text-slate-800 shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-start justify-between gap-2">
-            <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-[10px] uppercase tracking-wider font-bold">
+            <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-xs uppercase tracking-wider font-bold">
               {getCategoryIconSymbol(activeOrHoveredSpot.category)} {activeOrHoveredSpot.categoryLabel}
             </Badge>
 
@@ -382,9 +382,9 @@ export function DistrictExplorerMap({
           </div>
 
           <h4 className="mt-1.5 font-display text-sm font-bold text-slate-900 line-clamp-1">{activeOrHoveredSpot.name}</h4>
-          <p className="mt-0.5 text-[11px] text-slate-600 line-clamp-2 leading-tight">{activeOrHoveredSpot.tagline}</p>
+          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2 leading-tight">{activeOrHoveredSpot.tagline}</p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500 pt-1.5 border-t border-slate-100">
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 pt-1.5 border-t border-slate-100">
             <span className="flex items-center gap-1">
               <MapPin className="size-3 text-sky-600" />
               {activeOrHoveredSpot.address.split(",")[0]}
@@ -398,7 +398,7 @@ export function DistrictExplorerMap({
           {activeOrHoveredSpot.mustTry && (
             <div className="mt-1.5 flex flex-wrap gap-1">
               {activeOrHoveredSpot.mustTry.slice(0, 2).map((item, idx) => (
-                <span key={idx} className="rounded bg-sky-50 px-1.5 py-0.5 text-[9px] font-medium text-sky-700 border border-sky-100">
+                <span key={idx} className="rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700 border border-sky-100">
                   • {item}
                 </span>
               ))}
@@ -408,7 +408,7 @@ export function DistrictExplorerMap({
       )}
 
       {/* Floating Map Category Legend */}
-      <div className="absolute bottom-4 right-4 z-[900] flex items-center gap-3 rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 backdrop-blur-md text-[10px] shadow-sm">
+      <div className="absolute bottom-4 right-4 z-[900] flex items-center gap-3 rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 backdrop-blur-md text-xs shadow-sm">
         <div className="flex items-center gap-1.5 text-amber-600">
           <span>🛕</span> <span className="font-bold text-slate-700">Temples</span>
         </div>

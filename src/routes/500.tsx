@@ -23,7 +23,7 @@ function ServerError500Page() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-amber-400 uppercase tracking-widest">HTTP 500 Internal Server Error</span>
+            <span className="text-xs font-mono text-amber-400 uppercase tracking-widest">HTTP 500 Internal Server Error</span>
             <h1 className="text-3xl font-black text-white">Something Went Wrong</h1>
             <p className="text-xs text-slate-400 leading-relaxed">
               Our servers encountered an unexpected issue while processing map tiles or OSRM route curves. Our engineering team has been notified.

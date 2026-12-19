@@ -137,7 +137,7 @@ function OnboardingPage() {
               
               <div className="size-28 mx-auto rounded-full bg-zinc-900 border-2 border-dashed border-zinc-700 flex flex-col items-center justify-center text-zinc-400 hover:border-amber-400/60 transition cursor-pointer">
                 <User className="size-8 text-amber-400/80 mb-1" />
-                <span className="text-[10px] font-semibold">Upload Photo</span>
+                <span className="text-xs font-semibold">Upload Photo</span>
               </div>
 
               {/* Photo Guidelines Callout Box */}
@@ -145,7 +145,7 @@ function OnboardingPage() {
                 <p className="font-bold text-amber-300 flex items-center gap-1.5">
                   <span>⚠️ Photo Guidelines</span>
                 </p>
-                <ul className="list-disc list-inside space-y-1 text-[11px] text-zinc-400">
+                <ul className="list-disc list-inside space-y-1 text-xs text-zinc-400">
                   <li>Face should be clearly visible</li>
                   <li>Good lighting without harsh outdoor glare</li>
                   <li>Clear portrait or adventure outdoor gear shot</li>
@@ -156,7 +156,7 @@ function OnboardingPage() {
             {/* Identity Fields */}
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Explorer Handle / Full Name <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -169,7 +169,7 @@ function OnboardingPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                   Home Base City <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -269,7 +269,7 @@ function OnboardingPage() {
                   }`}
                 >
                   <div className="text-xl mb-1">{v.icon}</div>
-                  <div className="text-[11px] leading-tight">{v.label}</div>
+                  <div className="text-xs leading-tight">{v.label}</div>
                 </div>
               ))}
             </div>

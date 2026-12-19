@@ -74,10 +74,10 @@ function DistrictsIndexPage() {
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-[10px] font-extrabold text-amber-400">
+                  <span className="absolute top-3 left-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-xs font-extrabold text-amber-400">
                     {d.region}
                   </span>
-                  <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-amber-400 font-black px-2.5 py-1 text-[10px] text-zinc-950 shadow-md">
+                  <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-amber-400 font-black px-2.5 py-1 text-xs text-zinc-950 shadow-md">
                     <Sparkles className="size-3" />
                     {d.spotsCount} Spots
                   </span>

@@ -73,7 +73,7 @@ export const Route = createFileRoute("/place/$slug")({
 function Fact({ icon: Icon, label, value }: { icon: typeof Gauge; label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4">
-      <p className="flex items-center gap-2 text-[11px] uppercase tracking-wide text-muted-foreground">
+      <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
         <Icon className="size-3.5 text-primary" aria-hidden /> {label}
       </p>
       <p className="mt-2 font-display text-sm font-semibold leading-snug">{value}</p>
@@ -398,13 +398,13 @@ function PlacePage() {
                             <Star className="size-3 fill-current" aria-hidden /> {c.rating ? `${c.rating}.0` : "5.0"}
                           </span>
                         </p>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400">
                           {c.status === "APPROVED" ? "Verified Review" : "In Admin Moderation Queue"}
                         </span>
                       </div>
                       <p className="font-bold text-xs text-foreground">{c.title}</p>
                       <p className="text-sm text-muted-foreground">{c.content}</p>
-                      <p className="text-[10px] text-muted-foreground font-mono">{c.submittedAt}</p>
+                      <p className="text-xs text-muted-foreground font-mono">{c.submittedAt}</p>
                     </div>
                   ))}
 

@@ -88,7 +88,7 @@ export function SiteFooter() {
                 <Phone className="size-3.5 text-sky-600 group-hover:scale-110 transition-transform" />
                 <span>Forest Dept Emergency: <strong className="text-slate-900">1926</strong></span>
               </a>
-              <div className="pt-1 flex items-center gap-1.5 text-[11px] text-slate-500 font-normal">
+              <div className="pt-1 flex items-center gap-1.5 text-xs text-slate-500 font-normal">
                 <MapPin className="size-3 text-slate-500" />
                 <span>Tamil Nadu, India</span>
               </div>
@@ -99,7 +99,7 @@ export function SiteFooter() {
         {/* Bottom Copyright & Status */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
           <p>© {currentYear} ExploreTN. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500">
+          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>Tamil Nadu GIS & Route Services Live</span>
           </div>

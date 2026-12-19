@@ -182,7 +182,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full uppercase">
+                    <span className="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full uppercase">
                       {selectedPlace.category}
                     </span>
                     <span className="text-xs text-amber-400 font-bold flex items-center gap-1">
@@ -190,7 +190,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                     </span>
                   </div>
                   <h4 className="text-sm font-bold text-white mt-1">{selectedPlace.name}</h4>
-                  <p className="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+                  <p className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
                     <MapPin className="w-3 h-3 text-emerald-400" /> {selectedPlace.district} • {selectedPlace.weather}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
@@ -201,7 +201,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                     >
                       Explore Place <ExternalLink className="w-3 h-3" />
                     </Link>
-                    <span className="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                    <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
                       <ShieldCheck className="w-3 h-3 text-emerald-400" /> Verified
                     </span>
                   </div>

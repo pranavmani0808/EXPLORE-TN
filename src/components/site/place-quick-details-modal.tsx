@@ -163,11 +163,11 @@ export function PlaceQuickDetailsModal({
 
               {/* Top Badges */}
               <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500 text-white shadow-sm backdrop-blur-md">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500 text-white shadow-sm backdrop-blur-md">
                   {getCategoryLabel(place.category)}
                 </span>
                 {place.rating && (
-                  <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-white/90 text-slate-800 border border-slate-200 shadow-sm backdrop-blur-md flex items-center gap-1">
+                  <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/90 text-slate-800 border border-slate-200 shadow-sm backdrop-blur-md flex items-center gap-1">
                     <Star className="size-3 fill-amber-400 text-amber-500" />
                     <span>{place.rating} ({place.reviews || 120})</span>
                   </span>
@@ -200,7 +200,7 @@ export function PlaceQuickDetailsModal({
                     <ParkingCircle className="size-4 text-sky-600" /> Vehicle Parking Availability
                   </h3>
                   {intel?.parking?.parkingFeeDetails && (
-                    <span className="text-[11px] font-mono font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-200">
+                    <span className="text-xs font-mono font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md border border-sky-200">
                       💰 {intel.parking.parkingFeeDetails}
                     </span>
                   )}
@@ -209,63 +209,63 @@ export function PlaceQuickDetailsModal({
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {/* Car Parking */}
                   <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                       <Car className="size-3.5 text-sky-600 shrink-0" />
                       <span>Car</span>
                     </div>
                     <p className="text-xs font-bold text-slate-900">
                       {intel?.parking?.carParking ?? "Available"}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
+                    <p className="text-xs text-slate-500 font-mono">
                       {intel?.parking?.capacityCars || "50+ Capacity"}
                     </p>
                   </div>
 
                   {/* Bike Parking */}
                   <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                       <Bike className="size-3.5 text-sky-600 shrink-0" />
                       <span>Bike</span>
                     </div>
                     <p className="text-xs font-bold text-slate-900">
                       {intel?.parking?.bikeParking ?? "Available"}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
+                    <p className="text-xs text-slate-500 font-mono">
                       {intel?.parking?.capacityBikes || "150+ Capacity"}
                     </p>
                   </div>
 
                   {/* Van / Traveller Parking */}
                   <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                       <Bus className="size-3.5 text-sky-600 shrink-0" />
                       <span>Van / Traveller</span>
                     </div>
                     <p className="text-xs font-bold text-slate-900">
                       {intel?.parking?.vanParking || "Available"}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
+                    <p className="text-xs text-slate-500 font-mono">
                       {intel?.parking?.capacityVans || "Tourist Van Bay"}
                     </p>
                   </div>
 
                   {/* Tourist Bus Parking */}
                   <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
                       <Bus className="size-3.5 text-sky-600 shrink-0" />
                       <span>Tourist Bus</span>
                     </div>
                     <p className="text-xs font-bold text-slate-900">
                       {intel?.parking?.busParking || (isWaterfall ? "Limited" : "Available")}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
+                    <p className="text-xs text-slate-500 font-mono">
                       {intel?.parking?.capacityBuses || "Gate Bus Stand"}
                     </p>
                   </div>
                 </div>
 
                 {intel?.parking?.parkingNotes && (
-                  <p className="text-[11px] text-slate-600 bg-sky-50/50 p-2.5 rounded-xl border border-sky-100 font-mono">
+                  <p className="text-xs text-slate-600 bg-sky-50/50 p-2.5 rounded-xl border border-sky-100 font-mono">
                     📍 <strong className="text-slate-800">Distance & Advisory:</strong> {intel.parking.parkingNotes} ({intel.parking.parkingDistance})
                   </p>
                 )}
@@ -281,7 +281,7 @@ export function PlaceQuickDetailsModal({
                   <p className="text-xs font-bold text-slate-900 pt-1">
                     {place.timings || intel?.beforeYouGo?.timings || "06:00 AM – 06:00 PM Daily"}
                   </p>
-                  <p className="text-[11px] text-slate-500 font-mono">
+                  <p className="text-xs text-slate-500 font-mono">
                     Ticket/Entry: {place.entryFee || intel?.beforeYouGo?.entryFeeDetails || "Free"}
                   </p>
                 </div>
@@ -294,7 +294,7 @@ export function PlaceQuickDetailsModal({
                   <p className="text-xs font-bold text-slate-900 pt-1">
                     {intel?.beforeYouGo?.bestTimeToArrive || "07:00 AM – 09:30 AM"}
                   </p>
-                  <p className="text-[11px] text-slate-500 font-mono">
+                  <p className="text-xs text-slate-500 font-mono">
                     Best Season: {place.bestSeason || "Year-round"}
                   </p>
                 </div>
@@ -323,7 +323,7 @@ export function PlaceQuickDetailsModal({
                             Bathroom & Changing Facilities
                           </span>
                           {isWaterBody && (
-                            <span className="text-[10px] font-mono font-bold bg-sky-100 text-sky-700 px-2 py-0.5 rounded border border-sky-200">
+                            <span className="text-xs font-mono font-bold bg-sky-100 text-sky-700 px-2 py-0.5 rounded border border-sky-200">
                               ESSENTIAL FOR WATER SPOTS
                             </span>
                           )}
@@ -332,7 +332,7 @@ export function PlaceQuickDetailsModal({
                           {intel?.facilities?.restrooms?.details || (isWaterBody ? "🚽 Restrooms & Changing Rooms: Clean pay-and-use toilets & dedicated changing stalls available near entrance." : "🚽 Restrooms: Public pay-and-use clean restrooms available near main entrance.")}
                         </p>
                         {intel?.facilities?.restrooms?.changingRoomsAvailable && (
-                          <p className="text-[11px] font-bold text-sky-600 font-mono pt-0.5">
+                          <p className="text-xs font-bold text-sky-600 font-mono pt-0.5">
                             ✓ Dedicated dress changing stalls available
                           </p>
                         )}
@@ -356,7 +356,7 @@ export function PlaceQuickDetailsModal({
                             Food Shops & Refreshment Availability
                           </span>
                           {isViewPoint && (
-                            <span className="text-[10px] font-mono font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
+                            <span className="text-xs font-mono font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded border border-amber-200">
                               VANTAGE POINT STALLS
                             </span>
                           )}
@@ -390,7 +390,7 @@ export function PlaceQuickDetailsModal({
                         </span>
                       </div>
                       {intel.hillGhatSafety?.isHillGhatRoad && (
-                        <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-700 border border-sky-200 shrink-0">
+                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-700 border border-sky-200 shrink-0">
                           🏔️ {intel.hillGhatSafety.hairpinBends || 12} Hairpin Bends
                         </span>
                       )}
@@ -406,7 +406,7 @@ export function PlaceQuickDetailsModal({
                     <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
                       <Compass className="size-4 text-sky-600" /> Nearby Places & Suggested Stops
                     </h3>
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       Within radius
                     </span>
                   </div>
@@ -431,13 +431,13 @@ export function PlaceQuickDetailsModal({
                               {item.name}
                             </p>
                             {item.distance && (
-                              <span className="text-[10px] font-mono font-semibold text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded border border-sky-200 shrink-0">
+                              <span className="text-xs font-mono font-semibold text-sky-700 bg-sky-100 px-1.5 py-0.5 rounded border border-sky-200 shrink-0">
                                 {item.distance}
                               </span>
                             )}
                           </div>
                           {item.description && (
-                            <p className="text-[10px] text-slate-500 truncate mt-0.5">
+                            <p className="text-xs text-slate-500 truncate mt-0.5">
                               {item.description}
                             </p>
                           )}
@@ -446,7 +446,7 @@ export function PlaceQuickDetailsModal({
                               to="/place/$slug"
                               params={{ slug: item.slug }}
                               onClick={onClose}
-                              className="inline-flex items-center gap-1 text-[10px] font-bold text-sky-600 hover:underline mt-1"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 hover:underline mt-1"
                             >
                               <span>Explore Spot</span>
                               <ExternalLink className="size-2.5" />

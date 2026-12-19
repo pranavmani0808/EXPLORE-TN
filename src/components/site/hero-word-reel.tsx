@@ -89,7 +89,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
             <span className="text-xs font-mono font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400">
               Cinematic Spotlight
             </span>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500 font-sans">
+            <span className="text-xs text-slate-400 dark:text-slate-500 font-sans">
               Click thumbnails or use arrows to cycle
             </span>
           </div>
@@ -120,7 +120,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
 
           {/* Top Left Tag: CARD indicator pill like in the reference image */}
           <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 flex items-center gap-2">
-            <span className="rounded-full bg-slate-950/70 border border-white/20 px-3.5 py-1 text-[11px] font-mono font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
+            <span className="rounded-full bg-slate-950/70 border border-white/20 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
               CARD
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/30 border border-sky-400/40 px-3 py-1 text-xs font-bold text-sky-200 backdrop-blur-md">

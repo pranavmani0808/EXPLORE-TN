@@ -1511,7 +1511,7 @@ export function FullscreenRouteMap({
               <div className="w-10 h-1 rounded-full bg-slate-200 group-hover:bg-sky-400 transition" />
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-500 uppercase px-1">
+            <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-500 uppercase px-1">
               <span className="flex items-center gap-1.5 text-sky-700 cursor-grab active:cursor-grabbing">
                 <Navigation className="w-3.5 h-3.5 text-sky-600" />
                 Plan Custom Route
@@ -1529,7 +1529,7 @@ export function FullscreenRouteMap({
                     setDestinationQuery("");
                     toast.info("Cleared route points");
                   }}
-                  className="text-slate-400 hover:text-rose-500 text-[10px] font-bold cursor-pointer transition"
+                  className="text-slate-400 hover:text-rose-500 text-xs font-bold cursor-pointer transition"
                 >
                   Clear
                 </button>
@@ -1628,10 +1628,10 @@ export function FullscreenRouteMap({
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="text-sm">📍</span>
-                            <span className="font-bold truncate text-[11px] text-slate-900">{item.name}</span>
-                            <span className="text-[10px] text-slate-400 truncate">{item.sublabel}</span>
+                            <span className="font-bold truncate text-xs text-slate-900">{item.name}</span>
+                            <span className="text-xs text-slate-400 truncate">{item.sublabel}</span>
                           </div>
-                          <span className="text-[9px] text-sky-600 font-bold shrink-0">+ Set Origin</span>
+                          <span className="text-xs text-sky-600 font-bold shrink-0">+ Set Origin</span>
                         </button>
                       );
                     })
@@ -1739,10 +1739,10 @@ export function FullscreenRouteMap({
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="text-sm">🎯</span>
-                            <span className="font-bold truncate text-[11px] text-slate-900">{item.name}</span>
-                            <span className="text-[10px] text-slate-400 truncate">{item.sublabel}</span>
+                            <span className="font-bold truncate text-xs text-slate-900">{item.name}</span>
+                            <span className="text-xs text-slate-400 truncate">{item.sublabel}</span>
                           </div>
-                          <span className="text-[9px] text-sky-600 font-bold shrink-0">+ Set Destination</span>
+                          <span className="text-xs text-sky-600 font-bold shrink-0">+ Set Destination</span>
                         </button>
                       );
                     })
@@ -1880,10 +1880,10 @@ export function FullscreenRouteMap({
                             <span className="text-sm">{item.icon}</span>
                             <div className="truncate">
                               <span className="font-bold text-white block truncate">{item.name}</span>
-                              <span className="text-[10px] text-slate-400 block">{item.sublabel}</span>
+                              <span className="text-xs text-slate-400 block">{item.sublabel}</span>
                             </div>
                           </div>
-                          <span className="text-[10px] text-emerald-400 font-bold shrink-0">+ Set Origin</span>
+                          <span className="text-xs text-emerald-400 font-bold shrink-0">+ Set Origin</span>
                         </div>
                       );
                     })
@@ -1905,12 +1905,12 @@ export function FullscreenRouteMap({
                 <LocateFixed className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Use My Live GPS Location</span>
               </div>
-              <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-mono">GPS</span>
+              <span className="text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-mono">GPS</span>
             </button>
 
             {/* Popular Origin Presets */}
             <div className="space-y-2 pt-1">
-              <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">Or select quick starting city:</span>
+              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">Or select quick starting city:</span>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { name: "Chennai", lat: 13.0827, lng: 80.2707 },
@@ -1980,7 +1980,7 @@ export function FullscreenRouteMap({
             {/* Visual Drag Indicator Handle */}
             <div
               onPointerDown={(e) => dragControls.start(e)}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-[9px] font-mono font-bold text-slate-500 cursor-grab active:cursor-grabbing hover:border-sky-400 hover:text-sky-600 transition select-none touch-none"
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-mono font-bold text-slate-500 cursor-grab active:cursor-grabbing hover:border-sky-400 hover:text-sky-600 transition select-none touch-none"
               title="Drag to move panel"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
@@ -1997,7 +1997,7 @@ export function FullscreenRouteMap({
                 setPanelState(next);
                 setStatusMessage(next === "expanded" ? "Destinations panel expanded" : "Destinations panel collapsed");
               }}
-              className="text-[10px] text-slate-500 hover:text-slate-800 uppercase tracking-widest font-mono font-semibold cursor-pointer px-2 py-0.5 rounded hover:bg-slate-100 transition"
+              className="text-xs text-slate-500 hover:text-slate-800 uppercase tracking-widest font-mono font-semibold cursor-pointer px-2 py-0.5 rounded hover:bg-slate-100 transition"
             >
               {panelState === "expanded" ? "Collapse" : "Expand"}
             </button>
@@ -2006,7 +2006,7 @@ export function FullscreenRouteMap({
           {/* Panel Header & Breadcrumbs */}
           <div className="flex items-center justify-between border-b border-slate-100 pb-3 mt-1 shrink-0">
             <div>
-              <nav aria-label="Breadcrumb" className="text-[10px] font-mono font-bold text-sky-600 uppercase tracking-widest flex items-center gap-1">
+              <nav aria-label="Breadcrumb" className="text-xs font-mono font-bold text-sky-600 uppercase tracking-widest flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => {
@@ -2159,7 +2159,7 @@ export function FullscreenRouteMap({
                   aria-label="Tamil Nadu Districts Filter"
                   className="absolute top-full left-0 right-0 z-50 mt-1.5 bg-white border border-slate-200 rounded-2xl p-3 shadow-[0_20px_50px_rgba(15,23,42,0.18)] max-h-64 overflow-y-auto custom-scrollbar no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
                 >
-                  <p className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-2 font-semibold">
+                  <p className="text-xs font-mono text-slate-500 uppercase tracking-widest mb-2 font-semibold">
                     Tamil Nadu Districts — Select to focus map
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -2187,7 +2187,7 @@ export function FullscreenRouteMap({
 
             {/* Active district badge */}
             {selectedDistrict && (
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-sky-50 border border-sky-200 rounded-xl text-[11px] text-sky-800 font-semibold">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 bg-sky-50 border border-sky-200 rounded-xl text-xs text-sky-800 font-semibold">
                 <MapPin className="w-3.5 h-3.5 text-sky-600 shrink-0" aria-hidden="true" />
                 <span>Showing <strong className="text-slate-900">{selectedDistrict}</strong> District · {placesInScope.length} spots</span>
                 <button
@@ -2221,10 +2221,10 @@ export function FullscreenRouteMap({
                   className="cursor-pointer select-none group flex flex-col"
                   title="Click to toggle route details"
                 >
-                  <div className="text-[10px] font-mono font-bold text-sky-700 uppercase tracking-widest flex items-center gap-1.5 group-hover:text-sky-800">
+                  <div className="text-xs font-mono font-bold text-sky-700 uppercase tracking-widest flex items-center gap-1.5 group-hover:text-sky-800">
                     <Navigation className="w-3.5 h-3.5 text-sky-600 animate-pulse" />
                     <span>Active Route Corridor</span>
-                    <span className="text-[9px] text-slate-500 font-normal">
+                    <span className="text-xs text-slate-500 font-normal">
                       ({isCorridorCollapsed ? "Show details ▼" : "Collapse ▲"})
                     </span>
                   </div>
@@ -2250,7 +2250,7 @@ export function FullscreenRouteMap({
                       setWaypoints([]);
                       setIsDirectionsFocusMode(false);
                     }}
-                    className="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-bold transition active:scale-95 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition active:scale-95 cursor-pointer"
                   >
                     Clear Route
                   </button>
@@ -2262,15 +2262,15 @@ export function FullscreenRouteMap({
               {/* Calculated Stats (Distance, Time, Stops) */}
               <div className="grid grid-cols-3 gap-1.5 bg-white border border-sky-100 rounded-xl p-2.5 text-center shadow-xs">
                 <div>
-                  <span className="text-[9px] font-mono text-slate-500 uppercase block font-medium">Distance</span>
+                  <span className="text-xs font-mono text-slate-500 uppercase block font-medium">Distance</span>
                   <span className="text-xs font-black text-sky-700">{totalDistanceKm > 0 ? `${totalDistanceKm} km` : "..."}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono text-slate-500 uppercase block font-medium">Est. Time</span>
+                  <span className="text-xs font-mono text-slate-500 uppercase block font-medium">Est. Time</span>
                   <span className="text-xs font-black text-sky-600">{totalDurationMins > 0 ? durationString : "..."}</span>
                 </div>
                 <div>
-                  <span className="text-[9px] font-mono text-slate-500 uppercase block font-medium">Total Stops</span>
+                  <span className="text-xs font-mono text-slate-500 uppercase block font-medium">Total Stops</span>
                   <span className="text-xs font-black text-amber-700">{stops.length} Stops</span>
                 </div>
               </div>
@@ -2290,14 +2290,14 @@ export function FullscreenRouteMap({
                 >
                   <Navigation className="w-4 h-4" />
                   Start trip
-                  <span className="text-[10px] font-semibold opacity-80">· live GPS</span>
+                  <span className="text-xs font-semibold opacity-80">· live GPS</span>
                 </button>
               )}
 
               {/* Multi-Modal Transit Comparison (Flight, Train, Bus, Drive) */}
               {multiModalData && multiModalData.options.length > 0 && (
                 <div className="space-y-1.5 pt-1 border-t border-sky-100">
-                  <div className="flex items-center justify-between text-[10px] font-mono font-bold text-slate-700 uppercase">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-700 uppercase">
                     <span>Multi-Modal Transit Options</span>
                     <span className="text-sky-600 font-bold">Rome2Rio Style</span>
                   </div>
@@ -2337,7 +2337,7 @@ export function FullscreenRouteMap({
                               <span className="capitalize">{opt.mode}</span>
                             </div>
                             {opt.badge && (
-                              <span className={`text-[8px] font-black px-1.5 py-0.5 rounded-full border ${modeBadgeColor}`}>
+                              <span className={`text-xs font-black px-1.5 py-0.5 rounded-full border ${modeBadgeColor}`}>
                                 {opt.badge}
                               </span>
                             )}
@@ -2345,7 +2345,7 @@ export function FullscreenRouteMap({
 
                           <div className="mt-1 flex items-baseline justify-between gap-1">
                             <span className="text-xs font-black text-sky-700">{opt.totalDurationText}</span>
-                            <span className="text-[10px] font-semibold text-slate-500 truncate">{opt.totalCostEstimate}</span>
+                            <span className="text-xs font-semibold text-slate-500 truncate">{opt.totalCostEstimate}</span>
                           </div>
                         </button>
                       );
@@ -2355,19 +2355,19 @@ export function FullscreenRouteMap({
                   {/* Selected Transit Mode Itinerary / Steps Breakdown */}
                   {activeTransitOption && (
                     <div className="p-3 rounded-xl bg-white border border-sky-100 space-y-2 mt-2 shadow-xs">
-                      <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
+                      <div className="flex items-center justify-between text-xs font-mono text-slate-500">
                         <span className="font-bold text-slate-900 uppercase">{activeTransitOption.title}</span>
                         <span className="font-semibold text-slate-600">{activeTransitOption.distanceKm} km · {activeTransitOption.totalCostEstimate}</span>
                       </div>
 
                       <div className="space-y-1.5 border-l-2 border-sky-400 ml-1 pl-2.5 py-0.5">
                         {activeTransitOption.steps.map((st, sIdx) => (
-                          <div key={sIdx} className="text-[11px] leading-tight space-y-0.5">
+                          <div key={sIdx} className="text-xs leading-tight space-y-0.5">
                             <div className="flex items-center justify-between gap-2">
                               <strong className="text-slate-900 font-bold">{st.title}</strong>
-                              <span className="text-[9px] font-mono text-sky-600 font-bold shrink-0">{st.durationText}</span>
+                              <span className="text-xs font-mono text-sky-600 font-bold shrink-0">{st.durationText}</span>
                             </div>
-                            <p className="text-[10px] text-slate-500">{st.details}</p>
+                            <p className="text-xs text-slate-500">{st.details}</p>
                           </div>
                         ))}
                       </div>
@@ -2380,11 +2380,11 @@ export function FullscreenRouteMap({
               {multiModalData?.corridorPlaces && multiModalData.corridorPlaces.length > 0 && (
                 <div className="space-y-1.5 pt-2 border-t border-sky-100">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-mono font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
                       <Sparkles className="w-3 h-3 text-amber-600" />
                       Places Covering Route ({multiModalData.corridorPlaces.length})
                     </span>
-                    <span className="text-[9px] text-slate-500 font-mono">Sequential Stops</span>
+                    <span className="text-xs text-slate-500 font-mono">Sequential Stops</span>
                   </div>
 
                   <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-[3px] [&::-webkit-scrollbar-thumb]:bg-amber-400/50 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
@@ -2415,15 +2415,15 @@ export function FullscreenRouteMap({
                                   ? "⛰️"
                                   : "📍"}
                               </span>
-                              <span className="text-[8px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
+                              <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">
                                 +{poi.detourKm}km detour
                               </span>
                             </div>
-                            <h5 className="font-bold text-slate-900 text-[11px] truncate mt-0.5 group-hover:text-amber-700 transition-colors">
+                            <h5 className="font-bold text-slate-900 text-xs truncate mt-0.5 group-hover:text-amber-700 transition-colors">
                               {poi.canonicalName || poi.name}
                             </h5>
-                            <span className="text-[9px] text-slate-500 block truncate">{poi.district} · {poi.highwayNear}</span>
-                            <span className="text-[8px] text-amber-600 mt-0.5 flex items-center gap-0.5">
+                            <span className="text-xs text-slate-500 block truncate">{poi.district} · {poi.highwayNear}</span>
+                            <span className="text-xs text-amber-600 mt-0.5 flex items-center gap-0.5">
                               <span>👆 Click to view on map</span>
                             </span>
                           </div>
@@ -2432,7 +2432,7 @@ export function FullscreenRouteMap({
                             <button
                               type="button"
                               onClick={() => handleFocusCorridorPlace(poi)}
-                              className="flex-1 py-1 rounded bg-slate-100 hover:bg-slate-200 text-[9px] font-bold text-slate-700 transition text-center"
+                              className="flex-1 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition text-center"
                             >
                               View Pin
                             </button>
@@ -2446,7 +2446,7 @@ export function FullscreenRouteMap({
                                   handleRemoveRecommendedStop(poi.id);
                                 }
                               }}
-                              className={`flex-1 py-1 rounded text-[9px] font-bold transition text-center ${
+                              className={`flex-1 py-1 rounded text-xs font-bold transition text-center ${
                                 isAdded
                                   ? "bg-sky-100 text-sky-800 border border-sky-300"
                                   : "bg-sky-500 hover:bg-sky-600 text-white font-bold"
@@ -2464,7 +2464,7 @@ export function FullscreenRouteMap({
 
               {/* Waypoint Addition Input */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[10px] font-mono text-slate-700 uppercase font-bold">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-700 uppercase font-bold">
                   <span>+ Add Extra Place In-Between:</span>
                   {waypoints.length > 0 && <span className="text-sky-600">{waypoints.length} Waypoints</span>}
                 </div>
@@ -2476,7 +2476,7 @@ export function FullscreenRouteMap({
                     placeholder="Search place to add as waypoint stop..."
                     value={waypointQuery}
                     onChange={(e) => setWaypointQuery(e.target.value)}
-                    className="w-full bg-white border border-slate-200 focus:border-sky-500 rounded-xl pl-7 pr-3 py-1.5 text-[11px] text-slate-900 placeholder-slate-400 focus:outline-none shadow-xs"
+                    className="w-full bg-white border border-slate-200 focus:border-sky-500 rounded-xl pl-7 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none shadow-xs"
                   />
 
                   {waypointQuery.trim() && (
@@ -2509,8 +2509,8 @@ export function FullscreenRouteMap({
                             }}
                             className="p-1.5 rounded-xl hover:bg-sky-50 text-xs text-slate-800 flex items-center justify-between gap-2 cursor-pointer"
                           >
-                            <span className="font-bold truncate text-[11px]">{item.name}</span>
-                            <span className="text-[9px] text-sky-600 font-bold shrink-0">+ Add Stop</span>
+                            <span className="font-bold truncate text-xs">{item.name}</span>
+                            <span className="text-xs text-sky-600 font-bold shrink-0">+ Add Stop</span>
                           </div>
                         );
                       })}
@@ -2530,10 +2530,10 @@ export function FullscreenRouteMap({
                     return (
                       <div
                         key={stop.id}
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2 text-[11px] shadow-xs"
+                        className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs shadow-xs"
                       >
                         <div className="flex items-center gap-1.5 truncate">
-                          <span className={`w-4 h-4 rounded-full flex items-center justify-center font-bold text-[9px] shrink-0 ${
+                          <span className={`w-4 h-4 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
                             isStart ? "bg-sky-500 text-white" : isEnd ? "bg-slate-900 text-white" : "bg-amber-500 text-white"
                           }`}>
                             {isStart ? "S" : isEnd ? "E" : idx}
@@ -2620,10 +2620,10 @@ export function FullscreenRouteMap({
                               {place.canonicalName || place.name}
                             </h4>
                           </div>
-                          <p className="text-[11px] text-slate-500 line-clamp-1 leading-snug">
+                          <p className="text-xs text-slate-500 line-clamp-1 leading-snug">
                             {place.tagline || place.description}
                           </p>
-                          <div className="flex items-center gap-2 text-[10px] text-slate-400 font-mono pt-0.5">
+                          <div className="flex items-center gap-2 text-xs text-slate-400 font-mono pt-0.5">
                             <span className="text-sky-600 font-bold uppercase">{place.primaryCategory}</span>
                             <span aria-hidden="true">•</span>
                             <span>{place.district} District</span>
@@ -2639,7 +2639,7 @@ export function FullscreenRouteMap({
                           <button
                             type="button"
                             onClick={() => handleGetDirections(place)}
-                            className="px-2.5 py-1.5 min-h-[32px] rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400"
+                            className="px-2.5 py-1.5 min-h-[32px] rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400"
                             aria-label={`Get directions to ${place.canonicalName || place.name}`}
                           >
                             <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
@@ -2653,7 +2653,7 @@ export function FullscreenRouteMap({
                               toggleSavePlace(place);
                               setStatusMessage(isSaved ? `Removed ${place.name} from saved places` : `Saved ${place.name} to collection`);
                             }}
-                            className={`px-2.5 py-1.5 min-h-[32px] rounded-lg text-[11px] font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer border focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                            className={`px-2.5 py-1.5 min-h-[32px] rounded-lg text-xs font-bold flex items-center gap-1 transition active:scale-95 cursor-pointer border focus-visible:ring-2 focus-visible:ring-sky-400 ${
                               isSaved
                                 ? "bg-sky-100 text-sky-700 border-sky-300"
                                 : "bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200"
@@ -2679,7 +2679,7 @@ export function FullscreenRouteMap({
                                   toast.info(`Removed ${place.canonicalName || place.name} from stops`);
                                 }
                               }}
-                              className={`px-2 py-1.5 min-h-[32px] rounded-lg border text-[10px] font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                              className={`px-2 py-1.5 min-h-[32px] rounded-lg border text-xs font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-amber-400 ${
                                 waypoints.some((w) => w.id === place.id)
                                   ? "bg-amber-100 text-amber-800 border-amber-300"
                                   : "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-200"
@@ -2697,7 +2697,7 @@ export function FullscreenRouteMap({
                               toast.success(`Set ${place.canonicalName || place.name} as Route Origin ✓`);
                               setStatusMessage(`Set ${place.canonicalName || place.name} as Route Origin`);
                             }}
-                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[10px] font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400"
+                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400"
                             aria-label={`Set ${place.name} as Route Origin`}
                           >
                             + Origin
@@ -2709,7 +2709,7 @@ export function FullscreenRouteMap({
                               toast.success(`Set ${place.canonicalName || place.name} as Route Destination ✓`);
                               setStatusMessage(`Set ${place.canonicalName || place.name} as Route Destination`);
                             }}
-                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white border border-sky-600 text-[10px] font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400 shadow-sm"
+                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white border border-sky-600 text-xs font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400 shadow-sm"
                             aria-label={`Set ${place.name} as Route Destination`}
                           >
                             + Dest
@@ -2756,7 +2756,7 @@ export function FullscreenRouteMap({
                   <h4 className="font-bold text-sm text-amber-300 truncate leading-tight">
                     {hoveredPlace.canonicalName || hoveredPlace.name}
                   </h4>
-                  <span className="text-[10px] text-slate-400 block truncate">
+                  <span className="text-xs text-slate-400 block truncate">
                     {hoveredPlace.district} District
                     {"detourKm" in hoveredPlace && (hoveredPlace as any).detourKm !== undefined
                       ? ` · +${(hoveredPlace as any).detourKm}km detour`
@@ -2766,7 +2766,7 @@ export function FullscreenRouteMap({
               </div>
 
               {"detourKm" in hoveredPlace && (hoveredPlace as any).detourKm !== undefined && (
-                <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
                   +{(hoveredPlace as any).detourKm} km
                 </span>
               )}

@@ -30,7 +30,7 @@ function PaymentFailedPage() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-rose-400 uppercase tracking-widest">Transaction Unsuccessful</span>
+            <span className="text-xs font-mono text-rose-400 uppercase tracking-widest">Transaction Unsuccessful</span>
             <h1 className="text-2xl font-extrabold text-white">Payment Failed</h1>
             <p className="text-xs text-slate-400 leading-relaxed">
               Your payment could not be completed (e.g. card authentication declined or bank timeout). No funds were charged to your account.

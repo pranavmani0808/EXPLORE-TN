@@ -369,12 +369,12 @@ export function DedicatedMapModal({
       <header className="absolute top-4 left-4 right-4 z-40 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
           <div className="flex items-center gap-2.5 bg-[#0a1419]/90 backdrop-blur-xl border border-white/15 px-4 py-2 rounded-full shadow-2xl">
-            <span className="grid size-6 place-items-center rounded-full bg-emerald-500 text-black font-black text-[10px]">
+            <span className="grid size-6 place-items-center rounded-full bg-emerald-500 text-black font-black text-xs">
               TN
             </span>
             <div>
               <div role="heading" aria-level={2} className="text-xs font-black text-white leading-none">Tamil Nadu Geographic Directory</div>
-              <p className="text-[9px] text-emerald-400 font-mono mt-0.5">
+              <p className="text-xs text-emerald-400 font-mono mt-0.5">
                 38 Districts • 25 Corporations • Local Bodies • Phase 1
               </p>
             </div>
@@ -411,7 +411,7 @@ export function DedicatedMapModal({
           {/* Search Results Dropdown */}
           {geoSearchResults.length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-[#0a1419]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-2 z-50 max-h-72 overflow-y-auto space-y-1">
-              <div className="px-3 py-1 text-[10px] font-mono text-emerald-400 font-bold uppercase border-b border-white/10">
+              <div className="px-3 py-1 text-xs font-mono text-emerald-400 font-bold uppercase border-b border-white/10">
                 Official Geographic Results ({geoSearchResults.length})
               </div>
               {geoSearchResults.map((node) => (
@@ -423,9 +423,9 @@ export function DedicatedMapModal({
                   <div>
                     <div className="font-bold flex items-center gap-1.5">
                       <span>{node.nameEn}</span>
-                      <span className="text-slate-400 text-[10px]">({node.nameTa})</span>
+                      <span className="text-slate-400 text-xs">({node.nameTa})</span>
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-xs text-slate-400">
                       {node.level} · {node.districtName} District · LGD {node.lgdCode}
                     </div>
                   </div>
@@ -473,10 +473,10 @@ export function DedicatedMapModal({
           <div className="flex items-start justify-between border-b border-white/10 pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   {selectedGeoNode.level}
                 </span>
-                <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   {selectedGeoNode.adminType}
                 </span>
               </div>
@@ -494,11 +494,11 @@ export function DedicatedMapModal({
 
           <div className="grid grid-cols-2 gap-2 text-xs font-mono">
             <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-              <span className="text-[9px] text-slate-400 block uppercase">LGD CODE</span>
+              <span className="text-xs text-slate-400 block uppercase">LGD CODE</span>
               <span className="font-bold text-emerald-400">{selectedGeoNode.lgdCode}</span>
             </div>
             <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-              <span className="text-[9px] text-slate-400 block uppercase">COORDINATES</span>
+              <span className="text-xs text-slate-400 block uppercase">COORDINATES</span>
               <span className="font-bold text-white">({selectedGeoNode.latitude.toFixed(2)}, {selectedGeoNode.longitude.toFixed(2)})</span>
             </div>
           </div>
@@ -509,22 +509,22 @@ export function DedicatedMapModal({
               <span className="font-bold text-white font-mono flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Linked Explore TN Data
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 {areaDetail?.tourismStats.dataAvailability || "LIVE DATABASE"}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono pt-1">
               <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-[10px] text-slate-400">DESTINATIONS</div>
+                <div className="text-xs text-slate-400">DESTINATIONS</div>
                 <div className="text-base font-bold text-emerald-400">{selectedGeoNode.placesCount}</div>
               </div>
               <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-[10px] text-slate-400">ATTRACTIONS</div>
+                <div className="text-xs text-slate-400">ATTRACTIONS</div>
                 <div className="text-base font-bold text-emerald-400">{selectedGeoNode.attractionsCount}</div>
               </div>
               <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-[10px] text-slate-400">HOTELS</div>
+                <div className="text-xs text-slate-400">HOTELS</div>
                 <div className="text-base font-bold text-emerald-400">{selectedGeoNode.hotelsCount}</div>
               </div>
             </div>

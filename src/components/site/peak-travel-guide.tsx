@@ -168,7 +168,7 @@ export function PeakTravelGuide() {
                         className="flex items-center justify-between text-xs font-semibold hover:text-sky-600 transition py-2 px-2.5 rounded-xl hover:bg-sky-50 border border-transparent hover:border-sky-200 min-h-[36px]"
                       >
                         <span className="leading-tight flex-1 text-left font-medium text-slate-800">{spot.name}</span>
-                        <span className="text-[11px] text-slate-500 font-mono shrink-0 ml-2">
+                        <span className="text-xs text-slate-500 font-mono shrink-0 ml-2">
                           {spot.district}
                         </span>
                       </Link>

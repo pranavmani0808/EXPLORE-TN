@@ -23,7 +23,7 @@ function Forbidden403Page() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-rose-400 uppercase tracking-widest">HTTP 403 Forbidden</span>
+            <span className="text-xs font-mono text-rose-400 uppercase tracking-widest">HTTP 403 Forbidden</span>
             <h1 className="text-3xl font-black text-white">Access Restricted</h1>
             <p className="text-xs text-slate-400 leading-relaxed">
               You don't have authorization to view this admin management console or system resource. Super Admin privileges are required.

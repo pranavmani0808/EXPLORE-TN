@@ -213,7 +213,7 @@ function FollowPage() {
             ) : (
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1">
+                  <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
                     <Clock className="w-3 h-3" /> Arrives
                   </p>
                   <p
@@ -230,13 +230,13 @@ function FollowPage() {
                         : "—"}
                   </p>
                   {!arrived && data.eta_at && (
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       in {formatDuration((new Date(data.eta_at).getTime() - now) / 1000)}
                     </p>
                   )}
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1">
+                  <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
                     <Flag className="w-3 h-3" /> Distance left
                   </p>
                   <p className="text-lg font-extrabold tabular-nums">
@@ -246,7 +246,7 @@ function FollowPage() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold text-slate-500 flex items-center justify-center gap-1">
+                  <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
                     <Navigation className="w-3 h-3" /> Speed
                   </p>
                   <p className="text-lg font-extrabold tabular-nums">
@@ -271,7 +271,7 @@ function FollowPage() {
                 </a>
               )}
             </div>
-            <p className="mt-2 text-[11px] text-slate-400 text-center">
+            <p className="mt-2 text-xs text-slate-400 text-center">
               Shared from{" "}
               <Link to="/" className="underline">
                 ExploreTN

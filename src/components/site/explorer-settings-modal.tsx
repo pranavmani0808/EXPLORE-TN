@@ -488,14 +488,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 </span>
                 <div>
                   <h3 className="font-extrabold text-sm text-slate-900 leading-tight">Settings</h3>
-                  <p className="text-[11px] font-mono text-sky-600">Explorer Controls</p>
+                  <p className="text-xs font-mono text-sky-600">Explorer Controls</p>
                 </div>
               </div>
 
               <div className="space-y-4 max-h-[calc(90vh-160px)] overflow-y-auto pr-1">
                 {sidebarGroups.map((group) => (
                   <div key={group.title} className="space-y-1">
-                    <div className="px-2 text-[10px] font-extrabold font-mono uppercase tracking-wider text-slate-400">
+                    <div className="px-2 text-xs font-extrabold font-mono uppercase tracking-wider text-slate-400">
                       {group.title}
                     </div>
                     {group.items.map((item) => {
@@ -531,7 +531,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 </span>
                 <div className="truncate max-w-[110px]">
                   <p className="font-bold text-slate-900 truncate">{name || currentUser?.name || "Guest Explorer"}</p>
-                  <p className="text-[10px] text-slate-500 truncate">{email || currentUser?.email || "Not signed in"}</p>
+                  <p className="text-xs text-slate-500 truncate">{email || currentUser?.email || "Not signed in"}</p>
                 </div>
               </div>
               <button
@@ -613,14 +613,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <span className="grid size-16 place-items-center rounded-2xl bg-sky-500 text-white font-black text-2xl shadow-lg shadow-sky-500/20 font-mono">
                             {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
                           </span>
-                          <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-amber-400 text-slate-900 font-bold text-[10px]">
+                          <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-amber-400 text-slate-900 font-bold text-xs">
                             ★
                           </span>
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
                             <h3 className="text-xl font-black text-slate-900">{name || currentUser?.name || "Guest Explorer"}</h3>
-                            <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 border border-sky-500/30 text-[10px] font-mono font-bold">
+                            <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs font-mono font-bold">
                               Tamil Nadu Explorer
                             </span>
                           </div>
@@ -634,7 +634,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <div className="text-xl font-black text-amber-400 font-mono">
                           Level {stats.level} {stats.rankTitle}
                         </div>
-                        <div className="text-[11px] text-sky-600 font-mono font-bold">
+                        <div className="text-xs text-sky-600 font-mono font-bold">
                           {stats.xpEarned} XP Earned
                         </div>
                       </div>
@@ -644,19 +644,19 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-sky-600">{stats.districtsExplored}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">Districts Explored</div>
+                        <div className="text-xs text-slate-500 uppercase">Districts Explored</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-amber-400">{stats.hillStations}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">Hill Stations</div>
+                        <div className="text-xs text-slate-500 uppercase">Hill Stations</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-sky-400">{stats.waterfalls}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">Waterfalls</div>
+                        <div className="text-xs text-slate-500 uppercase">Waterfalls</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-purple-400">{stats.placesVisited}</div>
-                        <div className="text-[10px] text-slate-500 uppercase">Places Visited</div>
+                        <div className="text-xs text-slate-500 uppercase">Places Visited</div>
                       </div>
                     </div>
 
@@ -666,13 +666,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <div className="flex items-center gap-2">
                           <Bookmark className="size-3.5 text-sky-600" />
                           <span className="text-xs font-bold text-slate-900">Saved Destinations</span>
-                          <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-600 text-[10px] font-mono font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-600 text-xs font-mono font-bold">
                             {savedPlaces.length}
                           </span>
                         </div>
                         <a
                           href="/saved"
-                          className="text-[11px] font-mono text-sky-600 hover:text-sky-600 font-bold flex items-center gap-1"
+                          className="text-xs font-mono text-sky-600 hover:text-sky-600 font-bold flex items-center gap-1"
                         >
                           <span>Open Saved Page</span>
                           <ChevronRight className="size-3" />
@@ -699,7 +699,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                   >
                                     {place.name}
                                   </a>
-                                  <p className="text-[10px] text-slate-500 truncate font-mono">
+                                  <p className="text-xs text-slate-500 truncate font-mono">
                                     {place.category} • {place.district}
                                   </p>
                                 </div>
@@ -788,7 +788,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                     </div>
 
-                    <p className="pt-2 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700">Health details (shared only in emergencies)</p>
+                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">Health details (shared only in emergencies)</p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                       <div>
                         <label className="block text-slate-500 mb-1 font-bold">Age</label>
@@ -813,7 +813,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                     </div>
 
-                    <p className="pt-2 text-[11px] font-mono font-bold uppercase tracking-wider text-sky-700">Address</p>
+                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">Address</p>
                     <div>
                       <label className="block text-slate-500 mb-1 font-bold">Street Address</label>
                       <input type="text" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
@@ -871,11 +871,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                           <Lock className="size-4 text-sky-600" /> Account Security & Password Settings
                         </h4>
-                        <p className="text-slate-500 text-[11px] mt-0.5 font-mono">
+                        <p className="text-slate-500 text-xs mt-0.5 font-mono">
                           Change your password with your old password or request a reset link.
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 border border-sky-500/20 font-bold">
+                      <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 border border-sky-500/20 font-bold">
                         Secure Vault
                       </span>
                     </div>
@@ -990,7 +990,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <p className="text-xs text-slate-600 font-mono">
                             Registered Email: <strong className="text-sky-600">{email || currentUser?.email}</strong>
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-xs text-slate-500">
                             Forgot your password? Click below to send a secure recovery link directly to your email inbox.
                           </p>
                         </div>
@@ -1172,7 +1172,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                 </button>
                               </div>
 
-                              <div className="flex items-center gap-2 pt-2 border-t border-slate-200 font-mono text-[11px]">
+                              <div className="flex items-center gap-2 pt-2 border-t border-slate-200 font-mono text-xs">
                                 <a
                                   href={`/place/${slug}`}
                                   onClick={onClose}
@@ -1357,7 +1357,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center">
                     <div>
                       <p className="font-bold text-slate-900">Allow Device Location Access</p>
-                      <p className="text-slate-500 text-[11px]">Used for nearby places, start origin routing, and ghat safety warnings.</p>
+                      <p className="text-slate-500 text-xs">Used for nearby places, start origin routing, and ghat safety warnings.</p>
                     </div>
                     <button
                       type="button"
@@ -1382,7 +1382,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <p className="font-bold text-slate-900">Current Base Location</p>
-                        <p className="text-slate-500 text-[11px]">Used as the default starting origin for district routes and AI trip planning.</p>
+                        <p className="text-slate-500 text-xs">Used as the default starting origin for district routes and AI trip planning.</p>
                       </div>
                       <button
                         type="button"
@@ -1429,7 +1429,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     </div>
 
                     {userLoc.coords && (
-                      <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                      <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono text-slate-500">
                         <span>LATITUDE / LONGITUDE</span>
                         <span className="text-sky-600 font-bold">
                           {userLoc.coords.lat.toFixed(4)}° N, {userLoc.coords.lng.toFixed(4)}° E
@@ -1465,16 +1465,16 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <div>
                             <p className="font-bold text-slate-900 flex items-center gap-2">
                               <span>{session.deviceName}</span>
-                              <span className="text-[10px] text-slate-500 font-sans font-normal">({session.browser})</span>
+                              <span className="text-xs text-slate-500 font-sans font-normal">({session.browser})</span>
                             </p>
-                            <p className="text-slate-400 text-[11px]">
+                            <p className="text-slate-400 text-xs">
                               {session.location} • {session.lastActive}
                             </p>
                           </div>
                         </div>
 
                         {session.isCurrentSession ? (
-                          <span className="text-sky-600 font-bold px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px]">
+                          <span className="text-sky-600 font-bold px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-xs">
                             Current Session
                           </span>
                         ) : (
@@ -1485,7 +1485,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               setSessions(updated);
                               toast.success(`Revoked session on ${session.deviceName}`);
                             }}
-                            className="text-rose-400 hover:text-rose-300 font-bold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-[10px] transition cursor-pointer"
+                            className="text-rose-400 hover:text-rose-300 font-bold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs transition cursor-pointer"
                           >
                             Revoke
                           </button>
@@ -1584,7 +1584,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-slate-900 font-bold">G</span>
                             <div>
                               <p className="font-bold text-slate-900">Google Account</p>
-                              <p className="text-slate-500 text-[11px]">
+                              <p className="text-slate-500 text-xs">
                                 {isGoogleConnected && currentUser?.email
                                   ? `Linked to ${currentUser.email}`
                                   : "Not connected"}
@@ -1592,14 +1592,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             </div>
                           </div>
                           {isGoogleConnected ? (
-                            <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-[11px]">
+                            <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs">
                               ✓ Connected
                             </span>
                           ) : (
                             <button
                               type="button"
                               onClick={() => clerk.openUserProfile()}
-                              className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-900 font-bold text-[11px] hover:bg-white hover:text-black transition cursor-pointer"
+                              className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-900 font-bold text-xs hover:bg-white hover:text-black transition cursor-pointer"
                             >
                               Connect Google
                             </button>
@@ -1618,7 +1618,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-slate-900 font-bold"></span>
                             <div>
                               <p className="font-bold text-slate-900">Apple ID</p>
-                              <p className="text-slate-500 text-[11px]">
+                              <p className="text-slate-500 text-xs">
                                 {isAppleConnected && currentUser?.email
                                   ? `Linked to ${currentUser.email}`
                                   : "Not connected"}
@@ -1626,7 +1626,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             </div>
                           </div>
                           {isAppleConnected ? (
-                            <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-[11px]">
+                            <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs">
                               ✓ Connected
                             </span>
                           ) : (
@@ -1635,7 +1635,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               onClick={() => {
                                 toast.info("Apple Sign-In is coming soon in an upcoming update.");
                               }}
-                              className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-500 font-medium text-[11px] hover:text-slate-900 transition cursor-pointer"
+                              className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-500 font-medium text-xs hover:text-slate-900 transition cursor-pointer"
                             >
                               Not Connected
                             </button>

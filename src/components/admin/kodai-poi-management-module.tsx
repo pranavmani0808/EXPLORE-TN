@@ -258,7 +258,7 @@ export function KodaiPoiManagementModule() {
                         />
                         <div>
                           <h4 className="font-bold text-white text-sm">{poi.name}</h4>
-                          <span className={`inline-flex items-center gap-1 text-[10px] font-medium ${catMeta.text}`}>
+                          <span className={`inline-flex items-center gap-1 text-xs font-medium ${catMeta.text}`}>
                             <span>{catMeta.icon}</span> {poi.subcategory}
                           </span>
                         </div>
@@ -267,17 +267,17 @@ export function KodaiPoiManagementModule() {
 
                     <td className="py-3.5 px-4 font-mono">
                       <div className="text-emerald-400 font-semibold">{poi.elevation}m MSL</div>
-                      <div className="text-slate-400 text-[11px]">{poi.accessibility}</div>
+                      <div className="text-slate-400 text-xs">{poi.accessibility}</div>
                     </td>
 
                     <td className="py-3.5 px-4">
                       <div className="font-medium text-slate-200">Car: {poi.parking.carParking}</div>
-                      <div className="text-slate-400 text-[11px]">Fee: {poi.parking.parkingFee}</div>
+                      <div className="text-slate-400 text-xs">Fee: {poi.parking.parkingFee}</div>
                     </td>
 
                     <td className="py-3.5 px-4">
                       <VerificationStatusBadge status={poi.confidence >= 90 ? "verified" : "community"} />
-                      <div className="text-slate-500 text-[10px] mt-1">{poi.dataSource}</div>
+                      <div className="text-slate-500 text-xs mt-1">{poi.dataSource}</div>
                     </td>
 
                     <td className="py-3.5 px-4 text-right">

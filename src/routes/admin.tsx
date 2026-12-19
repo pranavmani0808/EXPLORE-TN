@@ -327,7 +327,7 @@ function AdminOperationsCenter() {
               {/* GROUP 1: OVERVIEW */}
               {isSectionAuthorized(currentUser?.role || "explorer", "dashboard") && (
                 <div>
-                  <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                  <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                     📊 OVERVIEW
                   </div>
                   <button
@@ -362,7 +362,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       🗺️ DISCOVERY & GEOGRAPHY
                     </div>
                     <nav className="space-y-0.5">
@@ -384,13 +384,13 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge ? (
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                              <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                                 isActive ? "bg-primary-foreground text-primary" : "bg-emerald-500/10 text-emerald-600"
                               }`}>
                                 {item.badge}
                               </span>
                             ) : item.count !== undefined ? (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -411,7 +411,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       🏔️ ACTIVITIES & EXPERIENCES
                     </div>
                     <nav className="space-y-0.5">
@@ -433,7 +433,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined && (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             )}
                           </button>
                         );
@@ -454,7 +454,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       🤖 AI INTELLIGENCE
                     </div>
                     <nav className="space-y-0.5">
@@ -476,7 +476,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge && (
-                              <span className="rounded-full bg-amber-500/10 text-amber-500 px-2 py-0.5 text-[10px] font-bold">
+                              <span className="rounded-full bg-amber-500/10 text-amber-500 px-2 py-0.5 text-xs font-bold">
                                 {item.badge}
                               </span>
                             )}
@@ -498,7 +498,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       🛡️ DATA QUALITY & INTEGRITY
                     </div>
                     <nav className="space-y-0.5">
@@ -520,7 +520,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined ? (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -542,7 +542,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       👥 COMMUNITY & HELPDESK
                     </div>
                     <nav className="space-y-0.5">
@@ -564,9 +564,9 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge ? (
-                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[10px] font-bold">{item.badge}</span>
+                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-xs font-bold">{item.badge}</span>
                             ) : item.count !== undefined ? (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -587,7 +587,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       📸 CONTENT & EDITORIAL
                     </div>
                     <nav className="space-y-0.5">
@@ -609,7 +609,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined && (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             )}
                           </button>
                         );
@@ -631,7 +631,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       📈 ANALYTICS & REPORTS
                     </div>
                     <nav className="space-y-0.5">
@@ -674,7 +674,7 @@ function AdminOperationsCenter() {
 
                 return (
                   <div>
-                    <div className="px-3 text-[10px] font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
+                    <div className="px-3 text-xs font-extrabold uppercase tracking-wider text-muted-foreground mb-1">
                       ⚙️ SYSTEM & SECURITY
                     </div>
                     <nav className="space-y-0.5">
@@ -696,11 +696,11 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge ? (
-                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-[10px] font-bold">
+                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-xs font-bold">
                                 {item.badge}
                               </span>
                             ) : item.count !== undefined ? (
-                              <span className="text-[11px] text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -1252,24 +1252,24 @@ function AdminOperationsCenter() {
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div className="p-4 rounded-xl border border-border bg-background">
-                      <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">ACTIVE USERS TODAY</div>
+                      <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">ACTIVE USERS TODAY</div>
                       <div className="text-2xl font-black text-foreground mt-1 font-mono">{activeUsersCount}</div>
-                      <div className="text-[11px] text-emerald-500 font-semibold mt-1">● Authenticated</div>
+                      <div className="text-xs text-emerald-500 font-semibold mt-1">● Authenticated</div>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background">
-                      <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">REGISTERED PLACES</div>
+                      <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">REGISTERED PLACES</div>
                       <div className="text-2xl font-black text-foreground mt-1 font-mono">{totalPlacesCount}</div>
-                      <div className="text-[11px] text-muted-foreground mt-1">38 Districts</div>
+                      <div className="text-xs text-muted-foreground mt-1">38 Districts</div>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background">
-                      <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">LIVE PLACE OPENS</div>
+                      <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">LIVE PLACE OPENS</div>
                       <div className="text-2xl font-black text-foreground mt-1 font-mono">{placeViewsCount}</div>
-                      <div className="text-[11px] text-muted-foreground mt-1">Explorer telemetry</div>
+                      <div className="text-xs text-muted-foreground mt-1">Explorer telemetry</div>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background">
-                      <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">CURATED ROUTES</div>
+                      <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">CURATED ROUTES</div>
                       <div className="text-2xl font-black text-foreground mt-1 font-mono">{totalRoutesCount}</div>
-                      <div className="text-[11px] text-muted-foreground mt-1">Road trips active</div>
+                      <div className="text-xs text-muted-foreground mt-1">Road trips active</div>
                     </div>
                   </div>
 
@@ -1277,17 +1277,17 @@ function AdminOperationsCenter() {
                     <div className="p-4 rounded-xl border border-border bg-background space-y-2">
                       <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">User Searches Logged</span>
                       <div className="text-xl font-bold font-mono text-foreground">{searchesCount}</div>
-                      <p className="text-[11px] text-muted-foreground">Interactive search queries initiated by visitors.</p>
+                      <p className="text-xs text-muted-foreground">Interactive search queries initiated by visitors.</p>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background space-y-2">
                       <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Saved Places & Wishlist</span>
                       <div className="text-xl font-bold font-mono text-foreground">{savedPlacesCount}</div>
-                      <p className="text-[11px] text-muted-foreground">Places bookmarked to explorer itineraries.</p>
+                      <p className="text-xs text-muted-foreground">Places bookmarked to explorer itineraries.</p>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background space-y-2">
                       <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Route Navigations</span>
                       <div className="text-xl font-bold font-mono text-foreground">{routeOpensCount}</div>
-                      <p className="text-[11px] text-muted-foreground">Trips loaded into interactive directions engine.</p>
+                      <p className="text-xs text-muted-foreground">Trips loaded into interactive directions engine.</p>
                     </div>
                   </div>
                 </div>

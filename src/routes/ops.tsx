@@ -147,7 +147,7 @@ function OperationsWorkspacePage() {
             </div>
 
             <div>
-              <span className="px-3 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono text-[10px] font-bold rounded-full border border-rose-500/30 uppercase">
+              <span className="px-3 py-1 bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono text-xs font-bold rounded-full border border-rose-500/30 uppercase">
                 403 Access Denied (RBAC Restricted)
               </span>
               <h2 className="text-xl font-black text-slate-900 dark:text-white mt-2 tracking-tight">
@@ -204,7 +204,7 @@ function OperationsWorkspacePage() {
               <div className="flex items-center gap-2">
                 <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">Logged in as</span>
                 <h1 className="text-lg font-black text-slate-900 dark:text-white">{user.name}</h1>
-                <span className="px-2.5 py-0.5 bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-500 font-mono text-[10px] font-bold rounded-full uppercase border border-sky-500/30">
+                <span className="px-2.5 py-0.5 bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-500 font-mono text-xs font-bold rounded-full uppercase border border-sky-500/30">
                   {user.role.replace("_", " ")}
                 </span>
               </div>
@@ -232,7 +232,7 @@ function OperationsWorkspacePage() {
           <aside className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-4 shadow-sm text-slate-900 dark:text-white h-fit space-y-5">
             {allowedGroups.map((group) => (
               <div key={group.groupLabel} className="space-y-1">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 px-3 py-1">
+                <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 px-3 py-1">
                   {group.groupLabel}
                 </p>
                 {group.items.map((item) => {
@@ -254,7 +254,7 @@ function OperationsWorkspacePage() {
                       </div>
                       {badgeText && (
                         <span
-                          className={`px-2 py-0.5 text-[9px] font-extrabold rounded-full font-mono ${
+                          className={`px-2 py-0.5 text-xs font-extrabold rounded-full font-mono ${
                             activeTab === item.id
                               ? "bg-black/20 text-white dark:text-black"
                               : "bg-sky-500/10 text-sky-700 dark:text-sky-500 border border-sky-500/20"

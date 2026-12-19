@@ -132,7 +132,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
 
           {/* Top Bar Badges */}
           <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-sky-800 backdrop-blur-md shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-sky-800 backdrop-blur-md shadow-sm">
               <span>{event.categoryIcon}</span>
               <span>{event.categoryLabel}</span>
             </span>
@@ -168,7 +168,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
             </span>
 
             {event.groupTrip && (
-              <span className="text-[11px] font-semibold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-md backdrop-blur-md">
+              <span className="text-xs font-semibold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-md backdrop-blur-md">
                 {event.groupTrip.joinedCount}/{event.groupTrip.totalSeats} Joined
               </span>
             )}
@@ -179,7 +179,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
         <div className="p-4 sm:p-5 space-y-3">
           {/* Title and verification */}
           <div>
-            <div className="flex items-center gap-1.5 mb-1 text-[11px] text-slate-500">
+            <div className="flex items-center gap-1.5 mb-1 text-xs text-slate-500">
               <MapPin className="size-3.5 text-sky-600 shrink-0" />
               <span className="font-semibold text-slate-800">{event.locationName}</span>
               <span>•</span>
@@ -212,7 +212,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
 
           {/* Group trip route summary pill if present */}
           {event.groupTrip && (
-            <div className="p-2 rounded-xl bg-sky-50 border border-sky-100 text-[11px] text-sky-800 font-medium flex items-center gap-2">
+            <div className="p-2 rounded-xl bg-sky-50 border border-sky-100 text-xs text-sky-800 font-medium flex items-center gap-2">
               <Compass className="size-3.5 text-sky-600 shrink-0" />
               <span className="truncate">{event.groupTrip.routeSummary}</span>
             </div>
@@ -229,7 +229,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
             className="size-6 rounded-full object-cover border border-slate-200 shrink-0"
           />
           <div className="truncate">
-            <p className="text-[11px] font-semibold text-slate-700 truncate flex items-center gap-1">
+            <p className="text-xs font-semibold text-slate-700 truncate flex items-center gap-1">
               <span>{event.organizer.name}</span>
               {event.organizer.verified && (
                 <ShieldCheck className="size-3 text-sky-600 shrink-0" />

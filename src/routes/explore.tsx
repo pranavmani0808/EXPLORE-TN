@@ -685,10 +685,10 @@ function ExploreByExperiencePage() {
           <aside className="lg:col-span-4 xl:col-span-3 sticky top-28 space-y-4">
             <div className="rounded-3xl bg-white border border-sky-100 p-4 shadow-sm space-y-3">
               <div className="flex items-center justify-between px-1">
-                <p className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
                   Experience Categories
                 </p>
-                <span className="text-[10px] font-mono font-bold text-sky-700 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200">
+                <span className="text-xs font-mono font-bold text-sky-700 px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200">
                   {places.length + 6} Places
                 </span>
               </div>
@@ -722,14 +722,14 @@ function ExploreByExperiencePage() {
                           <p className={cn("text-xs font-bold truncate", isSelected ? "text-sky-900" : "text-slate-800 group-hover:text-sky-700")}>
                             {tile.title}
                           </p>
-                          <p className="text-[10px] text-slate-400 truncate">
+                          <p className="text-xs text-slate-400 truncate">
                             {tile.subtitle}
                           </p>
                         </div>
                       </div>
 
                       <span className={cn(
-                        "text-[10px] font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ml-2",
+                        "text-xs font-mono font-bold px-2 py-0.5 rounded-full shrink-0 ml-2",
                         isSelected
                           ? "bg-sky-500 text-white"
                           : count > 0
@@ -926,7 +926,7 @@ function ExploreByExperiencePage() {
 
                             {/* Body Content */}
                             <div className="p-4 space-y-1.5">
-                              <div className="flex items-center gap-1.5 text-[11px] text-sky-600 font-semibold">
+                              <div className="flex items-center gap-1.5 text-xs text-sky-600 font-semibold">
                                 <MapPin className="size-3 text-sky-500 shrink-0" />
                                 <span>{p.district} District</span>
                               </div>

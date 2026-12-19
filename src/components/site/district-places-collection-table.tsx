@@ -68,19 +68,19 @@ export function DistrictPlacesCollectionTable({
   const getCategoryBadge = (category: DistrictSpot["category"], label: string) => {
     switch (category) {
       case "tourist-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">🏛️ Tourist Spot</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">🏛️ Tourist Spot</span>;
       case "food-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">🍲 Food & Sweets</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">🍲 Food & Sweets</span>;
       case "temples":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">🛕 Temple</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">🛕 Temple</span>;
       case "hills":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">⛰️ Hills & Forest</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">⛰️ Hills & Forest</span>;
       case "falls":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">💦 Waterfalls</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">💦 Waterfalls</span>;
       case "beaches":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">🌊 Beach & Shore</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">🌊 Beach & Shore</span>;
       default:
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-300">{label}</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300">{label}</span>;
     }
   };
 
@@ -215,7 +215,7 @@ export function DistrictPlacesCollectionTable({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-mono uppercase text-slate-500">
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-mono uppercase text-slate-500">
                 <th className="py-3.5 px-4">Place / Spot Name</th>
                 <th className="py-3.5 px-4">Category</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">Key Highlights / Must-Try</th>
@@ -251,7 +251,7 @@ export function DistrictPlacesCollectionTable({
                           <p className="font-bold text-slate-900 group-hover:text-sky-700 transition-colors line-clamp-1">
                             {spot.name}
                           </p>
-                          <p className="text-[11px] text-slate-500 line-clamp-1 max-w-[220px]">
+                          <p className="text-xs text-slate-500 line-clamp-1 max-w-[220px]">
                             {spot.tagline}
                           </p>
                         </div>
@@ -268,12 +268,12 @@ export function DistrictPlacesCollectionTable({
                       <div className="flex flex-wrap gap-1 max-w-xs">
                         {spot.mustTry && spot.mustTry.length > 0
                           ? spot.mustTry.slice(0, 2).map((item, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-medium">
+                              <span key={i} className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">
                                 ⭐ {item}
                               </span>
                             ))
                           : spot.highlights.slice(0, 2).map((h, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100 text-[10px] font-medium">
+                              <span key={i} className="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-100 text-xs font-medium">
                                 ✓ {h}
                               </span>
                             ))}
@@ -282,7 +282,7 @@ export function DistrictPlacesCollectionTable({
 
                     {/* Timings */}
                     <td className="py-3 px-4 hidden lg:table-cell text-slate-500 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5 text-[11px]">
+                      <div className="flex items-center gap-1.5 text-xs">
                         <Clock className="size-3 text-amber-600 shrink-0" />
                         <span className="truncate max-w-[150px]">{spot.timings}</span>
                       </div>
@@ -293,7 +293,7 @@ export function DistrictPlacesCollectionTable({
                       <div className="inline-flex items-center gap-1 text-amber-600 font-bold">
                         <Star className="size-3 fill-amber-500 text-amber-500" />
                         <span>{spot.rating}</span>
-                        <span className="text-[10px] text-slate-400 font-normal">
+                        <span className="text-xs text-slate-400 font-normal">
                           ({spot.reviewsCount >= 1000 ? `${(spot.reviewsCount / 1000).toFixed(1)}k` : spot.reviewsCount})
                         </span>
                       </div>
@@ -307,7 +307,7 @@ export function DistrictPlacesCollectionTable({
                           e.stopPropagation();
                           if (onSelectSpot) onSelectSpot(spot);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-700 text-[11px] font-semibold border border-sky-200 transition-all inline-flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-700 text-xs font-semibold border border-sky-200 transition-all inline-flex items-center gap-1"
                       >
                         <span>Focus</span>
                         <ChevronRight className="size-3" />

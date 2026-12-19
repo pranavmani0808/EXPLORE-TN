@@ -1174,7 +1174,7 @@ export function LiveDriveNavigator({
             {speedKmh != null && gps !== "preview" && (
               <div className="pointer-events-auto w-16 h-16 rounded-full bg-white shadow-xl flex flex-col items-center justify-center border-4 border-slate-200">
                 <span className="text-xl font-black leading-none tabular-nums">{speedKmh}</span>
-                <span className="text-[9px] font-bold text-slate-500">km/h</span>
+                <span className="text-xs font-bold text-slate-500">km/h</span>
               </div>
             )}
             {!following && fix && (
@@ -1367,11 +1367,11 @@ export function LiveDriveNavigator({
                       data-testid="amenity-card"
                     >
                       <p className="text-xs font-bold text-slate-900 truncate">{a.name}</p>
-                      <p className="text-[11px] font-semibold text-sky-700 tabular-nums">
+                      <p className="text-xs font-semibold text-sky-700 tabular-nums">
                         {formatMetres(ahead).replace("Now", "Here")}
                         {ahead >= 50 ? ` · ${formatDuration(secs)}` : ""}
                       </p>
-                      <p className="text-[10px] text-slate-500 truncate">
+                      <p className="text-xs text-slate-500 truncate">
                         {a.offRoad < 150 ? "On the road" : `${formatMetres(a.offRoad)} off road`}
                         {a.kind === "fuel" && a.hasToilets ? " · 🚻" : ""}
                         {a.open24 ? " · 24h" : ""}
@@ -1381,7 +1381,7 @@ export function LiveDriveNavigator({
                 })}
               </div>
             )}
-            <p className="mt-1 text-[10px] text-slate-400">Data © OpenStreetMap contributors</p>
+            <p className="mt-1 text-xs text-slate-400">Data © OpenStreetMap contributors</p>
           </div>
         )}
         {showAttractions && !amenityKind && (
@@ -1437,7 +1437,7 @@ export function LiveDriveNavigator({
                   </div>
                   <div className="px-2 py-1.5">
                     <p className="text-xs font-bold text-slate-900 truncate">{p.name}</p>
-                    <p className="text-[10px] text-slate-500 truncate">
+                    <p className="text-xs text-slate-500 truncate">
                       <span className="capitalize">{p.primaryCategory.replace(/-/g, " ")}</span> ·{" "}
                       {p.distanceKm} km
                     </p>

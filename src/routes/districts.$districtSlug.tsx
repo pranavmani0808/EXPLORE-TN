@@ -50,7 +50,7 @@ function DynamicDistrictPage() {
                 className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-amber-500/50 hover:bg-zinc-900 transition-all space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="border-amber-500/30 text-amber-400 text-[10px]">
+                  <Badge variant="outline" className="border-amber-500/30 text-amber-400 text-xs">
                     {d.region}
                   </Badge>
                   <MapPin className="size-4 text-emerald-400 group-hover:scale-110 transition-transform" />

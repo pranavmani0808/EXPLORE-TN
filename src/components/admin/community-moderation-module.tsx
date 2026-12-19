@@ -165,11 +165,11 @@ export function CommunityModerationModule() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-mono text-xs">
                     <span className="font-bold text-white">{rev.userName}</span>
-                    <span className="px-2 py-0.5 bg-white/10 rounded-full text-[10px] text-slate-300">{rev.userBadge}</span>
+                    <span className="px-2 py-0.5 bg-white/10 rounded-full text-xs text-slate-300">{rev.userBadge}</span>
                     <span className="text-slate-400">• {rev.submittedAt}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[10px] font-mono">
+                  <div className="flex items-center gap-2 text-xs font-mono">
                     <span
                       className={`px-2.5 py-0.5 rounded-full font-bold ${
                         rev.aiRiskScore > 40 ? "bg-rose-500/20 text-rose-400 border border-rose-500/30" : "bg-emerald-500/20 text-emerald-400"
@@ -229,7 +229,7 @@ export function CommunityModerationModule() {
                   <div className="flex items-center gap-2 font-mono text-xs">
                     <span className="font-bold text-white">{rp.targetItem}</span>
                     <span
-                      className={`px-2 py-0.5 rounded-full font-bold text-[10px] uppercase ${
+                      className={`px-2 py-0.5 rounded-full font-bold text-xs uppercase ${
                         rp.priority === "Critical" ? "bg-rose-500/20 text-rose-400 border border-rose-500/30" : "bg-amber-500/20 text-amber-300"
                       }`}
                     >
