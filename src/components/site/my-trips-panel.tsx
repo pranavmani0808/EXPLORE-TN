@@ -170,7 +170,7 @@ export function MyTripsPanel({ onClose }: { onClose?: () => void }) {
           <RouteIcon className="size-7 text-sky-600 mx-auto" />
           <p className="text-slate-500">{TABS.find((t) => t.id === tab)?.empty}</p>
           {tab === "draft" && (
-            <a href="/ai-plan" onClick={onClose} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 font-bold text-white hover:bg-sky-700">
+            <a href="/planner" onClick={onClose} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 font-bold text-white hover:bg-sky-700">
               <Sparkles className="size-4" /> Plan a trip with AI
             </a>
           )}

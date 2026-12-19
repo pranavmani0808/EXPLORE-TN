@@ -278,7 +278,7 @@ export function DistrictPlacesAdminModule() {
     setIsSyncingSupabase(true);
     try {
       await SupabaseDatabaseRepository.seedCanonicalPlacesToSupabase();
-      toast.success("Successfully synced all 38 district tables into Supabase Primary Database Memory!");
+      toast.success("Refreshed the place list. Saving places to the database is done in the Admin console.");
     } catch (err) {
       toast.error("Failed to sync district tables to Supabase.");
     } finally {

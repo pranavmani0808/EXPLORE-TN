@@ -34,7 +34,7 @@ function PaymentPendingPage() {
             <Button onClick={() => window.location.reload()} className="w-full bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2">
               <RefreshCw className="size-4" /> Check Status Now
             </Button>
-            <Link to="/ai-plan">
+            <Link to="/planner">
               <Button variant="ghost" className="w-full text-slate-400 hover:text-white text-xs">
                 Continue Exploring While Waiting
               </Button>

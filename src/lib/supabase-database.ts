@@ -146,13 +146,23 @@ function isMatchCategory(p: any, targetCat?: string): boolean {
   return allCats.some(c => c.includes(target) || target.includes(c));
 }
 
+/**
+ * The live Supabase project has no `places`, `routes` or `hotels` tables.
+ * Places come from the site's built-in catalogue (memory cache below), and
+ * staff edit places in the separate Admin console. Querying the missing
+ * tables only produced failed requests (and a browser-side upsert of the
+ * whole catalogue on every page load), so these calls are switched off.
+ * Set to true once a `places` table exists with public-read RLS.
+ */
+const PLACES_TABLE_ENABLED = false;
+
 export class SupabaseDatabaseRepository {
   /**
    * Primary Database Health Check for project ref ajxnljrhueiiuwavbrra
    */
   static async checkConnection(): Promise<{ connected: boolean; projectRef: string; message: string }> {
     try {
-      const { data, error } = await supabase.from('places').select('id').limit(1);
+      const { error } = await supabase.from('places_around').select('id', { head: true, count: 'exact' });
       if (error && error.code !== 'PGRST116') {
         return {
           connected: true,
@@ -296,16 +306,8 @@ export class SupabaseDatabaseRepository {
       memoryPlacesCache = uniqueRecords as unknown as SupabasePlaceRecord[];
       isSeededInMemory = true;
 
-      const { data, error } = await supabase
-        .from('places')
-        .upsert(uniqueRecords, { onConflict: 'slug' })
-        .select();
-
-      if (error) {
-        console.warn("[Supabase Primary Memory] Table seed notice:", error.message);
-      } else if (data && data.length > 0) {
-        memoryPlacesCache = data as SupabasePlaceRecord[];
-      }
+      // Never write the catalogue from the browser: writes belong to staff
+      // tools that hold the service key (the Admin console).
       return true;
     } catch (err) {
       console.warn("[Supabase Primary Memory] Error seeding database memory:", err);
@@ -325,15 +327,17 @@ export class SupabaseDatabaseRepository {
       }
 
       let dbRecords: SupabasePlaceRecord[] = [];
-      const { data, error } = await supabase
-        .from('places')
-        .select('*')
-        .eq('status', 'published')
-        .eq('visibility', 'public')
-        .order('rating', { ascending: false });
+      if (PLACES_TABLE_ENABLED) {
+        const { data, error } = await supabase
+          .from('places')
+          .select('*')
+          .eq('status', 'published')
+          .eq('visibility', 'public')
+          .order('rating', { ascending: false });
 
-      if (!error && data && data.length > 0) {
-        dbRecords = data as SupabasePlaceRecord[];
+        if (!error && data && data.length > 0) {
+          dbRecords = data as SupabasePlaceRecord[];
+        }
       }
 
       // Combine DB records with memory cache records (deduped by slug)
@@ -384,15 +388,17 @@ export class SupabaseDatabaseRepository {
       if (cached) return cached;
 
       // 2. Database query
-      const { data, error } = await supabase
-        .from('places')
-        .select('*')
-        .eq('slug', slug)
-        .maybeSingle();
+      if (PLACES_TABLE_ENABLED) {
+        const { data, error } = await supabase
+          .from('places')
+          .select('*')
+          .eq('slug', slug)
+          .maybeSingle();
 
-      if (!error && data) {
-        memoryPlacesCache = [data as SupabasePlaceRecord, ...memoryPlacesCache.filter(p => p.slug !== slug)];
-        return data as SupabasePlaceRecord;
+        if (!error && data) {
+          memoryPlacesCache = [data as SupabasePlaceRecord, ...memoryPlacesCache.filter(p => p.slug !== slug)];
+          return data as SupabasePlaceRecord;
+        }
       }
 
       if (!isSeededInMemory) {
@@ -443,6 +449,7 @@ export class SupabaseDatabaseRepository {
       memoryPlacesCache = [placeRecord, ...memoryPlacesCache.filter(p => p.slug !== slug)];
 
       // 2. Persist to Supabase Database table
+      if (!PLACES_TABLE_ENABLED) return placeRecord;
       const { data, error } = await supabase.from('places').upsert([placeRecord], { onConflict: 'slug' }).select().single();
       if (error) {
         console.warn("[Supabase DB] Primary insert notice:", error.message);
@@ -520,7 +527,9 @@ export class SupabaseDatabaseRepository {
    */
   static async updatePlace(id: string, updates: Partial<SupabasePlaceRecord>): Promise<boolean> {
     try {
-      const { error } = await supabase.from('places').update(updates).eq('id', id);
+      const { error } = PLACES_TABLE_ENABLED
+        ? await supabase.from('places').update(updates).eq('id', id)
+        : { error: null };
       if (error) {
         console.warn(`[Supabase DB] Notice updating place ${id}:`, error.message);
       }
@@ -536,7 +545,9 @@ export class SupabaseDatabaseRepository {
    */
   static async deletePlace(id: string): Promise<boolean> {
     try {
-      const { error } = await supabase.from('places').delete().eq('id', id);
+      const { error } = PLACES_TABLE_ENABLED
+        ? await supabase.from('places').delete().eq('id', id)
+        : { error: null };
       if (error) {
         console.warn(`[Supabase DB] Notice deleting place ${id}:`, error.message);
       }
@@ -594,6 +605,7 @@ export class SupabaseDatabaseRepository {
   // --- ROUTES MODULE ---
   static async getRoutes(district?: string): Promise<SupabaseRouteRecord[]> {
     try {
+      if (!PLACES_TABLE_ENABLED) return [];
       let query = supabase.from('routes').select('*');
       if (district && district !== 'all') {
         query = query.eq('district', district);
@@ -611,6 +623,7 @@ export class SupabaseDatabaseRepository {
   // --- HOTELS MODULE ---
   static async getHotels(district?: string): Promise<SupabaseHotelRecord[]> {
     try {
+      if (!PLACES_TABLE_ENABLED) return [];
       let query = supabase.from('hotels').select('*');
       if (district && district !== 'all') {
         query = query.eq('district', district);

@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Can I request a custom food or temple trail route?",
-    a: "Yes! Use our AI Travel Planner on /ai-plan to enter custom start/end locations, dietary choices, and travel dates.",
+    a: "Yes! Use the AI Trip Planner at /planner: tell it where you are starting, where you want to go, how many days and what you like, and it builds a day-by-day plan.",
   },
 ];
 
