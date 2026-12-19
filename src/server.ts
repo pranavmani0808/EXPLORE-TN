@@ -20,7 +20,7 @@ import {
   sanitizePiiResponse,
 } from "./lib/security";
 import { checkRateLimit, getClientIp } from "./lib/security/rate-limiter";
-import { AiUnavailableError, aiConfigured } from "./lib/ai/gemini.server";
+import { AiUnavailableError, aiConfigured } from "./lib/ai/llm.server";
 import { PlannerAiInput, runPlannerAi } from "./lib/ai/trip-planner-ai.server";
 import { PLANNER_AI_PATH } from "./lib/ai/trip-planner-ai.shared";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
