@@ -30,6 +30,8 @@ export type UnderstandResult = {
   /** Towns to stop at on the way, in order. */
   stops: string[];
   reply: string;
+  /** One practical tip for their needs (budget, kids, solo, rain), or empty. */
+  tip: string;
 };
 
 export type PlanResult = {
