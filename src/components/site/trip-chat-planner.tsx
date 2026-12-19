@@ -60,6 +60,8 @@ type Wanted = {
   /** Road trips: where they start and the towns they stop at on the way. */
   origin?: Destination | undefined;
   stops?: Destination[];
+  /** Multi-city trips: towns to spend days in before the destination, in visiting order. */
+  places?: Destination[];
 };
 type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
@@ -115,6 +117,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         wishes: wanted.wishes,
         origin: wanted.origin?.name,
         stops: wanted.stops?.map((s) => s.name) ?? [],
+        places: wanted.places?.map((s) => s.name) ?? [],
       },
     });
     return ai ? aiAnswer(text, ai) : { say: AI_DOWN, ideas: [text] };
@@ -138,18 +141,28 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     // A start or stop we cannot place on the map is left out, and the reply says so.
     const origin = ai.origin ? findTown(ai.origin) : undefined;
     const stops = ai.stops.map((n) => [n, findTown(n)] as const);
+    const places = (ai.places ?? []).map((n) => [n, findTown(n)] as const);
     const unplaced = [
       ...(ai.origin && !origin ? [ai.origin] : []),
       ...stops.filter(([, d]) => !d).map(([n]) => n),
+      ...places.filter(([, d]) => !d).map(([n]) => n),
     ];
+    const same = (a?: Destination, b?: Destination) =>
+      !!a && !!b && a.name.toLowerCase() === b.name.toLowerCase();
     const next: Wanted = {
       destination,
       days: ai.days ?? wanted.days,
       interests: ai.interests,
       wishes: ai.wishes || undefined,
       origin: origin ?? undefined,
-      stops: stops.flatMap(([, d]) =>
-        d && d.name.toLowerCase() !== destination?.name.toLowerCase() ? [d] : [],
+      stops: stops.flatMap(([, d]) => (d && !same(d, destination) ? [d] : [])),
+      places: places.flatMap(([, d], i) =>
+        d &&
+        !same(d, destination) &&
+        !same(d, origin) &&
+        !places.slice(0, i).some(([, e]) => same(d, e))
+          ? [d]
+          : [],
       ),
     };
     setWanted(next);
@@ -181,45 +194,82 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     tip = "",
   ): Promise<Answer> => {
     const catalogue = await queryClient.ensureQueryData(placesCatalogue);
-    const trip = roadShape(next);
-    const placeDays = trip?.placeDays ?? next.days;
-    const candidates = aiCandidates(tripStops(catalogue, next.destination), next.interests);
-    if (!candidates.length)
+    // A multi-city trip spends days in each town in turn; the destination is the last one.
+    const wantedTowns = [...(next.places ?? []), next.destination];
+    const listed = wantedTowns.filter(
+      (t) => aiCandidates(tripStops(catalogue, t), next.interests).length,
+    );
+    if (!listed.length)
       return {
         say: `We have no places listed for ${next.destination.name} yet.`,
         ideas: FIRST_IDEAS,
       };
-    const ask = () =>
-      planTripWithAi({
-        request,
-        destination: next.destination.name,
-        days: placeDays,
-        interests: next.interests,
-        wishes: next.wishes,
-        // The plan on screen, when it is for the same place, so "a different plan" can change it.
-        previous:
-          plan?.destination.name === next.destination.name
-            ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
-            : [],
-        candidates,
-      });
-    // One more try before giving up: the model is sometimes busy for a moment.
-    const made = (await ask()) ?? (await ask());
-    if (!made) return { say: AI_DOWN, ideas: [request] };
-    const drive = trip ? await roadTrip(catalogue, next, trip, made.days, made.titles) : null;
+    const skipped = wantedTowns.filter((t) => !listed.includes(t));
+    // At least a day in each town: with fewer days, the last towns are kept.
+    let towns = listed.slice(-next.days);
+    let trip = roadShape({ ...next, destination: towns[0]! });
+    if (trip && trip.placeDays < towns.length) {
+      towns = towns.slice(-trip.placeDays);
+      trip = roadShape({ ...next, destination: towns[0]! });
+    }
+    const tripName = towns.map((t) => t.name).join(" & ");
+    const placeDays = Math.max(trip?.placeDays ?? next.days, towns.length);
+    // Days for each town: an even share, with the days left over going to the last towns.
+    const share = towns.map(
+      (_, i) =>
+        Math.floor(placeDays / towns.length) +
+        (i >= towns.length - (placeDays % towns.length) ? 1 : 0),
+    );
+    const planTown = (town: Destination, days: number) => {
+      const ask = () =>
+        planTripWithAi({
+          request,
+          destination: town.name,
+          days,
+          interests: next.interests,
+          wishes: next.wishes,
+          // The plan on screen, when it is for the same place, so "a different plan" can change it.
+          previous:
+            plan?.destination.name === tripName
+              ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
+              : [],
+          candidates: aiCandidates(tripStops(catalogue, town), next.interests),
+        });
+      // One more try before giving up: the model is sometimes busy for a moment.
+      return ask().then((made) => made ?? ask());
+    };
+    const parts = await Promise.all(towns.map((t, i) => planTown(t, share[i]!)));
+    if (parts.some((p) => !p)) return { say: AI_DOWN, ideas: [request] };
+    const made = joinTowns(
+      towns,
+      parts.map((p) => p!),
+      await (towns.length > 1 ? driveLegs(towns) : Promise.resolve([])),
+    );
+    const drive = trip
+      ? await roadTrip(
+          catalogue,
+          { ...next, destination: towns[0]! },
+          trip,
+          made.days,
+          made.titles,
+          towns.at(-1)!,
+        )
+      : null;
     if (!made.days.flat().length)
       return {
         say: `We have no places listed for ${next.destination.name} yet.`,
         ideas: FIRST_IDEAS,
       };
-
     const groups = groupByCategory(
       placesForDestination(catalogue, [next.destination.name], next.destination.centre),
     );
     return {
       say: [
-        made.summary || `Here is your ${next.days} day plan for ${next.destination.name}.`,
+        made.summary || `Here is your ${next.days} day plan for ${tripName}.`,
         drive?.say,
+        skipped.length
+          ? `We have no places listed for ${skipped.map((t) => t.name).join(" or ")} yet, so I left it out.`
+          : "",
         tip,
       ]
         .filter(Boolean)
@@ -234,12 +284,12 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
           .map((g) => g.label),
       ],
       plan: {
-        destination: next.destination,
+        destination: { ...next.destination, name: tripName },
         days: drive?.days ?? made.days,
         ...foodAndMarkets(catalogue, next.destination),
         notes: { ...made.notes, ...drive?.notes },
         titles: drive?.titles ?? made.titles,
-        ...(drive && { times: drive.times }),
+        times: { ...made.times, ...drive?.times },
       },
     };
   };
@@ -397,8 +447,10 @@ type RoadShape = {
   placeDays: number;
   /** A last day that only has the arrival home. */
   homeDay: boolean;
-  /** A drive of a few hours: sightseeing starts on arrival and the last evening gets you home. */
+  /** A drive of a few hours, or a one-day trip: sightseeing starts on arrival and the last evening gets you home. */
   short: boolean;
+  /** A one-day trip with a long drive: leave at dawn rather than after breakfast. */
+  early: boolean;
 };
 
 /** One-way drives up to this long (by the rough estimate) leave time to see places the same day. */
@@ -416,7 +468,9 @@ function roadShape(next: Wanted & { days: number }): RoadShape | null {
   const via = next.origin ? stops : stops.slice(1);
   const towns = [start, ...via, next.destination].filter((t): t is Destination => !!t);
   const roughMin = towns.slice(1).reduce((n, t, i) => n + roughLeg(towns[i]!, t).minutes, 0);
-  const short = towns.every((t) => t.centre) && roughMin <= SHORT_DRIVE;
+  const near = towns.every((t) => t.centre) && roughMin <= SHORT_DRIVE;
+  // A day trip stays one day, however long the drive.
+  const short = near || (returning && next.days === 1);
   const homeDay = !short && returning && next.days >= 3;
   return {
     start,
@@ -424,6 +478,7 @@ function roadShape(next: Wanted & { days: number }): RoadShape | null {
     returning,
     homeDay,
     short,
+    early: short && !near,
     placeDays: short ? next.days : Math.max(1, next.days - 1 - (homeDay ? 1 : 0)),
   };
 }
@@ -476,6 +531,73 @@ const LEAVE_BACK = 20 * 60;
 const LEAVE_SHORT = 7 * 60;
 const LEAVE_BACK_SHORT = 18 * 60;
 
+const LEAVE_TOWN = 8 * 60;
+
+type TownPlan = {
+  days: DistrictSpot[][];
+  notes: Record<string, string>;
+  titles: string[];
+  summary: string;
+};
+
+/**
+ * One plan from the plans of each town of a multi-city trip: the town's days follow each other, and
+ * the first day in each new town starts with the drive there from the town before.
+ */
+function joinTowns(towns: Destination[], parts: TownPlan[], legs: Leg[]) {
+  const times: Record<string, string> = {};
+  const days: DistrictSpot[][] = [];
+  const titles: string[] = [];
+  parts.forEach((part, i) => {
+    part.days.forEach((day, d) => {
+      const leg = legs[i - 1];
+      if (i > 0 && d === 0 && leg) {
+        const from = towns[i - 1]!;
+        const to = towns[i]!;
+        times[`trip:move${i}`] = `Leave around ${clock(LEAVE_TOWN)}`;
+        times[`trip:reach${i}`] = `Around ${clock(LEAVE_TOWN + leg.minutes)}`;
+        days.push([
+          drivePoint(
+            `move${i}`,
+            `Drive to ${to.name}`,
+            from,
+            `Check out after breakfast. ${to.name} is about ${leg.km} km away, around ${formatDuration(leg.minutes)} of driving.`,
+          ),
+          drivePoint(
+            `reach${i}`,
+            `Reach ${to.name}`,
+            to,
+            `Arrive around ${clock(LEAVE_TOWN + leg.minutes)} and carry on with the day.`,
+          ),
+          ...day,
+        ]);
+        titles.push(
+          [`Drive ${from.name} to ${to.name}, about ${leg.km} km`, part.titles[d]]
+            .filter(Boolean)
+            .join(". "),
+        );
+      } else {
+        days.push([...day]);
+        titles.push(part.titles[d] ?? "");
+      }
+    });
+  });
+  const firstSentence = (text: string) => text.match(/^.*?[.!?](\s|$)/)?.[0].trim() ?? text;
+  return {
+    days,
+    titles,
+    times,
+    notes: Object.assign({}, ...parts.map((p) => p.notes)) as Record<string, string>,
+    summary:
+      parts.length === 1
+        ? parts[0]!.summary
+        : parts
+            .map((p, i) => (p.summary ? `${towns[i]!.name}: ${firstSentence(p.summary)}` : ""))
+            .filter(Boolean)
+            .join(" "),
+  };
+}
+
 /** A point on the drive: it is shown on the map and in the days, but it is not a place to visit. */
 function drivePoint(id: string, name: string, at: Destination, description: string): DistrictSpot {
   return {
@@ -508,15 +630,18 @@ async function roadTrip(
   shape: RoadShape,
   atPlace: DistrictSpot[][],
   aiTitles: string[],
+  /** Where the drive home starts: the last town of a multi-city trip. */
+  lastTown: Destination = next.destination,
 ) {
-  const { start, via, returning, homeDay, short } = shape;
-  const leave = short ? LEAVE_SHORT : LEAVE;
+  const { start, via, returning, homeDay, short, early } = shape;
+  const leave = short && !early ? LEAVE_SHORT : LEAVE;
   const leaveBack = short ? LEAVE_BACK_SHORT : LEAVE_BACK;
   const dest = next.destination;
-  const towns = [start, ...via, dest, ...(returning ? [start] : [])];
-  const legs = await driveLegs(towns);
-  const out = legs.slice(0, via.length + 1);
-  const back = returning ? legs.at(-1) : undefined;
+  const [out, backLegs] = await Promise.all([
+    driveLegs([start, ...via, dest]),
+    returning ? driveLegs([lastTown, start]) : Promise.resolve([]),
+  ]);
+  const back = backLegs[0];
   const outKm = out.reduce((n, l) => n + l.km, 0);
   const outMin = out.reduce((n, l) => n + l.minutes, 0);
   const times: Record<string, string> = {};
@@ -529,7 +654,7 @@ async function roadTrip(
       "start",
       `Leave ${start.name}`,
       start,
-      `${short ? "Leave after breakfast" : "Start early"}. ${dest.name} is about ${outKm} km away, around ${formatDuration(outMin)} of driving${
+      `${short && !early ? "Leave after breakfast" : "Start early"}. ${dest.name} is about ${outKm} km away, around ${formatDuration(outMin)} of driving${
         via.length ? ` with a break in ${viaNames}` : ""
       }.${long ? " That is a long day at the wheel: share the driving, or start earlier." : ""}`,
     ),
@@ -586,7 +711,7 @@ async function roadTrip(
         "back",
         `Drive back to ${start.name}`,
         start,
-        `Leave ${dest.name} ${short ? "in the early evening" : "after an early dinner"}. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
+        `Leave ${lastTown.name} ${short ? "in the early evening" : "after an early dinner"}. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
           nextDay ? " overnight" : ""
         }. You reach ${start.name} around ${clock(arrive)}${nextDay ? " the next morning" : ""}.`,
       ),

@@ -3,6 +3,7 @@ import type { DistrictSpot } from "@/lib/data/districts";
 import { categoryOf, realHours } from "@/lib/day-plan";
 import {
   INTEREST_KEYS,
+  MAX_PLACES,
   MAX_STOPS_PER_DAY,
   PLANNER_AI_PATH,
   type PlanResult,
@@ -50,6 +51,7 @@ export const understandTrip = (input: {
     wishes?: string | undefined;
     origin?: string | undefined;
     stops?: string[];
+    places?: string[];
   };
 }) =>
   call<UnderstandResult>({
@@ -63,6 +65,7 @@ export const understandTrip = (input: {
       wishes: input.current.wishes?.slice(0, 200) || undefined,
       origin: input.current.origin?.slice(0, 80) || undefined,
       stops: (input.current.stops ?? []).slice(0, 3).map((x) => x.slice(0, 80)),
+      places: (input.current.places ?? []).slice(0, MAX_PLACES).map((x) => x.slice(0, 80)),
     },
   });
 
