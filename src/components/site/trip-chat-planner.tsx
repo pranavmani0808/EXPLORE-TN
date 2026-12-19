@@ -397,7 +397,12 @@ type RoadShape = {
   placeDays: number;
   /** A last day that only has the arrival home. */
   homeDay: boolean;
+  /** A drive of a few hours: sightseeing starts on arrival and the last evening gets you home. */
+  short: boolean;
 };
+
+/** One-way drives up to this long (by the rough estimate) leave time to see places the same day. */
+const SHORT_DRIVE = 5 * 60;
 
 /**
  * How a road trip uses its days. With a start city and 5 days: day 1 drives there through the rest
@@ -408,13 +413,18 @@ function roadShape(next: Wanted & { days: number }): RoadShape | null {
   const start = next.origin ?? stops[0];
   if (!start) return null;
   const returning = !!next.origin;
-  const homeDay = returning && next.days >= 3;
+  const via = next.origin ? stops : stops.slice(1);
+  const towns = [start, ...via, next.destination].filter((t): t is Destination => !!t);
+  const roughMin = towns.slice(1).reduce((n, t, i) => n + roughLeg(towns[i]!, t).minutes, 0);
+  const short = towns.every((t) => t.centre) && roughMin <= SHORT_DRIVE;
+  const homeDay = !short && returning && next.days >= 3;
   return {
     start,
-    via: next.origin ? stops : stops.slice(1),
+    via,
     returning,
     homeDay,
-    placeDays: Math.max(1, next.days - 1 - (homeDay ? 1 : 0)),
+    short,
+    placeDays: short ? next.days : Math.max(1, next.days - 1 - (homeDay ? 1 : 0)),
   };
 }
 
@@ -462,6 +472,9 @@ function clock(minutes: number) {
 const LEAVE = 5 * 60;
 const REST = 60;
 const LEAVE_BACK = 20 * 60;
+/** Short drives start after breakfast and head home in the early evening. */
+const LEAVE_SHORT = 7 * 60;
+const LEAVE_BACK_SHORT = 18 * 60;
 
 /** A point on the drive: it is shown on the map and in the days, but it is not a place to visit. */
 function drivePoint(id: string, name: string, at: Destination, description: string): DistrictSpot {
@@ -496,7 +509,9 @@ async function roadTrip(
   atPlace: DistrictSpot[][],
   aiTitles: string[],
 ) {
-  const { start, via, returning, homeDay } = shape;
+  const { start, via, returning, homeDay, short } = shape;
+  const leave = short ? LEAVE_SHORT : LEAVE;
+  const leaveBack = short ? LEAVE_BACK_SHORT : LEAVE_BACK;
   const dest = next.destination;
   const towns = [start, ...via, dest, ...(returning ? [start] : [])];
   const legs = await driveLegs(towns);
@@ -507,19 +522,19 @@ async function roadTrip(
   const times: Record<string, string> = {};
   const viaNames = via.map((v) => v.name).join(" and ");
 
-  times["trip:start"] = clock(LEAVE);
+  times["trip:start"] = clock(leave);
   const long = outMin > 11 * 60;
   const drive: DistrictSpot[] = [
     drivePoint(
       "start",
       `Leave ${start.name}`,
       start,
-      `Start early. ${dest.name} is about ${outKm} km away, around ${formatDuration(outMin)} of driving${
+      `${short ? "Leave after breakfast" : "Start early"}. ${dest.name} is about ${outKm} km away, around ${formatDuration(outMin)} of driving${
         via.length ? ` with a break in ${viaNames}` : ""
       }.${long ? " That is a long day at the wheel: share the driving, or start earlier." : ""}`,
     ),
   ];
-  let t = LEAVE;
+  let t = leave;
   via.forEach((v, i) => {
     t += out[i]!.minutes;
     const nearby = tripStops(catalogue, v)[0];
@@ -543,20 +558,27 @@ async function roadTrip(
       "arrive",
       `Reach ${dest.name}`,
       dest,
-      `Arrive around ${clock(t)}${t >= 24 * 60 ? " (after midnight)" : ""}. Check in and rest; sightseeing starts the next day.`,
+      short
+        ? `Arrive around ${clock(t)} and start sightseeing straight away.`
+        : `Arrive around ${clock(t)}${t >= 24 * 60 ? " (after midnight)" : ""}. Check in and rest; sightseeing starts the next day.`,
     ),
   );
 
-  const placeDays = atPlace.map((d) => [...d]);
-  const titles = [
-    `Drive ${start.name} to ${dest.name}${via.length ? ` via ${viaNames}` : ""}, about ${outKm} km`,
-    ...placeDays.map((_, d) => aiTitles[d] ?? ""),
-  ];
+  const driveTitle = `Drive ${start.name} to ${dest.name}${via.length ? ` via ${viaNames}` : ""}, about ${outKm} km`;
+  // A short drive shares day 1 with the first day of sightseeing.
+  const placeDays = atPlace.map((d, i) => (short && i === 0 ? [...drive, ...d] : [...d]));
+  const titles = short
+    ? placeDays.map((_, d) =>
+        (d === 0 ? [driveTitle, aiTitles[0]] : [aiTitles[d]]).filter(Boolean).join(". "),
+      )
+    : [driveTitle, ...placeDays.map((_, d) => aiTitles[d] ?? "")];
+  // Where the destination days start in the list of days.
+  const first = short ? 0 : 1;
   const home = homeDay ? ([] as DistrictSpot[]) : undefined;
   if (back) {
-    const arrive = LEAVE_BACK + back.minutes;
+    const arrive = leaveBack + back.minutes;
     const nextDay = arrive >= 24 * 60;
-    times["trip:back"] = `Leave around ${clock(LEAVE_BACK)}`;
+    times["trip:back"] = `Leave around ${clock(leaveBack)}`;
     const last = placeDays.length - 1;
     placeDays[last] = [
       ...placeDays[last]!,
@@ -564,12 +586,15 @@ async function roadTrip(
         "back",
         `Drive back to ${start.name}`,
         start,
-        `Leave ${dest.name} after an early dinner. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
+        `Leave ${dest.name} ${short ? "in the early evening" : "after an early dinner"}. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
           nextDay ? " overnight" : ""
         }. You reach ${start.name} around ${clock(arrive)}${nextDay ? " the next morning" : ""}.`,
       ),
     ];
-    titles[last + 1] = [titles[last + 1], `Night drive back to ${start.name}`]
+    titles[last + first] = [
+      titles[last + first],
+      `${short ? "Evening" : "Night"} drive back to ${start.name}`,
+    ]
       .filter(Boolean)
       .join(". ");
     if (home) {
@@ -579,12 +604,14 @@ async function roadTrip(
     }
   }
   return {
-    days: [drive, ...placeDays, ...(home ? [home] : [])],
+    days: [...(short ? [] : [drive]), ...placeDays, ...(home ? [home] : [])],
     titles,
     times,
     notes: {} as Record<string, string>,
-    say: `Day 1 is the drive from ${start.name}${via.length ? ` with a rest stop in ${viaNames}` : ""}, reaching ${dest.name} around ${clock(t)}.${
-      back ? ` The last evening you drive back to ${start.name}.` : ""
+    say: `Day 1 ${short ? "starts with" : "is"} the drive from ${start.name}${via.length ? ` with a rest stop in ${viaNames}` : ""}, reaching ${dest.name} around ${clock(t)}.${
+      back
+        ? ` ${placeDays.length === 1 ? "In the evening" : "The last evening"} you drive back to ${start.name}.`
+        : ""
     }`,
   };
 }
