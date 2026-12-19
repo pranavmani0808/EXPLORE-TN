@@ -9,6 +9,7 @@ import { generateJson } from "./llm.server";
 import {
   INTEREST_KEYS,
   MAX_AI_DAYS,
+  MAX_PLACES,
   MAX_STOPS_PER_DAY,
   type PlanResult,
   type UnderstandResult,
@@ -30,8 +31,9 @@ const UnderstandInput = z.object({
       wishes: text(200).optional(),
       origin: text(80).optional(),
       stops: z.array(text(80)).max(3).default([]),
+      places: z.array(text(80)).max(MAX_PLACES).default([]),
     })
-    .default({ interests: [], stops: [] }),
+    .default({ interests: [], stops: [], places: [] }),
 });
 
 const PlanInput = z.object({
@@ -74,6 +76,7 @@ const UNDERSTAND_SCHEMA = {
     wishes: { type: "STRING" },
     origin: { type: "STRING", nullable: true },
     stops: { type: "ARRAY", items: { type: "STRING" } },
+    places: { type: "ARRAY", items: { type: "STRING" } },
     reply: { type: "STRING" },
     tip: { type: "STRING" },
   },
@@ -85,6 +88,7 @@ const UNDERSTAND_SCHEMA = {
     "wishes",
     "origin",
     "stops",
+    "places",
     "reply",
     "tip",
   ],
@@ -103,7 +107,9 @@ Read the chat and fill the fields for the trip the traveller wants now.
 - interests: only these keys, for what they asked to see: ${INTEREST_KEYS.join(", ")}. "food" or "shopping" is market. Empty when they named nothing.
 - wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet", "with kids, little walking", "solo", "budget 5000 rupees" or "rainy weather"), keeping earlier wishes unless they change them. Empty if none.
 - origin: the town they start from when they say so ("from Chennai" gives "Chennai"), keeping the current one unless they change it. null when not said.
-- stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself.
+- stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself. Only towns at least 30 km away from the destination: a sight in or next to the destination (like Dhanushkodi for Rameswaram, or the Shore Temple for Mahabalipuram) is not a stop, put it in wishes (for example "Dhanushkodi on day 1").
+- places: other towns where they want to spend time sightseeing on the same trip, in the order they visit them, before the destination, at most ${MAX_PLACES}. "Madurai and Rameswaram" gives places ["Madurai"] and destination "Rameswaram". For a tour of a region or a theme across many towns (for example "a 10 day Tamil Nadu tour" or "the best beaches in Tamil Nadu"), choose the towns yourself in a sensible driving order, with the last as the destination, and say in the reply which towns you chose. Keep the current ones unless they change them; empty for a trip to one place. Never the origin or the destination itself, and never a rest stop.
+- origin: never a sight in or next to the destination.
 - days: the whole trip as they said it, travel days included ("a 5 day trip from Chennai" is 5). The planner puts the drive there on day 1 and the drive home on the last evening.
 - If the start and the destination are the same town, set destination to null, action "ask", and say in the reply that the start and the destination are the same and ask where they want to go.
 - If the destination is not a real place (for example "XYZ123"), set destination to null, action "ask", and ask for a real town or attraction.
@@ -117,6 +123,7 @@ Read the chat and fill the fields for the trip the traveller wants now.
       wishes: current.wishes ?? "",
       origin: current.origin ?? null,
       stops: current.stops,
+      places: current.places,
     })}
 
 Chat so far (the last line is the newest):
@@ -147,6 +154,14 @@ ${chat.join("\n")}`,
       )
       .filter(Boolean)
       .slice(0, 3),
+    places: (Array.isArray(out.places) ? out.places : [])
+      .map((x) =>
+        String(x ?? "")
+          .trim()
+          .slice(0, 80),
+      )
+      .filter(Boolean)
+      .slice(0, MAX_PLACES),
     reply: String(out.reply ?? "").slice(0, 600),
     tip: String(out.tip ?? "").slice(0, 300),
   };
@@ -192,7 +207,8 @@ Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - If the request asks for a different, new or other plan, choose places that are not in "Previous plan" wherever the list allows.
 - If the request says a place is closed or unavailable, leave it out and say so in the summary.
 - "Days" counts only the days at the destination; the app adds any drive to and from it.
-- summary: two sentences for the chat about the places and the feel of the plan. Do not mention how many days it is, or any drive or travel to and from the destination: the app writes that part.`,
+- The request may name other towns of a longer trip: plan only the destination; the app plans the other towns separately.
+- summary: two sentences for the chat about the places and the feel of the plan. Do not mention how many days it is, or any drive or travel to and from the destination: the app writes that part. Never mention the list, the data or what is missing from it; if few places fit, just describe the ones you chose.`,
     prompt: `Request: ${input.request}
 Destination: ${input.destination}
 Days: ${input.days}
