@@ -40,6 +40,8 @@ export const understandTrip = (input: {
     days?: number | undefined;
     interests: string[];
     wishes?: string | undefined;
+    origin?: string | undefined;
+    stops?: string[];
   };
 }) =>
   call<UnderstandResult>({
@@ -49,6 +51,8 @@ export const understandTrip = (input: {
       ...input.current,
       interests: input.current.interests.filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
       wishes: input.current.wishes?.slice(0, 200) || undefined,
+      origin: input.current.origin?.slice(0, 80) || undefined,
+      stops: (input.current.stops ?? []).slice(0, 3).map((x) => x.slice(0, 80)),
     },
   });
 
