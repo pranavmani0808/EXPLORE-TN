@@ -77,10 +77,11 @@ const UNDERSTAND_SCHEMA = {
   required: ["action", "destination", "days", "interests", "wishes", "origin", "stops", "reply"],
 };
 
-
 async function understand(input: z.infer<typeof UnderstandInput>): Promise<UnderstandResult> {
   const { current } = input;
-  const chat = input.messages.map((m) => `${m.from === "user" ? "Traveller" : "Planner"}: ${m.text}`);
+  const chat = input.messages.map(
+    (m) => `${m.from === "user" ? "Traveller" : "Planner"}: ${m.text}`,
+  );
   const out = await generateJson<UnderstandResult>({
     system: `${SCOPE}
 Read the chat and fill the fields for the trip the traveller wants now.
@@ -90,7 +91,7 @@ Read the chat and fill the fields for the trip the traveller wants now.
 - wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet" or "with kids, little walking"), keeping earlier wishes unless they change them. Empty if none.
 - origin: the town they start from when they say so ("from Chennai" gives "Chennai"), keeping the current one unless they change it. null when not said.
 - stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself.
-- days: the days at the destination; the planner adds a day for each stop on the way by itself.
+- days: the whole trip as they said it, travel days included ("a 5 day trip from Chennai" is 5). The planner puts the drive there on day 1 and the drive home on the last evening.
 - action: "plan" when destination and days are known and the last message asks for a trip or a change to it; "ask" when the destination or days are still missing; "chat" for a question that does not change the trip.
 - reply: one or two sentences. For "ask", ask for what is missing. For "plan", say what you are planning. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here.`,
     prompt: `Current trip: ${JSON.stringify({
@@ -109,15 +110,25 @@ ${chat.join("\n")}`,
   });
   return {
     action: ["plan", "ask", "chat"].includes(out.action) ? out.action : "ask",
-    destination: typeof out.destination === "string" && out.destination.trim() ? out.destination.trim().slice(0, 80) : null,
+    destination:
+      typeof out.destination === "string" && out.destination.trim()
+        ? out.destination.trim().slice(0, 80)
+        : null,
     days:
       // Some models write the number as text.
       Number(out.days) >= 1 ? Math.min(MAX_AI_DAYS, Math.round(Number(out.days))) : null,
-    interests: (Array.isArray(out.interests) ? out.interests : []).filter((i) => (INTEREST_KEYS as readonly string[]).includes(i)),
+    interests: (Array.isArray(out.interests) ? out.interests : []).filter((i) =>
+      (INTEREST_KEYS as readonly string[]).includes(i),
+    ),
     wishes: String(out.wishes ?? "").slice(0, 200),
-    origin: typeof out.origin === "string" && out.origin.trim() ? out.origin.trim().slice(0, 80) : null,
+    origin:
+      typeof out.origin === "string" && out.origin.trim() ? out.origin.trim().slice(0, 80) : null,
     stops: (Array.isArray(out.stops) ? out.stops : [])
-      .map((x) => String(x ?? "").trim().slice(0, 80))
+      .map((x) =>
+        String(x ?? "")
+          .trim()
+          .slice(0, 80),
+      )
       .filter(Boolean)
       .slice(0, 3),
     reply: String(out.reply ?? "").slice(0, 600),
@@ -149,7 +160,6 @@ const PLAN_SCHEMA = {
   },
   required: ["summary", "days"],
 };
-
 
 async function plan(input: z.infer<typeof PlanInput>): Promise<PlanResult> {
   const out = await generateJson<PlanResult>({
