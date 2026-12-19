@@ -109,7 +109,7 @@ Read the chat and fill the fields for the trip the traveller wants now.
 - If the destination is not a real place (for example "XYZ123"), set destination to null, action "ask", and ask for a real town or attraction.
 - action: "plan" when the destination is known and the last message asks for a trip or a change to it (including "a different plan"); "ask" only when the destination is still missing; "chat" for a question that does not change the trip.
 - reply: one to three sentences. For "ask", ask for what is missing. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here. For "plan", say what you are planning.
-- tip: for "plan", one practical sentence that fits their needs: a rough daily cost and cheap stays or buses for a budget, kid-friendly and safe choices for families, safety and staying connected for solo travellers, covered places and careful driving in rain. Empty when they gave no such need.`,
+- tip: for "plan", one or two practical sentences that fit their needs. For a budget, split it roughly across travel, stays and food for their group (when they start from another town they drive, so count fuel and tolls, not buses) and say if it is tight. For families, kid-friendly and safe choices; for solo travellers, safety and staying connected; for rain, covered places and careful driving. Empty when they gave no such need.`,
     prompt: `Current trip: ${JSON.stringify({
       destination: current.destination ?? null,
       days: current.days ?? null,
@@ -191,6 +191,7 @@ Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - note: one short sentence on why this stop fits this traveller, using only facts in the list.
 - If the request asks for a different, new or other plan, choose places that are not in "Previous plan" wherever the list allows.
 - If the request says a place is closed or unavailable, leave it out and say so in the summary.
+- "Days" counts only the days at the destination. When the traveller starts from another town, the drive there and back is planned separately, so never say the trip is shorter than they asked; describe the days at the destination.
 - summary: two sentences for the chat about the plan as a whole.`,
     prompt: `Request: ${input.request}
 Destination: ${input.destination}
