@@ -37,7 +37,7 @@ function PaymentSuccessPage() {
           </div>
 
           <div className="space-y-2 pt-2">
-            <Link to="/ai-plan">
+            <Link to="/planner">
               <Button className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs py-3 rounded-xl">
                 Open AI Travel Planner →
               </Button>

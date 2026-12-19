@@ -437,10 +437,12 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         );
       }
 
-      const created = await SupabaseDatabaseRepository.createPlace(parseResult.data);
+      // There is no live places table yet, so a create here would only live
+      // in this server instance's memory and vanish. Staff add places in the
+      // Admin console instead.
       return new Response(
-        JSON.stringify({ status: "success", data: created }),
-        { status: 201, headers: { "Content-Type": "application/json" } }
+        JSON.stringify({ error: { message: "Places are added in the Admin console." } }),
+        { status: 501, headers: { "Content-Type": "application/json" } }
       );
     } catch (err: any) {
       console.error("[places:create]", err instanceof Error ? err.message : err);
