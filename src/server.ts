@@ -542,7 +542,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
       const known = err instanceof AiUnavailableError;
       return json(
-        { error: "AI planner is unavailable", reason: known ? err.reason : "error" },
+        {
+          error: "AI planner is unavailable",
+          reason: known ? err.reason : "error",
+          ...(known && err.sample !== undefined && { sample: err.sample }),
+        },
         known ? 503 : 500,
       );
     }

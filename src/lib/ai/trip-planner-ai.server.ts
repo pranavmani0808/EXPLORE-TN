@@ -41,6 +41,8 @@ const PlanInput = z.object({
   days: z.number().int().min(1).max(MAX_AI_DAYS),
   interests: z.array(text(20)).max(14).default([]),
   wishes: text(200).optional(),
+  /** Ids in the plan they already have, so "a different plan" can pick other places. */
+  previous: z.array(text(160)).max(40).default([]),
   places: z
     .array(
       z.object({
@@ -73,8 +75,19 @@ const UNDERSTAND_SCHEMA = {
     origin: { type: "STRING", nullable: true },
     stops: { type: "ARRAY", items: { type: "STRING" } },
     reply: { type: "STRING" },
+    tip: { type: "STRING" },
   },
-  required: ["action", "destination", "days", "interests", "wishes", "origin", "stops", "reply"],
+  required: [
+    "action",
+    "destination",
+    "days",
+    "interests",
+    "wishes",
+    "origin",
+    "stops",
+    "reply",
+    "tip",
+  ],
 };
 
 async function understand(input: z.infer<typeof UnderstandInput>): Promise<UnderstandResult> {
@@ -86,14 +99,17 @@ async function understand(input: z.infer<typeof UnderstandInput>): Promise<Under
     system: `${SCOPE}
 Read the chat and fill the fields for the trip the traveller wants now.
 - destination: one town, district or attraction as it is usually written in English (for "near Madurai" write "Madurai"). If they describe a kind of trip but name no place, choose one fitting place in Tamil Nadu and say in the reply why you chose it. Keep the current destination when they do not change it. null when unknown.
-- days: 1 to ${MAX_AI_DAYS}. A weekend is 2, "3 nights" is 4. Keep the current number when they do not change it. null when unknown.
+- days: 1 to ${MAX_AI_DAYS}. A weekend is 2, "3 nights" is 4. Keep the current number when they do not change it. When they name a place but no length, pick a sensible length yourself (1 for a nearby town, 2 or 3 for most trips, more for a long drive) and say in the reply that they can change it.
 - interests: only these keys, for what they asked to see: ${INTEREST_KEYS.join(", ")}. "food" or "shopping" is market. Empty when they named nothing.
-- wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet" or "with kids, little walking"), keeping earlier wishes unless they change them. Empty if none.
+- wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet", "with kids, little walking", "solo", "budget 5000 rupees" or "rainy weather"), keeping earlier wishes unless they change them. Empty if none.
 - origin: the town they start from when they say so ("from Chennai" gives "Chennai"), keeping the current one unless they change it. null when not said.
 - stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself.
 - days: the whole trip as they said it, travel days included ("a 5 day trip from Chennai" is 5). The planner puts the drive there on day 1 and the drive home on the last evening.
-- action: "plan" when destination and days are known and the last message asks for a trip or a change to it; "ask" when the destination or days are still missing; "chat" for a question that does not change the trip.
-- reply: one or two sentences. For "ask", ask for what is missing. For "plan", say what you are planning. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here.`,
+- If the start and the destination are the same town, set destination to null, action "ask", and say in the reply that the start and the destination are the same and ask where they want to go.
+- If the destination is not a real place (for example "XYZ123"), set destination to null, action "ask", and ask for a real town or attraction.
+- action: "plan" when the destination is known and the last message asks for a trip or a change to it (including "a different plan"); "ask" only when the destination is still missing; "chat" for a question that does not change the trip.
+- reply: one to three sentences. For "ask", ask for what is missing. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here. For "plan", say what you are planning.
+- tip: for "plan", one practical sentence that fits their needs: a rough daily cost and cheap stays or buses for a budget, kid-friendly and safe choices for families, safety and staying connected for solo travellers, covered places and careful driving in rain. Empty when they gave no such need.`,
     prompt: `Current trip: ${JSON.stringify({
       destination: current.destination ?? null,
       days: current.days ?? null,
@@ -132,6 +148,7 @@ ${chat.join("\n")}`,
       .filter(Boolean)
       .slice(0, 3),
     reply: String(out.reply ?? "").slice(0, 600),
+    tip: String(out.tip ?? "").slice(0, 300),
   };
 }
 
@@ -172,12 +189,15 @@ Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - Do not put a place that closes before 5 PM in the evening slot. Avoid "market" places unless they asked for food or shopping, and then at most one a day.
 - title: a short theme for the day, like "Lakes and a sunset viewpoint".
 - note: one short sentence on why this stop fits this traveller, using only facts in the list.
+- If the request asks for a different, new or other plan, choose places that are not in "Previous plan" wherever the list allows.
+- If the request says a place is closed or unavailable, leave it out and say so in the summary.
 - summary: two sentences for the chat about the plan as a whole.`,
     prompt: `Request: ${input.request}
 Destination: ${input.destination}
 Days: ${input.days}
 Interests: ${input.interests.join(", ") || "none given"}
 Mood and needs: ${input.wishes || "none given"}
+Previous plan: ${input.previous.join(", ") || "none"}
 
 Places (JSON lines):
 ${input.places.map((p) => JSON.stringify(p)).join("\n")}`,
