@@ -27,6 +27,7 @@ import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } fr
 import {
   getSupabaseAdminClient,
   verifySession,
+  verifySignedIn,
   unauthorized,
   forbidden,
   requireAdmin,
@@ -510,15 +511,18 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   }
 
   // 1z. AI trip planner for /planner: Gemini on the server, the key never reaches the browser.
-  // 503 tells the browser to use its rule-based planner instead.
+  // Signed-in users only (401 otherwise); 503 when no AI key is set.
   if (path === PLANNER_AI_PATH && method === "POST") {
     const json = (body: unknown, status: number, extra: Record<string, string> = {}) =>
       new Response(JSON.stringify(body), {
         status,
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...extra },
       });
+    // Only signed-in travellers can use the AI planner.
+    const plannerUser = await verifySignedIn(request);
+    if (!plannerUser) return json({ error: "Sign in to use the AI planner", reason: "sign_in" }, 401);
     if (!aiConfigured()) return json({ error: "AI planner is not configured" }, 503);
-    const rateLimit = await checkRateLimit(`planner-ai:${getClientIp(request)}`, {
+    const rateLimit = await checkRateLimit(`planner-ai:${plannerUser}`, {
       limit: 20,
       windowMs: 60000,
     });
