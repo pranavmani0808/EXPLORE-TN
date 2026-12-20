@@ -12,6 +12,7 @@ import {
   Trees,
   Compass,
   ArrowRight,
+  ArrowUpRight,
   Filter,
   SlidersHorizontal,
   Star,
@@ -954,6 +955,7 @@ function SpotRow({
   blurred: boolean;
 }) {
   const stripRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
   const scrollBy = (dir: number) =>
     stripRef.current?.scrollBy({
       left: dir * stripRef.current.clientWidth * 0.8,
@@ -993,15 +995,125 @@ function SpotRow({
       </div>
       <div
         ref={stripRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]"
+        className="flex gap-3 overflow-x-auto pb-3 [scrollbar-width:thin]"
       >
-        {spots.map((spot) => (
-          <div key={spot.id} className="flex w-[280px] shrink-0 snap-start sm:w-[300px]">
-            <SpotGridCard spot={spot} onClose={onClose} />
-          </div>
+        {spots.map((spot, i) => (
+          <SpotSlide
+            key={spot.id}
+            spot={spot}
+            index={i}
+            active={i === active}
+            onActivate={() => setActive(i)}
+            onClose={onClose}
+          />
         ))}
       </div>
     </section>
+  );
+}
+
+// Expanding slide card: tall photo strip that widens when hovered, focused or tapped.
+// The open card shows the tagline, rating and the "plan route" arrow. On touch screens
+// the first tap opens a card and a second tap plans the route.
+function SpotSlide({
+  spot,
+  index,
+  active,
+  onActivate,
+  onClose,
+}: {
+  spot: any;
+  index: number;
+  active: boolean;
+  onActivate: () => void;
+  onClose: () => void;
+}) {
+  const [imgSrc, setImgSrc] = useState<string>(spot.image || DEFAULT_FALLBACK_IMAGE);
+  // Was this card already open when the tap started? Focus fires before click, so
+  // without this a first tap on a closed card would jump straight to the route page.
+  const openAtPress = useRef<boolean | null>(null);
+
+  return (
+    <Link
+      to="/routes"
+      search={{ destination: spot.name }}
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
+      onPointerDown={() => {
+        openAtPress.current = active;
+      }}
+      onClick={(e) => {
+        const wasOpen = openAtPress.current ?? active;
+        openAtPress.current = null;
+        if (!wasOpen) {
+          e.preventDefault();
+          onActivate();
+          return;
+        }
+        onClose();
+      }}
+      aria-label={`${spot.name}, ${spot.district} District — Plan Route to Spot`}
+      className={`gsap-district-card group relative h-[360px] shrink-0 overflow-hidden rounded-3xl bg-slate-200 shadow-sm transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 sm:h-[400px] ${
+        active ? "w-[290px] sm:w-[460px]" : "w-[120px] sm:w-[150px]"
+      }`}
+    >
+      <img
+        src={imgSrc}
+        alt={spot.name ? `${spot.name} in ${spot.district}` : "Destination thumbnail"}
+        onError={() => setImgSrc(DEFAULT_FALLBACK_IMAGE)}
+        className={`absolute inset-0 size-full object-cover transition-transform duration-700 ease-out motion-reduce:transition-none ${
+          active ? "scale-100" : "scale-110"
+        }`}
+        loading="lazy"
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Plan-route arrow on the open card */}
+      <span
+        aria-hidden="true"
+        className={`absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-orange-500 text-white shadow-lg transition-all duration-500 ${
+          active ? "scale-100 opacity-100" : "scale-50 opacity-0"
+        }`}
+      >
+        <ArrowUpRight className="size-5" />
+      </span>
+
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+        <span className="text-sm font-bold text-orange-400">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h4
+          className={`font-display mt-1 font-extrabold leading-tight text-white ${
+            active ? "line-clamp-2 text-xl sm:text-2xl" : "line-clamp-4 text-sm sm:text-base"
+          }`}
+        >
+          {spot.name}
+        </h4>
+        {active && (
+          <div className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+            {spot.tagline && (
+              <p className="mt-2 line-clamp-2 text-sm leading-snug text-white/80">{spot.tagline}</p>
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wide text-orange-300">
+              <span className="flex items-center gap-1">
+                <MapPin className="size-3.5" aria-hidden="true" />
+                {spot.district}
+              </span>
+              {spot.rating ? (
+                <span className="flex items-center gap-1 text-amber-300">
+                  <Star className="size-3.5 fill-amber-300" aria-hidden="true" />
+                  {spot.rating}
+                </span>
+              ) : null}
+              <span className="text-white/80 normal-case">Plan route to spot</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </Link>
   );
 }
 

@@ -48,6 +48,7 @@ import { getPoiHillIntelligence, PoiHillIntelligence } from "@/lib/data/hill-reg
 import { ContextualPoiIntelligenceCard } from "@/components/site/hill-region-intelligence-components";
 import { getKodaiPoiBySlug } from "@/lib/data/kodaikanal-pois";
 import { KodaiPoiDetailView } from "@/components/site/kodai-poi-components";
+import { PlaceSlideGallery } from "@/components/site/place-slide-gallery";
 
 export const Route = createFileRoute("/place/$slug")({
   loader: ({ params }) => {
@@ -339,26 +340,18 @@ function PlacePage() {
               if (!tiles.length) return null;
               return (
                 <section>
-                  <h2 className="text-2xl font-bold">Gallery</h2>
-                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {tiles.map((t) => (
-                      <figure key={t.slug} className="relative overflow-hidden rounded-2xl">
-                        <img
-                          src={photoUrl(t.image)}
-                          alt={t.caption}
-                          loading="lazy"
-                          onError={(e) => {
-                            const fig = e.currentTarget.closest("figure");
-                            if (fig) fig.style.display = "none";
-                          }}
-                          className="h-36 w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                        />
-                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-xs font-medium text-white">
-                          {t.caption}
-                        </figcaption>
-                      </figure>
-                    ))}
-                  </div>
+                  <PlaceSlideGallery
+                    heading="Gallery"
+                    className="mt-4"
+                    placeName={place.name}
+                    category={place.category}
+                    hideBroken
+                    photos={tiles.map((t) => ({
+                      src: photoUrl(t.image),
+                      alt: t.caption,
+                      title: t.caption,
+                    }))}
+                  />
                 </section>
               );
             })()}
