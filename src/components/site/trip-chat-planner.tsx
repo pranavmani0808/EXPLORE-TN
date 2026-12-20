@@ -222,6 +222,26 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       towns = towns.slice(-trip.placeDays);
       trip = roadShape({ ...next, destination: towns[0]! });
     }
+    // Towns there are no days for become rest stops on the drive from home.
+    const passBy = listed.slice(0, listed.length - towns.length);
+    if (passBy.length && next.origin)
+      trip = roadShape({
+        ...next,
+        destination: towns[0]!,
+        stops: [...(next.stops ?? []), ...passBy],
+      });
+    // Each place belongs to the nearest town of the trip, so no place is planned twice.
+    const nearestTown = (p: DistrictSpot) => {
+      let best = 0;
+      let bestKm = Infinity;
+      towns.forEach((t, i) => {
+        const km = t.centre
+          ? haversineKm(p.latitude, p.longitude, t.centre.lat, t.centre.lng)
+          : Infinity;
+        if (km < bestKm) [best, bestKm] = [i, km];
+      });
+      return towns[best];
+    };
     const tripName = towns.map((t) => t.name).join(" & ");
     const placeDays = Math.max(trip?.placeDays ?? next.days, towns.length);
     // Days for each town: an even share, with the days left over going to the last towns.
@@ -243,7 +263,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
             plan?.destination.name === tripName
               ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
               : [],
-          candidates: aiCandidates(tripStops(catalogue, town), next.interests),
+          candidates: aiCandidates(
+            tripStops(catalogue, town).filter((p) => towns.length < 2 || nearestTown(p) === town),
+            next.interests,
+          ),
         });
       // One more try before giving up: the model is sometimes busy for a moment.
       return ask().then((made) => made ?? ask());
