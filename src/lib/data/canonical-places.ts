@@ -1118,7 +1118,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "beaches",
     tagline: "Pearl City & major deep-sea port along the Gulf of Mannar",
     description: "Major port city in southern Tamil Nadu, famous for macaroons and salt pans.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_in_Tuticorin_beach.jpg?width=1280",
     verified: true,
     placeType: "city",
     minZoom: 1,
