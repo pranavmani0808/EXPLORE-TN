@@ -28,6 +28,8 @@ import { AppShell } from "@/components/site/app-shell";
 import { PlaceCard } from "@/components/site/place-card";
 import { Button } from "@/components/ui/button";
 import { getPlace, places, type Place } from "@/data/places";
+import { hasRealPhoto, photoUrl } from "@/lib/place-photos";
+import { haversine } from "@/lib/live-navigation";
 import { recordPlaceVisit, getUserVisits, submitCommunityContribution, getCommunityContributions } from "@/lib/explorer-activity";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { getApiBaseUrl } from "@/lib/api-client/config";
@@ -321,20 +323,45 @@ function PlacePage() {
               </div>
             </section>
 
-            <section>
-              <h2 className="text-2xl font-bold">Gallery</h2>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {places.slice(0, 6).map((p) => (
-                  <img
-                    key={p.slug}
-                    src={p.image}
-                    alt={`${place.name} area photo`}
-                    loading="lazy"
-                    className="h-36 w-full rounded-2xl object-cover transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                ))}
-              </div>
-            </section>
+            {(() => {
+              // Only real photos: this place's own, then places within 15 km, each captioned with its own name.
+              const near = places
+                .filter((p) => p.slug !== place.slug && hasRealPhoto(p.image))
+                .map((p) => ({ p, km: haversine([place.latitude, place.longitude], [p.latitude, p.longitude]) / 1000 }))
+                .filter((x) => x.km <= 15)
+                .sort((a, b) => a.km - b.km)
+                .slice(0, 5)
+                .map((x) => ({ slug: x.p.slug, image: x.p.image, caption: x.p.name }));
+              const tiles = [
+                ...(hasRealPhoto(place.image) ? [{ slug: place.slug, image: place.image, caption: place.name }] : []),
+                ...near,
+              ].filter((t, i, all) => all.findIndex((o) => o.image === t.image) === i);
+              if (!tiles.length) return null;
+              return (
+                <section>
+                  <h2 className="text-2xl font-bold">Gallery</h2>
+                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    {tiles.map((t) => (
+                      <figure key={t.slug} className="relative overflow-hidden rounded-2xl">
+                        <img
+                          src={photoUrl(t.image)}
+                          alt={t.caption}
+                          loading="lazy"
+                          onError={(e) => {
+                            const fig = e.currentTarget.closest("figure");
+                            if (fig) fig.style.display = "none";
+                          }}
+                          className="h-36 w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                        />
+                        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-6 text-xs font-medium text-white">
+                          {t.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Community Reviews & Share Experience Section */}
             <section className="space-y-4">
