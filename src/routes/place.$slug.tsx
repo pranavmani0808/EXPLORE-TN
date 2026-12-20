@@ -254,8 +254,8 @@ function PlacePage() {
           </div>
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_0.6fr]">
-          <div className="space-y-10">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="min-w-0 space-y-10">
             {/* 🚀 LIVE DESTINATION INTELLIGENCE PANEL */}
             <LiveDestinationIntelligencePanel
               slug={place.slug}
@@ -426,40 +426,38 @@ function PlacePage() {
             </section>
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-28 lg:h-fit">
-            <div className="glass rounded-3xl p-5">
-              <p className="flex items-center gap-2 font-display text-sm font-semibold">
-                <Lightbulb className="size-4 text-amber-400" aria-hidden /> Travel tips
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {place.tips.map((t) => (
-                  <li key={t} className="flex gap-2">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="glass rounded-3xl p-5">
-              <p className="flex items-center gap-2 font-display text-sm font-semibold">
-                <Utensils className="size-4 text-amber-500" aria-hidden /> Nearby food
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {place.nearbyFood.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="glass rounded-3xl p-5">
-              <p className="flex items-center gap-2 font-display text-sm font-semibold">
-                <Fuel className="size-4 text-blue-400" aria-hidden /> Fuel stops
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                {place.nearbyFuel.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-            </div>
+          <aside className="min-w-0 space-y-4 lg:sticky lg:top-28 lg:h-fit">
+            {place.tips.length > 0 && (
+              <div className="glass rounded-3xl p-5">
+                <p className="flex items-center gap-2 font-display text-sm font-semibold">
+                  <Lightbulb className="size-4 text-amber-400" aria-hidden /> Travel tips
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                  {place.tips.map((t) => (
+                    <li key={t} className="flex gap-2">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <NearbyCard
+              icon={<Utensils className="size-4 text-amber-500" aria-hidden />}
+              title="Nearby food"
+              items={realNearby(place.nearbyFood)}
+              mapsQuery="restaurants"
+              mapsLabel="Find restaurants nearby"
+              place={place}
+            />
+            <NearbyCard
+              icon={<Fuel className="size-4 text-blue-400" aria-hidden />}
+              title="Fuel stops"
+              items={realNearby(place.nearbyFuel)}
+              mapsQuery="petrol bunk"
+              mapsLabel="Find petrol bunks nearby"
+              place={place}
+            />
           </aside>
         </div>
 
@@ -473,5 +471,56 @@ function PlacePage() {
         </section>
       </article>
     </AppShell>
+  );
+}
+
+// Generic stand-ins used when a place has no real food/fuel data.
+const PLACEHOLDER_NEARBY = new Set(["local eatery", "local eateries", "petrol bunk"]);
+
+function realNearby(items: string[] | undefined): string[] {
+  return (items ?? []).filter((i) => !PLACEHOLDER_NEARBY.has(i.trim().toLowerCase()));
+}
+
+function NearbyCard({
+  icon,
+  title,
+  items,
+  mapsQuery,
+  mapsLabel,
+  place,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  items: string[];
+  mapsQuery: string;
+  mapsLabel: string;
+  place: Place;
+}) {
+  const near =
+    place.latitude != null && place.longitude != null
+      ? `${place.latitude},${place.longitude}`
+      : `${place.name}, ${place.district}`;
+  const href = `https://www.google.com/maps/search/${encodeURIComponent(`${mapsQuery} near ${near}`)}`;
+  return (
+    <div className="glass rounded-3xl p-5">
+      <p className="flex items-center gap-2 font-display text-sm font-semibold">
+        {icon} {title}
+      </p>
+      {items.length > 0 && (
+        <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+          {items.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+      )}
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+      >
+        {mapsLabel} <span aria-hidden>↗</span>
+      </a>
+    </div>
   );
 }
