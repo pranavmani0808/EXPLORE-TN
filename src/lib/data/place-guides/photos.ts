@@ -89,13 +89,6 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Coonoor.JPG",
   },
-  "Doddabetta-WUS06030": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg/1280px-Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg",
-    author: "Rainer Halama",
-    license: "CC BY-SA 4.0",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg",
-  },
   "Dolphin_Nose,_Kodaikanal": {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Dolphin_Nose%2C_Kodaikanal.jpg/1280px-Dolphin_Nose%2C_Kodaikanal.jpg",
     author: "ACKSEN",
@@ -251,11 +244,12 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Madurai_Nayak_Palace_Collage.jpg",
   },
-  "Mahabalipuram_street_views_2K22TNKAN_(36)": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mahabalipuram_street_views_2K22TNKAN_%2836%29.jpg/1280px-Mahabalipuram_street_views_2K22TNKAN_%2836%29.jpg",
-    author: "Vinayaraj",
+  "Shore_Temple_-Mamallapuram": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/1280px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+    author: "Swarna1311",
     license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Mahabalipuram_street_views_2K22TNKAN_(36).jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
   },
   Mannavanur_Lake_in_2024: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Mannavanur_Lake_in_2024-11-09.jpg/1280px-Mannavanur_Lake_in_2024-11-09.jpg",

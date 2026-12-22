@@ -143,9 +143,11 @@ export const HILL_GUIDES: HillGuide[] = [
       local: [
         PINK_PATROL,
         "The district has about 3,210 public CCTV cameras. Police say property crime fell from 71 cases to 59 in 2025.",
-        "After dark, keep to the main market and lit roads. Viewpoints and forest roads empty quickly after sunset.",
         SOS_APP,
         NO_SCORE,
+      ],
+      advice: [
+        "Leave viewpoints and forest roads before dark, and keep to lit, busy roads in the evening.",
       ],
       contacts: [
         { label: "All Women Police Station, Ooty", phone: "0423-2223820" },
@@ -199,7 +201,6 @@ export const HILL_GUIDES: HillGuide[] = [
         {
           name: "Doddabetta Peak",
           text: "The highest point in the Nilgiris at 2,623 m, about 10 km from town. Go early, before the clouds come in.",
-          photo: "Doddabetta-WUS06030",
         },
         {
           name: "Wenlock Downs (9th Mile)",
@@ -412,11 +413,11 @@ export const HILL_GUIDES: HillGuide[] = [
     safety: {
       local: [
         "Kodaikanal has a tourism police unit and tourist patrol motorcycles, started in 2022.",
-        "Coaker's Walk, the lake and the main bazaar have people around through the day. Avoid Vattakanal trails and forest roads alone or after dark.",
         "The local hospital does not handle complex surgery. Madurai is about 120 km away, so carry your medicines.",
         SOS_APP,
         NO_SCORE,
       ],
+      advice: ["Do not walk forest trails alone or after dark."],
       contacts: [
         { label: "All Women Police Station, Kodaikanal", phone: "04542-241225" },
         ...COMMON_CONTACTS,
@@ -653,15 +654,12 @@ export const HILL_GUIDES: HillGuide[] = [
     },
     notices: [],
     traffic: [
-      "Usually lighter than Ooty and Kodaikanal. Weekends and the May festival are the busy times, most of all around the lake.",
+      "Weekends and the May summer festival are the busy times.",
       "The ghat road from Salem has about 21 hairpin bends. Climb in low gear, and give way to vehicles coming up.",
     ],
     safety: {
-      local: [
-        "Stay near the lake and the main road after dark. The viewpoints are quiet then.",
-        SOS_APP,
-        NO_SCORE,
-      ],
+      local: [SOS_APP, NO_SCORE],
+      advice: ["Leave the viewpoints before dark, and keep to lit, busy roads in the evening."],
       contacts: COMMON_CONTACTS,
     },
     air: AIR,
@@ -789,12 +787,8 @@ export const HILL_GUIDES: HillGuide[] = [
       "With the ghat road one-way for now, more traffic goes down through Kotagiri. Allow extra time.",
     ],
     safety: {
-      local: [
-        PINK_PATROL,
-        "At Dolphin's Nose and Lamb's Rock, stay behind the railings and leave before dark.",
-        SOS_APP,
-        NO_SCORE,
-      ],
+      local: [PINK_PATROL, SOS_APP, NO_SCORE],
+      advice: ["Stay behind the railings at viewpoints and leave before dark."],
       contacts: [
         { label: "All Women Police Station, Coonoor", phone: "0423-2221841" },
         ...COMMON_CONTACTS,
@@ -926,16 +920,12 @@ export const HILL_GUIDES: HillGuide[] = [
       PLASTIC_NOTICE,
     ],
     traffic: [
-      "The town is small and usually quieter than Ooty. The road down to Mettupalayam is busier than normal for now.",
-      "Start early for Kodanad. The road is narrow.",
+      "The road down to Mettupalayam is busier than normal for now.",
+      "Start early for Kodanad.",
     ],
     safety: {
-      local: [
-        PINK_PATROL,
-        "Kodanad and the waterfalls are quiet places. Visit them by day and not alone.",
-        SOS_APP,
-        NO_SCORE,
-      ],
+      local: [PINK_PATROL, SOS_APP, NO_SCORE],
+      advice: ["Visit viewpoints and waterfalls by day, and not alone."],
       contacts: COMMON_CONTACTS,
     },
     air: AIR,
@@ -1068,9 +1058,11 @@ export const HILL_GUIDES: HillGuide[] = [
     safety: {
       local: [
         "Elephants and leopards live around the estates. Do not walk outside after dark, even near your stay.",
-        "Pick a stay in or near the town if you travel alone, and tell them when you will arrive.",
         SOS_APP,
         NO_SCORE,
+      ],
+      advice: [
+        "If you travel alone, choose a stay in or near the town and tell them when you will arrive.",
       ],
       contacts: COMMON_CONTACTS,
     },
@@ -1190,11 +1182,10 @@ export const HILL_GUIDES: HillGuide[] = [
       "Go up and down in daylight, and sound the horn at each bend.",
     ],
     safety: {
-      local: [
-        "This is a remote area with few people around after dark. Reach your stay before sunset.",
+      local: [SOS_APP, NO_SCORE],
+      advice: [
+        "Reach your stay before sunset.",
         "Go down to Agaya Gangai in a group and start back early.",
-        SOS_APP,
-        NO_SCORE,
       ],
       contacts: COMMON_CONTACTS,
     },
@@ -1297,15 +1288,14 @@ export const HILL_GUIDES: HillGuide[] = [
     },
     notices: [],
     traffic: [
-      "Busiest on weekends, when people drive up from Chennai and Bengaluru. Weekdays are quiet.",
-      "The road from NH 48 has 14 hairpin bends and is short, so it suits new hill drivers in daylight.",
+      "Expect more cars on weekends.",
+      "The road from NH 48 has 14 hairpin bends. Drive it in daylight.",
     ],
     safety: {
-      local: [
-        "The lake and park area is the busy part. Village roads have few lights, so go back before dark.",
+      local: [SOS_APP, NO_SCORE],
+      advice: [
+        "Be back at your stay before dark.",
         "Take a guide or a group for the Swamimalai trek.",
-        SOS_APP,
-        NO_SCORE,
       ],
       contacts: COMMON_CONTACTS,
     },

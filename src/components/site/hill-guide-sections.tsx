@@ -69,7 +69,14 @@ export function HillGuideSections({ guide }: { guide: HillGuide }) {
       </GuideSection>
       <GuideSection id="safety" title="Women's safety">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
-          <BulletList items={guide.safety.local} />
+          <div>
+            <BulletList items={guide.safety.local} />
+            <h3 className="mt-6 text-h3 font-bold">General advice</h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Common-sense tips, not from an official source.
+            </p>
+            <BulletList items={guide.safety.advice} />
+          </div>
           <div>
             <h3 className="text-h3 font-bold">Numbers to save</h3>
             <ul className="mt-2 divide-y divide-sky-100">

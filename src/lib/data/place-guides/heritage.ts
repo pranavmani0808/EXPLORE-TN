@@ -19,7 +19,7 @@ export const HERITAGE_GUIDES: HeritageGuide[] = [
     where: "Mamallapuram, Chengalpattu district",
     lat: 12.6269,
     lng: 80.1927,
-    photo: "Mahabalipuram_street_views_2K22TNKAN_(36)",
+    photo: "Shore_Temple_-Mamallapuram",
     summary:
       "A seaside town of 7th and 8th century Pallava rock carvings, cave temples and stone chariots, about 60 km south of Chennai. It is a UNESCO World Heritage Site.",
     checked: CHECKED,

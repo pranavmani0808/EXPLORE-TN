@@ -87,6 +87,8 @@ export interface HillGuide extends GuideBase {
   safety: {
     /** What is in place for women, from police and news sources. */
     local: string[];
+    /** Common-sense advice with no source. The page labels it as general advice. */
+    advice: string[];
     contacts: { label: string; phone: string }[];
   };
   air: string;
