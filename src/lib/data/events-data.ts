@@ -340,7 +340,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     address: "St. Xavier's Cathedral (Kottar) & coastal towns across Kanniyakumari District",
     isFree: true,
     priceDisplay: "Free Public Travel Experience",
-    coverImage: "/images/photo-coming-soon.svg",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg/1280px-Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg",
     galleryImages: [
       "https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=1000&auto=format&fit=crop&q=80",
       "https://images.unsplash.com/photo-1512474932049-78ac69eedec9?w=1000&auto=format&fit=crop&q=80"
@@ -473,7 +473,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     totalCapacity: 20,
     availableSeats: 5,
     attendeesCount: 15,
-    coverImage: "/images/photo-coming-soon.svg",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Kolli_hills_forest.JPG/1280px-Kolli_hills_forest.JPG",
     organizer: SAMPLE_ORGANIZERS.tnTravelClub,
     isExploreTnVerified: true,
     groupTrip: {

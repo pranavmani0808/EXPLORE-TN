@@ -529,7 +529,7 @@ export const TN_MASTER_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls" as any,
     tagline: "Twin-stage rocky waterfall nestled at the foothills of Kodaikanal range",
     description: "Fed by streams from Kodaikanal hills, Kumbakkarai cascades over expansive smooth granite rock beds into refreshing natural swimming pools.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Kumbakarai_Murugan.JPG/1280px-Kumbakarai_Murugan.JPG",
     verified: true,
     source: "Tamil Nadu Tourism Development Corporation (TTDC) & Dept of Tourism",
     sourceType: "OFFICIAL_GOVERNMENT",

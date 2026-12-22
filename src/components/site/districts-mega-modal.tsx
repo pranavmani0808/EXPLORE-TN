@@ -66,8 +66,7 @@ const SPOT_ROWS: { title: string; cats: string[] }[] = [
   { title: "Shopping & Food", cats: ["shopping", "thrift-streets", "food", "food-spots"] },
 ];
 
-const DEFAULT_FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80";
+const DEFAULT_FALLBACK_IMAGE = "/images/photo-coming-soon.svg";
 
 export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMegaModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
@@ -416,9 +415,11 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   >
                     {lang === "ta" ? "தமிழ்நாடு சுற்றுலா இடங்கள்" : "Explore Places & Famous Spots"}
                   </h2>
-                  <span className="rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-xs font-mono font-bold text-sky-700">
-                    {filteredSpots.length} {lang === "ta" ? "இடங்கள்" : "Spots"}
-                  </span>
+                  {viewMode === "spots" && (
+                    <span className="rounded-full bg-sky-100 border border-sky-200 px-2.5 py-0.5 text-xs font-mono font-bold text-sky-700">
+                      {filteredSpots.length} {lang === "ta" ? "இடங்கள்" : "Spots"}
+                    </span>
+                  )}
                 </div>
                 <p className="text-xs text-slate-500">
                   {lang === "ta"
@@ -841,14 +842,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         <div className="relative flex-1 overflow-hidden p-4 sm:p-6 bg-slate-50/60">
           {viewMode === "regional" ? (
             <div className="h-full overflow-y-auto pr-1">
-              <RegionalTravelDiscovery
-                onSelectPlaceForPlanner={(place, origin) => {
-                  onClose();
-                  if (typeof window !== "undefined") {
-                    window.location.href = `/routes?destination=${encodeURIComponent(place.canonicalName)}&origin=${encodeURIComponent(origin.name)}`;
-                  }
-                }}
-              />
+              <RegionalTravelDiscovery onLeave={onClose} />
             </div>
           ) : filteredSpots.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center p-12">
@@ -934,7 +928,9 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
           </div>
           <div className="hidden sm:flex items-center gap-4 font-mono text-xs text-slate-500">
             <span>ExploreTN Spatial GIS</span>
-            <span className="text-sky-700 font-bold">{filteredSpots.length} Spots Available</span>
+            {viewMode === "spots" && (
+              <span className="text-sky-700 font-bold">{filteredSpots.length} Spots Available</span>
+            )}
           </div>
         </div>
       </motion.div>
