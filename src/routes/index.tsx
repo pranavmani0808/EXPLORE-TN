@@ -148,9 +148,9 @@ const INTEREST_CATEGORIES = [
     title: "Forest & Wildlife",
     icon: Trees,
     count: "32 Trails",
-    bg: "from-emerald-50 to-white",
-    border: "border-emerald-100",
-    text: "text-emerald-600",
+    bg: "from-sky-50 to-white",
+    border: "border-sky-100",
+    text: "text-sky-600",
   },
 ];
 
@@ -201,7 +201,7 @@ const SIGNATURE_TRAILS = [
     difficulty: "Challenging",
     bestSeason: "Jul – Feb",
     icon: "🏍️",
-    bg: "from-emerald-950/60 to-zinc-950",
+    bg: "from-sky-950/60 to-zinc-950",
     badge: "Ghat Highway",
     link: "/trails/western-ghats-70-hairpin",
   },
@@ -253,7 +253,7 @@ const SIGNATURE_TRAILS = [
     difficulty: "Easy",
     bestSeason: "Oct – Mar",
     icon: "🏛️",
-    bg: "from-emerald-950/60 to-zinc-950",
+    bg: "from-sky-950/60 to-zinc-950",
     badge: "Chola Mainline Rail",
     link: "/trails/cauvery-delta-heritage-rail",
   },
@@ -699,7 +699,7 @@ function Index() {
           </div>
           <Link
             to="/map"
-            className="flex items-center gap-2 rounded-full bg-sky-500 px-5 py-2 text-xs font-bold text-white hover:bg-sky-600 transition shadow-md shadow-sky-500/20"
+            className="flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition shadow-md shadow-sky-500/20"
           >
             <MapIcon className="size-3.5" />
             <span>Open Map Explorer</span>
@@ -734,7 +734,7 @@ function Index() {
             <div className="mt-8">
               <Link
                 to="/planner"
-                className="inline-flex items-center gap-2 rounded-full bg-sky-500 px-8 py-3.5 text-sm font-extrabold text-white hover:bg-sky-600 transition shadow-xl shadow-sky-500/20"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-extrabold text-primary-foreground hover:bg-primary/90 transition shadow-xl shadow-sky-500/20"
               >
                 <span>Try the trip planner</span>
                 <ArrowRight className="size-4" />

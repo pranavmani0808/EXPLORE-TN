@@ -49,21 +49,21 @@ export function ExploreModuleWizard({
   const isLastStep = currentStepIndex === steps.length - 1;
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-500 selection:text-zinc-950">
+    <div className="min-h-screen bg-sky-50 text-slate-800 font-sans selection:bg-sky-500 selection:text-zinc-950">
       {/* 1. TOP HEADER BAR */}
-      <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-sky-100 bg-sky-50 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-2 text-lg font-black tracking-tight text-white hover:opacity-90">
-            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 text-zinc-950 shadow-md">
+          <Link to="/" className="flex items-center gap-2 text-lg font-black tracking-tight text-slate-900 hover:opacity-90">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-600 to-sky-700 text-white shadow-md">
               <Compass className="size-5" />
             </div>
-            <span>Explore<span className="text-amber-400">TN</span></span>
+            <span>Explore<span className="text-sky-700">TN</span></span>
           </Link>
 
           <div className="flex items-center gap-4 text-xs font-semibold">
             <Link
               to={backHref}
-              className="flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition-colors"
             >
               <ArrowLeft className="size-3.5" />
               <span>{backLabel}</span>
@@ -71,7 +71,7 @@ export function ExploreModuleWizard({
 
             <Link
               to="/login"
-              className="flex items-center gap-1.5 text-zinc-400 hover:text-red-400 transition-colors border-l border-zinc-800 pl-4"
+              className="flex items-center gap-1.5 text-slate-600 hover:text-red-700 transition-colors border-l border-sky-100 pl-4"
             >
               <LogOut className="size-3.5" />
               <span>Exit Wizard</span>
@@ -81,20 +81,20 @@ export function ExploreModuleWizard({
       </header>
 
       {/* 2. HERO CONTEXT BANNER */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-zinc-900/90 via-zinc-950 to-zinc-950 pt-10 pb-8 text-center border-b border-zinc-800/50">
+      <div className="relative overflow-hidden bg-gradient-to-b from-white via-sky-50 to-sky-50 pt-10 pb-8 text-center border-b border-sky-100">
         <div className="absolute inset-0 bg-grid-white/5 [mask-image:linear-gradient(180deg,white,transparent)] pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-3xl px-4 space-y-3">
           <Badge
             variant="outline"
-            className="border-amber-500/40 bg-amber-500/10 text-amber-300 uppercase tracking-widest text-xs font-extrabold px-3.5 py-1 backdrop-blur-md"
+            className="border-sky-500/40 bg-sky-500/10 text-sky-700 uppercase tracking-widest text-xs font-extrabold px-3.5 py-1 backdrop-blur-md"
           >
-            <Sparkles className="mr-1.5 size-3.5 text-amber-400 inline" />
+            <Sparkles className="mr-1.5 size-3.5 text-sky-700 inline" />
             {moduleCategory}
           </Badge>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight font-display">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-display">
             {moduleTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
             {moduleSubtitle}
           </p>
         </div>
@@ -106,27 +106,27 @@ export function ExploreModuleWizard({
           
           {/* LEFT SIDEBAR: STEP PROGRESS MODULE */}
           <aside className="lg:col-span-4 sticky top-20 space-y-4">
-            <div className="rounded-3xl bg-zinc-900/90 border border-zinc-800/90 p-5 sm:p-6 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 size-32 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+            <div className="rounded-3xl bg-white border border-sky-100 p-5 sm:p-6 shadow-2xl backdrop-blur-xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 size-32 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
 
               {/* Progress Header */}
-              <div className="space-y-2 pb-5 border-b border-zinc-800">
-                <span className="text-xs uppercase tracking-widest font-extrabold text-zinc-400">
+              <div className="space-y-2 pb-5 border-b border-sky-100">
+                <span className="text-xs uppercase tracking-widest font-extrabold text-slate-600">
                   Application Progress
                 </span>
-                <h2 className="text-lg font-bold text-white tracking-tight">
+                <h2 className="text-lg font-bold text-slate-900 tracking-tight">
                   {moduleCategory}
                 </h2>
                 
                 <div className="pt-2 flex items-center justify-between text-xs font-medium">
-                  <span className="text-zinc-300">Step {currentStepIndex + 1} of {steps.length}</span>
-                  <span className="text-amber-400 font-bold font-mono">{progressPercent}% complete</span>
+                  <span className="text-slate-700">Step {currentStepIndex + 1} of {steps.length}</span>
+                  <span className="text-sky-700 font-bold font-mono">{progressPercent}% complete</span>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden mt-1.5 p-0.5 border border-zinc-700/50">
+                <div className="h-2 w-full bg-sky-50 rounded-full overflow-hidden mt-1.5 p-0.5 border border-sky-100">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-500 ease-out"
+                    className="h-full bg-gradient-to-r from-sky-500 to-sky-400 rounded-full transition-all duration-500 ease-out"
                     style={{ width: `${progressPercent}%` }}
                   />
                 </div>
@@ -146,10 +146,10 @@ export function ExploreModuleWizard({
                       className={cn(
                         "w-full text-left flex items-start gap-3.5 p-3 rounded-2xl transition-all duration-200 border",
                         isActive
-                          ? "bg-amber-500/10 border-amber-500/40 text-white shadow-[0_0_20px_rgba(251,191,36,0.1)]"
+                          ? "bg-sky-500/10 border-sky-500/40 text-slate-900 shadow-[0_0_20px_rgba(251,191,36,0.1)]"
                           : isCompleted
-                          ? "bg-zinc-950/40 border-zinc-800/80 text-zinc-300 hover:bg-zinc-800/40"
-                          : "bg-transparent border-transparent text-zinc-500 opacity-60 cursor-not-allowed"
+                          ? "bg-sky-50 border-sky-100 text-slate-700 hover:bg-sky-50"
+                          : "bg-transparent border-transparent text-slate-600 opacity-60 cursor-not-allowed"
                       )}
                     >
                       {/* Circle Number Badge */}
@@ -157,10 +157,10 @@ export function ExploreModuleWizard({
                         className={cn(
                           "size-7 shrink-0 rounded-full flex items-center justify-center font-extrabold text-xs transition-colors mt-0.5",
                           isActive
-                            ? "bg-amber-400 text-zinc-950 shadow-md shadow-amber-500/20"
+                            ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
                             : isCompleted
-                            ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
-                            : "bg-zinc-800 text-zinc-400"
+                            ? "bg-sky-500/20 text-sky-700 border border-sky-500/40"
+                            : "bg-sky-50 text-slate-600"
                         )}
                       >
                         {isCompleted && !isActive ? (
@@ -173,14 +173,14 @@ export function ExploreModuleWizard({
                       {/* Step Labels */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <p className={cn("text-xs font-bold truncate", isActive ? "text-amber-300" : "text-zinc-200")}>
+                          <p className={cn("text-xs font-bold truncate", isActive ? "text-sky-700" : "text-slate-800")}>
                             {step.title}
                           </p>
                           {isCompleted && !isActive && (
-                            <Check className="size-3.5 text-emerald-400 shrink-0 ml-1" />
+                            <Check className="size-3.5 text-sky-700 shrink-0 ml-1" />
                           )}
                         </div>
-                        <p className="text-xs text-zinc-400 truncate mt-0.5">
+                        <p className="text-xs text-slate-600 truncate mt-0.5">
                           {step.subtitle}
                         </p>
                       </div>
@@ -190,8 +190,8 @@ export function ExploreModuleWizard({
               </div>
 
               {/* Bottom Trust Badge */}
-              <div className="mt-6 pt-4 border-t border-zinc-800/80 flex items-center gap-2 text-xs text-zinc-400">
-                <Shield className="size-4 text-emerald-400 shrink-0" />
+              <div className="mt-6 pt-4 border-t border-sky-100 flex items-center gap-2 text-xs text-slate-600">
+                <Shield className="size-4 text-sky-700 shrink-0" />
                 <span>Your data is encrypted end-to-end</span>
               </div>
             </div>
@@ -199,18 +199,18 @@ export function ExploreModuleWizard({
 
           {/* RIGHT WORKSPACE CARD */}
           <section className="lg:col-span-8">
-            <div className="rounded-3xl bg-zinc-900/90 border border-zinc-800/90 p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6">
+            <div className="rounded-3xl bg-white border border-sky-100 p-6 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6">
               
               {/* Step Header Block */}
-              <div className="flex items-center gap-3.5 pb-4 border-b border-zinc-800">
-                <div className="size-10 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black text-base shadow-lg shadow-amber-500/10">
+              <div className="flex items-center gap-3.5 pb-4 border-b border-sky-100">
+                <div className="size-10 rounded-2xl bg-sky-500/20 border border-sky-500/40 text-sky-700 flex items-center justify-center font-black text-base shadow-lg shadow-sky-500/10">
                   {currentStep.number}
                 </div>
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight font-display">
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-display">
                     {currentStep.title}
                   </h2>
-                  <p className="text-xs sm:text-sm text-zinc-400">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     {currentStep.subtitle}
                   </p>
                 </div>
@@ -222,13 +222,13 @@ export function ExploreModuleWizard({
               </div>
 
               {/* Navigation Action Footer */}
-              <div className="pt-6 border-t border-zinc-800 flex items-center justify-between gap-4">
+              <div className="pt-6 border-t border-sky-100 flex items-center justify-between gap-4">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={onPrevStep}
                   disabled={currentStepIndex === 0}
-                  className="border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white rounded-xl text-xs px-5"
+                  className="border-sky-100 bg-white text-slate-700 hover:bg-sky-50 hover:text-slate-900 rounded-xl text-xs px-5"
                 >
                   <ArrowLeft className="mr-1.5 size-4" />
                   Previous
@@ -239,7 +239,7 @@ export function ExploreModuleWizard({
                     type="button"
                     onClick={onComplete}
                     disabled={isNextDisabled}
-                    className="bg-gradient-to-r from-amber-400 to-emerald-500 text-zinc-950 font-bold hover:brightness-110 rounded-xl text-xs px-6 shadow-lg shadow-amber-500/20"
+                    className="bg-gradient-to-r from-sky-600 to-sky-700 text-white font-bold hover:brightness-110 rounded-xl text-xs px-6 shadow-lg shadow-sky-500/20"
                   >
                     <span>Complete Registration</span>
                     <Sparkles className="ml-2 size-4" />
@@ -249,7 +249,7 @@ export function ExploreModuleWizard({
                     type="button"
                     onClick={onNextStep}
                     disabled={isNextDisabled}
-                    className="bg-amber-400 text-zinc-950 font-bold hover:bg-amber-300 rounded-xl text-xs px-6 shadow-lg shadow-amber-500/20"
+                    className="bg-primary text-primary-foreground font-bold hover:bg-primary/90 rounded-xl text-xs px-6 shadow-lg shadow-sky-500/20"
                   >
                     <span>Next Step</span>
                     <ArrowRight className="ml-1.5 size-4" />

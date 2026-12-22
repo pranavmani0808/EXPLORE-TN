@@ -346,7 +346,7 @@ export const MaskedHeading: React.FC<MaskedHeadingProps> = ({
       <span ref={revealRef} className="masked-heading__reveal">
         <span className="masked-heading__clip" style={{ clipPath: `url(#${clipId})` }}>
           {/* Base vibrant gradient layer to prevent dark image shadows from making text unreadable */}
-          <span className="absolute inset-0 bg-gradient-to-r from-amber-200 via-emerald-200 to-amber-300 opacity-80" />
+          <span className="absolute inset-0 bg-gradient-to-r from-amber-200 via-sky-200 to-amber-300 opacity-80" />
           <span ref={mediaRef} className="masked-heading__media" style={{ mixBlendMode: 'lighten' }}>
             {mediaType === 'video' ? (
               <video className="masked-heading__source" src={src} poster={poster} autoPlay muted loop playsInline />

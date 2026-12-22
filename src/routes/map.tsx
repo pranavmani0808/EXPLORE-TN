@@ -307,7 +307,7 @@ function MapPage() {
       if (i === 0 && !start) return; // "Your location" already has the blue dot
       L.marker([s.lat, s.lng], {
         icon: pin(
-          i === 0 ? "#16a34a" : last ? "#dc2626" : "#f59e0b",
+          i === 0 ? "#0284C7" : last ? "#dc2626" : "#f59e0b",
           i === 0 ? "S" : last ? "🏁" : String(i),
         ),
       })
@@ -385,7 +385,7 @@ function MapPage() {
           <div className="rounded-3xl bg-white/97 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h1 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <Navigation className="size-4 text-emerald-600" /> Plan a drive
+                <Navigation className="size-4 text-sky-600" /> Plan a drive
               </h1>
               <div className="flex gap-1" role="radiogroup" aria-label="Travel mode">
                 {MODES.map((m) => {
@@ -398,7 +398,7 @@ function MapPage() {
                       aria-checked={mode === m.id}
                       onClick={() => setMode(m.id)}
                       title={m.label}
-                      className={`p-2 rounded-xl transition ${mode === m.id ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
+                      className={`p-2 rounded-xl transition ${mode === m.id ? "bg-primary text-primary-foreground" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
                     >
                       <Icon className="size-4" aria-hidden />
                       <span className="sr-only">{m.label}</span>
@@ -414,7 +414,7 @@ function MapPage() {
                   testId="map-start"
                   value={origin}
                   placeholder={locating ? "Finding your location…" : "Choose start"}
-                  dot="bg-emerald-600"
+                  dot="bg-sky-600"
                   onPick={setStart}
                   onClear={start ? () => setStart(null) : undefined}
                 />
@@ -486,7 +486,7 @@ function MapPage() {
                   </span>
                 ) : route ? (
                   <span className="font-semibold text-slate-800">
-                    <span className="text-emerald-700 font-extrabold">
+                    <span className="text-sky-700 font-extrabold">
                       {formatDuration(route.totalDuration)}
                     </span>{" "}
                     · {(route.totalDistance / 1000).toFixed(1)} km
@@ -505,7 +505,7 @@ function MapPage() {
                 data-testid="map-start-drive"
                 onClick={startDrive}
                 disabled={plan.length < 2}
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition disabled:opacity-40 disabled:shadow-none"
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-sky-600/25 transition disabled:opacity-40 disabled:shadow-none"
               >
                 <Navigation className="size-4" />
                 {!end ? "Choose where you're going" : needsStart ? "Choose a start" : "Start drive"}
@@ -520,7 +520,7 @@ function MapPage() {
                   title={isSaved ? "Saved" : "Save trip"}
                   className={`shrink-0 px-3 rounded-2xl border flex items-center gap-1.5 text-sm font-bold ${
                     isSaved
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                      ? "bg-sky-50 border-sky-200 text-sky-700"
                       : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
                   }`}
                 >

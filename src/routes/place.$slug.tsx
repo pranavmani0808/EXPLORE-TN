@@ -212,7 +212,7 @@ function GenericPlacePage() {
               </Link>
             </div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs font-mono font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 backdrop-blur-sm">
+              <span className="text-xs font-mono font-bold uppercase px-3 py-1 rounded-full bg-sky-500/25 text-sky-300 border border-sky-400/40 backdrop-blur-sm">
                 {travelIntel.canonicalEntityType || "TOURIST_ATTRACTION"}
               </span>
               {travelIntel.confidenceAndProvenance && (
@@ -223,7 +223,7 @@ function GenericPlacePage() {
             </div>
 
             <p className="flex items-center gap-2 text-sm text-slate-300 font-mono">
-              <MapPin className="size-4 text-emerald-400" aria-hidden />
+              <MapPin className="size-4 text-sky-400" aria-hidden />
               <span>{place.district} District · {place.distanceFromChennai} from Chennai</span>
             </p>
             <h1 className="mt-2 text-4xl font-extrabold sm:text-6xl text-white tracking-tight drop-shadow-md">{place.name}</h1>
@@ -252,13 +252,13 @@ function GenericPlacePage() {
                 size="lg"
                 className={`rounded-2xl font-black text-xs shadow-lg transition cursor-pointer ${
                   hasVisited
-                    ? "bg-emerald-600/30 text-emerald-400 border border-emerald-500/40"
-                    : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20"
+                    ? "bg-sky-600/30 text-sky-400 border border-sky-500/40"
+                    : "bg-primary hover:bg-primary/90 text-primary-foreground shadow-sky-600/20"
                 }`}
               >
                 {hasVisited ? (
                   <>
-                    <CheckCircle2 className="size-4 mr-1.5 text-emerald-400" />
+                    <CheckCircle2 className="size-4 mr-1.5 text-sky-400" />
                     <span>Visit Logged (Stamp Unlocked)</span>
                   </>
                 ) : (
@@ -283,7 +283,7 @@ function GenericPlacePage() {
 
             {/* Visit Log Feedback Alert */}
             {visitFeedback && (
-              <div className="mt-4 p-3.5 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl text-emerald-300 text-xs font-mono font-bold flex items-center gap-2 max-w-md">
+              <div className="mt-4 p-3.5 bg-sky-500/20 border border-sky-500/40 rounded-2xl text-sky-100 text-xs font-mono font-bold flex items-center gap-2 max-w-md">
                 <Award className="size-4 text-amber-400 shrink-0" />
                 <span>{visitFeedback}</span>
               </div>
@@ -396,14 +396,14 @@ function GenericPlacePage() {
                   onClick={() => setShowReviewForm(!showReviewForm)}
                   size="sm"
                   variant="outline"
-                  className="rounded-xl text-xs font-bold border-emerald-500/30 text-emerald-600 dark:text-emerald-400"
+                  className="rounded-xl text-xs font-bold border-sky-500/30 text-sky-600 dark:text-sky-400"
                 >
                   <MessageSquare className="size-3.5 mr-1" /> Share Experience
                 </Button>
               </div>
 
               {reviewStatus && (
-                <div className="p-3.5 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-400 text-xs font-mono font-bold">
+                <div className="p-3.5 bg-sky-500/10 border border-sky-500/30 rounded-2xl text-sky-700 text-xs font-mono font-bold">
                   ✓ {reviewStatus}
                 </div>
               )}
@@ -430,7 +430,7 @@ function GenericPlacePage() {
                     <Button type="button" onClick={() => setShowReviewForm(false)} variant="outline" size="sm" className="text-xs rounded-xl">
                       Cancel
                     </Button>
-                    <Button type="submit" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">
+                    <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-xl">
                       Submit for QA Moderation
                     </Button>
                   </div>
@@ -442,15 +442,15 @@ function GenericPlacePage() {
                 {communityReviews
                   .filter((c) => c.type === "review" && (c.placeSlug === place.slug || c.placeName === place.name))
                   .map((c) => (
-                    <div key={c.id} className="rounded-3xl border border-emerald-500/30 bg-card p-5 space-y-2">
+                    <div key={c.id} className="rounded-3xl border border-sky-500/30 bg-card p-5 space-y-2">
                       <div className="flex items-center justify-between">
                         <p className="flex items-center gap-2 font-display text-sm font-semibold">
                           {c.userName}
-                          <span className="flex items-center gap-1 text-xs text-amber-400 font-mono">
+                          <span className="flex items-center gap-1 text-xs text-amber-700 font-mono">
                             <Star className="size-3 fill-current" aria-hidden /> {c.rating ? `${c.rating}.0` : "5.0"}
                           </span>
                         </p>
-                        <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400">
+                        <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700">
                           {c.status === "APPROVED" ? "Verified Review" : "In Admin Moderation Queue"}
                         </span>
                       </div>
@@ -467,7 +467,7 @@ function GenericPlacePage() {
                   <div key={who} className="rounded-3xl border border-border bg-card p-5">
                     <p className="flex items-center gap-2 font-display text-sm font-semibold">
                       {who}
-                      <span className="flex items-center gap-1 text-xs text-amber-400 font-mono">
+                      <span className="flex items-center gap-1 text-xs text-amber-700 font-mono">
                         <Star className="size-3 fill-current" aria-hidden /> 5.0
                       </span>
                     </p>
@@ -487,7 +487,7 @@ function GenericPlacePage() {
                 <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                   {place.tips.map((t) => (
                     <li key={t} className="flex gap-2">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden />
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-sky-500" aria-hidden />
                       {t}
                     </li>
                   ))}

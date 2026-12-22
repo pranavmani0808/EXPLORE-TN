@@ -68,7 +68,7 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
           </p>
           {status === "upcoming" && trip.startDate && <p className="text-sky-700 font-semibold mt-0.5">Starts {trip.startDate}</p>}
           {status === "completed" && (
-            <p className="text-emerald-700 font-semibold mt-0.5">
+            <p className="text-sky-700 font-semibold mt-0.5">
               Completed {trip.completedAt?.slice(0, 10)} • {trip.travelMode ?? "—"}
             </p>
           )}
@@ -99,14 +99,14 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
           <button type="button" onClick={schedule} className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 font-bold text-sky-700 hover:bg-sky-100">
             <CalendarDays className="size-3.5" /> {status === "upcoming" ? "Reschedule" : "Schedule trip"}
           </button>
-          <button type="button" onClick={() => setCompleting(true)} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 font-bold text-emerald-700 hover:bg-emerald-100">
+          <button type="button" onClick={() => setCompleting(true)} className="inline-flex items-center gap-1.5 rounded-xl bg-sky-50 border border-sky-200 px-3 py-2 font-bold text-sky-700 hover:bg-sky-100">
             <CheckCircle2 className="size-3.5" /> Mark completed
           </button>
         </div>
       )}
 
       {completing && (
-        <div className="flex flex-wrap items-end gap-2 rounded-xl bg-emerald-50/60 border border-emerald-200 p-3">
+        <div className="flex flex-wrap items-end gap-2 rounded-xl bg-sky-50/60 border border-sky-200 p-3">
           <label className="space-y-1">
             <span className="block font-bold text-slate-600">Travelled by</span>
             <select value={mode} onChange={(e) => setMode(e.target.value as TravelMode)} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900">
@@ -119,7 +119,7 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
             <span className="block font-bold text-slate-600">Distance (km)</span>
             <input type="number" min={0} value={km} onChange={(e) => setKm(e.target.value)} className="w-28 rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900" />
           </label>
-          <button type="button" onClick={complete} className="rounded-xl bg-emerald-600 px-4 py-2 font-bold text-white hover:bg-emerald-700">
+          <button type="button" onClick={complete} className="rounded-xl bg-primary px-4 py-2 font-bold text-primary-foreground hover:bg-primary/90">
             Save as completed
           </button>
           <button type="button" onClick={() => setCompleting(false)} className="rounded-xl px-3 py-2 font-bold text-slate-500 hover:bg-white">
@@ -157,7 +157,7 @@ export function MyTripsPanel({ onClose }: { onClose?: () => void }) {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-full px-4 py-2 font-bold border transition ${tab === t.id ? "bg-sky-600 text-white border-sky-600" : "bg-white text-slate-600 border-slate-200 hover:bg-sky-50"}`}
+              className={`rounded-full px-4 py-2 font-bold border transition ${tab === t.id ? "bg-primary text-primary-foreground border-sky-600" : "bg-white text-slate-600 border-slate-200 hover:bg-sky-50"}`}
             >
               {t.label} ({count})
             </button>
@@ -170,7 +170,7 @@ export function MyTripsPanel({ onClose }: { onClose?: () => void }) {
           <RouteIcon className="size-7 text-sky-600 mx-auto" />
           <p className="text-slate-500">{TABS.find((t) => t.id === tab)?.empty}</p>
           {tab === "draft" && (
-            <a href="/planner" onClick={onClose} className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 font-bold text-white hover:bg-sky-700">
+            <a href="/planner" onClick={onClose} className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-bold text-primary-foreground hover:bg-primary/90">
               <Sparkles className="size-4" /> Plan a trip with AI
             </a>
           )}

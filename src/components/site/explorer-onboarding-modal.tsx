@@ -242,7 +242,7 @@ export function ExplorerOnboardingModal({
     }
 
     toast.success("Welcome to ExploreTN! Your explorer profile & preferences have been configured.", {
-      icon: <CheckCircle2 className="size-4 text-emerald-400" />,
+      icon: <CheckCircle2 className="size-4 text-sky-400" />,
     });
 
     if (onComplete) onComplete();
@@ -262,7 +262,7 @@ export function ExplorerOnboardingModal({
         <div className="p-5 sm:p-6 border-b border-sky-100 bg-gradient-to-r from-sky-50 via-white to-blue-50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-2xl bg-sky-500 text-white font-black shadow-lg shadow-sky-500/25">
+              <span className="grid size-10 place-items-center rounded-2xl bg-primary text-primary-foreground font-black shadow-lg shadow-sky-500/25">
                 <Compass className="size-6" />
               </span>
               <div>
@@ -595,7 +595,7 @@ export function ExplorerOnboardingModal({
             <button
               type="button"
               onClick={() => setStep((s) => s + 1)}
-              className="flex items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold text-white bg-sky-600 hover:bg-sky-500 rounded-xl transition shadow-md shadow-sky-500/20"
+              className="flex items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition shadow-md shadow-sky-500/20"
             >
               <span>Next Step</span>
               <ChevronRight className="size-4" />
@@ -604,7 +604,7 @@ export function ExplorerOnboardingModal({
             <button
               type="button"
               onClick={handleFinish}
-              className="flex items-center gap-2 px-6 py-2.5 text-xs font-black text-white bg-sky-500 hover:bg-sky-400 rounded-xl transition shadow-lg shadow-sky-500/30"
+              className="flex items-center gap-2 px-6 py-2.5 text-xs font-black text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition shadow-lg shadow-sky-500/30"
             >
               <Check className="size-4" />
               <span>Save & Complete Setup</span>

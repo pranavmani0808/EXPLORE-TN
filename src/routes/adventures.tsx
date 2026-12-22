@@ -96,7 +96,7 @@ function AdventuresPage() {
               className="mt-4 text-4xl font-extrabold tracking-tight sm:text-6xl text-slate-900 font-display"
             >
               Adventure Activities <br />
-              <span className="bg-gradient-to-r from-sky-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent font-black">
+              <span className="bg-gradient-to-r from-sky-600 via-sky-500 to-sky-600 bg-clip-text text-transparent font-black">
                 in Tamil Nadu & India
               </span>
             </motion.h1>
@@ -162,7 +162,7 @@ function AdventuresPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-sky-600 text-white font-bold shadow-md shadow-sky-600/20"
+                    ? "bg-primary text-primary-foreground font-bold shadow-md shadow-sky-600/20"
                     : "bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 shadow-sm"
                 }`}
               >
@@ -186,7 +186,7 @@ function AdventuresPage() {
                 setSelectedCategory("All");
                 setSelectedDifficulty("All");
               }}
-              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+              className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline"
             >
               Reset Filters
             </button>

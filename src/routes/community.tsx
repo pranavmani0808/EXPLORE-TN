@@ -79,7 +79,7 @@ function CommunityPage() {
         <div className="flex items-center justify-between gap-4 mb-8 bg-white border border-sky-100 rounded-3xl p-5 shadow-sm text-slate-800">
           <div>
             <h2 className="text-base font-bold text-slate-900 font-sans">Explorer Community Hub</h2>
-            <p className="text-xs text-slate-500 font-mono">Real-time user journals & verified trail photo logs</p>
+            <p className="text-xs text-slate-600 font-mono">Real-time user journals & verified trail photo logs</p>
           </div>
           <Button
             onClick={() => {
@@ -88,7 +88,7 @@ function CommunityPage() {
               }, "Sign in to share your story or photo dump with the community.");
             }}
             size="sm"
-            className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer"
           >
             <Plus className="size-4 mr-1" /> Share Story / Photo Dump
           </Button>
@@ -104,14 +104,14 @@ function CommunityPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-black text-slate-900 font-sans">Be the First Explorer to Share a Story!</h3>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto mt-1 font-mono">
+                  <p className="text-xs text-slate-600 max-w-md mx-auto mt-1 font-mono">
                     No posts yet. Share your secret waterfall finds, hairpins, and travel logs with the Tamil Nadu community.
                   </p>
                 </div>
                 <Button
                   onClick={() => setShowShareModal(true)}
                   size="sm"
-                  className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer mt-2"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer mt-2"
                 >
                   <Plus className="size-4 mr-1" /> Create First Community Post
                 </Button>
@@ -125,24 +125,24 @@ function CommunityPage() {
                   className="overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm text-slate-800 font-sans"
                 >
                   <div className="flex items-center gap-3 p-4 border-b border-slate-100">
-                    <span className="grid size-10 place-items-center rounded-2xl bg-sky-500 text-white font-black text-sm">
+                    <span className="grid size-10 place-items-center rounded-2xl bg-primary text-primary-foreground font-black text-sm">
                       {p.authorName.slice(0, 2).toUpperCase()}
                     </span>
                     <div>
                       <p className="font-bold text-sm text-slate-900">{p.authorName}</p>
-                      <p className="text-xs text-slate-500 font-mono">{p.authorLocation} • {p.timeAgo}</p>
+                      <p className="text-xs text-slate-600 font-mono">{p.authorLocation} • {p.timeAgo}</p>
                     </div>
                   </div>
                   <img src={p.image} alt={p.placeName} loading="lazy" className="h-80 w-full object-cover" />
                   <div className="space-y-3 p-5">
                     <h3 className="font-extrabold text-base text-slate-900">{p.placeName}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed font-sans">{p.story}</p>
-                    <div className="flex items-center gap-5 pt-2 text-xs text-slate-500 font-mono border-t border-slate-100">
+                    <div className="flex items-center gap-5 pt-2 text-xs text-slate-600 font-mono border-t border-slate-100">
                       <button className="flex items-center gap-1.5 hover:text-sky-600 transition">
                         <Heart className="size-4 text-sky-500" /> {p.likes} Likes
                       </button>
                       <button className="flex items-center gap-1.5 hover:text-slate-900 transition">
-                        <MessageCircle className="size-4 text-slate-400" /> {p.commentsCount} Comments
+                        <MessageCircle className="size-4 text-slate-600" /> {p.commentsCount} Comments
                       </button>
                     </div>
                   </div>
@@ -159,7 +159,7 @@ function CommunityPage() {
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 {places.slice(0, 4).map((p) => (
-                  <div key={p.slug} className="group relative rounded-xl overflow-hidden h-24 border border-white/10">
+                  <div key={p.slug} className="group relative rounded-xl overflow-hidden h-24 border border-sky-100">
                     <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2 flex items-end">
                       <span className="text-xs font-bold text-white truncate font-sans">{p.name}</span>
@@ -174,49 +174,49 @@ function CommunityPage() {
 
       {/* Share Story Modal */}
       {showShareModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 font-sans">
-          <div className="relative w-full max-w-lg bg-[#121821] border border-white/15 rounded-3xl p-6 shadow-2xl text-white">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
-              <h3 className="text-base font-extrabold text-white flex items-center gap-2">
-                <MessageSquare className="size-5 text-emerald-400" /> Share Story / Photo Log
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-md animate-in fade-in duration-200 font-sans">
+          <div className="relative w-full max-w-lg bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-sky-100">
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <MessageSquare className="size-5 text-sky-700" /> Share Story / Photo Log
               </h3>
-              <button onClick={() => setShowShareModal(false)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setShowShareModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
 
             <form onSubmit={handleCreatePost} className="space-y-4 text-xs font-sans">
               <div>
-                <label className="block text-slate-300 font-bold mb-1">Your Name</label>
+                <label className="block text-slate-700 font-bold mb-1">Your Name</label>
                 <input
                   type="text"
                   required
                   value={newPost.authorName}
                   onChange={(e) => setNewPost({ ...newPost, authorName: e.target.value })}
                   placeholder="e.g. Karthik Rider"
-                  className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-400 font-medium"
+                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-bold mb-1">Place / Trail Name</label>
+                <label className="block text-slate-700 font-bold mb-1">Place / Trail Name</label>
                 <input
                   type="text"
                   required
                   value={newPost.placeName}
                   onChange={(e) => setNewPost({ ...newPost, placeName: e.target.value })}
                   placeholder="e.g. Kolli Hills Hairpin Pass #42"
-                  className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-400 font-medium"
+                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-300 font-bold mb-1">Your Trail Journal / Review</label>
+                <label className="block text-slate-700 font-bold mb-1">Your Trail Journal / Review</label>
                 <textarea
                   rows={4}
                   required
                   value={newPost.story}
                   onChange={(e) => setNewPost({ ...newPost, story: e.target.value })}
                   placeholder="Describe road conditions, fog level, waterfalls flow, and tips..."
-                  className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-emerald-400 font-medium"
+                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
                 />
               </div>
 
@@ -224,14 +224,14 @@ function CommunityPage() {
                 <button
                   type="button"
                   onClick={() => setShowShareModal(false)}
-                  className="px-4 py-2 bg-white/10 text-white font-bold rounded-xl"
+                  className="px-4 py-2 bg-sky-50 text-slate-900 font-bold rounded-xl"
                 >
                   Cancel
                 </button>
                 <Button
                   type="submit"
                   size="sm"
-                  className="bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold rounded-xl"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl"
                 >
                   Publish Story →
                 </Button>

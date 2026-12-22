@@ -188,7 +188,7 @@ function SupportPage() {
                 />
               </div>
 
-              <Button type="submit" className="bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs py-3 px-6 rounded-xl">
+              <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs py-3 px-6 rounded-xl">
                 Send Support Ticket →
               </Button>
             </form>

@@ -14,7 +14,7 @@ const categoryIcons: Record<string, string> = {
 };
 
 const difficultyColors: Record<string, string> = {
-  Easy: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+  Easy: "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20",
   Moderate: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
   Advanced: "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/20",
   Extreme: "bg-rose-500/10 text-rose-700 dark:text-rose-400 border-rose-500/20",
@@ -44,7 +44,7 @@ export function AdventureCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4 }}
-      className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821]/80 backdrop-blur-[16px] shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-emerald-500/40"
+      className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821]/80 backdrop-blur-[16px] shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-sky-500/40"
     >
       {/* Cover Image Container (Clickable for Modal) */}
       <div
@@ -81,12 +81,12 @@ export function AdventureCard({
         {/* Destination overlay on bottom of image */}
         <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
           <div className="flex items-center gap-1.5 text-xs font-medium text-slate-200">
-            <MapPin className="size-3.5 text-emerald-400 shrink-0" />
+            <MapPin className="size-3.5 text-sky-400 shrink-0" />
             <span className="font-semibold text-white truncate">
               {activity.destination}, {activity.state}
             </span>
           </div>
-          <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-500/30">
+          <span className="text-xs font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded-full border border-sky-500/30">
             {activity.bestSeason}
           </span>
         </div>
@@ -96,7 +96,7 @@ export function AdventureCard({
       <div className="flex flex-1 flex-col p-5">
         <h3
           onClick={() => onSelect && onSelect(activity)}
-          className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors cursor-pointer"
+          className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors cursor-pointer"
         >
           {activity.name}
         </h3>
@@ -148,7 +148,7 @@ export function AdventureCard({
             >
               <Button
                 variant="default"
-                className="w-full rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-5 text-xs shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5"
+                className="w-full rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-5 text-xs shadow-md shadow-sky-600/20 flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="size-3.5" />
                 <span>Plan Trip</span>

@@ -105,7 +105,7 @@ export function PeakTravelGuide() {
 
           <Link
             to="/places"
-            className="flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors shrink-0"
+            className="flex items-center gap-1 text-xs font-bold text-sky-400 hover:text-sky-300 transition-colors shrink-0"
           >
             <span>Explore All Seasonal Destinations</span>
             <ArrowRight className="size-3.5" />

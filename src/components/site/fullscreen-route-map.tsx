@@ -824,11 +824,11 @@ export function FullscreenRouteMap({
           className: `custom-route-pin-${place.id}`,
           html: `
             <div style="position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-              ${isSelected ? '<span style="position: absolute; width: 42px; height: 42px; border-radius: 50%; background: rgba(16,185,129,0.35); animation: ping 1.5s infinite;"></span>' : ''}
+              ${isSelected ? '<span style="position: absolute; width: 42px; height: 42px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ''}
               <div style="
                 background: ${pinBg};
                 color: #ffffff;
-                border: 2px solid ${isSelected ? '#6ee7b7' : '#38bdf8'};
+                border: 2px solid ${isSelected ? '#7DD3FC' : '#38bdf8'};
                 font-weight: 800;
                 font-size: 11px;
                 padding: 4px 10px;
@@ -839,7 +839,7 @@ export function FullscreenRouteMap({
                 align-items: center;
                 gap: 4px;
               ">
-                <span style="width: 7px; height: 7px; border-radius: 50%; background: ${isSelected ? '#000000' : '#10b981'};"></span>
+                <span style="width: 7px; height: 7px; border-radius: 50%; background: ${isSelected ? '#000000' : '#0EA5E9'};"></span>
                 ${escapeHtml(numberLabel)} · ${escapeHtml(place.canonicalName || place.name)}
               </div>
             </div>
@@ -851,10 +851,10 @@ export function FullscreenRouteMap({
         const marker = L.marker([place.latitude, place.longitude], { icon: customIcon }).addTo(map);
 
         marker.bindPopup(`
-          <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
-            <strong style="font-size: 14px; display: block; color: #34d399;">${escapeHtml(place.canonicalName || place.name)}</strong>
-            <span style="font-size: 11px; color: #a1a1aa;">${escapeHtml(place.district)} District</span>
-            <p style="font-size: 12px; margin: 4px 0; color: #e4e4e7;">${escapeHtml(place.tagline || place.description)}</p>
+          <div style="font-family: system-ui, sans-serif; width: 220px; color: #0b1b33;">
+            <strong style="font-size: 14px; display: block; color: #0369A1;">${escapeHtml(place.canonicalName || place.name)}</strong>
+            <span style="font-size: 11px; color: #475569;">${escapeHtml(place.district)} District</span>
+            <p style="font-size: 12px; margin: 4px 0; color: #475569;">${escapeHtml(place.tagline || place.description)}</p>
           </div>
         `, { className: "custom-mapcn-popup-window" });
 
@@ -928,7 +928,7 @@ export function FullscreenRouteMap({
           lineJoin: "round",
         }).addTo(polylineGroup);
         L.polyline(destRoadPts, {
-          color: "#10b981", // Emerald road route to destination
+          color: "#0EA5E9", // Emerald road route to destination
           weight: 4,
           opacity: 0.95,
           lineJoin: "round",
@@ -968,17 +968,17 @@ export function FullscreenRouteMap({
           });
           const airportMarker = L.marker(to, { icon: airportIcon }).addTo(map);
           airportMarker.bindPopup(`
-            <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
+            <div style="font-family: system-ui, sans-serif; width: 220px; color: #0b1b33;">
               <strong style="font-size: 13px; display: block; color: #38bdf8;">${escapeHtml(destAirport.name)} (${escapeHtml(destAirport.code)})</strong>
-              <p style="font-size: 11px; margin: 4px 0; color: #94a3b8;">Flight Arrival Hub</p>
-              <p style="font-size: 11px; color: #34d399; font-weight: bold;">🚗 Continues via Highway to ${escapeHtml(selectedDestination.canonicalName || selectedDestination.name)}</p>
+              <p style="font-size: 11px; margin: 4px 0; color: #475569;">Flight Arrival Hub</p>
+              <p style="font-size: 11px; color: #0369A1; font-weight: bold;">🚗 Continues via Highway to ${escapeHtml(selectedDestination.canonicalName || selectedDestination.name)}</p>
             </div>
           `, { className: "custom-mapcn-popup-window" });
           markersRef.current.push(airportMarker);
         }
       } else {
         // Road / Train / Bus Polylines
-        const routeColor = travelMode === "train" ? "#f59e0b" : travelMode === "bus" ? "#06b6d4" : "#10b981";
+        const routeColor = travelMode === "train" ? "#f59e0b" : travelMode === "bus" ? "#06b6d4" : "#0EA5E9";
         const dashPattern = travelMode === "train" ? "10, 8" : undefined;
 
         // Draw segmented OSRM road routes if available, or fallback to straight connector
@@ -1048,9 +1048,9 @@ export function FullscreenRouteMap({
 
               const stMarker = L.marker(coord, { icon: stationIcon }).addTo(map);
               stMarker.bindPopup(`
-                <div style="font-family: system-ui, sans-serif; width: 220px; color: #fff;">
-                  <strong style="font-size: 13px; display: block; color: #f59e0b;">${escapeHtml(stationName)}</strong>
-                  <p style="font-size: 11px; margin: 4px 0; color: #94a3b8;">${escapeHtml(divisionName)} · Southern Railway</p>
+                <div style="font-family: system-ui, sans-serif; width: 220px; color: #0b1b33;">
+                  <strong style="font-size: 13px; display: block; color: #0369A1;">${escapeHtml(stationName)}</strong>
+                  <p style="font-size: 11px; margin: 4px 0; color: #475569;">${escapeHtml(divisionName)} · Southern Railway</p>
                   <p style="font-size: 11px; color: #38bdf8;">Mainline Rail Track Node</p>
                 </div>
               `, { className: "custom-mapcn-popup-window" });
@@ -1099,7 +1099,7 @@ export function FullscreenRouteMap({
             poi.primaryCategory === "waterfalls" ? "#38bdf8" :
             poi.primaryCategory === "beaches" ? "#06b6d4" :
             poi.primaryCategory === "heritage" ? "#a78bfa" :
-            poi.primaryCategory === "hills" ? "#4ade80" :
+            poi.primaryCategory === "hills" ? "#38BDF8" :
             poi.primaryCategory === "food" ? "#fb923c" :
             "#f59e0b";
 
@@ -1108,14 +1108,14 @@ export function FullscreenRouteMap({
             className: `custom-corridor-point-${poi.id}`,
             html: `
               <div style="position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-                <span style="position: absolute; width: 22px; height: 22px; border-radius: 50%; background: ${isAlreadyWaypoint ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.25)'}; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
+                <span style="position: absolute; width: 22px; height: 22px; border-radius: 50%; background: ${isAlreadyWaypoint ? 'rgba(14,165,233,0.35)' : 'rgba(245,158,11,0.25)'}; animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></span>
                 <div style="
                   width: 14px;
                   height: 14px;
                   border-radius: 50%;
-                  background: ${isAlreadyWaypoint ? '#10b981' : categoryColor};
+                  background: ${isAlreadyWaypoint ? '#0EA5E9' : categoryColor};
                   border: 2px solid #ffffff;
-                  box-shadow: 0 0 0 2px ${isAlreadyWaypoint ? 'rgba(16,185,129,0.7)' : 'rgba(245,158,11,0.6)'}, 0 2px 8px rgba(0,0,0,0.6);
+                  box-shadow: 0 0 0 2px ${isAlreadyWaypoint ? 'rgba(14,165,233,0.7)' : 'rgba(245,158,11,0.6)'}, 0 2px 8px rgba(0,0,0,0.6);
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -1135,19 +1135,19 @@ export function FullscreenRouteMap({
           }).addTo(map);
 
           poiMarker.bindPopup(`
-            <div style="font-family: system-ui, sans-serif; width: 230px; color: #fff; padding: 2px;">
+            <div style="font-family: system-ui, sans-serif; width: 230px; color: #0b1b33; padding: 2px;">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px;">
-                <strong style="font-size: 13px; color: #fde047;">${escapeHtml(poi.canonicalName || poi.name)}</strong>
-                <span style="font-size: 9px; font-weight: 800; background: rgba(234,179,8,0.2); color: #fde047; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(234,179,8,0.4);">
+                <strong style="font-size: 13px; color: #b45309;">${escapeHtml(poi.canonicalName || poi.name)}</strong>
+                <span style="font-size: 9px; font-weight: 800; background: rgba(234,179,8,0.2); color: #b45309; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(234,179,8,0.4);">
                   +${escapeHtml(poi.detourKm)} km Detour
                 </span>
               </div>
-              <span style="font-size: 10px; color: #94a3b8; display: block;">${escapeHtml(poi.district)} District · Near ${escapeHtml(poi.highwayNear)}</span>
+              <span style="font-size: 10px; color: #475569; display: block;">${escapeHtml(poi.district)} District · Near ${escapeHtml(poi.highwayNear)}</span>
               <p style="font-size: 11px; margin: 4px 0 8px 0; color: #e2e8f0; line-height: 1.35;">${escapeHtml(poi.tagline || poi.description)}</p>
               
               <button
                 onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: ${escapeHtml(JSON.stringify(poi.id))} }))"
-                style="width: 100%; padding: 6px 10px; border-radius: 8px; background: ${isAlreadyWaypoint ? 'rgba(16,185,129,0.3)' : 'rgba(16,185,129,0.9)'}; border: 1px solid #34d399; color: ${isAlreadyWaypoint ? '#34d399' : '#000'}; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
+                style="width: 100%; padding: 6px 10px; border-radius: 8px; background: ${isAlreadyWaypoint ? 'rgba(14,165,233,0.3)' : '#0670B8'}; border: 1px solid #38BDF8; color: ${isAlreadyWaypoint ? '#0369A1' : '#ffffff'}; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
               >
                 ${isAlreadyWaypoint ? '✓ Added to Route Stops' : '+ Add to Trip Itinerary'}
               </button>
@@ -1184,22 +1184,22 @@ export function FullscreenRouteMap({
         place.primaryCategory === "waterfalls" ? "#38bdf8" :
         place.primaryCategory === "beaches" ? "#06b6d4" :
         place.primaryCategory === "heritage" ? "#a78bfa" :
-        place.primaryCategory === "hills" ? "#4ade80" :
+        place.primaryCategory === "hills" ? "#38BDF8" :
         place.primaryCategory === "food" ? "#fb923c" :
-        "#10b981";
+        "#0EA5E9";
 
       // Minimal dot pin — no text label, just a clean circle
       const dotIcon = L.divIcon({
         className: `custom-dot-pin-${place.id}`,
         html: `
           <div style="position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-            ${isSelectedPOI ? '<span style="position: absolute; width: 28px; height: 28px; border-radius: 50%; background: rgba(16,185,129,0.35); animation: ping 1.5s infinite;"></span>' : ''}
+            ${isSelectedPOI ? '<span style="position: absolute; width: 28px; height: 28px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ''}
             <div style="
               width: ${isSelectedPOI ? '14px' : '10px'};
               height: ${isSelectedPOI ? '14px' : '10px'};
               border-radius: 50%;
-              background: ${isSelectedPOI ? '#10b981' : categoryColor};
-              border: 2px solid ${isSelectedPOI ? '#6ee7b7' : 'rgba(255,255,255,0.55)'};
+              background: ${isSelectedPOI ? '#0EA5E9' : categoryColor};
+              border: 2px solid ${isSelectedPOI ? '#7DD3FC' : 'rgba(255,255,255,0.55)'};
               box-shadow: 0 2px 8px rgba(0,0,0,0.55);
               transition: transform 0.15s ease;
             "></div>
@@ -1224,7 +1224,7 @@ export function FullscreenRouteMap({
         place.primaryCategory === "food" ? "🍲" : "📍";
 
       marker.bindTooltip(
-        `<div style="font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff;background:#121821cc;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.5);">${categoryEmoji} ${escapeHtml(place.canonicalName || place.name)}</div>`,
+        `<div style="font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color: #0b1b33;background:#ffffff;padding:4px 10px;border-radius:999px;border:1px solid #BAE6FD;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.5);">${categoryEmoji} ${escapeHtml(place.canonicalName || place.name)}</div>`,
         {
           permanent: false,
           direction: "top",
@@ -1237,21 +1237,21 @@ export function FullscreenRouteMap({
       const isSaved = savedPlaceIds.has(place.id);
 
       marker.bindPopup(`
-        <div style="font-family: system-ui, -apple-system, sans-serif; width: 250px; color: #ffffff; padding: 4px;">
-          <strong style="font-size: 15px; color: #34d399; display: block; margin-bottom: 2px;">${escapeHtml(place.canonicalName || place.name)}</strong>
-          <span style="font-size: 11px; color: #a1a1aa;">${escapeHtml(place.primaryCategory?.toUpperCase())} · ${escapeHtml(place.district)} District</span>
-          <p style="font-size: 12px; margin: 6px 0; color: #d4d4d8; line-height: 1.4;">${escapeHtml(place.tagline || place.description)}</p>
+        <div style="font-family: system-ui, -apple-system, sans-serif; width: 250px; color: #0b1b33; padding: 4px;">
+          <strong style="font-size: 15px; color: #0369A1; display: block; margin-bottom: 2px;">${escapeHtml(place.canonicalName || place.name)}</strong>
+          <span style="font-size: 11px; color: #475569;">${escapeHtml(place.primaryCategory?.toUpperCase())} · ${escapeHtml(place.district)} District</span>
+          <p style="font-size: 12px; margin: 6px 0; color: #475569; line-height: 1.4;">${escapeHtml(place.tagline || place.description)}</p>
           
           <div style="display: flex; gap: 6px; margin-top: 10px;">
             <button
               onclick="window.dispatchEvent(new CustomEvent('directions-place-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
-              style="flex: 1; padding: 6px; border-radius: 8px; background: rgba(59,130,246,0.25); border: 1px solid rgba(59,130,246,0.5); color: #60a5fa; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
+              style="flex: 1; padding: 6px; border-radius: 8px; background: rgba(59,130,246,0.25); border: 1px solid rgba(59,130,246,0.5); color: #0369A1; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
             >
               🧭 Directions
             </button>
             <button
               onclick="window.dispatchEvent(new CustomEvent('save-place-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
-              style="flex: 1; padding: 6px; border-radius: 8px; background: ${isSaved ? 'rgba(16,185,129,0.3)' : 'rgba(255,255,255,0.1)'}; border: 1px solid ${isSaved ? 'rgba(16,185,129,0.6)' : 'rgba(255,255,255,0.2)'}; color: ${isSaved ? '#34d399' : '#e4e4e7'}; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
+              style="flex: 1; padding: 6px; border-radius: 8px; background: ${isSaved ? 'rgba(14,165,233,0.3)' : '#F0F9FF'}; border: 1px solid ${isSaved ? 'rgba(14,165,233,0.6)' : '#BAE6FD'}; color: ${isSaved ? '#0369A1' : '#0b1b33'}; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;"
             >
               ${isSaved ? '★ Saved' : '🔖 Save'}
             </button>
@@ -1261,20 +1261,20 @@ export function FullscreenRouteMap({
             ${selectedOrigin && selectedDestination ? `
               <button
                 onclick="window.dispatchEvent(new CustomEvent('add-corridor-stop-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
-                style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.5); color: #fde047; font-size: 10px; font-weight: 700; cursor: pointer;"
+                style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(245,158,11,0.2); border: 1px solid rgba(245,158,11,0.5); color: #b45309; font-size: 10px; font-weight: 700; cursor: pointer;"
               >
                 + Stop
               </button>
             ` : ''}
             <button
               onclick="window.dispatchEvent(new CustomEvent('set-origin-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
-              style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #a7f3d0; font-size: 10px; font-weight: 600; cursor: pointer;"
+              style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(14,165,233,0.15); border: 1px solid rgba(14,165,233,0.3); color: #0369A1; font-size: 10px; font-weight: 600; cursor: pointer;"
             >
               + Origin
             </button>
             <button
               onclick="window.dispatchEvent(new CustomEvent('set-dest-event', { detail: ${escapeHtml(JSON.stringify(place.id))} }))"
-              style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); color: #bae6fd; font-size: 10px; font-weight: 600; cursor: pointer;"
+              style="flex: 1; padding: 5px; border-radius: 6px; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); color: #0369A1; font-size: 10px; font-weight: 600; cursor: pointer;"
             >
               + Dest
             </button>
@@ -1387,9 +1387,9 @@ export function FullscreenRouteMap({
           place.primaryCategory === "waterfalls" ? "#38bdf8" :
           place.primaryCategory === "beaches" ? "#06b6d4" :
           place.primaryCategory === "heritage" ? "#a78bfa" :
-          place.primaryCategory === "hills" ? "#4ade80" :
+          place.primaryCategory === "hills" ? "#38BDF8" :
           place.primaryCategory === "food" ? "#fb923c" :
-          "#10b981";
+          "#0EA5E9";
 
         // Enlarge the dot and give it a glowing ring
         const highlightIcon = L.divIcon({
@@ -1481,7 +1481,7 @@ export function FullscreenRouteMap({
   const categorizedResults = searchEntities(globalQuery);
 
   return (
-    <div className="fixed inset-0 z-50 w-full h-full h-[100vh] h-[100dvh] min-h-[100vh] overflow-hidden bg-[#0B0F14] font-sans text-white relative">
+    <div className="fixed inset-0 z-50 w-full h-full h-[100vh] h-[100dvh] min-h-[100vh] overflow-hidden bg-sky-50 font-sans text-slate-900 relative">
       {/* 100% Fullscreen Map Container */}
       <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-0" />
 
@@ -1781,7 +1781,7 @@ export function FullscreenRouteMap({
                   toast.info(`Switched transit corridor view to ${mode.label} 🧭`);
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
-                  isActive ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-sky-50"
+                  isActive ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-sky-50"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -1800,41 +1800,41 @@ export function FullscreenRouteMap({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="absolute top-20 left-4 z-50 w-80 sm:w-96 bg-[#121821]/95 backdrop-blur-2xl border border-emerald-500/50 rounded-3xl p-5 shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-white space-y-4 pointer-events-auto"
+            className="absolute top-20 left-4 z-50 w-80 sm:w-96 bg-white backdrop-blur-2xl border border-sky-500/50 rounded-3xl p-5 shadow-[0_20px_60px_rgba(0,0,0,0.85)] text-slate-900 space-y-4 pointer-events-auto"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-widest min-w-0">
+            <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+              <div className="flex items-center gap-2 text-sky-700 font-bold text-xs uppercase tracking-widest min-w-0">
                 <Navigation className="w-4 h-4 animate-pulse shrink-0" />
                 <span className="truncate">Directions: {selectedDestination.canonicalName || selectedDestination.name}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setIsDirectionsFocusMode(false)}
-                className="size-7 grid place-items-center rounded-full bg-white/10 text-slate-300 hover:text-white hover:bg-white/20 transition cursor-pointer shrink-0"
+                className="size-7 grid place-items-center rounded-full bg-sky-50 text-slate-700 hover:text-slate-900 hover:bg-sky-50 transition cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs font-semibold text-slate-200">Where are you starting your trip from?</p>
+            <p className="text-xs font-semibold text-slate-800">Where are you starting your trip from?</p>
 
             {/* Live Search Input for Starting Origin */}
             <div className="relative space-y-1.5">
-              <div className="flex items-center gap-2 bg-white/5 border border-white/20 focus-within:border-emerald-400 px-3 py-2 rounded-xl transition">
-                <Search className="w-4 h-4 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2 bg-sky-50 border border-sky-100 focus-within:border-sky-400 px-3 py-2 rounded-xl transition">
+                <Search className="w-4 h-4 text-sky-700 shrink-0" />
                 <input
                   type="text"
                   placeholder="Type starting city, district or POI..."
                   value={focusOriginQuery}
                   onChange={(e) => setFocusOriginQuery(e.target.value)}
-                  className="w-full bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none font-medium"
+                  className="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 focus:outline-none font-medium"
                   autoFocus
                 />
                 {focusOriginQuery && (
                   <button
                     type="button"
                     onClick={() => setFocusOriginQuery("")}
-                    className="text-slate-400 hover:text-white"
+                    className="text-slate-600 hover:text-slate-900"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -1843,9 +1843,9 @@ export function FullscreenRouteMap({
 
               {/* Live Search Suggestions Dropdown */}
               {focusOriginQuery.trim() && (
-                <div className="bg-[#121821] border border-white/20 rounded-2xl max-h-48 overflow-y-auto p-1.5 shadow-2xl space-y-1 custom-scrollbar no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="bg-white border border-sky-100 rounded-2xl max-h-48 overflow-y-auto p-1.5 shadow-2xl space-y-1 custom-scrollbar no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                   {searchEntities(focusOriginQuery).length === 0 ? (
-                    <div className="p-2.5 text-xs text-slate-400 text-center">No origin matching '{focusOriginQuery}'</div>
+                    <div className="p-2.5 text-xs text-slate-600 text-center">No origin matching '{focusOriginQuery}'</div>
                   ) : (
                     searchEntities(focusOriginQuery).map((item) => {
                       const targetPlace: ExplorerPlace | null = item.place || (item.area ? {
@@ -1874,16 +1874,16 @@ export function FullscreenRouteMap({
                             setIsDirectionsFocusMode(false);
                             toast.success(`Set ${targetPlace.canonicalName || targetPlace.name} as Starting Origin 🚗`);
                           }}
-                          className="p-2 rounded-xl hover:bg-emerald-500/20 text-xs text-white flex items-center justify-between gap-2 transition cursor-pointer border border-transparent hover:border-emerald-500/40"
+                          className="p-2 rounded-xl hover:bg-sky-500/20 text-xs text-slate-900 flex items-center justify-between gap-2 transition cursor-pointer border border-transparent hover:border-sky-500/40"
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="text-sm">{item.icon}</span>
                             <div className="truncate">
-                              <span className="font-bold text-white block truncate">{item.name}</span>
-                              <span className="text-xs text-slate-400 block">{item.sublabel}</span>
+                              <span className="font-bold text-slate-900 block truncate">{item.name}</span>
+                              <span className="text-xs text-slate-600 block">{item.sublabel}</span>
                             </div>
                           </div>
-                          <span className="text-xs text-emerald-400 font-bold shrink-0">+ Set Origin</span>
+                          <span className="text-xs text-sky-700 font-bold shrink-0">+ Set Origin</span>
                         </div>
                       );
                     })
@@ -1899,18 +1899,18 @@ export function FullscreenRouteMap({
                 handleUseCurrentLocation();
                 setIsDirectionsFocusMode(false);
               }}
-              className="w-full flex items-center justify-between p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-emerald-300 font-bold text-xs transition cursor-pointer active:scale-95"
+              className="w-full flex items-center justify-between p-3 rounded-2xl bg-sky-500/15 border border-sky-500/40 hover:bg-sky-500/25 text-sky-700 font-bold text-xs transition cursor-pointer active:scale-95"
             >
               <div className="flex items-center gap-2.5">
-                <LocateFixed className="w-4 h-4 text-emerald-400 shrink-0" />
+                <LocateFixed className="w-4 h-4 text-sky-700 shrink-0" />
                 <span>Use My Live GPS Location</span>
               </div>
-              <span className="text-xs bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-mono">GPS</span>
+              <span className="text-xs bg-sky-500/30 text-sky-700 px-2 py-0.5 rounded-full font-mono">GPS</span>
             </button>
 
             {/* Popular Origin Presets */}
             <div className="space-y-2 pt-1">
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider block">Or select quick starting city:</span>
+              <span className="text-xs font-mono text-slate-600 uppercase tracking-wider block">Or select quick starting city:</span>
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { name: "Chennai", lat: 13.0827, lng: 80.2707 },
@@ -1941,7 +1941,7 @@ export function FullscreenRouteMap({
                       setIsDirectionsFocusMode(false);
                       toast.success(`Calculated route from ${city.name} to ${selectedDestination.canonicalName || selectedDestination.name} 🚗`);
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:border-emerald-500/40 border border-white/10 text-xs font-semibold text-slate-200 transition cursor-pointer active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-500/20 hover:border-sky-500/40 border border-sky-100 text-xs font-semibold text-slate-800 transition cursor-pointer active:scale-95"
                   >
                     + {city.name}
                   </button>
@@ -2086,7 +2086,7 @@ export function FullscreenRouteMap({
                     }}
                     className={`px-3 py-1.5 min-h-[32px] rounded-full text-xs font-bold shrink-0 transition focus-visible:ring-2 focus-visible:ring-sky-400 ${
                       isSelected
-                        ? "bg-sky-600 text-white shadow-sm font-extrabold"
+                        ? "bg-primary text-primary-foreground shadow-sm font-extrabold"
                         : "bg-slate-50 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                     }`}
                   >
@@ -2113,7 +2113,7 @@ export function FullscreenRouteMap({
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-bold shrink-0 transition w-full justify-between focus-visible:ring-2 focus-visible:ring-sky-400 ${
                   selectedDistrict
-                    ? "bg-sky-500 text-white shadow-sm font-extrabold"
+                    ? "bg-primary text-primary-foreground shadow-sm font-extrabold"
                     : "bg-slate-50 border border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                 }`}
               >
@@ -2173,7 +2173,7 @@ export function FullscreenRouteMap({
                         }}
                         className={`px-2.5 py-2 min-h-[36px] rounded-xl text-xs font-semibold text-left transition cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400 ${
                           selectedDistrict === d.name
-                            ? "bg-sky-500 text-white font-bold"
+                            ? "bg-primary text-primary-foreground font-bold"
                             : "bg-slate-50 hover:bg-sky-50 hover:text-sky-700 text-slate-700 border border-slate-200 hover:border-sky-300"
                         }`}
                       >
@@ -2286,7 +2286,7 @@ export function FullscreenRouteMap({
                       ["driving", "motorcycle", "cycling", "walking"].includes(travelMode) ? travelMode : "driving",
                     )
                   }
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-sky-600/25 transition active:scale-[0.98] cursor-pointer"
                 >
                   <Navigation className="w-4 h-4" />
                   Start trip
@@ -2311,7 +2311,7 @@ export function FullscreenRouteMap({
                         opt.badge === "FASTEST"
                           ? "bg-sky-100 text-sky-800 border-sky-200"
                           : opt.badge === "CHEAPEST"
-                          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                          ? "bg-sky-100 text-sky-800 border-sky-200"
                           : opt.badge === "SCENIC"
                           ? "bg-purple-100 text-purple-800 border-purple-200"
                           : "bg-amber-100 text-amber-800 border-amber-200";
@@ -2449,7 +2449,7 @@ export function FullscreenRouteMap({
                               className={`flex-1 py-1 rounded text-xs font-bold transition text-center ${
                                 isAdded
                                   ? "bg-sky-100 text-sky-800 border border-sky-300"
-                                  : "bg-sky-500 hover:bg-sky-600 text-white font-bold"
+                                  : "bg-primary hover:bg-primary/90 text-primary-foreground font-bold"
                               }`}
                             >
                               {isAdded ? "✓ Added" : "+ Add Stop"}
@@ -2534,7 +2534,7 @@ export function FullscreenRouteMap({
                       >
                         <div className="flex items-center gap-1.5 truncate">
                           <span className={`w-4 h-4 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${
-                            isStart ? "bg-sky-500 text-white" : isEnd ? "bg-slate-900 text-white" : "bg-amber-500 text-white"
+                            isStart ? "bg-primary text-primary-foreground" : isEnd ? "bg-slate-900 text-white" : "bg-amber-500 text-white"
                           }`}>
                             {isStart ? "S" : isEnd ? "E" : idx}
                           </span>
@@ -2709,7 +2709,7 @@ export function FullscreenRouteMap({
                               toast.success(`Set ${place.canonicalName || place.name} as Route Destination ✓`);
                               setStatusMessage(`Set ${place.canonicalName || place.name} as Route Destination`);
                             }}
-                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-sky-600 hover:bg-sky-700 text-white border border-sky-600 text-xs font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400 shadow-sm"
+                            className="px-2 py-1.5 min-h-[32px] rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground border border-sky-600 text-xs font-bold transition active:scale-95 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400 shadow-sm"
                             aria-label={`Set ${place.name} as Route Destination`}
                           >
                             + Dest
@@ -2733,7 +2733,7 @@ export function FullscreenRouteMap({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="absolute right-20 bottom-6 z-40 w-80 max-w-[calc(100vw-6rem)] p-3.5 rounded-2xl bg-[#0f172a]/95 backdrop-blur-xl border border-amber-500/40 shadow-2xl shadow-black/80 text-white pointer-events-auto"
+            className="absolute right-20 bottom-6 z-40 w-80 max-w-[calc(100vw-6rem)] p-3.5 rounded-2xl bg-sky-50 backdrop-blur-xl border border-sky-500/40 shadow-2xl shadow-black/80 text-slate-900 pointer-events-auto"
           >
             <div className="flex items-start justify-between gap-2 mb-1.5">
               <div className="flex items-center gap-1.5 min-w-0">
@@ -2753,10 +2753,10 @@ export function FullscreenRouteMap({
                     : "📍"}
                 </span>
                 <div className="min-w-0">
-                  <h4 className="font-bold text-sm text-amber-300 truncate leading-tight">
+                  <h4 className="font-bold text-sm text-sky-700 truncate leading-tight">
                     {hoveredPlace.canonicalName || hoveredPlace.name}
                   </h4>
-                  <span className="text-xs text-slate-400 block truncate">
+                  <span className="text-xs text-slate-600 block truncate">
                     {hoveredPlace.district} District
                     {"detourKm" in hoveredPlace && (hoveredPlace as any).detourKm !== undefined
                       ? ` · +${(hoveredPlace as any).detourKm}km detour`
@@ -2766,21 +2766,21 @@ export function FullscreenRouteMap({
               </div>
 
               {"detourKm" in hoveredPlace && (hoveredPlace as any).detourKm !== undefined && (
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-700 border border-sky-500/40 shrink-0">
                   +{(hoveredPlace as any).detourKm} km
                 </span>
               )}
             </div>
 
-            <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-3">
+            <p className="text-xs text-slate-700 line-clamp-2 leading-relaxed mb-3">
               {hoveredPlace.tagline || hoveredPlace.description}
             </p>
 
-            <div className="flex items-center gap-2 pt-2 border-t border-white/10">
+            <div className="flex items-center gap-2 pt-2 border-t border-sky-100">
               <button
                 type="button"
                 onClick={() => handleFocusCorridorPlace(hoveredPlace)}
-                className="flex-1 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1"
+                className="flex-1 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-50 text-slate-800 text-xs font-bold transition flex items-center justify-center gap-1"
               >
                 <span>🔍 Zoom to Pin</span>
               </button>
@@ -2796,8 +2796,8 @@ export function FullscreenRouteMap({
                 }}
                 className={`flex-1 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 ${
                   waypoints.some((w) => w.id === hoveredPlace.id)
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
-                    : "bg-emerald-500 hover:bg-emerald-400 text-black shadow-md shadow-emerald-500/25"
+                    ? "bg-sky-500/20 text-sky-700 border border-sky-500/40"
+                    : "bg-primary hover:bg-primary/90 text-primary-foreground shadow-md shadow-sky-500/25"
                 }`}
               >
                 {waypoints.some((w) => w.id === hoveredPlace.id) ? "✓ Added" : "+ Add Stop"}
@@ -2817,7 +2817,7 @@ export function FullscreenRouteMap({
           type="button"
           onClick={handleUseCurrentLocation}
           title="Center on My Location"
-          className="p-3 bg-[#121821]/90 backdrop-blur-2xl border border-white/15 text-white rounded-full shadow-2xl hover:bg-emerald-500 hover:text-black transition cursor-pointer"
+          className="p-3 bg-white backdrop-blur-2xl border border-sky-100 text-sky-700 rounded-full shadow-xl hover:bg-sky-100 transition cursor-pointer"
         >
           <LocateFixed className="w-4 h-4" />
         </button>
@@ -2825,7 +2825,7 @@ export function FullscreenRouteMap({
           type="button"
           onClick={() => leafletMapRef.current?.zoomIn()}
           title="Zoom In"
-          className="p-3 bg-[#121821]/90 backdrop-blur-2xl border border-white/15 text-white rounded-full shadow-2xl hover:bg-white/20 transition cursor-pointer font-extrabold text-sm"
+          className="p-3 bg-white backdrop-blur-2xl border border-sky-100 text-slate-900 rounded-full shadow-2xl hover:bg-sky-50 transition cursor-pointer font-extrabold text-sm"
         >
           +
         </button>
@@ -2833,7 +2833,7 @@ export function FullscreenRouteMap({
           type="button"
           onClick={() => leafletMapRef.current?.zoomOut()}
           title="Zoom Out"
-          className="p-3 bg-[#121821]/90 backdrop-blur-2xl border border-white/15 text-white rounded-full shadow-2xl hover:bg-white/20 transition cursor-pointer font-extrabold text-sm"
+          className="p-3 bg-white backdrop-blur-2xl border border-sky-100 text-slate-900 rounded-full shadow-2xl hover:bg-sky-50 transition cursor-pointer font-extrabold text-sm"
         >
           −
         </button>

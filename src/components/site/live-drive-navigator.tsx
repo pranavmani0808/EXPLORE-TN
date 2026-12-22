@@ -92,7 +92,7 @@ type Attraction = {
 const AMENITY_KINDS: { id: AmenityKind; label: string; icon: typeof Fuel; color: string }[] = [
   { id: "fuel", label: "Fuel", icon: Fuel, color: "#ea580c" },
   { id: "restroom", label: "Restrooms", icon: Toilet, color: "#0284c7" },
-  { id: "ev", label: "EV charging", icon: Zap, color: "#16a34a" },
+  { id: "ev", label: "EV charging", icon: Zap, color: "#0284C7" },
 ];
 /** Look this far ahead for fuel and restrooms, and fetch again after driving this much of it. */
 const AMENITY_LOOKAHEAD = 80_000;
@@ -534,7 +534,7 @@ export function LiveDriveNavigator({
       const isStart = i === 0;
       const isEnd = i === plan.length - 1;
       const done = i < routeBase + (guide?.legIdx ?? 0) && i !== 0;
-      const bg = isEnd ? "#dc2626" : isStart ? "#16a34a" : done ? "#94a3b8" : "#f59e0b";
+      const bg = isEnd ? "#dc2626" : isStart ? "#0284C7" : done ? "#94a3b8" : "#f59e0b";
       const label = isEnd ? "🏁" : isStart ? "S" : String(i);
       L.marker([s.lat, s.lng], {
         icon: L.divIcon({
@@ -701,7 +701,7 @@ export function LiveDriveNavigator({
     const added = isInPlan(p.latitude, p.longitude);
     add.textContent = added ? "✓ In your trip" : "+ Add stop";
     add.disabled = added;
-    add.style.cssText = `font:800 12px system-ui;color:#fff;background:${added ? "#64748b" : "#059669"};border:0;border-radius:999px;padding:6px 12px;cursor:${added ? "default" : "pointer"}`;
+    add.style.cssText = `font:800 12px system-ui;color:#fff;background:${added ? "#64748b" : "#0284C7"};border:0;border-radius:999px;padding:6px 12px;cursor:${added ? "default" : "pointer"}`;
     add.onclick = () => addStop(p);
     const link = document.createElement("a");
     // Places from the Supabase catalogue have no page yet: open them in Google Maps instead.
@@ -1037,7 +1037,7 @@ export function LiveDriveNavigator({
 
   return (
     <div
-      className="fixed inset-0 bg-slate-900 text-slate-900 overflow-hidden select-none"
+      className="fixed inset-0 bg-sky-50 text-slate-900 overflow-hidden select-none"
       data-testid="live-drive"
     >
       <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Navigation map" />
@@ -1046,7 +1046,7 @@ export function LiveDriveNavigator({
       <div className="absolute top-0 inset-x-0 z-[500] p-3 pointer-events-none">
         <div className="max-w-xl mx-auto pointer-events-auto">
           {arrived ? (
-            <div className="rounded-2xl bg-emerald-700 text-white shadow-2xl p-4 flex items-center gap-3">
+            <div className="rounded-2xl bg-primary text-primary-foreground shadow-2xl p-4 flex items-center gap-3">
               <CheckCircle2 className="w-10 h-10 shrink-0" />
               <div>
                 <p className="text-xl font-extrabold leading-tight">You have arrived</p>
@@ -1055,7 +1055,7 @@ export function LiveDriveNavigator({
             </div>
           ) : guide ? (
             <div
-              className="rounded-2xl bg-[#0f6b45] text-white shadow-2xl overflow-hidden"
+              className="rounded-2xl bg-[#0670B8] text-white shadow-2xl overflow-hidden"
               role="status"
               aria-live="polite"
             >
@@ -1077,7 +1077,7 @@ export function LiveDriveNavigator({
                 </div>
               </div>
               {guide.thenStep && (
-                <div className="bg-[#0b5234] px-4 py-1.5 text-sm font-semibold flex items-center gap-2">
+                <div className="bg-[#075985] px-4 py-1.5 text-sm font-semibold flex items-center gap-2">
                   Then <ManeuverIcon step={guide.thenStep} className="w-4 h-4" />
                   <span className="truncate opacity-90">{guide.thenText}</span>
                 </div>
@@ -1205,7 +1205,7 @@ export function LiveDriveNavigator({
               onClick={beginShare}
               disabled={sharing}
               className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
-                share ? "bg-sky-600 text-white" : "bg-white text-sky-700"
+                share ? "bg-primary text-primary-foreground" : "bg-white text-sky-700"
               }`}
               aria-label={share ? "Live location sharing is on" : "Share live location with family"}
               data-testid="share-live"
@@ -1292,7 +1292,7 @@ export function LiveDriveNavigator({
                 href={`https://wa.me/?text=${encodeURIComponent(`${shareText}: ${shareLink}`)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 text-center px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold"
+                className="flex-1 text-center px-3 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold"
               >
                 Send on WhatsApp
               </a>
@@ -1321,7 +1321,7 @@ export function LiveDriveNavigator({
                   aria-pressed={amenityKind === k.id}
                   className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border ${
                     amenityKind === k.id
-                      ? "bg-slate-900 text-white border-slate-900"
+                      ? "bg-primary text-primary-foreground border-primary"
                       : "bg-white text-slate-700 border-slate-200"
                   }`}
                 >
@@ -1430,7 +1430,7 @@ export function LiveDriveNavigator({
                         onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
                       />
                     ) : (
-                      <div className="w-full h-full grid place-items-center bg-gradient-to-br from-sky-100 to-emerald-100 text-sky-600">
+                      <div className="w-full h-full grid place-items-center bg-gradient-to-br from-sky-100 to-sky-100 text-sky-600">
                         <MapPin className="w-5 h-5" />
                       </div>
                     )}
@@ -1470,7 +1470,7 @@ export function LiveDriveNavigator({
               {guide && !arrived ? (
                 <>
                   <p
-                    className="text-2xl font-extrabold text-emerald-700 tabular-nums"
+                    className="text-2xl font-extrabold text-sky-700 tabular-nums"
                     data-testid="eta"
                   >
                     {formatDuration(guide.remainingSecs)}
@@ -1481,7 +1481,7 @@ export function LiveDriveNavigator({
                   </p>
                 </>
               ) : arrived ? (
-                <p className="text-lg font-extrabold text-emerald-700">Trip complete</p>
+                <p className="text-lg font-extrabold text-sky-700">Trip complete</p>
               ) : (
                 <p className="text-sm text-slate-500 font-semibold">
                   {routing ? "Calculating…" : "Getting ready"}
@@ -1493,7 +1493,7 @@ export function LiveDriveNavigator({
               onClick={toggleSaved}
               className={`w-12 h-12 rounded-full border flex items-center justify-center shrink-0 ${
                 savedId
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                  ? "bg-sky-50 border-sky-200 text-sky-700"
                   : "bg-slate-50 border-slate-200 text-slate-700"
               }`}
               aria-label={savedId ? "Remove from saved trips" : "Save this trip"}
@@ -1524,7 +1524,7 @@ export function LiveDriveNavigator({
                   }`}
                 >
                   <p className="font-bold truncate flex items-center gap-1">
-                    {reached && <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />}
+                    {reached && <CheckCircle2 className="w-3 h-3 text-sky-600 shrink-0" />}
                     {i === 0 ? "Start" : i === plan.length - 1 ? "End" : `Stop ${i}`}
                   </p>
                   <p className="truncate">{s.name}</p>

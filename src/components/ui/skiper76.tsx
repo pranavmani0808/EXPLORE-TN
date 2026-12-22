@@ -144,7 +144,7 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
                       className={cn(
                         "grid size-6 place-items-center rounded-full transition-colors text-xs shrink-0",
                         isActive
-                          ? "bg-sky-600 text-white font-bold"
+                          ? "bg-primary text-primary-foreground font-bold"
                           : "bg-slate-200 text-slate-500"
                       )}
                     >
@@ -307,7 +307,7 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
                 <button
                   type="button"
                   onClick={() => onFocusSpot(activeItem.id)}
-                  className="shrink-0 flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-sky-500 active:scale-95 shadow-md"
+                  className="shrink-0 flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-bold text-primary-foreground transition hover:bg-primary/90 active:scale-95 shadow-md"
                 >
                   <span>Focus on Map</span>
                   <ExternalLink className="size-3.5" />

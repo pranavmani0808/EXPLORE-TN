@@ -58,7 +58,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
   const roadBadgeColor =
     intel.roadCondition.condition === "Excellent"
-      ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
+      ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30"
       : intel.roadCondition.condition === "Good"
       ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30"
       : intel.roadCondition.condition === "Moderate"
@@ -70,7 +70,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
               TRAVEL & ACCESSIBILITY INTELLIGENCE
             </span>
           </div>
@@ -123,7 +123,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
           <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Car className="size-3.5 text-blue-500" /> Car Parking
+                <Car className="size-3.5 text-blue-700" /> Car Parking
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.carParking}
@@ -137,7 +137,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Bike className="size-3.5 text-emerald-500" /> Bike Parking
+                <Bike className="size-3.5 text-sky-700" /> Bike Parking
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.bikeParking}
@@ -151,7 +151,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Bus className="size-3.5 text-purple-500" /> Van / Traveller
+                <Bus className="size-3.5 text-sky-700" /> Van / Traveller
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.vanParking || "Available"}
@@ -163,7 +163,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Bus className="size-3.5 text-amber-500" /> Tourist Bus
+                <Bus className="size-3.5 text-amber-700" /> Tourist Bus
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.busParking || "Available"}
@@ -177,7 +177,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
           {/* Parking Notes & Location Link */}
           <div className="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <ParkingCircle className="size-5 text-blue-500 shrink-0 mt-0.5" />
+              <ParkingCircle className="size-5 text-blue-700 shrink-0 mt-0.5" />
               <div>
                 <p className="text-xs font-bold text-foreground">Parking Advisory Notes</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{intel.parking.parkingNotes}</p>
@@ -222,7 +222,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
                   key={v}
                   className="px-3 py-1.5 rounded-xl bg-accent/60 border border-border/40 text-xs font-bold text-foreground flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="size-3.5 text-emerald-500" /> {v}
+                  <CheckCircle2 className="size-3.5 text-sky-700" /> {v}
                 </span>
               ))}
             </div>
@@ -232,25 +232,25 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div className="p-3 rounded-2xl bg-accent/30 border border-border/40 flex items-center justify-between">
               <span className="text-muted-foreground">Potholes:</span>
-              <span className={`font-bold ${intel.roadCondition.potholes ? "text-amber-500" : "text-emerald-500"}`}>
+              <span className={`font-bold ${intel.roadCondition.potholes ? "text-amber-700" : "text-sky-700"}`}>
                 {intel.roadCondition.potholes ? "Present" : "Clean"}
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-accent/30 border border-border/40 flex items-center justify-between">
               <span className="text-muted-foreground">Narrow Lanes:</span>
-              <span className={`font-bold ${intel.roadCondition.narrowRoads ? "text-amber-500" : "text-emerald-500"}`}>
+              <span className={`font-bold ${intel.roadCondition.narrowRoads ? "text-amber-700" : "text-sky-700"}`}>
                 {intel.roadCondition.narrowRoads ? "Yes" : "No"}
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-accent/30 border border-border/40 flex items-center justify-between">
               <span className="text-muted-foreground">Steep Climb:</span>
-              <span className={`font-bold ${intel.roadCondition.steepClimb ? "text-amber-500" : "text-emerald-500"}`}>
+              <span className={`font-bold ${intel.roadCondition.steepClimb ? "text-amber-700" : "text-sky-700"}`}>
                 {intel.roadCondition.steepClimb ? "Yes" : "Flat"}
               </span>
             </div>
             <div className="p-3 rounded-2xl bg-accent/30 border border-border/40 flex items-center justify-between">
               <span className="text-muted-foreground">Unpaved Stretches:</span>
-              <span className={`font-bold ${intel.roadCondition.unpavedSections ? "text-amber-500" : "text-emerald-500"}`}>
+              <span className={`font-bold ${intel.roadCondition.unpavedSections ? "text-amber-700" : "text-sky-700"}`}>
                 {intel.roadCondition.unpavedSections ? "Yes" : "None"}
               </span>
             </div>
@@ -260,8 +260,8 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
           {intel.hillGhatSafety.isHillGhatRoad && (
             <div className="p-5 rounded-3xl bg-amber-500/10 border border-amber-500/30 space-y-3">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="size-5 text-amber-500" />
-                <h4 className="text-sm font-extrabold uppercase tracking-wider text-amber-500">
+                <AlertTriangle className="size-5 text-amber-700" />
+                <h4 className="text-sm font-extrabold uppercase tracking-wider text-amber-700">
                   Hill & Ghat Road Safety Advisory
                 </h4>
               </div>
@@ -269,7 +269,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
               <div className="grid gap-3 sm:grid-cols-2 text-xs">
                 {intel.hillGhatSafety.hairpinBends && (
                   <div className="p-3 rounded-2xl bg-background/60 border border-amber-500/20">
-                    <p className="font-mono text-xs text-amber-500 uppercase font-bold">Hairpin Bends Count</p>
+                    <p className="font-mono text-xs text-amber-700 uppercase font-bold">Hairpin Bends Count</p>
                     <p className="text-sm font-bold text-foreground mt-0.5">
                       🔄 {intel.hillGhatSafety.hairpinBends} Hairpin Bends
                     </p>
@@ -278,21 +278,21 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
                 {intel.hillGhatSafety.steepAdvisory && (
                   <div className="p-3 rounded-2xl bg-background/60 border border-amber-500/20">
-                    <p className="font-mono text-xs text-amber-500 uppercase font-bold">Steep Incline Warning</p>
+                    <p className="font-mono text-xs text-amber-700 uppercase font-bold">Steep Incline Warning</p>
                     <p className="text-xs text-foreground mt-0.5">{intel.hillGhatSafety.steepAdvisory}</p>
                   </div>
                 )}
 
                 {intel.hillGhatSafety.landslideWarning && (
                   <div className="p-3 rounded-2xl bg-background/60 border border-amber-500/20">
-                    <p className="font-mono text-xs text-amber-500 uppercase font-bold">Monsoon & Landslide Alert</p>
+                    <p className="font-mono text-xs text-amber-700 uppercase font-bold">Monsoon & Landslide Alert</p>
                     <p className="text-xs text-foreground mt-0.5">{intel.hillGhatSafety.landslideWarning}</p>
                   </div>
                 )}
 
                 {intel.hillGhatSafety.nightDrivingAdvisory && (
                   <div className="p-3 rounded-2xl bg-background/60 border border-amber-500/20">
-                    <p className="font-mono text-xs text-amber-500 uppercase font-bold">Night Driving Restrictions</p>
+                    <p className="font-mono text-xs text-amber-700 uppercase font-bold">Night Driving Restrictions</p>
                     <p className="text-xs text-foreground mt-0.5">{intel.hillGhatSafety.nightDrivingAdvisory}</p>
                   </div>
                 )}
@@ -308,7 +308,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Clock className="size-3.5 text-emerald-500" /> Best Time to Arrive
+                <Clock className="size-3.5 text-sky-700" /> Best Time to Arrive
               </p>
               <p className="text-xs font-bold text-foreground">{intel.beforeYouGo.bestTimeToArrive}</p>
             </div>
@@ -316,7 +316,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
             {intel.beforeYouGo.dressCodeEtiquette && (
               <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
                 <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                  <Shirt className="size-3.5 text-indigo-500" /> Dress Code & Etiquette
+                  <Shirt className="size-3.5 text-sky-700" /> Dress Code & Etiquette
                 </p>
                 <p className="text-xs text-foreground font-medium">{intel.beforeYouGo.dressCodeEtiquette}</p>
               </div>
@@ -324,28 +324,28 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Users className="size-3.5 text-amber-500" /> Peak Crowd Hours
+                <Users className="size-3.5 text-amber-700" /> Peak Crowd Hours
               </p>
               <p className="text-xs font-bold text-foreground">{intel.beforeYouGo.peakCrowdHours}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Camera className="size-3.5 text-cyan-500" /> Camera & Mobile Policy
+                <Camera className="size-3.5 text-cyan-700" /> Camera & Mobile Policy
               </p>
               <p className="text-xs text-foreground font-medium">{intel.beforeYouGo.cameraMobilePolicy}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Ticket className="size-3.5 text-purple-500" /> Entry Fee & Rules
+                <Ticket className="size-3.5 text-sky-700" /> Entry Fee & Rules
               </p>
               <p className="text-xs font-bold text-foreground">{intel.beforeYouGo.entryFeeDetails}</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Calendar className="size-3.5 text-rose-500" /> Operating Timings
+                <Calendar className="size-3.5 text-rose-700" /> Operating Timings
               </p>
               <p className="text-xs font-bold text-foreground">{intel.beforeYouGo.timings}</p>
             </div>
@@ -353,8 +353,8 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
 
           {/* Travel Tips Card */}
           <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-2">
-            <p className="flex items-center gap-2 text-xs font-bold text-amber-500 uppercase tracking-wider font-mono">
-              <Lightbulb className="size-4 text-amber-400" /> Verified Travel Tips
+            <p className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider font-mono">
+              <Lightbulb className="size-4 text-amber-700" /> Verified Travel Tips
             </p>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               {intel.beforeYouGo.travelTips.map((tip, idx) => (
@@ -372,12 +372,12 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
       {intel.confidenceAndProvenance && (
         <div className="pt-4 border-t border-border/50 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
-            <Award className="size-4 text-emerald-500" />
+            <Award className="size-4 text-sky-700" />
             <span>
               Data Confidence: <strong className="text-foreground">{intel.confidenceAndProvenance.confidenceScore}%</strong> • Source: <strong className="text-foreground">{intel.confidenceAndProvenance.sourceName}</strong>
             </span>
           </div>
-          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
             {intel.confidenceAndProvenance.verificationStatus}
           </span>
         </div>
@@ -393,11 +393,11 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
   const [activeTab, setActiveTab] = useState<"safety" | "transit" | "biker">("safety");
 
   return (
-    <section className="rounded-3xl border border-indigo-500/20 bg-gradient-to-br from-indigo-500/5 via-card to-card p-6 shadow-xl space-y-6 font-sans">
+    <section className="rounded-3xl border border-sky-500/20 bg-gradient-to-br from-sky-500/5 via-card to-card p-6 shadow-xl space-y-6 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-indigo-500 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
               SOLO TRAVELER MODE
             </span>
           </div>
@@ -443,9 +443,9 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
 
       {activeTab === "safety" && (
         <div className="space-y-4">
-          <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-2">
-            <p className="flex items-center gap-2 text-xs font-bold text-indigo-400 uppercase tracking-wider font-mono">
-              <ShieldCheck className="size-4 text-indigo-400" /> Factual Safety Assessment
+          <div className="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/20 space-y-2">
+            <p className="flex items-center gap-2 text-xs font-bold text-sky-700 uppercase tracking-wider font-mono">
+              <ShieldCheck className="size-4 text-sky-700" /> Factual Safety Assessment
             </p>
             <p className="text-xs text-foreground font-medium leading-relaxed">
               {intel.soloTraveler.safetyNotice}
@@ -455,7 +455,7 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Signal className="size-3.5 text-emerald-500" /> Mobile Network Signals
+                <Signal className="size-3.5 text-sky-700" /> Mobile Network Signals
               </p>
               <div className="space-y-1 text-xs">
                 <p className="flex justify-between">
@@ -475,7 +475,7 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Users className="size-3.5 text-amber-500" /> Solo Crowd Level
+                <Users className="size-3.5 text-amber-700" /> Solo Crowd Level
               </p>
               <p className="text-xs font-bold text-foreground">{intel.soloTraveler.soloCrowdLevel}</p>
               <p className="text-xs text-muted-foreground">
@@ -485,7 +485,7 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
 
             <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-2">
               <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-                <Footprints className="size-3.5 text-cyan-500" /> Nearest Bus Stop
+                <Footprints className="size-3.5 text-cyan-700" /> Nearest Bus Stop
               </p>
               <p className="text-xs font-bold text-foreground">{intel.soloTraveler.nearestBusStop}</p>
             </div>
@@ -496,7 +496,7 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
       {activeTab === "transit" && (
         <div className="space-y-3">
           <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 flex items-start gap-3">
-            <Bus className="size-5 text-indigo-500 shrink-0 mt-0.5" />
+            <Bus className="size-5 text-sky-700 shrink-0 mt-0.5" />
             <div>
               <p className="text-xs font-bold text-foreground">Public Bus & Transit Connectivity</p>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
@@ -511,14 +511,14 @@ export function SoloTravelerSection({ intel }: { intel: PlaceTravelIntelligence 
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
             <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-              <Fuel className="size-3.5 text-blue-500" /> Fuel Pumps Nearby
+              <Fuel className="size-3.5 text-blue-700" /> Fuel Pumps Nearby
             </p>
             <p className="text-xs text-foreground font-medium">{intel.soloTraveler.fuelPumpsNearby}</p>
           </div>
 
           <div className="p-4 rounded-2xl bg-accent/30 border border-border/40 space-y-1">
             <p className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">
-              <Wrench className="size-3.5 text-amber-500" /> Puncture & Repair Shop
+              <Wrench className="size-3.5 text-amber-700" /> Puncture & Repair Shop
             </p>
             <p className="text-xs text-foreground font-medium">{intel.soloTraveler.punctureRepairNearby}</p>
           </div>
@@ -570,7 +570,7 @@ export function AroundThisPlaceSection({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
               GEOSPATIAL SPOTS DISCOVERY
             </span>
           </div>
@@ -594,7 +594,7 @@ export function AroundThisPlaceSection({
               onClick={() => setSelectedTier(t.id)}
               className={`px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition border ${
                 selectedTier === t.id
-                  ? "bg-emerald-600 text-white border-emerald-600 shadow-md"
+                  ? "bg-primary text-primary-foreground border-sky-600 shadow-md"
                   : "bg-accent/40 text-muted-foreground hover:text-foreground border-border/40"
               }`}
             >
@@ -607,7 +607,7 @@ export function AroundThisPlaceSection({
       {/* "What Can I Do Nearby?" Intent Filters */}
       <div className="space-y-2">
         <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-          <SlidersHorizontal className="size-3 text-emerald-500" /> What Can I Do Nearby? (Intent Filters)
+          <SlidersHorizontal className="size-3 text-sky-700" /> What Can I Do Nearby? (Intent Filters)
         </p>
         <div className="flex flex-wrap gap-2">
           {intentList.map((i) => (
@@ -617,7 +617,7 @@ export function AroundThisPlaceSection({
               onClick={() => setSelectedIntent(i.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition border ${
                 selectedIntent === i.id
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                  ? "bg-primary text-primary-foreground border-sky-600 shadow-sm"
                   : "bg-card hover:bg-accent/60 text-muted-foreground border-border/40"
               }`}
             >
@@ -658,14 +658,14 @@ export function AroundThisPlaceSection({
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-border/40">
-                  <span className="text-xs font-mono font-bold uppercase text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                  <span className="text-xs font-mono font-bold uppercase text-sky-700 bg-sky-500/10 px-2 py-0.5 rounded-md">
                     {spot.category}
                   </span>
 
                   <Link
                     to="/place/$slug"
                     params={{ slug: spot.slug }}
-                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1"
                   >
                     View Place <ChevronRight className="size-3" />
                   </Link>
@@ -677,10 +677,10 @@ export function AroundThisPlaceSection({
       )}
 
       {/* 🚀 SMART DISCOVERY MINI-ITINERARY BLOCK */}
-      <div className="p-5 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
+      <div className="p-5 rounded-3xl bg-sky-500/10 border border-sky-500/30 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-500 bg-emerald-500/20 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-500/20 px-2 py-0.5 rounded-full">
               SMART DISCOVERY MINI-TRAIL
             </span>
             <h3 className="text-lg font-bold text-foreground mt-1">
@@ -693,10 +693,10 @@ export function AroundThisPlaceSection({
         </div>
 
         {/* Timeline Steps */}
-        <div className="space-y-3 relative before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-emerald-500/30">
+        <div className="space-y-3 relative before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-sky-500/30">
           {geospatialData.miniItinerary.steps.map((step) => (
             <div key={step.stepNumber} className="relative pl-9 flex flex-col gap-1.5 text-xs sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-              <div className="absolute left-1 top-1 size-5 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center border-2 border-background">
+              <div className="absolute left-1 top-1 size-5 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center border-2 border-background">
                 {step.stepNumber}
               </div>
 
@@ -704,7 +704,7 @@ export function AroundThisPlaceSection({
                 <Link
                   to="/place/$slug"
                   params={{ slug: step.slug }}
-                  className="font-bold text-foreground hover:text-emerald-500 transition"
+                  className="font-bold text-foreground hover:text-sky-500 transition"
                 >
                   {step.placeName}
                 </Link>
@@ -712,7 +712,7 @@ export function AroundThisPlaceSection({
               </div>
 
               <div className="sm:shrink-0 sm:text-right">
-                <span className="font-mono text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                <span className="font-mono text-xs font-bold text-sky-700 bg-sky-500/10 px-2 py-0.5 rounded-md">
                   {step.recommendedDuration}
                 </span>
                 <p className="text-xs font-mono text-muted-foreground mt-0.5">
@@ -765,7 +765,7 @@ export function CommunityReportsSection({ placeSlug }: { placeSlug: string }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-500 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-amber-700 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/20">
               LIVE COMMUNITY REPORTING
             </span>
           </div>
@@ -783,7 +783,7 @@ export function CommunityReportsSection({ placeSlug }: { placeSlug: string }) {
       </div>
 
       {submittedFeedback && (
-        <div className="p-3.5 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl text-emerald-400 text-xs font-mono font-bold">
+        <div className="p-3.5 bg-sky-500/15 border border-sky-500/30 rounded-2xl text-sky-700 text-xs font-mono font-bold">
           ✓ {submittedFeedback}
         </div>
       )}
@@ -802,12 +802,12 @@ export function CommunityReportsSection({ placeSlug }: { placeSlug: string }) {
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="size-4 text-amber-500 shrink-0" />
-                  <span className="text-xs font-extrabold uppercase text-amber-500 tracking-wider">
+                  <AlertTriangle className="size-4 text-amber-700 shrink-0" />
+                  <span className="text-xs font-extrabold uppercase text-amber-700 tracking-wider">
                     {report.title}
                   </span>
                   {report.status === "verified" && (
-                    <span className="text-xs font-mono font-bold text-emerald-500 bg-emerald-500/15 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                    <span className="text-xs font-mono font-bold text-sky-700 bg-sky-500/15 px-2 py-0.5 rounded-md border border-sky-500/30">
                       ✓ VERIFIED BY ADMIN
                     </span>
                   )}
@@ -829,7 +829,7 @@ export function CommunityReportsSection({ placeSlug }: { placeSlug: string }) {
                 onClick={() => handleUpvote(report.id)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-accent/60 hover:bg-accent border border-border/40 text-xs font-bold text-foreground transition shrink-0 self-start sm:self-auto cursor-pointer"
               >
-                <ThumbsUp className="size-3.5 text-amber-500" />
+                <ThumbsUp className="size-3.5 text-amber-700" />
                 <span>Confirm Alert ({report.upvotes})</span>
               </button>
             </div>
@@ -839,7 +839,7 @@ export function CommunityReportsSection({ placeSlug }: { placeSlug: string }) {
 
       {/* SUBMIT REPORT MODAL */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-sm">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}

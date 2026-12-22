@@ -83,7 +83,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
               className="flex items-center gap-2.5"
               aria-label="ExploreTN Admin Home"
             >
-              <span className="grid size-10 place-items-center rounded-2xl bg-sky-500 text-white font-black shadow-md shadow-sky-500/25">
+              <span className="grid size-10 place-items-center rounded-2xl bg-primary text-primary-foreground font-black shadow-md shadow-sky-500/25">
                 <Shield className="size-6 text-white" aria-hidden />
               </span>
               <span className="font-display text-xl font-extrabold tracking-tight text-slate-900">
@@ -91,14 +91,14 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
               </span>
             </Link>
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-mono font-bold text-sky-700">
-              <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="size-2 rounded-full bg-sky-400 animate-pulse" />
               ADMIN CONTROL CENTER
             </span>
           </div>
 
           {/* Center: Admin Control Badge */}
           <div className="hidden md:flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-xs font-mono text-zinc-400">
-            <span className="text-emerald-400 font-bold">Role:</span>
+            <span className="text-sky-400 font-bold">Role:</span>
             <span className="text-white font-semibold">SUPER_ADMIN</span>
             <span className="text-zinc-700">•</span>
             <span className="text-zinc-300">Geospatial Operations Center</span>
@@ -111,7 +111,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
               className="flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-2 text-xs font-extrabold text-zinc-300 hover:text-white hover:border-zinc-700 hover:bg-zinc-800 transition"
               title="Return to Visitor Site"
             >
-              <Compass className="size-4 text-emerald-400" />
+              <Compass className="size-4 text-sky-400" />
               <span>Public Site</span>
               <ArrowRight className="size-3.5 text-zinc-400" />
             </Link>

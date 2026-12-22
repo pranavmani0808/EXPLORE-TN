@@ -34,7 +34,7 @@ function DynamicDistrictPage() {
       <AppShell>
         <div className="min-h-screen bg-background text-foreground py-20 px-4 max-w-5xl mx-auto space-y-8 font-sans">
           <div className="text-center space-y-4">
-            <Compass className="mx-auto size-12 text-amber-500 animate-spin-slow" />
+            <Compass className="mx-auto size-12 text-sky-500 animate-spin-slow" />
             <h1 className="text-3xl font-extrabold font-display">District '{districtSlug}' Under Curation</h1>
             <p className="text-muted-foreground text-sm max-w-xl mx-auto">
               Our travel curators are mapping detailed spots for this district. In the meantime, explore Madurai district or pick from our curated Tamil Nadu districts below.
@@ -47,25 +47,25 @@ function DynamicDistrictPage() {
                 key={d.slug}
                 to="/districts/$districtSlug"
                 params={{ districtSlug: d.slug }}
-                className="group rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 hover:border-amber-500/50 hover:bg-zinc-900 transition-all space-y-2"
+                className="group rounded-2xl border border-sky-100 bg-white p-5 hover:border-sky-500/50 hover:bg-white transition-all space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <Badge variant="outline" className="border-amber-500/30 text-amber-400 text-xs">
+                  <Badge variant="outline" className="border-sky-500/30 text-sky-700 text-xs">
                     {d.region}
                   </Badge>
-                  <MapPin className="size-4 text-emerald-400 group-hover:scale-110 transition-transform" />
+                  <MapPin className="size-4 text-sky-700 group-hover:scale-110 transition-transform" />
                 </div>
-                <h3 className="font-display font-bold text-lg text-white group-hover:text-amber-300 transition-colors">
+                <h3 className="font-display font-bold text-lg text-slate-900 group-hover:text-sky-700 transition-colors">
                   {d.name}
                 </h3>
-                <p className="text-xs text-zinc-400">{d.spotsCount} Handpicked Spots & Map</p>
+                <p className="text-xs text-slate-600">{d.spotsCount} Handpicked Spots & Map</p>
               </Link>
             ))}
           </div>
 
           <div className="text-center pt-4">
             <Link to="/madurai">
-              <Button className="bg-amber-500 text-zinc-950 hover:bg-amber-400 font-bold rounded-xl px-6">
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold rounded-xl px-6">
                 Explore Madurai District Guide →
               </Button>
             </Link>

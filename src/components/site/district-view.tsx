@@ -221,7 +221,7 @@ export function DistrictView({ district }: DistrictViewProps) {
       swatches: [
         { label: "Golden Hour", color: "#f59e0b", imageFilter: "contrast(1.08) saturate(1.15)" },
         { label: "Night Illumination", color: "#3b82f6", imageFilter: "brightness(0.9) contrast(1.15) hue-rotate(15deg)" },
-        { label: "Heritage View", color: "#10b981", imageFilter: "sepia(0.2) contrast(1.05)" },
+        { label: "Heritage View", color: "#0EA5E9", imageFilter: "sepia(0.2) contrast(1.05)" },
       ],
     }));
   }, [dynamicSpots]);
@@ -325,7 +325,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                 {district.name}
               </h1>
               <div className="py-1">
-                <h2 className="font-display font-black tracking-tight uppercase text-2xl sm:text-3xl md:text-4xl leading-tight bg-gradient-to-r from-sky-800 via-sky-600 to-teal-600 bg-clip-text text-transparent">
+                <h2 className="font-display font-black tracking-tight uppercase text-2xl sm:text-3xl md:text-4xl leading-tight bg-gradient-to-r from-sky-800 via-sky-600 to-sky-600 bg-clip-text text-transparent">
                   {district.title}
                 </h2>
               </div>
@@ -560,7 +560,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                     className="size-full"
                   />
                 ) : (
-                  <div className="size-full bg-slate-50 flex items-center justify-center text-slate-400 font-mono text-xs">
+                  <div className="size-full bg-slate-50 flex items-center justify-center text-slate-500 font-mono text-xs">
                     Loading {district.name} Boundary Map...
                   </div>
                 )}
@@ -594,7 +594,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                     onClick={(e) => handleCategoryTabClick(tab.key, e)}
                     className={`rounded-full text-xs font-medium shrink-0 transition-all ${
                       isActive
-                        ? "bg-sky-600 text-white font-extrabold hover:bg-sky-500 shadow-sm"
+                        ? "bg-primary text-primary-foreground font-extrabold hover:bg-primary/90 shadow-sm"
                         : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50 hover:text-sky-700"
                     }`}
                   >
@@ -607,7 +607,7 @@ export function DistrictView({ district }: DistrictViewProps) {
 
             {/* Search Input */}
             <div className="relative w-full sm:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
               <Input
                 type="text"
                 placeholder={`Search ${district.name} spots, landmarks...`}
@@ -661,7 +661,7 @@ export function DistrictView({ district }: DistrictViewProps) {
 
         {filteredSpots.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-12 text-center">
-            <Compass className="mx-auto size-10 text-slate-400 mb-3 animate-spin-slow" />
+            <Compass className="mx-auto size-10 text-slate-500 mb-3 animate-spin-slow" />
             <h4 className="font-bold text-base text-slate-800">No Spots Found</h4>
             <p className="mt-1 text-xs text-slate-500">No {district.name} spots match your search query.</p>
             <Button
@@ -670,7 +670,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                 setSelectedCategory("all");
                 setSearchQuery("");
               }}
-              className="mt-4 bg-sky-600 text-white hover:bg-sky-500 text-xs font-bold rounded-xl"
+              className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold rounded-xl"
             >
               Reset Spot Filters
             </Button>
@@ -762,7 +762,7 @@ export function DistrictView({ district }: DistrictViewProps) {
                             className={cn(
                               "flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition",
                               isSelected
-                                ? "bg-sky-600 text-white font-extrabold"
+                                ? "bg-primary text-primary-foreground font-extrabold"
                                 : "bg-slate-100 text-sky-700 hover:bg-sky-600 hover:text-white font-bold",
                             )}
                           >

@@ -157,7 +157,7 @@ function EventDetailPage() {
                 onClick={handleToggleSave}
                 className={`size-9 rounded-full border flex items-center justify-center backdrop-blur-md transition cursor-pointer ${
                   isSaved
-                    ? "bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-500/30"
+                    ? "bg-primary text-primary-foreground border-sky-400 shadow-md shadow-sky-500/30"
                     : "bg-zinc-950/80 text-zinc-300 border-zinc-700 hover:text-white"
                 }`}
                 title={isSaved ? "Saved" : "Save to bucket list"}
@@ -176,8 +176,8 @@ function EventDetailPage() {
               </span>
 
               {event.isExploreTnVerified && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-semibold backdrop-blur-md">
-                  <ShieldCheck className="size-3.5 text-teal-400" />
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-semibold backdrop-blur-md">
+                  <ShieldCheck className="size-3.5 text-sky-400" />
                   ExploreTN Verified
                 </span>
               )}
@@ -253,7 +253,7 @@ function EventDetailPage() {
                       className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-sky-500 text-white text-xs font-black">
+                        <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-xs font-black">
                           DAY {day.day}
                         </span>
                         <h4 className="font-bold text-sm text-slate-900">{day.title}</h4>
@@ -396,9 +396,9 @@ function EventDetailPage() {
 
             {/* SEASONAL CELEBRATION SPECIALIZED SECTION */}
             {event.seasonal && (
-              <section className="space-y-6 rounded-3xl bg-white border border-teal-500/30 p-6 sm:p-8">
+              <section className="space-y-6 rounded-3xl bg-white border border-sky-500/30 p-6 sm:p-8">
                 <div className="border-b border-slate-200 pb-4">
-                  <span className="text-xs uppercase font-bold tracking-wider text-teal-600 font-mono">
+                  <span className="text-xs uppercase font-bold tracking-wider text-sky-600 font-mono">
                     Seasonal Destination Guide
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
@@ -408,7 +408,7 @@ function EventDetailPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <h4 className="text-xs font-bold text-teal-700 uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-sky-700 uppercase tracking-wider">
                       Illuminated Churches & Streets
                     </h4>
                     <ul className="text-xs text-slate-600 space-y-1.5">
@@ -455,7 +455,7 @@ function EventDetailPage() {
                 <Link
                   to={`/districts/$districtSlug` as any}
                   params={{ districtSlug: event.districtSlug }}
-                  className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
                 >
                   <span>Explore {event.district} Guide</span>
                   <ArrowRight className="size-3.5" />
@@ -505,7 +505,7 @@ function EventDetailPage() {
                     onClick={() => {
                       handleToggleSave();
                     }}
-                    className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
                   >
                     <Bookmark className="size-4" />
                     <span>{isSaved ? "Saved to Bucket List ✓" : "Add to My Festival Bucket List"}</span>
@@ -514,7 +514,7 @@ function EventDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowBookingModal(true)}
-                    className="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
                   >
                     <Sparkles className="size-4" />
                     <span>
@@ -580,7 +580,7 @@ function EventDetailPage() {
 
         {/* BOOKING / REGISTRATION POPUP MODAL */}
         {showBookingModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-md animate-in fade-in duration-200">
             <div
               className="w-full max-w-md bg-white border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5"
               onClick={(e) => e.stopPropagation()}
@@ -612,7 +612,7 @@ function EventDetailPage() {
                       setShowBookingModal(false);
                       setIsBookingSuccess(false);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs transition"
+                    className="w-full py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs transition"
                   >
                     Done
                   </button>
@@ -700,7 +700,7 @@ function EventDetailPage() {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs transition shadow-lg shadow-sky-500/20"
+                        className="w-full py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs transition shadow-lg shadow-sky-500/20"
                       >
                         Confirm & Reserve ({ticketCount} {ticketCount === 1 ? "Seat" : "Seats"})
                       </button>

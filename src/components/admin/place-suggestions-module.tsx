@@ -135,9 +135,9 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
   );
 
   return (
-    <div className="space-y-6 font-sans text-slate-100">
+    <div className="space-y-6 font-sans text-slate-800">
       {/* Category Filter Chips & Submit Button */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
         <div className="flex flex-wrap items-center gap-2">
           {["All", "hills", "beaches", "temples", "waterfalls", "hidden-spots"].map((cat) => (
             <button
@@ -145,8 +145,8 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
               onClick={() => setActiveCategory(cat)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition capitalize cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20"
-                  : "bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white"
+                  ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
+                  : "bg-white border border-sky-100 text-slate-600 hover:text-slate-900"
               }`}
             >
               {cat === "All" ? "All Suggestions" : cat}
@@ -155,12 +155,12 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="text-xs font-mono text-emerald-400">
+          <div className="text-xs font-mono text-sky-700">
             ● {suggestions.filter((s) => s.status === "Pending").length} Pending Scout Suggestions
           </div>
           <Button
             onClick={() => setShowNewModal(true)}
-            className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-sky-500/20"
           >
             <Plus className="size-4" /> Submit Scout Suggestion
           </Button>
@@ -173,58 +173,58 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
           {filtered.map((s) => (
             <div
               key={s.id}
-              className="flex flex-col justify-between rounded-3xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-2xl shadow-xl transition hover:border-zinc-700"
+              className="flex flex-col justify-between rounded-3xl border border-sky-100 bg-sky-50 p-5 backdrop-blur-2xl shadow-xl transition hover:border-sky-100"
             >
               <div className="space-y-3">
-                <div className="relative h-44 overflow-hidden rounded-2xl border border-zinc-800">
+                <div className="relative h-44 overflow-hidden rounded-2xl border border-sky-100">
                   <img
                     src={s.image}
                     alt={s.name}
                     className="h-full w-full object-cover transition duration-300 hover:scale-105"
                   />
-                  <div className="absolute top-3 left-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-xs font-mono font-bold text-emerald-400 capitalize">
+                  <div className="absolute top-3 left-3 rounded-full bg-sky-50 backdrop-blur-md border border-sky-100 px-3 py-1 text-xs font-mono font-bold text-sky-700 capitalize">
                     {s.category}
                   </div>
-                  <div className="absolute top-3 right-3 rounded-full bg-zinc-950/80 backdrop-blur-md border border-zinc-800 px-3 py-1 text-xs font-mono text-amber-400">
+                  <div className="absolute top-3 right-3 rounded-full bg-sky-50 backdrop-blur-md border border-sky-100 px-3 py-1 text-xs font-mono text-amber-700">
                     {s.district}
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="text-base font-bold text-white leading-tight">{s.name}</h4>
-                  <p className="mt-1 text-xs text-zinc-400 line-clamp-2">{s.tagline}</p>
+                  <h4 className="text-base font-bold text-slate-900 leading-tight">{s.name}</h4>
+                  <p className="mt-1 text-xs text-slate-600 line-clamp-2">{s.tagline}</p>
                 </div>
 
-                <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/60 p-3 space-y-1 text-xs">
-                  <div className="flex items-center justify-between text-zinc-400">
-                    <span>Scout: <strong className="text-white">{s.submittedBy}</strong></span>
-                    <span className="text-xs text-amber-400">{s.scoutBadge}</span>
+                <div className="rounded-xl border border-sky-100 bg-white p-3 space-y-1 text-xs">
+                  <div className="flex items-center justify-between text-slate-600">
+                    <span>Scout: <strong className="text-slate-900">{s.submittedBy}</strong></span>
+                    <span className="text-xs text-amber-700">{s.scoutBadge}</span>
                   </div>
-                  <div className="flex items-center gap-1 font-mono text-xs text-emerald-400">
+                  <div className="flex items-center gap-1 font-mono text-xs text-sky-700">
                     <MapPin className="size-3" />
                     {s.latitude.toFixed(4)}, {s.longitude.toFixed(4)}
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between gap-2">
+              <div className="mt-4 pt-3 border-t border-sky-100 flex items-center justify-between gap-2">
                 {s.status === "Pending" ? (
                   <>
                     <button
                       onClick={() => handleReject(s.id, s.name)}
-                      className="flex-1 flex items-center justify-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-400 hover:bg-rose-500/20 transition cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 hover:bg-rose-500/20 transition cursor-pointer"
                     >
                       <X className="size-3.5" /> Reject
                     </button>
                     <Button
                       onClick={() => handleApprove(s)}
-                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-extrabold text-zinc-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
+                      className="flex-1 flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-extrabold text-primary-foreground hover:bg-primary/90 transition shadow-lg shadow-sky-500/20 cursor-pointer"
                     >
                       <Check className="size-4" /> Approve & Publish
                     </Button>
                   </>
                 ) : (
-                  <div className="w-full text-center text-xs font-mono font-bold py-1 text-emerald-400">
+                  <div className="w-full text-center text-xs font-mono font-bold py-1 text-sky-700">
                     ✓ {s.status} to Primary Database
                   </div>
                 )}
@@ -233,16 +233,16 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
           ))}
         </div>
       ) : (
-        <div className="p-12 text-center border border-dashed border-zinc-800 rounded-3xl bg-[#09090b]/60">
+        <div className="p-12 text-center border border-dashed border-sky-100 rounded-3xl bg-sky-50">
           <MapPin className="size-10 text-zinc-600 mx-auto mb-3" />
-          <p className="text-sm font-bold text-zinc-300">No pending place suggestions in database</p>
-          <p className="text-xs text-zinc-500 mt-1 mb-4">Submissions from community scouts will appear here for 1-click approval.</p>
+          <p className="text-sm font-bold text-slate-700">No pending place suggestions in database</p>
+          <p className="text-xs text-slate-600 mt-1 mb-4">Submissions from community scouts will appear here for 1-click approval.</p>
           <Button
             onClick={() => setShowNewModal(true)}
             variant="outline"
-            className="text-xs border-zinc-700 text-zinc-300 hover:text-white"
+            className="text-xs border-sky-100 text-slate-700 hover:text-slate-900"
           >
-            <Plus className="size-4 mr-1.5 text-emerald-400" /> Submit New Scout Suggestion
+            <Plus className="size-4 mr-1.5 text-sky-700" /> Submit New Scout Suggestion
           </Button>
         </div>
       )}
@@ -250,46 +250,46 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
       {/* Modal: Create Scout Suggestion */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-3xl border border-zinc-800 bg-[#09090b] p-6 text-white shadow-2xl space-y-4 font-sans">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-sky-100 bg-sky-50 p-6 text-slate-900 shadow-2xl space-y-4 font-sans">
+            <div className="flex items-center justify-between border-b border-sky-100 pb-3">
               <h3 className="text-lg font-bold flex items-center gap-2">
-                <MapPin className="size-5 text-emerald-400" />
+                <MapPin className="size-5 text-sky-700" />
                 Submit New Place Suggestion
               </h3>
-              <button onClick={() => setShowNewModal(false)} className="text-zinc-400 hover:text-white">✕</button>
+              <button onClick={() => setShowNewModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
 
             <form onSubmit={handleCreateSuggestion} className="space-y-3 text-xs">
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Place Name *</label>
+                <label className="block text-slate-600 mb-1 font-bold">Place Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Manjolai Tea Estate Viewpoint"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">District</label>
+                  <label className="block text-slate-600 mb-1 font-bold">District</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Tirunelveli"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Category</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Category</label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as any)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   >
                     <option value="hills">Hills & Mountains</option>
                     <option value="beaches">Beaches & Coastal</option>
@@ -303,76 +303,76 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Scout / Submitter Name</label>
+                <label className="block text-slate-600 mb-1 font-bold">Scout / Submitter Name</label>
                 <input
                   type="text"
                   placeholder="e.g. GhatExplorer_Ravi"
                   value={submittedBy}
                   onChange={(e) => setSubmittedBy(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Short Tagline *</label>
+                <label className="block text-slate-600 mb-1 font-bold">Short Tagline *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Panoramic tea valley view at 1100m elevation"
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Description Detail</label>
+                <label className="block text-slate-600 mb-1 font-bold">Description Detail</label>
                 <textarea
                   rows={3}
                   placeholder="Detailed description of place, road condition, opening hours..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Latitude</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Latitude</label>
                   <input
                     type="text"
                     placeholder="10.327"
                     value={lat}
                     onChange={(e) => setLat(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Longitude</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Longitude</label>
                   <input
                     type="text"
                     placeholder="76.9554"
                     value={lng}
                     onChange={(e) => setLng(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Image URL</label>
+                <label className="block text-slate-600 mb-1 font-bold">Image URL</label>
                 <input
                   type="url"
                   placeholder="https://images.unsplash.com/..."
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setShowNewModal(false)} className="border-zinc-800 text-zinc-400">Cancel</Button>
-                <Button type="submit" className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Save Suggestion to Supabase</Button>
+                <Button type="button" variant="outline" onClick={() => setShowNewModal(false)} className="border-sky-100 text-slate-600">Cancel</Button>
+                <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold">Save Suggestion to Supabase</Button>
               </div>
             </form>
           </div>

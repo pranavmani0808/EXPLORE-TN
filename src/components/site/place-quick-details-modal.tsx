@@ -163,7 +163,7 @@ export function PlaceQuickDetailsModal({
 
               {/* Top Badges */}
               <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500 text-white shadow-sm backdrop-blur-md">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary text-primary-foreground shadow-sm backdrop-blur-md">
                   {getCategoryLabel(place.category)}
                 </span>
                 {place.rating && (
@@ -406,7 +406,7 @@ export function PlaceQuickDetailsModal({
                     <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-sky-700 flex items-center gap-1.5">
                       <Compass className="size-4 text-sky-600" /> Nearby Places & Suggested Stops
                     </h3>
-                    <span className="text-xs text-slate-400 font-mono">
+                    <span className="text-xs text-slate-500 font-mono">
                       Within radius
                     </span>
                   </div>
@@ -466,7 +466,7 @@ export function PlaceQuickDetailsModal({
                     onClick={() => onToggleTrip(place)}
                     className={`w-full sm:w-auto flex-1 h-11 rounded-2xl font-black text-xs transition cursor-pointer ${
                       isAddedToTrip
-                        ? "bg-sky-600 text-white hover:bg-sky-700 shadow-md shadow-sky-600/20"
+                        ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-sky-600/20"
                         : "bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200"
                     }`}
                   >
@@ -495,7 +495,7 @@ export function PlaceQuickDetailsModal({
                 <Link
                   to="/place/$slug"
                   params={{ slug: place.slug }}
-                  className="w-full sm:w-auto h-11 px-5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition shadow-md shadow-sky-600/20"
+                  className="w-full sm:w-auto h-11 px-5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-extrabold inline-flex items-center justify-center gap-2 transition shadow-md shadow-sky-600/20"
                 >
                   <span>Open Full Guide</span>
                   <ExternalLink className="size-3.5" />

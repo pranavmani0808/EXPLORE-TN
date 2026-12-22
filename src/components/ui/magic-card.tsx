@@ -15,7 +15,7 @@ export function MagicCard({
   gradientSize = 250,
   gradientColor = "#3b82f620",
   gradientOpacity = 0.8,
-  gradientFrom = "#10b981",
+  gradientFrom = "#0EA5E9",
   gradientTo = "#3b82f6",
   ...props
 }: MagicCardProps) {
@@ -53,7 +53,7 @@ export function MagicCard({
         } as React.CSSProperties
       }
       className={cn(
-        "group relative flex size-full overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-6 text-slate-100 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:shadow-emerald-500/10",
+        "group relative flex size-full overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 p-6 text-slate-100 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:shadow-sky-500/10",
         className
       )}
       {...props}

@@ -82,11 +82,11 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
         className: `custom-hero-pin-${place.slug}`,
         html: `
           <div role="button" tabindex="0" aria-label="${escapeHtml(place.name)} map pin" title="${escapeHtml(place.name)}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
-            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(16,185,129,0.35); animation: ping 1.5s infinite;"></span>' : ''}
+            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ''}
             <div style="
-              background: ${isSelected ? '#10b981' : '#0f172a'};
-              color: ${isSelected ? '#000000' : '#ffffff'};
-              border: 2px solid ${isSelected ? '#6ee7b7' : '#38bdf8'};
+              background: ${isSelected ? '#0670B8' : '#FFFFFF'};
+              color: ${isSelected ? '#FFFFFF' : '#0670B8'};
+              border: 2px solid ${isSelected ? '#7DD3FC' : '#38bdf8'};
               width: ${isSelected ? '24px' : '20px'};
               height: ${isSelected ? '24px' : '20px'};
               border-radius: 50%;
@@ -96,7 +96,7 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
               box-shadow: 0 4px 14px rgba(0,0,0,0.5);
               transition: all 0.2s ease;
             ">
-              <span style="width: 6px; height: 6px; border-radius: 50%; background: ${isSelected ? '#000000' : '#38bdf8'};"></span>
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: ${isSelected ? '#FFFFFF' : '#0670B8'};"></span>
               <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">${escapeHtml(place.name)}</span>
             </div>
           </div>
@@ -131,16 +131,16 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
   }, [filteredPlaces, selectedPlace]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-4xl border border-white/15 bg-[#0B0F14] p-4 sm:p-6 shadow-2xl">
+    <div className="relative w-full overflow-hidden rounded-4xl border border-sky-100 bg-sky-50 p-4 sm:p-6 shadow-2xl">
       {/* Top Header Bar inside Map */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-20 relative">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-xl bg-zinc-900 border border-emerald-500/40 text-emerald-400 font-black text-xs shadow-md">
+          <span className="grid size-8 place-items-center rounded-xl bg-white border border-sky-500/40 text-sky-700 font-black text-xs shadow-md">
             TN
           </span>
           <div>
-            <h3 className="font-display text-base font-extrabold text-white tracking-tight leading-none">Tamil Nadu Live Spatial Map</h3>
-            <p className="text-xs text-emerald-400 font-mono mt-0.5">Real Geographic Map Tiles • CartoDB Dark Engine</p>
+            <h3 className="font-display text-base font-extrabold text-slate-900 tracking-tight leading-none">Tamil Nadu Live Spatial Map</h3>
+            <p className="text-xs text-sky-700 font-mono mt-0.5">Real Geographic Map Tiles • CartoDB Dark Engine</p>
           </div>
         </div>
 
@@ -153,10 +153,10 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 aria-pressed={isActive}
-                className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                   isActive
-                    ? "bg-emerald-500 text-black shadow-md ring-2 ring-emerald-400/80"
-                    : "bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white border border-white/10"
+                    ? "bg-primary text-primary-foreground shadow-md ring-2 ring-sky-400/80"
+                    : "bg-sky-50 text-slate-700 hover:bg-sky-50 hover:text-slate-900 border border-sky-100"
                 }`}
               >
                 {cat}
@@ -167,13 +167,13 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
       </div>
 
       {/* Main Map Container with Real Leaflet CartoDB Map Tiles */}
-      <div className="relative h-[480px] sm:h-[560px] w-full rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+      <div className="relative h-[480px] sm:h-[560px] w-full rounded-3xl overflow-hidden border border-sky-100 shadow-2xl">
         <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-10" />
 
         {/* Selected Place Overlay Card inside Map (Apple Maps Style) */}
         {selectedPlace && (
           <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-30 pointer-events-auto">
-            <div className="bg-[#121821]/95 border border-white/15 rounded-3xl p-4 shadow-2xl backdrop-blur-2xl text-white">
+            <div className="bg-white border border-sky-100 rounded-3xl p-4 shadow-2xl backdrop-blur-2xl text-slate-900">
               <div className="flex gap-3">
                 <img
                   src={selectedPlace.image}
@@ -182,27 +182,27 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full uppercase">
+                    <span className="text-xs font-bold px-2 py-0.5 bg-sky-500/20 text-sky-700 rounded-full uppercase">
                       {selectedPlace.category}
                     </span>
-                    <span className="text-xs text-amber-400 font-bold flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> {selectedPlace.rating}
+                    <span className="text-xs text-amber-700 font-bold flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-700" /> {selectedPlace.rating}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-white mt-1">{selectedPlace.name}</h4>
-                  <p className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-emerald-400" /> {selectedPlace.district} • {selectedPlace.weather}
+                  <h4 className="text-sm font-bold text-slate-900 mt-1">{selectedPlace.name}</h4>
+                  <p className="text-xs text-slate-600 flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 text-sky-700" /> {selectedPlace.district} • {selectedPlace.weather}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link
                       to="/place/$slug"
                       params={{ slug: selectedPlace.slug }}
-                      className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 font-bold text-black text-xs rounded-xl transition flex items-center gap-1"
+                      className="px-3 py-1.5 bg-primary hover:bg-primary/90 font-bold text-primary-foreground text-xs rounded-xl transition flex items-center gap-1"
                     >
                       Explore Place <ExternalLink className="w-3 h-3" />
                     </Link>
-                    <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-400" /> Verified
+                    <span className="text-xs font-mono text-slate-600 flex items-center gap-1">
+                      <ShieldCheck className="w-3 h-3 text-sky-700" /> Verified
                     </span>
                   </div>
                 </div>

@@ -141,7 +141,7 @@ export function LocationMiniExplorer({
             <div className="flex items-center gap-1.5 text-xs font-bold text-sky-600 font-mono">
               <MapPin className="w-3.5 h-3.5" /> {location.canonicalName || location.name}
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               {nearbyPlaces.length} places nearby · {selectedIds.length} in trip
             </p>
           </div>
@@ -150,7 +150,7 @@ export function LocationMiniExplorer({
             <button
               type="button"
               onClick={() => setPanelState("expanded")}
-              className="px-3 py-1.5 rounded-full bg-sky-500 text-black text-xs font-extrabold shadow-md hover:bg-emerald-400 transition cursor-pointer flex items-center gap-1"
+              className="px-3 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-extrabold shadow-md hover:bg-primary/90 transition cursor-pointer flex items-center gap-1"
             >
               <ChevronUp className="w-3.5 h-3.5" /> Expand
             </button>
@@ -158,7 +158,7 @@ export function LocationMiniExplorer({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-900 transition"
+                className="p-1 rounded-full text-slate-500 hover:text-slate-900 transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -178,8 +178,8 @@ export function LocationMiniExplorer({
           onClick={() => setPanelState("compact")}
           className="w-full flex flex-col items-center cursor-pointer py-1 group"
         >
-          <div className="w-12 h-1.5 rounded-full bg-white/20 group-hover:bg-emerald-400 transition" />
-          <span className="text-xs text-slate-400 uppercase tracking-widest mt-1 font-mono">
+          <div className="w-12 h-1.5 rounded-full bg-white/20 group-hover:bg-sky-400 transition" />
+          <span className="text-xs text-slate-500 uppercase tracking-widest mt-1 font-mono">
             Drag / Click to Collapse
           </span>
         </div>
@@ -193,7 +193,7 @@ export function LocationMiniExplorer({
             <h3 className="text-base font-black text-slate-900 leading-tight mt-0.5">
               {location.canonicalName || location.name}
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               {location.district}, {location.state} · {nearbyPlaces.length} places nearby
             </p>
           </div>
@@ -202,7 +202,7 @@ export function LocationMiniExplorer({
             <button
               type="button"
               onClick={() => setPanelState("compact")}
-              className="p-1 rounded-full text-slate-400 hover:text-slate-900 transition cursor-pointer"
+              className="p-1 rounded-full text-slate-500 hover:text-slate-900 transition cursor-pointer"
               title="Collapse"
             >
               <ChevronDown className="w-4 h-4" />
@@ -211,7 +211,7 @@ export function LocationMiniExplorer({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1 rounded-full text-slate-400 hover:text-slate-900 transition cursor-pointer"
+                className="p-1 rounded-full text-slate-500 hover:text-slate-900 transition cursor-pointer"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -227,8 +227,8 @@ export function LocationMiniExplorer({
             onClick={() => setActiveCategory("all")}
             className={`px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer ${
               activeCategory === "all"
-                ? "bg-sky-500 text-black shadow-md"
-                : "bg-white/5 text-slate-300 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "bg-white/5 text-slate-500 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
             }`}
           >
             All ({nearbyPlaces.length})
@@ -240,8 +240,8 @@ export function LocationMiniExplorer({
               onClick={() => setActiveCategory(cat)}
               className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition whitespace-nowrap cursor-pointer ${
                 activeCategory === cat
-                  ? "bg-sky-500 text-black shadow-md"
-                  : "bg-white/5 text-slate-300 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
+                  ? "bg-primary text-primary-foreground shadow-md"
+                  : "bg-white/5 text-slate-500 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
               }`}
             >
               {cat.replace("-", " ")}
@@ -280,18 +280,18 @@ export function LocationMiniExplorer({
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-slate-300 mt-1">
-                      <span className="flex items-center gap-0.5 text-amber-400 font-bold">
+                    <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
+                      <span className="flex items-center gap-0.5 text-amber-700 font-bold">
                         <Star className="w-3 h-3 fill-amber-400" /> {place.rating}
                       </span>
                       <span>·</span>
-                      <span className="capitalize text-slate-400">{place.primaryCategory}</span>
+                      <span className="capitalize text-slate-500">{place.primaryCategory}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-2 flex items-center justify-between pt-2 border-t border-slate-200">
-                  <span className="text-xs text-slate-400 font-mono truncate max-w-[180px]">
+                  <span className="text-xs text-slate-500 font-mono truncate max-w-[180px]">
                     {place.district}
                   </span>
 
@@ -305,8 +305,8 @@ export function LocationMiniExplorer({
                     }}
                     className={`px-2.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
                       isAdded
-                        ? "bg-sky-500/20 text-emerald-300 border border-sky-500/40"
-                        : "bg-sky-500 hover:bg-emerald-400 text-black font-extrabold shadow-md"
+                        ? "bg-sky-500/20 text-sky-700 border border-sky-500/40"
+                        : "bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold shadow-md"
                     }`}
                   >
                     {isAdded ? (
@@ -328,7 +328,7 @@ export function LocationMiniExplorer({
         {/* Sticky Bottom Build Trip Action Bar */}
         <div className="pt-3 border-t border-slate-200 space-y-2 shrink-0">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-slate-300 font-medium">Origin:</span>
+            <span className="text-slate-500 font-medium">Origin:</span>
             <select
               value={originMode === "current" ? "current" : customOriginId}
               onChange={(e) => {
@@ -351,7 +351,7 @@ export function LocationMiniExplorer({
 
           <Button
             onClick={handleBuildTrip}
-            className="w-full rounded-2xl bg-sky-500 hover:bg-emerald-600 text-black font-extrabold py-2.5 text-xs shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full rounded-2xl bg-sky-500 hover:bg-primary/90 text-primary-foreground font-extrabold py-2.5 text-xs shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" /> Build My Trip ({selectedIds.length} Places) <ArrowRight className="w-3.5 h-3.5" />
           </Button>

@@ -132,10 +132,10 @@ export function LiveDestinationIntelligencePanel({
 
   const accessBadgeClass =
     intel?.accessStatus === "CLOSED"
-      ? "bg-rose-500/15 text-rose-400 border-rose-500/30"
+      ? "bg-rose-500/15 text-rose-700 border-rose-500/30"
       : intel?.accessStatus === "LIMITED"
-      ? "bg-amber-500/15 text-amber-400 border-amber-500/30"
-      : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30";
+      ? "bg-amber-500/15 text-amber-700 border-amber-500/30"
+      : "bg-sky-500/15 text-sky-700 border-sky-500/30";
 
   return (
     <div className="rounded-3xl border border-border bg-card p-6 shadow-xl space-y-6">
@@ -143,7 +143,7 @@ export function LiveDestinationIntelligencePanel({
       <div className="flex items-start justify-between gap-4 border-b border-border/50 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-500 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-sky-700 bg-sky-500/10 px-2.5 py-0.5 rounded-full border border-sky-500/20">
               SPATIAL TRAVEL INTELLIGENCE
             </span>
             <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
@@ -154,7 +154,7 @@ export function LiveDestinationIntelligencePanel({
             {intel?.name || initialName}
           </h3>
           <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-            <MapPin className="size-3 text-emerald-500" /> {intel?.district || initialDistrict} District, {intel?.state || "Tamil Nadu"}
+            <MapPin className="size-3 text-sky-700" /> {intel?.district || initialDistrict} District, {intel?.state || "Tamil Nadu"}
           </p>
         </div>
 
@@ -164,7 +164,7 @@ export function LiveDestinationIntelligencePanel({
           title="Refresh Spatial Intelligence Data"
           className="p-2 rounded-xl bg-accent hover:bg-accent/80 text-muted-foreground hover:text-foreground transition cursor-pointer"
         >
-          <RefreshCw className={`size-4 ${loading ? "animate-spin text-emerald-500" : ""}`} />
+          <RefreshCw className={`size-4 ${loading ? "animate-spin text-sky-700" : ""}`} />
         </button>
       </div>
 
@@ -189,7 +189,7 @@ export function LiveDestinationIntelligencePanel({
         <div className="p-4 rounded-2xl bg-accent/40 border border-border/60 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <CloudSun className="size-8 text-amber-400" />
+              <CloudSun className="size-8 text-amber-700" />
               <div>
                 <p className="text-2xl font-extrabold font-serif text-foreground">
                   {intel?.weather?.temperatureC ?? 28.4}°C
@@ -200,17 +200,17 @@ export function LiveDestinationIntelligencePanel({
 
             <div className="text-right text-xs font-medium space-y-0.5">
               <p className="text-muted-foreground flex items-center justify-end gap-1">
-                <Droplets className="size-3 text-cyan-400" /> Humidity: <span className="font-bold text-foreground">{intel?.weather?.humidityPercent ?? 68}%</span>
+                <Droplets className="size-3 text-cyan-700" /> Humidity: <span className="font-bold text-foreground">{intel?.weather?.humidityPercent ?? 68}%</span>
               </p>
               <p className="text-muted-foreground flex items-center justify-end gap-1">
-                <Wind className="size-3 text-blue-400" /> Wind: <span className="font-bold text-foreground">{intel?.weather?.windSpeedKmh ?? 12} km/h</span>
+                <Wind className="size-3 text-blue-700" /> Wind: <span className="font-bold text-foreground">{intel?.weather?.windSpeedKmh ?? 12} km/h</span>
               </p>
             </div>
           </div>
 
           {intel?.weather?.ghatAdvisory && (
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-start gap-2">
-              <AlertTriangle className="size-3.5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 flex items-start gap-2">
+              <AlertTriangle className="size-3.5 text-amber-700 shrink-0 mt-0.5" />
               <span>{intel.weather.ghatAdvisory}</span>
             </div>
           )}
@@ -222,17 +222,17 @@ export function LiveDestinationIntelligencePanel({
         <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground">Experience & Terrain Assessment</p>
         <div className="grid grid-cols-3 gap-2 text-center">
           <div className="p-3 rounded-2xl bg-accent/40 border border-border/40">
-            <Footprints className="size-4 text-emerald-500 mx-auto mb-1" />
+            <Footprints className="size-4 text-sky-700 mx-auto mb-1" />
             <p className="text-xs font-mono text-muted-foreground uppercase">Terrain</p>
             <p className="text-xs font-bold text-foreground mt-0.5">{intel?.conditions?.trail || "Paved / Accessible"}</p>
           </div>
           <div className="p-3 rounded-2xl bg-accent/40 border border-border/40">
-            <Droplets className="size-4 text-cyan-500 mx-auto mb-1" />
+            <Droplets className="size-4 text-cyan-700 mx-auto mb-1" />
             <p className="text-xs font-mono text-muted-foreground uppercase">Ground</p>
             <p className="text-xs font-bold text-foreground mt-0.5">{intel?.conditions?.ground || "Good / Dry"}</p>
           </div>
           <div className="p-3 rounded-2xl bg-accent/40 border border-border/40">
-            <Eye className="size-4 text-amber-500 mx-auto mb-1" />
+            <Eye className="size-4 text-amber-700 mx-auto mb-1" />
             <p className="text-xs font-mono text-muted-foreground uppercase">Visibility</p>
             <p className="text-xs font-bold text-foreground mt-0.5">{intel?.conditions?.visibility || "Good"}</p>
           </div>
@@ -242,10 +242,10 @@ export function LiveDestinationIntelligencePanel({
       {/* 🛡️ DATA CONFIDENCE & PROVENANCE FOOTER */}
       <div className="pt-3 border-t border-border/50 flex items-center justify-between text-xs text-muted-foreground font-medium">
         <div className="flex items-center gap-1.5">
-          <Award className="size-3.5 text-emerald-500" />
+          <Award className="size-3.5 text-sky-700" />
           <span>Data Confidence: <strong className="text-foreground">{intel?.provenance?.confidenceScore || 95}%</strong></span>
         </div>
-        <div className="flex items-center gap-1 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+        <div className="flex items-center gap-1 text-xs font-mono text-sky-700 bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/20">
           {intel?.provenance?.verificationStatus || "VERIFIED"}
         </div>
       </div>

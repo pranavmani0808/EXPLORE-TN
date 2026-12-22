@@ -175,7 +175,7 @@ export function AeoFaqAuthoritySection() {
         {/* E-E-A-T Transparency Disclosure and Last Updated Timestamp */}
         <div className="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
+            <ShieldCheck className="size-4 text-sky-600 shrink-0" />
             <span>
               <strong>Editorial Disclosure:</strong> Written with AI assistance and independently verified by local Tamil Nadu explorers and official state tourism resources. No paid affiliate placements.
             </span>

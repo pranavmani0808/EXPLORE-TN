@@ -202,19 +202,19 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-2xl text-slate-900 dark:text-white overflow-hidden flex flex-col justify-between"
+        className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 dark:text-slate-900 overflow-hidden flex flex-col justify-between"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-sky-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <div className="grid size-10 place-items-center rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-700">
               <Users className="size-5" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">User Management & RBAC</h2>
-              <p className="text-xs text-slate-500 font-mono">Manage accounts, roles, permissions, and reactive session claims</p>
+              <h2 className="text-lg font-black text-slate-900 dark:text-slate-900">User Management & RBAC</h2>
+              <p className="text-xs text-slate-600 font-mono">Manage accounts, roles, permissions, and reactive session claims</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl cursor-pointer">
+          <button onClick={onClose} className="p-2 text-slate-600 hover:text-slate-600 dark:hover:text-slate-900 rounded-xl cursor-pointer">
             <X className="size-5" />
           </button>
         </div>
@@ -222,14 +222,14 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
         {userToDelete ? (
           <div className="py-6 space-y-4 font-sans">
             <div className="p-4 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-2xl space-y-2">
-              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-700 font-bold text-sm">
                 <AlertTriangle className="size-5" /> Confirm Account Soft Deletion
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300">
+              <p className="text-xs text-slate-600 dark:text-slate-700">
                 You are about to soft-delete user account <strong>"{userToDelete.name}"</strong> ({userToDelete.email}). This action will revoke platform access while preserving historical audit logs.
               </p>
               <div className="pt-2">
-                <label className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase">
+                <label className="text-xs font-mono text-slate-600 dark:text-slate-600 uppercase">
                   Type <span className="font-bold text-rose-600">DELETE</span> to confirm:
                 </label>
                 <input
@@ -237,7 +237,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                   placeholder="DELETE"
                   value={deleteConfirmText}
                   onChange={(e) => setDeleteConfirmText(e.target.value)}
-                  className="w-full h-9 px-3 mt-1 bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+                  className="w-full h-9 px-3 mt-1 bg-white dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-900 focus:outline-none focus:border-rose-500"
                 />
               </div>
             </div>
@@ -258,37 +258,37 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
           </div>
         ) : showAddForm ? (
           <form onSubmit={handleAddUser} className="py-4 space-y-4 font-sans">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Add New Platform User</h3>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-900">Add New Platform User</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">User Name</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">User Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Santhosh"
                   value={newUserName}
                   onChange={(e) => setNewUserName(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900"
                 />
               </div>
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">Email Address</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">Email Address</label>
                 <input
                   type="email"
                   required
                   placeholder="santhosh@exploretn.com"
                   value={newUserEmail}
                   onChange={(e) => setNewUserEmail(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900"
                 />
               </div>
             </div>
             <div>
-              <label className="text-xs font-mono text-slate-400 uppercase">Platform Role</label>
+              <label className="text-xs font-mono text-slate-600 uppercase">Platform Role</label>
               <select
                 value={newUserRole}
                 onChange={(e) => setNewUserRole(e.target.value as any)}
-                className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-bold text-sky-600 dark:text-sky-700"
               >
                 <option value="super_admin">Super Admin / Platform Owner</option>
                 <option value="admin">Admin (Privileged)</option>
@@ -304,7 +304,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
               <Button type="button" onClick={() => setShowAddForm(false)} variant="outline" size="sm" className="text-xs font-bold rounded-xl">
                 Cancel
               </Button>
-              <Button type="submit" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl">
+              <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl">
                 Create User
               </Button>
             </div>
@@ -313,27 +313,27 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
           <div className="flex-1 overflow-y-auto py-4 space-y-4">
             <button
               onClick={() => setSelectedUser(null)}
-              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-sky-600 dark:text-sky-700 hover:underline flex items-center gap-1 cursor-pointer"
             >
               ← Back to User Directory
             </button>
 
-            <div className="p-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl flex items-center justify-between">
+            <div className="p-4 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-2xl bg-emerald-600 text-white font-black text-lg">
+                <span className="grid size-12 place-items-center rounded-2xl bg-primary text-primary-foreground font-black text-lg">
                   {selectedUser.name.slice(0, 2).toUpperCase()}
                 </span>
                 <div>
-                  <h3 className="font-extrabold text-base text-slate-900 dark:text-white">{selectedUser.name}</h3>
-                  <p className="text-xs font-mono text-slate-500">{selectedUser.email}</p>
+                  <h3 className="font-extrabold text-base text-slate-900 dark:text-slate-900">{selectedUser.name}</h3>
+                  <p className="text-xs font-mono text-slate-600">{selectedUser.email}</p>
                 </div>
               </div>
-              <span className="px-3 py-1 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold rounded-full border border-emerald-500/30 uppercase">
+              <span className="px-3 py-1 bg-sky-500/10 text-sky-700 dark:text-sky-700 text-xs font-mono font-bold rounded-full border border-sky-500/30 uppercase">
                 {selectedUser.role}
               </span>
             </div>
 
-            <div className="flex border-b border-slate-200 dark:border-white/10 text-xs font-mono font-bold">
+            <div className="flex border-b border-slate-200 dark:border-sky-100 text-xs font-mono font-bold">
               {[
                 { id: "info", label: "Basic Info" },
                 { id: "permissions", label: "Permissions Matrix" },
@@ -345,8 +345,8 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                   onClick={() => setActiveUserTab(tab.id as any)}
                   className={`px-4 py-2 border-b-2 transition ${
                     activeUserTab === tab.id
-                      ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold"
-                      : "border-transparent text-slate-500 hover:text-slate-900"
+                      ? "border-sky-500 text-sky-600 dark:text-sky-700 font-bold"
+                      : "border-transparent text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {tab.label}
@@ -354,10 +354,10 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
               ))}
             </div>
 
-            <div className="p-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl font-mono text-xs space-y-2">
+            <div className="p-4 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl font-mono text-xs space-y-2">
               {activeUserTab === "info" && (
                 <div className="space-y-2 font-sans">
-                  <p><strong>Platform Role:</strong> <span className="font-mono text-emerald-600 font-bold uppercase">{selectedUser.role}</span></p>
+                  <p><strong>Platform Role:</strong> <span className="font-mono text-sky-600 font-bold uppercase">{selectedUser.role}</span></p>
                   <p><strong>Explorer Rank:</strong> <span className="font-mono text-amber-600 font-bold">Level 0 Explorer (0 / 100 XP)</span></p>
                   <p><strong>District Scope:</strong> {selectedUser.district || "Tamil Nadu Wide"}</p>
                   <p><strong>Status:</strong> {selectedUser.status}</p>
@@ -367,20 +367,20 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
 
               {activeUserTab === "permissions" && (
                 <div className="space-y-1 font-sans">
-                  <p className="text-emerald-600 dark:text-emerald-400 font-bold">✓ GIS Module Access Granted</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-bold">✓ Content Publishing Allowed</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-bold">✓ Audit Log Telemetry Granted</p>
+                  <p className="text-sky-600 dark:text-sky-700 font-bold">✓ GIS Module Access Granted</p>
+                  <p className="text-sky-600 dark:text-sky-700 font-bold">✓ Content Publishing Allowed</p>
+                  <p className="text-sky-600 dark:text-sky-700 font-bold">✓ Audit Log Telemetry Granted</p>
                 </div>
               )}
 
               {activeUserTab === "activity" && (
-                <p className="text-slate-500 font-sans">Active session initiated today at 10:21 AM.</p>
+                <p className="text-slate-600 font-sans">Active session initiated today at 10:21 AM.</p>
               )}
 
               {activeUserTab === "audit" && (
                 <div className="space-y-1 font-mono">
-                  <p className="text-slate-400">[10:21 AM] Login via authenticated credential verified</p>
-                  <p className="text-slate-400">[10:25 AM] Role RBAC claims synchronized</p>
+                  <p className="text-slate-600">[10:21 AM] Login via authenticated credential verified</p>
+                  <p className="text-slate-600">[10:25 AM] Role RBAC claims synchronized</p>
                 </div>
               )}
             </div>
@@ -389,25 +389,25 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
           <div className="flex-1 overflow-y-auto py-4 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-2.5 size-4 text-slate-600" />
                 <input
                   type="text"
                   placeholder="Search users by name or email..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-9 pl-10 pr-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full h-9 pl-10 pr-4 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900 focus:outline-none focus:border-sky-500"
                 />
               </div>
 
-              <Button onClick={() => setShowAddForm(true)} size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl cursor-pointer">
+              <Button onClick={() => setShowAddForm(true)} size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl cursor-pointer">
                 <Plus className="size-3.5 mr-1" /> Add User
               </Button>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 dark:border-white/10 rounded-2xl">
+            <div className="overflow-x-auto border border-slate-200 dark:border-sky-100 rounded-2xl">
               <table className="w-full text-left text-xs font-sans">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-xs uppercase">
+                  <tr className="bg-slate-50 dark:bg-sky-50 border-b border-slate-200 dark:border-sky-100 font-mono text-slate-600 text-xs uppercase">
                     <th className="py-2.5 px-3">User</th>
                     <th className="py-2.5 px-3">Platform Role</th>
                     <th className="py-2.5 px-3">Status</th>
@@ -415,22 +415,22 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                     <th className="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-white/10 font-mono">
+                <tbody className="divide-y divide-slate-200 dark:divide-sky-100 font-mono">
                   {filteredUsers.map((u) => {
                     const isSelf = currentUser && (u.id === currentUser.id || u.name === currentUser.name || u.email === currentUser.email);
 
                     return (
-                      <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-white/5">
+                      <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-sky-50">
                         <td className="py-3 px-3">
                           <div className="flex items-center gap-2.5">
-                            <span className="grid size-7 place-items-center rounded-lg bg-emerald-600 text-white font-black text-xs">
+                            <span className="grid size-7 place-items-center rounded-lg bg-primary text-primary-foreground font-black text-xs">
                               {u.name.slice(0, 2).toUpperCase()}
                             </span>
                             <div>
-                              <p className="font-bold text-slate-900 dark:text-white font-sans flex items-center gap-1.5">
-                                {u.name} {isSelf && <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">(You)</span>}
+                              <p className="font-bold text-slate-900 dark:text-slate-900 font-sans flex items-center gap-1.5">
+                                {u.name} {isSelf && <span className="text-xs font-mono text-sky-600 dark:text-sky-700 font-bold">(You)</span>}
                               </p>
-                              <p className="text-xs text-slate-500">{u.email}</p>
+                              <p className="text-xs text-slate-600">{u.email}</p>
                             </div>
                           </div>
                         </td>
@@ -439,7 +439,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                             disabled={currentUser?.role !== "super_admin"}
                             value={u.role}
                             onChange={(e) => handleRoleChange(u.id, e.target.value as any)}
-                            className="bg-transparent border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="bg-transparent border border-slate-200 dark:border-sky-100 rounded-lg px-2 py-1 text-xs font-bold text-sky-700 dark:text-sky-700 focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                             title={currentUser?.role !== "super_admin" ? "Only Super Admin can change roles" : "Change User Role"}
                           >
                             <option value="super_admin">Super Admin / Platform Owner</option>
@@ -453,15 +453,15 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                           </select>
                         </td>
                         <td className="py-3 px-3">
-                          <span className={`px-2 py-0.5 text-xs font-bold rounded-full border ${u.status === "ACTIVE" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30" : "bg-rose-500/10 text-rose-600 border-rose-500/30"}`}>
+                          <span className={`px-2 py-0.5 text-xs font-bold rounded-full border ${u.status === "ACTIVE" ? "bg-sky-500/10 text-sky-700 dark:text-sky-700 border-sky-500/30" : "bg-rose-500/10 text-rose-600 border-rose-500/30"}`}>
                             {u.status}
                           </span>
                         </td>
-                        <td className="py-3 px-3 text-slate-400 text-xs">{u.lastLogin}</td>
+                        <td className="py-3 px-3 text-slate-600 text-xs">{u.lastLogin}</td>
                         <td className="py-3 px-3 text-right space-x-1 font-sans">
                           <button
                             onClick={() => setSelectedUser(u)}
-                            className="p-1.5 text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                            className="p-1.5 text-slate-600 hover:text-slate-900 dark:hover:text-slate-900 cursor-pointer"
                             title="View 360 Workspace"
                           >
                             <Eye className="size-4" />
@@ -492,7 +492,7 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
           </div>
         )}
 
-        <div className="border-t border-slate-200 dark:border-white/10 pt-3 flex justify-end">
+        <div className="border-t border-slate-200 dark:border-sky-100 pt-3 flex justify-end">
           <Button onClick={onClose} variant="outline" size="sm" className="text-xs font-bold rounded-xl cursor-pointer">
             Close
           </Button>
@@ -637,25 +637,25 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-2xl text-slate-900 dark:text-white overflow-hidden flex flex-col justify-between"
+        className="w-full max-w-4xl max-h-[90vh] bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 dark:text-slate-900 overflow-hidden flex flex-col justify-between"
       >
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-slate-200 dark:border-sky-100 pb-4">
           <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
+            <div className="grid size-10 place-items-center rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-700">
               <MapPin className="size-5" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">Places GIS Manager</h2>
-              <p className="text-xs text-slate-500 font-mono">Verified geospatial destination database across 38 districts</p>
+              <h2 className="text-lg font-black text-slate-900 dark:text-slate-900">Places GIS Manager</h2>
+              <p className="text-xs text-slate-600 font-mono">Verified geospatial destination database across 38 districts</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-white rounded-xl cursor-pointer">
+          <button onClick={onClose} className="p-2 text-slate-600 hover:text-slate-600 dark:hover:text-slate-900 rounded-xl cursor-pointer">
             <X className="size-5" />
           </button>
         </div>
 
         {validationError && (
-          <div className="mt-3 p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-600 dark:text-amber-400 text-xs font-mono flex items-center justify-between">
+          <div className="mt-3 p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-600 dark:text-amber-700 text-xs font-mono flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertTriangle className="size-4 shrink-0" />
               <span>{validationError}</span>
@@ -666,38 +666,38 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
 
         {showAddForm ? (
           <form onSubmit={handleCreatePlace} className="py-4 space-y-4 font-sans">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Ingest Verified Destination Node</h3>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-900">Ingest Verified Destination Node</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">Place Name</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">Place Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Suruli Secret Waterfalls"
                   value={newPlaceName}
                   onChange={(e) => setNewPlaceName(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900"
                 />
               </div>
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">District</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">District</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Theni"
                   value={newPlaceDistrict}
                   onChange={(e) => setNewPlaceDistrict(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900"
                 />
               </div>
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">Category</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">Category</label>
                 <select
                   value={newPlaceCategory}
                   onChange={(e) => setNewPlaceCategory(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-400"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-700"
                 >
                   <option value="hill_station">Hill Station</option>
                   <option value="waterfall">Waterfall</option>
@@ -707,32 +707,32 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                 </select>
               </div>
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">Latitude (8.0°–13.6°N)</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">Latitude (8.0°–13.6°N)</label>
                 <input
                   type="text"
                   value={newPlaceLat}
                   onChange={(e) => setNewPlaceLat(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-mono text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-900"
                 />
               </div>
               <div>
-                <label className="text-xs font-mono text-slate-400 uppercase">Longitude (76.0°–80.5°E)</label>
+                <label className="text-xs font-mono text-slate-600 uppercase">Longitude (76.0°–80.5°E)</label>
                 <input
                   type="text"
                   value={newPlaceLng}
                   onChange={(e) => setNewPlaceLng(e.target.value)}
-                  className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-mono text-slate-900 dark:text-white"
+                  className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-900"
                 />
               </div>
             </div>
             <div>
-              <label className="text-xs font-mono text-slate-400 uppercase">Tagline / Short Summary</label>
+              <label className="text-xs font-mono text-slate-600 uppercase">Tagline / Short Summary</label>
               <input
                 type="text"
                 placeholder="70 hairpin bends mountain trail"
                 value={newPlaceTagline}
                 onChange={(e) => setNewPlaceTagline(e.target.value)}
-                className="w-full h-9 px-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white"
+                className="w-full h-9 px-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900"
               />
             </div>
             <div className="flex justify-end gap-2 pt-2">
@@ -748,15 +748,15 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
           <div className="flex-1 overflow-y-auto py-4 space-y-4">
             <button
               onClick={() => setSelectedPlace(null)}
-              className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-bold text-blue-600 dark:text-blue-700 hover:underline flex items-center gap-1 cursor-pointer"
             >
               ← Back to Places Directory
             </button>
 
-            <div className="relative h-36 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+            <div className="relative h-36 rounded-2xl overflow-hidden border border-slate-200 dark:border-sky-100">
               <img src={selectedPlace.image} alt={selectedPlace.name} className="size-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 flex flex-col justify-end text-white">
-                <span className="px-2.5 py-0.5 bg-emerald-500 text-black text-xs font-mono font-bold rounded-full w-fit uppercase">
+                <span className="px-2.5 py-0.5 bg-primary text-primary-foreground text-xs font-mono font-bold rounded-full w-fit uppercase">
                   VERIFIED DESTINATION
                 </span>
                 <h3 className="text-xl font-extrabold mt-1">{selectedPlace.name}</h3>
@@ -764,7 +764,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
               </div>
             </div>
 
-            <div className="flex border-b border-slate-200 dark:border-white/10 text-xs font-mono font-bold">
+            <div className="flex border-b border-slate-200 dark:border-sky-100 text-xs font-mono font-bold">
               {[
                 { id: "overview", label: "Overview & Provenance" },
                 { id: "gps", label: "Map & GPS Coordinates" },
@@ -776,8 +776,8 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                   onClick={() => setActivePlaceTab(tab.id as any)}
                   className={`px-4 py-2 border-b-2 transition ${
                     activePlaceTab === tab.id
-                      ? "border-blue-500 text-blue-600 dark:text-blue-400 font-bold"
-                      : "border-transparent text-slate-500 hover:text-slate-900"
+                      ? "border-blue-500 text-blue-600 dark:text-blue-700 font-bold"
+                      : "border-transparent text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {tab.label}
@@ -785,13 +785,13 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
               ))}
             </div>
 
-            <div className="p-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-xs font-mono space-y-3">
+            <div className="p-4 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl text-xs font-mono space-y-3">
               {activePlaceTab === "overview" && (
                 <div className="space-y-2 font-sans">
-                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">{selectedPlace.tagline}</p>
-                  <p className="text-xs text-slate-500">{selectedPlace.description}</p>
+                  <p className="text-sm font-semibold text-slate-800 dark:text-slate-800">{selectedPlace.tagline}</p>
+                  <p className="text-xs text-slate-600">{selectedPlace.description}</p>
                   <div className="pt-2 font-mono text-xs space-y-1">
-                    <p><strong>Source / Provenance:</strong> <span className="text-emerald-600 font-bold">Official Tourism Board & Forest Dept</span></p>
+                    <p><strong>Source / Provenance:</strong> <span className="text-sky-600 font-bold">Official Tourism Board & Forest Dept</span></p>
                     <p><strong>Category:</strong> {selectedPlace.category}</p>
                     <p><strong>Distance:</strong> {selectedPlace.distanceFromChennai} from Chennai</p>
                     <p><strong>Best Time:</strong> {selectedPlace.bestMonths.join(", ")}</p>
@@ -801,24 +801,24 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
 
               {activePlaceTab === "gps" && (
                 <div className="space-y-3 font-sans">
-                  <p className="text-xs text-slate-500 font-mono">Edit exact WGS84 latitude & longitude coordinates:</p>
+                  <p className="text-xs text-slate-600 font-mono">Edit exact WGS84 latitude & longitude coordinates:</p>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-xs font-mono text-slate-400 uppercase">Latitude</label>
+                      <label className="text-xs font-mono text-slate-600 uppercase">Latitude</label>
                       <input
                         type="text"
                         value={lat}
                         onChange={(e) => setLat(e.target.value)}
-                        className="w-full h-9 px-3 bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-mono text-slate-900 dark:text-white"
+                        className="w-full h-9 px-3 bg-white dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-900"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-mono text-slate-400 uppercase">Longitude</label>
+                      <label className="text-xs font-mono text-slate-600 uppercase">Longitude</label>
                       <input
                         type="text"
                         value={lng}
                         onChange={(e) => setLng(e.target.value)}
-                        className="w-full h-9 px-3 bg-white dark:bg-black/30 border border-slate-200 dark:border-white/10 rounded-xl text-xs font-mono text-slate-900 dark:text-white"
+                        className="w-full h-9 px-3 bg-white dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs font-mono text-slate-900 dark:text-slate-900"
                       />
                     </div>
                   </div>
@@ -830,8 +830,8 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
 
               {activePlaceTab === "history" && (
                 <div className="space-y-2 font-mono">
-                  <p className="text-slate-400">[July 21] Pranav (SUPER_ADMIN) Created Place Node</p>
-                  <p className="text-slate-400">[July 24] Pranav (SUPER_ADMIN) Verified WGS84 Geofence</p>
+                  <p className="text-slate-600">[July 21] Pranav (SUPER_ADMIN) Created Place Node</p>
+                  <p className="text-slate-600">[July 24] Pranav (SUPER_ADMIN) Verified WGS84 Geofence</p>
                 </div>
               )}
             </div>
@@ -840,13 +840,13 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
           <div className="flex-1 overflow-y-auto py-4 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-2.5 size-4 text-slate-600" />
                 <input
                   type="text"
                   placeholder="Search places by name or district..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-9 pl-10 pr-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white focus:outline-none focus:border-blue-500"
+                  className="w-full h-9 pl-10 pr-4 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-xl text-xs text-slate-900 dark:text-slate-900 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -855,10 +855,10 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
               </Button>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 dark:border-white/10 rounded-2xl">
+            <div className="overflow-x-auto border border-slate-200 dark:border-sky-100 rounded-2xl">
               <table className="w-full text-left text-xs font-sans">
                 <thead>
-                  <tr className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 font-mono text-slate-500 text-xs uppercase">
+                  <tr className="bg-slate-50 dark:bg-sky-50 border-b border-slate-200 dark:border-sky-100 font-mono text-slate-600 text-xs uppercase">
                     <th className="py-2.5 px-3">Destination</th>
                     <th className="py-2.5 px-3">District</th>
                     <th className="py-2.5 px-3">Category</th>
@@ -866,21 +866,21 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                     <th className="py-2.5 px-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-white/10 font-mono">
+                <tbody className="divide-y divide-slate-200 dark:divide-sky-100 font-mono">
                   {filtered.map((p) => (
-                    <tr key={p.slug} className="hover:bg-slate-50 dark:hover:bg-white/5">
-                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-white font-sans">{p.name}</td>
-                      <td className="py-3 px-3 text-slate-600 dark:text-slate-300">{p.district}</td>
-                      <td className="py-3 px-3 text-blue-600 dark:text-blue-400 capitalize">{p.category}</td>
+                    <tr key={p.slug} className="hover:bg-slate-50 dark:hover:bg-sky-50">
+                      <td className="py-3 px-3 font-bold text-slate-900 dark:text-slate-900 font-sans">{p.name}</td>
+                      <td className="py-3 px-3 text-slate-600 dark:text-slate-700">{p.district}</td>
+                      <td className="py-3 px-3 text-blue-600 dark:text-blue-700 capitalize">{p.category}</td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-xs font-bold rounded-full border border-emerald-500/30 uppercase">
+                        <span className="px-2 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-700 text-xs font-bold rounded-full border border-sky-500/30 uppercase">
                           VERIFIED
                         </span>
                       </td>
                       <td className="py-3 px-3 text-right space-x-1 font-sans">
                         <button
                           onClick={() => setSelectedPlace(p)}
-                          className="p-1.5 text-slate-400 hover:text-blue-600 cursor-pointer"
+                          className="p-1.5 text-slate-600 hover:text-blue-600 cursor-pointer"
                           title="Open 360 Workspace"
                         >
                           <Eye className="size-4" />
@@ -894,7 +894,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
           </div>
         )}
 
-        <div className="border-t border-slate-200 dark:border-white/10 pt-3 flex justify-end">
+        <div className="border-t border-slate-200 dark:border-sky-100 pt-3 flex justify-end">
           <Button onClick={onClose} variant="outline" size="sm" className="text-xs font-bold rounded-xl cursor-pointer">
             Close
           </Button>

@@ -129,23 +129,23 @@ function OnboardingPage() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
             {/* Photo Capture / Avatar Box */}
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-5 space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+            <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-sky-700">
                 <Camera className="size-4" />
                 <span>PROFILE AVATAR PHOTO</span>
               </div>
               
-              <div className="size-28 mx-auto rounded-full bg-zinc-900 border-2 border-dashed border-zinc-700 flex flex-col items-center justify-center text-zinc-400 hover:border-amber-400/60 transition cursor-pointer">
-                <User className="size-8 text-amber-400/80 mb-1" />
+              <div className="size-28 mx-auto rounded-full bg-white border-2 border-dashed border-sky-100 flex flex-col items-center justify-center text-slate-600 hover:border-sky-400/60 transition cursor-pointer">
+                <User className="size-8 text-sky-700 mb-1" />
                 <span className="text-xs font-semibold">Upload Photo</span>
               </div>
 
               {/* Photo Guidelines Callout Box */}
-              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 space-y-2 text-xs text-amber-200/90">
-                <p className="font-bold text-amber-300 flex items-center gap-1.5">
+              <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3.5 space-y-2 text-xs text-sky-700">
+                <p className="font-bold text-sky-700 flex items-center gap-1.5">
                   <span>⚠️ Photo Guidelines</span>
                 </p>
-                <ul className="list-disc list-inside space-y-1 text-xs text-zinc-400">
+                <ul className="list-disc list-inside space-y-1 text-xs text-slate-600">
                   <li>Face should be clearly visible</li>
                   <li>Good lighting without harsh outdoor glare</li>
                   <li>Clear portrait or adventure outdoor gear shot</li>
@@ -156,27 +156,27 @@ function OnboardingPage() {
             {/* Identity Fields */}
             <div className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Explorer Handle / Full Name <span className="text-red-400">*</span>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Explorer Handle / Full Name <span className="text-red-700">*</span>
                 </label>
                 <input
                   type="text"
                   value={explorerHandle}
                   onChange={(e) => setExplorerHandle(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full rounded-xl border border-sky-100 bg-sky-50 px-4 py-2.5 text-xs text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
                   placeholder="e.g. Pranav R (Madurai Explorer)"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-zinc-400">
-                  Home Base City <span className="text-red-400">*</span>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Home Base City <span className="text-red-700">*</span>
                 </label>
                 <input
                   type="text"
                   value={baseCity}
                   onChange={(e) => setBaseCity(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                  className="w-full rounded-xl border border-sky-100 bg-sky-50 px-4 py-2.5 text-xs text-slate-900 focus:border-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-400"
                   placeholder="e.g. Chennai / Coimbatore"
                 />
               </div>
@@ -188,7 +188,7 @@ function OnboardingPage() {
       {/* STEP 2: TRAVEL STYLES */}
       {currentStepIndex === 1 && (
         <div className="space-y-6">
-          <p className="text-xs text-zinc-400">Select all travel styles that match your Tamil Nadu interests.</p>
+          <p className="text-xs text-slate-600">Select all travel styles that match your Tamil Nadu interests.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {TRAVEL_STYLES.map((style) => {
               const isSelected = selectedStyles.includes(style.id);
@@ -198,16 +198,16 @@ function OnboardingPage() {
                   onClick={() => toggleStyle(style.id)}
                   className={`p-4 rounded-2xl border cursor-pointer transition-all ${
                     isSelected
-                      ? "bg-amber-500/10 border-amber-500/60 shadow-lg shadow-amber-500/10 text-white"
-                      : "bg-zinc-950/50 border-zinc-800 hover:border-zinc-700 text-zinc-300"
+                      ? "bg-sky-500/10 border-sky-500/60 shadow-lg shadow-sky-500/10 text-slate-900"
+                      : "bg-sky-50 border-sky-100 hover:border-sky-100 text-slate-700"
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-2xl">{style.icon}</span>
-                    {isSelected && <Check className="size-4 text-amber-400" />}
+                    {isSelected && <Check className="size-4 text-sky-700" />}
                   </div>
                   <h4 className="font-bold text-sm mt-2">{style.label}</h4>
-                  <p className="text-xs text-zinc-400 mt-1">{style.desc}</p>
+                  <p className="text-xs text-slate-600 mt-1">{style.desc}</p>
                 </div>
               );
             })}
@@ -218,7 +218,7 @@ function OnboardingPage() {
       {/* STEP 3: TARGET DESTINATIONS */}
       {currentStepIndex === 2 && (
         <div className="space-y-6">
-          <p className="text-xs text-zinc-400">We'll prioritize routes & hidden spots near your chosen destinations.</p>
+          <p className="text-xs text-slate-600">We'll prioritize routes & hidden spots near your chosen destinations.</p>
           <div className="flex flex-wrap gap-2.5">
             {DISTRICT_SELECTIONS.map((district) => {
               const isSelected = selectedDistricts.includes(district);
@@ -229,8 +229,8 @@ function OnboardingPage() {
                   onClick={() => toggleDistrict(district)}
                   className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 cursor-pointer transition ${
                     isSelected
-                      ? "bg-amber-400 text-zinc-950 border-amber-300 font-extrabold shadow-md shadow-amber-500/20"
-                      : "bg-zinc-950 border-zinc-800 text-zinc-300 hover:border-zinc-700"
+                      ? "bg-primary text-primary-foreground border-sky-300 font-extrabold shadow-md shadow-sky-500/20"
+                      : "bg-sky-50 border-sky-100 text-slate-700 hover:border-sky-100"
                   }`}
                 >
                   <MapPin className="size-3.5" />
@@ -246,10 +246,10 @@ function OnboardingPage() {
       {currentStepIndex === 3 && (
         <div className="space-y-6">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">
               🚗 Vehicle / Mode of Transit
             </h4>
-            <p className="text-xs text-zinc-400 mb-3">
+            <p className="text-xs text-slate-600 mb-3">
               Essential for calculating ghat road clearance, hair-pin curves, and range estimates.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -264,8 +264,8 @@ function OnboardingPage() {
                   onClick={() => setVehicleType(v.id)}
                   className={`p-3 rounded-xl border text-center cursor-pointer transition ${
                     vehicleType === v.id
-                      ? "bg-amber-500/10 border-amber-400 text-white font-bold"
-                      : "bg-zinc-950/50 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                      ? "bg-sky-500/10 border-sky-400 text-slate-900 font-bold"
+                      : "bg-sky-50 border-sky-100 text-slate-600 hover:border-sky-100"
                   }`}
                 >
                   <div className="text-xl mb-1">{v.icon}</div>
@@ -276,10 +276,10 @@ function OnboardingPage() {
           </div>
 
           <div className="pt-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">
               💰 Budget Tier
             </h4>
-            <p className="text-xs text-zinc-400 mb-3">Used by AI Travel Planner to recommend appropriate stays and food joints.</p>
+            <p className="text-xs text-slate-600 mb-3">Used by AI Travel Planner to recommend appropriate stays and food joints.</p>
             <div className="space-y-3">
             {[
               { id: "budget", label: "Budget Explorer", price: "₹800 - ₹2,000 / day", desc: "Backpacker hostels, local state buses, authentic mess food" },
@@ -291,15 +291,15 @@ function OnboardingPage() {
                 onClick={() => setBudgetTier(tier.id as any)}
                 className={`p-4 rounded-2xl border cursor-pointer transition ${
                   budgetTier === tier.id
-                    ? "bg-amber-500/10 border-amber-500/60 text-white"
-                    : "bg-zinc-950/50 border-zinc-800 text-zinc-400 hover:border-zinc-700"
+                    ? "bg-sky-500/10 border-sky-500/60 text-slate-900"
+                    : "bg-sky-50 border-sky-100 text-slate-600 hover:border-sky-100"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-sm text-white">{tier.label}</h4>
-                  <span className="text-xs font-mono text-amber-400">{tier.price}</span>
+                  <h4 className="font-bold text-sm text-slate-900">{tier.label}</h4>
+                  <span className="text-xs font-mono text-sky-700">{tier.price}</span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-1">{tier.desc}</p>
+                <p className="text-xs text-slate-600 mt-1">{tier.desc}</p>
               </div>
             ))}
             </div>
@@ -310,12 +310,12 @@ function OnboardingPage() {
       {/* STEP 5: CONSENT & SAFETY */}
       {currentStepIndex === 4 && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-5 space-y-3">
-            <h4 className="text-sm font-extrabold text-white flex items-center gap-2">
-              <Shield className="size-4 text-emerald-400" />
+          <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 space-y-3">
+            <h4 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <Shield className="size-4 text-sky-700" />
               <span>Ghat Trail Safety & Eco-Travel Commitment</span>
             </h4>
-            <p className="text-xs text-zinc-300 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               By completing your Explorer Registration, you agree to comply with Forest Department guidelines in Western Ghats reserve areas, respect local heritage customs at Dravidian temple sites, and maintain non-polluting travel habits.
             </p>
 
@@ -324,9 +324,9 @@ function OnboardingPage() {
                 type="checkbox"
                 checked={agreedToSafety}
                 onChange={(e) => setAgreedToSafety(e.target.checked)}
-                className="size-4 rounded border-zinc-700 bg-zinc-900 text-amber-500 focus:ring-amber-400"
+                className="size-4 rounded border-sky-100 bg-white text-sky-500 focus:ring-sky-400"
               />
-              <span className="text-xs text-zinc-300 font-medium">
+              <span className="text-xs text-slate-700 font-medium">
                 I agree to the ExploreTN Community Safety & Eco-Travel Guidelines
               </span>
             </label>

@@ -109,10 +109,10 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
   if (isLoading || !metrics) {
     return (
       <div className="space-y-6 font-sans">
-        <div className="h-16 rounded-3xl bg-slate-100 dark:bg-white/5 animate-pulse" />
+        <div className="h-16 rounded-3xl bg-slate-100 dark:bg-sky-50 animate-pulse" />
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
           {[...Array(7)].map((_, i) => (
-            <div key={i} className="h-24 rounded-2xl bg-slate-100 dark:bg-white/5 animate-pulse" />
+            <div key={i} className="h-24 rounded-2xl bg-slate-100 dark:bg-sky-50 animate-pulse" />
           ))}
         </div>
       </div>
@@ -122,14 +122,14 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
   return (
     <div className="space-y-6 font-sans animate-in fade-in duration-300">
       {/* 1. Truthful Telemetry Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-3xl bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 text-xs font-mono shadow-sm text-slate-900 dark:text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-3xl bg-white dark:bg-white border border-slate-200 dark:border-sky-100 text-xs font-mono shadow-sm text-slate-900 dark:text-slate-900">
         <div className="flex items-center gap-4 flex-wrap">
-          <span className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-400">
-            <span className="size-2 rounded-full bg-emerald-500 animate-ping" /> Database Telemetry & Analytics Active
+          <span className="flex items-center gap-1.5 font-bold text-sky-700 dark:text-sky-700">
+            <span className="size-2 rounded-full bg-sky-500 animate-ping" /> Database Telemetry & Analytics Active
           </span>
-          <span className="text-slate-500">Storage: {metrics.storageUsedGB}</span>
-          <span className="text-slate-500">• Latency: {metrics.avgLatencyMs}ms</span>
-          <span className="text-slate-500">• Actor: {currentUser?.name || "Pranav"} ({currentUser?.role.toUpperCase() || "SUPER_ADMIN"})</span>
+          <span className="text-slate-600">Storage: {metrics.storageUsedGB}</span>
+          <span className="text-slate-600">• Latency: {metrics.avgLatencyMs}ms</span>
+          <span className="text-slate-600">• Actor: {currentUser?.name || "Pranav"} ({currentUser?.role.toUpperCase() || "SUPER_ADMIN"})</span>
         </div>
 
         <div className="flex items-center gap-2">
@@ -137,7 +137,7 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
             size="sm"
             onClick={loadData}
             variant="ghost"
-            className="h-7 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 cursor-pointer"
+            className="h-7 text-xs font-bold text-slate-600 dark:text-slate-700 hover:text-slate-900 cursor-pointer"
           >
             <RefreshCw className="size-3 mr-1" /> Refresh Telemetry
           </Button>
@@ -145,9 +145,9 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
       </div>
 
       {/* 2. Top Operations Quick Actions Bar */}
-      <div className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 text-slate-900 dark:text-white">
+      <div className="bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 text-slate-900 dark:text-slate-900">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-600">
             ⚡ Quick Actions:
           </span>
         </div>
@@ -156,7 +156,7 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
           <Button
             size="sm"
             onClick={() => setIsPlacesModalOpen(true)}
-            className="bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white dark:text-black font-extrabold text-xs rounded-xl cursor-pointer"
+            className="bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-extrabold text-xs rounded-xl cursor-pointer"
           >
             <Plus className="size-3.5 mr-1" /> Add Place
           </Button>
@@ -165,105 +165,105 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
             size="sm"
             onClick={() => onNavigateTab("routes")}
             variant="outline"
-            className="border-slate-200 dark:border-white/15 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 text-xs font-bold rounded-xl cursor-pointer"
+            className="border-slate-200 dark:border-sky-100 text-slate-800 dark:text-slate-800 hover:bg-slate-100 dark:hover:bg-sky-50 text-xs font-bold rounded-xl cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" /> Create Route
+            <Plus className="size-3.5 mr-1 text-sky-600 dark:text-sky-700" /> Create Route
           </Button>
 
           <Button
             size="sm"
             onClick={() => onNavigateTab("media")}
             variant="outline"
-            className="border-slate-200 dark:border-white/15 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 text-xs font-bold rounded-xl cursor-pointer"
+            className="border-slate-200 dark:border-sky-100 text-slate-800 dark:text-slate-800 hover:bg-slate-100 dark:hover:bg-sky-50 text-xs font-bold rounded-xl cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" /> Upload Media
+            <Plus className="size-3.5 mr-1 text-sky-600 dark:text-sky-700" /> Upload Media
           </Button>
 
           <Button
             size="sm"
             onClick={() => setIsUserModalOpen(true)}
             variant="outline"
-            className="border-slate-200 dark:border-white/15 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 text-xs font-bold rounded-xl cursor-pointer"
+            className="border-slate-200 dark:border-sky-100 text-slate-800 dark:text-slate-800 hover:bg-slate-100 dark:hover:bg-sky-50 text-xs font-bold rounded-xl cursor-pointer"
           >
-            <Plus className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" /> Invite Manager
+            <Plus className="size-3.5 mr-1 text-sky-600 dark:text-sky-700" /> Invite Manager
           </Button>
 
           <Button
             size="sm"
             onClick={handleRunBackup}
             variant="secondary"
-            className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white font-bold text-xs rounded-xl cursor-pointer"
+            className="bg-slate-100 dark:bg-sky-50 text-slate-900 dark:text-slate-900 font-bold text-xs rounded-xl cursor-pointer"
           >
-            <Database className="size-3.5 mr-1 text-emerald-600 dark:text-emerald-400" /> Backup Database
+            <Database className="size-3.5 mr-1 text-sky-600 dark:text-sky-700" /> Backup Database
           </Button>
         </div>
       </div>
 
       {backupStatus && (
-        <div className="p-3 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-2xl text-xs font-mono text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-between">
+        <div className="p-3 bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 rounded-2xl text-xs font-mono text-sky-800 dark:text-sky-700 font-bold flex items-center justify-between">
           <span>{backupStatus}</span>
-          <button onClick={() => setBackupStatus(null)} className="text-slate-400 hover:text-slate-600">✕</button>
+          <button onClick={() => setBackupStatus(null)} className="text-slate-600 hover:text-slate-600">✕</button>
         </div>
       )}
 
       {/* 3. Clickable Metric Entry Point Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-7 gap-3">
         {[
-          { label: "Registered Users", val: metrics.registeredUsers, sub: `${metrics.activeUsersToday} Active Session`, icon: Users, color: "text-emerald-600 dark:text-emerald-400", onClick: () => setIsUserModalOpen(true) },
-          { label: "Total Places", val: metrics.totalPlaces, sub: `${metrics.verifiedPlaces} Verified • ${metrics.pendingPlaces} Pending`, icon: MapPin, color: "text-blue-600 dark:text-blue-400", onClick: () => setIsPlacesModalOpen(true) },
-          { label: "Total Routes", val: metrics.totalRoutes, sub: `${metrics.totalRoutes} Verified Routes`, icon: RouteIcon, color: "text-amber-600 dark:text-amber-400", onClick: () => onNavigateTab("routes") },
-          { label: "Media Assets", val: metrics.mediaAssets, sub: `${metrics.mediaAssets} DAM Uploads`, icon: FolderKanban, color: "text-purple-600 dark:text-purple-400", onClick: () => onNavigateTab("media") },
-          { label: "Published Stories", val: metrics.publishedStories, sub: `${metrics.publishedStories} Community Stories`, icon: FileText, color: "text-teal-600 dark:text-teal-400", onClick: () => onNavigateTab("cms") },
-          { label: "Pending Reviews", val: metrics.pendingReviews, sub: `${metrics.pendingReviews} Flags Pending`, icon: CheckCircle2, color: "text-rose-600 dark:text-rose-400", onClick: () => onNavigateTab("moderation") },
+          { label: "Registered Users", val: metrics.registeredUsers, sub: `${metrics.activeUsersToday} Active Session`, icon: Users, color: "text-sky-600 dark:text-sky-700", onClick: () => setIsUserModalOpen(true) },
+          { label: "Total Places", val: metrics.totalPlaces, sub: `${metrics.verifiedPlaces} Verified • ${metrics.pendingPlaces} Pending`, icon: MapPin, color: "text-blue-600 dark:text-blue-700", onClick: () => setIsPlacesModalOpen(true) },
+          { label: "Total Routes", val: metrics.totalRoutes, sub: `${metrics.totalRoutes} Verified Routes`, icon: RouteIcon, color: "text-amber-600 dark:text-amber-700", onClick: () => onNavigateTab("routes") },
+          { label: "Media Assets", val: metrics.mediaAssets, sub: `${metrics.mediaAssets} DAM Uploads`, icon: FolderKanban, color: "text-sky-600 dark:text-sky-700", onClick: () => onNavigateTab("media") },
+          { label: "Published Stories", val: metrics.publishedStories, sub: `${metrics.publishedStories} Community Stories`, icon: FileText, color: "text-sky-600 dark:text-sky-700", onClick: () => onNavigateTab("cms") },
+          { label: "Pending Reviews", val: metrics.pendingReviews, sub: `${metrics.pendingReviews} Flags Pending`, icon: CheckCircle2, color: "text-rose-600 dark:text-rose-700", onClick: () => onNavigateTab("moderation") },
           { label: "Weather Alerts", val: metrics.weatherAlerts, sub: `${metrics.weatherAlerts} Active Warnings`, icon: CloudRain, color: "text-amber-500", onClick: () => onNavigateTab("weather") },
         ].map((m) => (
           <button
             key={m.label}
             onClick={m.onClick}
-            className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-emerald-500/40 transition text-slate-900 dark:text-white flex flex-col justify-between text-left cursor-pointer group"
+            className="bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-sky-500/40 transition text-slate-900 dark:text-slate-900 flex flex-col justify-between text-left cursor-pointer group"
           >
             <div>
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 mb-1">
-                <span className="text-xs font-mono font-bold uppercase truncate group-hover:text-emerald-600 dark:group-hover:text-emerald-400">{m.label}</span>
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-600 mb-1">
+                <span className="text-xs font-mono font-bold uppercase truncate group-hover:text-sky-600 dark:group-hover:text-sky-700">{m.label}</span>
                 <m.icon className={`size-4 ${m.color} group-hover:scale-110 transition-transform`} />
               </div>
-              <p className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{m.val}</p>
+              <p className="text-3xl font-extrabold text-slate-900 dark:text-slate-900 tracking-tight">{m.val}</p>
             </div>
-            <p className="mt-2 text-xs font-mono text-slate-500 dark:text-slate-400 truncate flex items-center justify-between">
+            <p className="mt-2 text-xs font-mono text-slate-600 dark:text-slate-600 truncate flex items-center justify-between">
               <span>{m.sub}</span>
-              <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 text-emerald-600 transition-opacity" />
+              <ArrowUpRight className="size-3 opacity-0 group-hover:opacity-100 text-sky-600 transition-opacity" />
             </p>
           </button>
         ))}
       </div>
 
       {/* 4. Real Analytics Telemetry (Truthful Event Stream) */}
-      <div className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-white space-y-4">
+      <div className="bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-slate-900 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-            <Activity className="size-5 text-emerald-600 dark:text-emerald-400" /> Today's Product Analytics Stream
+          <h3 className="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-slate-900">
+            <Activity className="size-5 text-sky-600 dark:text-sky-700" /> Today's Product Analytics Stream
           </h3>
-          <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+          <span className="text-xs font-mono text-sky-700 dark:text-sky-700 font-bold">
             {analyticsEvents.length} Recorded Interaction Events Today
           </span>
         </div>
 
         {analyticsEvents.length === 0 ? (
-          <div className="p-8 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-center space-y-1 font-mono text-xs text-slate-500">
+          <div className="p-8 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl text-center space-y-1 font-mono text-xs text-slate-600">
             No activity recorded today.
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs max-h-48 overflow-y-auto pr-1">
             {analyticsEvents.map((evt) => (
-              <div key={evt.id} className="p-3 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl space-y-1">
+              <div key={evt.id} className="p-3 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-bold rounded-full text-xs uppercase border border-emerald-500/20">
+                  <span className="px-2 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-700 font-bold rounded-full text-xs uppercase border border-sky-500/20">
                     {evt.eventType.replace("_", " ")}
                   </span>
-                  <span className="text-xs text-slate-400">{evt.timestamp}</span>
+                  <span className="text-xs text-slate-600">{evt.timestamp}</span>
                 </div>
-                <p className="font-sans text-xs text-slate-800 dark:text-white font-bold truncate">{evt.details || evt.eventType}</p>
-                <p className="text-xs text-slate-500">User: {evt.userName}</p>
+                <p className="font-sans text-xs text-slate-800 dark:text-slate-900 font-bold truncate">{evt.details || evt.eventType}</p>
+                <p className="text-xs text-slate-600">User: {evt.userName}</p>
               </div>
             ))}
           </div>
@@ -272,34 +272,34 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
 
       {/* 5. Real Audit Log Feed */}
       <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-6">
-        <div className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-white space-y-4">
+        <div className="bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-slate-900 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-                <Activity className="size-5 text-emerald-600 dark:text-emerald-400" /> Database Audit Log Timeline
+              <h3 className="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-slate-900">
+                <Activity className="size-5 text-sky-600 dark:text-sky-700" /> Database Audit Log Timeline
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Real event records from public.audit_logs</p>
+              <p className="text-xs text-slate-600 dark:text-slate-600 font-mono mt-0.5">Real event records from public.audit_logs</p>
             </div>
-            <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400 flex items-center gap-1 font-bold">
-              <Radio className="size-3 animate-pulse text-emerald-600" /> Live Feed
+            <span className="text-xs font-mono text-sky-700 dark:text-sky-700 flex items-center gap-1 font-bold">
+              <Radio className="size-3 animate-pulse text-sky-600" /> Live Feed
             </span>
           </div>
 
           {auditLogs.length === 0 ? (
-            <div className="p-8 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-center space-y-1 font-mono text-xs text-slate-500">
+            <div className="p-8 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl text-center space-y-1 font-mono text-xs text-slate-600">
               No activity logs recorded yet. Start by creating or editing a place.
             </div>
           ) : (
             <div className="space-y-2.5 font-mono text-xs">
               {auditLogs.map((log) => (
-                <div key={log.id} className="p-3.5 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl flex items-center justify-between gap-3">
+                <div key={log.id} className="p-3.5 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-slate-400 font-bold shrink-0">[{log.timestamp}]</span>
-                    <span className="font-sans text-xs text-slate-800 dark:text-white truncate">
-                      <strong className="text-emerald-700 dark:text-emerald-400">{log.performedBy}</strong> • <span className="font-mono text-xs text-amber-600 dark:text-amber-400 font-bold uppercase">{log.performedByRole}</span> • <span className="font-semibold">{log.action}</span> <span className="font-mono text-slate-600 dark:text-slate-300">"{log.entityName}"</span>
+                    <span className="text-slate-600 font-bold shrink-0">[{log.timestamp}]</span>
+                    <span className="font-sans text-xs text-slate-800 dark:text-slate-900 truncate">
+                      <strong className="text-sky-700 dark:text-sky-700">{log.performedBy}</strong> • <span className="font-mono text-xs text-amber-600 dark:text-amber-700 font-bold uppercase">{log.performedByRole}</span> • <span className="font-semibold">{log.action}</span> <span className="font-mono text-slate-600 dark:text-slate-700">"{log.entityName}"</span>
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 text-xs font-bold font-mono rounded-full border shrink-0 uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30">
+                  <span className="px-2 py-0.5 text-xs font-bold font-mono rounded-full border shrink-0 uppercase bg-sky-500/10 text-sky-700 dark:text-sky-700 border-sky-500/30">
                     {log.entityType}
                   </span>
                 </div>
@@ -308,39 +308,39 @@ export function ExecutiveSaaSCommandCenter({ onNavigateTab }: ExecutiveCommandCe
           )}
         </div>
 
-        <div className="bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-white space-y-4">
+        <div className="bg-white dark:bg-white border border-slate-200 dark:border-sky-100 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-slate-900 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-              <UserCheck className="size-4 text-emerald-600 dark:text-emerald-400" /> Registered Explorers
+            <h3 className="text-sm font-bold flex items-center gap-2 text-slate-900 dark:text-slate-900">
+              <UserCheck className="size-4 text-sky-600 dark:text-sky-700" /> Registered Explorers
             </h3>
-            <button onClick={() => setIsUserModalOpen(true)} className="text-xs font-mono text-emerald-600 font-bold hover:underline cursor-pointer">
+            <button onClick={() => setIsUserModalOpen(true)} className="text-xs font-mono text-sky-600 font-bold hover:underline cursor-pointer">
               Manage Users →
             </button>
           </div>
 
           {currentUser ? (
             <div className="space-y-2">
-              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100">
                 <div className="flex items-center gap-3">
-                  <span className="grid size-9 place-items-center rounded-xl bg-emerald-600 text-white font-black text-xs shadow-md">
+                  <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground font-black text-xs shadow-md">
                     {currentUser.avatar}
                   </span>
                   <div>
-                    <p className="text-xs font-bold text-slate-900 dark:text-white">{currentUser.name}</p>
-                    <p className="text-xs font-mono text-slate-500">{currentUser.email}</p>
+                    <p className="text-xs font-bold text-slate-900 dark:text-slate-900">{currentUser.name}</p>
+                    <p className="text-xs font-mono text-slate-600">{currentUser.email}</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="px-2.5 py-0.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold rounded-full uppercase border border-emerald-500/20">
+                  <span className="px-2.5 py-0.5 bg-sky-500/10 text-sky-700 dark:text-sky-700 font-mono text-xs font-bold rounded-full uppercase border border-sky-500/20">
                     {currentUser.role}
                   </span>
-                  <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-1 font-bold">● Active Today</p>
+                  <p className="text-xs font-mono text-sky-600 dark:text-sky-700 mt-1 font-bold">● Active Today</p>
                 </div>
               </div>
             </div>
           ) : (
-            <div className="p-6 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-center space-y-1">
-              <p className="text-xs text-slate-500 font-mono">No registered users online.</p>
+            <div className="p-6 bg-slate-50 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 rounded-2xl text-center space-y-1">
+              <p className="text-xs text-slate-600 font-mono">No registered users online.</p>
             </div>
           )}
         </div>

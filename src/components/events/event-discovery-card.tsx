@@ -68,13 +68,13 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
       case "GROUP_TRIP":
         return {
           label: "Join Trip",
-          color: "bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black",
+          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-black",
           badge: "🧳 Group Expedition"
         };
       case "TICKET_REQUIRED":
         return {
           label: "Get Tickets",
-          color: "bg-teal-500 hover:bg-teal-400 text-zinc-950 font-black",
+          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-black",
           badge: "🎟️ Tickets Available"
         };
       case "REGISTRATION_REQUIRED":
@@ -94,19 +94,19 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
         if (event.category === "seasonal") {
           return {
             label: "Explore Season",
-            color: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 font-bold",
+            color: "bg-sky-500/20 text-sky-300 border border-sky-500/40 hover:bg-sky-500/30 font-bold",
             badge: "🎄 Seasonal Travel"
           };
         }
         return {
           label: "View Event",
-          color: "bg-zinc-800 hover:bg-zinc-700 text-white font-bold border border-zinc-700",
+          color: "bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold border border-sky-200",
           badge: "🟢 Free Entry"
         };
       default:
         return {
           label: "View Experience",
-          color: "bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold",
+          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-bold",
           badge: "Experience"
         };
     }
@@ -151,7 +151,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
                 onClick={handleToggleSave}
                 className={`size-8 rounded-full border flex items-center justify-center backdrop-blur-md transition cursor-pointer shadow-sm ${
                   isSaved
-                    ? "bg-sky-500 text-white border-sky-400 shadow-md shadow-sky-500/30"
+                    ? "bg-primary text-primary-foreground border-sky-400 shadow-md shadow-sky-500/30"
                     : "bg-white/90 text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-white"
                 }`}
                 title={isSaved ? "Saved" : "Save to bucket list"}
@@ -240,7 +240,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
 
         <button
           type="button"
-          className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shrink-0 cursor-pointer bg-sky-500 hover:bg-sky-600 text-white"
+          className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shrink-0 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground"
         >
           <span>{cta.label}</span>
           <ArrowRight className="size-3.5" />

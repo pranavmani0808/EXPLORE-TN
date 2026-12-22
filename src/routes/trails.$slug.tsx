@@ -180,7 +180,7 @@ function TrailPage() {
                   },
                 });
               }}
-              className="rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold shadow-md shadow-sky-600/20"
+              className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md shadow-sky-600/20"
             >
               <Sparkles className="mr-2 size-4" /> Open Interactive Route Planner
             </Button>
@@ -263,7 +263,7 @@ function TrailPage() {
                           isActive
                             ? isTrain
                               ? "bg-amber-600 text-white scale-125 ring-4 ring-amber-300"
-                              : "bg-sky-600 text-white scale-125 ring-4 ring-sky-300"
+                              : "bg-primary text-primary-foreground scale-125 ring-4 ring-sky-300"
                             : isTrain
                             ? "bg-amber-50 text-amber-900 border border-amber-400 hover:scale-110"
                             : "bg-white text-sky-700 border border-sky-300 hover:scale-110"

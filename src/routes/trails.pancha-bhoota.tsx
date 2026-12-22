@@ -107,7 +107,7 @@ function PanchaBhootaTrailPage() {
   return (
     <AppShell>
       {/* Light Sky & Warm White Hero Banner Section */}
-      <section className="relative min-h-[50vh] w-full overflow-hidden bg-gradient-to-b from-orange-50/70 via-white to-slate-50 border-b border-orange-100">
+      <section className="relative min-h-[50vh] w-full overflow-hidden bg-gradient-to-b from-sky-50/70 via-white to-slate-50 border-b border-sky-100">
         {/* Layer 0: Background Temple Hero Image */}
         <img
           src={panchaBhootaTemples[2]?.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80"}
@@ -116,7 +116,7 @@ function PanchaBhootaTrailPage() {
         />
 
         {/* Ambient subtle warm sky overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-orange-100/50 via-white/80 to-slate-50/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-sky-100/50 via-white/80 to-slate-50/90 pointer-events-none" />
 
         {/* Hero Content */}
         <div className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-20 sm:px-6 sm:pt-28">
@@ -125,9 +125,9 @@ function PanchaBhootaTrailPage() {
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-orange-700 shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/95 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-sky-700 shadow-sm"
             >
-              <Sparkles className="size-3.5 text-orange-500" /> Sacred Pancha Bhoota Elemental Circuit
+              <Sparkles className="size-3.5 text-sky-500" /> Sacred Pancha Bhoota Elemental Circuit
             </motion.p>
 
             {/* Title */}
@@ -139,7 +139,7 @@ function PanchaBhootaTrailPage() {
             >
               PANCHA BHOOTA
               <br />
-              <span className="bg-gradient-to-r from-orange-600 via-amber-600 to-yellow-600 bg-clip-text text-transparent font-black">
+              <span className="bg-gradient-to-r from-sky-600 via-sky-600 to-sky-600 bg-clip-text text-transparent font-black">
                 Five Sacred Elements
               </span>
             </motion.h1>
@@ -156,7 +156,7 @@ function PanchaBhootaTrailPage() {
 
             {/* Five Elements Pill Badges */}
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-amber-800 shadow-sm">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 border border-sky-200 text-sky-800 shadow-sm">
                 🌍 Earth · Kanchipuram
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-50 border border-sky-200 text-sky-800 shadow-sm">
@@ -183,15 +183,15 @@ function PanchaBhootaTrailPage() {
               <Button
                 onClick={handlePlanWithAI}
                 size="lg"
-                className="rounded-2xl bg-orange-600 px-6 py-6 font-bold text-white hover:bg-orange-700 shadow-lg shadow-orange-600/20 transition-all cursor-pointer"
+                className="rounded-2xl bg-primary px-6 py-6 font-bold text-primary-foreground hover:bg-primary/90 shadow-lg shadow-sky-600/20 transition-all cursor-pointer"
               >
                 <RouteIcon className="mr-2 size-4 text-white" /> Plan Circuit on Map{" "}
                 <ArrowRight className="ml-2 size-4 text-white" />
               </Button>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="flex items-center gap-1.5 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
-                  <MapPin className="size-3.5 text-orange-600" /> 5 Elemental Shrines
+                <span className="flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                  <MapPin className="size-3.5 text-sky-600" /> 5 Elemental Shrines
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Navigation className="size-3.5 text-sky-600" /> ~740 km Circuit
@@ -212,7 +212,7 @@ function PanchaBhootaTrailPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-mono font-bold text-orange-700">
+                <span className="rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-mono font-bold text-sky-700">
                   Sequential Road Route 1 → 5
                 </span>
                 <span className="text-xs text-slate-500 font-mono">
@@ -227,19 +227,19 @@ function PanchaBhootaTrailPage() {
               onClick={handlePlanWithAI}
               variant="outline"
               size="sm"
-              className="rounded-xl border-orange-200 text-orange-700 hover:bg-orange-50"
+              className="rounded-xl border-sky-200 text-sky-700 hover:bg-sky-50"
             >
-              <RouteIcon className="mr-1.5 size-3.5 text-orange-600" /> Plan Route on Map
+              <RouteIcon className="mr-1.5 size-3.5 text-sky-600" /> Plan Route on Map
             </Button>
           </div>
 
           {/* 2-COLUMN SPLIT LAYOUT (LEFT: STOP DETAILS NAVIGATOR / RIGHT: INTERACTIVE MAP) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* LEFT SIDE COLUMN: STOP DETAILS LIST (1 to 5) */}
-            <div className="lg:col-span-4 flex flex-col rounded-3xl border border-orange-100 bg-white p-4 shadow-sm space-y-3">
+            <div className="lg:col-span-4 flex flex-col rounded-3xl border border-sky-100 bg-white p-4 shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <span className="grid size-7 place-items-center rounded-lg bg-orange-100 text-orange-700 font-bold text-xs">
+                  <span className="grid size-7 place-items-center rounded-lg bg-sky-100 text-sky-700 font-bold text-xs">
                     #1-5
                   </span>
                   <div>
@@ -255,7 +255,7 @@ function PanchaBhootaTrailPage() {
                     setMapZoom(7);
                     setFitKey((k) => k + 1);
                   }}
-                  className="text-xs font-semibold text-slate-500 hover:text-orange-600 transition cursor-pointer"
+                  className="text-xs font-semibold text-slate-500 hover:text-sky-600 transition cursor-pointer"
                 >
                   Reset View ↺
                 </button>
@@ -272,8 +272,8 @@ function PanchaBhootaTrailPage() {
                       className={cn(
                         "w-full text-left p-3 rounded-2xl border transition-all duration-200 flex items-start gap-3 cursor-pointer group",
                         isSelected
-                          ? "bg-orange-50/90 border-orange-300 ring-2 ring-orange-400/30 text-slate-900 shadow-sm"
-                          : "bg-white border-slate-200/80 text-slate-700 hover:border-orange-200 hover:bg-orange-50/40"
+                          ? "bg-sky-50/90 border-sky-300 ring-2 ring-sky-400/30 text-slate-900 shadow-sm"
+                          : "bg-white border-slate-200/80 text-slate-700 hover:border-sky-200 hover:bg-sky-50/40"
                       )}
                     >
                       {/* Numbered / Element Badge */}
@@ -281,8 +281,8 @@ function PanchaBhootaTrailPage() {
                         className={cn(
                           "flex size-7 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors mt-0.5",
                           isSelected
-                            ? "bg-orange-600 text-white shadow-sm"
-                            : "bg-orange-100 text-orange-700 border border-orange-200 group-hover:bg-orange-600 group-hover:text-white"
+                            ? "bg-primary text-primary-foreground shadow-sm"
+                            : "bg-sky-100 text-sky-700 border border-sky-200 group-hover:bg-sky-600 group-hover:text-white"
                         )}
                       >
                         {idx + 1}
@@ -294,17 +294,17 @@ function PanchaBhootaTrailPage() {
                           <h4
                             className={cn(
                               "text-xs font-bold truncate",
-                              isSelected ? "text-orange-950 font-extrabold" : "text-slate-900 group-hover:text-orange-600"
+                              isSelected ? "text-sky-950 font-extrabold" : "text-slate-900 group-hover:text-sky-600"
                             )}
                           >
                             {temple.name}
                           </h4>
-                          <span className="text-xs font-mono text-amber-600 font-bold shrink-0">
+                          <span className="text-xs font-mono text-sky-600 font-bold shrink-0">
                             ★ {temple.rating}
                           </span>
                         </div>
                         <div className="flex items-center gap-1.5 mt-0.5">
-                          <span className="text-xs font-bold text-orange-600">{temple.elementSymbol} {temple.element}</span>
+                          <span className="text-xs font-bold text-sky-600">{temple.elementSymbol} {temple.element}</span>
                           <span className="text-xs text-slate-500">· {temple.district}</span>
                         </div>
                         <p className="text-xs text-slate-600 line-clamp-1 mt-1 font-medium">{temple.tagline}</p>
@@ -316,8 +316,8 @@ function PanchaBhootaTrailPage() {
             </div>
 
             {/* RIGHT SIDE WORKSPACE: MAP CANVAS */}
-            <div className="lg:col-span-8 rounded-3xl border border-orange-200/80 bg-white p-2 shadow-sm relative overflow-hidden flex flex-col justify-between">
-              <Map center={mapCenter} zoom={mapZoom} fitPoints={displayRoutePoints} fitKey={fitKey} style="outdoors" className="h-[520px] w-full rounded-2xl border border-orange-100">
+            <div className="lg:col-span-8 rounded-3xl border border-sky-200/80 bg-white p-2 shadow-sm relative overflow-hidden flex flex-col justify-between">
+              <Map center={mapCenter} zoom={mapZoom} fitPoints={displayRoutePoints} fitKey={fitKey} style="outdoors" className="h-[520px] w-full rounded-2xl border border-sky-100">
                 <MapControls position="top-right" />
 
                 {/* Render Animated OSRM Multi-Waypoint Road Route Line */}
@@ -336,8 +336,8 @@ function PanchaBhootaTrailPage() {
                           className={cn(
                             "flex size-8 items-center justify-center rounded-full font-black text-xs transition-transform shadow-md cursor-pointer",
                             isSelected
-                              ? "bg-orange-600 text-white scale-125 ring-4 ring-orange-300"
-                              : "bg-orange-500 text-white hover:scale-110 ring-2 ring-white"
+                              ? "bg-primary text-primary-foreground scale-125 ring-4 ring-sky-300"
+                              : "bg-primary text-primary-foreground hover:scale-110 ring-2 ring-white"
                           )}
                         >
                           {temple.elementSymbol}
@@ -346,9 +346,9 @@ function PanchaBhootaTrailPage() {
                       <MarkerTooltip>{temple.name} — {temple.element}</MarkerTooltip>
                       <MarkerPopup title={temple.name} rating={temple.rating}>
                         <div className="space-y-1">
-                          <p className="text-xs font-semibold text-orange-600">{temple.element} ({temple.elementTamil})</p>
+                          <p className="text-xs font-semibold text-sky-600">{temple.element} ({temple.elementTamil})</p>
                           <p className="text-xs text-slate-600">{temple.district} District · Stop #{idx + 1}</p>
-                          <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-orange-600 hover:bg-orange-700 text-white">
+                          <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-primary hover:bg-primary/90 text-primary-foreground">
                             <Link to="/place/$slug" params={{ slug: temple.slug }}>
                               View Place Details
                             </Link>
@@ -372,7 +372,7 @@ function PanchaBhootaTrailPage() {
                 In canonical Pancha Bhoota order: Earth, Water, Fire, Air, and Space.
               </p>
             </div>
-            <span className="rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-semibold text-orange-700">
+            <span className="rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-sky-700">
               5 Sacred Elemental Nodes
             </span>
           </div>
@@ -387,15 +387,15 @@ function PanchaBhootaTrailPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.08 }}
-                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition-all duration-300 hover:border-orange-300 hover:shadow-lg"
+                  className="group relative flex flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-300 hover:shadow-lg"
                 >
                   {/* Position Order & Element Badge */}
                   <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
-                    <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-orange-700 backdrop-blur-md border border-orange-200 shadow-sm">
+                    <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-sky-700 backdrop-blur-md border border-sky-200 shadow-sm">
                       <span>{String(idx + 1).padStart(2, "0")}</span>
                       <span className="text-slate-400">/ 05</span>
                     </div>
-                    <div className="flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-amber-700 backdrop-blur-md border border-amber-200 shadow-sm">
+                    <div className="flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-sky-700 backdrop-blur-md border border-sky-200 shadow-sm">
                       <span>{temple.elementSymbol}</span>
                       <span>{temple.element}</span>
                     </div>
@@ -416,13 +416,13 @@ function PanchaBhootaTrailPage() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between text-xs text-slate-500">
                       <div className="flex items-center gap-1.5">
-                        <MapPin className="size-3.5 text-orange-600" />
+                        <MapPin className="size-3.5 text-sky-600" />
                         <span>{temple.district} District</span>
                       </div>
-                      <span className="font-mono text-amber-600 font-bold">★ {temple.rating}</span>
+                      <span className="font-mono text-sky-600 font-bold">★ {temple.rating}</span>
                     </div>
 
-                    <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-orange-600 transition leading-snug">
+                    <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-sky-600 transition leading-snug">
                       {temple.name}
                     </h3>
 
@@ -432,7 +432,7 @@ function PanchaBhootaTrailPage() {
 
                     <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
-                      <span className="font-semibold text-emerald-600">Verified Shrine</span>
+                      <span className="font-semibold text-sky-600">Verified Shrine</span>
                     </div>
 
                     {/* Action Buttons */}
@@ -449,13 +449,13 @@ function PanchaBhootaTrailPage() {
                         variant={isAdded ? "secondary" : "default"}
                         className={
                           isAdded
-                            ? "rounded-xl text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                            : "rounded-xl text-xs bg-orange-500 text-black hover:bg-orange-600 font-semibold"
+                            ? "rounded-xl text-xs bg-sky-500/20 text-sky-700 border border-sky-500/30"
+                            : "rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
                         }
                       >
                         {isAdded ? (
                           <>
-                            <Check className="mr-1 size-3.5 text-emerald-400" /> Added
+                            <Check className="mr-1 size-3.5 text-sky-700" /> Added
                           </>
                         ) : (
                           <>
@@ -474,7 +474,7 @@ function PanchaBhootaTrailPage() {
         {/* Bottom CTA Card */}
         <div className="mt-16 glass-strong rounded-4xl p-8 text-center shadow-elevate">
           <div className="mx-auto max-w-xl">
-            <span className="grid size-12 place-items-center rounded-2xl bg-orange-500/20 text-orange-400 mx-auto text-xl">
+            <span className="grid size-12 place-items-center rounded-2xl bg-sky-500/20 text-sky-700 mx-auto text-xl">
               🔱
             </span>
             <h3 className="mt-4 text-2xl font-bold sm:text-3xl">Plan the Pancha Bhoota Route on Interactive Map</h3>
@@ -484,7 +484,7 @@ function PanchaBhootaTrailPage() {
             <Button
               onClick={handlePlanWithAI}
               size="lg"
-              className="mt-6 rounded-xl bg-orange-500 text-black hover:bg-orange-600 font-bold px-8 shadow-lg shadow-orange-500/20"
+              className="mt-6 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold px-8 shadow-lg shadow-sky-500/20"
             >
               <RouteIcon className="mr-2 size-4" /> Open Fullscreen Route Map <ArrowRight className="ml-2 size-4" />
             </Button>

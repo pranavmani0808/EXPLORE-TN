@@ -63,7 +63,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         { elementType: "geometry", stylers: [{ color: "#0B0F14" }] },
         { elementType: "labels.text.stroke", stylers: [{ color: "#0B0F14" }] },
         { elementType: "labels.text.fill", stylers: [{ color: "#8a9ba8" }] },
-        { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#10b981" }] },
+        { featureType: "administrative.locality", elementType: "labels.text.fill", stylers: [{ color: "#0EA5E9" }] },
         { featureType: "poi", elementType: "labels.text.fill", stylers: [{ color: "#64748b" }] },
         { featureType: "road", elementType: "geometry", stylers: [{ color: "#121821" }] },
         { featureType: "road", elementType: "geometry.stroke", stylers: [{ color: "#1e293b" }] },
@@ -128,7 +128,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
         icon: {
           path: (window as any).google.maps.SymbolPath.CIRCLE,
           scale: selectedPlace?.id === place.id ? 10 : 7,
-          fillColor: selectedPlace?.id === place.id ? "#10b981" : "#f59e0b",
+          fillColor: selectedPlace?.id === place.id ? "#0EA5E9" : "#f59e0b",
           fillOpacity: 0.9,
           strokeWeight: 2,
           strokeColor: "#ffffff",
@@ -163,13 +163,13 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
           <div
             className="absolute inset-0 opacity-25 pointer-events-none"
             style={{
-              backgroundImage: `radial-gradient(#10b981 1px, transparent 1px), radial-gradient(#0284c7 1px, #0B0F14 1px)`,
+              backgroundImage: `radial-gradient(#0EA5E9 1px, transparent 1px), radial-gradient(#0284c7 1px, #0B0F14 1px)`,
               backgroundSize: "40px 40px",
               backgroundPosition: "0 0, 20px 20px",
             }}
           />
 
-          <div className="absolute top-4 left-4 text-xs text-emerald-400/80 uppercase tracking-widest font-mono select-none pointer-events-none z-10 bg-slate-900/80 px-3 py-1 rounded-full border border-emerald-500/20 backdrop-blur-md">
+          <div className="absolute top-4 left-4 text-xs text-sky-700 uppercase tracking-widest font-mono select-none pointer-events-none z-10 bg-white px-3 py-1 rounded-full border border-sky-500/20 backdrop-blur-md">
             Vector Spatial Canvas • WGS 84 • Tamil Nadu [11.1085° N, 78.3379° E]
           </div>
 
@@ -196,21 +196,21 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
                 >
                   <div className="relative flex flex-col items-center">
                     {isSelected && (
-                      <span className="absolute -inset-2 rounded-full bg-emerald-500/30 animate-ping" />
+                      <span className="absolute -inset-2 rounded-full bg-sky-500/30 animate-ping" />
                     )}
 
                     <div
                       className={`px-3.5 py-1.5 rounded-full text-xs font-black shadow-2xl border flex items-center gap-1.5 transition-all duration-300 ${
                         isSelected
-                          ? "bg-emerald-500 text-black border-emerald-400 scale-110"
-                          : "bg-[#121821] text-white border-white/20 group-hover:scale-105 group-hover:border-emerald-400"
+                          ? "bg-primary text-primary-foreground border-sky-400 scale-110"
+                          : "bg-white text-slate-900 border-sky-100 group-hover:scale-105 group-hover:border-sky-400"
                       }`}
                     >
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
                       {place.name}
                     </div>
 
-                    <div className="w-0.5 h-3 bg-emerald-500/60" />
+                    <div className="w-0.5 h-3 bg-sky-500/60" />
                   </div>
                 </div>
               );

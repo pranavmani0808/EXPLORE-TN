@@ -14,7 +14,7 @@ export const Route = createFileRoute("/follow/$id")({
       { title: "Live trip location — ExploreTN" },
       { name: "description", content: "Follow a trip live on ExploreTN." },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "theme-color", content: "#0f6b45" },
+      { name: "theme-color", content: "#0670B8" },
     ],
   }),
   ssr: false,
@@ -163,12 +163,12 @@ function FollowPage() {
       <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Live location map" />
 
       <div className="absolute top-0 inset-x-0 z-[500] p-3 pointer-events-none">
-        <div className="max-w-xl mx-auto pointer-events-auto rounded-2xl bg-[#0f6b45] text-white shadow-2xl p-4">
+        <div className="max-w-xl mx-auto pointer-events-auto rounded-2xl bg-[#0670B8] text-white shadow-2xl p-4">
           <p className="text-xs font-bold uppercase tracking-wide opacity-80 flex items-center gap-1.5">
             {!ended && state === "ok" && (
               <span className="relative flex w-2 h-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-                <span className="relative inline-flex rounded-full w-2 h-2 bg-emerald-300" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75" />
+                <span className="relative inline-flex rounded-full w-2 h-2 bg-sky-300" />
               </span>
             )}
             {ended ? "Sharing ended" : "Live location"}
@@ -217,7 +217,7 @@ function FollowPage() {
                     <Clock className="w-3 h-3" /> Arrives
                   </p>
                   <p
-                    className="text-lg font-extrabold text-emerald-700 tabular-nums"
+                    className="text-lg font-extrabold text-sky-700 tabular-nums"
                     data-testid="follow-eta"
                   >
                     {arrived

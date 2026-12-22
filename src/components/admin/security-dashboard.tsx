@@ -147,37 +147,37 @@ export function SecurityDashboardModule() {
   return (
     <div className="space-y-6">
       {/* Top Banner: CAIN Compliance Summary */}
-      <div className="bg-gradient-to-r from-zinc-900 via-zinc-850 to-zinc-950 border border-zinc-800 rounded-xl p-6 shadow-xl">
+      <div className="bg-gradient-to-r from-white via-sky-50 to-sky-50 border border-sky-100 rounded-xl p-6 shadow-xl">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <div className="p-2.5 rounded-lg bg-sky-500/10 text-sky-700 border border-sky-500/20">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                   CAIN Security & Trust Architecture
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 border border-sky-500/30 font-medium">
                     ACTIVE
                   </span>
                 </h2>
-                <p className="text-sm text-zinc-400">
+                <p className="text-sm text-slate-600">
                   Confidentiality • Authentication • Integrity • Non-Repudiation
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-4 bg-zinc-950/60 p-4 rounded-xl border border-zinc-800/80">
+          <div className="flex items-center gap-4 bg-sky-50 p-4 rounded-xl border border-sky-100">
             <div className="text-right">
-              <div className="text-xs text-zinc-400 uppercase tracking-wider font-semibold">CAIN Trust Score</div>
-              <div className="text-2xl font-black text-emerald-400">
+              <div className="text-xs text-slate-600 uppercase tracking-wider font-semibold">CAIN Trust Score</div>
+              <div className="text-2xl font-black text-sky-700">
                 {status?.cainComplianceScore ?? 100} / 100
               </div>
             </div>
             <Button
               onClick={handleVerifyChain}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white gap-2 font-medium"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2 font-medium"
             >
               <RefreshCw className="w-4 h-4" /> Verify Hash Chain
             </Button>
@@ -187,57 +187,57 @@ export function SecurityDashboardModule() {
         {/* 4 Pillars Status Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
           {/* 1. Confidentiality */}
-          <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-lg">
+          <div className="bg-white border border-sky-100 p-4 rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-sky-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5" /> Confidentiality
               </span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-sky-700" />
             </div>
-            <div className="text-sm font-semibold text-white">AES-256-GCM Active</div>
-            <div className="text-xs text-zinc-400 mt-1">
+            <div className="text-sm font-semibold text-slate-900">AES-256-GCM Active</div>
+            <div className="text-xs text-slate-600 mt-1">
               PII Masked in API Responses ({status?.confidentialityStatus.restrictedFieldsEncrypted} Sensitive Fields Encrypted)
             </div>
           </div>
 
           {/* 2. Authentication */}
-          <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-lg">
+          <div className="bg-white border border-sky-100 p-4 rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Key className="w-3.5 h-3.5" /> Authentication
               </span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-sky-700" />
             </div>
-            <div className="text-sm font-semibold text-white">RBAC + TOTP MFA</div>
-            <div className="text-xs text-zinc-400 mt-1">
+            <div className="text-sm font-semibold text-slate-900">RBAC + TOTP MFA</div>
+            <div className="text-xs text-slate-600 mt-1">
               Session Cookies & Rate-Limiter Throttling Active
             </div>
           </div>
 
           {/* 3. Integrity */}
-          <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-lg">
+          <div className="bg-white border border-sky-100 p-4 rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-sky-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Database className="w-3.5 h-3.5" /> Integrity
               </span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-sky-700" />
             </div>
-            <div className="text-sm font-semibold text-white">SHA-256 Baseline</div>
-            <div className="text-xs text-zinc-400 mt-1">
+            <div className="text-sm font-semibold text-slate-900">SHA-256 Baseline</div>
+            <div className="text-xs text-slate-600 mt-1">
               {status?.integrityStatus.validRecordsCount} Records Monitored for Tampering
             </div>
           </div>
 
           {/* 4. Non-Repudiation */}
-          <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-lg">
+          <div className="bg-white border border-sky-100 p-4 rounded-lg">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Fingerprint className="w-3.5 h-3.5" /> Non-Repudiation
               </span>
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-sky-700" />
             </div>
-            <div className="text-sm font-semibold text-white">Signed Hash Chain</div>
-            <div className="text-xs text-zinc-400 mt-1">
+            <div className="text-sm font-semibold text-slate-900">Signed Hash Chain</div>
+            <div className="text-xs text-slate-600 mt-1">
               {status?.nonRepudiationStatus.auditChainLength} Linked Blocks ({status?.nonRepudiationStatus.signedAdminActionsCount} Signed)
             </div>
           </div>
@@ -247,18 +247,18 @@ export function SecurityDashboardModule() {
       {/* Main Grid: Audit Chain & Integrity Checker */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Chained Audit Log (2 cols) */}
-        <div className="lg:col-span-2 bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4">
+        <div className="lg:col-span-2 bg-white border border-sky-100 rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Link className="w-5 h-5 text-amber-400" />
-              <h3 className="text-lg font-bold text-white">Cryptographic SHA-256 Audit Log Chain</h3>
+              <Link className="w-5 h-5 text-amber-700" />
+              <h3 className="text-lg font-bold text-slate-900">Cryptographic SHA-256 Audit Log Chain</h3>
             </div>
             {chainValidation && (
               <span
                 className={`text-xs px-2.5 py-1 rounded-full font-semibold border ${
                   chainValidation.isValid
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                    : "bg-red-500/10 text-red-400 border-red-500/30"
+                    ? "bg-sky-500/10 text-sky-700 border-sky-500/30"
+                    : "bg-red-500/10 text-red-700 border-red-500/30"
                 }`}
               >
                 {chainValidation.isValid ? "CHAIN INTACT" : "TAMPERED"}
@@ -266,45 +266,45 @@ export function SecurityDashboardModule() {
             )}
           </div>
 
-          <p className="text-xs text-zinc-400">
-            Every administrative action is hashed and cryptographically linked to the preceding entry (<code className="text-amber-400">Hash_N = SHA256(Event_N + Hash_N-1)</code>).
+          <p className="text-xs text-slate-600">
+            Every administrative action is hashed and cryptographically linked to the preceding entry (<code className="text-amber-700">Hash_N = SHA256(Event_N + Hash_N-1)</code>).
           </p>
 
           <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
             {auditLogs.map((log) => (
               <div
                 key={log.id}
-                className="bg-zinc-950 p-4 rounded-lg border border-zinc-800/80 hover:border-zinc-700 transition"
+                className="bg-sky-50 p-4 rounded-lg border border-sky-100 hover:border-sky-100 transition"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-sky-700 uppercase tracking-wider">
                         {log.action}
                       </span>
-                      <span className="text-xs text-zinc-400">• {log.performedBy} ({log.performedByRole})</span>
+                      <span className="text-xs text-slate-600">• {log.performedBy} ({log.performedByRole})</span>
                     </div>
-                    <div className="text-sm font-semibold text-white mt-1">{log.entityName}</div>
-                    <div className="text-xs text-zinc-400 mt-0.5">{log.details}</div>
+                    <div className="text-sm font-semibold text-slate-900 mt-1">{log.entityName}</div>
+                    <div className="text-xs text-slate-600 mt-0.5">{log.details}</div>
                   </div>
 
-                  <span className="text-xs font-mono text-zinc-400 bg-zinc-900 px-2 py-1 rounded border border-zinc-800">
+                  <span className="text-xs font-mono text-slate-600 bg-white px-2 py-1 rounded border border-sky-100">
                     {new Date(log.timestamp).toLocaleTimeString()}
                   </span>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-zinc-900 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="truncate text-zinc-400">
-                    <span className="text-zinc-400">Prev:</span> {log.previousHash.slice(0, 16)}...
+                <div className="mt-3 pt-2 border-t border-sky-100 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs font-mono">
+                  <div className="truncate text-slate-600">
+                    <span className="text-slate-600">Prev:</span> {log.previousHash.slice(0, 16)}...
                   </div>
-                  <div className="truncate text-emerald-400/90 font-semibold">
-                    <span className="text-zinc-400">Hash:</span> {log.currentHash.slice(0, 16)}...
+                  <div className="truncate text-sky-700 font-semibold">
+                    <span className="text-slate-600">Hash:</span> {log.currentHash.slice(0, 16)}...
                   </div>
                 </div>
 
                 {log.signature && (
-                  <div className="mt-2 text-xs bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2.5 py-1 rounded flex items-center gap-1.5">
-                    <Fingerprint className="w-3 h-3 text-amber-400" />
+                  <div className="mt-2 text-xs bg-amber-500/10 text-amber-700 border border-amber-500/20 px-2.5 py-1 rounded flex items-center gap-1.5">
+                    <Fingerprint className="w-3 h-3 text-amber-700" />
                     Signed by {log.signature.signedBy} ({log.signature.algorithm})
                   </div>
                 )}
@@ -316,13 +316,13 @@ export function SecurityDashboardModule() {
         {/* Right Column: MFA & Integrity Scanner (1 col) */}
         <div className="space-y-6">
           {/* Admin TOTP MFA Card */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4">
+          <div className="bg-white border border-sky-100 rounded-xl p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <Key className="w-5 h-5 text-blue-400" />
-              <h3 className="text-lg font-bold text-white">Admin TOTP MFA Setup</h3>
+              <Key className="w-5 h-5 text-blue-700" />
+              <h3 className="text-lg font-bold text-slate-900">Admin TOTP MFA Setup</h3>
             </div>
 
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-slate-600">
               Enforce two-factor authentication for high-privilege operations.
             </p>
 
@@ -331,35 +331,35 @@ export function SecurityDashboardModule() {
                 Initialize Admin MFA
               </Button>
             ) : (
-              <div className="space-y-3 bg-zinc-950 p-4 rounded-lg border border-zinc-800">
-                <div className="text-xs text-zinc-300 font-mono break-all">
-                  <span className="text-zinc-400 font-sans">Secret Key:</span> {mfaConfig.secret}
+              <div className="space-y-3 bg-sky-50 p-4 rounded-lg border border-sky-100">
+                <div className="text-xs text-slate-700 font-mono break-all">
+                  <span className="text-slate-600 font-sans">Secret Key:</span> {mfaConfig.secret}
                 </div>
 
                 <div>
-                  <label className="text-xs text-zinc-400 block mb-1">Enter 6-digit TOTP Token</label>
+                  <label className="text-xs text-slate-600 block mb-1">Enter 6-digit TOTP Token</label>
                   <input
                     type="text"
                     value={mfaInputToken}
                     onChange={(e) => setMfaInputToken(e.target.value)}
                     placeholder="123456"
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500 font-mono"
+                    className="w-full bg-white border border-sky-100 rounded px-3 py-1.5 text-sm text-slate-900 focus:outline-none focus:border-blue-500 font-mono"
                   />
                 </div>
 
                 <Button
                   onClick={handleVerifyMfa}
                   disabled={isVerifyingMfa}
-                  className="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
                 >
                   Verify MFA Code
                 </Button>
 
-                <div className="pt-2 border-t border-zinc-800">
-                  <div className="text-xs font-semibold text-zinc-400 mb-1">Backup Recovery Codes:</div>
-                  <div className="grid grid-cols-2 gap-1 text-xs font-mono text-zinc-300">
+                <div className="pt-2 border-t border-sky-100">
+                  <div className="text-xs font-semibold text-slate-600 mb-1">Backup Recovery Codes:</div>
+                  <div className="grid grid-cols-2 gap-1 text-xs font-mono text-slate-700">
                     {mfaConfig.backupCodes.map((code, idx) => (
-                      <span key={idx} className="bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 text-center">
+                      <span key={idx} className="bg-white px-2 py-0.5 rounded border border-sky-100 text-center">
                         {code}
                       </span>
                     ))}
@@ -370,25 +370,25 @@ export function SecurityDashboardModule() {
           </div>
 
           {/* Record Integrity Scanner Card */}
-          <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-5 space-y-4">
+          <div className="bg-white border border-sky-100 rounded-xl p-5 space-y-4">
             <div className="flex items-center gap-2">
-              <Database className="w-5 h-5 text-purple-400" />
-              <h3 className="text-lg font-bold text-white">Record Integrity Baseline</h3>
+              <Database className="w-5 h-5 text-sky-700" />
+              <h3 className="text-lg font-bold text-slate-900">Record Integrity Baseline</h3>
             </div>
 
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-slate-600">
               Compute and compare canonical SHA-256 payload hashes to catch silent record mutations.
             </p>
 
             <div className="space-y-2">
-              <label className="text-xs text-zinc-400">Record ID to Scan</label>
+              <label className="text-xs text-slate-600">Record ID to Scan</label>
               <input
                 type="text"
                 value={integrityTestRecordId}
                 onChange={(e) => setIntegrityTestRecordId(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded px-3 py-1.5 text-sm text-white focus:outline-none font-mono"
+                className="w-full bg-sky-50 border border-sky-100 rounded px-3 py-1.5 text-sm text-slate-900 focus:outline-none font-mono"
               />
-              <Button onClick={handleRunIntegrityCheck} className="w-full bg-purple-600 hover:bg-purple-500 text-white">
+              <Button onClick={handleRunIntegrityCheck} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                 Scan Record Payload
               </Button>
             </div>
@@ -396,11 +396,11 @@ export function SecurityDashboardModule() {
             {integrityResult && (
               <div className={`p-3 rounded-lg border text-xs ${
                 integrityResult.isIntact
-                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
-                  : "bg-red-500/10 text-red-300 border-red-500/30"
+                  ? "bg-sky-500/10 text-sky-700 border-sky-500/30"
+                  : "bg-red-500/10 text-red-700 border-red-500/30"
               }`}>
                 <div className="font-semibold">{integrityResult.message}</div>
-                <div className="mt-1 font-mono text-xs text-zinc-400 truncate">
+                <div className="mt-1 font-mono text-xs text-slate-600 truncate">
                   SHA256: {integrityResult.computedHash}
                 </div>
               </div>

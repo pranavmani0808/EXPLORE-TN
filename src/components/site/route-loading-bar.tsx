@@ -33,7 +33,7 @@ export function RouteLoadingBar() {
   return (
     <div className="fixed top-0 left-0 right-0 z-[99999] pointer-events-none h-1 bg-zinc-950/20 overflow-hidden">
       <div
-        className="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.8)] transition-all duration-300 ease-out"
+        className="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.8)] transition-all duration-300 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

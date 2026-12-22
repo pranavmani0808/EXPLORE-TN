@@ -70,7 +70,7 @@ type Wanted = {
 type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
 
-const DAY_COLORS = ["#2563eb", "#15803d", "#7c3aed", "#c2410c", "#be185d", "#0f766e"];
+const DAY_COLORS = ["#2563eb", "#0369A1", "#7c3aed", "#c2410c", "#be185d", "#0369A1"];
 const dayColor = (d: number) => DAY_COLORS[d % DAY_COLORS.length];
 const SLOT_ICONS = [Sunrise, CloudSun, Moon];
 /** The label and icon of a stop: its clock time on a drive, else morning, afternoon or evening. */
@@ -1097,7 +1097,7 @@ function TripMap({
             type="button"
             aria-pressed={day === d}
             onClick={() => onDay(d)}
-            className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${day === d ? "bg-slate-900 text-white" : "text-slate-700 hover:bg-slate-100"}`}
+            className={`flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${day === d ? "bg-primary text-primary-foreground" : "text-slate-700 hover:bg-slate-100"}`}
           >
             {d !== null && (
               <span

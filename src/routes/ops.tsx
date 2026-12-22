@@ -164,7 +164,7 @@ function OperationsWorkspacePage() {
 
             <div className="pt-2 flex flex-col gap-2">
               <Link to="/">
-                <Button className="w-full bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600 text-white dark:text-black font-extrabold text-xs rounded-xl">
+                <Button className="w-full bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-extrabold text-xs rounded-xl">
                   <ArrowLeft className="size-4 mr-1.5" /> Return to Explorer App
                 </Button>
               </Link>
@@ -196,7 +196,7 @@ function OperationsWorkspacePage() {
         {/* Executive Real Telemetry Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white dark:bg-[#121821] border border-slate-200 dark:border-white/15 rounded-3xl p-6 shadow-sm text-slate-900 dark:text-white">
           <div className="flex items-center gap-4">
-            <div className="relative size-14 rounded-2xl bg-gradient-to-br from-sky-500 to-teal-600 text-white dark:text-black font-black text-xl flex items-center justify-center shadow-md shrink-0">
+            <div className="relative size-14 rounded-2xl bg-gradient-to-br from-sky-500 to-sky-600 text-white dark:text-black font-black text-xl flex items-center justify-center shadow-md shrink-0">
               {user.avatar}
               <span className="absolute bottom-0 right-0 size-3.5 rounded-full bg-sky-500 ring-2 ring-white dark:ring-[#121821]" />
             </div>
@@ -219,7 +219,7 @@ function OperationsWorkspacePage() {
             <Button
               size="sm"
               onClick={() => setActiveTab("overview")}
-              className="bg-sky-600 hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600 text-white dark:text-black font-bold text-xs rounded-xl cursor-pointer"
+              className="bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-bold text-xs rounded-xl cursor-pointer"
             >
               <BarChart3 className="size-3.5 mr-1" /> Operations Command Center
             </Button>
@@ -244,7 +244,7 @@ function OperationsWorkspacePage() {
                       onClick={() => setActiveTab(item.id)}
                       className={`w-full flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-bold transition text-left cursor-pointer ${
                         activeTab === item.id
-                          ? "bg-sky-600 dark:bg-sky-500 text-white dark:text-black shadow-md"
+                          ? "bg-primary dark:bg-sky-500 text-primary-foreground dark:text-black shadow-md"
                           : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white"
                       }`}
                     >

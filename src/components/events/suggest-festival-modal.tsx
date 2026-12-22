@@ -50,30 +50,30 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-lg bg-[#0f172a] border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5 animate-in zoom-in-95 duration-200"
+        className="w-full max-w-lg bg-white border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition"
+          className="absolute top-5 right-5 text-slate-600 hover:text-slate-900 p-1 rounded-lg hover:bg-sky-50 transition"
         >
           <X className="size-5" />
         </button>
 
         {isSubmitted ? (
           <div className="text-center py-8 space-y-4">
-            <CheckCircle2 className="size-14 text-emerald-400 mx-auto" />
-            <h3 className="font-display font-bold text-xl text-white">Thank You, Explorer!</h3>
-            <p className="text-xs text-zinc-300 max-w-sm mx-auto leading-relaxed">
+            <CheckCircle2 className="size-14 text-sky-700 mx-auto" />
+            <h3 className="font-display font-bold text-xl text-slate-900">Thank You, Explorer!</h3>
+            <p className="text-xs text-slate-700 max-w-sm mx-auto leading-relaxed">
               Your festival suggestion has been sent to the ExploreTN Heritage Curators team for verification. Once approved, it will appear on the public festival map and calendar.
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="mt-4 px-5 py-2 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs hover:bg-amber-300 transition"
+              className="mt-4 px-5 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition"
             >
               Close Window
             </button>
@@ -81,95 +81,95 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
         ) : (
           <>
             <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1.5 border border-amber-500/30">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 text-xs font-bold uppercase tracking-wider mb-1.5 border border-sky-500/30">
                 <Sparkles className="size-3" /> Community Curation
               </div>
-              <h3 className="font-display font-bold text-xl text-white">
+              <h3 className="font-display font-bold text-xl text-slate-900">
                 Suggest a Local Festival / Celebration
               </h3>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Know a sacred village festival, chariot celebration, or regional cultural fair? Help fellow travelers discover it.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-zinc-300 font-semibold mb-1">Festival / Event Name *</label>
+                <label className="block text-slate-700 font-semibold mb-1">Festival / Event Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Kulasekharapatnam Dussehra Carnival"
                   value={festivalName}
                   onChange={(e) => setFestivalName(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
+                  className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-300 font-semibold mb-1">District</label>
+                  <label className="block text-slate-700 font-semibold mb-1">District</label>
                   <input
                     type="text"
                     placeholder="e.g. Thoothukudi"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-300 font-semibold mb-1">Typical Month</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Typical Month</label>
                   <input
                     type="text"
                     placeholder="e.g. October (Purattasi)"
                     value={typicalMonth}
                     onChange={(e) => setTypicalMonth(e.target.value)}
-                    className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
+                    className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-zinc-300 font-semibold mb-1">Town / Specific Venue</label>
+                <label className="block text-slate-700 font-semibold mb-1">Town / Specific Venue</label>
                 <input
                   type="text"
                   placeholder="e.g. Mutharamman Temple, Kulasekharapatnam"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
+                  className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-300 font-semibold mb-1">Description & Traditions *</label>
+                <label className="block text-slate-700 font-semibold mb-1">Description & Traditions *</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Describe the major rituals, dress codes, music, or best spots to witness it..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 focus:border-amber-400 focus:outline-none"
+                  className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-zinc-400 text-xs mb-1">Your Name</label>
+                  <label className="block text-slate-600 text-xs mb-1">Your Name</label>
                   <input
                     type="text"
                     placeholder="Explorer Name"
                     value={submitterName}
                     onChange={(e) => setSubmitterName(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-xs"
+                    className="w-full p-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 text-xs mb-1">Your Email</label>
+                  <label className="block text-slate-600 text-xs mb-1">Your Email</label>
                   <input
                     type="email"
                     placeholder="email@example.com"
                     value={submitterEmail}
                     onChange={(e) => setSubmitterEmail(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder-zinc-500 text-xs"
+                    className="w-full p-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 text-xs"
                   />
                 </div>
               </div>
@@ -178,13 +178,13 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold text-xs"
+                  className="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-50 text-slate-700 font-semibold text-xs"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-amber-400/20"
+                  className="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shadow-md shadow-sky-400/20"
                 >
                   <Send className="size-3.5" /> Submit for Review
                 </button>

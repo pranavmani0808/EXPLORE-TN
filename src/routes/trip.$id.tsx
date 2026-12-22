@@ -262,7 +262,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                     e.stopPropagation();
                     openLiveDrive(day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })));
                   }}
-                  className={`mt-3 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 ${i === active ? "" : "pointer-events-none"}`}
+                  className={`mt-3 rounded-full bg-sky-600 text-white hover:bg-sky-500 ${i === active ? "" : "pointer-events-none"}`}
                 >
                   <Navigation className="size-4" aria-hidden /> Start day {i + 1} trip
                 </Button>

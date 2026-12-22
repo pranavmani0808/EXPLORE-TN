@@ -122,9 +122,9 @@ export function CommunityModerationModule() {
   return (
     <div className="space-y-6 font-sans">
       {/* Moderation Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
+          <span className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
             <ShieldAlert className="size-4" /> COMMUNITY & MODERATION PLATFORM
           </span>
 
@@ -132,7 +132,7 @@ export function CommunityModerationModule() {
             <button
               onClick={() => setActiveTab("reviews")}
               className={`px-3.5 py-1.5 rounded-xl font-bold transition ${
-                activeTab === "reviews" ? "bg-emerald-500 text-black" : "bg-white/5 text-slate-300"
+                activeTab === "reviews" ? "bg-primary text-primary-foreground" : "bg-sky-50 text-slate-700"
               }`}
             >
               Review Moderation Queue ({reviewList.length})
@@ -140,7 +140,7 @@ export function CommunityModerationModule() {
             <button
               onClick={() => setActiveTab("reports")}
               className={`px-3.5 py-1.5 rounded-xl font-bold transition ${
-                activeTab === "reports" ? "bg-emerald-500 text-black" : "bg-white/5 text-slate-300"
+                activeTab === "reports" ? "bg-primary text-primary-foreground" : "bg-sky-50 text-slate-700"
               }`}
             >
               User Reports Queue ({reportList.filter((r) => r.status === "Open").length})
@@ -151,53 +151,53 @@ export function CommunityModerationModule() {
 
       {/* REVIEW MODERATION QUEUE */}
       {activeTab === "reviews" && (
-        <div className="bg-[#121821] border border-white/15 rounded-3xl p-6 shadow-2xl text-white space-y-4">
+        <div className="bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold flex items-center gap-2">
-              <MessageSquare className="size-5 text-emerald-400" /> Pending Review Moderation
+              <MessageSquare className="size-5 text-sky-700" /> Pending Review Moderation
             </h3>
-            <span className="text-xs font-mono text-emerald-400">AI Risk Scanning Active</span>
+            <span className="text-xs font-mono text-sky-700">AI Risk Scanning Active</span>
           </div>
 
           <div className="space-y-3">
             {reviewList.map((rev) => (
-              <div key={rev.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-3">
+              <div key={rev.id} className="p-4 bg-sky-50 border border-sky-100 rounded-2xl space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-mono text-xs">
-                    <span className="font-bold text-white">{rev.userName}</span>
-                    <span className="px-2 py-0.5 bg-white/10 rounded-full text-xs text-slate-300">{rev.userBadge}</span>
-                    <span className="text-slate-400">• {rev.submittedAt}</span>
+                    <span className="font-bold text-slate-900">{rev.userName}</span>
+                    <span className="px-2 py-0.5 bg-sky-50 rounded-full text-xs text-slate-700">{rev.userBadge}</span>
+                    <span className="text-slate-600">• {rev.submittedAt}</span>
                   </div>
 
                   <div className="flex items-center gap-2 text-xs font-mono">
                     <span
                       className={`px-2.5 py-0.5 rounded-full font-bold ${
-                        rev.aiRiskScore > 40 ? "bg-rose-500/20 text-rose-400 border border-rose-500/30" : "bg-emerald-500/20 text-emerald-400"
+                        rev.aiRiskScore > 40 ? "bg-rose-500/20 text-rose-700 border border-rose-500/30" : "bg-sky-500/20 text-sky-700"
                       }`}
                     >
                       AI Risk Score: {rev.aiRiskScore}%
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full ${rev.gpsValid ? "text-emerald-400" : "text-amber-400"}`}>
+                    <span className={`px-2 py-0.5 rounded-full ${rev.gpsValid ? "text-sky-700" : "text-amber-700"}`}>
                       {rev.gpsValid ? "GPS Validated" : "No GPS EXIF"}
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <p className="text-xs font-mono font-bold text-amber-400">Target Spot: {rev.placeName} • ★ {rev.rating}/5</p>
-                  <p className="text-xs text-slate-200">{rev.comment}</p>
+                  <p className="text-xs font-mono font-bold text-amber-700">Target Spot: {rev.placeName} • ★ {rev.rating}/5</p>
+                  <p className="text-xs text-slate-800">{rev.comment}</p>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-sky-100">
                   <button
                     onClick={() => handleApproveReview(rev.id)}
-                    className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs rounded-xl flex items-center gap-1"
+                    className="px-3.5 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl flex items-center gap-1"
                   >
                     <Check className="size-3.5" /> Approve & Publish
                   </button>
                   <button
                     onClick={() => handleApproveReview(rev.id)}
-                    className="px-3.5 py-1.5 bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 font-bold text-xs rounded-xl flex items-center gap-1"
+                    className="px-3.5 py-1.5 bg-rose-500/20 text-rose-700 hover:bg-rose-500/30 font-bold text-xs rounded-xl flex items-center gap-1"
                   >
                     <X className="size-3.5" /> Reject Review
                   </button>
@@ -206,7 +206,7 @@ export function CommunityModerationModule() {
             ))}
 
             {reviewList.length === 0 && (
-              <p className="text-center text-xs text-slate-400 py-8 font-mono">✓ Review queue is clear! 0 pending reviews for moderation.</p>
+              <p className="text-center text-xs text-slate-600 py-8 font-mono">✓ Review queue is clear! 0 pending reviews for moderation.</p>
             )}
           </div>
         </div>
@@ -214,48 +214,48 @@ export function CommunityModerationModule() {
 
       {/* USER REPORTS QUEUE */}
       {activeTab === "reports" && (
-        <div className="bg-[#121821] border border-white/15 rounded-3xl p-6 shadow-2xl text-white space-y-4">
+        <div className="bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold flex items-center gap-2">
-              <ShieldAlert className="size-5 text-amber-400" /> Operational User Reports Queue
+              <ShieldAlert className="size-5 text-amber-700" /> Operational User Reports Queue
             </h3>
-            <span className="text-xs font-mono text-amber-400">Open Action Items</span>
+            <span className="text-xs font-mono text-amber-700">Open Action Items</span>
           </div>
 
           <div className="space-y-3">
             {reportList.map((rp) => (
-              <div key={rp.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-between">
+              <div key={rp.id} className="p-4 bg-sky-50 border border-sky-100 rounded-2xl flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2 font-mono text-xs">
-                    <span className="font-bold text-white">{rp.targetItem}</span>
+                    <span className="font-bold text-slate-900">{rp.targetItem}</span>
                     <span
                       className={`px-2 py-0.5 rounded-full font-bold text-xs uppercase ${
-                        rp.priority === "Critical" ? "bg-rose-500/20 text-rose-400 border border-rose-500/30" : "bg-amber-500/20 text-amber-300"
+                        rp.priority === "Critical" ? "bg-rose-500/20 text-rose-700 border border-rose-500/30" : "bg-amber-500/20 text-amber-700"
                       }`}
                     >
                       {rp.priority} Priority
                     </span>
                   </div>
-                  <p className="text-xs text-slate-300 mt-1">Reason: <span className="font-bold text-white">{rp.reason}</span> • Reported by {rp.reportedBy}</p>
+                  <p className="text-xs text-slate-700 mt-1">Reason: <span className="font-bold text-slate-900">{rp.reason}</span> • Reported by {rp.reportedBy}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {rp.status === "Open" ? (
                     <button
                       onClick={() => handleResolveReport(rp.id)}
-                      className="px-3.5 py-1.5 bg-emerald-500 text-black font-bold text-xs rounded-xl"
+                      className="px-3.5 py-1.5 bg-primary text-primary-foreground font-bold text-xs rounded-xl"
                     >
                       Resolve & Update Node
                     </button>
                   ) : (
-                    <span className="text-xs font-mono text-emerald-400 font-bold">✓ Resolved</span>
+                    <span className="text-xs font-mono text-sky-700 font-bold">✓ Resolved</span>
                   )}
                 </div>
               </div>
             ))}
 
             {reportList.length === 0 && (
-              <p className="text-center text-xs text-slate-400 py-8 font-mono">✓ Reports queue is clear! 0 active user reports.</p>
+              <p className="text-center text-xs text-slate-600 py-8 font-mono">✓ Reports queue is clear! 0 active user reports.</p>
             )}
           </div>
         </div>
