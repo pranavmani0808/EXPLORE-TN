@@ -33,35 +33,9 @@ export function tripStatus(t: SavedTripPlan): TripStatus {
 
 const GUEST_DRAFT_KEY = "explore_tn_guest_ai_plan";
 const USER_SAVED_TRIPS_KEY = "explore_tn_user_saved_trips";
-const GUEST_COOKIE_KEY = "explore_tn_guest_session";
 
 /**
- * Helper to set browser cookie with 30-day expiration
- */
-export function setGuestCookie(name: string, value: string, days = 30) {
-  if (typeof document === "undefined") return;
-  const maxAge = days * 24 * 60 * 60;
-  const encoded = encodeURIComponent(value);
-  document.cookie = `${name}=${encoded}; path=/; max-age=${maxAge}; SameSite=Lax`;
-}
-
-/**
- * Helper to read browser cookie
- */
-export function getGuestCookie(name: string): string | null {
-  if (typeof document === "undefined") return null;
-  const cookies = document.cookie.split(";");
-  for (let c of cookies) {
-    const [k, v] = c.trim().split("=");
-    if (k === name && v) {
-      return decodeURIComponent(v);
-    }
-  }
-  return null;
-}
-
-/**
- * Persists current guest AI trip plan in Supabase Primary Memory, localStorage AND browser cookies
+ * Keeps a plan in this browser until its owner signs in; then it moves to their account
  */
 export function saveGuestTripDraft(plan: any) {
   if (typeof window === "undefined" || !plan) return;
@@ -78,69 +52,25 @@ export function saveGuestTripDraft(plan: any) {
       totalDurationMins: plan.total_driving_time_mins || 0,
       routePolylinePoints: plan.route_polyline_points || [],
       savedAt: new Date().toISOString(),
+      ...(plan.startDate && { startDate: plan.startDate }),
     };
 
     const jsonStr = JSON.stringify(draftData);
     localStorage.setItem(GUEST_DRAFT_KEY, jsonStr);
 
-    // Save lightweight session cookie for browser persistence across tabs/sessions
-    const cookiePayload = JSON.stringify({
-      id: draftData.id,
-      origin: draftData.origin,
-      destination: draftData.destination,
-      days: draftData.days,
-      savedAt: draftData.savedAt
-    });
-    setGuestCookie(GUEST_COOKIE_KEY, cookiePayload, 30);
-
-    // Primary database record sync to Supabase
-    const dbRecord: SupabaseSavedTripRecord = {
-      id: draftData.id,
-      user_id: "guest",
-      title: draftData.title,
-      summary: draftData.summary,
-      origin: draftData.origin,
-      destination: draftData.destination,
-      days: draftData.days,
-      stops: draftData.stops,
-      total_distance_km: draftData.totalDistanceKm,
-      total_duration_mins: draftData.totalDurationMins,
-      route_polyline_points: draftData.routePolylinePoints,
-      saved_at: draftData.savedAt,
-    };
-    SupabaseDatabaseRepository.saveTripRecord(dbRecord);
   } catch (e) {
     console.error("Failed to save guest trip draft:", e);
   }
 }
 
 /**
- * Retrieves guest AI trip draft from localStorage with browser Cookie fallback
+ * Retrieves guest AI trip draft from localStorage
  */
 export function getGuestTripDraft(): SavedTripPlan | null {
   if (typeof window === "undefined") return null;
   try {
-    // 1. Primary read from localStorage
     const data = localStorage.getItem(GUEST_DRAFT_KEY);
     if (data) return JSON.parse(data);
-
-    // 2. Cookie fallback if localStorage was cleared
-    const cookieData = getGuestCookie(GUEST_COOKIE_KEY);
-    if (cookieData) {
-      const parsed = JSON.parse(cookieData);
-      return {
-        id: parsed.id || `trip-${Date.now()}`,
-        title: `${parsed.origin || 'Madurai'} to ${parsed.destination || 'Kanyakumari'} AI Road Trip`,
-        summary: "Recovered from guest browser cookie session",
-        origin: parsed.origin || "Madurai",
-        destination: parsed.destination || "Kanyakumari",
-        days: parsed.days || 2,
-        stops: [],
-        totalDistanceKm: 0,
-        totalDurationMins: 0,
-        savedAt: parsed.savedAt || new Date().toISOString(),
-      };
-    }
 
     return null;
   } catch (e) {
@@ -168,7 +98,8 @@ export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan 
     totalDurationMins: plan.total_driving_time_mins || 0,
     routePolylinePoints: plan.route_polyline_points || [],
     savedAt: new Date().toISOString(),
-    status: plan.status || "draft",
+    status: plan.status || (plan.startDate ? "upcoming" : "draft"),
+    ...(plan.startDate && { startDate: plan.startDate }),
   };
 
   const updatedTrips = [savedItem, ...existingTrips.filter((t) => t.id !== tripId)];

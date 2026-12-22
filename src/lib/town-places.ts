@@ -12,12 +12,12 @@ export type TownMatch = { town: Town } | { town: null; suggestions: string[] };
 export type TownPlace = {
   name: string;
   text: string;
-  image?: string;
+  image?: string | undefined;
   latitude: number;
   longitude: number;
   distanceKm: number;
-  /** Set only when the site has a real page for the place. */
-  slug?: string;
+  slug: string;
+  category: string;
 };
 
 /** The four towns offered before anything is typed. */
@@ -115,19 +115,22 @@ const SPOT_CATEGORY: Record<string, DistrictSpot["category"]> = {
   market: "food-spots",
 };
 
-export type SpotWithPage = DistrictSpot & { pageSlug?: string };
+export type SpotWithPage = DistrictSpot & { pageSlug: string };
 
-/** The catalogue plus the site's own places, each linked to its page when it has one. */
+/** The catalogue plus the site's own places, each linked to its page. */
 export function withPages(catalogue: DistrictSpot[]): SpotWithPage[] {
-  const out: SpotWithPage[] = catalogue.map((s) => ({ ...s }));
+  const out: SpotWithPage[] = catalogue.map((s) => ({ ...s, pageSlug: s.id }));
+  const taken = new Set<SpotWithPage>();
   for (const p of SIGHTS) {
     const telling = (name: string) => words(name).filter((w) => !GENERIC.has(w));
     const mine = telling(p.name);
     const twin = out.find((s) => {
-      if (s.pageSlug) return false;
+      if (taken.has(s)) return false;
       if (Math.abs(s.latitude - p.latitude) > 0.05 || Math.abs(s.longitude - p.longitude) > 0.05)
         return false;
       if (foldName(s.name) === foldName(p.name)) return true;
+      // "Kodaikanal Town" is not Kodaikanal Lake.
+      if (/\b(town|city)$/i.test(s.name)) return false;
       // Every telling word of the shorter name has to be in the longer one, so that two temples
       // on one street never share a page.
       const theirs = telling(s.name);
@@ -141,6 +144,7 @@ export function withPages(catalogue: DistrictSpot[]): SpotWithPage[] {
     });
     if (twin) {
       twin.pageSlug = p.slug;
+      taken.add(twin);
       continue;
     }
     const dbCategory = DB_CATEGORY[p.primaryCategory] ?? "other";
@@ -154,12 +158,9 @@ export function withPages(catalogue: DistrictSpot[]): SpotWithPage[] {
       latitude: p.latitude,
       longitude: p.longitude,
       image: p.image,
-      rating: 0,
-      reviewsCount: 0,
       address: "",
       timings: "",
       highlights: [],
-      verified: p.verified,
       dbCategory,
       district: p.district.toLowerCase().replace(/\s+/g, "-"),
       pageSlug: p.slug,
@@ -182,7 +183,7 @@ export function placesInTown(town: Town, catalogue: DistrictSpot[] = [], radiusK
     image: p.image,
     latitude: p.latitude,
     longitude: p.longitude,
-    slug: p.slug as string | undefined,
+    slug: p.slug,
     address: "",
     category: p.primaryCategory as string,
   }));
@@ -192,7 +193,7 @@ export function placesInTown(town: Town, catalogue: DistrictSpot[] = [], radiusK
     image: p.image,
     latitude: p.latitude,
     longitude: p.longitude,
-    slug: undefined as string | undefined,
+    slug: p.id,
     address: p.address,
     category: p.dbCategory ?? p.category,
   }));
@@ -217,6 +218,7 @@ export function placesInTown(town: Town, catalogue: DistrictSpot[] = [], radiusK
         longitude: p.longitude,
         distanceKm: p.distanceKm,
         slug: p.slug,
+        category: p.category,
         last: (image ? 0 : 2) + (FOOD_OR_SHOP.test(p.category) ? 1 : 0),
       };
       const twin = out.find((o) => sameSpot(o, place, name));

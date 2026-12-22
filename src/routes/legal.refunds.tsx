@@ -6,7 +6,7 @@ export const Route = createFileRoute("/legal/refunds")({
   head: () => ({
     meta: [
       { title: "Refund Policy | ExploreTN" },
-      { name: "description", content: "ExploreTN refund and cancellation policy for Pro passes, subscriptions, and guided trail bookings in Tamil Nadu." },
+      { name: "description", content: "ExploreTN is free and takes no payments, so there is nothing to refund." },
     ],
   }),
   component: RefundPolicyPage,
@@ -35,38 +35,17 @@ function RefundPolicyPage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-4 text-center mb-12">
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 border border-sky-500/20">
-            Customer Protection Policy
+            Free to use
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Refund & Cancellation Policy</h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm">
-            Clear guidelines on ExploreTN Pro subscriptions, guided trail passes, cancellation rules, and refund processing.
+            ExploreTN is free. There are no packages and no booking charges.
           </p>
         </div>
 
         <p className="mb-8 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-slate-800">
-          ExploreTN is free to use and takes no payments today. This policy will apply if paid plans or bookings open later.
+          ExploreTN takes no payments, so there is nothing to refund. If you booked an event or a stay on another website, ask that website about refunds.
         </p>
-
-        <div className="prose prose-invert max-w-none space-y-8 text-slate-700 text-sm leading-relaxed">
-          <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">1. 14-Day Money-Back Guarantee</h2>
-            <p>We offer a hassle-free 14-day full refund guarantee for all ExploreTN Pro Adventurer subscriptions. If you are not completely satisfied with our AI travel planner and offline maps, you can request a 100% refund with no questions asked.</p>
-          </section>
-
-          <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">2. Guided Trek & Permit Cancellations</h2>
-            <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-600">
-              <li><strong className="font-medium text-slate-800">More than 48 Hours Before Trip:</strong> Full 100% refund to original payment method.</li>
-              <li><strong className="font-medium text-slate-800">24 to 48 Hours Before Trip:</strong> 50% refund or 100% credit towards a future trail booking.</li>
-              <li><strong className="font-medium text-slate-800">Less than 24 Hours / Severe Weather:</strong> Full refund if cancelled due to Tamil Nadu Forest Department red alerts or landslides.</li>
-            </ul>
-          </section>
-
-          <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">3. How to Request a Refund</h2>
-            <p>Send an email to <a href="mailto:billing@explorertn.com" className="text-sky-700 underline">billing@explorertn.com</a> with your booking ID. Refunds are credited within 5 to 7 business days.</p>
-          </section>
-        </div>
 
         <div className="mt-12 pt-8 border-t border-sky-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
           <div className="flex items-center gap-4">

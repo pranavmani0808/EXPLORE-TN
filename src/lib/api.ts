@@ -111,7 +111,7 @@ export async function fetchAutocompleteSuggestions(query: string): Promise<Backe
       name: dest.displayName,
       district: dest.district,
       category: dest.placeType || "attraction",
-      tagline: `Verified canonical destination in ${dest.district}`,
+      tagline: dest.district,
       latitude: dest.latitude,
       longitude: dest.longitude,
       matchType: "canonical_destination"

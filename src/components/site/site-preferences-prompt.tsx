@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useState, useEffect } from "react";
 import { Cookie, ShieldCheck, Check, Settings2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ export interface CookieSettings {
 const COOKIE_CONSENT_KEY = "explorertn_cookie_preferences";
 
 export function CookieBanner() {
+  const t = useT();
   const [showBanner, setShowBanner] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [settings, setSettings] = useState<CookieSettings>({
@@ -49,7 +51,7 @@ export function CookieBanner() {
     savePreferences({
       essential: true,
       analytics: true,
-      marketing: true,
+      marketing: false,
       preferences: true,
     });
   };
@@ -76,10 +78,10 @@ export function CookieBanner() {
             </div>
             <div className="space-y-1.5 flex-1 text-sm">
               <h4 className="font-bold text-slate-900 flex items-center gap-2">
-                We value your privacy
+                {t("Cookies on ExploreTN")}
               </h4>
               <p className="text-slate-600 text-xs leading-relaxed">
-                ExploreTN uses cookies to enhance map caching, personalize trip routes, and analyze traffic. Under GDPR & CCPA, you can customize your preferences anytime.
+                {t("We use cookies to keep you signed in and to remember your choices. You can say no to everything that is not needed and change your mind any time. Your data is handled under India's Digital Personal Data Protection Act, 2023.")}
               </p>
             </div>
           </div>
@@ -89,7 +91,7 @@ export function CookieBanner() {
               onClick={() => setShowModal(true)}
               className="text-xs text-sky-600 hover:text-sky-700 font-bold underline flex items-center gap-1 cursor-pointer"
             >
-              <Settings2 className="size-3.5" /> Customize
+              <Settings2 className="size-3.5" /> {t("Customize")}
             </button>
             <div className="flex items-center gap-2">
               <Button
@@ -98,14 +100,14 @@ export function CookieBanner() {
                 onClick={handleRejectNonEssential}
                 className="text-xs h-8 border-slate-200 hover:bg-slate-50 text-slate-700 font-bold rounded-xl"
               >
-                Reject Non-Essential
+                {t("Reject non-essential")}
               </Button>
               <Button
                 size="sm"
                 onClick={handleAcceptAll}
                 className="text-xs h-8 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
               >
-                Accept All
+                {t("Accept all")}
               </Button>
             </div>
           </div>
@@ -118,12 +120,12 @@ export function CookieBanner() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-slate-900 font-bold">
               <ShieldCheck className="size-5 text-sky-600" />
-              Cookie Preferences & GDPR Control
+              {t("Cookie choices")}
             </DialogTitle>
             <DialogDescription className="text-slate-500 text-xs">
-              Manage your consent choices for tracking and data storage on ExploreTN. Read our{" "}
-              <Link to="/legal/privacy" className="text-sky-600 font-semibold underline">Privacy Policy</Link> and{" "}
-              <Link to="/legal/cookies" className="text-sky-600 font-semibold underline">Cookie Policy</Link>.
+              {t("Choose what this site may keep on your device. Read our")}
+              <Link to="/legal/privacy" className="text-sky-600 font-semibold underline">{t("Privacy Policy")}</Link> {t("and")}
+              <Link to="/legal/cookies" className="text-sky-600 font-semibold underline">{t("Cookie Policy")}</Link>.
             </DialogDescription>
           </DialogHeader>
 
@@ -132,9 +134,9 @@ export function CookieBanner() {
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="space-y-0.5">
                 <Label className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                  Essential Cookies <span className="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 font-mono font-bold">Always Active</span>
+                  {t("Essential Cookies")} <span className="text-xs px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 font-mono font-bold">{t("Always Active")}</span>
                 </Label>
-                <p className="text-xs text-slate-500">Required for authentication, session saving, and map tiles.</p>
+                <p className="text-xs text-slate-500">{t("Required for authentication, session saving, and map tiles.")}</p>
               </div>
               <Switch checked disabled />
             </div>
@@ -142,8 +144,8 @@ export function CookieBanner() {
             {/* Analytics */}
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="space-y-0.5">
-                <Label className="text-sm font-bold text-slate-900">Performance & Analytics</Label>
-                <p className="text-xs text-slate-500">Helps us optimize map loading speeds and route calculations.</p>
+                <Label className="text-sm font-bold text-slate-900">{t("Performance & Analytics")}</Label>
+                <p className="text-xs text-slate-500">{t("Helps us optimize map loading speeds and route calculations.")}</p>
               </div>
               <Switch
                 checked={settings.analytics}
@@ -154,8 +156,8 @@ export function CookieBanner() {
             {/* Preferences */}
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
               <div className="space-y-0.5">
-                <Label className="text-sm font-bold text-slate-900">Saved Preferences</Label>
-                <p className="text-xs text-slate-500">Remembers your map view settings, default district, and offline routes.</p>
+                <Label className="text-sm font-bold text-slate-900">{t("Saved Preferences")}</Label>
+                <p className="text-xs text-slate-500">{t("Remembers your map view settings, default district, and offline routes.")}</p>
               </div>
               <Switch
                 checked={settings.preferences}
@@ -163,17 +165,6 @@ export function CookieBanner() {
               />
             </div>
 
-            {/* Marketing */}
-            <div className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div className="space-y-0.5">
-                <Label className="text-sm font-bold text-slate-900">Marketing & Partner Offers</Label>
-                <p className="text-xs text-slate-500">Used for recommended eco-resorts and local homestays.</p>
-              </div>
-              <Switch
-                checked={settings.marketing}
-                onCheckedChange={(checked) => setSettings((s) => ({ ...s, marketing: checked }))}
-              />
-            </div>
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
@@ -183,14 +174,14 @@ export function CookieBanner() {
               onClick={() => setShowModal(false)}
               className="text-slate-600 hover:text-slate-900 border-slate-200 font-bold rounded-xl"
             >
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               size="sm"
               onClick={() => savePreferences(settings)}
               className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
             >
-              Save Preferences
+              {t("Save Preferences")}
             </Button>
           </div>
         </DialogContent>

@@ -345,8 +345,8 @@ export const HILL_GUIDES: HillGuide[] = [
   },
   {
     kind: "hill",
-    slug: "kodaikanal",
-    aliases: ["kodaikanal-town", "kodai"],
+    slug: "kodaikanal-town",
+    aliases: ["kodai"],
     name: "Kodaikanal",
     where: "Palani Hills, Dindigul district",
     lat: 10.2381,

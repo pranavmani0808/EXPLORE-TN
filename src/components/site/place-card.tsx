@@ -1,8 +1,11 @@
 import { Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
 import { MapPin, ArrowUpRight } from "lucide-react";
 import type { Place } from "@/data/places";
 import { cn } from "@/lib/utils";
-import { getCategoryLabel } from "@/lib/categoryLabels";
+import { StateTag } from "@/components/site/state-tag";
+import { useLang } from "@/hooks/use-lang";
+import { getKindLabel } from "@/lib/categoryLabels";
 import { SafeImage } from "@/components/ui/safe-image";
 
 export function PlaceCard({
@@ -16,10 +19,15 @@ export function PlaceCard({
   onAddToTrip?: (slug: string) => void;
   isAdded?: boolean;
 }) {
-  const categoryLabel = getCategoryLabel(place.category);
+  const { lang } = useLang();
+  const categoryLabel = getKindLabel(place.kind ?? place.category, lang);
 
   return (
-    <article
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-elevate"
     >
       <Link to="/place/$slug" params={{ slug: place.slug }} className="block">
@@ -29,7 +37,7 @@ export function PlaceCard({
             category={place.category}
             alt={place.name}
             loading="lazy"
-            className="size-full object-cover"
+            className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
           <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium">
@@ -44,6 +52,7 @@ export function PlaceCard({
             <MapPin className="size-3 shrink-0 text-sky-500" aria-hidden />
             <span>{place.district}</span>
           </p>
+          <StateTag state={place.state} />
           <p className="line-clamp-2 pt-0.5 text-xs text-slate-500 leading-relaxed">{place.tagline}</p>
           <div className="flex items-center justify-end pt-2">
             <span className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 group-hover:text-sky-700 transition-colors">
@@ -56,6 +65,6 @@ export function PlaceCard({
           </div>
         </div>
       </Link>
-    </article>
+    </motion.article>
   );
 }

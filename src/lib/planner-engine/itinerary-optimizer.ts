@@ -120,7 +120,7 @@ export function optimizeItineraryTimeline(
         travelTimeFromPrevMinutes: legMin,
         distanceFromPrevKm: legKm,
         type: "poi",
-        parking: poi.parkingInfo?.statusText || "Verified Parking Available",
+        parking: poi.parkingInfo?.statusText || "Not known",
         safetyNote: poi.difficulty === "Hard" ? "⚠️ Steep walking steps; exercise caution." : undefined,
         whyThisPlace: poi.reason || `Selected for ${poi.category} matching your preferences.`,
         costEstimate: poi.numericEntryFee * request.travelers.groupSize

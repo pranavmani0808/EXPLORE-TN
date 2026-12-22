@@ -56,8 +56,6 @@ import { Route as PlaceSlugRouteImport } from './routes/place.$slug'
 import { Route as SignInSplatRouteImport } from './routes/sign-in.$'
 import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
 import { Route as TrailsSlugRouteImport } from './routes/trails.$slug'
-import { Route as TrailsArupadaiVeeduRouteImport } from './routes/trails.arupadai-veedu'
-import { Route as TrailsPanchaBhootaRouteImport } from './routes/trails.pancha-bhoota'
 import { Route as TripIdRouteImport } from './routes/trip.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -296,16 +294,6 @@ const TrailsSlugRoute = TrailsSlugRouteImport.update({
   path: '/trails/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrailsArupadaiVeeduRoute = TrailsArupadaiVeeduRouteImport.update({
-  id: '/trails/arupadai-veedu',
-  path: '/trails/arupadai-veedu',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TrailsPanchaBhootaRoute = TrailsPanchaBhootaRouteImport.update({
-  id: '/trails/pancha-bhoota',
-  path: '/trails/pancha-bhoota',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TripIdRoute = TripIdRouteImport.update({
   id: '/trip/$id',
   path: '/trip/$id',
@@ -357,8 +345,6 @@ export interface FileRoutesByFullPath {
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
-  '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
-  '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
   '/trip/$id': typeof TripIdRoute
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -409,8 +395,6 @@ export interface FileRoutesByTo {
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
-  '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
-  '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
   '/trip/$id': typeof TripIdRoute
   '/districts': typeof DistrictsIndexRoute
   '/events': typeof EventsIndexRoute
@@ -462,8 +446,6 @@ export interface FileRoutesById {
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
-  '/trails/arupadai-veedu': typeof TrailsArupadaiVeeduRoute
-  '/trails/pancha-bhoota': typeof TrailsPanchaBhootaRoute
   '/trip/$id': typeof TripIdRoute
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
@@ -516,8 +498,6 @@ export interface FileRouteTypes {
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
-    | '/trails/arupadai-veedu'
-    | '/trails/pancha-bhoota'
     | '/trip/$id'
     | '/districts/'
     | '/events/'
@@ -568,8 +548,6 @@ export interface FileRouteTypes {
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
-    | '/trails/arupadai-veedu'
-    | '/trails/pancha-bhoota'
     | '/trip/$id'
     | '/districts'
     | '/events'
@@ -620,8 +598,6 @@ export interface FileRouteTypes {
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
-    | '/trails/arupadai-veedu'
-    | '/trails/pancha-bhoota'
     | '/trip/$id'
     | '/districts/'
     | '/events/'
@@ -673,8 +649,6 @@ export interface RootRouteChildren {
   SignInSplatRoute: typeof SignInSplatRoute
   SignUpSplatRoute: typeof SignUpSplatRoute
   TrailsSlugRoute: typeof TrailsSlugRoute
-  TrailsArupadaiVeeduRoute: typeof TrailsArupadaiVeeduRoute
-  TrailsPanchaBhootaRoute: typeof TrailsPanchaBhootaRoute
   TripIdRoute: typeof TripIdRoute
   DistrictsIndexRoute: typeof DistrictsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
@@ -1012,20 +986,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrailsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/trails/arupadai-veedu': {
-      id: '/trails/arupadai-veedu'
-      path: '/trails/arupadai-veedu'
-      fullPath: '/trails/arupadai-veedu'
-      preLoaderRoute: typeof TrailsArupadaiVeeduRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/trails/pancha-bhoota': {
-      id: '/trails/pancha-bhoota'
-      path: '/trails/pancha-bhoota'
-      fullPath: '/trails/pancha-bhoota'
-      preLoaderRoute: typeof TrailsPanchaBhootaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/trip/$id': {
       id: '/trip/$id'
       path: '/trip/$id'
@@ -1081,8 +1041,6 @@ const rootRouteChildren: RootRouteChildren = {
   SignInSplatRoute: SignInSplatRoute,
   SignUpSplatRoute: SignUpSplatRoute,
   TrailsSlugRoute: TrailsSlugRoute,
-  TrailsArupadaiVeeduRoute: TrailsArupadaiVeeduRoute,
-  TrailsPanchaBhootaRoute: TrailsPanchaBhootaRoute,
   TripIdRoute: TripIdRoute,
   DistrictsIndexRoute: DistrictsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,

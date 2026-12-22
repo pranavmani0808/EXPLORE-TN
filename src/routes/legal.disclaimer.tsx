@@ -35,7 +35,7 @@ function DisclaimerPage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-4 text-center mb-12">
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 border border-sky-500/20">
-            WCAG 2.1 AA & Travel Disclaimer
+            Disclaimer
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Disclaimer & Accessibility Statement</h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm">
@@ -52,7 +52,7 @@ function DisclaimerPage() {
           <section className="bg-white p-6 rounded-xl border border-sky-100">
             <h2 className="text-xl font-bold text-slate-900 mb-3">2. Digital Accessibility Statement (WCAG 2.1 AA)</h2>
             <p>ExploreTN is committed to digital accessibility for travelers of all abilities. We strive to adhere to Web Content Accessibility Guidelines (WCAG 2.1 AA) including keyboard navigation, high contrast map modes, and screen reader compatibility.</p>
-            <p className="mt-2">If you experience accessibility barriers on ExploreTN, email our accessibility coordinator at <a href="mailto:accessibility@explorertn.com" className="text-sky-700 underline">accessibility@explorertn.com</a>.</p>
+            <p className="mt-2">If you experience accessibility barriers on ExploreTN, tell us through <Link to="/support" className="text-sky-700 underline">the support page</Link>.</p>
           </section>
         </div>
 

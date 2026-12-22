@@ -6,6 +6,8 @@ import { addDays, format } from "date-fns";
 import {
   Car,
   CloudSun,
+  Bookmark,
+  BookmarkCheck,
   Download,
   List,
   LogIn,
@@ -33,11 +35,19 @@ import {
   tripStops,
 } from "@/lib/day-plan";
 import {
-  SignInNeededError,
+  GuestLimitError,
   planTripWithAi,
   understandTrip,
   type UnderstandResult,
 } from "@/lib/ai/trip-planner-ai-browser";
+import { GUEST_PLANS_PER_DAY } from "@/lib/ai/trip-planner-ai.shared";
+import { useT } from "@/hooks/use-lang";
+import {
+  getUserSavedTrips,
+  saveGuestTripDraft,
+  saveTripToUserAccount,
+  TRIPS_UPDATED_EVENT,
+} from "@/lib/user-saved-trips";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
@@ -84,20 +94,19 @@ const AI_DOWN =
   "The AI planner is not answering right now. Please send your message again in a minute.";
 const FIRST_IDEAS = [
   "3 days in Ooty",
-  "2 days in Munnar",
+  "2 days in Thanjavur",
   "Weekend in Kodaikanal",
   "Madurai temples, 2 days",
 ];
 
 /** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
-const SIGN_IN_ASK = "Sign in to use the AI trip planner.";
-
 export function TripChatPlanner({ ask }: { ask?: string }) {
   const queryClient = useQueryClient();
-  // The AI planner is for signed-in travellers only; the server checks this too.
   const { isLoaded, isSignedIn } = useUser();
   const { openAuthModal } = useAuthGuard();
-  const signedOut = isLoaded && !isSignedIn;
+  const t = useT();
+  /** The free plans of the day are used up; signing in lifts this. */
+  const [limited, setLimited] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       from: "planner",
@@ -188,6 +197,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       { ...next, destination: next.destination, days: next.days },
       text,
       ai.tip,
+      ai.ticket,
     );
     return unplaced.length
       ? {
@@ -202,6 +212,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     next: Wanted & { destination: Destination; days: number },
     request: string,
     tip = "",
+    ticket?: string,
   ): Promise<Answer> => {
     const catalogue = await queryClient.ensureQueryData(placesCatalogue);
     // A multi-city trip spends days in each town in turn; the destination is the last one.
@@ -253,6 +264,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     const planTown = (town: Destination, days: number) => {
       const ask = () =>
         planTripWithAi({
+          ticket,
           request,
           destination: town.name,
           days,
@@ -330,10 +342,6 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || busy) return;
-    if (!isSignedIn) {
-      openAuthModal(SIGN_IN_ASK);
-      return;
-    }
     setInput("");
     setBusy(true);
     setMessages((m) => [...m, { from: "user", text }]);
@@ -343,14 +351,14 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       setIdeas(reply.ideas);
       if (reply.plan) setPlan(reply.plan);
     } catch (err) {
-      const signIn = err instanceof SignInNeededError;
-      if (signIn) openAuthModal(SIGN_IN_ASK);
+      const limit = err instanceof GuestLimitError;
+      setLimited(limit);
       setMessages((m) => [
         ...m,
         {
           from: "planner",
-          text: signIn
-            ? "Please sign in to use the AI trip planner, then send your message again."
+          text: limit
+            ? `You have made ${GUEST_PLANS_PER_DAY} plans today, the most without an account. Sign in to make more, or come back tomorrow.`
             : "The places could not be loaded. Check your connection and send it again.",
         },
       ]);
@@ -360,21 +368,13 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     }
   };
 
-  // Signed out: offer the sign-in straight away, once per visit.
-  const offered = useRef(false);
-  useEffect(() => {
-    if (!signedOut || offered.current) return;
-    offered.current = true;
-    openAuthModal(SIGN_IN_ASK);
-  }, [signedOut]);
-
-  // A link can open the planner with its first message already asked, once they are signed in.
+  // A link can open the planner with its first message already asked.
   const asked = useRef(false);
   useEffect(() => {
-    if (!ask || asked.current || !isSignedIn) return;
+    if (!ask || asked.current || !isLoaded) return;
     asked.current = true;
     send(ask);
-  }, [isSignedIn]);
+  }, [isLoaded]);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -387,16 +387,16 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         className={`mx-auto grid gap-4 px-3 pb-8 pt-24 sm:px-5 ${plan ? "max-w-[1600px] lg:grid-cols-[22rem_minmax(0,1fr)]" : "max-w-3xl"}`}
       >
         <section
-          aria-label="Trip planner chat"
+          aria-label={t("Trip planner chat")}
           className={`flex max-h-[calc(100svh-12rem)] min-h-[26rem] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${plan ? "h-[calc(100svh-12rem)] lg:h-[calc(100svh-8rem)] lg:max-h-none" : "h-[32rem]"}`}
         >
           <header className="border-b border-slate-100 px-5 py-4">
-            <h1 className="font-display text-xl font-bold text-slate-900">Plan your trip</h1>
+            <h1 className="font-display text-xl font-bold text-slate-900">{t("Plan your trip")}</h1>
           </header>
           <div
             ref={log}
             role="log"
-            aria-label="Messages"
+            aria-label={t("Messages")}
             tabIndex={0}
             className="flex-1 space-y-3 overflow-y-auto p-4"
           >
@@ -421,83 +421,65 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                     className="mt-2 flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-sky-600 p-3 text-left hover:bg-sky-50 lg:hidden"
                   >
                     <MapIcon className="size-5 text-sky-700" aria-hidden />
-                    <span className="text-sm font-bold text-slate-900">View trip details</span>
+                    <span className="text-sm font-bold text-slate-900">{t("View trip details")}</span>
                   </button>
                 )}
               </motion.div>
             ))}
             {busy && (
               <p className="w-fit rounded-2xl bg-slate-100 px-4 py-2.5 text-sm text-slate-600">
-                Planning...
+                {t("Planning...")}
               </p>
             )}
           </div>
-          {signedOut ? (
-            <div className="border-t border-slate-100 p-4 text-center">
-              <p className="text-sm font-semibold text-slate-900">
-                Sign in to plan your trip with AI
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                It is free. Your plans are saved to your account.
-              </p>
-              <div className="mt-3 flex justify-center gap-2">
-                <Button
-                  type="button"
-                  onClick={() => openAuthModal(undefined, "signIn")}
-                  className="h-11 rounded-full bg-sky-700 px-5 text-white hover:bg-sky-600"
-                >
-                  <LogIn className="size-4" aria-hidden />
-                  Sign in
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => openAuthModal(undefined, "signUp")}
-                  className="h-11 rounded-full px-5"
-                >
-                  Sign up
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="border-t border-slate-100 p-3">
-              <div aria-label="Suggestions" role="group" className="mb-2 flex flex-wrap gap-2">
-                {ideas.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    disabled={busy}
-                    onClick={() => send(s)}
-                    className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-              <form onSubmit={onSubmit} className="flex gap-2">
-                <input
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  maxLength={200}
-                  aria-label="Your message"
-                  placeholder="3 days in Ooty, waterfalls"
-                  className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-                />
-                <Button
-                  type="submit"
-                  disabled={busy || !input.trim()}
-                  aria-label="Send"
-                  className="size-11 shrink-0 rounded-full bg-sky-700 p-0 text-white hover:bg-sky-600"
-                >
-                  <Send className="size-4" aria-hidden />
-                </Button>
-              </form>
+          {limited && !isSignedIn && (
+            <div className="border-t border-slate-100 px-4 pt-3">
+              <Button
+                type="button"
+                onClick={() => openAuthModal()}
+                className="h-11 rounded-full bg-sky-700 px-5 text-white hover:bg-sky-800"
+              >
+                <LogIn className="size-4" aria-hidden /> {t("Sign in, it is free")}
+              </Button>
             </div>
           )}
+          <div className="border-t border-slate-100 p-3">
+            <div aria-label={t("Suggestions")} role="group" className="mb-2 flex flex-wrap gap-2">
+              {ideas.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  disabled={busy}
+                  onClick={() => send(s)}
+                  className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+            <form onSubmit={onSubmit} className="flex gap-2">
+              <input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                maxLength={200}
+                aria-label={t("Your message")}
+                placeholder={t("3 days in Ooty, waterfalls")}
+                className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              />
+              <Button
+                type="submit"
+                disabled={busy || !input.trim()}
+                aria-label={t("Send")}
+                className="size-11 shrink-0 rounded-full bg-sky-700 p-0 text-white hover:bg-sky-600"
+              >
+                <Send className="size-4" aria-hidden />
+              </Button>
+            </form>
+          </div>
         </section>
 
         {plan && (
-          <section ref={result} aria-label="Your trip" className="min-w-0 scroll-mt-24">
+          <section ref={result} aria-label={t("Your trip")} className="min-w-0 scroll-mt-24">
             <TripResult plan={plan} />
           </section>
         )}
@@ -688,12 +670,9 @@ function drivePoint(id: string, name: string, at: Destination, description: stri
     latitude: at.centre!.lat,
     longitude: at.centre!.lng,
     image: "",
-    rating: 0,
-    reviewsCount: 0,
     address: at.name,
     timings: "",
     highlights: [],
-    verified: false,
   };
 }
 
@@ -859,6 +838,7 @@ async function fetchRoad(stops: DistrictSpot[]): Promise<Road> {
 }
 
 function TripResult({ plan }: { plan: Plan }) {
+  const t = useT();
   const { destination, days } = plan;
   const [view, setView] = useState<"map" | "text">("map");
   const [side, setSide] = useState<"days" | "detail">("days");
@@ -899,7 +879,7 @@ function TripResult({ plan }: { plan: Plan }) {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-            Start date
+            {t("Start date")}
             <input
               type="date"
               value={start}
@@ -907,7 +887,7 @@ function TripResult({ plan }: { plan: Plan }) {
               className="h-10 rounded-full border border-slate-300 bg-white px-3 text-sm text-slate-900"
             />
           </label>
-          <div role="group" aria-label="View" className="flex rounded-full bg-slate-100 p-1">
+          <div role="group" aria-label={t("View")} className="flex rounded-full bg-slate-100 p-1">
             {(
               [
                 ["text", "Text", List],
@@ -925,12 +905,13 @@ function TripResult({ plan }: { plan: Plan }) {
               </button>
             ))}
           </div>
+          <SaveTrip plan={plan} startDate={start} />
           <Button
             type="button"
             onClick={() => window.print()}
             className="rounded-full bg-sky-700 font-bold text-white hover:bg-sky-600"
           >
-            <Download className="size-4" aria-hidden /> Download PDF
+            <Download className="size-4" aria-hidden /> {t("Download PDF")}
           </Button>
         </div>
       </header>
@@ -941,7 +922,7 @@ function TripResult({ plan }: { plan: Plan }) {
           <div className="flex min-h-0 flex-col lg:border-l lg:border-slate-100">
             <div
               role="group"
-              aria-label="Trip information"
+              aria-label={t("Trip information")}
               className="grid grid-cols-2 border-b border-slate-100"
             >
               {(
@@ -980,7 +961,7 @@ function TripResult({ plan }: { plan: Plan }) {
         <div
           tabIndex={0}
           role="region"
-          aria-label="Daily itinerary"
+          aria-label={t("Daily itinerary")}
           className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-8"
         >
           <TripOverview plan={plan} firstDay={firstDay} />
@@ -991,10 +972,9 @@ function TripResult({ plan }: { plan: Plan }) {
       {createPortal(
         <div id="trip-print" className="hidden p-6 print:block">
           <style>{"@media print { body > *:not(#trip-print) { display: none !important } }"}</style>
-          <h1 className="text-2xl font-bold">{destination.name} trip plan</h1>
+          <h1 className="text-2xl font-bold">{t("{destination} trip plan", { destination: destination.name })}</h1>
           <p className="mb-6">
-            {dates}
-            {length}. Made with ExploreTN.
+            {t("{dates}. Made with ExploreTN.", { dates: `${dates}${length}` })}
           </p>
           <TripOverview plan={plan} firstDay={firstDay} />
           <Itinerary {...itinerary} />
@@ -1002,6 +982,77 @@ function TripResult({ plan }: { plan: Plan }) {
         document.body,
       )}
     </div>
+  );
+}
+
+/** Saves the plan to the account. A guest is asked to sign in right here, and only after pressing Save. */
+function SaveTrip({ plan, startDate }: { plan: Plan; startDate: string }) {
+  const { user, openAuthModal } = useAuthGuard();
+  const t = useT();
+  // A new plan is a new trip, so it gets a new id.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const id = useMemo(() => `trip-${crypto.randomUUID()}`, [plan]);
+  const [saved, setSaved] = useState(false);
+  const [asking, setAsking] = useState(false);
+  useEffect(() => {
+    const read = () => setSaved(!!user && getUserSavedTrips(user.id).some((x) => x.id === id));
+    read();
+    setAsking(false);
+    window.addEventListener(TRIPS_UPDATED_EVENT, read);
+    return () => window.removeEventListener(TRIPS_UPDATED_EVENT, read);
+  }, [user, id]);
+
+  const stops = plan.days.flatMap((day, d) =>
+    day.map((p) => ({
+      id: p.id,
+      name: p.name,
+      latitude: p.latitude,
+      longitude: p.longitude,
+      day: d + 1,
+    })),
+  );
+  const trip = {
+    id,
+    title: `${plan.destination.name}, ${plan.days.length} ${plan.days.length === 1 ? "day" : "days"}`,
+    origin: stops[0]?.name ?? plan.destination.name,
+    destination: plan.destination.name,
+    days: plan.days.length,
+    stops,
+    ...(startDate && { startDate }),
+  };
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={saved}
+        onClick={() => (user ? saveTripToUserAccount(trip, user.id) : setAsking(true))}
+        className="rounded-full font-bold"
+      >
+        {saved ? (
+          <BookmarkCheck className="size-4" aria-hidden />
+        ) : (
+          <Bookmark className="size-4" aria-hidden />
+        )}
+        {t(saved ? "Saved" : "Save trip")}
+      </Button>
+      {asking && !user && (
+        <p role="status" className="basis-full text-sm text-slate-700">
+          {t("Sign in to keep this trip in your account. It is free.")}{" "}
+          <button
+            type="button"
+            onClick={() => {
+              saveGuestTripDraft(trip); // moves to the account after sign-in, even after a Google redirect
+              openAuthModal();
+            }}
+            className="font-bold text-sky-800 underline"
+          >
+            {t("Sign in")}
+          </button>
+        </p>
+      )}
+    </>
   );
 }
 
@@ -1016,6 +1067,7 @@ function TripMap({
   day: number | null;
   onDay: (day: number | null) => void;
 }) {
+  const t = useT();
   const visible = plan.days
     .map((stops, d) => ({ stops, d }))
     .filter(({ d }) => day === null || d === day);
@@ -1088,7 +1140,7 @@ function TripMap({
         <MapControls className="[&>div:last-child]:hidden" />
       </Map>
       <nav
-        aria-label="Days on the map"
+        aria-label={t("Days on the map")}
         className="absolute inset-x-3 bottom-3 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-lg"
       >
         {[null, ...plan.days.keys()].map((d) => (
@@ -1133,18 +1185,19 @@ function Itinerary({
   only?: number | null;
   photos?: boolean;
 }) {
+  const t = useT();
   return (
     <div className="space-y-8">
       {days.map((stops, d) => {
         if (only !== null && only !== d) return null;
         const road = roads?.[d];
         return (
-          <section key={d} aria-label={`Day ${d + 1}`}>
+          <section key={d} aria-label={t("Day {d}", { d: d + 1 })}>
             <h3
               className="break-after-avoid font-display text-xl font-bold"
               style={{ color: dayColor(d) }}
             >
-              Day {d + 1} at a glance
+              {t("Day {d} at a glance", { d: d + 1 })}
               {firstDay && (
                 <span className="ml-2 text-sm font-semibold text-slate-600">
                   {format(addDays(firstDay, d), "EEE, d MMM")}
@@ -1157,10 +1210,10 @@ function Itinerary({
             {/* Drive days give their own distance and times. */}
             {road && !stops[0]?.id.startsWith("trip:") && (
               <p className="break-after-avoid text-sm text-slate-600">
-                About {road.km} km and {formatDuration(road.minutes)} of driving between stops
+                {t("About {km} km and {minutes} of driving between stops", { km: road.km, minutes: formatDuration(road.minutes) })}
               </p>
             )}
-            {!stops.length && <p className="mt-2 text-sm text-slate-600">A free day.</p>}
+            {!stops.length && <p className="mt-2 text-sm text-slate-600">{t("A free day.")}</p>}
             <ol className="mt-4 space-y-6 border-l-2 border-slate-200">
               {stops.map((p, n) => {
                 const { label, Icon } = slotOf(stops, n, times);
@@ -1180,7 +1233,7 @@ function Itinerary({
                     </p>
                     <div className={photos ? "mt-1 gap-5 sm:flex" : "mt-1"}>
                       {/* The catalogue's Unsplash pictures are stock photos of other places. */}
-                      {photos && p.image && !p.image.includes("images.unsplash.com") && (
+                      {photos && p.image && (
                         <SafeImage
                           src={p.image}
                           alt={p.name}
@@ -1195,7 +1248,7 @@ function Itinerary({
                         <p className="mt-1 text-sm text-slate-700">{p.description}</p>
                         {hours && (
                           <p className="mt-1 text-sm text-slate-700">
-                            <span className="font-semibold">Hours:</span> {hours}
+                            <span className="font-semibold">{t("Hours:")}</span> {hours}
                           </p>
                         )}
                         {p.address && (
@@ -1207,10 +1260,10 @@ function Itinerary({
                           href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`Directions to ${p.name}`}
+                          aria-label={t("Directions to {name}", { name: p.name })}
                           className="mt-2 flex w-fit items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline print:hidden"
                         >
-                          <Navigation className="size-4" aria-hidden /> Directions
+                          <Navigation className="size-4" aria-hidden /> {t("Directions")}
                         </a>
                       </div>
                     </div>
@@ -1222,7 +1275,7 @@ function Itinerary({
         );
       })}
       <p className="text-xs text-slate-600">
-        Morning, afternoon and evening are suggestions. Check opening hours before you go.
+        {t("Morning, afternoon and evening are suggestions. Check opening hours before you go.")}
       </p>
     </div>
   );

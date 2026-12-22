@@ -118,7 +118,7 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
       longitude: parseFloat(lng) || 78.0,
       tagline,
       description,
-      image: imageUrl || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+      image: imageUrl || "",
     });
 
     setSuggestions((prev) => [created, ...prev]);
@@ -363,7 +363,7 @@ export function PlaceSuggestionsModule({ onPlaceApproved }: { onPlaceApproved?: 
                 <label className="block text-slate-600 mb-1 font-bold">Image URL</label>
                 <input
                   type="url"
-                  placeholder="https://images.unsplash.com/..."
+                  placeholder=""
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
                   className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"

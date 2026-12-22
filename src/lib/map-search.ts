@@ -17,13 +17,13 @@ export type MapSearch = {
 
 /** `place` only shows a place, `destination` starts a route to it, `plan` loads the places picked on /places. */
 export function readMapSearch(search: Record<string, unknown>): MapSearch {
-  const text = (value: unknown) =>
+  const text = (value: unknown, max = 300) =>
     String(value ?? "")
       .trim()
-      .slice(0, 300) || undefined;
+      .slice(0, max) || undefined;
   const origin = text(search["origin"]);
   const destination = text(search["destination"]);
-  const stops = text(search["stops"]);
+  const stops = text(search["stops"], 3000);
   const mode = LINK_MODES[text(search["mode"]) ?? ""];
   const place = text(search["place"]) ?? text(search["area"]);
   return {

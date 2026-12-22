@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/legal/security")({
   head: () => ({
     meta: [
-      { title: "Security & Infrastructure Protections — ExplorerTN" },
+      { title: "Security & Infrastructure Protections — ExploreTN" },
       {
         name: "description",
         content: "ExploreTN platform security, data encryption standards, payment authentication, and vulnerability disclosure policies.",
@@ -38,28 +38,23 @@ function SecurityPolicyPage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-4 text-center mb-12">
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 border border-sky-500/20">
-            Enterprise Grade Security & Compliance
+            Security
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Security Policy & Responsible Disclosure</h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm">
-            Data processing agreement (DPA), infrastructure security controls, encryption protocols, and vulnerability disclosure program.
+            How we protect your data and how to report a security problem.
           </p>
         </div>
 
         <div className="prose prose-invert max-w-none space-y-8 text-slate-700 text-sm leading-relaxed">
           <section className="bg-white p-6 rounded-xl border border-sky-100">
             <h2 className="text-xl font-bold text-slate-900 mb-3">1. Security Architecture & Encryption</h2>
-            <p>All data in transit is encrypted using TLS 1.3, and data at rest is secured via AES-256 bit encryption powered by Supabase PostgreSQL infrastructure. We enforce strict Row Level Security (RLS) across all user databases.</p>
+            <p>The site is served over HTTPS. Accounts are handled by Clerk and data is stored in Supabase, with row level security on user tables.</p>
           </section>
 
           <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">2. Data Processing Agreement (DPA)</h2>
-            <p>For tour operators, travel agencies, and corporate clients using ExploreTN enterprise APIs, our standardized DPA guarantees compliance with GDPR Article 28 data processing guidelines.</p>
-          </section>
-
-          <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">3. Responsible Disclosure Bug Bounty</h2>
-            <p>We welcome security researchers to inspect our platform. If you discover a security vulnerability, please submit your findings to <a href="mailto:security@explorertn.com" className="text-sky-700 underline">security@explorertn.com</a>. We respond to valid reports within 24 hours.</p>
+            <h2 className="text-xl font-bold text-slate-900 mb-3">2. Report a security problem</h2>
+            <p>We welcome security researchers to inspect our platform. If you discover a security vulnerability, please tell us through <Link to="/support" className="text-sky-700 underline">the support page</Link>.</p>
           </section>
         </div>
 

@@ -1,8 +1,12 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/** Now a filter on the Places page. */
+// The old page here had stops with no real map position. Old links go to the page that covers the same area.
 export const Route = createFileRoute("/western-ghats")({
   beforeLoad: () => {
-    throw redirect({ to: "/places", search: { interest: "hills" }, statusCode: 301 });
+    throw redirect({
+      to: "/places",
+      search: { interest: "hills" },
+      statusCode: 301,
+    });
   },
 });

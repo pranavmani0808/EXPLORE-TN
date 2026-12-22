@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/legal/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — ExplorerTN" },
+      { title: "Terms of Service — ExploreTN" },
       {
         name: "description",
         content: "ExploreTN terms of service, platform usage guidelines, itinerary booking policies, and traveler legal agreements.",

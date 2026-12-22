@@ -18,7 +18,7 @@ async function dismissModalsIfPresent(page: any) {
 
 test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
 
-  test("1. Home Page 'Attractions you can't miss': Hover, Click, Navigation & Place Integrity", async ({ page }) => {
+  test("1. Home Page place links: Hover, Click, Navigation & Place Integrity", async ({ page }) => {
     // Pre-seed completed onboarding so modal doesn't intercept
     await page.addInitScript(() => {
       localStorage.setItem("etn_onboarding_completed", "true");
@@ -28,11 +28,6 @@ test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.waitForTimeout(1000);
     await dismissModalsIfPresent(page);
-
-    // Scroll to "Attractions you can't miss"
-    const heading = page.getByRole("heading", { name: /Attractions you can't miss/i });
-    await expect(heading).toBeVisible();
-    await heading.scrollIntoViewIfNeeded();
 
     // Check attraction cards
     const attractionCards = page.locator("a[href^='/place/']");
@@ -76,7 +71,7 @@ test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
 
     const testSlugs = [
       "meenakshi-amman-temple",
-      "thanjavur-city",
+      "thanjavur",
       "mahabalipuram",
       "kodaikanal",
       "theni",

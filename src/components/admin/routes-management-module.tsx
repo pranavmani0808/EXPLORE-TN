@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { getGoogleTileUrl } from "@/lib/google-maps-loader";
+import { mapTiles } from "@/lib/map-tiles";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Route as RouteIcon,
@@ -168,13 +168,10 @@ export function RoutesManagementModule() {
         center: [10.8, 78.2],
         zoom: 8,
         zoomControl: true,
-        attributionControl: false,
+        attributionControl: true,
       });
 
-      L.tileLayer(getGoogleTileUrl("roadmap"), {
-        maxZoom: 19,
-        subdomains: "abcd",
-      }).addTo(map);
+      L.tileLayer(...mapTiles()).addTo(map);
 
       leafletMapRef.current = map;
       drawGISPolylineAndWaypoints();
@@ -259,7 +256,7 @@ export function RoutesManagementModule() {
 
   const handleExportGPX = () => {
     const gpxContent = `<?xml version="1.0" encoding="UTF-8"?>
-<gpx version="1.1" creator="ExplorerTN GIS Engine">
+<gpx version="1.1" creator="ExploreTN GIS Engine">
   <trk>
     <name>${selectedRoute.name}</name>
     <trkseg>

@@ -35,3 +35,33 @@ export function orderStops<T extends Pt>(points: T[], max: number, start?: Pt | 
   }
   return path.slice(fixed) as T[];
 }
+
+/**
+ * Road order for a round trip that leaves `start` and comes back to it, instead of the religious or
+ * list order. Up to eight stops are solved exactly; the loop runs in the direction that begins with the
+ * nearer of its two ends.
+ * shortcut: compares straight lines, not road km; switch to OSRM's trip service if an order looks wrong.
+ */
+export function orderStopsByRoad<T extends Pt>(stops: T[], start: Pt): T[] {
+  if (stops.length < 2) return [...stops];
+  let best = orderStops(stops, stops.length, start);
+  if (stops.length <= 8) {
+    let bestLength = Infinity;
+    const walk = (at: Pt, left: T[], path: T[], length: number) => {
+      if (length >= bestLength) return;
+      if (!left.length) {
+        const total = length + d(at, start);
+        if (total < bestLength) {
+          bestLength = total;
+          best = path;
+        }
+        return;
+      }
+      left.forEach((p, i) =>
+        walk(p, [...left.slice(0, i), ...left.slice(i + 1)], [...path, p], length + d(at, p)),
+      );
+    };
+    walk(start, stops, [], 0);
+  }
+  return d(best.at(-1)!, start) < d(best[0]!, start) ? [...best].reverse() : best;
+}

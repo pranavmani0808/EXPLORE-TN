@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type * as Leaflet from "leaflet";
 import type { Map as LeafletMap } from "leaflet";
@@ -26,6 +27,7 @@ import {
   type TnPlaceList,
 } from "@/lib/tn-places";
 import {
+  decodeStops,
   encodeStops,
   fetchNavRoute,
   formatDuration,
@@ -42,8 +44,16 @@ import {
   type SavedDrive,
 } from "@/lib/saved-drives";
 import { escapeHtml } from "@/lib/html-escape";
-import { INTERESTS, type InterestKey } from "@/lib/interests";
-import { findMapSpot, MAP_PLACES, type MapPlace } from "@/lib/map-spots";
+import { mapTiles } from "@/lib/map-tiles";
+import { StateTag } from "@/components/site/state-tag";
+import { useLang, useT } from "@/hooks/use-lang";
+import { getKindLabel } from "@/lib/categoryLabels";
+import type { DistrictSpot } from "@/lib/data/districts";
+import { placesAlongRoute } from "@/lib/places-along-route";
+import { placesCatalogue } from "@/lib/supabase-places-service";
+import { currentSlug } from "@/lib/place-redirects";
+import { withPages } from "@/lib/town-places";
+import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
 import { getActiveTrip } from "@/lib/trip-store";
 
@@ -87,6 +97,19 @@ function suggestionsFor(query: string, list: TnPlaceList | null): PlaceSuggestio
   return suggestPlaces(query, own, list, 8);
 }
 
+const LOCATION_WAIT_MS = 5000;
+
+/** Pin groups, the same ones the place pages use. */
+const PIN_GROUPS: { id: DistrictSpot["category"]; label: string; color: string }[] = [
+  { id: "temples", label: "Temples", color: "#b45309" },
+  { id: "falls", label: "Waterfalls", color: "#0369a1" },
+  { id: "hills", label: "Hills", color: "#15803d" },
+  { id: "food-spots", label: "Food and markets", color: "#be123c" },
+  { id: "beaches", label: "Beaches", color: "#0e7490" },
+];
+const OTHER_PIN = "#475569";
+const groupOf = (s: DistrictSpot) => (s.category === "thrift-streets" ? "food-spots" : s.category);
+
 function PlaceBox({
   value,
   placeholder,
@@ -94,6 +117,7 @@ function PlaceBox({
   onPick,
   onClear,
   autoFocus,
+  focusNow,
   testId,
 }: {
   value: Spot | null;
@@ -102,8 +126,15 @@ function PlaceBox({
   onPick: (s: Spot) => void;
   onClear?: () => void;
   autoFocus?: boolean;
+  /** Moves the cursor here when it turns true, unless the visitor is typing somewhere else. */
+  focusNow?: boolean;
   testId?: string;
 }) {
+  const t = useT();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (focusNow && document.activeElement?.tagName !== "INPUT") input.current?.focus();
+  }, [focusNow]);
   const [text, setText] = useState("");
   const [focused, setFocused] = useState(false);
   const [list, setList] = useState<TnPlaceList | null>(null);
@@ -116,6 +147,7 @@ function PlaceBox({
         aria-hidden
       />
       <input
+        ref={input}
         data-testid={testId}
         autoFocus={autoFocus}
         value={focused ? text : (value?.name ?? "")}
@@ -142,7 +174,7 @@ function PlaceBox({
           type="button"
           onClick={onClear}
           className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
-          aria-label="Remove"
+          aria-label={t("Remove")}
         >
           <X className="size-4" />
         </button>
@@ -178,13 +210,17 @@ function PlaceBox({
 
 function MapPage() {
   const navigate = useNavigate();
+  const t = useT();
+  const { lang } = useLang();
+  const given = Route.useSearch().stops;
+  const [first] = useState(() => decodeStops(given));
   const [me, setMe] = useState<{ lat: number; lng: number } | null>(null);
   const [locating, setLocating] = useState(true);
   const [locError, setLocError] = useState<string | null>(null);
   /** null start = "Your location" */
-  const [start, setStart] = useState<Spot | null>(null);
-  const [stops, setStops] = useState<(Spot | null)[]>([]);
-  const [end, setEnd] = useState<Spot | null>(null);
+  const [start, setStart] = useState<Spot | null>(first[0] ?? null);
+  const [stops, setStops] = useState<(Spot | null)[]>(first.slice(1, -1));
+  const [end, setEnd] = useState<Spot | null>((first.length > 1 && first.at(-1)) || null);
   const [mode, setMode] = useState<DriveMode>("driving");
   const [route, setRoute] = useState<NavRoute | null>(null);
   const [routing, setRouting] = useState(false);
@@ -194,7 +230,6 @@ function MapPage() {
   const search = Route.useSearch();
   const [linkError, setLinkError] = useState<string | null>(null);
   const [look, setLook] = useState<Spot | null>(null);
-  const [show, setShow] = useState<InterestKey | "all" | "none">("all");
   useEffect(() => {
     let stale = false;
     const missing: string[] = [];
@@ -224,7 +259,10 @@ function MapPage() {
         find(search.origin),
         find(search.destination),
         find(search.place),
-        ...(search.stops?.split(",") ?? []).slice(0, 8).map((s) => find(s.trim())),
+        // A trail link holds full stops, already read into `first`; other links hold names.
+        ...(first.length ? [] : (search.stops?.split(",") ?? []))
+          .slice(0, 8)
+          .map((s) => find(s.trim())),
       ]);
       if (stale) return;
       if (from) setStart(from);
@@ -232,34 +270,47 @@ function MapPage() {
       if (at) setLook(at);
       const stopsFound = via.filter((s): s is Spot => !!s);
       if (stopsFound.length) setStops(stopsFound);
-      if (missing.length) setLinkError(`We couldn't find ${missing.join(", ")}. Search for it here.`);
+      if (missing.length)
+        setLinkError(`We couldn't find ${missing.join(", ")}. Search for it here.`);
     })();
     return () => {
       stale = true;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search.origin, search.destination, search.stops, search.mode, search.place, search.plan]);
 
   const locate = useCallback(() => {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       setLocating(false);
-      setLocError("This browser can't share your location. Choose a start instead.");
+      setLocError("Type your starting point");
       return;
     }
     setLocating(true);
     setLocError(null);
+    const giveUp = () => {
+      setLocating(false);
+      setLocError("Type your starting point");
+    };
+    // The browser's own timeout does not count the time its permission question stays open.
+    const timer = setTimeout(giveUp, LOCATION_WAIT_MS);
     navigator.geolocation.getCurrentPosition(
       (p) => {
+        clearTimeout(timer);
+        setLocError(null);
         setMe({ lat: p.coords.latitude, lng: p.coords.longitude });
         setLocating(false);
       },
       () => {
-        setLocating(false);
-        setLocError("Location is off. Allow it, or choose a start.");
+        clearTimeout(timer);
+        giveUp();
       },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
+      { enableHighAccuracy: true, timeout: LOCATION_WAIT_MS, maximumAge: 30000 },
     );
   }, []);
-  useEffect(locate, [locate]);
+  useEffect(() => {
+    if (!first.length) locate();
+    else setLocating(false);
+  }, [first, locate]);
 
   const origin: Spot | null =
     start ?? (me ? { name: "Your location", lat: me.lat, lng: me.lng } : null);
@@ -290,14 +341,41 @@ function MapPage() {
     return () => ctrl.abort();
   }, [plan, mode]);
 
+  // ── Places ──
+  const { data: spots } = useQuery(placesCatalogue);
+  const [group, setGroup] = useState<DistrictSpot["category"] | "all">("all");
+  const shownSpots = useMemo(
+    () =>
+      (spots ?? []).filter(
+        (s) => s.latitude && s.longitude && (group === "all" || groupOf(s) === group),
+      ),
+    [spots, group],
+  );
+  const along = useMemo(() => {
+    if (!route) return [];
+    const near = (a: Spot, s: DistrictSpot) =>
+      Math.abs(a.lat - s.latitude) < 0.005 && Math.abs(a.lng - s.longitude) < 0.005;
+    return placesAlongRoute(route, shownSpots).filter((s) => !plan.some((p) => near(p, s)));
+  }, [route, shownSpots, plan]);
+  const canAddStop = stops.length < 8;
+  /** Puts the place between the stops it lies between on the road, so the drive never doubles back. */
+  const addStop = (s: DistrictSpot & { alongKm: number }) => {
+    const before = route ? route.legEnds.filter((m) => m / 1000 < s.alongKm).length : 0;
+    const spot: Spot = { name: s.name, lat: s.latitude, lng: s.longitude };
+    setStops((all) => {
+      const chosen = all.filter((x): x is Spot => !!x);
+      return [...chosen.slice(0, before), spot, ...chosen.slice(before)];
+    });
+  };
+  const nameOf = (s: DistrictSpot) => (lang === "ta" && s.nameTa) || s.name;
+
   // ── Map ──
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const Lref = useRef<typeof Leaflet | null>(null);
   const overlay = useRef<Leaflet.LayerGroup | null>(null);
-  const placeLayer = useRef<Leaflet.LayerGroup | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [picked, setPicked] = useState<MapPlace | null>(null);
+  const [picked, setPicked] = useState<DistrictSpot | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -309,18 +387,8 @@ function MapPage() {
       Lref.current = L;
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.0, 78.6], 7);
       mapRef.current = map;
-      let tiles = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-      try {
-        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
-        tiles = getGoogleTileUrl("roadmap");
-      } catch {
-        /* keep OpenStreetMap */
-      }
-      L.tileLayer(tiles, { maxZoom: 20, attribution: "Map data © Google / OpenStreetMap" }).addTo(
-        map,
-      );
+      L.tileLayer(...mapTiles()).addTo(map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
-      placeLayer.current = L.layerGroup().addTo(map);
       overlay.current = L.layerGroup().addTo(map);
       setMapReady(true);
     })();
@@ -330,6 +398,34 @@ function MapPage() {
       mapRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!mapReady || !L || !map) return;
+    const renderer = L.canvas({ padding: 0.3 });
+    const layer = L.layerGroup();
+    for (const s of shownSpots) {
+      const color = PIN_GROUPS.find((g) => g.id === groupOf(s))?.color ?? OTHER_PIN;
+      L.circleMarker([s.latitude, s.longitude], {
+        renderer,
+        radius: 6,
+        color: "#fff",
+        weight: 1.5,
+        fillColor: color,
+        fillOpacity: 0.95,
+      })
+        .bindTooltip(escapeHtml(nameOf(s)))
+        .on("click", () => setPicked(s))
+        .addTo(layer);
+    }
+    layer.addTo(map);
+    return () => {
+      layer.remove();
+      renderer.remove();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapReady, shownSpots, lang]);
 
   useEffect(() => {
     const L = Lref.current;
@@ -391,31 +487,13 @@ function MapPage() {
     else if (me && !search.place) map.setView([me.lat, me.lng], 11);
   }, [mapReady, me, route, plan, start, end, look, search.place]);
 
-  // Places to visit, as small dots under the route.
   useEffect(() => {
-    const L = Lref.current;
-    const group = placeLayer.current;
-    if (!mapReady || !L || !group) return;
-    group.clearLayers();
-    if (show === "none") return;
-    for (const p of MAP_PLACES) {
-      if (show !== "all" && p.interest !== show) continue;
-      L.circleMarker([p.lat, p.lng], {
-        radius: 7,
-        color: "#fff",
-        weight: 2,
-        fillColor: "#0670B8",
-        fillOpacity: 0.95,
-      })
-        .bindTooltip(escapeHtml(p.name))
-        .on("click", () => setPicked(p))
-        .addTo(group);
-    }
-  }, [mapReady, show]);
-
-  useEffect(() => {
-    if (look) setPicked(MAP_PLACES.find((p) => p.name === look.name) ?? null);
-  }, [look]);
+    if (!look || !spots) return;
+    const slug = currentSlug(search.place ?? "");
+    const all = withPages(spots);
+    const hit = all.find((s) => s.pageSlug === slug) ?? all.find((s) => s.name === look.name);
+    setPicked(hit ? { ...hit, id: hit.pageSlug } : null);
+  }, [look, spots, search.place]);
 
   const swap = () => {
     if (!end) return;
@@ -463,15 +541,15 @@ function MapPage() {
   return (
     <AppShell hideFooter>
       <div className="relative h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] w-full lg:h-[100dvh] overflow-hidden">
-        <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Map" />
+        <div ref={mapEl} className="absolute inset-0 z-0" aria-label={t("Map")} />
 
         <div className="absolute z-[600] left-3 right-3 top-22 sm:top-24 md:right-auto md:w-[380px] space-y-2">
           <div className="rounded-3xl bg-white/97 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h1 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <Navigation className="size-4 text-sky-600" /> Map
+                <Navigation className="size-4 text-sky-600" /> {t("Map")}
               </h1>
-              <div className="flex gap-1" role="radiogroup" aria-label="Travel mode">
+              <div className="flex gap-1" role="radiogroup" aria-label={t("Travel mode")}>
                 {MODES.map((m) => {
                   const Icon = m.icon;
                   return (
@@ -481,11 +559,11 @@ function MapPage() {
                       role="radio"
                       aria-checked={mode === m.id}
                       onClick={() => setMode(m.id)}
-                      title={m.label}
+                      title={t(m.label)}
                       className={`p-2 rounded-xl transition ${mode === m.id ? "bg-primary text-primary-foreground" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
                     >
                       <Icon className="size-4" aria-hidden />
-                      <span className="sr-only">{m.label}</span>
+                      <span className="sr-only">{t(m.label)}</span>
                     </button>
                   );
                 })}
@@ -497,7 +575,8 @@ function MapPage() {
                 <PlaceBox
                   testId="map-start"
                   value={origin}
-                  placeholder={locating ? "Finding your location…" : "Choose start"}
+                  placeholder={t(locating ? "Finding your location…" : "Type your starting point")}
+                  focusNow={!!locError && !start}
                   dot="bg-sky-600"
                   onPick={setStart}
                   onClear={start ? () => setStart(null) : undefined}
@@ -508,7 +587,7 @@ function MapPage() {
                     testId={`map-stop-${i}`}
                     value={s}
                     autoFocus={!s}
-                    placeholder={`Stop ${i + 1}`}
+                    placeholder={t("Stop {n}", { n: i + 1 })}
                     dot="bg-amber-500"
                     onPick={(p) => setStops((all) => all.map((x, j) => (j === i ? p : x)))}
                     onClear={() => setStops((all) => all.filter((_, j) => j !== i))}
@@ -517,7 +596,7 @@ function MapPage() {
                 <PlaceBox
                   testId="map-end"
                   value={end}
-                  placeholder="Where to?"
+                  placeholder={t("Where to?")}
                   dot="bg-rose-600"
                   onPick={setEnd}
                   onClear={end ? () => setEnd(null) : undefined}
@@ -528,7 +607,7 @@ function MapPage() {
                 onClick={swap}
                 disabled={!end}
                 className="self-center p-2 rounded-xl text-slate-500 hover:bg-slate-100 disabled:opacity-30"
-                aria-label="Swap start and end"
+                aria-label={t("Swap start and end")}
               >
                 <ArrowUpDown className="size-4" />
               </button>
@@ -541,7 +620,7 @@ function MapPage() {
                 disabled={stops.length >= 8}
                 className="flex items-center gap-1 text-sky-700 hover:underline disabled:opacity-40"
               >
-                <Plus className="size-3.5" /> Add stop
+                <Plus className="size-3.5" /> {t("Add stop")}
               </button>
               {start ? (
                 <button
@@ -552,10 +631,10 @@ function MapPage() {
                   }}
                   className="flex items-center gap-1 text-slate-600 hover:text-sky-700"
                 >
-                  <LocateFixed className="size-3.5" /> Start from my location
+                  <LocateFixed className="size-3.5" /> {t("Start from my location")}
                 </button>
               ) : (
-                locError && <span className="text-rose-600 text-right">{locError}</span>
+                locError && <span className="text-rose-700 text-right">{t(locError)}</span>
               )}
             </div>
 
@@ -565,26 +644,6 @@ function MapPage() {
               </p>
             )}
 
-            {!end && (
-              <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                Show
-                <select
-                  value={show}
-                  onChange={(e) => setShow(e.target.value as typeof show)}
-                  data-testid="map-show"
-                  className="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 focus:border-sky-400 focus:outline-none"
-                >
-                  <option value="all">All places</option>
-                  {INTERESTS.map((i) => (
-                    <option key={i.key} value={i.key}>
-                      {i.en}
-                    </option>
-                  ))}
-                  <option value="none">No places</option>
-                </select>
-              </label>
-            )}
-
             {plan.length >= 2 && (
               <div
                 className="rounded-2xl bg-sky-50 border border-sky-100 px-3 py-2 text-sm"
@@ -592,7 +651,7 @@ function MapPage() {
               >
                 {routing ? (
                   <span className="flex items-center gap-2 text-slate-600">
-                    <Loader2 className="size-4 animate-spin" /> Finding the road route…
+                    <Loader2 className="size-4 animate-spin" /> {t("Finding the road route…")}
                   </span>
                 ) : route ? (
                   <span className="font-semibold text-slate-800">
@@ -601,7 +660,7 @@ function MapPage() {
                     </span>{" "}
                     · {(route.totalDistance / 1000).toFixed(1)} km
                     {stops.filter(Boolean).length > 0 &&
-                      ` · ${stops.filter(Boolean).length} stop${stops.filter(Boolean).length > 1 ? "s" : ""}`}
+                      ` · ${t("{n} stops", { n: stops.filter(Boolean).length })}`}
                   </span>
                 ) : (
                   <span className="text-rose-700">{routeError}</span>
@@ -618,7 +677,13 @@ function MapPage() {
                 className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm shadow-lg shadow-sky-600/25 transition disabled:opacity-40 disabled:shadow-none"
               >
                 <Navigation className="size-4" />
-                {!end ? "Choose where you're going" : needsStart ? "Choose a start" : "Start drive"}
+                {t(
+                  !end
+                    ? "Choose where you're going"
+                    : needsStart
+                      ? "Choose a start"
+                      : "Start drive",
+                )}
               </button>
               {plan.length >= 2 && (
                 <button
@@ -626,8 +691,8 @@ function MapPage() {
                   onClick={toggleSave}
                   data-testid="map-save-trip"
                   aria-pressed={isSaved}
-                  aria-label={isSaved ? "Remove from saved trips" : "Save this trip"}
-                  title={isSaved ? "Saved" : "Save trip"}
+                  aria-label={t(isSaved ? "Remove from saved trips" : "Save this trip")}
+                  title={t(isSaved ? "Saved" : "Save")}
                   className={`shrink-0 px-3 rounded-2xl border flex items-center gap-1.5 text-sm font-bold ${
                     isSaved
                       ? "bg-sky-50 border-sky-200 text-sky-700"
@@ -635,7 +700,7 @@ function MapPage() {
                   }`}
                 >
                   {isSaved ? <BookmarkCheck className="size-4" /> : <Bookmark className="size-4" />}
-                  {isSaved ? "Saved" : "Save"}
+                  {t(isSaved ? "Saved" : "Save")}
                 </button>
               )}
             </div>
@@ -643,7 +708,7 @@ function MapPage() {
             {!end && saved.length > 0 && (
               <div className="pt-1" data-testid="map-saved-trips">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">
-                  Saved trips
+                  {t("Saved trips")}
                 </p>
                 <ul className="space-y-1 max-h-40 overflow-y-auto">
                   {saved.slice(0, 8).map((d) => (
@@ -677,6 +742,75 @@ function MapPage() {
               </div>
             )}
           </div>
+
+          <div
+            role="group"
+            aria-label={t("Show on the map")}
+            className="flex gap-1.5 overflow-x-auto pb-1"
+          >
+            {[{ id: "all" as const, label: "All places", color: OTHER_PIN }, ...PIN_GROUPS].map(
+              (g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  aria-pressed={group === g.id}
+                  onClick={() => setGroup(g.id)}
+                  className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-sky-600 aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white"
+                >
+                  <span
+                    className="size-2.5 rounded-full ring-1 ring-white"
+                    style={{ background: g.color }}
+                    aria-hidden
+                  />
+                  {t(g.label)}
+                </button>
+              ),
+            )}
+          </div>
+
+          {route && along.length > 0 && (
+            <section
+              aria-labelledby="along-title"
+              data-testid="map-along"
+              className="max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl"
+            >
+              <h2 id="along-title" className="text-base font-extrabold text-slate-900">
+                {t("Places along the way")}
+              </h2>
+              <p className="text-sm text-slate-600">
+                {t("Within 10 km of your road, in driving order")}
+              </p>
+              <ul className="mt-2 divide-y divide-slate-100">
+                {along.slice(0, 60).map((s) => (
+                  <li key={s.id} className="flex items-center gap-2 py-2">
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        to="/place/$slug"
+                        params={{ slug: s.id }}
+                        className="block truncate text-sm font-semibold text-slate-900 hover:text-sky-800 hover:underline"
+                      >
+                        {nameOf(s)}
+                      </Link>
+                      <p className="text-xs text-slate-600">
+                        {getKindLabel(s.dbCategory ?? s.category, lang)} ·{" "}
+                        {t("{km} km from start", { km: Math.round(s.alongKm) })}
+                      </p>
+                      <StateTag state={s.state} />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => addStop(s)}
+                      disabled={!canAddStop}
+                      aria-label={t("Add {name} as a stop", { name: nameOf(s) })}
+                      className="flex min-h-10 shrink-0 items-center gap-1 rounded-full border border-sky-700 px-3 text-sm font-bold text-sky-800 hover:bg-sky-50 disabled:opacity-40"
+                    >
+                      <Plus className="size-4" aria-hidden /> {t("Add stop")}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         {picked && (
@@ -686,13 +820,16 @@ function MapPage() {
           >
             <div className="flex items-start gap-2">
               <div className="min-w-0 flex-1">
-                <p className="text-base font-bold text-slate-900">{picked.name}</p>
-                <p className="text-sm text-slate-600">{picked.sublabel}</p>
+                <p className="text-base font-bold text-slate-900">{nameOf(picked)}</p>
+                <p className="text-sm text-slate-600">
+                  {getKindLabel(picked.dbCategory ?? picked.category, lang)}{" "}
+                  <StateTag state={picked.state} />
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPicked(null)}
-                aria-label="Close"
+                aria-label={t("Close")}
                 className="grid size-11 shrink-0 place-items-center rounded-xl text-slate-500 hover:bg-slate-100"
               >
                 <X className="size-4" />
@@ -702,19 +839,19 @@ function MapPage() {
               <button
                 type="button"
                 onClick={() => {
-                  setEnd({ name: picked.name, lat: picked.lat, lng: picked.lng });
+                  setEnd({ name: picked.name, lat: picked.latitude, lng: picked.longitude });
                   setPicked(null);
                 }}
                 className="min-h-11 flex-1 rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
               >
-                Go here
+                {t("Go here")}
               </button>
               <Link
                 to="/place/$slug"
-                params={{ slug: picked.slug }}
+                params={{ slug: picked.id }}
                 className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-sky-200 px-3 text-sm font-bold text-sky-700 hover:bg-sky-50"
               >
-                See details
+                {t("View place")}
               </Link>
             </div>
           </div>
@@ -725,7 +862,7 @@ function MapPage() {
             type="button"
             onClick={() => mapRef.current?.setView([me.lat, me.lng], 15)}
             className="absolute z-[600] right-3 bottom-48 sm:bottom-28 size-11 rounded-full bg-white shadow-xl flex items-center justify-center text-sky-700"
-            aria-label="Show my location"
+            aria-label={t("Show my location")}
           >
             <LocateFixed className="size-5" />
           </button>

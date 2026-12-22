@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Award,
@@ -44,12 +45,12 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
-      { title: "Your Explorer Profile — ExplorerTN" },
+      { title: "Your Explorer Profile — ExploreTN" },
       {
         name: "description",
         content: "Track your Tamil Nadu exploration level, unlocked badges, saved routes, and travel achievements.",
       },
-      { property: "og:title", content: "Your Explorer Profile — ExplorerTN" },
+      { property: "og:title", content: "Your Explorer Profile — ExploreTN" },
       { property: "og:description", content: "Track visited places, saved routes and badges across Tamil Nadu." },
     ],
   }),
@@ -187,7 +188,7 @@ function ProfilePage() {
                 onClick={() => openAuthModal("Sign in to view your Explorer Passport.")}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs rounded-2xl px-6 py-2.5 shadow-lg shadow-sky-500/20 cursor-pointer"
               >
-                Sign In to ExplorerTN
+                Sign In to ExploreTN
               </Button>
             </div>
           </div>
@@ -231,7 +232,7 @@ function ProfilePage() {
       icon: Star,
       label: "Reviews Written",
       value: contributionsCount.reviews,
-      subtext: contributionsCount.reviews === 0 ? "Help other explorers" : "Verified Trail Reviews",
+      subtext: contributionsCount.reviews === 0 ? "Help other explorers" : "Approved reviews",
     },
   ];
 
@@ -255,7 +256,7 @@ function ProfilePage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Welcome to ExplorerTN, {user.name}!
+              Welcome to ExploreTN, {user.name}!
             </h1>
             <p className="text-xs text-slate-500 font-mono">
               {placesVisited === 0 ? "Let's start your first adventure across Tamil Nadu." : `${districtsExploredCount} Districts Unlocked • ${xpEarned} XP Earned`}
@@ -427,7 +428,7 @@ function ProfilePage() {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             {place.imageUrl ? (
-                              <img
+                              <SafeImage
                                 src={place.imageUrl}
                                 alt={place.name}
                                 className="size-11 rounded-xl object-cover shrink-0"

@@ -23,7 +23,7 @@ export default function Footer() {
           </li>
         </ul>
         <span className="mt-4 sm:mt-0 text-slate-500 dark:text-slate-400">
-          © {new Date().getFullYear()} ExplorerTN
+          © {new Date().getFullYear()} ExploreTN
         </span>
       </div>
     </footer>

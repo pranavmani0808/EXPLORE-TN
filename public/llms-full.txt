@@ -1,28 +1,18 @@
-# ExploreTN Full Knowledge Base & Geographic Directory
+# ExploreTN
 
-## Overview
-ExploreTN (https://explore-tn-ochre.vercel.app) is an interactive, map-first tourism and trail discovery platform dedicated to Tamil Nadu, India. It indexes over 500+ curated places, scenic ghat corridors, water bodies, wildlife sanctuaries, and architectural landmarks across all 38 districts of Tamil Nadu.
+> ExploreTN is a free travel discovery site for Tamil Nadu, India. Type a town and see the areas worth visiting there. It sells no packages and takes no booking charges.
 
-## Key Sections & Modules
-1. **Interactive Geospatial Map**:
-   - Integrates accurate coordinates, terrain classifications, parking feasibility, and trail access conditions.
-2. **AI & Algorithmic Route Planner**:
-   - Computes multi-day itineraries with authentic transit times, fuel estimates, elevation profiles, and day-by-day schedules.
-3. **Heritage & Temple Trails**:
-   - Comprehensive documentation of Dravidian architecture, UNESCO World Heritage monuments (Brihadisvara Temple, Shore Temple, Airavatesvara Temple), and sacred pilgrimage circuits.
-4. **Western & Eastern Ghat Escapes**:
-   - Detailed guides for Ooty, Kodaikanal, Valparai, Kolli Hills, Meghamalai, Yercaud, and Javadi Hills.
-5. **Coastal & Marine Corridors**:
-   - Covers the 1,076 km Tamil Nadu coastline from Chennai, Mahabalipuram, Pondicherry, Pitchavaram Mangroves, Tranquebar, Pamban / Rameshwaram, to Kanyakumari.
-6. **Gastronomic Trails**:
-   - Authentic regional culinary guides spanning Chettinad, Madurai, Dindigul, Ambur, and coastal seafood hubs.
+## Pages
+- [Home](https://explore-tn-ochre.vercel.app/): Search by town, interests, trails and upcoming events.
+- [Places](https://explore-tn-ochre.vercel.app/places): Places by town, category or distance.
+- [Map](https://explore-tn-ochre.vercel.app/map): Road routes in Tamil Nadu, with places along the way.
+- [Trip planner](https://explore-tn-ochre.vercel.app/planner): Day-by-day plans. No sign-in is needed to make one.
+- [Districts](https://explore-tn-ochre.vercel.app/districts): All 38 districts of Tamil Nadu.
+- [Events](https://explore-tn-ochre.vercel.app/events): Festivals and events with dates.
+- [Pancha Bhoota trail](https://explore-tn-ochre.vercel.app/trails/pancha-bhoota): The five element temples of Shiva.
+- [Arupadai Veedu trail](https://explore-tn-ochre.vercel.app/trails/arupadai-veedu): The six abodes of Murugan.
+- [Photo credits](https://explore-tn-ochre.vercel.app/legal/photo-credits): Authors and licenses of the photos.
 
-## Authority & Compliance
-- Data aligns with guidelines published by Tamil Nadu Tourism Development Corporation (TTDC) and Archaeological Survey of India (ASI).
-- Maintained actively with seasonal travel alerts, weather warnings, and forest department permit requirements.
-
-For direct platform access and tools:
-- Website: https://explore-tn-ochre.vercel.app/
-- Trip Planner: https://explore-tn-ochre.vercel.app/planner
-- Map: https://explore-tn-ochre.vercel.app/map
-- Districts: https://explore-tn-ochre.vercel.app/districts
+## Good to know
+- Some places near the border are in Kerala or Andhra Pradesh. They are labelled with their state.
+- Opening hours, fees and road conditions can change. Check with the place before you travel.

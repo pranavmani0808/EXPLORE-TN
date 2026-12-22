@@ -1,20 +1,17 @@
 import React from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Link } from "@tanstack/react-router";
 import { ExploreTNEvent } from "@/lib/types/events";
 import {
   CalendarDays,
   MapPin,
-  Clock,
-  Users,
   Bookmark,
   Share2,
-  Sparkles,
   ArrowRight,
-  Ticket,
-  Compass
 } from "lucide-react";
 import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
-import { eventDateLabel, isYearly } from "@/lib/data/events-data";
+import { useLang, useT } from "@/hooks/use-lang";
+import { eventDateLabel } from "@/lib/data/events-data";
 import { toast } from "sonner";
 
 interface EventDiscoveryCardProps {
@@ -27,6 +24,8 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
   event,
   className = ""
 }) => {
+  const { lang } = useLang();
+  const t = useT();
   const [isSaved, setIsSaved] = React.useState(false);
 
   React.useEffect(() => {
@@ -64,14 +63,16 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
 
   return (
     <Link
-      to={`/events/${event.slug}` as any}
+      to="/events/$slug"
+      params={{ slug: event.slug }}
       className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-sky-100 bg-white hover:border-sky-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${className}`}
     >
       <div>
         {/* Cover Image Container */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-          <img
+          <SafeImage
             src={event.coverImage}
+            category={event.category}
             alt={event.title}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
@@ -82,7 +83,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-slate-200 px-2.5 py-1 text-xs font-semibold text-sky-800 backdrop-blur-md shadow-sm">
               <span>{event.categoryIcon}</span>
-              <span>{event.categoryLabel}</span>
+              <span>{t(event.categoryLabel)}</span>
             </span>
 
             <div className="flex items-center gap-1.5">
@@ -90,7 +91,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
                 type="button"
                 onClick={handleShare}
                 className="size-8 rounded-full bg-white/90 border border-slate-200 flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-white backdrop-blur-md transition cursor-pointer shadow-sm"
-                title="Share event"
+                aria-label={t("Share event")}
               >
                 <Share2 className="size-3.5" />
               </button>
@@ -102,7 +103,8 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
                     ? "bg-primary text-primary-foreground border-sky-400 shadow-md shadow-sky-500/30"
                     : "bg-white/90 text-slate-600 border-slate-200 hover:text-slate-900 hover:bg-white"
                 }`}
-                title={isSaved ? "Saved" : "Save to bucket list"}
+                aria-label={isSaved ? t("Saved") : t("Save this event")}
+                aria-pressed={isSaved}
               >
                 <Bookmark className={`size-3.5 ${isSaved ? "fill-current" : ""}`} />
               </button>
@@ -114,12 +116,6 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
             <span className="font-mono text-xs font-bold text-white bg-slate-950/80 border border-white/20 px-2.5 py-1 rounded-lg backdrop-blur-md">
               {event.priceDisplay}
             </span>
-
-            {event.groupTrip && (
-              <span className="text-xs font-semibold text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-md backdrop-blur-md">
-                {event.groupTrip.joinedCount}/{event.groupTrip.totalSeats} Joined
-              </span>
-            )}
           </div>
         </div>
 
@@ -133,7 +129,9 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
               {event.district && (
                 <>
                   <span>•</span>
-                  <span className="text-slate-500">{event.district} District</span>
+                  <span className="text-slate-500">
+                    {t("{district} District", { district: t(event.district) })}
+                  </span>
                 </>
               )}
             </div>
@@ -152,23 +150,9 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-600 font-mono">
             <div className="flex items-center gap-1.5">
               <CalendarDays className="size-3.5 text-sky-600" />
-              <span>{eventDateLabel(event)}</span>
+              <span>{eventDateLabel(event, lang)}</span>
             </div>
-            {event.timeText && !isYearly(event) && (
-              <div className="flex items-center gap-1.5">
-                <Clock className="size-3.5 text-slate-400" />
-                <span className="text-slate-500 truncate max-w-[160px]">{event.timeText}</span>
-              </div>
-            )}
           </div>
-
-          {/* Group trip route summary pill if present */}
-          {event.groupTrip && (
-            <div className="p-2 rounded-xl bg-sky-50 border border-sky-100 text-xs text-sky-800 font-medium flex items-center gap-2">
-              <Compass className="size-3.5 text-sky-600 shrink-0" />
-              <span className="truncate">{event.groupTrip.routeSummary}</span>
-            </div>
-          )}
         </div>
       </div>
 
@@ -180,13 +164,9 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           )}
         </div>
 
-        <button
-          type="button"
-          className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shrink-0 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground"
-        >
-          <span>View details</span>
-          <ArrowRight className="size-3.5" />
-        </button>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground">
+          {t("View details")} <ArrowRight className="size-3.5" aria-hidden />
+        </span>
       </div>
     </Link>
   );

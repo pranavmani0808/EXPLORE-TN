@@ -110,14 +110,11 @@ export function DistrictPlacesAdminModule() {
     description: "",
     latitude: 9.5872,
     longitude: 77.9624,
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
-    rating: 4.8,
-    reviewsCount: 1500,
+    image: "",
     address: "",
     timings: "09:00 AM – 06:00 PM Daily",
     highlights: [],
     mustTry: [],
-    verified: true,
   });
 
   const [highlightInput, setHighlightInput] = useState("");
@@ -135,14 +132,11 @@ export function DistrictPlacesAdminModule() {
       description: "",
       latitude: currentDistrict ? currentDistrict.centerCoords[0] : 10.5,
       longitude: currentDistrict ? currentDistrict.centerCoords[1] : 78.5,
-      image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
-      rating: 4.8,
-      reviewsCount: 1200,
+      image: "",
       address: `${currentDistrict?.name}, Tamil Nadu`,
       timings: "08:00 AM – 06:00 PM Daily",
       highlights: ["Family Friendly", "Scenic Atmosphere"],
       mustTry: [],
-      verified: true,
     });
     setHighlightInput("Family Friendly, Scenic Atmosphere");
     setMustTryInput("");
@@ -184,14 +178,11 @@ export function DistrictPlacesAdminModule() {
       description: formData.description || `Explore ${formData.name} located in ${currentDistrict.name}, Tamil Nadu.`,
       latitude: Number(formData.latitude) || currentDistrict.centerCoords[0],
       longitude: Number(formData.longitude) || currentDistrict.centerCoords[1],
-      image: formData.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80",
-      rating: Number(formData.rating) || 4.8,
-      reviewsCount: Number(formData.reviewsCount) || 1000,
+      image: formData.image || "",
       address: formData.address || `${currentDistrict.name}, Tamil Nadu`,
       timings: formData.timings || "09:00 AM – 06:00 PM Daily",
       highlights: highlights.length > 0 ? highlights : ["Sightseeing"],
       mustTry: mustTry.length > 0 ? mustTry : undefined,
-      verified: formData.verified ?? true,
     };
 
     if (isEditing && editingSpot) {
@@ -216,8 +207,6 @@ export function DistrictPlacesAdminModule() {
         latitude: finalSpot.latitude,
         longitude: finalSpot.longitude,
         image_url: finalSpot.image,
-        rating: finalSpot.rating,
-        review_count: finalSpot.reviewsCount,
         tags: [finalSpot.category, selectedDistrictSlug, ...(finalSpot.highlights || [])],
       });
     } catch (err) {
@@ -405,7 +394,7 @@ export function DistrictPlacesAdminModule() {
                     {currentDistrict.spots.length} Places Total
                   </span>
                 </div>
-                <p className="text-xs text-slate-600 mt-0.5">{currentDistrict.tagline}</p>
+                <p className="text-xs text-slate-600 mt-0.5">{currentDistrict.region}</p>
               </div>
 
               {/* Spot Search */}
@@ -460,7 +449,6 @@ export function DistrictPlacesAdminModule() {
                     <th className="py-3 px-4">Place Name & Image</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4 hidden md:table-cell">Coordinates</th>
-                    <th className="py-3 px-4 text-center">Rating</th>
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -522,13 +510,6 @@ export function DistrictPlacesAdminModule() {
                             {spot.latitude.toFixed(4)}, {spot.longitude.toFixed(4)}
                           </td>
 
-                          {/* Rating */}
-                          <td className="py-3 px-4 text-center whitespace-nowrap">
-                            <div className="inline-flex items-center gap-1 font-bold text-amber-700">
-                              <Star className="size-3 fill-amber-400 text-amber-700" />
-                              <span>{spot.rating}</span>
-                            </div>
-                          </td>
 
                           {/* Action Buttons */}
                           <td className="py-3 px-4 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
@@ -747,7 +728,7 @@ export function DistrictPlacesAdminModule() {
                   type="url"
                   value={formData.image || ""}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                  placeholder="https://images.unsplash.com/..."
+                  placeholder=""
                   className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                 />
               </div>

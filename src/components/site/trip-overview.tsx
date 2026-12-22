@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import { Droplets, Navigation, Wind } from "lucide-react";
 import type { Plan } from "@/components/site/trip-chat-planner";
-import { TAMIL_NADU_DISTRICTS, type DistrictSpot } from "@/lib/data/districts";
+import { type DistrictSpot } from "@/lib/data/districts";
 import { realHours } from "@/lib/day-plan";
 import { fetchAbout, fetchForecast } from "@/lib/trip-overview";
 
@@ -28,9 +28,6 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
   const dates = days.map((_, i) => format(addDays(firstDay ?? new Date(), i), "yyyy-MM-dd"));
   const weather = forecast.data?.filter((w) => dates.includes(w.date));
 
-  const local = destination.district
-    ? TAMIL_NADU_DISTRICTS[destination.district]?.overview
-    : undefined;
   const attraction = best(stops);
   const restaurant = best(restaurants);
   const counts = [
@@ -42,7 +39,7 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
 
   return (
     <div className="@container mb-10 space-y-8">
-      {(about.data || local) && (
+      {about.data && (
         <section>
           <h3 className={HEADING}>About {destination.name}</h3>
           {about.data && (
@@ -57,22 +54,6 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
                 From Wikipedia
               </a>
             </p>
-          )}
-          {local && (
-            <dl className="mt-3 space-y-1.5 text-sm text-slate-700">
-              {(
-                [
-                  ["Famous for", local.famousFor.join(", ")],
-                  ["Culture", local.culture],
-                  ["Best time to visit", local.bestTimeToVisit],
-                ] as const
-              ).map(([label, value]) => (
-                <div key={label}>
-                  <dt className="inline font-semibold text-slate-900">{label}: </dt>
-                  <dd className="inline">{value}</dd>
-                </div>
-              ))}
-            </dl>
           )}
         </section>
       )}
@@ -151,10 +132,10 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
   );
 }
 
-/** Highest rated among places with checked hours; the rest carry a default rating. */
+/** A place with checked hours first. */
 const best = (places: DistrictSpot[]) =>
   [...places].sort(
-    (a, b) => Number(!!realHours(b)) - Number(!!realHours(a)) || b.rating - a.rating,
+    (a, b) => Number(!!realHours(b)) - Number(!!realHours(a)),
   )[0] as DistrictSpot | undefined;
 
 function Featured({

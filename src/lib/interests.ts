@@ -48,7 +48,6 @@ export function exploreTarget(category = "") {
   if (c === "arupadai") return { to: "/trails/arupadai-veedu" } as const;
   if (c === "pancha-bhoota" || c === "panchabhoota")
     return { to: "/trails/pancha-bhoota" } as const;
-  if (c === "adventure") return { to: "/adventures" } as const;
   const interest = findInterest(c)?.key ?? OLD_CATEGORIES[c];
   return { to: "/places", search: interest ? { interest } : {} } as const;
 }

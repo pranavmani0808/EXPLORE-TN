@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/legal/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — ExplorerTN" },
+      { title: "Privacy Policy — ExploreTN" },
       {
         name: "description",
         content: "ExploreTN privacy policy, traveler data handling practices, GPS telemetry controls, and user privacy protections.",
@@ -40,7 +40,7 @@ function PrivacyPolicyPage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-4 text-center mb-12">
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 border border-sky-500/20">
-            GDPR & CCPA Compliant
+            Your data
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Privacy Policy</h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm">
@@ -55,7 +55,7 @@ function PrivacyPolicyPage() {
             </h2>
             <p>We collect minimal required information to deliver personalized trip itineraries and maps across Tamil Nadu:</p>
             <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-600">
-              <li><strong className="font-medium text-slate-800">Account Data:</strong> Name, email address, profile picture (via Supabase Auth).</li>
+              <li><strong className="font-medium text-slate-800">Account Data:</strong> Name, email address, profile picture (from your sign-in provider).</li>
               <li><strong className="font-medium text-slate-800">Location & Route Data:</strong> Precise GPS location when using live navigation (only with explicit permission).</li>
               <li><strong className="font-medium text-slate-800">Local Storage & Drafts:</strong> Unsaved trip drafts stored on your device via cookies and localStorage.</li>
             </ul>
@@ -67,13 +67,13 @@ function PrivacyPolicyPage() {
           </section>
 
           <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">3. Your Data Protection Rights (GDPR / CCPA)</h2>
-            <p>You have full ownership of your data on ExploreTN. You can request data export, modification, or complete deletion of your account and saved trips at any time by contacting support or using Account Settings.</p>
+            <h2 className="text-xl font-bold text-slate-900 mb-3">3. Your Data Protection Rights</h2>
+            <p>Your data is handled under India's Digital Personal Data Protection Act, 2023. You have full ownership of your data on ExploreTN. You can request data export, modification, or complete deletion of your account and saved trips at any time by contacting support or using Account Settings.</p>
           </section>
 
           <section className="bg-white p-6 rounded-xl border border-sky-100">
-            <h2 className="text-xl font-bold text-slate-900 mb-3">4. Contact Privacy Officer</h2>
-            <p>For privacy inquiries or data requests, contact our Data Protection Officer at <a href="mailto:privacy@explorertn.com" className="text-sky-700 underline">privacy@explorertn.com</a>.</p>
+            <h2 className="text-xl font-bold text-slate-900 mb-3">4. Contact</h2>
+            <p>For privacy inquiries or data requests, write to us from <Link to="/support" className="text-sky-700 underline">the support page</Link>.</p>
           </section>
         </div>
 
@@ -82,7 +82,7 @@ function PrivacyPolicyPage() {
           <div className="flex items-center gap-4">
             <Link to="/legal/terms" className="hover:text-sky-700">Terms of Service</Link>
             <Link to="/legal/cookies" className="hover:text-sky-700">Cookie Policy</Link>
-            <Link to="/legal/security" className="hover:text-sky-700">Security & DPA</Link>
+            <Link to="/legal/security" className="hover:text-sky-700">Security</Link>
           </div>
           <p>© 2026 ExploreTN. All rights reserved.</p>
         </div>

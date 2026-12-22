@@ -1,4 +1,5 @@
 import type * as Leaflet from "leaflet";
+import { SafeImage } from "@/components/ui/safe-image";
 import type { Map as LeafletMap } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -51,6 +52,7 @@ import { getPlacesWithinRadius } from "@/lib/geo-radius";
 import { buildPhotoIndex, photoFor, photoPlacesNear, samePlace } from "@/lib/place-photos";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { getCurrentAuthUser } from "@/lib/auth-rbac";
+import { mapTiles } from "@/lib/map-tiles";
 import {
   fetchRouteAmenities,
   matchesKind,
@@ -483,21 +485,8 @@ export function LiveDriveNavigator({
         13,
       );
       mapRef.current = map;
-      let roadUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-      let satUrl =
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-      try {
-        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
-        roadUrl = getGoogleTileUrl("roadmap");
-        satUrl = getGoogleTileUrl("hybrid");
-      } catch {
-        /* keep OpenStreetMap */
-      }
-      layers.current.road = L.tileLayer(roadUrl, {
-        maxZoom: 20,
-        attribution: "Map data © Google / OpenStreetMap",
-      });
-      layers.current.sat = L.tileLayer(satUrl, { maxZoom: 20 });
+      layers.current.road = L.tileLayer(...mapTiles());
+      layers.current.sat = L.tileLayer(...mapTiles("satellite"));
       layers.current.road.addTo(map);
       map.on("dragstart", () => setFollowing(false));
       setMapReady(true);
@@ -1422,12 +1411,11 @@ export function LiveDriveNavigator({
                 >
                   <div className="h-16 bg-slate-100">
                     {p.photo ? (
-                      <img
+                      <SafeImage
                         src={p.photo}
                         alt=""
                         loading="lazy"
                         className="w-full h-full object-cover"
-                        onError={(e) => ((e.target as HTMLImageElement).style.display = "none")}
                       />
                     ) : (
                       <div className="w-full h-full grid place-items-center bg-gradient-to-br from-sky-100 to-sky-100 text-sky-600">

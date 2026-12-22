@@ -23,7 +23,7 @@ export type PlaceCategory =
 import { CanonicalEntityType, SourceType, VerificationStatus } from "../data-quality";
 import { COIMBATORE_REGIONAL_PLACES } from "./coimbatore-places";
 import { CHENNAI_EXPANDED_PLACES } from "./chennai-places";
-import { VERIFIED_TN_HILL_PLACES } from "./hill-places";
+import { TN_HILL_PLACES } from "./hill-places";
 import { TREKKING_NATURE_PLACES } from "./trekking-places";
 import { TN_MASTER_PLACES } from "./tn-master-places";
 
@@ -44,13 +44,9 @@ export interface ExplorerPlace {
   tagline: string;
   description: string;
   image: string;
-  rating?: number;
-  reviewsCount?: number;
-  verified: boolean;
   source?: string;
   sourceType?: SourceType;
   sourceUrl?: string;
-  confidenceScore?: number; // 0 to 100
   lastVerifiedAt?: string;
   verificationStatus?: VerificationStatus;
   dataVersion?: number;
@@ -128,12 +124,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "The Lotus City of South India and cultural capital of Tamil Nadu",
     description: "Ancient city built on the banks of the Vaigai River in the shape of a blooming lotus.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Gopurams_of_the_Madurai_Meenakshi_Temple%2C_Madurai%2C_Tamil_Nadu%2C_India_%282004%29_350.jpg/1280px-Gopurams_of_the_Madurai_Meenakshi_Temple%2C_Madurai%2C_Tamil_Nadu%2C_India_%282004%29_350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Madurai Municipal Corporation & TN Tourism",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 95,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["city", "madurai", "culture"],
     placeType: "city"
@@ -154,12 +145,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "14 Gopurams, Hall of 1000 Pillars & Golden Lotus Tank",
     description: "The heart of Madurai city, dedicated to Goddess Meenakshi and Lord Sundareswarar.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/1280px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tamil Nadu Tourism Board & HR&CE Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["temple", "meenakshi", "gopuram"]
   },
@@ -179,12 +165,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "1st Arupadai Veedu shrine carved into rock hill",
     description: "6th-century rock-cut temple where Lord Murugan wed Princess Deivayanai.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/8th_century_Thirupparankundram_cave_temple%2C_Madurai_district%2C_Tamil_Nadu_India_-_5.jpg/1280px-8th_century_Thirupparankundram_cave_temple%2C_Madurai_district%2C_Tamil_Nadu_India_-_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tamil Nadu HR&CE Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 96,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["temple", "arupadai", "rockcut"]
   },
@@ -204,12 +185,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Kallazhagar Vishnu shrine at foot of Alagar Hills",
     description: "Ancient Vishnu shrine famous for golden vimanam and hill forest setting.",
     image: "https://upload.wikimedia.org/wikipedia/commons/b/b5/AzhagarKovil_Madurai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     source: "Tamil Nadu Tourism Board",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 95,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["temple", "alagar", "vishnu"]
   },
@@ -229,12 +205,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "5th Arupadai Veedu shrine in Solaimalai forest",
     description: "Hill sanctuary celebrated as the abode where Lord Murugan tested poetess Avvaiyar.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Pazhamudhircholai_Koil.jpg/1280px-Pazhamudhircholai_Koil.jpg",
-    verified: true,
     source: "Tamil Nadu HR&CE Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 96,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["temple", "arupadai", "solaimalai"]
   },
@@ -254,12 +225,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Third abode atop Sivagiri hill where Lord Dhandayuthapani stands in ascetic wisdom with a staff",
     description: "One of the most visited pilgrimage sites in India. Home to the legendary Navapashanam deity consecrated by Sage Bogar.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Palani_Murugan_Hill_Temple.jpg/1280px-Palani_Murugan_Hill_Temple.jpg",
-    verified: true,
     source: "Tamil Nadu HR&CE Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 99,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["temple", "arupadai", "palani", "dindigul", "murugan"]
   },
@@ -279,12 +245,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "400-year Nayak pillared tailor market opposite East Gopuram",
     description: "Historic tailor market arcade featuring 100+ cotton dress tailors & handicrafts.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Panoramic_view_of_pudhu_mandapam.jpg/1280px-Panoramic_view_of_pudhu_mandapam.jpg",
-    verified: true,
     source: "Madurai Heritage Trust",
-    sourceType: "FIELD_GUIDE",
-    confidenceScore: 92,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["thrift", "tailors", "market"]
   },
@@ -304,12 +265,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Traditional Sungudi cotton & silk saree bazaar",
     description: "Shopping artery famous for genuine tie-and-dye Madurai Sungudi sarees.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
-    source: "Verified Local Guide",
-    sourceType: "FIELD_GUIDE",
-    confidenceScore: 90,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
+    
     dataVersion: 1,
     tags: ["silk", "sungudi", "bazaar"]
   },
@@ -329,12 +285,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Madurai's legendary cooling almond gum & basundi drink",
     description: "Original home of Madurai's signature drink prepared with almond resin and ice cream.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Famous_Jigarthanda_drink.jpg/1280px-Famous_Jigarthanda_drink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    source: "Verified Food Guide",
-    sourceType: "FIELD_GUIDE",
-    confidenceScore: 95,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
+    
     dataVersion: 1,
     tags: ["jigarthanda", "food", "drink"]
   },
@@ -354,12 +305,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pioneer of 3-layer Madurai Kari Dosa in Simmakkal",
     description: "70-year-old legendary mess famous for 3-tiered Kari Dosa and mutton chukka.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
-    source: "Verified Food Guide",
-    sourceType: "FIELD_GUIDE",
-    confidenceScore: 94,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
+    
     dataVersion: 1,
     tags: ["karidosa", "konarmess", "food"]
   },
@@ -367,7 +313,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     id: "p-kodaikanal-lake",
     canonicalName: "Kodaikanal Lake",
     name: "Kodaikanal Lake",
-    slug: "kodaikanal",
+    slug: "kodaikanal-lake",
     entityType: "LAKE",
     district: "Dindigul",
     state: "Tamil Nadu",
@@ -379,12 +325,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Star-shaped artificial lake surrounded by shola forest",
     description: "Star-shaped artificial lake surrounded by misty shola forests and viewpoints.",
     image: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kodaikanal_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     source: "Tamil Nadu Tourism Board",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 97,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["lake", "hill_station"]
   },
@@ -404,12 +345,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Princess of Hill Stations in the Palani Hills, Western Ghats",
     description: "Charming hill station town sitting at 2,133m elevation in Dindigul district.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/1280px-Boating_in_Kodaikanal_Lake_with_Mist.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Dindigul District Administration",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 96,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["town", "hill_station"]
   },
@@ -429,12 +365,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Mini Switzerland of Tamil Nadu with emerald stepped farming & reservoir",
     description: "Remote mountain village 36km from Kodaikanal featuring terraced garlic farms, Poondi reservoir, and trekking routes.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     source: "Dindigul Tourism & Field Inspection",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 97,
-    lastVerifiedAt: "2026-10-02T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["poondi", "kodaikanal", "dindigul", "lake", "terrace_farming", "hills"]
   },
@@ -454,12 +385,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Flat rock projecting over a 6,600-foot precipice with Cumbum Valley views",
     description: "Famous cliff ledge reached via a 1.2km pine trail from Vattakanal offering dramatic chasm vistas.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Dolphin_Nose%2C_Kodaikanal.jpg/1280px-Dolphin_Nose%2C_Kodaikanal.jpg",
-    verified: true,
     source: "Kodai Guides Association",
-    sourceType: "FIELD_GUIDE",
-    confidenceScore: 96,
-    lastVerifiedAt: "2026-10-02T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["dolphins_nose", "vattakanal", "viewpoint", "kodaikanal", "canyon"]
   },
@@ -479,12 +405,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Three majestic vertical granite boulders standing 400ft high in mist",
     description: "Colossal 122m granite rock pillars maintained by Tamil Nadu Forest Department with observation gardens.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Pillar_Rocks%2C_Kodaikanal_Hills.jpg/1280px-Pillar_Rocks%2C_Kodaikanal_Hills.jpg",
-    verified: true,
     source: "Tamil Nadu Forest Department",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-10-02T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["pillar_rocks", "granite", "viewpoint", "kodaikanal", "forest"]
   },
@@ -504,12 +425,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Deep rock chasms and gnarled pine roots made famous by 'Manjummel Boys'",
     description: "Historic rock formation and chasm enveloped in pine tree root walkways and rolling mist.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Guna_cave.jpg/1280px-Guna_cave.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tamil Nadu Forest Department",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 99,
-    lastVerifiedAt: "2026-10-02T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["guna_caves", "manjummel_boys", "devils_kitchen", "pine_forest", "caves"]
   },
@@ -529,12 +445,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "3,000-year-old terraced village & Kuzhanthai Velappar Temple",
     description: "Ancient agrarian hill village famous for stepped terrace farming, GI Malai Poondu garlic, and Lord Murugan shrine.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Poombarai_village_%281%29.jpg/1280px-Poombarai_village_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tamil Nadu Tourism & Field Inspection",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-10-02T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["poombarai", "kuzhanthai_velappar", "garlic", "terrace_farming", "kodaikanal"]
   },
@@ -542,7 +453,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     id: "p-suruli-falls",
     canonicalName: "Suruli Waterfalls",
     name: "Suruli Waterfalls",
-    slug: "theni",
+    slug: "suruli-waterfalls",
     entityType: "WATERFALL",
     district: "Theni",
     state: "Tamil Nadu",
@@ -554,12 +465,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Valley of Waterfalls and Meghamalai Cloud Peak",
     description: "Famous 150-foot cascading falls in Theni district.",
     image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Suruli_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     source: "Tamil Nadu Forest Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 95,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["waterfall", "caves"]
   },
@@ -567,7 +473,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     id: "p-doddabetta-peak",
     canonicalName: "Doddabetta Peak",
     name: "Doddabetta Peak",
-    slug: "ooty",
+    slug: "doddabetta-peak",
     entityType: "HILL",
     district: "The Nilgiris",
     state: "Tamil Nadu",
@@ -579,12 +485,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Highest mountain in the Nilgiri Hills at 2,637m MSL",
     description: "The highest peak in the Nilgiri Mountains offering 360-degree views.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg/1280px-Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tamil Nadu Forest Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 97,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["highest_peak", "viewpoint"]
   },
@@ -604,7 +505,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Artificial L-shaped lake constructed in 1824 with pedal & motor boating",
     description: "Famous artificial lake in the heart of Ooty surrounded by Eucalyptus trees.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg/1280px-Ooty_Lake_in_Tamil_Nadu_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["boating", "lake", "ooty"]
   },
   "botanical-garden-ooty": {
@@ -623,7 +523,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "55-acre terraced botanical garden established in 1848 with 20-million-year fossil tree",
     description: "Iconic garden on the slopes of Doddabetta Peak featuring exotic flora and Italian garden.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG/1280px-Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["garden", "flowers", "ooty"]
   },
   "pykara-falls": {
@@ -642,7 +541,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Sacred Toda river cascading into twin waterfalls and pristine reservoir",
     description: "Breathtaking waterfalls and speedboat reservoir located 21 km from Ooty.",
     image: "https://upload.wikimedia.org/wikipedia/commons/9/9e/The_Pykara_Waterfalls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     tags: ["waterfalls", "speedboats", "pykara"]
   },
   "rose-garden-ooty": {
@@ -661,7 +559,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Largest rose garden in India featuring over 20,000 varieties of roses",
     description: "Terraced hill slopes filled with vibrant rose blooms overlooking Ooty town.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg/1280px-Government_Rose_Garden%2C_Ooty%2C_Tamil_Nadu%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["roses", "garden", "ooty"]
   },
   "ooty-tea-factory": {
@@ -680,7 +577,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Live CTC tea leaf processing demonstration with green tea tasting",
     description: "Operational tea factory providing live walkthrough of Nilgiri tea manufacturing.",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Tea_Factory%2C_Ooty.jpg",
-    verified: true,
     tags: ["tea", "factory", "museum", "ooty"]
   },
   chennai: {
@@ -699,17 +595,12 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Second longest natural urban beach in the world",
     description: "A 13km natural urban beach along the Bay of Bengal in Chennai.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Chennai_-_bird%27s-eye_view.jpg/1280px-Chennai_-_bird%27s-eye_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Greater Chennai Corporation",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-09-30T10:00:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["beach", "urban"]
   },
 
-  // Sivaganga & Kanyakumari Verified Places
+  // Sivaganga & Kanyakumari places
   piranmalai: {
     id: "p-piranmalai",
     canonicalName: "Piranmalai Hill & Fort Ruins",
@@ -725,7 +616,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Rugged 2,500ft craggy hill with ancient fort remains, Bhairavar temple & Dargah",
     description: "Historic craggy hill in Singampunari, Sivaganga with multi-tiered fort ruins and Bhairavar hill temple.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Piranmalai_%2826%29.jpg/1280px-Piranmalai_%2826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["trekking", "fort_ruins", "sivaganga"]
   },
   "valli-chunai-falls": {
@@ -743,7 +633,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Lesser-known cave-like waterfall cascade reached via hill trekking trail",
     description: "Secluded monsoon waterfall near Kumarakovil in Kanyakumari district with cave-like rock formations.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     tags: ["waterfall", "cave_cascade", "kanyakumari"]
   },
   "mathoor-aqueduct": {
@@ -761,7 +650,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Asia's highest & longest canal aqueduct standing 115ft high on 28 pillars",
     description: "Monumental 1966 AD irrigation aqueduct spanning the Pahrali River valley near Thiruvattar.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Mathoor_Aqueduct_also_known_as_Mathoor_Hanging_Bridge.jpg/1280px-Mathoor_Aqueduct_also_known_as_Mathoor_Hanging_Bridge.jpg",
-    verified: true,
     tags: ["aqueduct", "engineering_marvel", "kanyakumari"]
   },
   "perunchilambu-stream-falls": {
@@ -779,7 +667,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Rural stream cascade & check dam water spot near Velimalai foothills",
     description: "Natural mountain stream cascade in Kalkulam / Velimalai area of Kanyakumari.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     tags: ["waterfall", "stream", "kanyakumari"]
   },
   "netta-lake-locality": {
@@ -797,7 +684,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Scenic rubber plantation locality along Chittar Dam backwaters",
     description: "Lesser-known rural hamlet near Kadayal / Kaliyal along the Chittar Dam backwater catchment.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     tags: ["reservoir", "backwaters", "kanyakumari"]
   },
   "kaalimalai-trek": {
@@ -815,7 +701,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Western Ghats hill trek leading to hilltop Kali shrine with valley views",
     description: "A steep hill trekking trail near Khamakshi area in Kanyakumari district.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     tags: ["trekking", "hill_temple", "kanyakumari"]
   },
   "thellanthi-village": {
@@ -833,7 +718,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Offbeat agrarian village 15km north of Nagercoil with lush paddy fields & ponds",
     description: "Serene rural locality under Thovalai Block featuring traditional paddy fields and lotus ponds.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     tags: ["rural_tourism", "countryside", "kanyakumari"]
   },
 
@@ -853,7 +737,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Andhra Pradesh border waterfall trail & natural pool stream trekking (~95 km from Chennai)",
     description: "Popular stream trek and natural pool waterfall trail in Chittoor District near AP border.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Nagalapuram_waterfalls.jpg/1280px-Nagalapuram_waterfalls.jpg",
-    verified: true,
     tags: ["waterfall", "stream_trek", "andhra_pradesh"]
   },
   "alamparai-fort": {
@@ -871,7 +754,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "18th-century brick fort ruins at Kadapakkam overlooking backwaters along ECR (~100 km from Chennai)",
     description: "Atmospheric 1735 AD Mughal brick fort ruins overlooking the Bay of Bengal backwaters.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Alamparai_Fort.JPG/1280px-Alamparai_Fort.JPG",
-    verified: true,
     tags: ["fort_ruins", "mughal", "ecr"]
   },
   "vellore-fort-complex": {
@@ -889,7 +771,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "16th-century Vijayanagara stone fortress surrounded by a grand water moat (~135 km from Chennai)",
     description: "Historic 16th-century granite fortification housing Jalakanteswarar Temple and water moat.",
     image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Vellorefort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     tags: ["vijayanagara", "stone_fort", "vellore"]
   },
   "tiruvannamalai-temple": {
@@ -907,7 +788,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Agni Stalam & 14km Arunachala Giri Pradakshina circuit (~190 km from Chennai)",
     description: "Sacred temple town centered around Arunachaleswarar Temple at the foot of holy Arunachala Hill.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Tiruvannamalai_Montage.jpg/1280px-Tiruvannamalai_Montage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["agni_stalam", "arunachala", "giri_pradakshina"]
   },
   "gingee-fort-complex": {
@@ -925,7 +805,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Troy of the East — Impenetrable fort complex spanning 3 hillocks (~160 km from Chennai)",
     description: "Massive historic fortification spanning three granite hillocks featuring 800-ft citadel climbs.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Gingee_Fort_Hill_view_from_road.jpg/1280px-Gingee_Fort_Hill_view_from_road.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["troy_of_the_east", "citadel", "rajagiri"]
   },
   mahabalipuram: {
@@ -943,7 +822,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "7th-century UNESCO Pallava stone monuments along East Coast Road (~58 km from Chennai)",
     description: "Famous UNESCO World Heritage coastal town featuring Shore Temple and Pancha Rathas.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Mahabalipuram_street_views_2K22TNKAN_%2836%29.jpg/1280px-Mahabalipuram_street_views_2K22TNKAN_%2836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     tags: ["unesco", "pallava", "ecr"]
   },
   "pulicat-lake-lagoon": {
@@ -961,7 +839,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "India's second-largest brackish-water lagoon spread across TN & AP (~60 km from Chennai)",
     description: "Brackish-water lagoon famous for wintering greater flamingos and pelicans.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Pulicat-Fishing_camp.jpg/1280px-Pulicat-Fishing_camp.jpg",
-    verified: true,
     tags: ["brackish_lagoon", "flamingos", "birding"]
   },
   "vedanthangal-bird-sanctuary": {
@@ -979,7 +856,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Oldest water bird sanctuary in India & recognized Ramsar wetland site (~80 km from Chennai)",
     description: "30-hectare lake sanctuary hosting 40,000+ migratory storks, herons, and spoonbills.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Vedanthangal_Lake_View_TN_Dec21_D72_21860.jpg/1280px-Vedanthangal_Lake_View_TN_Dec21_D72_21860.jpg",
-    verified: true,
     tags: ["ramsar", "bird_sanctuary", "migratory_birds"]
   },
 
@@ -999,7 +875,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Manchester of South India at Western Ghats foothills",
     description: "Major industrial city and gateway to Nilgiris, Valparai, and Siruvani.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Marudhamalai_Temple-Coimbatore.jpg/1280px-Marudhamalai_Temple-Coimbatore.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["coimbatore", "city", "corporation"]
@@ -1019,7 +894,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Historic Rockfort city along the Cauvery River delta",
     description: "Central Tamil Nadu hub famed for Rockfort Temple, Srirangam, and Grand Anicut.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Rock_Fortress_-_Tiruchirappalli_-_India.JPG/1280px-Rock_Fortress_-_Tiruchirappalli_-_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["trichy", "tiruchirappalli", "city"]
@@ -1039,7 +913,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Steel & Mango City surrounded by Shevaroy & Yercaud hills",
     description: "Major North-Central junction city at the base of Yercaud and Mettur Dam.",
     image: "https://upload.wikimedia.org/wikipedia/commons/9/92/Salem_city_from_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["salem", "city", "corporation"]
@@ -1059,7 +932,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Ancient Tamirabarani river city famous for Nellaiappar Temple & Halwa",
     description: "Historic city along Tamirabarani River, gateway to Courtallam and Manjolai.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Nellaiappar_temple_tower.jpg/1280px-Nellaiappar_temple_tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["tirunelveli", "city", "corporation"]
@@ -1079,7 +951,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Turmeric & Textile City along the Cauvery River",
     description: "Prominent agricultural & industrial hub in Western Tamil Nadu.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cauvery_at_Erode.JPG/1280px-Cauvery_at_Erode.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["erode", "city"]
@@ -1099,7 +970,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Historic Fort & Temple City of Northern Tamil Nadu",
     description: "Fort city famous for Vijayanagara stone fortress and Golden Temple.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Javadi_Hills.jpg/1280px-Javadi_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["vellore", "city"]
@@ -1119,7 +989,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pearl City & major deep-sea port along the Gulf of Mannar",
     description: "Major port city in southern Tamil Nadu, famous for macaroons and salt pans.",
     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sunrise_in_Tuticorin_beach.jpg?width=1280",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["tuticorin", "thoothukudi", "city"]
@@ -1139,7 +1008,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "District Headquarters of Kanyakumari nestled between Western Ghats & Arabian Sea",
     description: "Southernmost city hub near Thiruvattar, Suchindram, Padmanabhapuram, and Cape Comorin.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Nagercoil_Clock_Tower.jpg/1280px-Nagercoil_Clock_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["nagercoil", "kanyakumari", "city"]
@@ -1159,7 +1027,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Rice Bowl of Tamil Nadu & Great Living Chola Temples seat",
     description: "Cultural capital of Chola kingdom, home to Brihadeeswarar Temple and Royal Palace.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Thanjavur_2.jpg/1280px-Thanjavur_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["thanjavur", "chola", "city"]
@@ -1179,7 +1046,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Rockfort & Biryani City at Kodaikanal foothills",
     description: "Historic junction city dominated by 17th-century Dindigul Rock Fort.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Temple_atop_the_Dindigul_Fort.jpg/1280px-Temple_atop_the_Dindigul_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     tags: ["dindigul", "city"]
@@ -1201,7 +1067,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Land of Srivilliputhur Andal Gopuram (TN Seal), Ennai Parotta & Sivakasi",
     description: "Historic district featuring Srivilliputhur Andal Temple (official seal of Government of Tamil Nadu), Kamarajar Memorial House, Sivakasi printing hub, and famous culinary parotta legends.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D_%28%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%29.JPG/1280px-%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D_%28%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     aliases: ["virudhunagr", "virudhunagar", "virudhunagar district", "srivilliputhur", "sivakasi", "virdhunagar", "virudunagar"],
@@ -1222,7 +1087,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Official Emblem of Tamil Nadu Government — 192ft 11-tiered Rajagopuram",
     description: "Birthplace of Saint Andal and Periyalvar, featuring a grand 192-foot Rajagopuram which serves as the official seal of the Government of Tamil Nadu.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Srivilliputhur-Rajagopuram-Tamil-Nadu-India.jpg/1280px-Srivilliputhur-Rajagopuram-Tamil-Nadu-India.jpg",
-    verified: true,
     aliases: ["srivilliputhur", "srivilliputhur temple", "andal temple", "tn emblem temple", "virudhunagar temple", "virudhunagr temple"],
     tags: ["srivilliputhur", "andal", "tn_emblem", "gopuram", "virudhunagar"]
   },
@@ -1241,7 +1105,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Firecracker & Offset Printing Capital of India",
     description: "Major commercial city in Virudhunagar district, famous for Badrakali Amman Temple, offset printing presses, and fireworks industries.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Kasi_Viswanathar%2C_Sivakasi1.jpg/1280px-Kasi_Viswanathar%2C_Sivakasi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     aliases: ["sivakasi", "sivakasi city", "virudhunagar sivakasi"],
@@ -1262,7 +1125,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Textile City & Pasupatheeswarar Temple Seat",
     description: "Ancient Chola textile hub along the Amaravathi River.",
     image: "https://upload.wikimedia.org/wikipedia/commons/b/ba/City_of_karur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     aliases: ["karur", "karur city"],
@@ -1283,7 +1145,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Seat of Ramnad Kingdom & Gateway to Rameswaram Island",
     description: "Historic coastal district headquarters featuring Ramalinga Vilasam Palace.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Rameswaram_Island_from_Pamban.jpg/1280px-Rameswaram_Island_from_Pamban.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     aliases: ["ramnad", "ramanathapuram"],
@@ -1304,7 +1165,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Kasi of the South & Gateway to Courtallam Herbal Falls",
     description: "Scenic Western Ghats foothills town famous for Kasi Viswanathar Temple and Courtallam cascades.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg/1280px-Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     placeType: "city",
     minZoom: 1,
     aliases: ["tenkasi", "kasi viswanathar"],
@@ -1325,9 +1185,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "70 Continuous Hairpin Curves & Agaya Gangai Falls",
     description: "Famous mountain pass in Eastern Ghats featuring 70 thrilling continuous hairpin curves, ancient Arapaleeswarar temple, and 300ft Agaya Gangai waterfall.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Kollimalai_milagu_Thottam.JPG/1280px-Kollimalai_milagu_Thottam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.8,
-    reviewsCount: 342,
     aliases: ["kolli hills", "kolli-hills", "namakkal kolli hills", "kolli hills 70 hairpins"],
     tags: ["kolli", "kolli hills", "namakkal", "hairpins", "agaya gangai"]
   },
@@ -1346,9 +1203,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "300ft Cascading Waterfall in Kolli Hills",
     description: "Stunning 300-foot waterfall situated in a deep valley of Kolli Hills near Arapaleeswarar Temple.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tourists_at_Agaya_Gangai.jpg/1280px-Tourists_at_Agaya_Gangai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.7,
-    reviewsCount: 215,
     aliases: ["agaya gangai", "agayagangai", "kolli falls"],
     tags: ["kolli", "waterfalls", "namakkal"]
   },
@@ -1367,9 +1221,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Niagara of South India & Coracle Rides",
     description: "Spectacular series of Kaveri river waterfalls on the Karnataka border famous for traditional coracle boat rides and fresh river fish fry.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hogenakkal_Falls_Close.jpg/1280px-Hogenakkal_Falls_Close.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.8,
-    reviewsCount: 520,
     aliases: ["hogenakkal", "hogenakkal falls", "dharmapuri falls"],
     tags: ["hogenakkal", "dharmapuri", "waterfalls", "coracle"]
   },
@@ -1388,9 +1239,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Submerged Ghost Town at Tip of Pamban Island",
     description: "Historic abandoned town at the southern tip of Pamban Island where the Bay of Bengal meets the Indian Ocean.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Dhanushkodi_Old_Railway_Station_02.jpg/1280px-Dhanushkodi_Old_Railway_Station_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.9,
-    reviewsCount: 610,
     aliases: ["dhanushkodi", "dhanushkodi ghost town", "dhanushkodi beach"],
     tags: ["dhanushkodi", "rameswaram", "ghost town", "beach"]
   },
@@ -1409,9 +1257,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Jewel of the Shevaroy Hills & Coffee Plantations",
     description: "Charming hill station in Salem district featuring Yercaud Lake, Lady's Seat, and coffee estates.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Yercaud_lake.jpg/1280px-Yercaud_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.6,
-    reviewsCount: 390,
     aliases: ["yercaud", "yercaud lake", "salem hill station"],
     tags: ["yercaud", "salem", "hills"]
   },
@@ -1430,9 +1275,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Prithvi (Earth) Stalam with 3,500-Year Sacred Mango Tree & Sand Lingam",
     description: "One of the five sacred Pancha Bhoota Sthalams representing the Earth element (Prithvi). Revered for the Prithvi Lingam sculpted from sand by Goddess Parvati, and the sacred 3,500-year-old mango tree bearing four distinct types of mangoes representing the four Vedas. Features a magnificent 59-meter tall 11-tier Southern Rajagopuram built by King Krishnadevaraya.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ekambareswarar5.jpg/1280px-Ekambareswarar5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.9,
-    reviewsCount: 2840,
     aliases: ["ekambareswarar", "ekambaranathar temple", "kanchipuram shiva temple", "prithvi stalam"],
     tags: ["pancha_bhoota", "earth", "prithvi", "shiva", "kanchipuram", "temple", "spiritual"]
   },
@@ -1451,9 +1293,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Appu (Water) Stalam with Natural Perennial Spring in Sanctum",
     description: "Revered Pancha Bhoota Sthalam representing the Water element (Appu). Located on Srirangam island in Thiruvanaikaval, Trichy. An underground perennial natural spring flows continuously beneath the Shiva Lingam in the sanctum, keeping it submerged in water even during dry seasons. Built by Early Chola King Kochengannan over 1,800 years ago.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tiruvanaikaval5.jpg/1280px-Tiruvanaikaval5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
-    rating: 4.8,
-    reviewsCount: 2310,
     aliases: ["jambukeswarar", "thiruvanaikaval", "thiruvanaikoil", "appu stalam", "trichy shiva temple"],
     tags: ["pancha_bhoota", "water", "appu", "shiva", "tiruchirappalli", "trichy", "temple", "spiritual"]
   },
@@ -1472,9 +1311,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Agni (Fire) Stalam & 14km Arunachala Giri Pradakshina Hill Circuit",
     description: "The grand Agni Stalam of the Pancha Bhoota representing the Fire element. Sprawling over 25 acres at the base of sacred Arunachala Hill with four majestic Rajagopurams, including the 217-foot Eastern tower. Millions of devotees undertake the 14-km barefoot Giri Pradakshina circuit around the holy hill, and gather for the legendary Karthigai Deepam beacon lit atop the hill.",
     image: "https://upload.wikimedia.org/wikipedia/commons/2/26/Arunachalam_temple_from_a_nearby_hill.jpg",
-    verified: true,
-    rating: 4.9,
-    reviewsCount: 5200,
     aliases: ["arunachaleswarar", "annamalaiyar temple", "tiruvannamalai temple", "agni stalam", "arunachala"],
     tags: ["pancha_bhoota", "fire", "agni", "shiva", "tiruvannamalai", "arunachala", "temple", "spiritual"]
   },
@@ -1493,9 +1329,6 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Vayu (Air) Stalam with Flickering Sanctum Lamp & Rahu-Ketu Kshetram",
     description: "The ancient Vayu Stalam of the Pancha Bhoota representing the Air element, situated on the banks of the Swarnamukhi River bordering northern Tamil Nadu. Inside the airtight inner sanctum devoid of breeze, the flame of the sacred lamp continuously flickers, confirming the presence of the Air Lingam. Renowned worldwide for Rahu-Ketu Sarpa Dosha Nivarana pujas and rich Chola/Vijayanagara architecture.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/View_of_Srikalahasti_rajagopuram.jpg/1280px-View_of_Srikalahasti_rajagopuram.jpg",
-    verified: true,
-    rating: 4.8,
-    reviewsCount: 3600,
     aliases: ["srikalahasti", "srikalahasteeswara", "kalahasti temple", "vayu stalam", "rahu ketu temple"],
     tags: ["pancha_bhoota", "air", "vayu", "shiva", "srikalahasti", "temple", "spiritual"]
   },
@@ -1514,15 +1347,12 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     tagline: "Pancha Bhoota Akasha (Space) Stalam with Gold-Tiled Chit Sabha & Chidambara Rahasyam",
     description: "The supreme Akasha Stalam representing the Space (Ether) element where Lord Shiva is worshipped as Nataraja performing the Ananda Tandava (Cosmic Dance). Renowned for the 'Chidambara Rahasyam' (secret of formless infinite space revealed behind golden bilva leaves), the gold-tiled roof of the Chit Sabha, and the 108 classical Bharatanatyam dance postures sculpted on its four monumental stone gopurams.",
     image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Le_temple_de_Shiva_Nataraja_%28Chidambaram%2C_Inde%29_%2814037020332%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
-    rating: 4.9,
-    reviewsCount: 4100,
     aliases: ["chidambaram", "thillai nataraja", "chidambaram nataraja temple", "akasha stalam", "cosmic dance"],
     tags: ["pancha_bhoota", "space", "akasha", "shiva", "chidambaram", "cuddalore", "nataraja", "temple", "spiritual"]
   },
   ...COIMBATORE_REGIONAL_PLACES,
   ...CHENNAI_EXPANDED_PLACES,
-  ...VERIFIED_TN_HILL_PLACES,
+  ...TN_HILL_PLACES,
   ...TREKKING_NATURE_PLACES,
   ...TN_MASTER_PLACES
 };
@@ -2342,24 +2172,8 @@ export function resolvePlaceById(placeId: string): ExplorerPlace {
   const fuzzyPlace = resolvePlace(placeId);
   if (fuzzyPlace) return fuzzyPlace;
 
-  return {
-    id: `p-${rawId}`,
-    canonicalName: placeId,
-    name: placeId,
-    slug: rawId,
-    district: "Madurai",
-    state: "Tamil Nadu",
-    country: "India",
-    latitude: 9.9195,
-    longitude: 78.1193,
-    categories: ["tourist-places"],
-    primaryCategory: "tourist-places",
-    tagline: `Destination in ${placeId}`,
-    description: `Verified place record for ${placeId}.`,
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-    verified: true,
-    tags: [rawId]
-  };
+  // Never a made-up point: the caller has to say the place is unknown.
+  throw new DestinationResolutionError(placeId);
 }
 
 export function resolvePlace(query: string): ExplorerPlace | null {
@@ -2411,7 +2225,6 @@ export function resolvePlace(query: string): ExplorerPlace | null {
       tagline: "Land's End of India where three seas converge",
       description: "Coastal southern tip famous for Vivekananda Rock Memorial and Thiruvalluvar Statue.",
       image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg/1280px-Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      verified: true,
       tags: ["kanyakumari", "lands_end"]
     };
   }
@@ -2434,25 +2247,6 @@ export function resolvePlace(query: string): ExplorerPlace | null {
     return KNOWN_DESTINATIONS["kodaikanal"];
   }
 
-  // 4. Generic place fallback for arbitrary query string (centered safely in Virudhunagar / Central TN if virudhunagar match)
-  const isVirudhuFallback = rawQ.includes("virudh") || rawQ.includes("virud");
-  return {
-    id: `p-${rawQ.replace(/\s+/g, "-")}`,
-    canonicalName: query,
-    name: query,
-    slug: rawQ.replace(/\s+/g, "-"),
-    district: isVirudhuFallback ? "Virudhunagar" : query,
-    state: "Tamil Nadu",
-    country: "India",
-    latitude: isVirudhuFallback ? 9.5872 : 10.5000,
-    longitude: isVirudhuFallback ? 77.9514 : 78.5000,
-    categories: ["tourist-places"],
-    primaryCategory: "tourist-places",
-    tagline: `Destination sight in ${query}`,
-    description: `Discovered destination point in ${query}.`,
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
-    verified: true,
-    tags: [rawQ]
-  };
+  return null;
 }
 

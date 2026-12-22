@@ -30,7 +30,7 @@ export const FestivalCalendarSection: React.FC = () => {
         </div>
 
         <div className="text-right shrink-0">
-          <span className="text-xs text-slate-600 font-mono">12 Months • All 38 Districts</span>
+          
         </div>
       </div>
 

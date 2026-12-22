@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
-import { BulletList, FOCUS, LINK, mapsSearch, RowList } from "@/components/site/guide-parts";
-import { getPlace } from "@/data/places";
+import { FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
+import { StateTag } from "@/components/site/state-tag";
+import { SafeImage } from "@/components/ui/safe-image";
+import { useLang, useT } from "@/hooks/use-lang";
 import type { DistrictCategoryKey, DistrictData, DistrictSpot } from "@/lib/data/districts";
 import type { DistrictGuide } from "@/lib/data/place-guides";
 import { hasRealPhoto, photoUrl, samePlace } from "@/lib/place-photos";
-import { fetchDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
+import { currentSlug } from "@/lib/place-redirects";
 
 export type DistrictTab = "places" | "food" | "stay" | "map";
 
@@ -31,10 +32,10 @@ const FILTERS: [DistrictCategoryKey, string][] = [
 
 const PAGE = 12;
 
-/** One list per district: our own places, then the ones from the database we do not have yet. */
-function mergeSpots(own: DistrictSpot[], fromDb: DistrictSpot[]): DistrictSpot[] {
+/** Drops doubles and puts places with a photo first. */
+function mergeSpots(all: DistrictSpot[]): DistrictSpot[] {
   const out: DistrictSpot[] = [];
-  for (const spot of [...own, ...fromDb]) {
+  for (const spot of all) {
     if (!spot.latitude || !spot.longitude) continue;
     const twin = out.find((o) => samePlace(o, spot));
     if (!twin) out.push({ ...spot });
@@ -55,12 +56,9 @@ export function DistrictView({
   tab: DistrictTab;
   onTab: (tab: DistrictTab) => void;
 }) {
-  const db = useQuery({
-    queryKey: ["district-spots", district.slug],
-    queryFn: () => fetchDistrictSpotsFromSupabase(district.slug),
-    staleTime: 10 * 60_000,
-  });
-  const spots = useMemo(() => mergeSpots(district.spots, db.data ?? []), [district.spots, db.data]);
+  const t = useT();
+  // The route loads the spots from the database.
+  const spots = useMemo(() => mergeSpots(district.spots), [district.spots]);
   const [onMap, setOnMap] = useState<string | null>(null);
 
   const hill = guides.find((g) => g.kind === "hill");
@@ -82,7 +80,6 @@ export function DistrictView({
               {district.region}
             </p>
             <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
-            <p className="mt-4 max-w-[60ch] text-article text-slate-700">{district.tagline}</p>
           </div>
           {hero && (
             <img
@@ -98,21 +95,17 @@ export function DistrictView({
       </header>
 
       <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <div className="grid gap-x-10 gap-y-6 md:grid-cols-3">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          {hill?.bestTime && (
+            <section>
+              <h2 className="text-h3 font-bold">{t("When to go")}</h2>
+              <p className="mt-2 text-body text-slate-700">
+                {hill.name}: {hill.bestTime}
+              </p>
+            </section>
+          )}
           <section>
-            <h2 className="text-h3 font-bold">What to see</h2>
-            <div className="mt-2">
-              <BulletList items={district.overview.famousFor} />
-            </div>
-          </section>
-          <section>
-            <h2 className="text-h3 font-bold">When to go</h2>
-            <p className="mt-2 text-body text-slate-700">
-              {hill?.bestTime ?? district.overview.bestTimeToVisit}
-            </p>
-          </section>
-          <section>
-            <h2 className="text-h3 font-bold">How to reach</h2>
+            <h2 className="text-h3 font-bold">{t("How to reach")}</h2>
             {hill?.gettingThere?.[0] && (
               <p className="mt-2 text-body text-slate-700">
                 {hill.gettingThere[0].label}: {hill.gettingThere[0].value}
@@ -124,7 +117,7 @@ export function DistrictView({
               rel="noreferrer"
               className={`mt-1 inline-flex min-h-11 items-center gap-1.5 text-body font-semibold ${LINK}`}
             >
-              Directions from where you are <ArrowUpRight className="size-4" aria-hidden />
+              {t("Directions from where you are")} <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </section>
         </div>
@@ -160,7 +153,7 @@ export function DistrictView({
                   : "border-transparent text-slate-600 hover:text-[#0670B8]"
               }`}
             >
-              {label}
+              {t(label)}
             </button>
           ))}
         </div>
@@ -172,49 +165,12 @@ export function DistrictView({
         aria-labelledby={`tab-${tab}`}
         className="mx-auto min-h-[24rem] max-w-6xl px-4 py-8 sm:px-6"
       >
-        {tab === "places" && (
-          <Places
-            name={name}
-            guides={guides}
-            spots={spots}
-            loading={db.isPending}
-            onMap={showOnMap}
-          />
-        )}
+        {tab === "places" && <Places name={name} guides={guides} spots={spots} onMap={showOnMap} />}
         {tab === "food" && <Food name={name} spots={spots} guides={guides} />}
         {tab === "stay" && <Stay name={name} />}
         {tab === "map" && (
           <DistrictMap district={district} spots={spots} active={onMap} onActive={setOnMap} />
         )}
-      </div>
-
-      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <details className="group border-t border-sky-100 pt-2">
-          <summary
-            className={`flex min-h-12 cursor-pointer items-center rounded-lg text-h3 font-bold ${FOCUS}`}
-          >
-            More about {name}
-            <ChevronDown className="ml-2 size-5 text-[#0670B8] transition-transform group-open:rotate-180" aria-hidden />
-          </summary>
-          <div className="grid gap-8 pb-4 pt-2 lg:grid-cols-2">
-            <div className="max-w-[65ch] space-y-4 text-body text-slate-700">
-              <p>{district.overview.history}</p>
-              <p>{district.overview.culture}</p>
-            </div>
-            {district.adminDetails && (
-              <RowList
-                rows={[
-                  { label: "Headquarters", value: district.adminDetails.headquarters },
-                  {
-                    label: "Area",
-                    value: `${district.adminDetails.areaKm2.toLocaleString("en-IN")} sq km`,
-                  },
-                  { label: "Taluks", value: district.adminDetails.taluks.join(", ") },
-                ]}
-              />
-            )}
-          </div>
-        </details>
       </div>
     </article>
   );
@@ -224,15 +180,14 @@ function Places({
   name,
   guides,
   spots,
-  loading,
   onMap,
 }: {
   name: string;
   guides: DistrictGuide[];
   spots: DistrictSpot[];
-  loading: boolean;
   onMap: (spot: DistrictSpot) => void;
 }) {
+  const t = useT();
   const [filter, setFilter] = useState<DistrictCategoryKey>("all");
   const [count, setCount] = useState(PAGE);
   // Food has its own tab.
@@ -247,7 +202,7 @@ function Places({
       {guides.length > 0 && (
         <section aria-labelledby="full-guides">
           <h2 id="full-guides" className="text-h2 font-bold">
-            Full guides
+            {t("Full guides")}
           </h2>
           <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((g) => (
@@ -282,7 +237,7 @@ function Places({
 
       <section aria-labelledby="all-places" className={guides.length > 0 ? "mt-10" : ""}>
         <h2 id="all-places" className="text-h2 font-bold">
-          Places in {name}
+          {t("Places in {district}", { district: name })}
         </h2>
         {filters.length > 2 && (
           <div
@@ -305,7 +260,7 @@ function Places({
                     : "border-sky-200 text-[#0670B8] hover:bg-sky-50"
                 }`}
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
@@ -321,12 +276,9 @@ function Places({
             onClick={() => setCount((n) => n + PAGE)}
             className={`mt-8 min-h-11 rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] hover:bg-sky-50 ${FOCUS}`}
           >
-            Show {Math.min(PAGE, shown.length - count)} more
+            {t("Show {n} more", { n: Math.min(PAGE, shown.length - count) })}
           </button>
         )}
-        <p aria-live="polite" className="mt-4 text-sm text-slate-600">
-          {loading ? "Loading more places" : ""}
-        </p>
       </section>
     </>
   );
@@ -341,34 +293,23 @@ function SpotCard({
   district: string;
   onMap: (spot: DistrictSpot) => void;
 }) {
-  const [failed, setFailed] = useState(false);
-  // Many database places have no page of their own yet.
-  const page = getPlace(spot.id) ?? getPlace(spot.name);
+  const t = useT();
+  const { lang } = useLang();
   return (
     <li>
-      {hasRealPhoto(spot.image) && !failed ? (
-        <img
-          src={photoUrl(spot.image)}
-          alt={spot.name}
-          width={640}
-          height={427}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
-        />
-      ) : (
-        <span className="grid aspect-[3/2] w-full place-items-center rounded-xl bg-sky-100 text-sm text-slate-600">
-          Photo coming soon
-        </span>
-      )}
+      <SafeImage
+        src={spot.image}
+        alt=""
+        category={spot.dbCategory}
+        width={640}
+        height={427}
+        className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
+      />
       <h3 className="mt-3 text-body font-bold">
-        {page ? (
-          <Link to="/place/$slug" params={{ slug: page.slug }} className={LINK}>
-            {spot.name}
-          </Link>
-        ) : (
-          spot.name
-        )}
+        <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
+          {(lang === "ta" && spot.nameTa) || spot.name}
+        </Link>
+        <StateTag state={spot.state} />
       </h3>
       <p className="mt-1 line-clamp-2 text-sm text-slate-600">{spot.tagline}</p>
       <div className="flex gap-5">
@@ -378,7 +319,7 @@ function SpotCard({
           aria-label={`Show ${spot.name} on the map`}
           className={`min-h-11 text-sm font-semibold ${LINK}`}
         >
-          On the map
+          {t("On the map")}
         </button>
         <a
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${spot.name}, ${district}, Tamil Nadu`)}`}
@@ -387,7 +328,7 @@ function SpotCard({
           aria-label={`Directions to ${spot.name}`}
           className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
         >
-          Directions
+          {t("Directions")}
         </a>
       </div>
     </li>
@@ -436,7 +377,9 @@ function Food({
           ))}
         </dl>
       ) : (
-        <p className="mt-3 text-body text-slate-700">We have not listed any food places here yet.</p>
+        <p className="mt-3 text-body text-slate-700">
+          We have not listed any food places here yet.
+        </p>
       )}
       <MapsLink query={`restaurants in ${name}, Tamil Nadu`} label="All restaurants nearby" />
     </section>
@@ -492,7 +435,10 @@ function DistrictMap({
   // The map library needs the browser, so nothing is drawn on the server.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const select = useMemo(() => (spot: DistrictSpot | null) => spot && onActive(spot.id), [onActive]);
+  const select = useMemo(
+    () => (spot: DistrictSpot | null) => spot && onActive(spot.id),
+    [onActive],
+  );
   return (
     <div className="isolate h-[70vh] min-h-96 overflow-hidden rounded-2xl border border-sky-100 bg-sky-50">
       {mounted && (

@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
-import { EXPLORE_TN_EVENTS, getUpcomingEvents, hasEnded, soonestFirst } from "@/lib/data/events-data";
+import { useT } from "@/hooks/use-lang";
+import { byStart, EXPLORE_TN_EVENTS, getPastEvents, getUpcomingEvents, hasEnded } from "@/lib/data/events-data";
 import { EventCategory, ExploreTNEvent } from "@/lib/types/events";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { EventDiscoveryMap } from "@/components/events/event-discovery-map";
@@ -26,7 +27,7 @@ import {
 export const Route = createFileRoute("/events/")({
   head: () => ({
     meta: [
-      { title: "Discover Events, Festivals & Group Trips — ExploreTN" },
+      { title: "Events and festivals in Tamil Nadu — ExploreTN" },
       {
         name: "description",
         content:
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/events/")({
       },
       {
         property: "og:title",
-        content: "Discover What's Happening Across Tamil Nadu — ExploreTN",
+        content: "What's on across Tamil Nadu — ExploreTN",
       },
       {
         property: "og:description",
@@ -48,7 +49,6 @@ export const Route = createFileRoute("/events/")({
 
 const CATEGORIES: Array<{ id: EventCategory | "all"; label: string; icon: string }> = [
   { id: "all", label: "All Experiences", icon: "✨" },
-  { id: "trips", label: "Group Trips", icon: "🧳" },
   { id: "music", label: "Music & Concerts", icon: "🎵" },
   { id: "festivals", label: "Festivals", icon: "🪔" },
   { id: "sports", label: "Sports & Marathons", icon: "🏃" },
@@ -85,15 +85,20 @@ function EventsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<EventCategory | "all">("all");
   const [selectedLocation, setSelectedLocation] = useState("All Tamil Nadu");
-  const [dateFilter, setDateFilter] = useState<"all" | "today" | "weekend" | "month">("all");
   const [viewMode, setViewMode] = useState<"list" | "map" | "calendar">("list");
   const [showSuggestModal, setShowSuggestModal] = useState(false);
 
-  const [allEvents, setAllEvents] = useState(() => soonestFirst(EXPLORE_TN_EVENTS.filter((e) => !hasEnded(e))));
+  const [allEvents, setAllEvents] = useState(() =>
+    EXPLORE_TN_EVENTS.filter((e) => !hasEnded(e)).sort(byStart),
+  );
+  const [pastEvents, setPastEvents] = useState<ExploreTNEvent[]>([]);
+  const [showPast, setShowPast] = useState(false);
+  const t = useT();
 
   React.useEffect(() => {
     const handleEventsChange = () => {
       setAllEvents(getUpcomingEvents());
+      setPastEvents(getPastEvents());
     };
     handleEventsChange(); // staff events saved in this browser, read after the first render
     window.addEventListener("etn_events_updated", handleEventsChange);
@@ -102,7 +107,7 @@ function EventsPage() {
 
   // Filter events
   const filteredEvents = useMemo(() => {
-    return allEvents.filter((event) => {
+    return (showPast ? pastEvents : allEvents).filter((event) => {
       // Category filter
       if (selectedCategory !== "all" && event.category !== selectedCategory) {
         return false;
@@ -133,7 +138,7 @@ function EventsPage() {
 
       return true;
     });
-  }, [allEvents, selectedCategory, selectedLocation, searchQuery, dateFilter]);
+  }, [allEvents, pastEvents, showPast, selectedCategory, selectedLocation, searchQuery]);
 
   return (
     <AppShell>
@@ -146,32 +151,32 @@ function EventsPage() {
           <div className="relative z-10 max-w-6xl mx-auto space-y-5 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-100 border border-sky-200 text-sky-800 text-xs font-bold uppercase tracking-wider shadow-sm">
               <Sparkles className="size-3.5 text-sky-600 animate-pulse" />
-              <span>ExploreTN Experiences & Festivals Hub</span>
+              <span>{t("Events and festivals")}</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black font-display text-slate-900 tracking-tight leading-tight">
-              Discover What's Happening <br className="hidden sm:inline" />
+              {t("What's on")} <br className="hidden sm:inline" />
               <span className="text-sky-600">
-                Across Tamil Nadu
+                {t("across Tamil Nadu")}
               </span>
             </h1>
 
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
-              Festivals and celebrations you can plan a trip around. Dates move every year, so check before you travel.
+              {t("Festivals and celebrations you can plan a trip around. Temple festival dates move every year, so check with the temple before you travel.")}
             </p>
 
             {/* Quick Stats Pill */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm">
                 <span className="size-2 rounded-full bg-sky-500" />
-                <strong className="text-slate-900">{allEvents.length}</strong> to explore
+                <strong className="text-slate-900">{allEvents.length}</strong> {t("to explore")}
               </span>
               <button
                 type="button"
                 onClick={() => setShowSuggestModal(true)}
                 className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 transition cursor-pointer font-semibold shadow-sm"
               >
-                <PlusCircle className="size-3.5" /> Suggest a Festival
+                <PlusCircle className="size-3.5" /> {t("Suggest a Festival")}
               </button>
             </div>
           </div>
@@ -186,7 +191,7 @@ function EventsPage() {
                 <Search className="size-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   type="text"
-                  placeholder="Search festivals and events..."
+                  placeholder={t("Search festivals and events...")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-1 focus:ring-sky-500 transition"
@@ -230,7 +235,7 @@ function EventsPage() {
                     }`}
                   >
                     <List className="size-3.5" />
-                    <span>Cards</span>
+                    <span>{t("Cards")}</span>
                   </button>
                   <button
                     type="button"
@@ -242,7 +247,7 @@ function EventsPage() {
                     }`}
                   >
                     <Map className="size-3.5" />
-                    <span>Map View</span>
+                    <span>{t("Map View")}</span>
                   </button>
                   <button
                     type="button"
@@ -254,7 +259,7 @@ function EventsPage() {
                     }`}
                   >
                     <Calendar className="size-3.5" />
-                    <span>Festivals</span>
+                    <span>{t("Festivals")}</span>
                   </button>
                 </div>
               </div>
@@ -276,7 +281,7 @@ function EventsPage() {
                     }`}
                   >
                     <span>{cat.icon}</span>
-                    <span>{cat.label}</span>
+                    <span>{t(cat.label)}</span>
                   </button>
                 );
               })}
@@ -293,10 +298,10 @@ function EventsPage() {
                 <div>
                   <h2 className="font-display font-bold text-xl text-slate-900 flex items-center gap-2">
                     <MapPin className="size-5 text-sky-700" />
-                    Events on the map
+                    {t("Events on the map")}
                   </h2>
                   <p className="text-xs text-slate-600">
-                    Click any marker to preview event details or open its full itinerary
+                    {t("Click any marker to preview event details or open its page")}
                   </p>
                 </div>
               </div>
@@ -314,20 +319,39 @@ function EventsPage() {
           {/* CARDS LIST VIEW */}
           {viewMode === "list" && (
             <section className="space-y-6">
+              {pastEvents.length > 0 && (
+                <div role="group" aria-label={t("Which events")} className="flex gap-2">
+                  {[false, true].map((past) => (
+                    <button
+                      key={String(past)}
+                      type="button"
+                      aria-pressed={showPast === past}
+                      onClick={() => setShowPast(past)}
+                      className={`min-h-11 rounded-xl border px-4 text-sm font-semibold ${
+                        showPast === past
+                          ? "border-sky-700 bg-sky-700 text-white"
+                          : "border-slate-300 bg-white text-slate-700"
+                      }`}
+                    >
+                      {past ? t("Past events") : t("Upcoming")}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="flex items-center justify-between border-b border-sky-100 pb-3">
                 <div className="flex items-center gap-2 text-xs text-slate-600 font-medium">
                   <span className="font-bold text-slate-900 text-sm">
                     {filteredEvents.length}
                   </span>
-                  <span>found</span>
+                  <span>{t("found")}</span>
                   {selectedLocation !== "All Tamil Nadu" && (
                     <span className="bg-sky-500/10 text-sky-700 px-2 py-0.5 rounded-full border border-sky-500/20">
-                      in {selectedLocation}
+                      {t("in {selectedLocation}", { selectedLocation })}
                     </span>
                   )}
                   {selectedCategory !== "all" && (
                     <span className="bg-sky-500/10 text-sky-700 px-2 py-0.5 rounded-full border border-sky-500/20">
-                      Category: {CATEGORIES.find((c) => c.id === selectedCategory)?.label}
+                      {t("Category: {selectedCategory}", { selectedCategory: CATEGORIES.find((c) => c.id === selectedCategory)?.label ?? "" })}
                     </span>
                   )}
                 </div>
@@ -342,7 +366,7 @@ function EventsPage() {
                     }}
                     className="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer"
                   >
-                    <X className="size-3" /> Reset Filters
+                    <X className="size-3" /> {t("Reset Filters")}
                   </button>
                 )}
               </div>
@@ -351,10 +375,10 @@ function EventsPage() {
                 <div className="py-20 text-center space-y-4 bg-white rounded-3xl border border-sky-100 p-8">
                   <AlertTriangle className="size-12 text-amber-400 mx-auto opacity-75" />
                   <h3 className="font-display font-bold text-lg text-slate-900">
-                    No events or festivals found
+                    {t("No events or festivals found")}
                   </h3>
                   <p className="text-xs text-slate-600 max-w-md mx-auto">
-                    We couldn't find any events matching your current filters. Try searching another district or resetting filters.
+                    {t("We couldn't find any events matching your current filters. Try searching another district or resetting filters.")}
                   </p>
                   <button
                     type="button"
@@ -365,7 +389,7 @@ function EventsPage() {
                     }}
                     className="px-4 py-2 rounded-xl bg-sky-500/20 text-sky-700 border border-sky-500/40 text-xs font-bold hover:bg-sky-500/30 transition"
                   >
-                    View all events
+                    {t("View all events")}
                   </button>
                 </div>
               ) : (

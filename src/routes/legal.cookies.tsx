@@ -9,7 +9,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/legal/cookies")({
   head: () => ({
     meta: [
-      { title: "Cookie Policy & Data Preferences — ExplorerTN" },
+      { title: "Cookie Policy & Data Preferences — ExploreTN" },
       {
         name: "description",
         content: "ExploreTN cookie usage policy, session analytics, map caching preferences, and tracking consent settings.",
@@ -72,11 +72,11 @@ function CookiePolicyPage() {
       <main className="max-w-4xl mx-auto px-4 py-12">
         <div className="space-y-4 text-center mb-12">
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-700 border border-sky-500/20">
-            Cookie Policy vs. Cookie Preferences
+            Cookies
           </span>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">Cookie Policy & Preferences</h1>
           <p className="text-slate-600 max-w-2xl mx-auto text-sm">
-            GDPR-compliant cookie transparency and user control center. Control what data ExploreTN stores on your device.
+            Your data is handled under India's Digital Personal Data Protection Act, 2023. Control what data ExploreTN stores on your device.
           </p>
         </div>
 
@@ -127,16 +127,6 @@ function CookiePolicyPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between p-4 rounded-xl bg-sky-50 border border-sky-100">
-              <div>
-                <h4 className="font-semibold text-slate-900 text-sm">Partner Homestays & Marketing</h4>
-                <p className="text-xs text-slate-600 mt-1">Used to showcase verified local homestays and eco-resort discounts based on your destination.</p>
-              </div>
-              <Switch
-                checked={settings.marketing}
-                onCheckedChange={(checked) => setSettings((s) => ({ ...s, marketing: checked }))}
-              />
-            </div>
           </div>
         </div>
 

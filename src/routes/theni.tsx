@@ -1,8 +1,12 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-/** The district page covers Theni. */
+// The old page here had stops with no real map position. Old links go to the page that covers the same area.
 export const Route = createFileRoute("/theni")({
   beforeLoad: () => {
-    throw redirect({ to: "/districts/$districtSlug", params: { districtSlug: "theni" }, statusCode: 301 });
+    throw redirect({
+      to: "/districts/$districtSlug",
+      params: { districtSlug: "theni" },
+      statusCode: 301,
+    });
   },
 });

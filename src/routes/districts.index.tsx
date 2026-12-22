@@ -1,13 +1,17 @@
+import { useT } from "@/hooks/use-lang";
 import { useState } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Compass, MapPin, Search, Sparkles, ArrowRight } from "lucide-react";
+import { Compass, MapPin, Search, ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
+import { useQuery } from "@tanstack/react-query";
 import { getAllDistrictsList } from "@/lib/data/districts";
+import { getDistrictTableName, placesCatalogue } from "@/lib/supabase-places-service";
 
 export const Route = createFileRoute("/districts/")({
   head: () => ({
     meta: [
-      { title: "Districts of Tamil Nadu (38 Regions) — ExplorerTN" },
+      { title: "Districts of Tamil Nadu — ExploreTN" },
       {
         name: "description",
         content: "Explore places across all 38 districts of Tamil Nadu. From Madurai to Kodaikanal, Nilgiris to Kanyakumari.",
@@ -18,14 +22,17 @@ export const Route = createFileRoute("/districts/")({
 });
 
 function DistrictsIndexPage() {
+  const t = useT();
   const [search, setSearch] = useState("");
   const allDistricts = getAllDistrictsList();
+  const { data: places } = useQuery(placesCatalogue);
+  const countOf = (slug: string) =>
+    places?.filter((p) => p.district && getDistrictTableName(p.district) === getDistrictTableName(slug)).length;
 
   const filtered = allDistricts.filter(
     (d) =>
       d.name.toLowerCase().includes(search.toLowerCase()) ||
-      d.region.toLowerCase().includes(search.toLowerCase()) ||
-      d.tagline.toLowerCase().includes(search.toLowerCase())
+      d.region.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -34,13 +41,13 @@ function DistrictsIndexPage() {
         {/* Header */}
         <div className="rounded-3xl border border-border bg-card p-6 sm:p-10 shadow-xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-500/10 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold">
-            <Compass className="size-3.5" /> 38 DISTRICT REGIONS
+            <Compass className="size-3.5" /> {t("38 districts")}
           </div>
           <h1 className="text-3xl sm:text-5xl font-extrabold font-serif text-foreground tracking-tight">
-            Explore Tamil Nadu by District
+            {t("Explore Tamil Nadu by District")}
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl">
-            Discover curated tourist spots, local food legends, road conditions, and boundary maps district-by-district.
+            {t("Pick a district to see its places on a map.")}
           </p>
 
           <div className="pt-2 max-w-md">
@@ -50,7 +57,7 @@ function DistrictsIndexPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search districts (e.g. Madurai, Nilgiris, Thanjavur)..."
+                placeholder={t("Search districts")}
                 className="w-full rounded-2xl border border-border bg-background pl-10 pr-4 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-sky-500"
               />
             </div>
@@ -68,7 +75,7 @@ function DistrictsIndexPage() {
             >
               <div className="space-y-3">
                 <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-sky-50">
-                  <img
+                  <SafeImage
                     src={d.heroImage}
                     alt={d.name}
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -77,22 +84,22 @@ function DistrictsIndexPage() {
                   <span className="absolute top-3 left-3 rounded-full bg-sky-50 backdrop-blur-md border border-sky-100 px-3 py-1 text-xs font-extrabold text-sky-700">
                     {d.region}
                   </span>
-                  <span className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-primary font-black px-2.5 py-1 text-xs text-primary-foreground shadow-md">
-                    <Sparkles className="size-3" />
-                    {d.spotsCount} Spots
-                  </span>
+                  {!!countOf(d.slug) && (
+                    <span className="absolute top-3 right-3 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground shadow-md">
+                      {t("{n} places", { n: countOf(d.slug) ?? 0 })}
+                    </span>
+                  )}
                 </div>
 
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground group-hover:text-sky-700 transition-colors">
                     {d.name}
                   </h3>
-                  <p className="mt-1 text-xs text-muted-foreground line-clamp-2">{d.tagline}</p>
                 </div>
               </div>
 
               <div className="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-xs font-bold text-sky-700 group-hover:text-sky-700">
-                <span>View District Guide</span>
+                <span>{t("View district")}</span>
                 <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>

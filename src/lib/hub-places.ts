@@ -165,7 +165,7 @@ export function hubPlaces(origin: TravelOriginCity, spots: DistrictSpot[] | unde
   const cityKm = isTown ? TOWN_KM : CITY_KM;
   const guide = Object.values(TAMIL_NADU_DISTRICTS).flatMap((d) => d.spots);
   const photos = {
-    ...buildPhotoIndex([...guide, ...(spots ?? [])].filter((s) => !s.image?.includes("unsplash"))),
+    ...buildPhotoIndex([...guide, ...(spots ?? [])]),
     // By name only: in a city centre the nearest photo is often of the place next door.
     located: [],
   };
@@ -194,7 +194,7 @@ export function hubPlaces(origin: TravelOriginCity, spots: DistrictSpot[] | unde
     const { km, minutes } = estimate(directKm);
     if (km > AROUND_BANDS[AROUND_BANDS.length - 1]!) return;
     const own =
-      hasRealPhoto(p.image) && !p.image.includes("unsplash") ? photoUrl(p.image) : undefined;
+      hasRealPhoto(p.image) ? photoUrl(p.image) : undefined;
     const place = {
       id: p.id,
       name: p.name,

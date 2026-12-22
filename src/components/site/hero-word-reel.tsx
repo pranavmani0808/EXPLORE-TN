@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
+import { SafeImage } from "@/components/ui/safe-image";
+import { useT } from "@/hooks/use-lang";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight, Compass, Sparkles, MapPin } from "lucide-react";
 import type { IconicAttraction } from "./things-to-do-section";
@@ -9,6 +11,7 @@ interface HeroWordReelProps {
 }
 
 export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
+  const t = useT();
   const [activeIndex, setActiveIndex] = useState(0);
   const total = attractions.length;
   const current = attractions[activeIndex] || attractions[0];
@@ -18,7 +21,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
       const normalized = ((index % total) + total) % total;
       setActiveIndex(normalized);
     },
-    [total]
+    [total],
   );
 
   const handleNext = useCallback(() => {
@@ -75,23 +78,14 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
           <div>
             <div className="inline-flex items-center gap-2 mb-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 text-xs font-semibold border border-sky-200/60 dark:border-sky-800/50">
               <Compass className="size-3.5 text-sky-600 dark:text-sky-400" />
-              <span>Iconic Heritage & Nature</span>
+              <span>{t("Heritage and nature")}</span>
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-display">
-              Attractions you can't miss
+              {t("Attractions you can't miss")}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Select or hover thumbnail icons to experience Tamil Nadu's timeless wonders
+              {t("Pick a small photo to see that place.")}
             </p>
-          </div>
-
-          <div className="hidden sm:flex flex-col items-end">
-            <span className="text-xs font-mono font-bold tracking-widest uppercase text-sky-600 dark:text-sky-400">
-              Cinematic Spotlight
-            </span>
-            <span className="text-xs text-slate-400 dark:text-slate-500 font-sans">
-              Click thumbnails or use arrows to cycle
-            </span>
           </div>
         </div>
 
@@ -107,7 +101,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 size-full"
             >
-              <img
+              <SafeImage
                 src={current.image}
                 alt={current.title}
                 className="size-full object-cover"
@@ -118,11 +112,8 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
             </motion.div>
           </AnimatePresence>
 
-          {/* Top Left Tag: CARD indicator pill like in the reference image */}
+          {/* District */}
           <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 flex items-center gap-2">
-            <span className="rounded-full bg-slate-950/70 border border-white/20 px-3.5 py-1 text-xs font-mono font-bold uppercase tracking-widest text-white backdrop-blur-md shadow-lg">
-              CARD
-            </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/30 border border-sky-400/40 px-3 py-1 text-xs font-bold text-sky-200 backdrop-blur-md">
               <MapPin className="size-3 text-sky-300" />
               {current.district}
@@ -135,7 +126,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
               to={current.trail ? `/trails/${current.trail}` : `/place/${current.slug}`}
               className="inline-flex items-center gap-2 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-950 border border-white/40 px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-xl group"
             >
-              <span>Explore</span>
+              <span>{t("View place")}</span>
               <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </Link>
           </div>
@@ -143,7 +134,8 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
           {/* GIANT CENTER TYPOGRAPHY EFFECT ("Harbour" style in user image) */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 px-4">
             <AnimatePresence mode="wait">
-              <motion.h2
+              <motion.p
+                aria-hidden
                 key={current.id}
                 initial={{ opacity: 0, y: 15, scale: 0.96 }}
                 animate={{ opacity: 0.9, y: 0, scale: 1 }}
@@ -155,7 +147,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 }}
               >
                 {getShortTitle(current.title, current.district)}
-              </motion.h2>
+              </motion.p>
             </AnimatePresence>
           </div>
 
@@ -177,7 +169,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                       : "opacity-45 hover:opacity-85 hover:scale-105"
                   }`}
                 >
-                  <img
+                  <SafeImage
                     src={attraction.image}
                     alt={attraction.title}
                     className="size-full object-cover"
@@ -199,11 +191,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
             <div className="pointer-events-auto">
               <div className="inline-flex items-center gap-2 mb-1">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
-                  {current.category}
-                </span>
-                <span className="text-white/40">·</span>
-                <span className="text-xs font-mono text-slate-300">
-                  {current.activities}
+                  {t(current.category)}
                 </span>
               </div>
               <h3 className="text-xl sm:text-3xl font-extrabold text-white font-display drop-shadow-md">

@@ -73,7 +73,6 @@ export const APIRoute = createAPIFileRoute("/api/v1/planner/chat")({
           withinBudget: verifiedResult.costBreakdown.withinBudget,
           assumptions: verifiedResult.costBreakdown.assumptions.join(" · ")
         },
-        weather: verifiedResult.weatherInfo,
         timeline: (verifiedResult.dailyItineraries[0]?.activities || []).map(a => ({
           time: a.timeSlot,
           name: a.title,

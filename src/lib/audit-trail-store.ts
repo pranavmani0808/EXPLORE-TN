@@ -55,7 +55,7 @@ export function getAuditTrail(): AuditTrailEntry[] {
         entityId: "usr-1",
         entityName: "Pranav",
         timestamp: "Today, 10:21 AM",
-        details: "Created ExplorerTN account & initialized active session",
+        details: "Created ExploreTN account & initialized active session",
         traceId: `tr-${Date.now()}-001`,
       },
     ];

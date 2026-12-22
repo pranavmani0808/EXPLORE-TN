@@ -1,0 +1,928 @@
+issue,table,slug,name,latitude,longitude,detail
+stock_image,places_chennai,n8-beach,N8 Beach (Kasimedu Coastal Pier),13.118,80.298,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80
+duplicate_coordinates,places_chennai,besant-nagar-beach,Besant Nagar Beach (Elliot's Beach),13.0002,80.2668,Besant Nagar Boutique & Beachside Shopping (places_chennai)
+stock_image,places_chennai,injambakkam-beach,Injambakkam Beach,12.91,80.255,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80
+duplicate_coordinates,places_chennai,besant-nagar-shopping,Besant Nagar Boutique & Beachside Shopping,13.0002,80.2668,Besant Nagar Beach (Elliot's Beach) (places_chennai)
+stock_image,places_chennai,besant-nagar-shopping,Besant Nagar Boutique & Beachside Shopping,13.0002,80.2668,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+duplicate_coordinates,places_chennai,mylapore-shopping,Mylapore Traditional & Ethnic Shopping,13.0339,80.2687,South Indian Breakfast Experience (Mylapore) (places_chennai); Mylapore Cultural Neighborhood (places_chennai)
+stock_image,places_chennai,mylapore-shopping,Mylapore Traditional & Ethnic Shopping,13.0339,80.2687,https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,purasawalkam-shopping,Purasawalkam Family Textile & Jewelry Belt,13.0895,80.2552,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+short_description,places_chennai,madhya-kailash,Madhya Kailash,13.0064,80.2469,"37 characters: Hindu temple in South Chennai, India."
+short_description,places_chennai,masilamaniswara-temple-thirumullaivoyal,"Masilamaniswara Temple, Thirumullaivoyal",13.1167,80.1167,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,mgr-and-jayalalitha-memorial,MGR and Jayalalitha Memorial,13.0642,80.285,"47 characters: Memorial complex in Chennai, Tamil Nadu, India."
+duplicate_coordinates,places_chennai,south-indian-breakfast-experience,South Indian Breakfast Experience (Mylapore),13.0339,80.2687,Mylapore Traditional & Ethnic Shopping (places_chennai); Mylapore Cultural Neighborhood (places_chennai)
+stock_image,places_chennai,south-indian-breakfast-experience,South Indian Breakfast Experience (Mylapore),13.0339,80.2687,https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,south-indian-lunch-experience,South Indian Banana Leaf Lunch Experience (Mylapore),13.0345,80.269,https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,nungambakkam,Nungambakkam Commercial & Dining Hub,13.0604,80.2407,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+duplicate_coordinates,places_chennai,mizpah-church,Mizpah church,13.0886,80.2883,"Anderson Church, Chennai (places_chennai)"
+short_description,places_chennai,mizpah-church,Mizpah church,13.0886,80.2883,"25 characters: Church in Chennai, India."
+short_description,places_chennai,st-andrew-s-church-chennai,"St. Andrew's Church, Chennai",13.0798,80.2637,"39 characters: Church in Chennai district, Tamil Nadu."
+short_description,places_chennai,st-matthias-church-vepery,"St. Matthias' Church, Vepery",13.0874,80.2611,"26 characters: Church in Vepery, Chennai."
+short_description,places_chennai,st-peter-s-church-royapuram,"St. Peter's Church, Royapuram",13.1083,80.2956,"25 characters: Church in Chennai, India."
+short_description,places_chennai,st-theresa-church-perambur,"St. Theresa Church, Perambur",13.1222,80.2402,"28 characters: Church in Perambur, Chennai."
+stock_image,places_chennai,phoenix-marketcity-velachery,Phoenix Marketcity Velachery,12.9918,80.217,https://images.unsplash.com/photo-1519567241046-7f570eee3ce6?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,breakthru-college-road,Breakthru - The Real Escape Room (College Road),13.0618,80.2472,https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,vgp-snow-kingdom,VGP Snow Kingdom (East Coast Road),12.9131,80.2511,https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,the-beach-terrace-ecr,The Beach Terrace (ECR Oceanfront Santorini Resto-Bar),12.8945,80.2525,https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,go-xtreme-adventures,Go Xtreme Paintball & Adventure Zone (Sholinganallur / Uthandi ECR),12.87,80.24,https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,kottivakkam-beach,Kottivakkam Beach,12.968,80.2615,https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,anna-nagar-shopping,Anna Nagar Fashion & Mall Precinct,13.085,80.21,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,ecr,East Coast Road (ECR) Scenic Corridor,12.85,80.245,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chennai,sowcarpet-wholesale-street-food-bazaar,Sowcarpet Wholesale & Street Food Bazaar,13.0934,80.2785,https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80
+stock_image,places_chennai,khader-nawaz-khan-road-knk-road,Khader Nawaz Khan Road (KNK Road),13.0607,80.2462,https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80
+stock_image,places_chennai,rayar-s-mess-mylapore-tiffin-stalls,Rayar's Mess & Mylapore Tiffin Stalls,13.0345,80.2685,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+short_description,places_chennai,jagannath-temple-chennai,"Jagannath Temple, Chennai",12.8502,80.2435,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,kachchaleswarar-temple,Kachchaleswarar Temple,13.0336,80.2702,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,kalikambal-temple,Kalikambal Temple,13.0945,80.2891,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,karl-schmidt-memorial,Karl Schmidt Memorial,12.9994,80.2722,"27 characters: Monument in Chennai, India."
+short_description,places_chennai,madhava-perumal-temple,Madhava Perumal temple,13.0378,80.2714,25 characters: Vishnu temple in Chennai.
+duplicate_coordinates,places_chennai,mylapore,Mylapore Cultural Neighborhood,13.0339,80.2687,Mylapore Traditional & Ethnic Shopping (places_chennai); South Indian Breakfast Experience (Mylapore) (places_chennai)
+short_description,places_chennai,adikesava-perumal-temple-mylapore,"Adikesava Perumal temple, Mylapore",13.0306,80.2706,24 characters: Hindu temple in Chennai.
+duplicate_coordinates,places_chennai,anderson-church-chennai,"Anderson Church, Chennai",13.0886,80.2883,Mizpah church (places_chennai)
+short_description,places_chennai,anderson-church-chennai,"Anderson Church, Chennai",13.0886,80.2883,"25 characters: Church in Chennai, India."
+short_description,places_chennai,anjaneya-temple-nanganallur,"Anjaneya Temple, Nanganallur",12.9863,80.1943,"39 characters: Hanuman temple in Nanganallur, Chennai."
+short_description,places_chennai,anna-nagar-tower-park,Anna Nagar Tower Park,13.0861,80.2147,"48 characters: Urban park in the suburb of Anna Nagar, Chennai."
+short_description,places_chennai,chennakesava-perumal-temple-chennai,"Chennakesava Perumal Temple, Chennai",13.0839,80.27,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,church-of-our-lady-of-light-chennai,"Church of Our Lady of Light, Chennai",13.0333,80.25,"25 characters: Church in Chennai, India."
+short_description,places_chennai,dr-annie-besant-park,Dr. Annie Besant Park,13.0503,80.2806,"29 characters: Urban park in Chennai, India."
+short_description,places_chennai,st-thomas-garrison-church,St. Thomas Garrison Church,13.0022,80.1967,"25 characters: Church in Chennai, India."
+short_description,places_chennai,st-anne-s-church-nesapakkam,"St. Anne's Church, Nesapakkam",13.036,80.1903,"39 characters: Church in Chennai district, Tamil Nadu."
+short_description,places_chennai,st-mary-s-co-cathedral,St. Mary's Co-Cathedral,13.0897,80.2874,33 characters: Catholic co-cathedral in Chennai.
+short_description,places_chennai,thiruvalluvar-temple,Thiruvalluvar Temple,13.0398,80.2711,"25 characters: Temple in Chennai, India."
+short_description,places_chennai,vadapalani-andavar-temple,Vadapalani Andavar Temple,13.0527,80.2136,"49 characters: A Murugan temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,valluvar-kottam,Valluvar Kottam,13.055,80.2418,46 characters: Monument to the poet Thiruvalluvar in Chennai.
+short_description,places_chennai,velleeswarar-temple,Velleeswarar Temple,13.0322,80.2694,"39 characters: Temple in Chennai district, Tamil Nadu."
+short_description,places_chennai,wesley-church-egmore,"Wesley Church, Egmore",13.0794,80.2567,"25 characters: Church in Chennai, India."
+slug_is_a_town_or_district,places_coimbatore,coimbatore,Coimbatore Corporation,11.0168,76.9558,
+stock_image,places_coimbatore,anaikatti,Anaikatti Valley & Siruvani River Stretch,11.1042,76.7725,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_coimbatore,palamalai,Palamalai Perumal Temple & Hills,11.1711,76.9082,https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80
+slug_is_a_town_or_district,places_coimbatore,pollachi,Pollachi Town & Countryside,10.658,77.0083,
+slug_is_a_town_or_district,places_coimbatore,valparai,Valparai Hill Station,10.327,76.9554,
+short_description,places_coimbatore,arulmigu-koniamman-temple,Arulmigu Koniamman Temple,10.9933,76.9636,"33 characters: Temple in Coimbatore, Tamil Nadu."
+duplicate_coordinates,places_coimbatore,ashtamsa-varadha-anjaneyar-temple,Ashtamsa Varadha Anjaneyar Temple,11.0211,76.9969,Loga Nayaga Shani Eswaran shrine (places_coimbatore)
+short_description,places_coimbatore,ashtamsa-varadha-anjaneyar-temple,Ashtamsa Varadha Anjaneyar Temple,11.0211,76.9969,"48 characters: Hindu temple in Coimbatore district, Tamil Nadu."
+short_description,places_coimbatore,eachanari-vinayagar-temple,Eachanari Vinayagar Temple,10.9167,76.9833,"52 characters: Historic Vinayagar temple in Coimbatore, Tamil Nadu."
+duplicate_coordinates,places_coimbatore,loga-nayaga-shani-eswaran-shrine,Loga Nayaga Shani Eswaran shrine,11.0211,76.9969,Ashtamsa Varadha Anjaneyar Temple (places_coimbatore)
+short_description,places_coimbatore,loga-nayaga-shani-eswaran-shrine,Loga Nayaga Shani Eswaran shrine,11.0211,76.9969,"50 characters: A Hindu temple in Coimbatore district, Tamil Nadu."
+short_description,places_coimbatore,naga-sai-mandir,Naga Sai Mandir,11.0272,76.9506,"48 characters: Hindu temple in Coimbatore district, Tamil Nadu."
+short_description,places_coimbatore,nanjundeswarar-temple-karamadai,"Nanjundeswarar temple, Karamadai",11.2419,76.96,"46 characters: Hindu temple in Coimbatore, Tamil Nadu, India."
+duplicate_coordinates,places_coimbatore,perur-pateeswarar-temple,Perur Pateeswarar Temple,10.9758,76.9147,Theneeswarar Temple (places_coimbatore)
+short_description,places_coimbatore,perur-pateeswarar-temple,Perur Pateeswarar Temple,10.9758,76.9147,"42 characters: Temple in Coimbatore district, Tamil Nadu."
+short_description,places_coimbatore,ranganathaswamy-temple-karamadai,"Ranganathaswamy Temple, Karamadai",11.2422,76.9603,"39 characters: Vishnu temple in Karamadai, Coimbatore."
+duplicate_coordinates,places_coimbatore,theneeswarar-temple,Theneeswarar Temple,10.9758,76.9147,Perur Pateeswarar Temple (places_coimbatore)
+short_description,places_coimbatore,theneeswarar-temple,Theneeswarar Temple,10.9758,76.9147,"48 characters: Hindu temple in Coimbatore district, Tamil Nadu."
+short_description,places_coimbatore,thirumuruganatheeswar-temple,Thirumuruganatheeswar Temple,11.165,77.3114,"42 characters: Temple in Coimbatore district, Tamil Nadu."
+stock_image,places_dindigul,pandrimalai,Pandrimalai Hills,10.235,77.712,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+slug_is_a_town_or_district,places_dindigul,dindigul,Dindigul Corporation,10.3673,77.9803,
+stock_image,places_dindigul,poondi-village-lake,Poondi Village & Lake,10.1831,77.3443,https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,bistro-1845-the-tamara-kodai,Bistro 1845 (The Tamara Kodai),10.2295,77.4985,https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,slate-pearl,Slate & Pearl,10.2355,77.4912,https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,jeba-hot-chocolate,Jeba Hot Chocolate,10.2338,77.4892,https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,whistler-cafe,Whistler Cafe,10.2312,77.4948,https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,punjabi-tadka-tiny-restaurants,Punjabi Tadka Tiny Restaurants,10.2342,77.4875,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,chettiar-park,Chettiar Park,10.2422,77.5012,https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,la-saleth-church,La Saleth Church,10.2312,77.4912,https://images.unsplash.com/photo-1548625361-18a0026e632b?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,shembaganur-museum,Shembaganur Museum of Natural History,10.2382,77.5182,https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,palani-view,Palani View,10.2542,77.4852,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,caps-fly-valley,Caps Fly Valley (Echo Point),10.1982,77.4482,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,kumbakkarai-falls,Kumbakkarai Falls,10.1792,77.5318,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,kantina-kodaikanal,Kantina Kodaikanal,10.2368,77.4925,https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,lakeview-kodaikanal,Lakeview Kodaikanal,10.2318,77.487,https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80
+stock_image,places_dindigul,berijam-forest-route,Berijam Forest Route,10.1912,77.4112,https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80
+stock_image,places_dindigul,pambarpuram-scenic-area,Pambarpuram Scenic Area,10.2242,77.4952,https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80
+short_description,places_dindigul,kodaikanal-wildlife-sanctuary,Kodaikanal Wildlife Sanctuary,10.3833,77.8,"52 characters: Wildlife sanctuary in Dindigul district, Tamil Nadu."
+short_description,places_dindigul,soundararajaperumal-temple-thadikombu,"Soundararajaperumal Temple, Thadikombu",10.4397,77.9539,"51 characters: Old Vishnu temple in Thadikombu, Dindigul district."
+slug_is_a_town_or_district,places_nilgiris,coonoor,Coonoor Hill Station,11.353,76.7959,
+stock_image,places_nilgiris,saint-monica-lake,Saint Monica Lake,11.385,76.672,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,earl-s-secret-king-s-cliff,Earl's Secret (King's Cliff),11.4178,76.7025,https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,le-cafe-ooty,Le Cafe Ooty,11.4112,76.7068,https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,kailash-parbat-pure-veg,Kailash Parbat Pure Veg,11.4158,76.7102,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,angaara-restaurant-ooty,Angaara Restaurant Ooty,11.4089,76.7045,https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,sugar-dribble-cafe,Sugar Dribble Cafe,11.4135,76.7088,https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80
+stock_image,places_nilgiris,wildlife-safari-in-mudumalai-tiger-reserve,Wildlife Safari in Mudumalai Tiger Reserve,11.5833,76.5833,https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80
+slug_is_a_town_or_district,places_nilgiris,kotagiri,Kotagiri Hill Station,11.4248,76.8587,
+duplicate_slug,places_nilgiris,mukurthi-national-park,Mukurthi National Park,11.2667,76.475,Mukurthi National Park (places_around)
+short_description,places_nilgiris,mukurthi-national-park,Mukurthi National Park,11.2667,76.475,"47 characters: National park in Nilgiris district, Tamil Nadu."
+short_description,places_nilgiris,sacred-heart-cathedral-ooty,"Sacred Heart Cathedral, Ooty",11.4169,76.7083,27 characters: Catholic cathedral in Ooty.
+short_description,places_nilgiris,st-stephen-s-church-udhagamandalam,"St. Stephen's Church, Udhagamandalam",11.4147,76.7021,"40 characters: Church in Nilgiris district, Tamil Nadu."
+short_description,places_nilgiris,stone-house-ooty,"Stone House, Ooty",11.4121,76.7127,33 characters: The first bungalow built in Ooty.
+stock_image,places_kancheepuram,madras-international-karting-arena,Madras International Karting Arena (MIKA),13.0025,79.9858,https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kancheepuram,kanchipuram-rural-trails,Tenneri & Kanchipuram Rural Hill Trails,12.89,79.82,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kancheepuram,kanchipuram-heritage-silk-weaver-bazaars,Kanchipuram Heritage Silk Weaver Bazaars,12.8358,79.7042,https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80
+short_description,places_kancheepuram,adikesava-perumal-temple-sriperumbudur,"Adikesava Perumal temple, Sriperumbudur",12.9683,79.9486,31 characters: Vishnu temple in Sriperumbudur.
+short_description,places_kancheepuram,anekadhangavadeswarar-temple,Anekadhangavadeswarar Temple,12.8419,79.6911,"49 characters: Hindu temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,chitragupta-temple,Chitragupta temple,12.8367,79.7047,28 characters: Hindu temple in Kanchipuram.
+short_description,places_kancheepuram,jvaraharesvara-temple,Jvaraharesvara Temple,12.8422,79.6986,"43 characters: Temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,madhangeeswarar-temple,Madhangeeswarar Temple,12.8357,79.7083,"43 characters: Temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,metraleeswar-temple,Metraleeswar Temple,12.8378,79.6911,30 characters: A Shiva temple in Kanchipuram.
+short_description,places_kancheepuram,muktheshwarar-temple-kanchipuram,"Muktheshwarar Temple, Kanchipuram",12.8281,79.7076,"49 characters: Shiva temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,ona-kantheeswarar-temple,Ona Kantheeswarar Temple,12.8506,79.6942,"49 characters: Hindu temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,sathyanatheswarar-temple,Sathyanatheswarar Temple,12.8292,79.7169,30 characters: A Shiva temple in Kanchipuram.
+short_description,places_kancheepuram,sundaravarada-perumal-temple,Sundaravarada Perumal Temple,12.6147,79.755,29 characters: Vishnu temple in Uthiramerur.
+short_description,places_kancheepuram,thirumakaraleeswarar-temple,Thirumakaraleeswarar Temple,12.7183,79.7547,"49 characters: Hindu temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,vaikunda-perumal-temple-uthiramerur,"Vaikunda Perumal Temple, Uthiramerur",12.6153,79.7583,"41 characters: Temple in Uthiramerur, Tamil Nadu, India."
+short_description,places_kancheepuram,vallakottai-subramaniyaswami-temple,Vallakottai Subramaniyaswami temple,12.8836,79.9333,"43 characters: Temple in Kanchipuram district, Tamil Nadu."
+short_description,places_kancheepuram,vijayaraghava-perumal-temple,Vijayaraghava Perumal temple,12.8725,79.6189,31 characters: Vishnu temple near Kanchipuram.
+slug_is_a_town_or_district,places_chengalpattu,mahabalipuram,Mahabalipuram Coastal Heritage,12.6269,80.1927,
+stock_image,places_chengalpattu,mahabalipuram,Mahabalipuram Coastal Heritage,12.6269,80.1927,https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chengalpattu,karikattukuppam-beach,Karikattukuppam Coastal Beach,12.805,80.243,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chengalpattu,muttukadu-beach,Muttukadu Beach & Backwaters,12.825,80.244,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80
+stock_image,places_chengalpattu,glow-garden-mahabalipuram,Mahab's Glow Garden (Mahabalipuram),12.6208,80.1945,https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1000&q=80
+duplicate_coordinates,places_chengalpattu,descent-of-the-ganges,Descent of the Ganges,12.6167,80.1917,Krishna Cave Temple (places_chengalpattu); Olakkannesvara Temple (places_chengalpattu); Panchapandava Cave Temple (places_chengalpattu); Cave Temples of Mahabalipuram (places_around); Mahishasuramardini Mandapa (places_around)
+short_description,places_chengalpattu,dhenupureeswarar-temple,Dhenupureeswarar Temple,12.8986,80.16,"51 characters: Shiva temple in Madambakkam near Tambaram, Chennai."
+duplicate_coordinates,places_chengalpattu,krishna-cave-temple,Krishna Cave Temple,12.6167,80.1917,Descent of the Ganges (places_chengalpattu); Olakkannesvara Temple (places_chengalpattu); Panchapandava Cave Temple (places_chengalpattu); Cave Temples of Mahabalipuram (places_around); Mahishasuramardini Mandapa (places_around)
+short_description,places_chengalpattu,krishna-cave-temple,Krishna Cave Temple,12.6167,80.1917,"50 characters: Hindu temple in Chengalpattu district, Tamil Nadu."
+duplicate_coordinates,places_chengalpattu,olakkannesvara-temple,Olakkannesvara Temple,12.6167,80.1917,Descent of the Ganges (places_chengalpattu); Krishna Cave Temple (places_chengalpattu); Panchapandava Cave Temple (places_chengalpattu); Cave Temples of Mahabalipuram (places_around); Mahishasuramardini Mandapa (places_around)
+short_description,places_chengalpattu,olakkannesvara-temple,Olakkannesvara Temple,12.6167,80.1917,"50 characters: Hindu temple in Chengalpattu district, Tamil Nadu."
+short_description,places_chengalpattu,thiruporur-kandaswamy-temple,Thiruporur Kandaswamy temple,12.7253,80.1889,"54 characters: A Murugan temple in Chengalpattu district, Tamil Nadu."
+short_description,places_chengalpattu,vedagiriswarar-temple,Vedagiriswarar temple,12.6067,80.0625,"44 characters: Temple in Chengalpattu district, Tamil Nadu."
+short_description,places_chengalpattu,eri-katha-ramar-temple,Eri-Katha Ramar Temple,12.4864,79.8911,"41 characters: Hindu temple in Madurantakam, Tamil Nadu."
+short_description,places_chengalpattu,kachabeswarar-temple-thirukachur,"Kachabeswarar temple, Thirukachur",12.7761,79.9972,"40 characters: Hindu temple in Thirukachur, Tamil Nadu."
+short_description,places_chengalpattu,kanthaswamy-temple-cheyyur,"Kanthaswamy Temple, Cheyyur",12.3525,80.0394,"44 characters: Temple in Chengalpattu district, Tamil Nadu."
+short_description,places_chengalpattu,marundeeswarar-temple-thirukachur,"Marundeeswarar Temple, Thirukachur",12.7775,79.9914,"40 characters: Shiva temple in Thirukachur, Tamil Nadu."
+duplicate_coordinates,places_chengalpattu,panchapandava-cave-temple,Panchapandava Cave Temple,12.6167,80.1917,Descent of the Ganges (places_chengalpattu); Krishna Cave Temple (places_chengalpattu); Olakkannesvara Temple (places_chengalpattu); Cave Temples of Mahabalipuram (places_around); Mahishasuramardini Mandapa (places_around)
+short_description,places_chengalpattu,panchapandava-cave-temple,Panchapandava Cave Temple,12.6167,80.1917,38 characters: Rock-cut cave temple in Mahabalipuram.
+short_description,places_chengalpattu,patalathri-narasimhar-temple,Patalathri Narasimhar Temple,12.7619,80.0042,34 characters: Vishnu temple in Singaperumalkoil.
+short_description,places_chengalpattu,sthalasayana-perumal-temple,Sthalasayana Perumal Temple,12.6167,80.1986,31 characters: Vishnu temple in Mahabalipuram.
+stock_image,places_kanniyakumari,valli-chunai-falls,Valli Chunai Falls,8.2577,77.3557,https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kanniyakumari,perunchilambu-stream-falls,Perunchilambu Stream & Check Dam Falls,8.2812,77.3712,https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kanniyakumari,netta-lake-locality,Netta Locality & Chittar Reservoir,8.3512,77.2912,https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kanniyakumari,kaalimalai-trek,Kaalimalai Hill Trek & Temple,8.3212,77.3812,https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1000&q=80
+stock_image,places_kanniyakumari,thellanthi-village,Thellanthi Rural Countryside,8.3012,77.4421,https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80
+short_description,places_kanniyakumari,alappancode-easwara-kala-bhoothathan-temple,Alappancode Easwara Kala Bhoothathan Temple,8.3455,77.2102,"43 characters: Temple in Kanyakumari district, Tamil Nadu."
+short_description,places_kanniyakumari,csi-home-church-nagercoil,"CSI Home Church, Nagercoil",8.17,77.43,"42 characters: Church in Nagercoil, Kanyakumari district."
+short_description,places_kanniyakumari,marthandam-csi-church,Marthandam CSI Church,8.3072,77.223,"43 characters: Church in Marthandam, Kanyakumari district."
+short_description,places_kanniyakumari,mondaicaud-bhagavathi-temple,Mondaicaud Bhagavathi Temple,8.1633,77.2802,54 characters: An Amman temple in Kanyakumari district of Tamil Nadu.
+short_description,places_kanniyakumari,mukkadal-dam,Mukkadal Dam,8.2805,77.4136,"47 characters: Dam in Kanyakumari district, Tamil Nadu, India."
+short_description,places_kanniyakumari,our-lady-of-ransom-church-kanyakumari,"Our Lady of Ransom Church, Kanyakumari",8.0856,77.5524,"29 characters: Church in Kanyakumari, India."
+short_description,places_kanniyakumari,parthasarathy-temple-parthivapuram,"Parthasarathy temple, Parthivapuram",8.2753,77.1706,43 characters: 9th-century Hindu temple with Vedic school.
+short_description,places_kanniyakumari,ringeltaube-vethamonikam-memorial-church-mylaudy,"Ringeltaube Vethamonikam Memorial Church, Mylaudy",8.1574,77.5034,"25 characters: Church in Mylaudy, India."
+short_description,places_kanniyakumari,st-antony-s-church-chemmanvilai,"St. Antony's Church, Chemmanvilai",8.2233,77.3367,23 characters: Church in Chemmanvilai.
+short_description,places_kanniyakumari,st-francis-xavier-s-cathedral-kottar,"St. Francis Xavier's Cathedral, Kottar",8.1748,77.4387,"31 characters: Cathedral in Kottar, Nagercoil."
+short_description,places_kanniyakumari,st-mary-s-basilica,St. Mary's Basilica,8.2635,77.2882,"43 characters: Church in Kanyakumari district, Tamil Nadu."
+short_description,places_kanniyakumari,swamithope-pathi,Swamithope Pathi,8.1171,77.4913,"49 characters: Hindu temple in Kanyakumari district, Tamil Nadu."
+short_description,places_kanniyakumari,thiruvazhmarban-temple,Thiruvazhmarban Temple,8.2086,77.4472,28 characters: Hindu temple in Kanyakumari.
+short_description,places_kanniyakumari,thiruvithamcode-arappally,Thiruvithamcode Arappally,8.2417,77.3019,"56 characters: Ancient church in Thiruvithamcode, Kanyakumari district."
+stock_image,places_tiruchirappalli,pachamalai-hills,Pachamalai Hills & Top Sengattupatti,11.305,78.632,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+slug_is_a_town_or_district,places_tiruchirappalli,tiruchirappalli,Tiruchirappalli (Trichy) Corporation,10.7905,78.7047,
+short_description,places_tiruchirappalli,erumbeeswarar-temple,Erumbeeswarar Temple,10.7928,78.7675,"53 characters: Shiva temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,koranganatha-temple,Koranganatha Temple,10.9733,78.3625,"53 characters: Hindu temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,mariamman-temple-anbil,"Mariamman Temple, Anbil",10.8652,78.8904,"47 characters: Temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,our-lady-of-lourdes-church-tiruchirapalli,"Our Lady of Lourdes Church, Tiruchirapalli",10.8269,78.6925,26 characters: Church in Tiruchirappalli.
+short_description,places_tiruchirappalli,prasanna-venkatachalapathy-temple,Prasanna Venkatachalapathy Temple,10.902,78.5678,"54 characters: Vishnu temple at Gunaseelam, Tiruchirappalli district."
+short_description,places_tiruchirappalli,samayapuram-mariamman-temple,Samayapuram Mariamman Temple,10.9185,78.7389,"53 characters: Hindu temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,st-mary-s-cathedral-tiruchirappalli,"St. Mary's Cathedral, Tiruchirappalli",10.8054,78.6915,"47 characters: Church in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,sundararaja-perumal-temple,Sundararaja Perumal temple,10.86,78.88,"49 characters: Vishnu temple at Anbil, Tiruchirappalli district."
+short_description,places_tiruchirappalli,tiruppaatrurai-adhimooleswarar-temple,Tiruppaatrurai Adhimooleswarar Temple,10.8458,78.7692,"47 characters: Temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,uyyakondan-thirumalai-temple,Uyyakondan Thirumalai Temple,10.8158,78.6592,"47 characters: Temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,vayalur-murugan-temple,Vayalur Murugan Temple,10.8289,78.6232,"47 characters: Temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,vekkali-amman-temple,Vekkali Amman Temple,10.839,78.67,"53 characters: Hindu temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tiruchirappalli,vishamangalesvarar-temple-thudaiyur,"Vishamangalesvarar Temple, Thudaiyur",10.8864,78.6498,"53 characters: Shiva temple in Tiruchirappalli district, Tamil Nadu."
+short_description,places_tirunelveli,kulashekharanatha-mahalingam-temple-pathai,"Kulashekharanatha Mahalingam Temple, Pathai",8.539,77.5457,"49 characters: Hindu Temple in Tirunelveli district, Tamil Nadu."
+short_description,places_tirunelveli,our-lady-of-snows,"Our Lady of Snows, Kallikulam",8.3531,77.6631,"43 characters: Church in Kallikulam, Tirunelveli district."
+short_description,places_tirunelveli,saint-paul-church-mela-ilandaikulam,"Saint Paul Church, Mela Ilandaikulam",8.9431,77.6853,"43 characters: Church in Tirunelveli district, Tamil Nadu."
+short_description,places_tirunelveli,sathya-vageeswarar-temple-kalakkad,"Sathya Vageeswarar Temple, Kalakkad",8.5164,77.55,"49 characters: Shiva temple in Tirunelveli district, Tamil Nadu."
+stock_image,places_tirunelveli,iruttukadai-wheat-halwa-original-shop,Iruttukadai Wheat Halwa (Original Shop),8.7289,77.6892,https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80
+short_description,places_tirunelveli,st-joseph-shrine-panagudi,"St. Joseph Shrine, Panagudi",8.3169,77.5777,"43 characters: Church in Tirunelveli district, Tamil Nadu."
+slug_is_a_town_or_district,places_tirunelveli,tirunelveli,Tirunelveli Corporation,8.7139,77.7567,
+short_description,places_tirunelveli,suyambulingaswamy-temple-uvari,"Suyambulingaswamy Temple, Uvari",8.2861,77.8992,"49 characters: Hindu temple in Tirunelveli district, Tamil Nadu."
+short_description,places_tirunelveli,thiruppudaimarudur,Thiruppudaimarudur,8.6967,77.5186,"49 characters: Hindu temple in Tirunelveli district, Tamil Nadu."
+short_description,places_tirunelveli,valisvara-temple,Valisvara Temple,8.7396,77.4399,"43 characters: Temple in Tirunelveli district, Tamil Nadu."
+short_description,places_tiruvannamalai,adhirangam-ranganathaswamy-temple,Adhirangam Ranganathaswamy temple,12.0028,79.0617,"52 characters: Hindu temple in Tiruvannamalai district, Tamil Nadu."
+short_description,places_tiruvannamalai,arunachala,Arunachala,12.2411,79.0572,"58 characters: Hill and holy site in Tiruvannamalai district, Tamil Nadu."
+short_description,places_tiruvannamalai,karaikandeswarar-temple-kanji,"Karaikandeswarar temple, Kanji",12.389,78.9673,"52 characters: Hindu temple in Tiruvannamalai district, Tamil Nadu."
+slug_is_a_town_or_district,places_thanjavur,thanjavur,Thanjavur Corporation,10.787,79.1378,
+short_description,places_thanjavur,abimukeswarar-temple-kumbakonam,"Abimukeswarar Temple, Kumbakonam",10.9551,79.3828,27 characters: Shiva temple in Kumbakonam.
+short_description,places_thanjavur,adi-kumbeswarar-temple,Adi Kumbeswarar Temple,10.9583,79.3711,"47 characters: Hindu temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,adisvaraswamy-jain-temple-thanjavur,"Adisvaraswamy Jain Temple, Thanjavur",10.8042,79.135,"37 characters: Jain Temple in Thanjavur, Tamil Nadu."
+short_description,places_thanjavur,agniswarar-temple-kanjanur,"Agniswarar Temple, Kanjanur",11.0658,79.4958,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,aiyarappar-temple,Aiyarappar temple,10.88,79.1,"43 characters: Temple in Thiruvaiyaru, Thanjavur district."
+short_description,places_thanjavur,akshayapureeswarar-temple,Akshayapureeswarar Temple,10.1981,79.23,"54 characters: Hindu temple in Thanjavur district, Tamil Nadu, India."
+short_description,places_thanjavur,amirthakadeswarar-temple-sakkottai,"Amirthakadeswarar Temple, Sakkottai",10.9353,79.3998,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,banapuriswarar-temple,Banapuriswarar Temple,10.9647,79.3817,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,chakrapani-temple,Chakrapani Temple,10.9634,79.3732,28 characters: Vishnu temple in Kumbakonam.
+short_description,places_thanjavur,chakravageswarar-temple,Chakravageswarar Temple,10.9019,79.1992,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,draupati-amman-temples-kumbakonam,"Draupati Amman Temples, Kumbakonam",10.9608,79.3767,"39 characters: Hindu Temple in Kumbakonam, Tamil Nadu."
+short_description,places_thanjavur,ekambeswarar-temple-kumbakonam,"Ekambeswarar Temple, Kumbakonam",10.9584,79.3808,"49 characters: A Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,gajendra-varadha-temple,Gajendra Varadha Temple,10.9453,79.2753,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,ganga-jadadisvarar-temple,Ganga Jadadisvarar Temple,11.0305,79.2977,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,garbharakshambigai-temple,Garbharakshambigai temple,10.8681,79.2756,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,gauthameswarar-temple-kumbakonam,"Gauthameswarar Temple, Kumbakonam",10.9549,79.3798,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,innambur-ezhutharinathar-temple,Innambur Ezhutharinathar Temple,10.9817,79.3389,"41 characters: Hindu temple of Shiva in Innambur, India."
+duplicate_coordinates,places_thanjavur,jakath-rakshaka-perumal-temple-thirukkoodaloor,"Jakath Rakshaka Perumal Temple, Thirukkoodaloor",10.9906,79.6694,"Sthalasayana Perumal Temple, Tirusirupuliyur (places_mayiladuthurai)"
+short_description,places_thanjavur,jakath-rakshaka-perumal-temple-thirukkoodaloor,"Jakath Rakshaka Perumal Temple, Thirukkoodaloor",10.9906,79.6694,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kailasanthar-temple-thingalur,"Kailasanthar Temple, Thingalur",10.8867,79.1256,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kalahasteeswarar-temple-kumbakonam,"Kalahasteeswarar Temple, Kumbakonam",10.9663,79.3776,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kalyanasundaresar-temple-nallur,"Kalyanasundaresar Temple, Nallur",10.9167,79.3167,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kambatta-viswanathar-temple-kumbakonam,"Kambatta Viswanathar Temple, Kumbakonam",10.9562,79.3665,"49 characters: A Shiva temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,kampaheswarar-temple-thirubuvanam,"Kampaheswarar Temple, Thirubuvanam",10.9944,79.4503,"Mahalingeswarar Temple, Thiruvidaimarudur (places_thanjavur); Tiruvidaimarudur Conservation Reserve (places_around)"
+short_description,places_thanjavur,kampaheswarar-temple-thirubuvanam,"Kampaheswarar Temple, Thirubuvanam",10.9944,79.4503,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,kasi-viswanathar-temple-kumbakonam,"Kasi Viswanathar Temple, Kumbakonam",10.9833,79.3667,"Nageswaraswamy Temple, Kumbakonam (places_thanjavur); Someswarar Temple (places_thanjavur)"
+short_description,places_thanjavur,kasi-viswanathar-temple-kumbakonam,"Kasi Viswanathar Temple, Kumbakonam",10.9833,79.3667,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kathiramangalam-vana-durga-temple,Kathiramangalam Vana Durga Temple,11.07,79.52,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kodeeswarar-temple,Kodeeswarar Temple,10.9667,79.3583,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,kola-valvill-ramar-temple-tiruvelliyangudi,"Kola Valvill Ramar Temple, Tiruvelliyangudi",11.0569,79.4433,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,kundala-karaneswarar-temple,Kundala Karaneswarar Temple,10.95,79.3167,Swetha Vinayagar Temple (places_thanjavur)
+short_description,places_thanjavur,kundala-karaneswarar-temple,Kundala Karaneswarar Temple,10.95,79.3167,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,mahalingeswarar-temple-thiruvidaimarudur,"Mahalingeswarar Temple, Thiruvidaimarudur",10.9944,79.4503,"Kampaheswarar Temple, Thirubuvanam (places_thanjavur); Tiruvidaimarudur Conservation Reserve (places_around)"
+short_description,places_thanjavur,mahalingeswarar-temple-thiruvidaimarudur,"Mahalingeswarar Temple, Thiruvidaimarudur",10.9944,79.4503,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,mahamaham-tank-kumbakonam,"Mahamaham tank, Kumbakonam",10.96,79.38,33 characters: Sacred temple tank in Kumbakonam.
+short_description,places_thanjavur,manora-fort,Manora Fort,10.268,79.304,"34 characters: Historic site in Thanjavur, India."
+duplicate_coordinates,places_thanjavur,nageswaraswamy-temple-kumbakonam,"Nageswaraswamy Temple, Kumbakonam",10.9833,79.3667,"Kasi Viswanathar Temple, Kumbakonam (places_thanjavur); Someswarar Temple (places_thanjavur)"
+short_description,places_thanjavur,nageswaraswamy-temple-kumbakonam,"Nageswaraswamy Temple, Kumbakonam",10.9833,79.3667,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,neyyadiappar-temple,Neyyadiappar Temple,10.8833,79.1,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,odhanavaneswarar-temple-tiruchotruturai,"Odhanavaneswarar Temple, Tiruchotruturai",10.8756,79.1378,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,padikasu-nathar-temple,Padikasu Nathar Temple,10.9303,79.4295,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,palaivananathar-temple,Palaivananathar Temple,10.9333,79.2833,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,pasupatiswarar-temple,Pasupatiswarar Temple,11.1167,79.5167,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,prananadeswarar-temple,Prananadeswarar Temple,11.0242,79.4706,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,punnainallur-mariamman,Punnainallur Mariamman,10.7853,79.1896,"47 characters: Hindu temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,pushpavananathar-temple-tiruppoonturutti,"Pushpavananathar Temple, Tiruppoonturutti",10.8606,79.0794,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,ramaswamy-temple-kumbakonam,"Ramaswamy Temple, Kumbakonam",10.9572,79.3737,"46 characters: Hindu temple in Kumbakonam, Tamil Nadu, India."
+short_description,places_thanjavur,samadhi-of-bodhendra-saraswathi,Samadhi of Bodhendra Saraswathi,11.0108,79.4639,46 characters: Heritage site at Govindapuram near Kumbakonam.
+short_description,places_thanjavur,sarangapani-temple,Sarangapani Temple,10.9587,79.3819,28 characters: Vishnu temple in Kumbakonam.
+short_description,places_thanjavur,schwartz-church,Schwartz Church,10.7856,79.1311,33 characters: 18th-century church in Thanjavur.
+short_description,places_thanjavur,sivagurunathaswamy-temple,Sivagurunathaswamy Temple,10.9333,79.4167,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,someswarar-temple,Someswarar Temple,10.9833,79.3667,"Kasi Viswanathar Temple, Kumbakonam (places_thanjavur); Nageswaraswamy Temple, Kumbakonam (places_thanjavur)"
+short_description,places_thanjavur,someswarar-temple,Someswarar Temple,10.9833,79.3667,"47 characters: Hindu temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,sri-hara-saabha-vimocchana-perumal-temple,Sri Hara Saabha Vimocchana Perumal Temple,10.86,79.1083,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,suryanar-kovil,Suryanar Kovil,11.0297,79.4778,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+duplicate_coordinates,places_thanjavur,swetha-vinayagar-temple,Swetha Vinayagar Temple,10.95,79.3167,Kundala Karaneswarar Temple (places_thanjavur)
+short_description,places_thanjavur,swetha-vinayagar-temple,Swetha Vinayagar Temple,10.95,79.3167,"47 characters: Hindu temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,thenupuriswarar-temple,Thenupuriswarar Temple,10.9167,79.3333,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,thiru-aadanoor-temple,Thiru Aadanoor Temple,10.9764,79.3133,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,thirukoteeswarar-temple,Thirukoteeswarar Temple,11.0495,79.5128,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,thirunarayur-nambi-temple,Thirunarayur Nambi Temple,10.9167,79.4333,"54 characters: Hindu temple in Thanjavur district, Tamil Nadu, India."
+short_description,places_thanjavur,tirupandurai-sivanandeswarar-temple,Tirupandurai Sivanandeswarar Temple,10.9256,79.4603,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,tiruvaikavur-temple,Tiruvaikavur Temple,10.9667,79.2667,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,uppiliappan-temple,Uppiliappan Temple,10.9616,79.4316,30 characters: Vishnu temple near Kumbakonam.
+short_description,places_thanjavur,varahaperumal-temple,Varahaperumal Temple,10.9619,79.3703,"41 characters: Temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,vasishteswarar-temple,Vasishteswarar Temple,10.8969,79.13,"47 characters: Hindu temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,vedapuriswarar-temple-thiruvedhikudi,"Vedapuriswarar Temple, Thiruvedhikudi",10.8564,79.1372,"47 characters: Shiva temple in Thanjavur district, Tamil Nadu."
+short_description,places_thanjavur,poondi-madha-basilica,Poondi Madha Basilica,10.8611,78.9383,28 characters: Catholic basilica at Poondi.
+stock_image,places_madurai,thirupparankundram-temple,Thirupparankundram Murugan Temple,9.8789,78.0722,https://images.unsplash.com/photo-1627894483216-2138af692e32?auto=format&fit=crop&w=1000&q=80
+stock_image,places_madurai,avani-moola-street,Avani Moola Street Silk Bazaar,9.9185,78.121,https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1000&q=80
+stock_image,places_madurai,konar-mess-famous-kari-dosa,Konar Mess — Famous Kari Dosa,9.9145,78.1123,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+stock_image,places_madurai,madurai-bun-parotta-stall,Madurai Bun Parotta Stall,9.9212,78.1265,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+slug_is_a_town_or_district,places_madurai,madurai,Madurai City,9.9252,78.1198,
+short_description,places_madurai,narasingam-yoga-narasimha-perumal-temple,Narasingam Yoga Narasimha Perumal Temple,9.9668,78.1889,"45 characters: Hindu temple in Madurai district, Tamil Nadu."
+short_description,places_madurai,shri-pathirakali-mariamman-temple,Shri Pathirakali Mariamman Temple,9.81,77.98,"48 characters: Hindu temple in Thirumangalam, Madurai district."
+short_description,places_madurai,st-mary-s-cathedral-madurai,"St. Mary's Cathedral, Madurai",9.9125,78.1258,"34 characters: Church building in Madurai, India."
+short_description,places_madurai,thiru-aappanoor,Thiru Aappanoor,9.9305,78.1228,"52 characters: Shiva Temple in Madurai district, Tamil Nadu, India."
+short_description,places_madurai,thirumohoor-kalamegaperumal-temple,Thirumohoor Kalamegaperumal Temple,9.951,78.2071,"39 characters: Temple in Madurai district, Tamil Nadu."
+short_description,places_madurai,vandiyur-mariamman-temple,Vandiyur Mariamman Temple,9.9103,78.1479,"25 characters: Temple in Madurai, India."
+slug_is_a_town_or_district,places_salem,yercaud,Yercaud Hill Station & Emerald Lake,11.7753,78.2093,
+slug_is_a_town_or_district,places_salem,salem,Salem Corporation,11.6643,78.146,
+short_description,places_salem,csi-immanuel-church,CSI Immanuel Church,11.6757,78.1561,"23 characters: Church in Salem, India."
+stock_image,places_erode,dhimbam,Dhimbam Ghats & Viewpoint (Sathyamangalam),11.6053,77.1642,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+stock_image,places_erode,bargur-hills,Bargur Hills (Anthiyur Range),11.825,77.535,https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80
+slug_is_a_town_or_district,places_erode,erode,Erode Corporation,11.341,77.7172,
+short_description,places_erode,brough-memorial-church,Brough Memorial Church,11.3387,77.7261,"32 characters: CSI church in Erode, Tamil Nadu."
+short_description,places_erode,bannari-amman-temple,Bannari Amman Temple,11.5528,77.1394,"43 characters: Amman temple in Erode district, Tamil Nadu."
+short_description,places_erode,pachaimalai-subramanya-swamy-temple,Pachaimalai Subramanya Swamy Temple,11.7333,77.7333,"37 characters: Temple in Erode district, Tamil Nadu."
+short_description,places_erode,pariyur-kondathu-kaliamman,Pariyur Kondathu Kaliamman,11.4775,77.4561,"37 characters: Temple in Erode district, Tamil Nadu."
+short_description,places_erode,sri-venkatesa-perumal-temple-melathiruppathi-mondipalayam,"Sri Venkatesa Perumal Temple (Melathiruppathi), Mondipalayam",11.2942,77.1647,"43 characters: Hindu temple in Erode district, Tamil Nadu."
+short_description,places_erode,thindal-murugan-temple,Thindal Murugan Temple,11.319,77.6751,"37 characters: Temple in Erode district, Tamil Nadu."
+short_description,places_erode,venjamakoodal,Venjamakoodal,11.1833,77.6833,"37 characters: Temple in Erode district, Tamil Nadu."
+stock_image,places_tenkasi,border-rahmath-kadai-tenkasi-border,Border Rahmath Kadai (Tenkasi Border),8.9482,77.2912,https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80
+slug_is_a_town_or_district,places_tenkasi,tenkasi,Tenkasi Heritage & Waterfalls Hub,8.9593,77.315,
+short_description,places_tenkasi,kasi-viswanathar-temple-tenkasi,"Kasi Viswanathar temple, Tenkasi",8.9567,77.3075,"45 characters: Shiva temple in Tenkasi district, Tamil Nadu."
+short_description,places_tenkasi,thirumalaikoil,Thirumalaikoil,8.9482,77.275,"52 characters: Hindu temple in Tenkasi district, Tamil Nadu, India."
+short_description,places_tenkasi,sivasailam-temple,Sivasailam Temple,8.7811,77.3428,"45 characters: Shiva temple in Sivasailam, Tenkasi district."
+short_description,places_tenkasi,vanniappar-temple,Vanniappar Temple,8.7853,77.4028,"41 characters: Temple in Alwarkurichi, Tenkasi district."
+slug_is_a_town_or_district,places_theni,theni,Suruli Waterfalls,9.6644,77.2711,
+short_description,places_theni,theni,Suruli Waterfalls,9.6644,77.2711,50 characters: Famous 150-foot cascading falls in Theni district.
+slug_is_a_town_or_district,places_thoothukudi,thoothukudi,Thoothukudi (Tuticorin) Corporation,8.7642,78.1348,
+short_description,places_thoothukudi,adinatha-perumal-temple,Adinatha Perumal Temple,8.5833,77.95,34 characters: Vishnu temple in Alwarthirunagari.
+duplicate_coordinates,places_thoothukudi,aravindalochanar-temple,Aravindalochanar temple,8.6119,77.9719,Devapiran temple (places_thoothukudi)
+short_description,places_thoothukudi,aravindalochanar-temple,Aravindalochanar temple,8.6119,77.9719,38 characters: Vishnu temple in Thoothukudi district.
+duplicate_coordinates,places_thoothukudi,devapiran-temple,Devapiran temple,8.6119,77.9719,Aravindalochanar temple (places_thoothukudi)
+short_description,places_thoothukudi,devapiran-temple,Devapiran temple,8.6119,77.9719,"50 characters: Vishnu temple in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,kailasanathar-temple-srivaikuntam,"Kailasanathar Temple, Srivaikuntam",8.6358,77.915,23 characters: Temple in Srivaikuntam.
+short_description,places_thoothukudi,kalugasalamoorthy-temple,Kalugasalamoorthy Temple,9.1494,77.7031,31 characters: Murugan temple at Kazhugumalai.
+short_description,places_thoothukudi,makara-nedunkuzhai-kannan-temple,Makara Nedunkuzhai Kannan Temple,8.6106,78.0014,"43 characters: Temple in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,sri-srinivasa-perumal-temple-tirukulandhai,"Sri Srinivasa Perumal Temple, Tirukulandhai",8.6481,77.9992,"43 characters: Temple in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,srivaikuntanathan-permual-temple,Srivaikuntanathan Perumal Temple,8.6167,77.9333,30 characters: Vishnu temple in Srivaikuntam.
+short_description,places_thoothukudi,st-stephen-s-church-kombuthurai,"St. Stephen's Church, Kombuthurai",8.5806,78.1328,"43 characters: Church in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,subramaniya-swamy-temple-tiruchendur,"Subramaniya Swamy Temple, Tiruchendur",8.4958,78.1292,"58 characters: Murugan Temple in Thoothukudi district, Tamil Nadu, India."
+duplicate_coordinates,places_thoothukudi,thirupuliyangudi-perumal-temple,Thirupuliyangudi Perumal Temple,8.6369,77.9239,ThiruVaragunamangai Perumal Temple (places_thoothukudi)
+short_description,places_thoothukudi,thirupuliyangudi-perumal-temple,Thirupuliyangudi Perumal Temple,8.6369,77.9239,"43 characters: Temple in Thoothukudi district, Tamil Nadu."
+duplicate_coordinates,places_thoothukudi,thiruvaragunamangai-perumal-temple,ThiruVaragunamangai Perumal Temple,8.6369,77.9239,Thirupuliyangudi Perumal Temple (places_thoothukudi)
+short_description,places_thoothukudi,thiruvaragunamangai-perumal-temple,ThiruVaragunamangai Perumal Temple,8.6369,77.9239,"43 characters: Temple in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,vaithamanidhi-perumal-temple,Vaithamanidhi Perumal Temple,8.5967,77.9578,"43 characters: Temple in Thoothukudi district, Tamil Nadu."
+short_description,places_thoothukudi,vettuvan-koil,Vettuvan Koil,9.153,77.7044,32 characters: Rock-cut temple at Kazhugumalai.
+short_description,places_tiruppur,arjuneswarar,Arjuneswarar,10.6206,77.3989,"40 characters: Temple in Tiruppur district, Tamil Nadu."
+short_description,places_tiruppur,kondarangi-hills,Kondarangi Hills,10.628,77.7309,40 characters: Hill with the Mallikarjuna Swamy temple.
+short_description,places_tiruppur,kosavalasu-bhagavan-temple,Kosavalasu Bhagavan Temple,10.715,77.6425,"40 characters: Temple in Tiruppur district, Tamil Nadu."
+short_description,places_tiruppur,sukreeswarar-temple,Sukreeswarar temple,11.1336,77.3989,34 characters: Hindu temple in Tiruppur district.
+short_description,places_tiruppur,uthanda-velayudhasamy-temple-uthiyur,"Uthanda VelayudhaSamy Temple, Uthiyur",10.8921,77.5246,"53 characters: Hindu Temple in Tiruppur district, Tamil Nadu, India."
+stock_image,places_tirupattur,yelagiri-tandem-paragliding-aero-sports-club,Yelagiri Tandem Paragliding & Aero Sports Club,12.5833,78.6333,https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?auto=format&fit=crop&w=800&q=80
+short_description,places_tiruvallur,bhaktavatsala-perumal-temple-thirunindravur,"Bhaktavatsala Perumal Temple, Thirunindravur",13.1114,80.0261,"42 characters: Temple in Tiruvallur district, Tamil Nadu."
+short_description,places_tiruvallur,hridayaleeswarar-temple,Hridayaleeswarar Temple,13.1117,80.0281,31 characters: Shiva temple in Thirunindravur.
+short_description,places_tiruvallur,oondreswarar-temple,Oondreswarar Temple,13.2081,79.8786,"42 characters: Temple in Tiruvallur district, Tamil Nadu."
+short_description,places_tiruvallur,othandeeswarar-temple,Othandeeswarar temple,13.055,80.0617,"56 characters: Shiva temple in Thiruvallur district, Tamil Nadu, India."
+short_description,places_tiruvallur,sri-vadaranyeswarar-temple,Sri Vadaranyeswarar Temple,13.13,79.775,"42 characters: Temple in Tiruvallur district, Tamil Nadu."
+short_description,places_tiruvallur,vaseeswarar-temple,Vaseeswarar Temple,13.1408,79.8761,"42 characters: Temple in Tiruvallur district, Tamil Nadu."
+short_description,places_tiruvallur,vedapureeswarar-temple-thiruverkadu,"Vedapureeswarar Temple, Thiruverkadu",13.0714,80.1147,"45 characters: Hindu temple of Shiva in Thiruverkadu, India."
+short_description,places_tiruvallur,veeraraghava-swamy-temple,Veeraraghava Swamy Temple,13.1431,79.9069,28 characters: Vishnu temple in Tiruvallur.
+short_description,places_tiruvarur,bhaktavatsala-perumal-temple,Bhaktavatsala Perumal Temple,10.7994,79.5869,"54 characters: Vishnu temple at Thirukannamangai, Tiruvarur district."
+short_description,places_tiruvarur,cherugudi-sukshmapureeswarar-temple,Cherugudi Sukshmapureeswarar Temple,10.9653,79.5869,"47 characters: Shiva temple in Tiruvarur district, Tamil Nadu."
+short_description,places_tiruvarur,deepanayakaswamy-jain-temple-deepankudi,"Deepanayakaswamy Jain Temple, Deepankudi",10.8296,79.5582,"46 characters: Jain temple in Deepankudi, Tiruvarur district."
+short_description,places_tiruvarur,kodiyalur-agastheeswarar-temple,Kodiyalur Agastheeswarar Temple,10.9622,79.6416,"47 characters: Hindu temple in Tiruvarur district, Tamil Nadu."
+short_description,places_tiruvarur,koneswarar-temple-kudavasal,"Koneswarar Temple, Kudavasal",10.8581,79.4822,"47 characters: Shiva temple in Tiruvarur district, Tamil Nadu."
+short_description,places_tiruvarur,mannargudi-mallinatha-swamy-jain-temple,Mannargudi Mallinatha Swamy Jain Temple,10.6738,79.4388,"38 characters: Jain temple in Mannargudi, Tamil Nadu."
+short_description,places_tiruvarur,paampuranathar-temple-thirupampuram,"Paampuranathar Temple, Thirupampuram",10.9621,79.594,"41 characters: Temple in Tiruvarur district, Tamil Nadu."
+short_description,places_tiruvarur,rajagopalaswamy-temple-mannargudi,"Rajagopalaswamy Temple, Mannargudi",10.6669,79.4422,"48 characters: Vishnu temple in Mannargudi, Tiruvarur district."
+short_description,places_tiruvarur,soundareswararswamy-temple-thiruppanaiyur,"Soundareswararswamy Temple, Thiruppanaiyur",10.8631,79.6567,"47 characters: Shiva temple in Tiruvarur district, Tamil Nadu."
+duplicate_coordinates,places_tiruvarur,tirucherai-saranathan-temple,Tirucherai Saranathan Temple,10.9322,79.5328,Tirucherai Sivasthalam (places_tiruvarur)
+short_description,places_tiruvarur,tirucherai-saranathan-temple,Tirucherai Saranathan Temple,10.9322,79.5328,"41 characters: Temple in Tiruvarur district, Tamil Nadu."
+duplicate_coordinates,places_tiruvarur,tirucherai-sivasthalam,Tirucherai Sivasthalam,10.9322,79.5328,Tirucherai Saranathan Temple (places_tiruvarur)
+short_description,places_tiruvarur,tirucherai-sivasthalam,Tirucherai Sivasthalam,10.9322,79.5328,"47 characters: Shiva temple in Tiruvarur district, Tamil Nadu."
+short_description,places_tiruvarur,tirumeeyachur-mehanadhar-temple,Tirumeeyachur Mehanadhar Temple,10.9628,79.6472,"47 characters: Shiva temple in Tiruvarur district, Tamil Nadu."
+slug_is_a_town_or_district,places_vellore,vellore,Vellore Corporation,12.9165,79.1325,
+short_description,places_vellore,lakshmi-narasimhar-temple-narasinghapuram,"Lakshmi Narasimhar Temple, Narasinghapuram",12.9733,79.2814,"45 characters: Hindu temple in Vellore district, Tamil Nadu."
+short_description,places_vellore,vilwanatheswarar-temple,Vilwanatheswarar temple,12.9847,79.2664,"45 characters: Hindu temple in Vellore district, Tamil Nadu."
+stock_image,places_viluppuram,rock-climbing-bouldering-at-gingee-monoliths,Rock Climbing & Bouldering at Gingee Monoliths,12.2536,79.4181,https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=800&q=80
+short_description,places_viluppuram,abirameswarar-temple,Abirameswarar temple,11.9676,79.4657,"48 characters: Shiva temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,arasaleeswarar-temple,Arasaleeswarar temple,12.0525,79.7728,"48 characters: Hindu temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,atulya-nadheswarar-temple,Atulya Nadheswarar Temple,11.9744,79.2203,"48 characters: Shiva temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,avanibhajana-pallaveshwaram-temple,Avanibhajana Pallaveshwaram temple,12.4311,79.4664,"48 characters: Shiva temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,bhaktajaneswarar-temple,Bhaktajaneswarar temple,11.7587,79.3988,"42 characters: Temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,chandramouleeswar-temple-thiruvakkarai,"Chandramouleeswar temple, Thiruvakkarai",12.0278,79.6522,"42 characters: Temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,dalavanur,Dalavanur,12.151,79.4785,"56 characters: Rock-cut cave temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,gingee-venkataramana-temple,Gingee Venkataramana Temple,12.2472,79.4033,"48 characters: Hindu temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,kripapureeswarar-temple,Kripapureeswarar Temple,11.8603,79.3664,"42 characters: Temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,marundeeswarar-temple-t-edayar,"Marundeeswarar Temple, T. Edayar",11.8931,79.3367,"42 characters: Temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,sivalokanathar-temple-gramam,"Sivalokanathar temple, Gramam",11.85,79.4044,"42 characters: Temple in Viluppuram district, Tamil Nadu."
+short_description,places_viluppuram,veerateeswarar-temple-thirukovilur,"Veerateeswarar Temple, Thirukovilur",11.9714,79.2106,"48 characters: Shiva temple in Viluppuram district, Tamil Nadu."
+stock_image,places_virudhunagar,sivakasi,Sivakasi Corporation,9.4533,77.7972,https://images.unsplash.com/photo-1548625361-1858e994918e?auto=format&fit=crop&w=1000&q=80
+stock_image,places_virudhunagar,rakachi-amman-falls,Sri Rakachi Amman Kovil & Waterfalls,9.4184,77.4691,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80
+stock_image,places_virudhunagar,original-srivilliputhur-milk-palkova-stalls,Original Srivilliputhur Milk Palkova Stalls,9.5115,77.634,https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80
+stock_image,places_virudhunagar,virudhunagar-ennai-parotta-biryani-mess,Virudhunagar Ennai Parotta & Biryani Mess,9.5892,77.958,https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80
+stock_image,places_virudhunagar,ayyanar-falls-rajapalayam-hills,Ayyanar Falls (Rajapalayam Hills),9.4215,77.498,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80
+stock_image,places_virudhunagar,kamarajar-memorial-house-museum,Kamarajar Memorial House & Museum,9.5855,77.9542,https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80
+stock_image,places_virudhunagar,kullursandai-reservoir-birding-point,Kullursandai Reservoir & Birding Point,9.542,77.925,https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80
+slug_is_a_town_or_district,places_virudhunagar,virudhunagar,Virudhunagar District & Srivilliputhur,9.5872,77.9514,
+short_description,places_virudhunagar,badrakali-amman-temple-sivakasi,"Badrakali Amman temple, Sivakasi",9.4564,77.7978,"50 characters: Hindu temple in Virudhunagar district, Tamil Nadu."
+short_description,places_virudhunagar,karunellinathar-temple,Karunellinathar temple,9.4808,77.8108,29 characters: Shiva temple in Thiruthangal.
+short_description,places_virudhunagar,kasi-viswanathar-temple-sivakasi,"Kasi Viswanathar temple, Sivakasi",9.4503,77.7956,25 characters: Shiva temple in Sivakasi.
+short_description,places_virudhunagar,ninra-narayana-perumal-temple,Ninra Narayana Perumal temple,9.481,77.813,"53 characters: Vishnu temple in Thiruthangal, Virudhunagar district."
+short_description,places_virudhunagar,singamadai-ayyanar-temple-nalli,"Singamadai Ayyanar Temple, Nalli",9.2272,77.9031,"34 characters: Hindu Temple in Nalli, Tamil Nadu."
+short_description,places_ariyalur,thirumalapadi-siva-temple,Thirumalapadi Siva Temple,10.8994,79.0583,"37 characters: Shiva Temple in Ariyalur, Tamil Nadu."
+short_description,places_ariyalur,twin-temples-keezhaiyur,"Twin Temples, Keezhaiyur",11.0425,79.0408,"39 characters: Hindu Temple in Keezhaiyur, Tamil Nadu."
+short_description,places_cuddalore,bhu-varaha-swamy-temple,Bhu Varaha Swamy temple,11.4019,79.4053,"41 characters: Temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,kolanjiappar-temple,Kolanjiappar Temple,11.5219,79.2997,"41 characters: Temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,narthana-vallabeswarar-temple,Narthana Vallabeswarar temple,11.4158,79.4772,"47 characters: Hindu temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,sudarkozhundeeswarar-temple-pennadam,"Sudarkozhundeeswarar Temple, Pennadam",11.4025,79.2567,"47 characters: Hindu temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,thirukumaresar-temple,Thirukumaresar temple,11.4239,79.3478,"47 characters: Hindu temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,thiruvadigai-temple-panruti,"Thiruvadigai Temple, Panruti",11.46,79.33,"41 characters: Temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,tirunaarayur-soundaryeswarar-temple,Tirunaarayur Soundaryeswarar Temple,11.2967,79.5981,"41 characters: Temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,vamaneeswarar-temple,Vamaneeswarar temple,11.7374,79.6836,"47 characters: Shiva temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,sivapuri-uchinathar-temple,Sivapuri Uchinathar Temple,11.3729,79.7134,"42 characters: Shiva temple near Chidambaram, Tamil Nadu."
+short_description,places_cuddalore,tirukkazhippalai-palvannanathar-temple,Tirukkazhippalai Palvannanathar Temple,11.371,79.7141,"42 characters: Shiva temple near Chidambaram, Tamil Nadu."
+short_description,places_cuddalore,tiruvetkalam-pasupatheswarar-temple,Tiruvetkalam Pasupatheswarar Temple,11.3914,79.7196,"54 characters: Shiva temple in Cuddalore district, Tamil Nadu, India."
+short_description,places_cuddalore,omampuliyur-thuyartheertanathar-temple,Omampuliyur Thuyartheertanathar Temple,11.2144,79.5583,"47 characters: Shiva temple in Cuddalore district, Tamil Nadu."
+short_description,places_cuddalore,thiruvanthipuram-temple,Thiruvanthipuram temple,11.7448,79.709,57 characters: Devanathaswamy temple at Thiruvanthipuram near Cuddalore.
+short_description,places_dharmapuri,chenraya-perumal-temple,Chenraya Perumal Temple,12.0748,78.1193,"42 characters: Temple in Dharmapuri district, Tamil Nadu."
+short_description,places_dharmapuri,our-lady-of-mount-carmel-church-b-pallipatti,"Our Lady of Mount Carmel Church, B Pallipatti",11.9481,78.2798,"42 characters: Church in Dharmapuri district, Tamil Nadu."
+short_description,places_dharmapuri,queen-of-angels-church-kadagathur,"Queen of Angels Church, Kadagathur",12.173,78.1383,"42 characters: Church in Dharmapuri district, Tamil Nadu."
+short_description,places_dharmapuri,st-francis-xavier-church-kovilur,"St. Francis Xavier Church, Kovilur",12.06,78.1238,"42 characters: Church in Dharmapuri district, Tamil Nadu."
+short_description,places_dharmapuri,tangrakottai,Tangrakottai,12.07,78.16,"45 characters: Fort ruin in Dharmapuri district, Tamil Nadu."
+slug_is_a_town_or_district,places_karur,karur,Karur Corporation,10.9601,78.0766,
+short_description,places_karur,karur,Karur Corporation,10.9601,78.0766,53 characters: Ancient Chola textile hub along the Amaravathi River.
+short_description,places_karur,balasubramaniyaswamy-temple,Balasubramaniyaswamy Temple,10.9917,78.0733,"43 characters: Hindu temple in Karur district, Tamil Nadu."
+short_description,places_karur,sri-navaladi-karuppannaswami-temple-mohanur,"Sri Navaladi Karuppannaswami Temple, Mohanur",11.0531,78.1454,"30 characters: Temple in Mohanur, Tamil Nadu."
+short_description,places_krishnagiri,anchettidurgam,Anchettidurgam,12.5901,77.8898,"46 characters: Hill fort in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,betrayaswamy-temple,Betrayaswamy Temple,12.5161,77.7986,28 characters: Hindu temple in Krishnagiri.
+short_description,places_krishnagiri,chandra-choodeswarar-temple-hosur,"Chandra Choodeswarar Temple, Hosur",12.7258,77.8364,"49 characters: Shiva temple in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,our-lady-of-fatima-church-krishnagiri,"Our Lady of Fatima Church, Krishnagiri",12.5256,78.2156,"58 characters: Roman Catholic church in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,our-lady-of-good-health-church-mathigiri,"Our Lady of Good Health Church, Mathigiri",12.6969,77.8069,"58 characters: Roman Catholic Church in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,st-antony-s-church-sundampatti,"St. Antony's Church, Sundampatti",12.5365,78.2695,"43 characters: Church in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,st-joseph-church-kathanpallam,"St. Joseph Church, Kathanpallam",12.5405,78.2933,"43 characters: Church in Krishnagiri district, Tamil Nadu."
+short_description,places_krishnagiri,vinnarasi-madha-church-gopasandiram,"Vinnarasi Madha Church, Gopasandiram",12.6166,77.6601,"43 characters: Church in Krishnagiri district, Tamil Nadu."
+short_description,places_mayiladuthurai,korayanadu-punukeeswarar-temple,Korayanadu Punukeeswarar Temple,11.0954,79.6435,"43 characters: Hindu temple in Mayiladuthurai, Tamil Nadu."
+short_description,places_mayiladuthurai,new-jerusalem-church-tranquebar,"New Jerusalem Church, Tranquebar",11.0272,79.8543,"46 characters: Church in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,tirumanancheri-udhvaganathar-temple,Tirumanancheri Udhvaganathar Temple,11.1069,79.57,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,veerateeswarar-temple-korukkai,"Veerateeswarar temple, Korukkai",11.1553,79.612,"52 characters: Shiva temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,zion-church-tharangambadi,"Zion Church, Tharangambadi",11.0258,79.8547,"49 characters: Church in Tharangambadi, Mayiladuthurai district."
+short_description,places_mayiladuthurai,amritaghateswarar-abirami-temple-thirukkadaiyur,"Amritaghateswarar-Abirami Temple, Thirukkadaiyur",11.0775,79.8183,"52 characters: Shiva temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,azhagiyasingar-temple-thiruvali,"Azhagiyasingar Temple, Thiruvali",11.2036,79.7744,"38 characters: Hindu temple in Thiruvali, Tamil Nadu."
+short_description,places_mayiladuthurai,nagannathaswamy-temple-keezhaperumpallam,"Nagannathaswamy Temple, Keezhaperumpallam",11.1351,79.8353,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,parimala-ranganatha-perumal-temple,Parimala Ranganatha Perumal Temple,11.1094,79.6472,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,ponsei-natrunaiyappar-temple,Ponsei Natrunaiyappar Temple,11.1307,79.7596,"52 characters: Hindu temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,sattainathar-temple-sirkazhi,"Sattainathar Temple, Sirkazhi",11.2333,79.7333,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,sri-sivalokanathar-temple-tirupunkur,"Sri Sivalokanathar Temple, Tirupunkur",11.1306,79.79,Thalai Sanga Nanmathiyam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,sri-sivalokanathar-temple-tirupunkur,"Sri Sivalokanathar Temple, Tirupunkur",11.1306,79.79,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,sthalasayana-perumal-temple-tirusirupuliyur,"Sthalasayana Perumal Temple, Tirusirupuliyur",10.9906,79.6694,"Jakath Rakshaka Perumal Temple, Thirukkoodaloor (places_thanjavur)"
+short_description,places_mayiladuthurai,sthalasayana-perumal-temple-tirusirupuliyur,"Sthalasayana Perumal Temple, Tirusirupuliyur",10.9906,79.6694,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,swetharanyeswarar-temple,Swetharanyeswarar Temple,11.1753,79.8094,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thalai-sanga-nanmathiyam,Thalai Sanga Nanmathiyam,11.1306,79.79,"Sri Sivalokanathar Temple, Tirupunkur (places_mayiladuthurai)"
+short_description,places_mayiladuthurai,thalai-sanga-nanmathiyam,Thalai Sanga Nanmathiyam,11.1306,79.79,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,therazhundur-vedapureeswarar-temple,Therazhundur Vedapureeswarar Temple,11.04,79.58,"52 characters: Shiva temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruarimeya-vinnagaram,Thiruarimeya Vinnagaram,11.1775,79.7792,Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruarimeya-vinnagaram,Thiruarimeya Vinnagaram,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruchsemponsey,Thiruchsemponsey,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruchsemponsey,Thiruchsemponsey,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thirukkavalampadi,Thirukkavalampadi,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thirukkavalampadi,Thirukkavalampadi,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thirumanikkoodam,Thirumanikkoodam,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thirumanikkoodam,Thirumanikkoodam,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thirumanimadam,Thirumanimadam,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thirumanimadam,Thirumanimadam,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thirunandipura-vinnagaram,Thirunandipura Vinnagaram,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thirunandipura-vinnagaram,Thirunandipura Vinnagaram,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thirupullabhoothangudi-temple,Thirupullabhoothangudi Temple,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thirupullabhoothangudi-temple,Thirupullabhoothangudi Temple,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruthetriyambalam,Thiruthetriyambalam,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruthetriyambalam,Thiruthetriyambalam,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruthevanartthogai,Thiruthevanartthogai,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruthevanartthogai,Thiruthevanartthogai,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruvaikunda-vinnagaram,Thiruvaikunda Vinnagaram,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvanpurushothamam (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruvaikunda-vinnagaram,Thiruvaikunda Vinnagaram,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+duplicate_coordinates,places_mayiladuthurai,thiruvanpurushothamam,Thiruvanpurushothamam,11.1775,79.7792,Thiruarimeya Vinnagaram (places_mayiladuthurai); Thiruchsemponsey (places_mayiladuthurai); Thirukkavalampadi (places_mayiladuthurai); Thirumanikkoodam (places_mayiladuthurai); Thirumanimadam (places_mayiladuthurai); Thirunandipura Vinnagaram (places_mayiladuthurai); Thirupullabhoothangudi Temple (places_mayiladuthurai); Thiruthetriyambalam (places_mayiladuthurai); Thiruthevanartthogai (places_mayiladuthurai); Thiruvaikunda Vinnagaram (places_mayiladuthurai)
+short_description,places_mayiladuthurai,thiruvanpurushothamam,Thiruvanpurushothamam,11.1775,79.7792,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,thiruvellakkulam,Thiruvellakkulam,11.19,79.765,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,valampurinathar-temple,Valampurinathar Temple,11.1382,79.8093,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_mayiladuthurai,vedarajan-temple-thirunagari,"Vedarajan temple, Thirunagari",11.2261,79.8006,"46 characters: Temple in Mayiladuthurai district, Tamil Nadu."
+short_description,places_nagapattinam,agastheeswarar-temple,Agastheeswarar Temple,10.3578,79.8467,"57 characters: Hindu temple dedicated to Shiva in Agathiyampalli, India."
+short_description,places_nagapattinam,agnipureeswarar-temple-thirupugalur,"Agnipureeswarar Temple, Thirupugalur",10.8847,79.7031,"57 characters: Hindu temple in Nagapattinam district, Tamil Nadu, India."
+short_description,places_nagapattinam,kaichinam-kaichineswarar-temple,Kaichinam Kaichineswarar Temple,10.6245,79.6677,"44 characters: Temple in Nagapattinam district, Tamil Nadu."
+short_description,places_nagapattinam,kannayariamudayar-temple-thirukkarayil,"Kannayariamudayar Temple, Thirukkarayil",10.6167,79.7167,"44 characters: Temple in Nagapattinam district, Tamil Nadu."
+duplicate_coordinates,places_nagapattinam,kayarohanaswami-temple-nagapattinam,"Kayarohanaswami Temple, Nagapattinam",10.7703,79.8406,"Soundararajaperumal Temple, Nagapattinam (places_nagapattinam)"
+short_description,places_nagapattinam,kayarohanaswami-temple-nagapattinam,"Kayarohanaswami Temple, Nagapattinam",10.7703,79.8406,29 characters: Shiva temple in Nagapattinam.
+short_description,places_nagapattinam,kodi-kuzhagar-temple,Kodi Kuzhagar Temple,10.3036,79.8286,"50 characters: Shiva temple in Nagapattinam district, Tamil Nadu."
+short_description,places_nagapattinam,loganatha-perumal-temple,Loganatha Perumal Temple,10.7572,79.7633,"56 characters: Vishnu temple in Thirukannangudi, Nagapattinam district."
+short_description,places_nagapattinam,neelamegha-perumal-temple,Neelamegha Perumal Temple,10.8686,79.7017,"44 characters: Temple in Nagapattinam district, Tamil Nadu."
+short_description,places_nagapattinam,rathnagiriswarar-temple-thirumarugal,"Rathnagiriswarar Temple, Thirumarugal",10.8689,79.7467,"50 characters: Shiva temple in Nagapattinam district, Tamil Nadu."
+duplicate_coordinates,places_nagapattinam,soundararajaperumal-temple-nagapattinam,"Soundararajaperumal Temple, Nagapattinam",10.7703,79.8406,"Kayarohanaswami Temple, Nagapattinam (places_nagapattinam)"
+short_description,places_nagapattinam,soundararajaperumal-temple-nagapattinam,"Soundararajaperumal Temple, Nagapattinam",10.7703,79.8406,"44 characters: Temple in Nagapattinam district, Tamil Nadu."
+short_description,places_nagapattinam,veezhinathar-kovil-thiruveezhimizhalai,"Veezhinathar Kovil, Thiruveezhimizhalai",10.7667,79.8333,"44 characters: Temple in Nagapattinam district, Tamil Nadu."
+stock_image,places_namakkal,off-roading-kolli-hills,Off Roading in Kolli Hills,11.2485,78.3387,https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=80
+short_description,places_namakkal,alavaimalai-subrayar-murugan-temple,Alavaimalai Subrayar Murugan Temple,11.4728,78.115,"46 characters: Hindu temple in Namakkal district, Tamil Nadu."
+short_description,places_namakkal,ardhanareeswarar-temple,"Ardhanareeswarar Temple, Tiruchengode",11.25,77.9333,"47 characters: Hill temple in Tiruchengode, Namakkal district."
+duplicate_coordinates,places_namakkal,narasimhaswamy-temple-namakkal,"Narasimhaswamy Temple, Namakkal",11.2222,78.1642,"Sri Ranganatha Perumal temple, Namakkal (places_namakkal)"
+short_description,places_namakkal,narasimhaswamy-temple-namakkal,"Narasimhaswamy Temple, Namakkal",11.2222,78.1642,"46 characters: Hindu temple in Namakkal district, Tamil Nadu."
+duplicate_coordinates,places_namakkal,sri-ranganatha-perumal-temple-namakkal,"Sri Ranganatha Perumal temple, Namakkal",11.2222,78.1642,"Narasimhaswamy Temple, Namakkal (places_namakkal)"
+short_description,places_namakkal,sri-ranganatha-perumal-temple-namakkal,"Sri Ranganatha Perumal temple, Namakkal",11.2222,78.1642,"46 characters: Hindu temple in Namakkal district, Tamil Nadu."
+short_description,places_pudukkottai,apatsahayesvarar-temple-alangudi,"Apatsahayesvarar Temple, Alangudi",10.3667,78.9667,"43 characters: Temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,moovar-koil,Moovar Koil,10.5417,78.5192,"43 characters: Temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,muthumariamman-temple-tiruvappur,"Muthumariamman Temple, Tiruvappur",10.3855,78.7977,"39 characters: Hindu Temple in Tiruvappur, Tamil Nadu."
+short_description,places_pudukkottai,sathyagirisvarar-temple-thirumayam,"Sathyagirisvarar Temple, Thirumayam",10.2469,78.7516,"43 characters: Temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,sathyamurthi-perumal-temple,Sathyamurthi Perumal Temple,10.2469,78.752,"43 characters: Temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,tirutalinathar-temple,Tirutalinathar Temple,10.1117,78.6025,"51 characters: A Shiva temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,vahisvaramudayar-temple-malayadipatti,"Vahisvaramudayar Temple, Malayadipatti",10.6539,78.8969,"49 characters: Hindu temple in Pudukkottai district, Tamil Nadu."
+short_description,places_pudukkottai,thiruppunavayil,Thiruppunavayil,9.8942,79.0636,"49 characters: Shiva temple in Pudukkottai district, Tamil Nadu."
+short_description,places_ramanathapuram,navapashanam-temple,Navapashanam temple,9.4814,78.8986,"56 characters: Navagraha temple in Ramanathapuram district, Tamil Nadu."
+stock_image,places_ramanathapuram,scuba-diving-rameshwaram,Scuba Diving in Rameswaram (Olaikuda),9.2974,79.3242,https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80
+short_description,places_ramanathapuram,thiruppullani,Thiruppullani,9.2885,78.8345,"46 characters: Temple in Ramanathapuram district, Tamil Nadu."
+short_description,places_ramanathapuram,uthirakosamangai,Uthirakosamangai,9.3167,78.7333,"46 characters: Temple in Ramanathapuram district, Tamil Nadu."
+slug_is_a_town_or_district,places_ramanathapuram,ramanathapuram,Ramanathapuram Palace & Hub,9.3639,78.8395,
+short_description,places_ranipet,arulmigu-prasanna-venkatesa-perumal-temple,Arulmigu Prasanna Venkatesa Perumal Temple,12.9003,79.4514,"52 characters: Hindu temple in Ranipet district, Tamil Nadu, India."
+short_description,places_ranipet,thirumarperu,Thirumarperu,12.9567,79.6736,"39 characters: Temple in Ranipet district, Tamil Nadu."
+short_description,places_ranipet,jalantheeswarar-temple,"Jalantheeswarar Temple, Thakkolam",13.0158,79.7369,"38 characters: Shiva temple in Thakkolam, Tamil Nadu."
+short_description,places_ranipet,thirukkadigai,Thirukkadigai (Sholinghur),13.07,79.25,39 characters: Hill temple of Narasimha at Sholinghur.
+short_description,places_sivaganga,adhi-ratneswarar-temple,Adhi Ratneswarar Temple,9.7833,78.9194,"41 characters: Temple in Tiruvadanai, Tamil Nadu, India."
+short_description,places_sivaganga,pushpavaneswarar-temple,Pushpavaneswarar temple,9.8269,78.2567,"41 characters: Temple in Sivaganga district, Tamil Nadu."
+short_description,places_sivaganga,sowmya-narayana-perumal-temple,Sowmya Narayana Perumal temple,10.0608,78.56,32 characters: Vishnu temple in Thirukoshtiyur.
+short_description,places_around,anamudi-shola-national-park,Anamudi Shola National Park,10.2087,77.1992,58 characters: Protected shola forest and grassland north-east of Munnar.
+short_description,places_around,alappuzha-beach,Alappuzha Beach,9.49299,76.3177,"27 characters: Beach in Alappuzha, Kerala."
+short_description,places_around,azheekal-beach,Azheekal Beach,9.1322,76.4641,"34 characters: Beach in Azheekal, Kollam, Kerala."
+short_description,places_around,chavakkad-beach,Chavakkad Beach,10.57218,76.00812,"37 characters: Beach in Chavakkad, Thrissur, Kerala."
+short_description,places_around,cherai-beach,Cherai Beach,10.14227,76.17826,"39 characters: Beach in Pallipuram, Ernakulam, Kerala."
+short_description,places_around,fort-kochi-beach,Fort Kochi beach,9.9637,76.2375,"34 characters: Beach in Kochi, Ernakulam, Kerala."
+short_description,places_around,kappad,Kappad,11.3839,75.7194,"40 characters: Beach in Chemanchery, Kozhikode, Kerala."
+short_description,places_around,kollam-beach,Kollam Beach,8.87527,76.58927,"24 characters: Beach in Kollam, Kerala."
+short_description,places_around,marari-beach,Marari Beach,9.6008,76.2983,"41 characters: Beach in Mararikkulam, Alappuzha, Kerala."
+short_description,places_around,meenkunnu-beach,Meenkunnu Beach,11.91216,75.31973,"34 characters: Beach in Azhikode, Kannur, Kerala."
+short_description,places_around,muzhappilangad-beach,Muzhappilangad Beach,11.79323,75.44407,"40 characters: Beach in Muzhappilangad, Kannur, Kerala."
+short_description,places_around,panambur-beach,Panambur Beach,12.936,74.803,32 characters: Popular city beach in Mangaluru.
+short_description,places_around,promenade-beach,Promenade Beach,11.9325,79.8358,31 characters: Human settlement in Puducherry.
+short_description,places_around,puthenthope-beach,Puthenthope Beach,8.57306,76.83667,"49 characters: Beach in Puthenthope, Thiruvananthapuram, Kerala."
+short_description,places_around,shankumugham-beach,Shankumugham Beach,8.4785,76.912,"36 characters: Beach in Thiruvananthapuram, Kerala."
+short_description,places_around,thottada-beach,Thottada Beach,11.8333,75.4,"34 characters: Beach in Kizhunna, Kannur, Kerala."
+short_description,places_around,edakkal-caves,Edakkal Caves,11.6315,76.23054,"25 characters: Caves in Wayanad, Kerala."
+short_description,places_around,pallikonda-perumal-temple-malayadippatti,"Pallikonda Perumal Temple, Malayadippatti",10.65417,78.89667,"57 characters: Hindu temple in Malaiyadippatti, Pudukkottai, Tamil Nadu."
+short_description,places_around,thalagireeshwarar-temple,Thalagireeshwarar Temple,12.10417,79.37861,"33 characters: Temple in Viluppuram, Tamil Nadu."
+short_description,places_around,varaha-cave-temple,Varaha Cave Temple,12.6167,80.025,"48 characters: Temple in Mettukuppam, Chengalpattu, Tamil Nadu."
+short_description,places_around,abbey-falls,Abbey Falls,12.4581,75.7166,"44 characters: Waterfall in Hebbettageri, Coorg, Karnataka."
+short_description,places_around,adyanpara-falls,Adyanpara Falls,11.35481,76.20338,"51 characters: Catching waterfall in Nilambur, Malappuram, Kerala."
+short_description,places_around,areekkal-waterfalls,Areekkal Waterfalls,9.9185,76.53717,"43 characters: Waterfalls in Pampakuda, Ernakulam, Kerala."
+short_description,places_around,athirappilly-falls,Athirappilly Falls,10.28472,76.56861,"40 characters: Waterfall in Kallana, Ernakulam, Kerala."
+short_description,places_around,catherine-falls,Catherine Falls,11.38464,76.85476,"50 characters: Waterfall in Halakkarai, The Nilgiris, Tamil Nadu."
+short_description,places_around,charpa-falls,Charpa Falls,10.30455,76.57981,"48 characters: Waterfall in Vazhachal Colony, Thrissur, Kerala."
+short_description,places_around,chunchanakatte-falls,Chunchanakatte Falls,12.50662,76.29067,"47 characters: Waterfall in Chunchanakatte, Mysuru, Karnataka."
+short_description,places_around,gaganachukki-falls,Gaganachukki Falls,12.29389,77.16861,"55 characters: Waterfall in Shivanasamudra, Chamarajanagar, Karnataka."
+short_description,places_around,hanumana-gundi-falls,Hanumana Gundi Falls,13.26951,75.15538,"47 characters: Waterfall in Shirlu, Chikkamagaluru, Karnataka."
+short_description,places_around,hebbe-falls,Hebbe Falls,13.54139,75.725,"39 characters: Waterfall in Chikkamagaluru, Karnataka."
+short_description,places_around,irupu-falls,Irupu Falls,11.96728,75.98377,"41 characters: Waterfall in Manchalli, Coorg, Karnataka."
+short_description,places_around,jhari-falls,Jhari Falls,13.42361,75.74097,"50 characters: Waterfall in Attigundi, Chikkamagaluru, Karnataka."
+short_description,places_around,kanthanpara-waterfalls,Kanthanpara Waterfalls,11.52297,76.1535,"43 characters: Waterfalls in Chooralmala, Wayanad, Kerala."
+short_description,places_around,katary-falls,Katary Falls,11.33803,76.73678,"49 characters: Waterfall in Thooratty, The Nilgiris, Tamil Nadu."
+short_description,places_around,kattikkayam-falls,Kattikkayam Falls,9.77586,76.80845,"42 characters: Waterfall in Moonnilavu, Kottayam, Kerala."
+short_description,places_around,keralamkundu-waterfalls,Keralamkundu Waterfalls,11.13234,76.38656,"42 characters: Waterfall in Kalikavu, Malappuram, Kerala."
+short_description,places_around,kiliyur-falls,Kiliyur Falls,11.76667,78.23333,"40 characters: Waterfall in Yercaud, Salem, Tamil Nadu."
+short_description,places_around,kumbhavurutty-waterfalls,Kumbhavurutty Waterfalls,9.08472,77.17278,"36 characters: Waterfall in Pathanamthitta, Kerala."
+short_description,places_around,kunchikal-falls,Kunchikal Falls,13.6947,75.01813,"30 characters: Waterfall in Udupi, Karnataka."
+short_description,places_around,kutladampatti-falls,Kutladampatti Falls,10.131,78.017,"44 characters: Waterfall in Vadipatti, Madurai, Tamil Nadu."
+short_description,places_around,mallalli-falls,Mallalli Falls,12.6,75.87,"45 characters: Water fall in Somawarapete, Coorg, Karnataka."
+short_description,places_around,marmala-waterfall,Marmala waterfall,9.71083,76.84903,"44 characters: Waterfall in Velathusseri, Kottayam, Kerala."
+short_description,places_around,meenmutty-falls,Meenmutty Falls,11.728,75.886,"37 characters: Waterfall in Korome, Wayanad, Kerala."
+short_description,places_around,mekedaatu,Mekedaatu,12.25818,77.44866,"40 characters: Waterfall in Bengaluru South, Karnataka."
+short_description,places_around,monkey-falls,Monkey Falls,10.45781,76.96889,"47 characters: Waterfall in Attakatty, Coimbatore, Tamil Nadu."
+short_description,places_around,palaruvi-falls,Palaruvi Falls,8.98026,77.16409,"39 characters: Waterfall in Aryankavu, Kollam, Kerala."
+short_description,places_around,perunthenaruvi-falls,Perunthenaruvi Falls,9.41314,76.87631,"43 characters: Waterfall in Ranni, Pathanamthitta, Kerala."
+short_description,places_around,soochipara-falls,Soochipara Falls,11.51139,76.16361,"42 characters: Waterfall in Chooralmala, Wayanad, Kerala."
+short_description,places_around,thalaiyar-falls,Thalaiyar Falls,10.22389,77.59861,"45 characters: Waterfall in Valaigiri, Dindigul, Tamil Nadu."
+short_description,places_around,thirparappu-waterfalls,Thirparappu Waterfalls,8.39133,77.25944,"48 characters: Waterfall in Kadayal, Kanniyakumari, Tamil Nadu."
+short_description,places_around,thusharagiri-falls,Thusharagiri Falls,11.47289,76.05417,"45 characters: Waterfall in Thusharagiri, Kozhikode, Kerala."
+short_description,places_around,ubbalamadugu-falls,Ubbalamadugu Falls,13.60972,79.84278,"38 characters: Waterfall in Tirupati, Andhra Pradesh."
+short_description,places_around,valanjanganam-falls,Valanjanganam Falls,9.56278,76.9775,"42 characters: Waterfall in Murinjapuzha, Idukki, Kerala."
+short_description,places_around,vattaparai-falls,Vattaparai Falls,8.26532,77.45103,"51 characters: Waterfall in Bhutapandi, Kanniyakumari, Tamil Nadu."
+short_description,places_around,vazhachal-falls,Vazhachal Falls,10.30142,76.59276,"48 characters: Waterfall in Vazhachal Colony, Thrissur, Kerala."
+short_description,places_around,anchuthengu-fort,Anchuthengu Fort,8.66268,76.76449,"52 characters: Building in Anchuthengu, Thiruvananthapuram, Kerala."
+short_description,places_around,arikady-fort,Arikady Fort,12.60222,74.93937,"35 characters: Fort in Arikady, Kasaragod, Kerala."
+short_description,places_around,attur-fort,Attur Fort,11.60353,78.60087,"33 characters: Fort in Attur, Salem, Tamil Nadu."
+short_description,places_around,bekal-fort,Bekal Fort,12.3929,75.0336,"39 characters: Fort in Karuvakkode, Kasaragod, Kerala."
+short_description,places_around,bengaluru-fort,Bengaluru Fort,12.96288,77.57596,"29 characters: Fort in Bengaluru, Karnataka."
+short_description,places_around,chandragiri-fort,Chandragiri Fort,12.46944,75.00325,"39 characters: Fort in Chaliyangod, Kasaragod, Kerala."
+short_description,places_around,chandragiri-fort-2,Chandragiri Fort,13.5825,79.30556,"46 characters: Fort in Chandragiri, Tirupati, Andhra Pradesh."
+short_description,places_around,devanahalli-fort,Devanahalli Fort,13.24957,77.70837,"48 characters: Village in Akkipete, Bengaluru North, Karnataka."
+short_description,places_around,dindigul-fort,Dindigul Fort,10.36056,77.96306,"29 characters: Fort in Dindigul, Tamil Nadu."
+short_description,places_around,fort-dansborg,Fort Dansborg,11.0246,79.8558,"54 characters: Danish fort in Sattangudi, Mayiladuthurai, Tamil Nadu."
+short_description,places_around,fort-emmanuel,Fort Emmanuel,9.96632,76.2391,"33 characters: Fort in Kochi, Ernakulam, Kerala."
+short_description,places_around,fort-geldria,Fort Geldria,13.41944,80.31639,"50 characters: Historic site in Pulicat, Thiruvallur, Tamil Nadu."
+short_description,places_around,fort-st-david,Fort St. David,11.74059,79.77935,"51 characters: Building in Vanniyarpalayam, Cuddalore, Tamil Nadu."
+short_description,places_around,fort-st-george,Fort St. George,13.07972,80.28694,"28 characters: Fort in Chennai, Tamil Nadu."
+short_description,places_around,fort-vijf-sinnen,Fort Vijf Sinnen,10.75,79.8333,42 characters: Fort used by the Dutch East India Company.
+short_description,places_around,kavaledurga-fort,Kavaledurga Fort,13.71879,75.12198,"40 characters: Fort in Kavaledurga, Shimoga, Karnataka."
+short_description,places_around,kenilworth-fort,Kenilworth Fort,12.73194,77.82361,"39 characters: Fort in Hosur, Krishnagiri, Tamil Nadu."
+short_description,places_around,madikeri-fort,Madikeri Fort,12.42085,75.73897,"33 characters: Fort in Mekeri, Coorg, Karnataka."
+short_description,places_around,manjarabad-fort,Manjarabad Fort,12.91,75.755,"38 characters: Fort in Hullahalli, Hassan, Karnataka."
+short_description,places_around,palakkad-fort,Palakkad Fort,10.76373,76.65669,"25 characters: Fort in Palakkad, Kerala."
+short_description,places_around,pallipuram-fort,Pallipuram Fort,10.17009,76.18098,"38 characters: Fort in Pallipuram, Ernakulam, Kerala."
+short_description,places_around,ratnagiri-fort,Ratnagiri Fort,13.81054,77.1303,"50 characters: Fort in Ratnagiri, Sri Sathya Sai, Andhra Pradesh."
+short_description,places_around,st-thomas-fort,St Thomas Fort,8.88161,76.56847,"23 characters: Fort in Kollam, Kerala."
+short_description,places_around,st-angelo-fort,St. Angelo Fort,11.85378,75.37243,"23 characters: Fort in Kannur, Kerala."
+short_description,places_around,sultan-battery-mangaluru,"Sultan Battery, Mangaluru",12.88961,74.82122,"59 characters: Historic site in Tanniru Bavi, Dakshina Kannada, Karnataka."
+short_description,places_around,tellicherry-fort,Tellicherry Fort,11.74817,75.48654,"35 characters: Fort in Thalassery, Kannur, Kerala."
+short_description,places_around,thirumayam-fort,Thirumayam Fort,10.2471,78.7508,"36 characters: Fortress in Pudukkottai, Tamil Nadu."
+short_description,places_around,tiruchirappalli-fort,Tiruchirappalli Fort,10.805,78.685,"45 characters: Historic site in Tiruchirappalli, Tamil Nadu."
+short_description,places_around,udayagiri-fort,Udayagiri Fort,8.24233,77.33508,"49 characters: Fort in Puliurkuruchi, Kanniyakumari, Tamil Nadu."
+short_description,places_around,vattakottai-fort,Vattakottai Fort,8.12567,77.56491,"57 characters: Historic site in Vattakkottai, Kanniyakumari, Tamil Nadu."
+short_description,places_around,bengaluru-palace,Bengaluru Palace,12.99853,77.5921,"31 characters: Palace in Bengaluru, Karnataka."
+short_description,places_around,kundadri,Kundadri,13.5575,75.17028,"36 characters: Hill in Hasangi, Shimoga, Karnataka."
+duplicate_coordinates,places_around,cave-temples-of-mahabalipuram,Cave Temples of Mahabalipuram,12.6167,80.1917,Descent of the Ganges (places_chengalpattu); Krishna Cave Temple (places_chengalpattu); Olakkannesvara Temple (places_chengalpattu); Panchapandava Cave Temple (places_chengalpattu); Mahishasuramardini Mandapa (places_around)
+short_description,places_around,cave-temples-of-mahabalipuram,Cave Temples of Mahabalipuram,12.6167,80.1917,"57 characters: Archaeological site in Pūnjeri, Chengalpattu, Tamil Nadu."
+short_description,places_around,chittaranjan-palace,Chittaranjan Palace,12.32228,76.61746,"27 characters: Hotel in Mysuru, Karnataka."
+short_description,places_around,daria-daulat-bagh,Daria Daulat Bagh,12.41978,76.69694,"48 characters: Palace in Baburayana Koppalu, Mandya, Karnataka."
+short_description,places_around,jaganmohan-palace,Jaganmohan Palace,12.30684,76.64986,"30 characters: Building in Mysuru, Karnataka."
+short_description,places_around,keeladi-excavation-site,Keeladi excavation site,9.86307,78.18209,"50 characters: ASI Archaeological site in Sivagangai, Tamil Nadu."
+short_description,places_around,kilimanoor-palace,Kilimanoor palace,8.76278,76.86556,"55 characters: Palace in Chemmarathumukku, Thiruvananthapuram, Kerala."
+short_description,places_around,lakshmipuram-palace,Lakshmipuram Palace,9.4386,76.533,"42 characters: Palace in Changanassery, Kottayam, Kerala."
+short_description,places_around,lalitha-mahal,Lalitha Mahal,12.298,76.693,"30 characters: Building in Mysuru, Karnataka."
+short_description,places_around,mattancherry-palace,Mattancherry Palace,9.95827,76.25936,"35 characters: Palace in Kochi, Ernakulam, Kerala."
+short_description,places_around,mysore-palace,Mysore Palace,12.30389,76.65444,"39 characters: Historical palace in Mysuru, Karnataka."
+short_description,places_around,nalknad-palace,Nalknad Palace,12.243,75.70161,"35 characters: Palace in Bavali, Coorg, Karnataka."
+short_description,places_around,padmanabhapuram-palace,Padmanabhapuram Palace,8.25092,77.3267,"53 characters: Palace in Padmanabhapuram, Kanniyakumari, Tamil Nadu."
+short_description,places_around,phantom-rock,Phantom Rock,11.63663,76.20461,"52 characters: Archaeological site in Ambalavayal, Wayanad, Kerala."
+short_description,places_around,samanar-hills,Samanar Hills,9.92278,78.0472,"52 characters: Hills in Nagamalai Pudukkottai, Madurai, Tamil Nadu."
+short_description,places_around,shakthan-thampuran-palace,Shakthan Thampuran Palace,10.53118,76.21626,"40 characters: Palace in Chembukkavu, Thrissur, Kerala."
+short_description,places_around,sri-moolam-thirunal-palace,Sri Moolam Thirunal Palace,8.88355,76.59243,"25 characters: Palace in Kollam, Kerala."
+short_description,places_around,talakadu,Talakadu,12.22,77.03,"53 characters: Old temple town on the Kaveri, partly buried in sand."
+short_description,places_around,tamukkam-palace,Tamukkam Palace,9.93101,78.13252,"37 characters: Heritage site in Madurai, Tamil Nadu."
+short_description,places_around,thevally-palace,Thevally Palace,8.90291,76.57955,"25 characters: Palace in Kollam, Kerala."
+short_description,places_around,thirumalai-nayakkar-mahal,Thirumalai Nayakkar Mahal,9.91488,78.1243,"43 characters: 17th-century palace in Madurai, Tamil Nadu."
+short_description,places_around,tipu-sultan-s-summer-palace,Tipu Sultan's Summer Palace,12.95949,77.57357,"33 characters: Building in Bengaluru, Karnataka."
+short_description,places_around,agastya-mala,Agastya Mala,8.6163,77.2461,"36 characters: Mountain in Tirunelveli, Tamil Nadu."
+short_description,places_around,ambukuthi-mala,Ambukuthi mala,11.62979,76.23396,"24 characters: Hill in Wayanad, Kerala."
+short_description,places_around,anginda-peak,Anginda peak,11.1865,76.4573,"25 characters: Peak in Palakkad, Kerala."
+short_description,places_around,antara-gange,Antara Gange,13.14242,78.10056,"29 characters: Mountain in Kolar, Karnataka."
+short_description,places_around,baba-budangiri,Baba Budangiri,13.52,75.75,"52 characters: Mountain in Kesavinamane, Chikkamagaluru, Karnataka."
+short_description,places_around,banasura-hill,Banasura Hill,11.69417,75.90806,"30 characters: Mountain in Kozhikode, Kerala."
+short_description,places_around,chamundi-hills,Chamundi Hills,12.273,76.67,"42 characters: Hills in Chamundipuram, Mysuru, Karnataka."
+short_description,places_around,chandragiri-hill,Chandragiri Hill,12.86194,76.48722,"40 characters: Hill in Jinnathapura, Hassan, Karnataka."
+short_description,places_around,chembra-peak,Chembra Peak,11.51222,76.08944,"35 characters: Mountain peak in Kozhikode, Kerala."
+short_description,places_around,ezhimala-hill,Ezhimala Hill,12.03333,75.2,"38 characters: Mountain in Ettikulam, Kannur, Kerala."
+short_description,places_around,horsley-hills,Horsley Hills,13.65087,78.39653,"50 characters: Hills in Mogasalamarri, Annamayya, Andhra Pradesh."
+short_description,places_around,jawadu-hills,Jawadu Hills,12.58333,78.83333,"51 characters: Hills in Chinnagirivalasai, Tirupattur, Tamil Nadu."
+short_description,places_around,kodachadri,Kodachadri,13.86083,74.87472,"31 characters: Mountain in Shimoga, Karnataka."
+short_description,places_around,meenuliyan-para,Meenuliyan Para,10.0017,76.8639,"46 characters: Mountain peak in Thattekkanni, Idukki, Kerala."
+short_description,places_around,paithalmala,Paithalmala,12.1701,75.5567,"43 characters: Hill station in Manjapullu, Kannur, Kerala."
+short_description,places_around,perumal-peak,Perumal Peak,10.30028,77.56583,"58 characters: Mountain in Gandhi Nagar B. L. Shed, Dindigul, Tamil Nadu."
+short_description,places_around,ponmudi,Ponmudi,8.7599,77.1169,"52 characters: Hill station in Ponmudi, Thiruvananthapuram, Kerala."
+short_description,places_around,pushpagiri,Pushpagiri,12.66667,75.68333,"39 characters: Hill in Heggadahalli, Coorg, Karnataka."
+short_description,places_around,rangaswamy-peak-and-pillar,Rangaswamy Peak and Pillar,11.45556,77.33333,"56 characters: Tourist attraction in Singiripalayam, Erode, Tamil Nadu."
+short_description,places_around,ranipuram,Ranipuram,12.42738,75.35301,"40 characters: Mountain in Panathur, Kasaragod, Kerala."
+short_description,places_around,savandurga,Savandurga,12.91965,77.29288,"47 characters: Hill in Savandurga, Bengaluru South, Karnataka."
+short_description,places_around,shivagange,Shivagange,13.16806,77.22222,"51 characters: Mountain in Shivagange, Bengaluru North, Karnataka."
+short_description,places_around,tadiandamol,Tadiandamol,12.21667,75.66667,"39 characters: Third highest peak in Coorg, Karnataka."
+short_description,places_around,vagamon,Vagamon,9.68778,76.90694,"55 characters: Hill station with meadows, pine forest and tea gardens."
+short_description,places_around,vindhyagiri-hill,Vindhyagiri Hill,12.85361,76.48444,"44 characters: Hill in Shravanabelagola, Hassan, Karnataka."
+short_description,places_around,amaravathi-dam,Amaravathi Dam,10.41067,77.26,"54 characters: Lake or dam in Amaravathi Nagar, Tiruppur, Tamil Nadu."
+short_description,places_around,anathode-dam,Anathode Dam,9.34167,77.15056,"38 characters: Lake or dam in Pathanamthitta, Kerala."
+short_description,places_around,aruvikkara-dam,Aruvikkara Dam,8.57278,77.02056,"54 characters: Lake or dam in Aruvikkara, Thiruvananthapuram, Kerala."
+short_description,places_around,ashtamudi-lake,Ashtamudi Lake,8.9609,76.5817,"38 characters: Lake in Thekkumbhagam, Kollam, Kerala."
+short_description,places_around,bahour-lake,Bahour Lake,11.8268,79.7373,"41 characters: Lake in Bahour, Puducherry (Pondicherry)."
+short_description,places_around,banasura-sagar-dam,Banasura Sagar Dam,11.67028,75.95556,"40 characters: Lake or dam in Vythiri, Wayanad, Kerala."
+short_description,places_around,bhoothathankettu,Bhoothathankettu,10.13639,76.66222,"44 characters: Dam across Periyar river, Ernakulam, Kerala."
+short_description,places_around,cheruthoni-dam,Cheruthoni Dam,9.84528,76.96694,"42 characters: Lake or dam in Cheruthoni, Idukki, Kerala."
+short_description,places_around,chimmini-dam,Chimmini Dam,10.4391,76.4604,"32 characters: Lake or dam in Thrissur, Kerala."
+short_description,places_around,erattayar-dam,Erattayar Dam,9.80972,77.10556,"42 characters: Lake or dam in Santhigram, Idukki, Kerala."
+short_description,places_around,gavi-dam,Gavi Dam,9.4412,77.16,"44 characters: Lake or dam in Gavi, Pathanamthitta, Kerala."
+short_description,places_around,harangi-dam,Harangi Dam,12.49167,75.90556,"32 characters: Lake or dam in Coorg, Karnataka."
+short_description,places_around,hebbal-lake,Hebbal lake,13.04667,77.58667,"29 characters: Lake in Bengaluru, Karnataka."
+short_description,places_around,hesaraghatta-lake,Hesaraghatta Lake,13.15,77.49,"49 characters: Lake in Hesaraghatta, Bengaluru Urban, Karnataka."
+short_description,places_around,idamalayar-dam,Idamalayar Dam,10.22167,76.70583,"45 characters: Lake or dam in Makarachal, Ernakulam, Kerala."
+short_description,places_around,idukki-dam,Idukki Dam,9.85,76.96667,"42 characters: Lake or dam in Cheruthoni, Idukki, Kerala."
+short_description,places_around,kabini-dam,Kabini dam,11.9734,76.3528,"43 characters: Lake or dam in Agatturu, Mysuru, Karnataka."
+short_description,places_around,kakkayam-dam,Kakkayam Dam,11.55126,75.92441,"50 characters: Lake or dam in Vallayil Thazhe, Kozhikode, Kerala."
+short_description,places_around,kakki-dam,Kakki Dam,9.325,77.14222,"38 characters: Lake or dam in Pathanamthitta, Kerala."
+short_description,places_around,kallanai-dam,Kallanai Dam,10.831,78.8189,"45 characters: Lake or dam in Thogur, Thanjavur, Tamil Nadu."
+short_description,places_around,kallarkutty-dam,Kallarkutty Dam,11.97944,75.60889,"40 characters: Lake or dam in Kuyiloor, Kannur, Kerala."
+short_description,places_around,kanhira-puzhan-dam,Kanhira Puzhan Dam,10.98583,76.53833,"46 characters: Lake or dam in Kanjirapuzha, Palakkad, Kerala."
+short_description,places_around,karanji-lake,Karanji Lake,12.30278,76.67361,"26 characters: Lake in Mysuru, Karnataka."
+short_description,places_around,karapuzha-dam,Karapuzha Dam,11.61754,76.17204,"39 characters: Lake or dam in Muttil, Wayanad, Kerala."
+short_description,places_around,karuppanadhi-dam,Karuppanadhi Dam,9.13764,77.30353,"49 characters: Lake or dam in Kadayanallur, Tenkasi, Tamil Nadu."
+short_description,places_around,kodiveri-dam,Kodiveri Dam,11.47306,77.29639,"43 characters: Lake or dam in Kodiveri, Erode, Tamil Nadu."
+short_description,places_around,kolavai-lake,Kolavai Lake,12.71041,79.9892,"49 characters: Lake in Rajākulipettai, Chengalpattu, Tamil Nadu."
+short_description,places_around,krishna-raja-sagara,Krishna Raja Sagara,12.41611,76.57389,"50 characters: Reservoir in Krishnarajasagara, Mandya, Karnataka."
+short_description,places_around,kukkarahalli-lake,Kukkarahalli lake,12.3,76.63,"26 characters: Lake in Mysuru, Karnataka."
+short_description,places_around,kulamavu-dam,Kulamavu Dam,9.80294,76.89611,"40 characters: Lake or dam in Kulamavu, Idukki, Kerala."
+short_description,places_around,lingambudhi-lake,Lingambudhi Lake,12.26937,76.61198,"52 characters: Lake in Mysore University Layout, Mysuru, Karnataka."
+short_description,places_around,madiwala-lake,Madiwala Lake,12.90778,77.61667,"29 characters: Lake in Bengaluru, Karnataka."
+short_description,places_around,malampuzha-dam,Malampuzha Dam,10.8305,76.68375,"44 characters: Lake or dam in Malampuzha, Palakkad, Kerala."
+short_description,places_around,malankara-dam,Malankara Dam,9.85278,76.74472,"43 characters: Lake or dam in Challavayal, Idukki, Kerala."
+short_description,places_around,mananchira,Mananchira,11.25442,75.77997,"26 characters: Lake in Kozhikode, Kerala."
+short_description,places_around,mangalam-dam,Mangalam Dam,10.50917,76.535,"32 characters: Lake or dam in Palakkad, Kerala."
+short_description,places_around,manimuthar-dam,Manimuthar Dam,8.6538,77.41342,"58 characters: Lake or dam in Kallidaikurichchi, Tirunelveli, Tamil Nadu."
+short_description,places_around,manjalar-dam,Manjalar Dam,10.19556,77.63361,"47 characters: Lake or dam in Kamakkapatti, Theni, Tamil Nadu."
+short_description,places_around,marlimund-lake,Marlimund Lake,11.43013,76.69755,"52 characters: A reservoir in Kulisholai, The Nilgiris, Tamil Nadu."
+short_description,places_around,mettur-dam,Mettur Dam,11.801,77.80983,"41 characters: Lake or dam in Mettur, Salem, Tamil Nadu."
+short_description,places_around,moozhiyar-dam,Moozhiyar Dam,9.30778,77.06556,"38 characters: Lake or dam in Pathanamthitta, Kerala."
+short_description,places_around,mullaperiyar-dam,Mullaperiyar Dam,9.52861,77.14417,"44 characters: Lake or dam in Vallakkadavu, Idukki, Kerala."
+short_description,places_around,neyyar-dam,Neyyar Dam,8.53472,77.14583,"53 characters: Lake or dam in Kallikkad, Thiruvananthapuram, Kerala."
+short_description,places_around,ousteri-lake,Ousteri Lake,11.955,79.745,"49 characters: Lake in Thondamanatham, Puducherry (Pondicherry)."
+short_description,places_around,pamba-dam,Pamba Dam,9.39028,77.16,"38 characters: Lake or dam in Pathanamthitta, Kerala."
+short_description,places_around,papanasam-dam,Papanasam Dam,8.65107,77.31099,"39 characters: Lake or dam in Tirunelveli, Tamil Nadu."
+short_description,places_around,parambikulam-dam,Parambikulam Dam,10.37778,76.76417,"32 characters: Lake or dam in Palakkad, Kerala."
+short_description,places_around,paravur-kayal,Paravur Kayal,8.81667,76.66667,"35 characters: Lake in Nedungolam, Kollam, Kerala."
+short_description,places_around,pazhassi-dam,Pazhassi Dam,11.97833,75.61194,"40 characters: Lake or dam in Kuyiloor, Kannur, Kerala."
+short_description,places_around,pechiparai-reservoir,Pechiparai Reservoir,8.451,77.31571,"51 characters: Reservoir in Pechiparai, Kanniyakumari, Tamil Nadu."
+short_description,places_around,peechi-dam,Peechi Dam,10.53,76.37,51 characters: Dam situated 22 km outside Thrissur City in Kerala.
+short_description,places_around,peppara-dam,Peppara Dam,8.623,77.138,"56 characters: Lake or dam in Podiyalakala, Thiruvananthapuram, Kerala."
+short_description,places_around,peringalkuthu-dam,Peringalkuthu Dam,10.3152,76.6344,"47 characters: Lake or dam in Peringalkuthu, Thrissur, Kerala."
+short_description,places_around,perunchani-dam,Perunchani Dam,8.36444,77.35778,"51 characters: Lake or dam in Ponmanai, Kanniyakumari, Tamil Nadu."
+short_description,places_around,peruvannamuzhi-dam,Peruvannamuzhi Dam,11.62972,75.82361,"45 characters: Lake or dam in Chembanoda, Kozhikode, Kerala."
+short_description,places_around,ponmudi-dam,Ponmudi Dam,9.96028,77.05667,"42 characters: Lake or dam in Konnathady, Idukki, Kerala."
+short_description,places_around,pookode-lake,Pookode Lake,11.54246,76.02722,"33 characters: Lake in Pookode, Wayanad, Kerala."
+short_description,places_around,porur-lake,Porur Lake,13.03422,80.15065,"58 characters: Water resource for people residing in Chennai, Tamil Nadu."
+short_description,places_around,pothundi-dam,Pothundi Dam,10.54488,76.62549,"42 characters: Lake or dam in Pothundy, Palakkad, Kerala."
+short_description,places_around,pulicat-lake,Pulicat Lake,13.56583,80.17472,"51 characters: Brackish water in Irakam, Tirupati, Andhra Pradesh."
+short_description,places_around,puzhal-lake,Puzhal Lake,13.16667,80.17153,"44 characters: Reservoir in Avadi, Thiruvallur, Tamil Nadu."
+short_description,places_around,sankey-tank,Sankey tank,13.00778,77.57547,"43 characters: Man-made lake/tank in Bengaluru, Karnataka."
+short_description,places_around,sasthamcotta-lake,Sasthamcotta Lake,9.03,76.63,"37 characters: Lake in Sasthamkotta, Kollam, Kerala."
+short_description,places_around,sathanur-dam,Sathanur Dam,12.1843,78.8479,"42 characters: Lake or dam in Tiruvannamalai, Tamil Nadu."
+short_description,places_around,sengulam-dam,Sengulam Dam,10.01083,77.03278,"42 characters: Lake or dam in Thokkupara, Idukki, Kerala."
+short_description,places_around,servalar-dam,Servalar Dam,8.69004,77.30482,"39 characters: Lake or dam in Tirunelveli, Tamil Nadu."
+short_description,places_around,shanmuganathi-dam,Shanmuganathi Dam,9.73208,77.35427,"53 characters: Lake or dam in Kamayagoundanpatti, Theni, Tamil Nadu."
+short_description,places_around,sholavaram-lake,Sholavaram Lake,13.22757,80.15024,"44 characters: Lake in Sholavaram, Thiruvallur, Tamil Nadu."
+short_description,places_around,sholayar-dam,Sholayar Dam,10.32129,76.73519,"32 characters: Lake or dam in Thrissur, Kerala."
+short_description,places_around,siruvani-dam,Siruvani Dam,10.9767,76.642,"32 characters: Lake or dam in Palakkad, Kerala."
+short_description,places_around,solaiyar-dam,Solaiyar Dam,10.29927,76.88049,"54 characters: Lake or dam in Sholayar Nagar, Coimbatore, Tamil Nadu."
+short_description,places_around,stanley-reservoir,Stanley Reservoir,11.9,77.83333,"46 characters: Reservoir in Keeraikaranur, Salem, Tamil Nadu."
+short_description,places_around,thenmala-dam,Thenmala Dam,8.95472,77.07,"40 characters: Lake or dam in Thenmala, Kollam, Kerala."
+short_description,places_around,thippagondanahalli-reservoir,Thippagondanahalli Reservoir,12.97333,77.3425,"55 characters: Reservoir in Goravanahalli, Bengaluru North, Karnataka."
+short_description,places_around,thirumoorthy-dam,Thirumoorthy Dam,10.485,77.154,"50 characters: Lake or dam in Thirumoorthy, Tiruppur, Tamil Nadu."
+short_description,places_around,vaigai-dam,Vaigai Dam,10.0533,77.5897,"48 characters: Lake or dam in Vaigai Puthur, Theni, Tamil Nadu."
+short_description,places_around,vazhani-dam,Vazhani Dam,10.637,76.307,"32 characters: Lake or dam in Thrissur, Kerala."
+short_description,places_around,veeranam-lake,Veeranam Lake,11.33611,79.54444,"58 characters: Artificial lake in Kattumannarkoil, Cuddalore, Tamil Nadu."
+short_description,places_around,vellayani-lake,Vellayani Lake,8.4,76.98333,"35 characters: Lake in Thiruvananthapuram, Kerala."
+short_description,places_around,vembanad,Vembanad,9.85,76.35,"38 characters: Lake in Perumbalam, Alappuzha, Kerala."
+short_description,places_around,walayar-dam,Walayar Dam,10.84444,76.85194,"49 characters: Lake or dam in Solakarai, Coimbatore, Tamil Nadu."
+short_description,places_around,aloyseum,Aloyseum,12.8577,74.87145,"49 characters: Museum in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,anna-science-centre,Anna Science Centre,10.76886,78.70314,"38 characters: Museum in Tiruchirappalli, Tamil Nadu."
+short_description,places_around,arakkal-museum,Arakkal Museum,11.8594,75.3784,"25 characters: Museum in Kannur, Kerala."
+short_description,places_around,archaeological-museum-thrissur,"Archaeological Museum, Thrissur",10.5312,76.2164,"40 characters: Museum in Chembukkavu, Thrissur, Kerala."
+short_description,places_around,birla-planetarium,Birla Planetarium,13.012,80.2437,30 characters: Planetarium museum in Chennai.
+short_description,places_around,chennai-rail-museum,Chennai Rail Museum,13.10028,80.2075,"35 characters: Rail museum in Chennai, Tamil Nadu."
+short_description,places_around,gandhi-memorial-museum,Gandhi Memorial Museum,9.92992,78.13859,"50 characters: Memorial museum for Gandhi in Madurai, Tamil Nadu."
+short_description,places_around,gass-forest-museum,Gass Forest Museum,11.0136,76.9458,"56 characters: Natural history museum in Perur, Coimbatore, Tamil Nadu."
+short_description,places_around,gedee-car-museum,Gedee Car Museum,11.00664,76.97793,"45 characters: Vintage car museum in Coimbatore, Tamil Nadu."
+short_description,places_around,government-museum-bengaluru,"Government Museum, Bengaluru",12.9747,77.5958,"31 characters: Museum in Bengaluru, Karnataka."
+short_description,places_around,government-museum-chennai,"Government Museum, Chennai",13.07065,80.25729,"30 characters: Museum in Chennai, Tamil Nadu."
+short_description,places_around,government-museum-salem,"Government Museum, Salem",11.67716,78.14452,"38 characters: Museum in Meyyanur, Salem, Tamil Nadu."
+short_description,places_around,government-museum-tiruchirappalli,"Government Museum, Tiruchirappalli",10.825,78.6958,"40 characters: Building in Tiruchirappalli, Tamil Nadu."
+short_description,places_around,gundert-museum,Gundert Museum,11.7678,75.4807,"46 characters: Heritage museum in Thalassery, Kannur, Kerala."
+short_description,places_around,hal-aerospace-museum,HAL Aerospace Museum,12.95543,77.68139,"51 characters: Aviation museum in Airport-Varthur road, Bangalore."
+short_description,places_around,hill-palace,Hill Palace,9.9528,76.3639,"47 characters: Archeological museum, heritage museum in Kochi."
+short_description,places_around,indo-portuguese-museum,Indo-Portuguese Museum,9.9621,76.24,"35 characters: Museum in Kochi, Ernakulam, Kerala."
+short_description,places_around,international-coir-museum,International Coir Museum,9.56311,76.32827,"52 characters: Museum by coir board in Kalavoor, Alappuzha, Kerala."
+short_description,places_around,kempegowda-museum,Kempegowda Museum,12.97409,77.61075,"33 characters: Building in Bengaluru, Karnataka."
+short_description,places_around,kerala-museum,Kerala Museum,10.03814,76.31434,"41 characters: Museum in Kalamassery, Ernakulam, Kerala."
+short_description,places_around,kerala-science-and-technology-museum,Kerala Science and Technology Museum,8.5097,76.9465,"45 characters: Science Museum in Thiruvananthapuram, Kerala."
+short_description,places_around,kerala-soil-museum,Kerala Soil Museum,8.5376,76.9375,"42 characters: Soil museum in Thiruvananthapuram, Kerala."
+short_description,places_around,keralam-museum-of-history-and-heritage,Keralam - Museum of History and Heritage,8.50818,76.95381,"37 characters: Museum in Thiruvananthapuram, Kerala."
+short_description,places_around,koyikkal-palace,Koyikkal Palace,8.6092,77.003,"49 characters: Palace in Nedumangad, Thiruvananthapuram, Kerala."
+short_description,places_around,krishnapuram-palace,Krishnapuram Palace,9.1503,76.5088,"42 characters: Palace in Krishnapuram, Alappuzha, Kerala."
+short_description,places_around,kulathupuzha-forest-museum,Kulathupuzha Forest Museum,8.90632,77.05734,"39 characters: Museum in Kulathupuzha, Kollam, Kerala."
+short_description,places_around,lockhart-tea-museum,Lockhart Tea Museum,10.0543,77.1091,"40 characters: Tea Museum in Devikulam, Idukki, Kerala."
+short_description,places_around,museum-of-art-photography,Museum of Art & Photography,12.97455,77.59683,"41 characters: Art museum based in Bengaluru, Karnataka."
+short_description,places_around,mysore-sand-sculpture-museum,Mysore Sand Sculpture Museum,12.29498,76.682,"49 characters: First sand sculpture museum in Mysuru, Karnataka."
+short_description,places_around,mysuru-rail-museum,Mysuru Rail Museum,12.31632,76.64334,"36 characters: Railway museum in Mysuru, Karnataka."
+short_description,places_around,napier-museum,Napier Museum,8.5089,76.9551,"37 characters: Museum in Thiruvananthapuram, Kerala."
+short_description,places_around,national-art-gallery-chennai,"National Art Gallery, Chennai",13.06944,80.25583,"30 characters: Museum in Chennai, Tamil Nadu."
+short_description,places_around,national-gallery-of-modern-art-bengaluru,"National Gallery of Modern Art, Bengaluru",12.98975,77.58815,"48 characters: National and art museum in Bengaluru, Karnataka."
+short_description,places_around,palm-leaf-manuscript-museum-thiruvananthapuram,"Palm Leaf Manuscript Museum, Thiruvananthapuram",8.4862,76.9403,"37 characters: Museum in Thiruvananthapuram, Kerala."
+short_description,places_around,payana-museum,Payana Museum,12.3899,76.6691,"54 characters: Automotive museum in Naguvanahalli, Mandya, Karnataka."
+short_description,places_around,pazhassi-raja-archaeological-museum,Pazhassi Raja Archaeological Museum,11.2927,75.7782,"41 characters: Museum in Eranhipalam, Kozhikode, Kerala."
+short_description,places_around,pondicherry-museum,Pondicherry Museum,11.93417,79.83472,26 characters: An art and history museum.
+short_description,places_around,regional-museum-of-natural-history-mysore,Regional Museum of Natural History Mysore,12.30585,76.6741,"28 characters: Museum in Mysuru, Karnataka."
+short_description,places_around,saraswathi-mahal-library,Saraswathi Mahal Library,10.79139,79.13611,"43 characters: Library in Thanjavur (Tanjore), Tamil Nadu."
+short_description,places_around,sardar-vallabhbhai-patel-police-museum,Sardar Vallabhbhai Patel Police Museum,8.8845,76.594,"32 characters: Police Museum in Kollam, Kerala."
+short_description,places_around,swami-vivekananda-planetarium,Swami Vivekananda Planetarium,12.8687,74.83845,"57 characters: 3D planetarium in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,tamil-nadu-police-museum,Tamil Nadu Police Museum,13.07412,80.26261,"45 characters: Police history museum in Chennai, Tamil Nadu."
+short_description,places_around,teak-museum,Teak Museum,11.3001,76.2504,"39 characters: Museum in Nilambur, Malappuram, Kerala."
+short_description,places_around,thanjavur-maratha-palace,Thanjavur Maratha Palace,10.79133,79.13624,"32 characters: Palace in Thanjavur, Tamil Nadu."
+short_description,places_around,vivekanandar-illam,Vivekanandar Illam,13.0492,80.2803,"30 characters: Museum in Chennai, Tamil Nadu."
+short_description,places_around,wayanad-heritage-museum,Wayanad Heritage Museum,11.6193,76.2105,"39 characters: Museum in Ambalavayal, Wayanad, Kerala."
+short_description,places_around,tharangambadi-maritime-museum,tharangambadi maritime museum,11.02589,79.85492,"58 characters: Maritime museum in Sattangudi, Mayiladuthurai, Tamil Nadu."
+short_description,places_around,adventure-park-kollam,"Adventure Park, Kollam",8.89722,76.5849,"23 characters: Park in Kollam, Kerala."
+short_description,places_around,arignar-anna-zoological-park,Arignar Anna Zoological Park,12.885,80.0953,"43 characters: Park in Vandalur, Chengalpattu, Tamil Nadu."
+short_description,places_around,bengaluru-aquarium,Bengaluru Aquarium,12.9765,77.5985,"33 characters: Aquarium in Bengaluru, Karnataka."
+short_description,places_around,changampuzha-park,Changampuzha Park,10.01639,76.30222,"32 characters: Urban park in Ernakulam, Kerala."
+short_description,places_around,cubbon-park,Cubbon Park,12.975,77.59333,"29 characters: Park in Bengaluru, Karnataka."
+short_description,places_around,freedom-park-bangalore,"Freedom Park, Bangalore",12.97727,77.58184,"36 characters: Public park in Bengaluru, Karnataka."
+short_description,places_around,jatayu-nature-park,Jatayu Nature Park,8.86589,76.86731,"33 characters: Park in Kuriyode, Kollam, Kerala."
+short_description,places_around,kurumbapatti-zoological-park,Kurumbapatti Zoological Park,11.74415,78.17094,"35 characters: Park in Yercaud, Salem, Tamil Nadu."
+short_description,places_around,lalbagh-botanical-garden-bangalore,"Lalbagh Botanical Garden, Bangalore",12.95,77.59,"41 characters: Botanical garden in Bengaluru, Karnataka."
+short_description,places_around,madhavaram-botanical-garden,Madhavaram botanical garden,13.14912,80.24294,"40 characters: Botanical garden in Chennai, Tamil Nadu."
+short_description,places_around,mango-meadows,Mango Meadows,9.74378,76.47211,"35 characters: Place in Kallara, Kottayam, Kerala."
+short_description,places_around,mysore-zoo,Mysore Zoo,12.3008,76.6677,"26 characters: Park in Mysuru, Karnataka."
+short_description,places_around,natesan-park,Natesan Park,13.0375,80.23611,17 characters: Park in T. Nagar.
+short_description,places_around,national-fossil-wood-park-tiruvakkarai,"National Fossil Wood Park, Tiruvakkarai",12.0261,79.6516,"31 characters: Park in Viluppuram, Tamil Nadu."
+short_description,places_around,national-military-memorial,National Military Memorial,12.98552,77.59046,"40 characters: Indian memorial in Bengaluru, Karnataka."
+short_description,places_around,panagal-park,Panagal Park,13.0413,80.2331,"41 characters: Park and locality in Chennai, Tamil Nadu."
+short_description,places_around,parassinikkadavu-snake-park,Parassinikkadavu Snake Park,11.9902,75.3893,"38 characters: Snake Park in Anthoor, Kannur, Kerala."
+short_description,places_around,semmozhi-poonga,Semmozhi Poonga,13.05238,80.25104,"40 characters: Botanical garden in Chennai, Tamil Nadu."
+short_description,places_around,thiruvananthapuram-zoo,Thiruvananthapuram Zoo,8.51173,76.955,"35 characters: Park in Thiruvananthapuram, Kerala."
+short_description,places_around,tholkappia-poonga,Tholkappia Poonga,13.02024,80.265,"28 characters: Park in Chennai, Tamil Nadu."
+short_description,places_around,thrissur-zoo,Thrissur Zoo,10.53,76.2228,"38 characters: Park in Chembukkavu, Thrissur, Kerala."
+short_description,places_around,tropical-botanical-garden-and-research-institute,Tropical Botanical Garden and Research Institute,8.5036,76.9521,"56 characters: Botany research institute in Thiruvananthapuram, Kerala."
+short_description,places_around,adikesava-perumal-temple,Adikesava Perumal Temple,8.32972,77.26583,"44 characters: Temple in Attoor, Kanniyakumari, Tamil Nadu."
+short_description,places_around,akkana-basadi,Akkana Basadi,12.8596,76.48891,"51 characters: Jain temple in Shravanabelagola, Hassan, Karnataka."
+short_description,places_around,aluva-mahadeva-temple,Aluva Mahadeva Temple,10.11707,76.35354,"28 characters: Shiva Temple, Kochi, Kerala."
+short_description,places_around,ambalappuzha-sri-krishna-temple,Ambalappuzha Sri Krishna Temple,9.3836,76.3695,"47 characters: Hindu temple in Ambalapuzha, Alappuzha, Kerala."
+short_description,places_around,amrutesvara-temple,Amrutesvara Temple,13.74148,75.85369,"54 characters: Hindu temple in Amrutapura, Chikkamagaluru, Karnataka."
+short_description,places_around,ananthapura-lake-temple,Ananthapura Lake Temple,12.58417,74.98222,"51 characters: Historic Hindu temple in Naikap, Kasaragod, Kerala."
+short_description,places_around,aranmula-parthasarathy-temple,Aranmula Parthasarathy Temple,9.32778,76.68833,"53 characters: Hindu temple in Kozhencherry, Pathanamthitta, Kerala."
+short_description,places_around,arattupuzha-temple,Arattupuzha Temple,10.4184,76.23004,"41 characters: Hindu temple in Urakam, Thrissur, Kerala."
+short_description,places_around,armenian-church-chennai,"Armenian Church, Chennai",13.0891,80.2873,"39 characters: Armenian church in Chennai, Tamil Nadu."
+short_description,places_around,ashtabujakaram,Ashtabujakaram,12.81667,79.71667,"34 characters: Temple in Kanchipuram, Tamil Nadu."
+short_description,places_around,atcheeswarar-temple,Atcheeswarar Temple,12.401,79.8177,"49 characters: Temple in Acharapakkam, Chengalpattu, Tamil Nadu."
+short_description,places_around,athar-jamad-masjid,Athar Jamad Masjid,10.99369,76.96033,"42 characters: Mosque in Ward 83, Coimbatore, Tamil Nadu."
+short_description,places_around,attukal-temple,Attukal Temple,8.47,76.96,"43 characters: Hindu shrine in Thiruvananthapuram, Kerala."
+short_description,places_around,basilica-of-the-sacred-heart-of-jesus,Basilica of the Sacred Heart of Jesus,11.92626,79.82704,26 characters: Pondicherry in Puducherry.
+short_description,places_around,begumpur-mosque-dindigul,"Begumpur Mosque, Dindigul",10.35671,77.96546,"31 characters: Mosque in Dindigul, Tamil Nadu."
+short_description,places_around,cheraman-juma-masjid,Cheraman Juma Masjid,10.21285,76.20209,"40 characters: Mosque in Kodungallur, Thrissur, Kerala."
+short_description,places_around,chitharal-jain-monuments,Chitharal Jain Monuments,8.33213,77.23818,"49 characters: Building in Chitharal, Kanniyakumari, Tamil Nadu."
+short_description,places_around,choorakkottukavu-bhagavathy-temple,Choorakkottukavu Bhagavathy Temple,10.55957,76.17738,"38 characters: Temple in Muthuvara, Thrissur, Kerala."
+short_description,places_around,chottanikkara-temple,Chottanikkara Temple,9.933,76.391,"39 characters: Bhagavathi temple in Ernakulam, Kerala."
+short_description,places_around,dharmaraya-swamy-temple,Dharmaraya Swamy Temple,12.96544,77.58339,"33 characters: Building in Bengaluru, Karnataka."
+short_description,places_around,dharmasthala-temple,Dharmasthala Temple,12.96012,75.37836,"52 characters: Temple in Dharmasthala, Dakshina Kannada, Karnataka."
+short_description,places_around,dodda-ganeshana-gudi,Dodda Ganeshana Gudi,12.94289,77.56821,"31 characters: Temple in Bengaluru, Karnataka."
+short_description,places_around,draupadi-ratha,Draupadi Ratha,12.61656,80.19152,"50 characters: Hindu temple in Pūnjeri, Chengalpattu, Tamil Nadu."
+short_description,places_around,ganesha-ratha,Ganesha Ratha,12.6184,80.1925,"44 characters: Temple in Pūnjeri, Chengalpattu, Tamil Nadu."
+short_description,places_around,gokarnanatheshwara-temple,Gokarnanatheshwara Temple,12.87612,74.83155,"49 characters: Temple in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,halasuru-someshwara-temple-bangalore,"Halasuru Someshwara Temple, Bangalore",12.9755,77.62389,"31 characters: Temple in Bengaluru, Karnataka."
+short_description,places_around,hoysaleswara-temple,Hoysaleswara Temple,13.21319,75.995,"57 characters: 12th century Shiva temple in Halebidu, Hassan, Karnataka."
+short_description,places_around,iskcon-temple-chennai,ISKCON Temple Chennai,12.90611,80.24167,"40 characters: Vaishnava temple in Chennai, Tamil Nadu."
+short_description,places_around,immaculate-conception-cathedral-pondicherry,"Immaculate Conception Cathedral, Pondicherry",11.93299,79.83055,33 characters: Catholic cathedral in Puducherry.
+short_description,places_around,ishvara-temple-arasikere,"Ishvara Temple, Arasikere",13.31811,76.26039,27 characters: A Hoysala-era Shiva temple.
+short_description,places_around,janardanaswamy-temple,Janardanaswamy Temple,8.73183,76.70987,"48 characters: Building in Varkala, Thiruvananthapuram, Kerala."
+short_description,places_around,jumma-masjid-of-kilakarai,Jumma Masjid of Kilakarai,9.2314,78.7844,"48 characters: Mosque in Mulluvadi, Ramanathapuram, Tamil Nadu."
+short_description,places_around,kadri-manjunath-temple,Kadri Manjunath Temple,12.88578,74.85558,"49 characters: Temple in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,kailasanathar-temple-kanchipuram,"Kailasanathar Temple, Kanchipuram",12.84231,79.68968,52 characters: Pallava-era Hindu temple in Kanchipuram (c. 700 CE).
+short_description,places_around,kanipakam-vinayaka-temple,Kanipakam Vinayaka Temple,13.27694,79.03528,"48 characters: Building in Kanipakam, Chittoor, Andhra Pradesh."
+short_description,places_around,kaviyoor-mahadeva-temple-kerala,"Kaviyoor Mahadeva Temple, Kerala",9.39639,76.61056,26 characters: 10th century Hindu temple.
+short_description,places_around,kazimar-big-mosque,Kazimar Big Mosque,9.91275,78.1142,"30 characters: Mosque in Madurai, Tamil Nadu."
+short_description,places_around,kedareswara-temple-halebidu,"Kedareswara temple, Halebidu",13.20903,75.99767,"56 characters: Hoysala era Hindu temple in Halebidu, Hassan, Karnataka."
+short_description,places_around,kodumudi-magudeswarar-temple,Kodumudi Magudeswarar temple,11.07618,77.88946,"45 characters: Temple in Thaluvampalayam, Erode, Tamil Nadu."
+short_description,places_around,kolaramma-temple,Kolaramma Temple,13.13843,78.13867,"38 characters: Female given name in Kolar, Karnataka."
+short_description,places_around,kollur-mookambika-temple,Kollur Mookambika Temple,13.86378,74.81461,"36 characters: Temple in Kolluru, Udupi, Karnataka."
+short_description,places_around,kottankulangara-devi-temple-chavara,"Kottankulangara Devi Temple, Chavara",8.97958,76.53505,"46 characters: Durga Hindu temple in Chavara, Kollam, Kerala."
+short_description,places_around,kottukal-cave-temple,Kottukal cave temple,8.88958,76.90517,"51 characters: Rock-cut Shiva temple in Kottukkal, Kollam, Kerala."
+short_description,places_around,kukke-subramanya-temple,Kukke Subramanya Temple,12.66,75.61,"54 characters: Hindu temple in Kulkunda, Dakshina Kannada, Karnataka."
+short_description,places_around,kumarakottam-temple,Kumarakottam Temple,12.841,79.701,"40 characters: Hindu temple in Kanchipuram, Tamil Nadu."
+short_description,places_around,kunnandarkoil-cave-temple,Kunnandarkoil Cave Temple,10.58222,78.89722,"50 characters: Temple in Kunnandarkovil, Pudukkottai, Tamil Nadu."
+short_description,places_around,lakshmi-narayani-golden-temple,Lakshmi Narayani Golden Temple,12.87327,79.08842,"36 characters: Hindu temple in Vellore, Tamil Nadu."
+duplicate_coordinates,places_around,mahishasuramardini-mandapa,Mahishasuramardini Mandapa,12.6167,80.1917,Descent of the Ganges (places_chengalpattu); Krishna Cave Temple (places_chengalpattu); Olakkannesvara Temple (places_chengalpattu); Panchapandava Cave Temple (places_chengalpattu); Cave Temples of Mahabalipuram (places_around)
+short_description,places_around,mahishasuramardini-mandapa,Mahishasuramardini Mandapa,12.6167,80.1917,"58 characters: Rock-cut cave temple in Pūnjeri, Chengalpattu, Tamil Nadu."
+short_description,places_around,malik-dinar-mosque,Malik Dinar Mosque,12.4849,74.989,"28 characters: Mosque in Kasaragod, Kerala."
+short_description,places_around,mammiyoor-temple,Mammiyoor Temple,10.59905,76.03607,"45 characters: A Siva temple in Guruvayur, Thrissur, Kerala."
+short_description,places_around,mangaladevi-temple,Mangaladevi Temple,12.8491,74.8432,"49 characters: Temple in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,marundeeswarar-temple,Marundeeswarar Temple,12.98556,80.26139,"36 characters: Hindu temple in Chennai, Tamil Nadu."
+short_description,places_around,masjid-zeenath-baksh,Masjid Zeenath Baksh,12.86485,74.83219,"56 characters: Oldesr mosque in Mangaluru, Dakshina Kannada, Karnataka."
+short_description,places_around,masjid-i-ala,Masjid-i-Ala,12.42242,76.68895,"39 characters: Mosque in Kiranguru, Mandya, Karnataka."
+short_description,places_around,mishkal-mosque,Mishkal Mosque,11.24769,75.78678,"28 characters: Mosque in Kozhikode, Kerala."
+short_description,places_around,muchundi-mosque,Muchundi Mosque,11.24194,75.77667,"28 characters: Mosque in Kozhikode, Kerala."
+short_description,places_around,muhyuddin-andavar-mosque,Muhyuddin Andavar Mosque,11.08703,79.44989,"47 characters: Mosque in Thirupanandal, Thanjavur, Tamil Nadu."
+short_description,places_around,nageshvara-temple,Nageshvara Temple,12.87674,77.62671,"39 characters: Temple complex in Bengaluru, Karnataka."
+short_description,places_around,our-lady-of-dolours-basilica,Our Lady of Dolours Basilica,10.521,76.218,"40 characters: Church in Chembukkavu, Thrissur, Kerala."
+short_description,places_around,our-lady-of-lourdes-metropolitan-cathedral,Our Lady of Lourdes Metropolitan Cathedral,10.52297,76.22793,59 characters: Cathedral for Syro-Malabar Catholic Archeparchy of Trichur.
+short_description,places_around,padmanabhaswamy-temple,Padmanabhaswamy Temple,8.48278,76.94361,"37 characters: Temple in Thiruvananthapuram, Kerala."
+short_description,places_around,palayam-juma-masjid,Palayam Juma Masjid,8.50359,76.95055,"37 characters: Mosque in Thiruvananthapuram, Kerala."
+short_description,places_around,panchakuta-basadi-kambadahalli,"Panchakuta Basadi, Kambadahalli",12.86776,76.63364,"51 characters: Temple complex in Bindiganavile, Mandya, Karnataka."
+short_description,places_around,parassinikadavu-muthappan-temple,Parassinikadavu Muthappan Temple,11.9825,75.4021,"49 characters: Temple In Parassinikadavu‚ Kannur, Kerala‚ India."
+short_description,places_around,parthasarathy-temple,Parthasarathy Temple,13.05395,80.27675,"30 characters: Temple in Chennai, Tamil Nadu."
+short_description,places_around,pataleeswarar-temple,Pataleeswarar Temple,11.74836,79.74863,"38 characters: Hindu shrine in Cuddalore, Tamil Nadu."
+short_description,places_around,saavira-kambada-basadi,Saavira Kambada Basadi,13.07425,74.99764,"49 characters: Building in Alangar, Dakshina Kannada, Karnataka."
+short_description,places_around,sabarimala-temple-complex,Sabarimala temple complex,9.4375,77.0805,"48 characters: Temple complex in Pamba, Pathanamthitta, Kerala."
+short_description,places_around,san-thome-basilica,San Thome Basilica,13.0336,80.27783,"30 characters: Church in Chennai, Tamil Nadu."
+short_description,places_around,santa-cruz-basilica,Santa Cruz Basilica,9.965,76.243,"35 characters: Church in Kochi, Ernakulam, Kerala."
+short_description,places_around,sri-appakkudathaan-perumal-temple,Sri Appakkudathaan Perumal Temple,10.84056,78.88639,"49 characters: Vishnu temple in Koviladi, Thanjavur, Tamil Nadu."
+short_description,places_around,sri-aurobindo-ashram,Sri Aurobindo Ashram,11.93675,79.83415,52 characters: Spiritual community (ashram) located in Pondicherry.
+short_description,places_around,sri-ranganathaswamy-temple-srirangapatna,Sri Ranganathaswamy Temple (Srirangapatna),12.42475,76.67972,"49 characters: Hindu temple in Srirangapatna, Mandya, Karnataka."
+short_description,places_around,srikalahasti-temple,Srikalahasti Temple,13.7494,79.6983,"46 characters: Building in Putturu, Tirupati, Andhra Pradesh."
+short_description,places_around,srikanteshwara-temple-nanjangud,"Srikanteshwara Temple, Nanjangud",12.11897,76.69245,"37 characters: Temple in Hejjige, Mysuru, Karnataka."
+short_description,places_around,st-andrew-s-basilica-arthunkal,"St. Andrew's Basilica, Arthunkal",9.6611,76.3004,"45 characters: Church in Cherthala South, Alappuzha, Kerala."
+short_description,places_around,st-francis-church,St. Francis Church,9.96593,76.24108,"35 characters: Church in Kochi, Ernakulam, Kerala."
+short_description,places_around,st-francis-xavier-s-cathedral-bengaluru,"St. Francis Xavier's Cathedral, Bengaluru",12.99268,77.61131,"34 characters: Cathedral in Bengaluru, Karnataka."
+short_description,places_around,st-george-s-cathedral,St. George's Cathedral,13.05214,80.2529,"33 characters: Cathedral in Chennai, Tamil Nadu."
+short_description,places_around,st-george-s-catholic-forane-church,St. George's Catholic Forane Church,10.0219,76.3053,"41 characters: Syro-Malabar church in Ernakulam, Kerala."
+short_description,places_around,st-lawrence-shrine,St. Lawrence Shrine,13.20593,74.97206,"35 characters: Church in Atturu, Udupi, Karnataka."
+short_description,places_around,st-mary-s-basilica-bangalore,"St. Mary's Basilica, Bangalore",12.98442,77.60425,"31 characters: Church in Bengaluru, Karnataka."
+short_description,places_around,st-mary-s-cathedral-pattom-trivandrum,"St. Mary's Cathedral, Pattom, Trivandrum",8.52605,76.93818,"37 characters: Church in Thiruvananthapuram, Kerala."
+short_description,places_around,st-mary-s-church-chennai,"St. Mary's Church, Chennai",13.0787,80.2866,"32 characters: Building in Chennai, Tamil Nadu."
+short_description,places_around,st-mary-s-syro-malabar-catholic-cathedral-basilica,St. Mary's Syro-Malabar Catholic Cathedral Basilica,9.983,76.275,"28 characters: Church in Ernakulam, Kerala."
+short_description,places_around,st-mary-queen-of-peace-basilica,"St. Mary, Queen of Peace Basilica",8.503,76.95,"37 characters: Church in Thiruvananthapuram, Kerala."
+short_description,places_around,st-philomena-s-cathedral,St. Philomena's Cathedral,12.32112,76.65832,"28 characters: Church in Mysuru, Karnataka."
+short_description,places_around,st-thomas-cathedral-pala,"St. Thomas Cathedral, Pala",9.70687,76.6802,"44 characters: Building in Murikkumpuzha, Kottayam, Kerala."
+short_description,places_around,subramaniya-swamy-temple-tiruttani,"Subramaniya Swamy Temple, Tiruttani",13.1718,79.6038,"52 characters: Murugan Temple in Murugoor, Thiruvallur, Tamil Nadu."
+short_description,places_around,swamimalai-murugan-temple,Swamimalai Murugan Temple,10.95684,79.32578,"44 characters: Temple in Swamimalai, Thanjavur, Tamil Nadu."
+short_description,places_around,thazhathangady-juma-masjid,Thazhathangady Juma Masjid,9.59847,76.50551,"37 characters: Mosque in Kummanam, Kottayam, Kerala."
+short_description,places_around,thirunadhikkara-cave-temple,Thirunadhikkara Cave Temple,8.39897,77.29748,"54 characters: Temple in Thirunanthikarai, Kanniyakumari, Tamil Nadu."
+short_description,places_around,thiruvambadi-sri-krishna-temple,Thiruvambadi Sri Krishna Temple,10.53333,76.21139,"46 characters: Hindu temple in Chembukkavu, Thrissur, Kerala."
+short_description,places_around,thousand-lights-mosque,Thousand Lights Mosque,13.055,80.255,"30 characters: Mosque in Chennai, Tamil Nadu."
+short_description,places_around,tiger-cave,Tiger Cave,12.65699,80.20934,"59 characters: Rock cut temple in Saluvankuppam, Chengalpattu, Tamil Nadu."
+short_description,places_around,tirumala-venkateswara-temple,Tirumala Venkateswara Temple,13.68306,79.34694,"51 characters: Hindu temple in Tirumala, Tirupati, Andhra Pradesh."
+short_description,places_around,tirunallar-saniswaran-temple,Tirunallar Saniswaran Temple,10.9167,79.7833,"58 characters: Temple in Thirunallar, Karaikal, Puducherry (Pondicherry)."
+short_description,places_around,tirunavaya-temple,Tirunavaya Temple,10.8639,75.9822,"43 characters: Building in Vairankode, Malappuram, Kerala."
+short_description,places_around,triplicane-big-mosque,Triplicane Big Mosque,13.06,80.27,"30 characters: Mosque in Chennai, Tamil Nadu."
+short_description,places_around,ulagalantha-perumal-temple-kanchipuram,"Ulagalantha Perumal Temple, Kanchipuram",12.49,79.43,"37 characters: Temple in Tiruvannamalai, Tamil Nadu."
+short_description,places_around,vaikom-temple,Vaikom Temple,9.76667,76.4,"41 characters: Hindu temple in Vaikom, Kottayam, Kerala."
+short_description,places_around,valiya-koonambaikulam-temple,Valiya Koonambaikulam temple,8.87917,76.63194,"32 characters: Famous temple in Kollam, Kerala."
+short_description,places_around,vallarpadam-church,Vallarpadam Church,9.99,76.25,"28 characters: Church in Ernakulam, Kerala."
+short_description,places_around,vazhappally-maha-siva-temple,Vazhappally Maha Siva Temple,9.45607,76.5266,"48 characters: Shiva temple in Changanassery, Kottayam, Kerala."
+short_description,places_around,veerabhadra-temple,Veerabhadra Temple,13.8018,77.6096,"57 characters: Hindu temple in Lepakshi, Sri Sathya Sai, Andhra Pradesh."
+short_description,places_around,vijayalaya-cholesvaram,Vijayalaya Cholesvaram,10.51306,78.60111,"47 characters: Shiva temple in Ennai, Pudukkottai, Tamil Nadu."
+short_description,places_around,frog-hill-view-point,Frog Hill View Point,11.49917,76.51877,"49 characters: Tourist spot above Gudalur, Nilgiris, Tamil Nadu."
+short_description,places_around,kodanad-view-point,Kodanad View Point,11.52472,76.91583,"45 characters: Scenic viewpoint in The Nilgiris, Tamil Nadu."
+short_description,places_around,marine-drive-kochi,"Marine Drive, Kochi",9.98,76.275,57 characters: Waterfront walkway facing Kochi's backwaters and harbour.
+short_description,places_around,nandi-hills,Nandi Hills,13.38626,77.70093,"46 characters: Hill fort near Bengaluru, popular for sunrise."
+short_description,places_around,raja-s-seat,Raja's Seat,12.41443,75.73694,"45 characters: Garden viewpoint in Madikeri, best at sunset."
+short_description,places_around,vizhinjam-lighthouse,Vizhinjam Lighthouse,8.3828,76.9796,46 characters: Lighthouse above Kovalam beach with sea views.
+short_description,places_around,anaimalai-tiger-reserve,Anaimalai Tiger Reserve,10.41694,77.05667,37 characters: Wildlife Sanctuary and National Park.
+short_description,places_around,bandipur-national-park,Bandipur National Park,11.66444,76.62722,"43 characters: National park in Chamarajanagar, Karnataka."
+short_description,places_around,bannerghatta-national-park,Bannerghatta National Park,12.80083,77.57556,29 characters: National Park near Bengaluru.
+short_description,places_around,biligiriranga-hills-tiger-reserve,Biligiriranga Hills Tiger Reserve,11.99389,77.14056,"48 characters: Wildlife sanctuary in Chamarajanagar, Karnataka."
+short_description,places_around,bisle-reserve-forest,Bisle Reserve Forest,12.732,75.677,"43 characters: Reserve forest in Arani, Hassan, Karnataka."
+short_description,places_around,brahmagiri-wildlife-sanctuary,Brahmagiri Wildlife Sanctuary,12.387,75.491,"51 characters: Wildlife sanctuary in Talakaveri, Coorg, Karnataka."
+short_description,places_around,cauvery-north-wildlife-sanctuary,Cauvery North Wildlife Sanctuary,12.41,77.87,"42 characters: Protected area in Krishnagiri, Tamil Nadu."
+short_description,places_around,cauvery-wildlife-sanctuary,Cauvery Wildlife Sanctuary,12.17,77.543,"44 characters: Protected area in Chamarajanagar, Karnataka."
+short_description,places_around,grass-hills-national-park,Grass Hills National Park,10.34102,76.98564,40 characters: Indian protected area and national park.
+short_description,places_around,guindy-national-park,Guindy National Park,13.00259,80.23079,"37 characters: National park in Chennai, Tamil Nadu."
+short_description,places_around,gulf-of-mannar-marine-national-park,Gulf of Mannar Marine National Park,9.1375,79.4725,29 characters: Protected area in Tamil Nadu.
+short_description,places_around,kadalundi-bird-sanctuary,Kadalundi Bird Sanctuary,11.131,75.829,"42 characters: Waterfall in Kadalundi, Kozhikode, Kerala."
+short_description,places_around,kalakkad-mundanthurai-tiger-reserve,Kalakkad Mundanthurai Tiger Reserve,8.68333,77.31667,"41 characters: Tiger reserve in Tirunelveli, Tamil Nadu."
+short_description,places_around,kottiyoor-wildlife-sanctuary,Kottiyoor Wildlife Sanctuary,11.88406,75.85736,"51 characters: Wildlife sanctuary in Chungakkunnu, Kannur, Kerala."
+short_description,places_around,kudremukh-national-park,Kudremukh National Park,13.25,75.2,"43 characters: National park in Chikkamagaluru, Karnataka."
+short_description,places_around,kumarakom-bird-sanctuary,Kumarakom Bird Sanctuary,9.5,76.52,"43 characters: National park in Kurichi, Kottayam, Kerala."
+short_description,places_around,malabar-wildlife-sanctuary,Malabar Wildlife Sanctuary,11.4446,75.6935,"51 characters: Wildlife sanctuary in Koyilandy, Kozhikode, Kerala."
+short_description,places_around,mangalavanam-bird-sanctuary,Mangalavanam Bird Sanctuary,9.98886,76.27283,"31 characters: Sanctuary in Ernakulam, Kerala."
+short_description,places_around,mathikettan-shola-national-park,Mathikettan Shola National Park,10.03333,77.13333,"36 characters: Village in Muttukad, Idukki, Kerala."
+short_description,places_around,mudumalai-national-park,Mudumalai National Park,11.6,76.5,"42 characters: National park in The Nilgiris, Tamil Nadu."
+duplicate_slug,places_around,mukurthi-national-park,Mukurthi National Park,11.26667,76.475,Mukurthi National Park (places_nilgiris)
+short_description,places_around,mukurthi-national-park,Mukurthi National Park,11.26667,76.475,"36 characters: National park in Malappuram, Kerala."
+short_description,places_around,nagarhole-national-park,Nagarhole National Park,12.06,76.15111,"34 characters: National park in Coorg, Karnataka."
+short_description,places_around,nelapattu-bird-sanctuary,Nelapattu Bird Sanctuary,13.83325,79.94962,"54 characters: Bird sanctuary in Nelapattu, Tirupati, Andhra Pradesh."
+short_description,places_around,new-amarambalam-reserved-forest,New Amarambalam Reserved Forest,11.23333,76.18333,"48 characters: Wildlife preserve in Mampad, Malappuram, Kerala."
+short_description,places_around,parambikulam-tiger-reserve,Parambikulam Tiger Reserve,10.38333,76.70833,"41 characters: Protected area lying in Palakkad, Kerala."
+short_description,places_around,peechi-vazhani-wildlife-sanctuary,Peechi-Vazhani Wildlife Sanctuary,10.481,76.446,"53 characters: Wildlife sanctuary headquartered in Thrissur, Kerala."
+short_description,places_around,peppara-wildlife-sanctuary,Peppara Wildlife Sanctuary,8.64722,77.16667,"55 characters: Catchments in Podiyalakala, Thiruvananthapuram, Kerala."
+short_description,places_around,point-calimere-wildlife-and-bird-sanctuary,Point Calimere Wildlife and Bird Sanctuary,10.31,79.86,57 characters: Wildlife sanctuary and RAMSAR Wetland site in Tamil Nadu.
+short_description,places_around,pushpagiri-wildlife-sanctuary,Pushpagiri Wildlife Sanctuary,12.58333,75.66667,"39 characters: Wildlife sanctuary in Coorg, Karnataka."
+short_description,places_around,ranganthittu-bird-sanctuary,Ranganthittu Bird Sanctuary,12.4,76.65,"47 characters: Bird sanctuary in Palahalli, Mandya, Karnataka."
+short_description,places_around,sathyamangalam-tiger-reserve,Sathyamangalam Tiger Reserve,11,77,"40 characters: Tiger reserve in Coimbatore, Tamil Nadu."
+short_description,places_around,shendurney-wildlife-sanctuary,Shendurney Wildlife Sanctuary,8.812,77.15,"37 characters: Wildlife sanctuary in Kollam, Kerala."
+short_description,places_around,silent-valley-national-park,Silent Valley National Park,11.13333,76.46667,"34 characters: National park in Palakkad, Kerala."
+short_description,places_around,sri-venkateswara-national-park,Sri Venkateswara National Park,13.7511,79.3378,"42 characters: National park in Tirupati, Andhra Pradesh."
+short_description,places_around,talakaveri-wildlife-sanctuary,Talakaveri Wildlife Sanctuary,12.33333,75.5,"39 characters: Wildlife sanctuary in Coorg, Karnataka."
+short_description,places_around,thattekad-bird-sanctuary,Thattekad Bird Sanctuary,10.57,76.71,"50 characters: Bird sanctuary in Nelliyampathy, Palakkad, Kerala."
+duplicate_coordinates,places_around,tiruvidaimarudur-conservation-reserve,Tiruvidaimarudur Conservation Reserve,10.9944,79.4503,"Kampaheswarar Temple, Thirubuvanam (places_thanjavur); Mahalingeswarar Temple, Thiruvidaimarudur (places_thanjavur)"
+short_description,places_around,tiruvidaimarudur-conservation-reserve,Tiruvidaimarudur Conservation Reserve,10.9944,79.4503,"57 characters: Wildlife area in Tiruvidaimarudur, Thanjavur, Tamil Nadu."
+short_description,places_around,vellode-birds-sanctuary,Vellode Birds Sanctuary,11.2525,77.6522,"48 characters: Nature reserve in Pungampadi, Erode, Tamil Nadu."
+short_description,places_around,mandalpatti-viewpoint,Mandalpatti Viewpoint,12.548,75.707,"57 characters: Hilltop viewpoint near Madikeri, usually reached by jeep."
+short_description,places_around,mullayanagiri,Mullayanagiri,13.39097,75.72139,"47 characters: Highest peak in Karnataka, near Chikkamagaluru."
+short_description,places_around,perumbankuthu-waterfalls,Perumbankuthu Waterfalls,10.1386,76.914,58 characters: Wide waterfall in the Mankulam forest area west of Munnar.
+short_description,places_around,wayanad-wildlife-sanctuary,Wayanad Wildlife Sanctuary,11.646,76.364,50 characters: Forest reserve in Wayanad with elephants and deer.
+short_description,places_around,linganamakki-dam,Linganamakki Dam,14.17559,74.84627,"48 characters: Lake or dam in Linganamakki, Shimoga, Karnataka."

@@ -28,6 +28,8 @@ export interface CataloguePlace {
   dbCategory?: string;
   /** District slug of the table the row came from. */
   district?: string;
+  /** Slug of the page the card opens. */
+  pageSlug?: string;
 }
 
 export type Centre = { lat: number; lng: number };
@@ -39,7 +41,7 @@ const norm = (s: string) =>
     .replace(/^the /, "")
     .trim();
 
-/** Catalogue places sorted by distance from a point; repeated names keep the nearest row. */
+/** Catalogue places sorted by distance from a point; a repeated name or page keeps the nearest row. */
 export function byDistance<T extends CataloguePlace>(
   places: T[],
   centre: Centre,
@@ -52,7 +54,25 @@ export function byDistance<T extends CataloguePlace>(
       distanceKm: Math.round(haversineKm(centre.lat, centre.lng, p.latitude, p.longitude)),
     }))
     .sort((a, b) => a.distanceKm - b.distanceKm)
-    .filter((p) => !seen.has(norm(p.name)) && seen.add(norm(p.name)));
+    .filter((p) => {
+      const keys = [norm(p.name), `page:${p.pageSlug ?? norm(p.name)}`];
+      if (keys.some((k) => seen.has(k))) return false;
+      keys.forEach((k) => seen.add(k));
+      return true;
+    });
+}
+
+/**
+ * Near places first, but a missing photo counts as 60 km further away and a thin description as
+ * 30 km, so the first cards are ones a visitor can judge.
+ */
+export function byQuality<T extends CataloguePlace & { image?: string; description?: string }>(
+  places: T[],
+  centre: Centre,
+) {
+  const rank = (p: T & { distanceKm: number }) =>
+    p.distanceKm + (p.image ? 0 : 60) + ((p.description?.length ?? 0) >= 60 ? 0 : 30);
+  return byDistance(places, centre).sort((a, b) => rank(a) - rank(b));
 }
 
 /**

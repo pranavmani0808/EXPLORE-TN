@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type L from "leaflet";
 import { DistrictSpot, DistrictCategoryKey } from "@/lib/data/districts";
-import { getGoogleTileUrl, loadGoogleMapsScript } from "@/lib/google-maps-loader";
+import { useT } from "@/hooks/use-lang";
+import { mapTiles, type TileStyle } from "@/lib/map-tiles";
 import { getStoredUserLocation } from "@/lib/user-location-manager";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, X } from "lucide-react";
@@ -18,7 +19,6 @@ interface DistrictExplorerMapProps {
   className?: string;
 }
 
-export type MapTileStyle = "google-roadmap" | "google-satellite" | "google-terrain" | "osm";
 
 const CATEGORY_COLORS: Record<string, { bg: string; border: string; text: string; pinBg: string }> = {
   temples: { bg: "#f59e0b", border: "#d97706", text: "#78350f", pinBg: "#f59e0b" },
@@ -43,21 +43,6 @@ function getCategoryIconSymbol(cat: string): string {
   if (c.includes("beach") || c.includes("coast")) return "🌊";
   if (c.includes("heritage") || c.includes("museum") || c.includes("fort")) return "🏛️";
   return "📍";
-}
-
-function getTileLayerUrl(style: MapTileStyle): string {
-  switch (style) {
-    case "google-roadmap":
-      return getGoogleTileUrl("roadmap");
-    case "google-satellite":
-      return getGoogleTileUrl("hybrid"); // High-res Satellite + Road Labels
-    case "google-terrain":
-      return "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png"; // Topographic Elevation Contours & Mountain Relief
-    case "osm":
-      return "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"; // Dark Mode Mapcn
-    default:
-      return getGoogleTileUrl("roadmap");
-  }
 }
 
 function computeDistrictBounds(LModule: typeof L, centerCoords: [number, number], spots: DistrictSpot[]) {
@@ -104,7 +89,8 @@ export function DistrictExplorerMap({
   const leafletRef = useRef<typeof L | null>(null);
   const markersRef = useRef<Map<string, L.Marker>>(new Map());
 
-  const [mapStyle, setMapStyle] = useState<MapTileStyle>("google-roadmap");
+  const [mapStyle, setMapStyle] = useState<TileStyle>("road");
+  const t = useT();
   const [hoveredSpot, setHoveredSpot] = useState<DistrictSpot | null>(null);
   const [ready, setReady] = useState(false);
   const [isPopupDismissed, setIsPopupDismissed] = useState(false);
@@ -116,7 +102,6 @@ export function DistrictExplorerMap({
 
   // Load Google Maps JS SDK in background
   useEffect(() => {
-    loadGoogleMapsScript().catch(() => {});
   }, []);
 
   // Initialize Map with Google Maps Tiles & Dynamic District Bounds
@@ -144,12 +129,7 @@ export function DistrictExplorerMap({
           scrollWheelZoom: false,
         });
 
-        // Google Maps Roadmap Tile Layer
-        const tileLayer = LModule.tileLayer(getTileLayerUrl("google-roadmap"), {
-          attribution: '&copy; <a href="https://maps.google.com">Google Maps Engine</a>',
-          subdomains: ["mt0", "mt1", "mt2", "mt3"],
-          maxZoom: 19,
-        }).addTo(map);
+        const tileLayer = LModule.tileLayer(...mapTiles()).addTo(map);
 
         tileLayerRef.current = tileLayer;
         mapInstanceRef.current = map;
@@ -170,7 +150,6 @@ export function DistrictExplorerMap({
     };
   }, [centerCoords[0], centerCoords[1], defaultZoom, spots]);
 
-  // Update Map Style (Google Roadmap / Satellite Hybrid / Topographic Terrain / Dark Mapcn)
   useEffect(() => {
     const map = mapInstanceRef.current;
     const LModule = leafletRef.current;
@@ -180,25 +159,7 @@ export function DistrictExplorerMap({
       map.removeLayer(tileLayerRef.current);
     }
 
-    const subdomains =
-      mapStyle === "google-terrain"
-        ? ["a", "b", "c"]
-        : mapStyle === "osm"
-        ? ["a", "b", "c", "d"]
-        : ["mt0", "mt1", "mt2", "mt3"];
-
-    const attribution =
-      mapStyle === "google-terrain"
-        ? '&copy; <a href="https://opentopomap.org">OpenTopoMap</a>'
-        : mapStyle === "osm"
-        ? '&copy; <a href="https://carto.com">CARTO Dark</a>'
-        : '&copy; <a href="https://maps.google.com">Google Maps Engine</a>';
-
-    const newTileLayer = LModule.tileLayer(getTileLayerUrl(mapStyle), {
-      attribution,
-      subdomains,
-      maxZoom: 19,
-    }).addTo(map);
+    const newTileLayer = LModule.tileLayer(...mapTiles(mapStyle)).addTo(map);
 
     tileLayerRef.current = newTileLayer;
   }, [mapStyle, ready]);
@@ -313,40 +274,24 @@ export function DistrictExplorerMap({
     <div className="relative size-full transform-gpu">
       <div ref={mapContainerRef} className={className} />
 
-      {/* Map Style Selector Controls (Google Roadmap / Satellite / Terrain / Light Map) */}
-      <div className="absolute top-3 right-3 z-[900] flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 p-1 backdrop-blur-md text-xs shadow-md">
-        <button
-          onClick={() => setMapStyle("google-roadmap")}
-          className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-roadmap" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-          }`}
-        >
-          Map
-        </button>
-        <button
-          onClick={() => setMapStyle("google-satellite")}
-          className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-satellite" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-          }`}
-        >
-          Satellite
-        </button>
-        <button
-          onClick={() => setMapStyle("google-terrain")}
-          className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-terrain" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-          }`}
-        >
-          Hills
-        </button>
-        <button
-          onClick={() => setMapStyle("osm")}
-          className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "osm" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-          }`}
-        >
-          Night
-        </button>
+      <div className="absolute right-3 top-3 z-[900] flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 text-sm shadow-md">
+        {(
+          [
+            ["road", "Map"],
+            ["satellite", "Satellite"],
+            ["terrain", "Terrain"],
+          ] as const
+        ).map(([style, label]) => (
+          <button
+            key={style}
+            type="button"
+            aria-pressed={mapStyle === style}
+            onClick={() => setMapStyle(style)}
+            className="cursor-pointer rounded-lg px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-100 aria-pressed:bg-sky-800 aria-pressed:text-white"
+          >
+            {t(label)}
+          </button>
+        ))}
       </div>
 
       {/* Compact Floating Map Card Popup (Sleek & Non-Intrusive) */}
