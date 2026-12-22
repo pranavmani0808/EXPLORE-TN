@@ -21,7 +21,7 @@ test.describe('Explore TN Website Tests (explore-tn-ochre.vercel.app)', () => {
     // Check main headline
     const mainHeading = page.locator('h1').first();
     await expect(mainHeading).toBeVisible();
-    await expect(mainHeading).toContainText(/Explore Tamil Nadu/i);
+    await expect(mainHeading).toContainText(/Where in/i);
   });
 
   // TC_HP_002: Main Header and Footer Visible
@@ -111,7 +111,7 @@ test.describe('Explore TN Website Tests (explore-tn-ochre.vercel.app)', () => {
 
   // TC_CONT_002: Hero CTA 'Plan My Trip' functionality
   test('TC_CONT_002: should navigate to Planner via Hero CTA button', async ({ page }) => {
-    const planBtn = page.locator('main section').first().locator('a[href="/planner"]').first();
+    const planBtn = page.locator('a[href="/planner"]:visible').first();
     await expect(planBtn).toBeVisible();
     
     await Promise.all([
@@ -154,7 +154,7 @@ test.describe('Explore TN Website Tests (explore-tn-ochre.vercel.app)', () => {
     await expect(h1).toBeVisible();
 
     // Verify interest categories are attached
-    const categoriesSection = page.locator('text=Explore by Interest');
+    const categoriesSection = page.getByRole('button', { name: 'Show places' });
     await expect(categoriesSection).toBeAttached();
 
     // Verify no unexpected horizontal page overflow

@@ -5,7 +5,7 @@ export const APIRoute = createAPIFileRoute("/healthz")({
     return new Response(
       JSON.stringify({
         status: "Healthy",
-        service: "ExplorerTN Core API",
+        service: "ExploreTN Core API",
         timestamp: new Date().toISOString(),
       }),
       {

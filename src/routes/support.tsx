@@ -8,11 +8,11 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/support")({
   head: () => ({
     meta: [
-      { title: "Traveler Support & Emergency Helplines — ExplorerTN" },
+      { title: "Support and helplines — ExploreTN" },
       {
         name: "description",
         content:
-          "24/7 Tamil Nadu traveler assistance, emergency contact helplines, FAQs on permits and routes, and direct support ticketing.",
+          "Helpline numbers for travellers in Tamil Nadu, common questions, and a form to write to us.",
       },
     ],
   }),
@@ -22,11 +22,11 @@ export const Route = createFileRoute("/support")({
 const FAQS = [
   {
     q: "How does guest trip auto-saving work?",
-    a: "When you build an itinerary as a guest, ExploreTN saves your draft to your browser's local storage and a 30-day session cookie. When you sign in or register, your guest trips are automatically merged into your account.",
+    a: "When you build an itinerary as a guest, ExploreTN keeps your draft in this browser. When you sign in to save it, the trip moves to your account.",
   },
   {
     q: "Are forest department permits required for Western Ghats treks?",
-    a: "Yes, certain high-altitude treks in Nilgiris, Valparai, and Agasthyamalai require forest checkpost permits. ExploreTN displays permit requirements directly on place cards.",
+    a: "Many forest treks need permission from the Tamil Nadu Forest Department. Check with the department before you go.",
   },
   {
     q: "How do I download offline maps?",
@@ -68,13 +68,12 @@ function SupportPage() {
         locationContext: ticket.location || "Tamil Nadu",
         subject: ticket.subject || "Traveler Inquiry",
         message: ticket.message,
-        aiSuggestedAnswer: `Automated response: We received your query regarding "${ticket.subject || ticket.location}". An ExplorerTN travel operations specialist will review and update you.`,
       });
 
       setTicketSubmitted(true);
-      toast.success("Support ticket submitted directly to Admin Helpdesk! Ticket ID: #TN-" + Math.floor(100000 + Math.random() * 900000));
+      toast.success("Message sent.");
     } catch {
-      toast.error("Failed to submit ticket. Please check connection.");
+      toast.error("Your message could not be sent. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -89,7 +88,7 @@ function SupportPage() {
           </div>
           <h1 className="text-3xl font-extrabold text-slate-900">Help Center & Traveler Support</h1>
           <p className="text-xs text-slate-500 max-w-lg mx-auto">
-            Find quick answers, submit a support ticket, or access emergency helpline contacts for Tamil Nadu travelers.
+            Common questions, helpline numbers and a form to write to us.
           </p>
         </div>
 
@@ -100,7 +99,7 @@ function SupportPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search FAQs, routes, permits, billing..."
+            placeholder="Search questions"
             className="w-full bg-white border border-slate-200 shadow-sm rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-sky-500"
           />
         </div>
@@ -127,7 +126,7 @@ function SupportPage() {
               <PhoneCall className="size-4 text-amber-600" /> Tamil Nadu Traveler Emergency Helplines
             </h4>
             <p className="text-xs text-amber-800">
-              State Tourist Helpline: <strong>1800-425-3111</strong> • Forest Department Emergency: <strong>1926</strong> • Police Assistance: <strong>112</strong>
+              State Tourist Helpline: <strong>1800-425-31111</strong> • Forest Department: <strong>1800 425 4409</strong> • All emergencies: <strong>112</strong>
             </p>
           </div>
         </div>
@@ -135,17 +134,17 @@ function SupportPage() {
         {/* Support Ticket Submission Form */}
         <div className="bg-white border border-sky-100 rounded-2xl p-6 sm:p-8 shadow-sm">
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
-            <MessageSquare className="size-5 text-sky-600" /> Submit a Support Ticket
+            <MessageSquare className="size-5 text-sky-600" /> Write to us
           </h3>
-          <p className="text-xs text-slate-500 mb-6">Our support team responds within 2 hours.</p>
+          <p className="text-xs text-slate-500 mb-6">If a reply is needed, it goes to your email address.</p>
 
           {ticketSubmitted ? (
             <div className="p-6 rounded-xl bg-sky-50 border border-sky-200 text-center space-y-3">
               <Check className="size-8 text-sky-600 mx-auto" />
-              <h4 className="font-bold text-slate-900">Ticket Submitted Successfully!</h4>
-              <p className="text-xs text-slate-600">We sent a confirmation email to {ticket.email}.</p>
+              <h4 className="font-bold text-slate-900">Message sent</h4>
+              <p className="text-xs text-slate-600">If a reply is needed, it goes to {ticket.email}.</p>
               <Button onClick={() => { setTicket({ subject: "", email: "", message: "" }); setTicketSubmitted(false); }} size="sm" variant="outline" className="border-slate-200 text-xs">
-                Submit Another Inquiry
+                Write another message
               </Button>
             </div>
           ) : (
@@ -189,7 +188,7 @@ function SupportPage() {
               </div>
 
               <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs py-3 px-6 rounded-xl">
-                Send Support Ticket →
+                Send message
               </Button>
             </form>
           )}

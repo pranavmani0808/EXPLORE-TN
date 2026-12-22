@@ -41,20 +41,9 @@ test.describe("E2E Verification: Plan Route flow to Trails & Routes map with ori
     await page.screenshot({ path: "tests/routes-direct-destination-madurai.png" });
   });
 
-  test("6. Trails Arupadai Veedu CTA navigates to /routes with destination", async ({ page }) => {
+  test("6. The Arupadai Veedu trail opens on the map with its stops", async ({ page }) => {
     await page.goto("/trails/arupadai-veedu");
-    await page.waitForLoadState("networkidle");
-
-    // Hero CTA button says "Plan Route on Map"
-    const heroBtn = page.getByRole("button", { name: "Plan Route on Map" }).first();
-    await expect(heroBtn).toBeVisible();
-    await heroBtn.click();
-
-    await page.waitForURL(/\/routes\?destination=/);
-    expect(page.url()).toContain("/routes?destination=");
-
-    // Origin prompt is visible
-    const promptTitle = page.getByText("Where are you starting your trip from?");
-    await expect(promptTitle).toBeVisible();
+    await page.getByRole("link", { name: "Plan this trail on the map" }).click();
+    await page.waitForURL(/\/map\?stops=/);
   });
 });

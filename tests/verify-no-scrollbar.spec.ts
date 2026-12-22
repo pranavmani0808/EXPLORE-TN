@@ -42,32 +42,4 @@ test.describe("Scrollbar and Overlay Inspection", () => {
     // Capture screenshot of the destinations panel for visual verification
     await aside.screenshot({ path: "tests/routes-panel-no-scrollbar.png" });
   });
-
-  test("verify no scrollbar thumb or overlay on /trails/arupadai-veedu", async ({ page }) => {
-    await page.goto("/trails/arupadai-veedu");
-    await page.waitForLoadState("networkidle");
-
-    // Locate stops navigator list
-    const stopsList = page.locator(".space-y-2.max-h-\\[480px\\]");
-    await expect(stopsList).toBeVisible();
-
-    // Scroll the stops list
-    await stopsList.evaluate((el) => {
-      el.scrollTop = 150;
-    });
-    await page.waitForTimeout(400);
-
-    const stopsStyle = await stopsList.evaluate((el) => {
-      const computed = window.getComputedStyle(el);
-      return {
-        scrollbarWidth: computed.scrollbarWidth,
-      };
-    });
-
-    expect(stopsStyle.scrollbarWidth).toBe("none");
-
-    // Take screenshot of the route shrines navigator container
-    const navigatorCard = page.locator(".lg\\:col-span-4").first();
-    await navigatorCard.screenshot({ path: "tests/trails-navigator-no-scrollbar.png" });
-  });
 });

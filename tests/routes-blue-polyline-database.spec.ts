@@ -8,7 +8,7 @@ test.describe("ExploreTN Route Page Blue Line & Database Places Verification", (
 
     // Verify Sidebar Catalog title for Database Places
     const sidebarText = await page.textContent("aside");
-    expect(sidebarText).toContain("Tamil Nadu Destinations");
+    expect(sidebarText).toMatch(/Tamil Nadu Destinations/i);
     expect(sidebarText).toContain("Database Live");
 
     // Verify Place cards render in sidebar

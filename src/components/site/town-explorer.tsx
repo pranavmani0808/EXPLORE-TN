@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, CalendarDays, MapPin, Navigation, Search } from "lucide-react";
+import { ArrowRight, Navigation, Search } from "lucide-react";
 import heroImg from "@/assets/thanjavur-temple-gateway.jpg";
 import { SafeImage } from "@/components/ui/safe-image";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { DISTRICT_DETAILS } from "@/lib/data/districts";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { knownTown, matchTown, placesInTown, QUICK_PICKS, type TownPlace } from "@/lib/town-places";
@@ -18,6 +18,7 @@ const RISE =
 export function TownExplorer({ town: picked }: { town?: string }) {
   const navigate = useNavigate();
   const { lang } = useLang();
+  const t = useT();
   const ta = lang === "ta";
   const [text, setText] = useState(picked ?? "");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -129,7 +130,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
         <figure className={RISE}>
           <img
             src={heroImg}
-            alt="Carved gateway tower of the Thanjavur Big Temple"
+            alt={t("Carved gateway tower of the Thanjavur Big Temple")}
             width={1600}
             height={1200}
             fetchPriority="high"
@@ -140,7 +141,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
               to="/legal/photo-credits"
               className="text-xs text-muted-foreground hover:text-primary hover:underline"
             >
-              Thanjavur Big Temple, around 1010 CE · Photo: Sarath1989, CC BY-SA 4.0
+              {t("Thanjavur Big Temple, around 1010 CE · Photo: Sarath1989, CC BY-SA 4.0")}
             </Link>
           </figcaption>
         </figure>
@@ -159,8 +160,8 @@ export function TownExplorer({ town: picked }: { town?: string }) {
             className="font-display text-h2 font-bold text-foreground"
           >
             {town || loading
-              ? `Places to visit in ${town?.name ?? asked}`
-              : `We could not find "${asked}"`}
+              ? t("Places to visit in {town}", { town: town ? t(town.name) : asked })
+              : t('We could not find "{town}"', { town: asked })}
           </h2>
           {places.length > 0 && (
             <Link
@@ -168,7 +169,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
               search={{ q: town!.name }}
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary hover:underline"
             >
-              See more in {town!.name}
+              {t("See more in {town}", { town: t(town!.name) })}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           )}
@@ -190,16 +191,16 @@ export function TownExplorer({ town: picked }: { town?: string }) {
             <p className="max-w-2xl text-base text-foreground/80">
               {town
                 ? nearest.length
-                  ? `We have no places listed within 25 km of ${town.name} yet. These are the nearest ones we have.`
-                  : `We have no places listed near ${town.name} yet. Try a bigger town nearby.`
-                : "Check the spelling, or try the nearest bigger town."}
+                  ? t("We have no places listed within 25 km of {town} yet. These are the nearest ones we have.", { town: t(town.name) })
+                  : t("We have no places listed near {town} yet. Try a bigger town nearby.", { town: t(town.name) })
+                : t("Check the spelling, or try the nearest bigger town.")}
             </p>
             {!town && (
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold text-foreground">
                   {match.data && "suggestions" in match.data && match.data.suggestions.length
-                    ? "Did you mean"
-                    : "Popular towns"}
+                    ? t("Did you mean")
+                    : t("Popular towns")}
                 </span>
                 {(match.data && "suggestions" in match.data && match.data.suggestions.length
                   ? match.data.suggestions
@@ -224,55 +225,19 @@ export function TownExplorer({ town: picked }: { town?: string }) {
 
         {(places.length > 0 || nearest.length > 0) && (
           <p className="mt-5 text-xs text-muted-foreground">
-            Photos from Wikimedia Commons.{" "}
+            {t("Photos from Wikimedia Commons.")}{" "}
             <Link to="/legal/photo-credits" className="underline hover:text-primary">
-              Photo credits
+              {t("Photo credits")}
             </Link>
           </p>
         )}
-      </section>
-
-      <section
-        aria-label={ta ? "நிகழ்வுகள், வழிகாட்டிகள்" : "Events and guides"}
-        className="mx-auto grid max-w-7xl gap-4 px-4 pb-12 sm:grid-cols-2 sm:px-6"
-      >
-        {[
-          {
-            to: "/events" as const,
-            icon: CalendarDays,
-            title: ta ? "நிகழ்வுகள்" : "Events",
-            text: ta
-              ? "தமிழ்நாட்டின் திருவிழாக்களும் நிகழ்வுகளும்"
-              : "Festivals and events across Tamil Nadu",
-          },
-          {
-            to: "/community" as const,
-            icon: BookOpen,
-            title: ta ? "வழிகாட்டிகள்" : "Guides",
-            text: ta ? "பயணிகள் எழுதும் பயணக் குறிப்புகள்" : "Travel notes shared by other travellers",
-          },
-        ].map(({ to, icon: Icon, title, text }) => (
-          <Link
-            key={to}
-            to={to}
-            className="flex min-h-20 items-center gap-4 rounded-2xl border border-border bg-white p-4 transition-colors hover:border-primary"
-          >
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
-              <Icon className="size-5" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-display text-lg font-bold text-foreground">{title}</span>
-              <span className="block text-sm text-muted-foreground">{text}</span>
-            </span>
-            <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden />
-          </Link>
-        ))}
       </section>
     </>
   );
 }
 
 function PlaceCards({ places, town }: { places: TownPlace[]; town: string }) {
+  const t = useT();
   return (
     <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {places.slice(0, SHOWN).map((p, i) => (
@@ -282,51 +247,37 @@ function PlaceCards({ places, town }: { places: TownPlace[]; town: string }) {
           style={{ animationDelay: `${i * 40}ms` }}
         >
           <article className="card-depth relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white">
-            {p.image ? (
-              <SafeImage
-                src={p.image}
-                alt=""
-                fallbackSrc="/images/photo-coming-soon.svg"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            ) : (
-              <div className="grid aspect-[4/3] w-full place-items-center bg-secondary text-primary">
-                <MapPin className="size-8" aria-hidden />
-              </div>
-            )}
+            <SafeImage src={p.image} category={p.category} alt="" className="aspect-[4/3] w-full object-cover" />
             <div className="flex flex-1 flex-col p-4">
               <h3 className="font-display text-lg font-bold leading-snug text-foreground">
                 {p.name}
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                {p.distanceKm < 1 ? "Less than 1 km" : `About ${p.distanceKm} km`} from the centre
-                of {town}
+                {p.distanceKm < 1
+                  ? t("Less than 1 km from the centre of {town}", { town: t(town) })
+                  : t("About {km} km from the centre of {town}", { km: p.distanceKm, town: t(town) })}
               </p>
               <p className="mt-2 line-clamp-2 text-sm text-foreground/80">{p.text}</p>
-              <div className="mt-auto pt-2">
-                {p.slug ? (
-                  <Link
-                    to="/place/$slug"
-                    params={{ slug: p.slug }}
-                    aria-label={`View ${p.name}`}
-                    // The link covers the whole card.
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 after:rounded-2xl"
-                  >
-                    View place
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                ) : (
-                  <a
-                    href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Directions to ${p.name} (opens Google Maps)`}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 after:rounded-2xl"
-                  >
-                    <Navigation className="size-4" aria-hidden />
-                    Directions
-                  </a>
-                )}
+              <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                <Link
+                  to="/place/$slug"
+                  params={{ slug: p.slug }}
+                  aria-label={t("View {name}", { name: p.name })}
+                  // The link covers the whole card.
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary after:absolute after:inset-0 after:rounded-2xl"
+                >
+                  {t("View place")}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={t("Directions to {name} (opens Google Maps)", { name: p.name })}
+                  className="relative z-10 grid size-11 place-items-center rounded-full text-primary hover:bg-secondary"
+                >
+                  <Navigation className="size-4" aria-hidden />
+                </a>
               </div>
             </div>
           </article>

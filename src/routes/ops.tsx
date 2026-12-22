@@ -46,10 +46,10 @@ import { getLiveDashboardMetrics, DashboardMetrics } from "@/lib/dashboard-telem
 export const Route = createFileRoute("/ops")({
   head: () => ({
     meta: [
-      { title: "ExplorerTN Operations Command Center" },
+      { title: "ExploreTN Operations Command Center" },
       {
         name: "description",
-        content: "Truthful Operations Command Center for ExplorerTN. Platform Health, Action Queue, Live Audit Trail, Telemetry, and Role-Based Access Control.",
+        content: "Truthful Operations Command Center for ExploreTN. Platform Health, Action Queue, Live Audit Trail, Telemetry, and Role-Based Access Control.",
       },
     ],
   }),

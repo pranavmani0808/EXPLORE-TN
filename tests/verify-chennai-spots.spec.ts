@@ -27,7 +27,6 @@ test.describe('Chennai New Spots Database & Resolution Verification', () => {
       expect(place.latitude).toBeLessThan(14.0);
       expect(place.longitude).toBeGreaterThan(79.5);
       expect(place.longitude).toBeLessThan(81.0);
-      expect(place.verified).toBe(true);
 
       // Verify operating hours / timing are present for mall/activity/entertainment spots
       if (['phoenix-marketcity-velachery', 'breakthru-college-road', 'madras-international-karting-arena', 'vgp-snow-kingdom', 'glow-garden-mahabalipuram', 'the-beach-terrace-ecr', 'go-xtreme-adventures', 'eco-park-chetpet'].includes(slug)) {

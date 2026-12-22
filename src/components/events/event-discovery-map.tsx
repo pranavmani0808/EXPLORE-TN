@@ -1,7 +1,7 @@
 import { eventDateLabel } from "@/lib/data/events-data";
 import React, { useEffect, useRef } from "react";
 import { ExploreTNEvent } from "@/lib/types/events";
-import { getGoogleTileUrl } from "@/lib/google-maps-loader";
+import { mapTiles } from "@/lib/map-tiles";
 import { Link } from "@tanstack/react-router";
 import { MapPin, CalendarDays, ExternalLink, ArrowRight } from "lucide-react";
 import { escapeHtml } from "@/lib/html-escape";
@@ -46,15 +46,10 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
         center: [10.8505, 78.7047],
         zoom: 7,
         zoomControl: false,
-        attributionControl: false,
+        attributionControl: true,
       });
 
-      // Google Maps Roadmap tiles
-      const tileUrl = getGoogleTileUrl("roadmap");
-      L.tileLayer(tileUrl, {
-        maxZoom: 19,
-        subdomains: ["mt0", "mt1", "mt2", "mt3"],
-      }).addTo(map);
+      L.tileLayer(...mapTiles()).addTo(map);
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
 

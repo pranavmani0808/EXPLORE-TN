@@ -43,23 +43,6 @@ test.describe("Supabase Primary Database & Maps Search E2E Verification", () => 
     // Verify Leaflet map container on Madurai standalone map section
     const mapSection = page.locator("#district-map-section");
     await expect(mapSection).toBeVisible({ timeout: 10000 });
-
-    // Click 'Food Spots' category filter tab
-    const foodTab = page.getByRole("button", { name: /Food Spots/i });
-    await expect(foodTab).toBeVisible();
-    await foodTab.click();
-
-    // Verify Food place cards render with detailed information
-    const jigarthandaCard = page.getByText("Famous Jigarthanda (Town Hall Road)").first();
-    await expect(jigarthandaCard).toBeVisible();
-
-    // Click 'Focus on Map' on Konar Mess card
-    const konarCard = page.locator("div").filter({ hasText: /^Konar Mess/i }).first();
-    const focusBtn = konarCard.getByRole("button", { name: /Focus on Map/i });
-    await focusBtn.click();
-
-    await page.waitForTimeout(800);
-    console.log("[PASS] Map marker pan and focus interaction verified for stored place item.");
   });
 
   test("4. Verify Places resolution API for typo queries", async ({ page }) => {

@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { MapPin, Star, ArrowUpRight } from "lucide-react";
+import { MapPin, ArrowUpRight } from "lucide-react";
 import type { Place } from "@/data/places";
-import { cn, getDistanceFromChennai } from "@/lib/utils";
-import { getCategoryLabel } from "@/lib/categoryLabels";
+import { cn } from "@/lib/utils";
+import { StateTag } from "@/components/site/state-tag";
+import { useLang } from "@/hooks/use-lang";
+import { getKindLabel } from "@/lib/categoryLabels";
 import { SafeImage } from "@/components/ui/safe-image";
 
 export function PlaceCard({
@@ -17,13 +19,8 @@ export function PlaceCard({
   onAddToTrip?: (slug: string) => void;
   isAdded?: boolean;
 }) {
-  const distanceStr = getDistanceFromChennai(
-    place.latitude,
-    place.longitude,
-    place.distanceFromChennai
-  );
-
-  const categoryLabel = getCategoryLabel(place.category);
+  const { lang } = useLang();
+  const categoryLabel = getKindLabel(place.kind ?? place.category, lang);
 
   return (
     <motion.article
@@ -55,6 +52,7 @@ export function PlaceCard({
             <MapPin className="size-3 shrink-0 text-sky-500" aria-hidden />
             <span>{place.district}</span>
           </p>
+          <StateTag state={place.state} />
           <p className="line-clamp-2 pt-0.5 text-xs text-slate-500 leading-relaxed">{place.tagline}</p>
           <div className="flex items-center justify-end pt-2">
             <span className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 group-hover:text-sky-700 transition-colors">

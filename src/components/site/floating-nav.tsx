@@ -14,10 +14,15 @@ import {
   Settings,
   Shield,
   User,
+  BookOpen,
+  Bookmark,
+  CalendarDays,
+  Ellipsis,
 } from "lucide-react";
-import { DistrictsMegaModal } from "@/components/site/districts-mega-modal";
 import { ProfileMenu } from "@/components/site/profile-menu";
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useLang } from "@/hooks/use-lang";
+import { useShowGuides } from "@/lib/site-counts";
 import { INTERESTS } from "@/lib/interests";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { cn } from "@/lib/utils";
@@ -52,7 +57,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   const { user } = useAuthGuard();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState("");
-  const [districtsModalOpen, setDistrictsModalOpen] = useState(false);
+  const showGuides = useShowGuides();
   const openedAt = useRef(0);
   const ta = lang === "ta";
   const isAdminRoute = pathname.startsWith("/admin");
@@ -131,7 +136,9 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   const links = [
     { to: "/map", label: ta ? "வரைபடம்" : "Map" },
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events" },
-    { to: "/community", label: ta ? "வழிகாட்டிகள்" : "Guides" },
+    ...(showGuides
+      ? [{ to: "/community" as const, label: ta ? "வழிகாட்டிகள்" : "Guides" }]
+      : []),
   ] as const;
 
   return (
@@ -235,17 +242,15 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     </div>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-4 border-t border-border pt-3">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMenu("");
-                        setDistrictsModalOpen(true);
-                      }}
-                      className={cn(MENU_LINK, "cursor-pointer justify-between text-primary")}
-                    >
-                      {ta ? "38 மாவட்டங்கள்" : "All 38 districts"}
-                      <ArrowRight className="size-4" aria-hidden />
-                    </button>
+                    <NavigationMenu.Link asChild>
+                      <Link
+                        to="/districts"
+                        className={cn(MENU_LINK, "justify-between text-primary")}
+                      >
+                        {ta ? "38 மாவட்டங்கள்" : "All 38 districts"}
+                        <ArrowRight className="size-4" aria-hidden />
+                      </Link>
+                    </NavigationMenu.Link>
                     <NavigationMenu.Link asChild>
                       <Link to="/places" className={cn(MENU_LINK, "justify-between text-primary")}>
                         {ta ? "ஊரைத் தேடுக" : "Search by town"}
@@ -280,7 +285,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             onClick={onSearch}
             aria-label={ta ? "தேடுக" : "Search"}
             title={ta ? "தேடுக" : "Search"}
-            className={cn(ICON_BUTTON, "hidden lg:grid")}
+            className={ICON_BUTTON}
           >
             <Search className="size-5" aria-hidden />
           </button>
@@ -292,7 +297,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             className="flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
           >
             <Languages className="size-4" aria-hidden />
-            {ta ? "English" : "தமிழ்"}
+            {ta ? "English" : "தமிழ் மெனு"}
           </button>
           <Link
             to="/planner"
@@ -322,11 +327,6 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
         </div>
       </div>
 
-      <DistrictsMegaModal
-        isOpen={districtsModalOpen}
-        onClose={() => setDistrictsModalOpen(false)}
-        lang={lang}
-      />
     </header>
   );
 }
@@ -358,7 +358,7 @@ export function MobileTabBar() {
       active: pathname === "/planner" || pathname === "/trip-planner",
     },
   ] as const;
-  const profileActive = /^\/(saved|settings|profile)(\/|$)/.test(pathname);
+  const moreActive = /^\/(events|community|saved|settings|profile)(\/|$)/.test(pathname);
 
   return (
     <nav
@@ -377,16 +377,80 @@ export function MobileTabBar() {
             {label}
           </Link>
         ))}
-        <ProfileMenu side="top">
-          <button
-            type="button"
-            className={cn(TAB, profileActive ? "text-primary" : "text-muted-foreground")}
-          >
-            <User className="size-5" aria-hidden />
-            {ta ? "சுயவிவரம்" : "Profile"}
-          </button>
-        </ProfileMenu>
+        <MoreMenu active={moreActive} />
       </div>
     </nav>
+  );
+}
+
+/** Everything that does not fit in the bottom bar. */
+function MoreMenu({ active }: { active: boolean }) {
+  const { pathname } = useLocation();
+  const { lang, toggleLang } = useLang();
+  const { user, openAuthModal } = useAuthGuard();
+  const showGuides = useShowGuides();
+  const [open, setOpen] = useState(false);
+  const ta = lang === "ta";
+  useEffect(() => setOpen(false), [pathname]);
+
+  const links = [
+    { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
+    ...(showGuides
+      ? [{ to: "/community" as const, label: ta ? "வழிகாட்டிகள்" : "Guides", icon: BookOpen }]
+      : []),
+    { to: "/saved", label: ta ? "சேமித்தவை" : "Saved", icon: Bookmark },
+    { to: "/settings", label: ta ? "அமைப்புகள்" : "Settings", icon: Settings },
+  ] as const;
+  const row =
+    "flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-base font-semibold text-foreground hover:bg-secondary/70";
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <button
+          type="button"
+          className={cn(TAB, active ? "text-primary" : "text-muted-foreground")}
+        >
+          <Ellipsis className="size-5" aria-hidden />
+          {ta ? "மேலும்" : "More"}
+        </button>
+      </SheetTrigger>
+      <SheetContent side="bottom" className="rounded-t-3xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+        <SheetTitle>{ta ? "மேலும்" : "More"}</SheetTitle>
+        <SheetDescription className="sr-only">
+          {ta ? "மற்ற பக்கங்கள், சுயவிவரம், மொழி" : "Other pages, profile and language"}
+        </SheetDescription>
+        <div className="mt-3">
+          {links.map(({ to, label, icon: Icon }) => (
+            <Link key={to} to={to} className={row}>
+              <Icon className="size-5 text-primary" aria-hidden />
+              {label}
+            </Link>
+          ))}
+          {user ? (
+            <Link to="/profile" className={row}>
+              <User className="size-5 text-primary" aria-hidden />
+              {ta ? "சுயவிவரம்" : "Profile"}
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className={row}
+              onClick={() => {
+                setOpen(false);
+                openAuthModal();
+              }}
+            >
+              <User className="size-5 text-primary" aria-hidden />
+              {ta ? "உள்நுழை" : "Sign in"}
+            </button>
+          )}
+          <button type="button" lang={ta ? "en" : "ta"} onClick={toggleLang} className={row}>
+            <Languages className="size-5 text-primary" aria-hidden />
+            {ta ? "English" : "தமிழ் மெனு"}
+          </button>
+        </div>
+      </SheetContent>
+    </Sheet>
   );
 }

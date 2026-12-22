@@ -2,9 +2,9 @@
 export default function AboutPage() {
   return (
     <div className="p-6 max-w-3xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">About ExplorerTN</h1>
+      <h1 className="text-3xl font-bold mb-4">About ExploreTN</h1>
       <p className="mb-4">
-        ExplorerTN is a community‑driven platform for discovering the cultural, natural and historic trails
+        ExploreTN is a community‑driven platform for discovering the cultural, natural and historic trails
         of Tamil Nadu. Our goal is to make every village, temple, waterfall and hill station
         accessible to wanderers around the world.
       </p>

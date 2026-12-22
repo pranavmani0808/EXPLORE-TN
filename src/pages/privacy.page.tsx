@@ -4,7 +4,7 @@ export default function PrivacyPage() {
     <div className="p-6 max-w-3xl mx-auto">
       <h1 className="text-3xl font-bold mb-4">Privacy Policy</h1>
       <p className="mb-4">
-        At ExplorerTN we respect your privacy. This policy explains what data we collect,
+        At ExploreTN we respect your privacy. This policy explains what data we collect,
         how we use it and what choices you have.
       </p>
       <h2 className="text-2xl font-semibold mt-6 mb-2">Data We Collect</h2>
