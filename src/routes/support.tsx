@@ -30,7 +30,7 @@ const FAQS = [
   },
   {
     q: "How do I download offline maps?",
-    a: "Pro Adventurer members can click 'Save Offline' on any route map page. Tiles and OSRM route points will be cached locally on your device.",
+    a: "Offline maps are not available yet. Open your route before you lose signal, or use Google Maps offline areas.",
   },
   {
     q: "Can I request a custom food or temple trail route?",

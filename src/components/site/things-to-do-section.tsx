@@ -857,9 +857,6 @@ export function ThingsToDoSection() {
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-md bg-white/90 backdrop-blur-md px-1.5 py-0.5 text-xs font-mono font-bold text-slate-800 border border-slate-200/80">
-                        ★ {place.rating}
-                      </span>
                       <span className="absolute top-2 right-2 rounded-full bg-slate-900/70 backdrop-blur-md px-2 py-0.5 text-xs font-mono font-semibold text-white">
                         {place.timeNeeded}
                       </span>

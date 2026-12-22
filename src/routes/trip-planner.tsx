@@ -153,11 +153,6 @@ function NearbyPlaceCard({
         <span className={`absolute top-2 left-2 text-xs font-bold px-2 py-0.5 rounded-full border ${colorCls}`}>
           {emoji} {place.primaryCategory}
         </span>
-        {place.rating && (
-          <span className="absolute top-2 right-2 text-xs font-bold text-amber-300 flex items-center gap-0.5 bg-black/50 px-1.5 py-0.5 rounded-full">
-            <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" /> {place.rating}
-          </span>
-        )}
       </div>
 
       {/* Content */}

@@ -43,6 +43,10 @@ function RefundPolicyPage() {
           </p>
         </div>
 
+        <p className="mb-8 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-slate-800">
+          ExploreTN is free to use and takes no payments today. This policy will apply if paid plans or bookings open later.
+        </p>
+
         <div className="prose prose-invert max-w-none space-y-8 text-slate-700 text-sm leading-relaxed">
           <section className="bg-white p-6 rounded-xl border border-sky-100">
             <h2 className="text-xl font-bold text-slate-900 mb-3">1. 14-Day Money-Back Guarantee</h2>
@@ -60,13 +64,12 @@ function RefundPolicyPage() {
 
           <section className="bg-white p-6 rounded-xl border border-sky-100">
             <h2 className="text-xl font-bold text-slate-900 mb-3">3. How to Request a Refund</h2>
-            <p>Go to <Link to="/billing" className="text-sky-700 underline">Billing Settings</Link> or send an email to <a href="mailto:billing@explorertn.com" className="text-sky-700 underline">billing@explorertn.com</a> with your booking ID. Refunds are credited within 5 to 7 business days.</p>
+            <p>Send an email to <a href="mailto:billing@explorertn.com" className="text-sky-700 underline">billing@explorertn.com</a> with your booking ID. Refunds are credited within 5 to 7 business days.</p>
           </section>
         </div>
 
         <div className="mt-12 pt-8 border-t border-sky-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
           <div className="flex items-center gap-4">
-            <Link to="/billing" className="hover:text-sky-700">Billing & Subscriptions</Link>
             <Link to="/legal/terms" className="hover:text-sky-700">Terms of Service</Link>
           </div>
           <p>© 2026 ExploreTN. All rights reserved.</p>

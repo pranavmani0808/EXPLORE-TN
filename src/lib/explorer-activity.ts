@@ -178,8 +178,8 @@ export function submitCommunityContribution(
   else recordAnalyticsEvent("REPORT_SUBMITTED", `${type.replace("_", " ")} report for ${placeName}`);
 
   addNotification({
-    title: "Submission Sent for Review",
-    message: `Your ${type.replace("_", " ")} for "${placeName}" has been submitted to the Operations Moderation Queue.`,
+    title: "Saved on this device",
+    message: `Your ${type.replace("_", " ")} for "${placeName}" is saved on this device only. Other visitors can't see it yet.`,
     type: "info",
   });
 

@@ -6,7 +6,6 @@ import {
   MapPin,
   Clock,
   Users,
-  ShieldCheck,
   Bookmark,
   Share2,
   Sparkles,
@@ -15,6 +14,7 @@ import {
   Compass
 } from "lucide-react";
 import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
+import { eventDateLabel, isYearly } from "@/lib/data/events-data";
 import { toast } from "sonner";
 
 interface EventDiscoveryCardProps {
@@ -61,58 +61,6 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
       toast.success("Event link copied to clipboard!");
     }
   };
-
-  // Determine contextual CTA label and style
-  const getCtaDetails = () => {
-    switch (event.accessType) {
-      case "GROUP_TRIP":
-        return {
-          label: "Join Trip",
-          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-black",
-          badge: "🧳 Group Expedition"
-        };
-      case "TICKET_REQUIRED":
-        return {
-          label: "Get Tickets",
-          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-black",
-          badge: "🎟️ Tickets Available"
-        };
-      case "REGISTRATION_REQUIRED":
-        return {
-          label: "Register",
-          color: "bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black",
-          badge: "✍️ Registration Open"
-        };
-      case "FREE":
-        if (event.category === "festivals") {
-          return {
-            label: "Explore Festival",
-            color: "bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 font-bold",
-            badge: "🪔 Public Festival"
-          };
-        }
-        if (event.category === "seasonal") {
-          return {
-            label: "Explore Season",
-            color: "bg-sky-500/20 text-sky-300 border border-sky-500/40 hover:bg-sky-500/30 font-bold",
-            badge: "🎄 Seasonal Travel"
-          };
-        }
-        return {
-          label: "View Event",
-          color: "bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold border border-sky-200",
-          badge: "🟢 Free Entry"
-        };
-      default:
-        return {
-          label: "View Experience",
-          color: "bg-primary hover:bg-primary/90 text-primary-foreground font-bold",
-          badge: "Experience"
-        };
-    }
-  };
-
-  const cta = getCtaDetails();
 
   return (
     <Link
@@ -200,9 +148,9 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-600 font-mono">
             <div className="flex items-center gap-1.5">
               <CalendarDays className="size-3.5 text-sky-600" />
-              <span>{event.startDate}</span>
+              <span>{eventDateLabel(event)}</span>
             </div>
-            {event.timeText && (
+            {event.timeText && !isYearly(event) && (
               <div className="flex items-center gap-1.5">
                 <Clock className="size-3.5 text-slate-400" />
                 <span className="text-slate-500 truncate max-w-[160px]">{event.timeText}</span>
@@ -223,26 +171,16 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
       {/* Card Footer: Organizer & Action CTA */}
       <div className="p-4 sm:p-5 pt-0 border-t border-slate-100 mt-2 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <img
-            src={event.organizer.logo}
-            alt={event.organizer.name}
-            className="size-6 rounded-full object-cover border border-slate-200 shrink-0"
-          />
-          <div className="truncate">
-            <p className="text-xs font-semibold text-slate-700 truncate flex items-center gap-1">
-              <span>{event.organizer.name}</span>
-              {event.organizer.verified && (
-                <ShieldCheck className="size-3 text-sky-600 shrink-0" />
-              )}
-            </p>
-          </div>
+          {event.organizer && (
+            <p className="truncate text-xs font-semibold text-slate-700">{event.organizer.name}</p>
+          )}
         </div>
 
         <button
           type="button"
           className="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm shrink-0 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground"
         >
-          <span>{cta.label}</span>
+          <span>View details</span>
           <ArrowRight className="size-3.5" />
         </button>
       </div>

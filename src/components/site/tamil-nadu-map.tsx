@@ -97,9 +97,6 @@ export function TamilNaduMap({
           <div className="p-3">
             <p className="font-display text-sm font-semibold">{hovered.name}</p>
             <p className="text-xs text-muted-foreground">{hovered.district}</p>
-            <p className="mt-2 flex items-center gap-1 text-xs text-gold">
-              <Star className="size-3 fill-current" aria-hidden /> {hovered.rating} · {hovered.reviews} reviews
-            </p>
           </div>
         </motion.div>
       )}

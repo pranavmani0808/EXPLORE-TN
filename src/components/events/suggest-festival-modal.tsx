@@ -46,7 +46,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
     });
 
     setIsSubmitted(true);
-    toast.success("Festival submitted for ExploreTN community verification!");
+    toast.success("Suggestion saved on this device.");
   };
 
   return (
@@ -68,7 +68,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
             <CheckCircle2 className="size-14 text-sky-700 mx-auto" />
             <h3 className="font-display font-bold text-xl text-slate-900">Thank You, Explorer!</h3>
             <p className="text-xs text-slate-700 max-w-sm mx-auto leading-relaxed">
-              Your festival suggestion has been sent to the ExploreTN Heritage Curators team for verification. Once approved, it will appear on the public festival map and calendar.
+              Your suggestion is saved on this device only. We can't receive suggestions online yet.
             </p>
             <button
               type="button"
@@ -186,7 +186,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shadow-md shadow-sky-400/20"
                 >
-                  <Send className="size-3.5" /> Submit for Review
+                  <Send className="size-3.5" /> Save suggestion
                 </button>
               </div>
             </form>

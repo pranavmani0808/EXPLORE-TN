@@ -336,7 +336,7 @@ function BeenHere({ guide, place }: { guide: PlaceGuide; place: Place }) {
       );
       setNotes((n) => [note, ...n]);
       setText("");
-      setStatus("Thank you. Your note was sent for checking.");
+      setStatus("Your note is saved on this device only. Other visitors can't see it yet.");
     }, `Sign in to share a note about ${guide.name}.`);
   };
 

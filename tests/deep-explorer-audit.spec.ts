@@ -89,11 +89,7 @@ test.describe("ExploreTN Chrome Browser Deep Audit", () => {
     const lifecycleRoutes = [
       "/login",
       "/onboarding",
-      "/billing",
       "/support",
-      "/payment/success",
-      "/payment/failed",
-      "/payment/pending",
       "/403",
       "/500",
       "/maintenance",

@@ -159,21 +159,6 @@ export function SeoStructuredData() {
     },
     {
       "@context": "https://schema.org",
-      "@type": "AggregateRating",
-      "@id": "https://explore-tn-ochre.vercel.app/#rating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "worstRating": "1",
-      "ratingCount": "1240",
-      "itemReviewed": {
-        "@type": "TravelAgency",
-        "name": "ExploreTN Travel Discovery Platform",
-        "image": "https://explore-tn-ochre.vercel.app/favicon.svg",
-        "url": "https://explore-tn-ochre.vercel.app"
-      }
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": "https://explore-tn-ochre.vercel.app/#webpage",
       "url": "https://explore-tn-ochre.vercel.app/",

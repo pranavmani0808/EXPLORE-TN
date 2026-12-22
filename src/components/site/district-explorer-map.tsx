@@ -367,10 +367,6 @@ export function DistrictExplorerMap({
             </Badge>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 text-xs font-bold text-amber-500">
-                <Star className="size-3.5 fill-amber-400 text-amber-500" />
-                <span>{activeOrHoveredSpot.rating}</span>
-              </div>
               <button
                 onClick={() => setIsPopupDismissed(true)}
                 className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
@@ -389,10 +385,12 @@ export function DistrictExplorerMap({
               <MapPin className="size-3 text-sky-600" />
               {activeOrHoveredSpot.address.split(",")[0]}
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="size-3 text-sky-600" />
-              {activeOrHoveredSpot.timings}
-            </span>
+            {activeOrHoveredSpot.timings && (
+              <span className="flex items-center gap-1">
+                <Clock className="size-3 text-sky-600" />
+                {activeOrHoveredSpot.timings}
+              </span>
+            )}
           </div>
 
           {activeOrHoveredSpot.mustTry && (
