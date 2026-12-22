@@ -1,6 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "./supabase-client";
-import { getCategoryFallback } from "@/components/ui/safe-image";
 import { DistrictSpot, DistrictCategoryKey } from "./data/districts";
 
 /**
@@ -78,14 +77,15 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
     longitude: Number(row.longitude) || 0,
-    image: row.image_url || getCategoryFallback(row.category),
-    rating: Number(row.rating) || 4.7,
-    reviewsCount: Number(row.review_count) || 500,
+    // Ratings and review counts in these tables have no source, so they are not shown.
+    image: row.image_url || "/images/photo-coming-soon.svg",
+    rating: 0,
+    reviewsCount: 0,
     address: row.address || "",
-    timings: row.timings || "Open Daily: 6:00 AM – 6:00 PM",
-    highlights: Array.isArray(row.tags) && row.tags.length > 0 ? row.tags : [row.category || "Heritage", "Scenic View"],
-    mustTry: Array.isArray(row.tags) ? row.tags.filter((t: string) => !t.includes("_")) : undefined,
-    verified: row.is_verified ?? true,
+    timings: row.timings || "",
+    // Tags such as "wikidata:Q123" and "source:..." are for staff.
+    highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[:_]/.test(t)) : [],
+    verified: row.is_verified ?? false,
     dbCategory: row.category ?? undefined,
   };
 }

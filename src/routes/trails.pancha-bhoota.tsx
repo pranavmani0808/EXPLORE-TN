@@ -76,7 +76,7 @@ function PanchaBhootaTrailPage() {
 
   const handlePlanWithAI = () => {
     navigate({
-      to: "/routes",
+      to: "/map",
       search: {
         destination: "arunachaleswarar-temple",
       },
@@ -299,9 +299,6 @@ function PanchaBhootaTrailPage() {
                           >
                             {temple.name}
                           </h4>
-                          <span className="text-xs font-mono text-sky-600 font-bold shrink-0">
-                            ★ {temple.rating}
-                          </span>
                         </div>
                         <div className="flex items-center gap-1.5 mt-0.5">
                           <span className="text-xs font-bold text-sky-600">{temple.elementSymbol} {temple.element}</span>
@@ -344,7 +341,7 @@ function PanchaBhootaTrailPage() {
                         </button>
                       </MarkerContent>
                       <MarkerTooltip>{temple.name} — {temple.element}</MarkerTooltip>
-                      <MarkerPopup title={temple.name} rating={temple.rating}>
+                      <MarkerPopup title={temple.name}>
                         <div className="space-y-1">
                           <p className="text-xs font-semibold text-sky-600">{temple.element} ({temple.elementTamil})</p>
                           <p className="text-xs text-slate-600">{temple.district} District · Stop #{idx + 1}</p>
@@ -419,7 +416,6 @@ function PanchaBhootaTrailPage() {
                         <MapPin className="size-3.5 text-sky-600" />
                         <span>{temple.district} District</span>
                       </div>
-                      <span className="font-mono text-sky-600 font-bold">★ {temple.rating}</span>
                     </div>
 
                     <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-sky-600 transition leading-snug">
@@ -432,7 +428,6 @@ function PanchaBhootaTrailPage() {
 
                     <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
-                      <span className="font-semibold text-sky-600">Verified Shrine</span>
                     </div>
 
                     {/* Action Buttons */}

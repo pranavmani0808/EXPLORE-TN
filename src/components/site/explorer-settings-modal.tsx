@@ -1181,7 +1181,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                   View Place
                                 </a>
                                 <a
-                                  href={`/routes?destination=${encodeURIComponent(place.name)}`}
+                                  href={`/map?destination=${encodeURIComponent(place.name)}`}
                                   onClick={onClose}
                                   className="flex-1 py-1.5 text-center rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 font-bold border border-sky-500/20 transition"
                                 >

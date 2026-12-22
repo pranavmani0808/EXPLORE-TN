@@ -22,6 +22,8 @@ import {
 import { checkRateLimit, getClientIp } from "./lib/security/rate-limiter";
 import { AiUnavailableError, aiConfigured } from "./lib/ai/llm.server";
 import { PlannerAiInput, runPlannerAi } from "./lib/ai/trip-planner-ai.server";
+import { handleCommunityPost } from "./lib/community.server";
+import { COMMUNITY_PATH } from "./lib/community";
 import { PLANNER_AI_PATH } from "./lib/ai/trip-planner-ai.shared";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
@@ -509,6 +511,9 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
   }
+
+  // 1y. Stories, reviews, festival suggestions and event interest, saved for checking in Admin.
+  if (path === COMMUNITY_PATH && method === "POST") return handleCommunityPost(request);
 
   // 1z. AI trip planner for /planner: Gemini on the server, the key never reaches the browser.
   // Signed-in users only (401 otherwise); 503 when no AI key is set.

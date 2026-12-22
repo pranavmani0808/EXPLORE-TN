@@ -188,13 +188,6 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
                       {activeItem.subtitle}
                     </p>
                   </div>
-
-                  {activeItem.rating && (
-                    <div className="flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-amber-600 border border-slate-200 shrink-0 shadow-xs">
-                      <Star className="size-3.5 fill-amber-500 text-amber-500" />
-                      {activeItem.rating}
-                    </div>
-                  )}
                 </div>
 
                 <div className="space-y-2">

@@ -453,7 +453,7 @@ function ProfilePage() {
 
                           <div className="flex items-center gap-1 shrink-0">
                             <Link
-                              to="/routes"
+                              to="/map"
                               search={{ destination: place.name }}
                               title="Plan Route"
                               className="p-1.5 rounded-lg text-slate-400 hover:text-sky-500 hover:bg-sky-500/10 transition"

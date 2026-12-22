@@ -297,8 +297,6 @@ function Index() {
     <AppShell>
       <DedicatedMapModal
         isOpen={isDedicatedMapOpen}
-        onClose={() => setIsDedicatedMapOpen(false)}
-      />
 
       <div className="relative z-10">
         {/* SECTION 1: TOWN SEARCH AND ITS PLACES */}
@@ -674,7 +672,7 @@ function Index() {
           </div>
 
           <Link
-            to="/routes"
+            to="/map"
             className="flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:text-sky-700 transition"
           >
             <span>View All Trails</span>

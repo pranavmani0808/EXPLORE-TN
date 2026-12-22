@@ -173,7 +173,7 @@ function TrailPage() {
               onClick={() => {
                 const isTrain = trail.badge.toLowerCase().includes("rail");
                 navigate({
-                  to: "/routes",
+                  to: "/map",
                   search: {
                     destination: trail.stops[0]?.slug,
                     ...(isTrain ? { mode: "train" } : {}),
@@ -185,7 +185,7 @@ function TrailPage() {
               <Sparkles className="mr-2 size-4" /> Open Interactive Route Planner
             </Button>
             <Button asChild variant="outline" className="rounded-2xl border-slate-200 text-slate-700 hover:bg-slate-50">
-              <Link to="/routes">Back to All Routes</Link>
+              <Link to="/map">Back to All Routes</Link>
             </Button>
           </div>
         </div>

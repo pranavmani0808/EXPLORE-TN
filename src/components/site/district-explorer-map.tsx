@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type L from "leaflet";
 import { DistrictSpot, DistrictCategoryKey } from "@/lib/data/districts";
 import { getGoogleTileUrl, loadGoogleMapsScript } from "@/lib/google-maps-loader";
 import { getStoredUserLocation } from "@/lib/user-location-manager";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Star, Clock, X, Layers } from "lucide-react";
+import { MapPin, X } from "lucide-react";
 import { escapeHtml } from "@/lib/html-escape";
 
 interface DistrictExplorerMapProps {
@@ -106,9 +106,13 @@ export function DistrictExplorerMap({
 
   const [mapStyle, setMapStyle] = useState<MapTileStyle>("google-roadmap");
   const [hoveredSpot, setHoveredSpot] = useState<DistrictSpot | null>(null);
+  const [ready, setReady] = useState(false);
   const [isPopupDismissed, setIsPopupDismissed] = useState(false);
 
-  const filteredSpots = spots.filter((s) => selectedCategory === "all" || s.category === selectedCategory);
+  const filteredSpots = useMemo(
+    () => spots.filter((s) => selectedCategory === "all" || s.category === selectedCategory),
+    [spots, selectedCategory],
+  );
 
   // Load Google Maps JS SDK in background
   useEffect(() => {
@@ -149,6 +153,7 @@ export function DistrictExplorerMap({
 
         tileLayerRef.current = tileLayer;
         mapInstanceRef.current = map;
+        setReady(true);
       } else {
         mapInstanceRef.current.setMaxBounds(bounds);
         mapInstanceRef.current.setView(centerCoords, defaultZoom);
@@ -160,6 +165,7 @@ export function DistrictExplorerMap({
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
+        setReady(false);
       }
     };
   }, [centerCoords[0], centerCoords[1], defaultZoom, spots]);
@@ -195,7 +201,7 @@ export function DistrictExplorerMap({
     }).addTo(map);
 
     tileLayerRef.current = newTileLayer;
-  }, [mapStyle]);
+  }, [mapStyle, ready]);
 
   // Update Markers
   useEffect(() => {
@@ -289,7 +295,7 @@ export function DistrictExplorerMap({
 
       markersRef.current.set(spot.id, marker);
     });
-  }, [filteredSpots, onSelectSpot]);
+  }, [filteredSpots, onSelectSpot, ready]);
 
   // Handle activeSpotId changes (flying to marker from place card click)
   useEffect(() => {
@@ -299,28 +305,13 @@ export function DistrictExplorerMap({
       setIsPopupDismissed(false);
       mapInstanceRef.current.flyTo([targetSpot.latitude, targetSpot.longitude], 15, { duration: 1.2 });
     }
-  }, [activeSpotId, spots]);
+  }, [activeSpotId, spots, ready]);
 
   const activeOrHoveredSpot = hoveredSpot || spots.find((s) => s.id === activeSpotId);
 
   return (
     <div className="relative size-full transform-gpu">
       <div ref={mapContainerRef} className={className} />
-
-      {/* Google Maps / Mapcn Engine Indicator */}
-      <div className="pointer-events-none absolute top-3 left-3 z-[900] flex items-center gap-2 rounded-xl border border-sky-100 bg-white/95 px-3 py-1.5 backdrop-blur-md text-xs text-sky-700 font-mono shadow-md">
-        <span className="size-2 rounded-full bg-sky-500 animate-pulse" />
-        <span className="font-bold">
-          {mapStyle === "google-roadmap"
-            ? "GOOGLE MAPS ROADMAP"
-            : mapStyle === "google-satellite"
-            ? "GOOGLE SATELLITE HYBRID"
-            : mapStyle === "google-terrain"
-            ? "TOPOGRAPHIC ELEVATION TERRAIN"
-            : "LIGHT MAP MODE"}{" "}
-          · BOUNDARY LOCKED
-        </span>
-      </div>
 
       {/* Map Style Selector Controls (Google Roadmap / Satellite / Terrain / Light Map) */}
       <div className="absolute top-3 right-3 z-[900] flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 p-1 backdrop-blur-md text-xs shadow-md">
@@ -330,7 +321,7 @@ export function DistrictExplorerMap({
             mapStyle === "google-roadmap" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🗺️ Google Map
+          Map
         </button>
         <button
           onClick={() => setMapStyle("google-satellite")}
@@ -338,7 +329,7 @@ export function DistrictExplorerMap({
             mapStyle === "google-satellite" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🛰️ Satellite
+          Satellite
         </button>
         <button
           onClick={() => setMapStyle("google-terrain")}
@@ -346,7 +337,7 @@ export function DistrictExplorerMap({
             mapStyle === "google-terrain" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          ⛰️ Topo Terrain
+          Hills
         </button>
         <button
           onClick={() => setMapStyle("osm")}
@@ -354,7 +345,7 @@ export function DistrictExplorerMap({
             mapStyle === "osm" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
-          🌙 Night Map
+          Night
         </button>
       </div>
 
@@ -367,10 +358,6 @@ export function DistrictExplorerMap({
             </Badge>
 
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 text-xs font-bold text-amber-500">
-                <Star className="size-3.5 fill-amber-400 text-amber-500" />
-                <span>{activeOrHoveredSpot.rating}</span>
-              </div>
               <button
                 onClick={() => setIsPopupDismissed(true)}
                 className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
@@ -389,39 +376,10 @@ export function DistrictExplorerMap({
               <MapPin className="size-3 text-sky-600" />
               {activeOrHoveredSpot.address.split(",")[0]}
             </span>
-            <span className="flex items-center gap-1">
-              <Clock className="size-3 text-sky-600" />
-              {activeOrHoveredSpot.timings}
-            </span>
           </div>
-
-          {activeOrHoveredSpot.mustTry && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {activeOrHoveredSpot.mustTry.slice(0, 2).map((item, idx) => (
-                <span key={idx} className="rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700 border border-sky-100">
-                  • {item}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       )}
 
-      {/* Floating Map Category Legend */}
-      <div className="absolute bottom-4 right-4 z-[900] flex items-center gap-3 rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 backdrop-blur-md text-xs shadow-sm">
-        <div className="flex items-center gap-1.5 text-amber-600">
-          <span>🛕</span> <span className="font-bold text-slate-700">Temples</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-sky-600">
-          <span>🏛️</span> <span className="font-bold text-slate-700">Tourist</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-orange-600">
-          <span>🍲</span> <span className="font-bold text-slate-700">Food</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-purple-600">
-          <span>🛍️</span> <span className="font-bold text-slate-700">Thrift Streets</span>
-        </div>
-      </div>
     </div>
   );
 }

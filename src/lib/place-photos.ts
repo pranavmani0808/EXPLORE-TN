@@ -3,9 +3,9 @@ import { haversine } from "@/lib/live-navigation";
 
 const PLACEHOLDER = "photo-coming-soon";
 
-/** True when the image is a real photo, not the "Photo coming soon" card or a missing value. */
+/** True when the image is a real photo of a place: not a stock photo, the "Photo coming soon" card or a missing value. */
 export function hasRealPhoto(image?: string | null): image is string {
-  return !!image && !image.includes(PLACEHOLDER) && /^(https?:)?\/\//.test(image);
+  return !!image && !image.includes(PLACEHOLDER) && !image.includes("images.unsplash.com") && /^(https?:)?\/\//.test(image);
 }
 
 /** Wikimedia photos in the catalogue are of the place itself; other stock photos are shared by many places. */

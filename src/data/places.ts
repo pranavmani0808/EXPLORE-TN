@@ -77,6 +77,8 @@ export type Place = {
   longitude: number;
 };
 
+const PHOTO_COMING_SOON = "/images/photo-coming-soon.svg";
+
 // Map CANONICAL_PLACES into legacy Place[] format
 export const places: Place[] = CANONICAL_PLACES.map((p, idx) => {
   const cat = p.primaryCategory === "temples" ? "spiritual" : (p.primaryCategory as CategoryId);
@@ -89,8 +91,6 @@ export const places: Place[] = CANONICAL_PLACES.map((p, idx) => {
     image: p.image,
     tagline: p.tagline,
     story: p.description,
-    rating: p.rating,
-    reviews: p.reviewsCount,
     distanceFromChennai: calculatedDistance,
     difficulty: "Easy",
     bestSeason: "Year-round",
@@ -154,11 +154,10 @@ export function getPlace(slug: string): Place | undefined {
       name: kodaiPoi.name,
       district: "Dindigul",
       category: "hills",
-      image: kodaiPoi.images[0] || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+      // The pictures in that file are stock photos, not of the place.
+      image: PHOTO_COMING_SOON,
       tagline: kodaiPoi.shortDescription,
       story: kodaiPoi.description,
-      rating: Number((kodaiPoi.popularity / 2).toFixed(1)) || 4.8,
-      reviews: 420,
       distanceFromChennai: "520 km",
       difficulty: kodaiPoi.accessibility === "Trek Access Only" ? "Hard" : kodaiPoi.accessibility === "Steep Walk Required" ? "Moderate" : "Easy",
       bestSeason: kodaiPoi.bestTimeToVisit,
@@ -168,7 +167,7 @@ export function getPlace(slug: string): Place | undefined {
       timings: kodaiPoi.openingHours,
       safety: kodaiPoi.safetyInformation[0] || "Follow mountain driving & trail safety rules.",
       weather: kodaiPoi.weather,
-      tips: [kodaiPoi.bestTimeToVisit, `Elevation: ${kodaiPoi.elevation}m MSL`],
+      tips: [],
       nearbyFood: kodaiPoi.nearbyFood,
       nearbyFuel: kodaiPoi.nearbyFuel,
       x: 35,
@@ -199,11 +198,9 @@ export function getPlace(slug: string): Place | undefined {
       name: canonical.canonicalName || canonical.name,
       district: canonical.district,
       category: cat || "hills",
-      image: canonical.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80",
+      image: canonical.image || PHOTO_COMING_SOON,
       tagline: canonical.tagline || "",
       story: canonical.description || "",
-      rating: canonical.rating || 4.8,
-      reviews: canonical.reviewsCount || 120,
       distanceFromChennai: getDistanceFromChennai(canonical.latitude, canonical.longitude) || undefined,
       difficulty: "Easy",
       bestSeason: "Year-round",
@@ -224,36 +221,8 @@ export function getPlace(slug: string): Place | undefined {
     };
   }
 
-  // 5. Ultimate Fallback: Synthesize Place object so no valid place link ever throws 500
-  const titleFormatted = q.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-  return {
-    slug: q,
-    name: titleFormatted,
-    district: "Tamil Nadu",
-    category: "hills",
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80",
-    tagline: `Scenic destination in Tamil Nadu`,
-    story: `${titleFormatted} is a scenic place in Tamil Nadu. Explore local travel guidelines, parking, timings, and regional attractions.`,
-    rating: 4.8,
-    reviews: 120,
-    distanceFromChennai: "Central TN",
-    difficulty: "Easy",
-    bestSeason: "Year-round",
-    roadCondition: "State Highway",
-    parking: "Available",
-    entryFee: "Free",
-    timings: "06:00 AM – 06:00 PM Daily",
-    safety: "Follow local travel guidelines",
-    weather: "Pleasant",
-    tips: ["Carry drinking water", "Respect local culture"],
-    nearbyFood: [],
-    nearbyFuel: [],
-    x: 50,
-    y: 50,
-    coords: [10.8, 78.7],
-    latitude: 10.8,
-    longitude: 78.7,
-  };
+  // Unknown: the page says "Place not found". Never invent a place here.
+  return undefined;
 }
 
 export const ARUPADAI_VEEDU_SLUGS = [
@@ -274,8 +243,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: thiruttaniImg,
     tagline: "Fifth abode atop Tanigaimalai with 365 steps representing days of the year, where Lord Murugan found peace.",
     story: "Perched on a serene hill 84km from Chennai, Thiruttani represents peace and spiritual calm after the battle of Tiruchendur.",
-    rating: 4.8,
-    reviews: 2100,
     distanceFromChennai: "84 km",
     difficulty: "Easy",
     bestSeason: "Year-round",
@@ -303,8 +270,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: "https://upload.wikimedia.org/wikipedia/commons/2/21/Swamimalai_murugan_temple.jpg",
     tagline: "Fourth abode where Lord Murugan expounded the supreme Pranava Mantra (Om) to Lord Shiva.",
     story: "Built on an artificial hillock with 60 steps representing the 60 Tamil years, Swamimalai is renowned for its bronze icon casting heritage.",
-    rating: 4.8,
-    reviews: 1850,
     distanceFromChennai: "290 km",
     difficulty: "Easy",
     bestSeason: "October to March",
@@ -332,8 +297,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: palaniImg,
     tagline: "Third abode atop Sivagiri hill where Lord Dhandayuthapani stands in ascetic wisdom with a staff.",
     story: "One of the most visited pilgrimage sites in India. Home to the legendary Navapashanam deity consecrated by Sage Bogar.",
-    rating: 4.9,
-    reviews: 4800,
     distanceFromChennai: "485 km",
     difficulty: "Moderate",
     bestSeason: "September to March",
@@ -361,8 +324,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Pazhamuthir_solai_Murugan_1.JPG/1280px-Pazhamuthir_solai_Murugan_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     tagline: "Sixth abode nestled in dense forest slopes near Solaimalai where Lord Murugan blessed Avvaiyar.",
     story: "Located amidst green forest hills near Alagar Kovil, 25km north of Madurai. Celebrated for the famous Avvaiyar jamun tree episode.",
-    rating: 4.8,
-    reviews: 1920,
     distanceFromChennai: "445 km",
     difficulty: "Easy",
     bestSeason: "October to March",
@@ -390,8 +351,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: "https://upload.wikimedia.org/wikipedia/commons/0/0f/8th_century_Thirupparankundram_cave_temple%2C_Madurai_district%2C_Tamil_Nadu_India_-_1.jpg",
     tagline: "First abode where Lord Murugan married Goddess Deivayanai in rock-cut cave architecture.",
     story: "Located 8km from Madurai, this ancient cave temple carved out of a granite hill marks the divine wedding site of Lord Murugan and Deivayanai.",
-    rating: 4.9,
-    reviews: 2450,
     distanceFromChennai: "460 km",
     difficulty: "Easy",
     bestSeason: "October to March",
@@ -419,8 +378,6 @@ export const DEFAULT_ARUPADAI_VEEDU_TEMPLES: Place[] = [
     image: tiruchendurImg,
     tagline: "Second abode situated right on the Gulf of Mannar sea shore where Lord Murugan vanquished Surapadman.",
     story: "The only Arupadai Veedu shrine located along the ocean coast. A grand 137ft nine-tier Rajagopuram stands proudly facing the Bay of Bengal.",
-    rating: 4.9,
-    reviews: 3100,
     distanceFromChennai: "610 km",
     difficulty: "Easy",
     bestSeason: "October to February",
@@ -461,8 +418,6 @@ export const DEFAULT_PANCHA_BHOOTA_TEMPLES: (Place & { element: string; elementT
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Ekambareswarar5.jpg/1280px-Ekambareswarar5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     tagline: "Earth (Prithvi) Stalam with 3,500-Year Sacred Mango Tree & Sand Lingam",
     story: "One of the five sacred Pancha Bhoota Sthalams representing the Earth element (Prithvi). Revered for the Prithvi Lingam sculpted from sand by Goddess Parvati beneath a sacred mango tree. Features an imposing 59-meter tall 11-tier Southern Rajagopuram built by King Krishnadevaraya in 1509 CE.",
-    rating: 4.9,
-    reviews: 2840,
     distanceFromChennai: "75 km",
     difficulty: "Easy",
     bestSeason: "October to March (Panguni Uthiram in March/April)",
@@ -493,8 +448,6 @@ export const DEFAULT_PANCHA_BHOOTA_TEMPLES: (Place & { element: string; elementT
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Tiruvanaikaval5.jpg/1280px-Tiruvanaikaval5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     tagline: "Water (Appu) Stalam with Perennial Underground Spring in Sanctum",
     story: "Revered Pancha Bhoota Sthalam representing the Water element (Appu), situated in Thiruvanaikaval between Cauvery and Kollidam rivers. An underground perennial natural spring flows continuously beneath the Shiva Lingam in the inner sanctum, keeping it submerged in holy water throughout the year. Built by Early Chola King Kochengannan over 1,800 years ago.",
-    rating: 4.8,
-    reviews: 2310,
     distanceFromChennai: "325 km",
     difficulty: "Easy",
     bestSeason: "October to March",
@@ -525,8 +478,6 @@ export const DEFAULT_PANCHA_BHOOTA_TEMPLES: (Place & { element: string; elementT
     image: "https://upload.wikimedia.org/wikipedia/commons/2/26/Arunachalam_temple_from_a_nearby_hill.jpg",
     tagline: "Fire (Agni) Stalam & 14km Arunachala Giri Pradakshina Hill Circuit",
     story: "The magnificent Agni Stalam of the Pancha Bhoota representing the Fire element, standing at the foot of sacred Arunachala Hill. Encompassing 25 acres with four imposing Rajagopurams, including the 217-foot Eastern tower. Famous for the 14-km barefoot Giri Pradakshina circumambulation and the grand Karthigai Deepam festival where a mammoth sacred flame is lit atop Arunachala peak.",
-    rating: 4.9,
-    reviews: 5200,
     distanceFromChennai: "195 km",
     difficulty: "Easy (Giri Pradakshina Moderate)",
     bestSeason: "October to March (Karthigai Deepam in Nov/Dec)",
@@ -557,8 +508,6 @@ export const DEFAULT_PANCHA_BHOOTA_TEMPLES: (Place & { element: string; elementT
     image: "https://upload.wikimedia.org/wikipedia/commons/9/98/Sri_Kala_Hasti.jpg",
     tagline: "Air (Vayu) Stalam with Flickering Sanctum Lamp & Rahu-Ketu Kshetram",
     story: "The ancient Vayu Stalam of the Pancha Bhoota representing the Air element, situated on the banks of the Swarnamukhi River bordering northern Tamil Nadu. Inside the airtight inner sanctum devoid of any wind, the lamp flame continuously flickers, confirming the living presence of the Air Lingam. Renowned worldwide for Rahu-Ketu Sarpa Dosha Nivarana pujas and rich Chola/Vijayanagara stone sculpture.",
-    rating: 4.8,
-    reviews: 3600,
     distanceFromChennai: "115 km",
     difficulty: "Easy",
     bestSeason: "September to March (Maha Shivaratri in Feb/March)",
@@ -589,8 +538,6 @@ export const DEFAULT_PANCHA_BHOOTA_TEMPLES: (Place & { element: string; elementT
     image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Le_temple_de_Shiva_Nataraja_%28Chidambaram%2C_Inde%29_%2814037020332%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     tagline: "Space (Akasha) Stalam with Gold-Tiled Chit Sabha & Chidambara Rahasyam",
     story: "The supreme Akasha Stalam representing the Space (Ether) element where Lord Shiva is worshipped as Nataraja performing the cosmic dance of creation and dissolution (Ananda Tandava). Famous for the 'Chidambara Rahasyam' (secret of formless divine space behind golden bilva leaves), the 21,600 gold tiles on the sanctum roof representing human breaths, and the 108 classical Bharatanatyam dance postures carved in stone.",
-    rating: 4.9,
-    reviews: 4100,
     distanceFromChennai: "235 km",
     difficulty: "Easy",
     bestSeason: "October to March (Natyanjali Dance Festival in Feb/March)",

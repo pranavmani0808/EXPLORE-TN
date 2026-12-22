@@ -29,7 +29,7 @@ export function SiteFooter() {
             <div className="flex flex-col space-y-2 text-xs font-medium text-slate-700">
               <Link to="/places" className="hover:text-sky-600 transition">Places to Visit</Link>
               <Link to="/map" className="hover:text-sky-600 transition">Interactive Map</Link>
-              <Link to="/routes" className="hover:text-sky-600 transition">Curated Ghats & Coastal Routes</Link>
+              <Link to="/map" className="hover:text-sky-600 transition">Curated Ghats & Coastal Routes</Link>
               <Link to="/planner" className="hover:text-sky-600 transition">AI Route & Trip Planner</Link>
               <Link to="/community" className="hover:text-sky-600 transition">Community Travel Guides</Link>
               <Link to="/events" className="hover:text-sky-600 transition">Cultural Festivals & Meets</Link>

@@ -130,10 +130,7 @@ function resolveRoutePlace(placeId: string): ExplorerPlace {
   const known = CANONICAL_PLACES.find((p) => p.id.toLowerCase() === raw || p.slug.toLowerCase() === raw);
   if (known) return known;
   const local = getPlace(placeId);
-  // getPlace never returns undefined: unknown names get a made-up place (district "Tamil Nadu",
-  // centre of the state). Skip that one so towns like "Chennai" resolve to their real location.
-  const isMadeUp = local?.district === "Tamil Nadu";
-  if (local && !isMadeUp && Number.isFinite(local.latitude) && Number.isFinite(local.longitude)) {
+  if (local && Number.isFinite(local.latitude) && Number.isFinite(local.longitude)) {
     return {
       id: local.slug,
       canonicalName: local.name,
@@ -2628,7 +2625,7 @@ export function FullscreenRouteMap({
                             <span aria-hidden="true">•</span>
                             <span>{place.district} District</span>
                             <span aria-hidden="true">•</span>
-                            <span>{place.rating ? `★ ${place.rating}` : "No reviews yet"}</span>
+                            
                           </div>
                         </button>
                       </div>

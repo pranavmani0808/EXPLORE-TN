@@ -52,7 +52,7 @@ type CategoryFilter =
   | "ghats"
   | "heritage";
 type ViewMode = "spots" | "regional";
-type SortOption = "rating" | "name" | "district";
+type SortOption = "name" | "district";
 
 // Category rows for the spots list, in display order; anything unmatched goes to "More places".
 const SPOT_ROWS: { title: string; cats: string[] }[] = [
@@ -73,8 +73,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<SortOption>("rating");
-  const [minRating, setMinRating] = useState<number>(0);
+  const [sortBy, setSortBy] = useState<SortOption>("name");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isDistrictDropdownOpen, setIsDistrictDropdownOpen] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("spots");
@@ -194,7 +193,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         primaryCategory: (p.primaryCategory || "attraction").toLowerCase(),
         tagline: p.tagline || `Famous destination spot in ${p.district}`,
         image: p.image || DEFAULT_FALLBACK_IMAGE,
-        rating: p.rating || 4.7,
         tags: p.tags || [],
         slug: p.slug,
       });
@@ -233,11 +231,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         return false;
       }
 
-      // Minimum Rating filter
-      if (minRating > 0 && s.rating < minRating) {
-        return false;
-      }
-
       // Category filter
       if (activeCategory === "trending") {
         return (
@@ -245,9 +238,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
           s.slug.includes("ooty") ||
           s.slug.includes("kodai") ||
           s.slug.includes("meenakshi") ||
-          s.slug.includes("hogenakkal") ||
-          // 4.7 is the default rating for unrated places, so it would match almost everything.
-          s.rating >= 4.8
+          s.slug.includes("hogenakkal")
         );
       }
 
@@ -322,13 +313,12 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     const noPhoto = (sp: any) => (!sp.image || sp.image.includes("photo-coming-soon") ? 1 : 0);
     result.sort((a, b) => {
       if (noPhoto(a) !== noPhoto(b)) return noPhoto(a) - noPhoto(b);
-      if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "district") return a.district.localeCompare(b.district);
       return a.name.localeCompare(b.name);
     });
 
     return result;
-  }, [allSpots, searchQuery, activeCategory, selectedDistrict, sortBy, minRating]);
+  }, [allSpots, searchQuery, activeCategory, selectedDistrict, sortBy]);
 
   // Show spots in pages of 12 and add more as the list is scrolled, so the grid isn't a wall of cards.
   const PAGE_SIZE = 12;
@@ -516,8 +506,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                       "relative grid size-9 sm:size-10 min-w-[36px] min-h-[36px] place-items-center rounded-xl border transition cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                       showAdvanced ||
                         selectedDistrict !== "all" ||
-                        sortBy !== "rating" ||
-                        minRating > 0 ||
+                        sortBy !== "name" ||
                         activeCategory !== "all"
                         ? "bg-sky-50 text-sky-700 border-sky-300 shadow-sm"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50",
@@ -525,8 +514,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   >
                     <Filter className="size-4 text-sky-600" aria-hidden="true" />
                     {(selectedDistrict !== "all" ||
-                      sortBy !== "rating" ||
-                      minRating > 0 ||
+                      sortBy !== "name" ||
                       activeCategory !== "all") && (
                       <span
                         className="absolute top-1.5 right-1.5 size-2 rounded-full bg-sky-500 ring-2 ring-white"
@@ -560,8 +548,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                             type="button"
                             onClick={() => {
                               setSelectedDistrict("all");
-                              setSortBy("rating");
-                              setMinRating(0);
+                              setSortBy("name");
                               setActiveCategory("all");
                               setIsDistrictDropdownOpen(false);
                             }}
@@ -710,34 +697,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                               })}
                             </div>
                           )}
-                        </div>
-
-                        {/* Rating filter with range slider / highlight */}
-                        <div className="pt-4">
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                              {lang === "ta" ? "குறைந்தபட்ச மதிப்பீடு" : "Rating range"}
-                            </span>
-                            <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200 flex items-center gap-1">
-                              <Star className="size-3 fill-amber-400 text-amber-400" />
-                              {minRating > 0 ? `${minRating.toFixed(1)}+ Stars` : "All Ratings"}
-                            </span>
-                          </div>
-
-                          <input
-                            type="range"
-                            min="0"
-                            max="4.8"
-                            step="0.1"
-                            value={minRating}
-                            onChange={(e) => setMinRating(parseFloat(e.target.value))}
-                            className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-500"
-                          />
-                          <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
-                            <span>0 ★</span>
-                            <span>4.5 ★</span>
-                            <span>4.8+ ★</span>
-                          </div>
                         </div>
                       </motion.div>
                     )}
@@ -1031,7 +990,7 @@ function SpotSlide({
 
   return (
     <Link
-      to="/routes"
+      to="/map"
       search={{ destination: spot.name }}
       onMouseEnter={onActivate}
       onFocus={onActivate}
@@ -1098,12 +1057,6 @@ function SpotSlide({
                 <MapPin className="size-3.5" aria-hidden="true" />
                 {spot.district}
               </span>
-              {spot.rating ? (
-                <span className="flex items-center gap-1 text-amber-300">
-                  <Star className="size-3.5 fill-amber-300" aria-hidden="true" />
-                  {spot.rating}
-                </span>
-              ) : null}
               <span className="text-white/80 normal-case">Plan route to spot</span>
             </div>
           </div>
@@ -1119,7 +1072,7 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
 
   return (
     <Link
-      to="/routes"
+      to="/map"
       search={{ destination: spot.name }}
       onClick={onClose}
       aria-label={`${spot.name}, ${spot.district} District — Plan Route to Spot`}
@@ -1162,11 +1115,6 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-xs">
             <span className="rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 font-semibold text-slate-600">
               <span className="sr-only">Location: </span>📍 {spot.district}
-            </span>
-            <span className="rounded-md bg-sky-50 border border-sky-100 px-2 py-0.5 font-bold text-sky-700 flex items-center gap-0.5">
-              <Star className="size-3 fill-amber-400 text-amber-500" aria-hidden="true" />
-              <span className="sr-only">Rating: </span>
-              {spot.rating}
             </span>
           </div>
         </div>

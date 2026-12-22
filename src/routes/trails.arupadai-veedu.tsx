@@ -73,7 +73,7 @@ function ArupadaiVeeduTrailPage() {
 
   const handlePlanWithAI = () => {
     navigate({
-      to: "/routes",
+      to: "/map",
       search: {
         destination: "palani-murugan-temple",
       },
@@ -274,9 +274,6 @@ function ArupadaiVeeduTrailPage() {
                           >
                             {temple.name}
                           </h4>
-                          <span className="text-xs font-mono text-amber-600 font-bold shrink-0">
-                            ★ {temple.rating}
-                          </span>
                         </div>
                         <p className="text-xs text-slate-500 truncate mt-0.5">{temple.district} District</p>
                         <p className="text-xs text-slate-600 line-clamp-1 mt-1 font-medium">{temple.tagline}</p>
@@ -316,7 +313,7 @@ function ArupadaiVeeduTrailPage() {
                         </button>
                       </MarkerContent>
                       <MarkerTooltip>{temple.tagline}</MarkerTooltip>
-                      <MarkerPopup title={temple.name} rating={temple.rating}>
+                      <MarkerPopup title={temple.name}>
                         <p className="text-xs text-slate-600">{temple.district} District · Stop #{idx + 1}</p>
                         <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-primary hover:bg-primary/90 text-primary-foreground">
                           <Link to="/place/$slug" params={{ slug: temple.slug }}>
@@ -392,7 +389,6 @@ function ArupadaiVeeduTrailPage() {
 
                     <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
-                      <span className="font-semibold text-sky-600">Verified Shrine</span>
                     </div>
 
                     {/* Action Buttons */}

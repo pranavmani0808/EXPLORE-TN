@@ -185,13 +185,10 @@ export function GoogleMapHero({ apiKey }: { apiKey?: string }) {
                     <span className="text-xs font-bold px-2 py-0.5 bg-sky-500/20 text-sky-700 rounded-full uppercase">
                       {selectedPlace.category}
                     </span>
-                    <span className="text-xs text-amber-700 font-bold flex items-center gap-1">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-700" /> {selectedPlace.rating}
-                    </span>
                   </div>
                   <h4 className="text-sm font-bold text-slate-900 mt-1">{selectedPlace.name}</h4>
                   <p className="text-xs text-slate-600 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-sky-700" /> {selectedPlace.district} • {selectedPlace.weather}
+                    <MapPin className="w-3 h-3 text-sky-700" /> {selectedPlace.district}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link

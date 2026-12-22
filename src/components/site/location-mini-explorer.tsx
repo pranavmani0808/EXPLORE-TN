@@ -108,7 +108,7 @@ export function LocationMiniExplorer({
   const handleBuildTrip = () => {
     const origin = originMode === "current" ? "current-location" : customOriginId;
     navigate({
-      to: "/routes",
+      to: "/map",
       search: {
         origin,
         destination: location.id,
@@ -281,10 +281,6 @@ export function LocationMiniExplorer({
                     </div>
 
                     <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
-                      <span className="flex items-center gap-0.5 text-amber-700 font-bold">
-                        <Star className="w-3 h-3 fill-amber-400" /> {place.rating}
-                      </span>
-                      <span>·</span>
                       <span className="capitalize text-slate-500">{place.primaryCategory}</span>
                     </div>
                   </div>
