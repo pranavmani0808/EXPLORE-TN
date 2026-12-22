@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Signal } from "lucide-react";
 import { LINK } from "@/components/site/guide-parts";
+import { SimReports } from "@/components/site/sim-reports";
 import { useT } from "@/hooks/use-lang";
 
 const COVERAGE_MAPS = [
@@ -13,7 +14,7 @@ const COVERAGE_MAPS = [
 type Connection = EventTarget & { downlink?: number; type?: string };
 
 /** Each company's own coverage map, and the speed the browser reports for this phone. */
-export function NetworkCheck() {
+export function NetworkCheck({ town }: { town: string }) {
   const t = useT();
   const [phone, setPhone] = useState<string>();
   useEffect(() => {
@@ -74,6 +75,7 @@ export function NetworkCheck() {
           {phone} {t("This is where you are, not this town.")}
         </p>
       )}
+      <SimReports name={town} />
     </div>
   );
 }
