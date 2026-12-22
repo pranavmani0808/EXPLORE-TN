@@ -6,6 +6,8 @@ import { mapTiles, type TileStyle } from "@/lib/map-tiles";
 import { getStoredUserLocation } from "@/lib/user-location-manager";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, X } from "lucide-react";
+import { SPLIT_ZOOM, groupPins, pinIcon, pinIconUrl, pinSize, rankPlaces } from "@/lib/map-pins";
+import { drawPlacePins } from "@/lib/place-pins";
 import { escapeHtml } from "@/lib/html-escape";
 
 interface DistrictExplorerMapProps {
@@ -19,32 +21,6 @@ interface DistrictExplorerMapProps {
   /** The district boundary, [lat, lng] rings. Everything outside it is faded. */
   outline?: [number, number][][];
   className?: string;
-}
-
-
-const CATEGORY_COLORS: Record<string, { bg: string; border: string; text: string; pinBg: string }> = {
-  temples: { bg: "#f59e0b", border: "#d97706", text: "#78350f", pinBg: "#f59e0b" },
-  "tourist-spots": { bg: "#0EA5E9", border: "#0284C7", text: "#0C4A6E", pinBg: "#0EA5E9" },
-  "food-spots": { bg: "#f97316", border: "#ea580c", text: "#7c2d12", pinBg: "#f97316" },
-  "thrift-streets": { bg: "#a855f7", border: "#9333ea", text: "#581c87", pinBg: "#a855f7" },
-};
-
-function getCategoryIconSymbol(cat: string): string {
-  const c = cat.toLowerCase();
-  if (c.includes("lake") || c.includes("water") || c.includes("reservoir") || c.includes("dam")) return "🌊";
-  if (c.includes("waterfall") || c.includes("falls") || c.includes("stream")) return "💦";
-  if (c.includes("viewpoint") || c.includes("peak") || c.includes("cliff") || c.includes("rock")) return "🌄";
-  if (c.includes("park") || c.includes("garden")) return "🌳";
-  if (c.includes("cave") || c.includes("geological")) return "🪨";
-  if (c.includes("forest") || c.includes("nature") || c.includes("sanctuary")) return "🌲";
-  if (c.includes("temple") || c.includes("spiritual") || c.includes("shrine")) return "🛕";
-  if (c.includes("food") || c.includes("culinary") || c.includes("mess")) return "🍱";
-  if (c.includes("thrift") || c.includes("shopping") || c.includes("craft")) return "🛍️";
-  if (c.includes("trek") || c.includes("trail") || c.includes("walk")) return "🥾";
-  if (c.includes("village") || c.includes("countryside")) return "🏘️";
-  if (c.includes("beach") || c.includes("coast")) return "🌊";
-  if (c.includes("heritage") || c.includes("museum") || c.includes("fort")) return "🏛️";
-  return "📍";
 }
 
 function computeDistrictBounds(LModule: typeof L, centerCoords: [number, number], spots: DistrictSpot[]) {
@@ -94,7 +70,6 @@ export function DistrictExplorerMap({
 
   const [mapStyle, setMapStyle] = useState<TileStyle>("road");
   const t = useT();
-  const [hoveredSpot, setHoveredSpot] = useState<DistrictSpot | null>(null);
   const [ready, setReady] = useState(false);
   const [isPopupDismissed, setIsPopupDismissed] = useState(false);
 
@@ -102,10 +77,6 @@ export function DistrictExplorerMap({
     () => spots.filter((s) => selectedCategory === "all" || s.category === selectedCategory),
     [spots, selectedCategory],
   );
-
-  // Load Google Maps JS SDK in background
-  useEffect(() => {
-  }, []);
 
   // Initialize Map with Google Maps Tiles & Dynamic District Bounds
   useEffect(() => {
@@ -226,56 +197,20 @@ export function DistrictExplorerMap({
       markersRef.current.set("user-current-location", userMarker);
     }
 
-    filteredSpots.forEach((spot) => {
-      const colorScheme = CATEGORY_COLORS[spot.category] || CATEGORY_COLORS.temples;
-      const emoji = getCategoryIconSymbol(spot.category);
-
-      const customIcon = LModule.divIcon({
-        className: "custom-district-marker",
-        html: `
-          <div style="
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background-color: ${colorScheme.pinBg};
-            border: 2px solid white;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-            font-size: 18px;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-          ">
-            <span>${emoji}</span>
-          </div>
-        `,
-        iconSize: [38, 38],
-        iconAnchor: [19, 19],
-      });
-
-      const marker = LModule.marker([spot.latitude, spot.longitude], { icon: customIcon }).addTo(map);
-
-      marker.on("click", () => {
+    const ranked = rankPlaces(filteredSpots);
+    return drawPlacePins(LModule, map, {
+      groupsAt: (zoom, at) =>
+        zoom >= SPLIT_ZOOM
+          ? ranked.map((place) => ({ place, hidden: [] }))
+          : groupPins(ranked, at, pinSize(zoom) * 1.2),
+      label: (s, more) => (more ? `${s.name}, ${t("{n} more places here", { n: more })}` : s.name),
+      onPick: (spot) => {
         onSelectSpot(spot);
         setIsPopupDismissed(false);
         map.flyTo([spot.latitude, spot.longitude], 15, { duration: 1 });
-      });
-
-      marker.on("mouseover", () => {
-        if (typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
-          setHoveredSpot(spot);
-          setIsPopupDismissed(false);
-        }
-      });
-
-      marker.on("mouseout", () => {
-        setHoveredSpot(null);
-      });
-
-      markersRef.current.set(spot.id, marker);
+      },
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filteredSpots, onSelectSpot, ready]);
 
   // Handle activeSpotId changes (flying to marker from place card click)
@@ -288,7 +223,7 @@ export function DistrictExplorerMap({
     }
   }, [activeSpotId, spots, ready]);
 
-  const activeOrHoveredSpot = hoveredSpot || spots.find((s) => s.id === activeSpotId);
+  const activeSpot = spots.find((s) => s.id === activeSpotId);
 
   return (
     <div className="relative size-full transform-gpu">
@@ -315,11 +250,12 @@ export function DistrictExplorerMap({
       </div>
 
       {/* Compact Floating Map Card Popup (Sleek & Non-Intrusive) */}
-      {activeOrHoveredSpot && !isPopupDismissed && (
+      {activeSpot && !isPopupDismissed && (
         <div className="absolute bottom-4 left-4 z-[1000] w-72 md:w-80 rounded-2xl border border-sky-100 bg-white/95 p-3.5 text-slate-800 shadow-xl backdrop-blur-md animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-start justify-between gap-2">
             <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-xs uppercase tracking-wider font-bold">
-              {getCategoryIconSymbol(activeOrHoveredSpot.category)} {activeOrHoveredSpot.categoryLabel}
+              <img src={pinIconUrl(pinIcon(activeSpot))} alt="" width={20} height={20} className="mr-1" />
+              {activeSpot.categoryLabel}
             </Badge>
 
             <div className="flex items-center gap-2">
@@ -333,13 +269,13 @@ export function DistrictExplorerMap({
             </div>
           </div>
 
-          <h4 className="mt-1.5 font-display text-sm font-bold text-slate-900 line-clamp-1">{activeOrHoveredSpot.name}</h4>
-          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2 leading-tight">{activeOrHoveredSpot.tagline}</p>
+          <h4 className="mt-1.5 font-display text-sm font-bold text-slate-900 line-clamp-1">{activeSpot.name}</h4>
+          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2 leading-tight">{activeSpot.tagline}</p>
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 pt-1.5 border-t border-slate-100">
             <span className="flex items-center gap-1">
               <MapPin className="size-3 text-sky-600" />
-              {activeOrHoveredSpot.address.split(",")[0]}
+              {activeSpot.address.split(",")[0]}
             </span>
           </div>
         </div>
