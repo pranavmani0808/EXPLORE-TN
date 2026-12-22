@@ -124,14 +124,12 @@ export function DistrictView({ district }: DistrictViewProps) {
       image: spot.image,
       tagline: spot.tagline,
       story: spot.description,
-      rating: spot.rating,
-      reviews: spot.reviewsCount,
       difficulty: "Easy",
       bestSeason: "Year-round",
       roadCondition: "Paved and accessible",
       parking: "Available",
       entryFee: (spot as any).price || "Free",
-      timings: spot.timings || "Open Daily",
+      timings: spot.timings || "",
       safety: "Standard travel safety precautions apply",
       weather: "Pleasant",
       tips: spot.highlights || [],
@@ -215,7 +213,6 @@ export function DistrictView({ district }: DistrictViewProps) {
       category: spot.categoryLabel,
       description: spot.description,
       image: spot.image,
-      rating: spot.rating,
       address: spot.address,
       highlights: spot.highlights,
       swatches: [
@@ -704,10 +701,6 @@ export function DistrictView({ district }: DistrictViewProps) {
                       <Badge className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 border-sky-100 text-xs font-bold shadow-xs">
                         {spot.categoryLabel}
                       </Badge>
-                      <div className="absolute top-2.5 right-2.5 flex items-center gap-1 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-md border border-slate-100 text-xs font-bold text-amber-600 shadow-xs">
-                        <Star className="size-3 fill-amber-500 text-amber-500" />
-                        {spot.rating}
-                      </div>
                     </div>
 
                     {/* Spot Details Column */}
@@ -726,10 +719,12 @@ export function DistrictView({ district }: DistrictViewProps) {
                           <MapPin className="size-3 text-sky-600 shrink-0" />
                           <span className="truncate">{spot.address}</span>
                         </div>
-                        <div className="flex items-center gap-1.5 truncate">
-                          <Clock className="size-3 text-amber-600 shrink-0" />
-                          <span className="truncate">{spot.timings}</span>
-                        </div>
+                        {spot.timings && (
+                          <div className="flex items-center gap-1.5 truncate">
+                            <Clock className="size-3 text-amber-600 shrink-0" />
+                            <span className="truncate">{spot.timings}</span>
+                          </div>
+                        )}
                       </div>
 
                       <div className="flex items-center justify-between pt-2">
@@ -918,10 +913,10 @@ export function DistrictView({ district }: DistrictViewProps) {
                       🎫 Experiences & Festivals
                     </Badge>
                     <h3 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
-                      Upcoming Events & Cultural Celebrations in {district.name}
+                      Festivals & Events in {district.name}
                     </h3>
                     <p className="text-xs text-slate-500 mt-1">
-                      Connect your {district.name} visit with live group trips, temple chariot festivals, and local heritage meets.
+                      Celebrations you can plan a visit around.
                     </p>
                   </div>
                   <a

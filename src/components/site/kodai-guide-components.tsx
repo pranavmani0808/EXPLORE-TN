@@ -212,7 +212,6 @@ export function KodaiFoodAndTravelGuide() {
                   </div>
 
                   <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-xs text-white">
-                    <span className="font-semibold text-amber-300">★ {spot.rating}</span>
                     <span className="text-slate-300 text-xs">Cost: {spot.approxCostForTwo}</span>
                   </div>
                 </div>

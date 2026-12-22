@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   Filter,
   SlidersHorizontal,
-  Star,
   Building2,
   ChevronDown,
   RotateCcw,
@@ -74,7 +73,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
   const [sortBy, setSortBy] = useState<SortOption>("rating");
-  const [minRating, setMinRating] = useState<number>(0);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isDistrictDropdownOpen, setIsDistrictDropdownOpen] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("spots");
@@ -234,9 +232,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
       }
 
       // Minimum Rating filter
-      if (minRating > 0 && s.rating < minRating) {
-        return false;
-      }
 
       // Category filter
       if (activeCategory === "trending") {
@@ -328,7 +323,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     });
 
     return result;
-  }, [allSpots, searchQuery, activeCategory, selectedDistrict, sortBy, minRating]);
+  }, [allSpots, searchQuery, activeCategory, selectedDistrict, sortBy]);
 
   // Show spots in pages of 12 and add more as the list is scrolled, so the grid isn't a wall of cards.
   const PAGE_SIZE = 12;
@@ -517,7 +512,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                       showAdvanced ||
                         selectedDistrict !== "all" ||
                         sortBy !== "rating" ||
-                        minRating > 0 ||
                         activeCategory !== "all"
                         ? "bg-sky-50 text-sky-700 border-sky-300 shadow-sm"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50",
@@ -526,7 +520,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                     <Filter className="size-4 text-sky-600" aria-hidden="true" />
                     {(selectedDistrict !== "all" ||
                       sortBy !== "rating" ||
-                      minRating > 0 ||
                       activeCategory !== "all") && (
                       <span
                         className="absolute top-1.5 right-1.5 size-2 rounded-full bg-sky-500 ring-2 ring-white"
@@ -561,7 +554,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                             onClick={() => {
                               setSelectedDistrict("all");
                               setSortBy("rating");
-                              setMinRating(0);
                               setActiveCategory("all");
                               setIsDistrictDropdownOpen(false);
                             }}
@@ -712,33 +704,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                           )}
                         </div>
 
-                        {/* Rating filter with range slider / highlight */}
-                        <div className="pt-4">
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                              {lang === "ta" ? "குறைந்தபட்ச மதிப்பீடு" : "Rating range"}
-                            </span>
-                            <span className="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200 flex items-center gap-1">
-                              <Star className="size-3 fill-amber-400 text-amber-400" />
-                              {minRating > 0 ? `${minRating.toFixed(1)}+ Stars` : "All Ratings"}
-                            </span>
-                          </div>
-
-                          <input
-                            type="range"
-                            min="0"
-                            max="4.8"
-                            step="0.1"
-                            value={minRating}
-                            onChange={(e) => setMinRating(parseFloat(e.target.value))}
-                            className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-500"
-                          />
-                          <div className="flex justify-between text-xs font-mono text-slate-400 mt-1">
-                            <span>0 ★</span>
-                            <span>4.5 ★</span>
-                            <span>4.8+ ★</span>
-                          </div>
-                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -1098,12 +1063,6 @@ function SpotSlide({
                 <MapPin className="size-3.5" aria-hidden="true" />
                 {spot.district}
               </span>
-              {spot.rating ? (
-                <span className="flex items-center gap-1 text-amber-300">
-                  <Star className="size-3.5 fill-amber-300" aria-hidden="true" />
-                  {spot.rating}
-                </span>
-              ) : null}
               <span className="text-white/80 normal-case">Plan route to spot</span>
             </div>
           </div>
@@ -1162,11 +1121,6 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-xs">
             <span className="rounded-md bg-slate-50 border border-slate-200 px-2 py-0.5 font-semibold text-slate-600">
               <span className="sr-only">Location: </span>📍 {spot.district}
-            </span>
-            <span className="rounded-md bg-sky-50 border border-sky-100 px-2 py-0.5 font-bold text-sky-700 flex items-center gap-0.5">
-              <Star className="size-3 fill-amber-400 text-amber-500" aria-hidden="true" />
-              <span className="sr-only">Rating: </span>
-              {spot.rating}
             </span>
           </div>
         </div>

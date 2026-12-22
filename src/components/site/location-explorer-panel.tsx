@@ -249,10 +249,6 @@ export function LocationExplorerPanel({
 
               <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-slate-200">
                 <div className="flex items-center gap-2 text-xs text-slate-300">
-                  <span className="flex items-center gap-0.5 text-amber-400 font-bold">
-                    <Star className="w-3 h-3 fill-amber-400" /> {place.rating}
-                  </span>
-                  <span>·</span>
                   <span className="capitalize">{place.primaryCategory}</span>
                 </div>
 

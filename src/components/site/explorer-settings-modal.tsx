@@ -14,7 +14,6 @@ import {
   Bell,
   Globe,
   Link as LinkIcon,
-  CreditCard,
   HelpCircle,
   X,
   Check,
@@ -56,9 +55,7 @@ import {
   SavedRouteItem,
 } from "@/lib/explorer-gamification";
 import {
-  getActiveDeviceSessions,
-  revokeDeviceSession,
-  DeviceSession,
+  detectCurrentDevice,
 } from "@/lib/device-session-manager";
 import {
   getStoredUserLocation,
@@ -193,7 +190,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   });
   const [savedPlaces, setSavedPlaces] = useState<SavedPlaceItem[]>([]);
   const [savedRoutes, setSavedRoutes] = useState<SavedRouteItem[]>([]);
-  const [sessions, setSessions] = useState<DeviceSession[]>([]);
+  const [currentDevice, setCurrentDevice] = useState<ReturnType<typeof detectCurrentDevice> | null>(null);
 
   // User Location & GPS State
   const [userLoc, setUserLoc] = useState<UserLocation>(getStoredUserLocation());
@@ -297,11 +294,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     setAiAvoidOptions(stored.avoidOptions || ["Toll roads"]);
     setAiPreferOptions(stored.preferOptions || ["Scenic routes"]);
 
-    // Load Live Explorer Stats, Saved Items & Device Sessions
+    // Load Live Explorer Stats, Saved Items & this device
     setStats(getExplorerGamificationStats());
     setSavedPlaces(getSavedPlaces());
     setSavedRoutes(getSavedRoutes());
-    setSessions(getActiveDeviceSessions());
+    setCurrentDevice(detectCurrentDevice());
 
     const handlePlacesUpdate = () => {
       setSavedPlaces(getSavedPlaces());
@@ -311,18 +308,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       setSavedRoutes(getSavedRoutes());
       setStats(getExplorerGamificationStats());
     };
-    const handleSessionsUpdate = () => {
-      setSessions(getActiveDeviceSessions());
-    };
 
     window.addEventListener("etn_saved_places_updated", handlePlacesUpdate);
     window.addEventListener("etn_saved_routes_updated", handleRoutesUpdate);
-    window.addEventListener("etn_sessions_updated", handleSessionsUpdate);
 
     return () => {
       window.removeEventListener("etn_saved_places_updated", handlePlacesUpdate);
       window.removeEventListener("etn_saved_routes_updated", handleRoutesUpdate);
-      window.removeEventListener("etn_sessions_updated", handleSessionsUpdate);
     };
   }, [isOpen]);
 
@@ -450,7 +442,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       items: [
         { id: "safety_alerts", label: "Safety Alerts & Ghats", icon: ShieldAlert },
         { id: "location_privacy", label: "Location & Privacy", icon: MapPin },
-        { id: "security", label: "Security & Sessions", icon: Lock },
+        { id: "security", label: "Security", icon: Lock },
       ],
     },
     {
@@ -464,7 +456,6 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       title: "OTHER",
       items: [
         { id: "connected_accounts", label: "Connected Accounts", icon: LinkIcon },
-        { id: "payments", label: "Payments & Bookings", icon: CreditCard },
         { id: "help", label: "Help & Support", icon: HelpCircle },
       ],
     },
@@ -1444,57 +1435,21 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "security" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Active Device Sessions</h3>
-                    <p className="text-slate-500 text-xs mt-0.5">
-                      Devices currently authenticated to your ExploreTN account detected via HTTP User-Agent headers.
-                    </p>
-                  </div>
-
-                  <div className="space-y-3 font-mono">
-                    {sessions.map((session) => (
-                      <div
-                        key={session.id}
-                        className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center"
-                      >
-                        <div className="flex items-center gap-3">
-                          {session.deviceType === "desktop" ? (
-                            <Laptop className="size-5 text-sky-600" />
-                          ) : (
-                            <Smartphone className="size-5 text-slate-500" />
-                          )}
-                          <div>
-                            <p className="font-bold text-slate-900 flex items-center gap-2">
-                              <span>{session.deviceName}</span>
-                              <span className="text-xs text-slate-500 font-sans font-normal">({session.browser})</span>
-                            </p>
-                            <p className="text-slate-500 text-xs">
-                              {session.location} • {session.lastActive}
-                            </p>
-                          </div>
-                        </div>
-
-                        {session.isCurrentSession ? (
-                          <span className="text-sky-600 font-bold px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-xs">
-                            Current Session
-                          </span>
+                    <h3 className="text-base font-bold text-slate-900">This device</h3>
+                    {currentDevice && (
+                      <p className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-100 p-4 font-bold text-slate-900">
+                        {currentDevice.deviceType === "desktop" ? (
+                          <Laptop className="size-5 text-sky-600" />
                         ) : (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const updated = revokeDeviceSession(session.id);
-                              setSessions(updated);
-                              toast.success(`Revoked session on ${session.deviceName}`);
-                            }}
-                            className="text-rose-700 hover:text-rose-300 font-bold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs transition cursor-pointer"
-                          >
-                            Revoke
-                          </button>
+                          <Smartphone className="size-5 text-slate-500" />
                         )}
-                      </div>
-                    ))}
+                        {currentDevice.deviceName} ({currentDevice.browser})
+                      </p>
+                    )}
+                    <p className="mt-2 text-slate-500">We can't list your other devices here yet.</p>
                   </div>
 
-                  <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
+                  {clerkUser && <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
                     <h3 className="text-sm font-bold text-rose-700">Delete account</h3>
                     <p className="text-slate-600 text-xs mt-1">
                       Permanently deletes your ExploreTN sign-in and profile. This cannot be undone.
@@ -1507,7 +1462,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     >
                       {deletingAccount ? "Deleting…" : "Delete my account"}
                     </button>
-                  </div>
+                  </div>}
                 </div>
               )}
 
@@ -1644,15 +1599,6 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       );
                     })()}
                   </div>
-                </div>
-              )}
-
-              {/* TAB 14: PAYMENTS & BOOKINGS */}
-              {activeTab === "payments" && (
-                <div className="p-8 text-center border border-dashed border-slate-200 rounded-3xl bg-slate-100/60 text-xs">
-                  <CreditCard className="size-8 text-zinc-600 mx-auto mb-2" />
-                  <p className="font-bold text-slate-600">Payments & Booking Engine</p>
-                  <p className="text-slate-500 mt-1">Stays & activity reservations system launching in upcoming release.</p>
                 </div>
               )}
 

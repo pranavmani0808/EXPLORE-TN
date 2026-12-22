@@ -10,7 +10,6 @@ export interface Skiper76Item {
   category: string;
   description: string;
   image: string;
-  rating?: number;
   address?: string;
   highlights?: string[];
   swatches?: { label: string; color: string; imageFilter?: string }[];
@@ -69,7 +68,7 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700 border border-sky-200">
               <Sparkles className="size-3.5 text-sky-600 animate-pulse" />
-              Apple-Style Skiper76 Spotlight Showcase
+              Top places
             </span>
             <span className="text-xs text-slate-500">
               {districtName} · Featured Destinations
@@ -189,12 +188,6 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
                     </p>
                   </div>
 
-                  {activeItem.rating && (
-                    <div className="flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-amber-600 border border-slate-200 shrink-0 shadow-xs">
-                      <Star className="size-3.5 fill-amber-500 text-amber-500" />
-                      {activeItem.rating}
-                    </div>
-                  )}
                 </div>
 
                 <div className="space-y-2">

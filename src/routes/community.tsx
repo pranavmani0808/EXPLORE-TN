@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Heart, MessageCircle, Bookmark, Plus, Compass, Sparkles, Image, MessageSquare } from "lucide-react";
+import { Plus, Compass, Sparkles, MessageSquare } from "lucide-react";
 import { AppShell, PageHeader } from "@/components/site/app-shell";
 import { Button } from "@/components/ui/button";
 import { places } from "@/data/places";
@@ -13,10 +13,10 @@ export const Route = createFileRoute("/community")({
       { title: "Community Feed — ExplorerTN" },
       {
         name: "description",
-        content: "Travel journals, photo dumps, collections and community picks from explorers riding across Tamil Nadu.",
+        content: "Travel stories from people exploring Tamil Nadu.",
       },
       { property: "og:title", content: "Community Feed — ExplorerTN" },
-      { property: "og:description", content: "Journals, photo grids and community picks from Tamil Nadu explorers." },
+      { property: "og:description", content: "Travel stories from people exploring Tamil Nadu." },
     ],
   }),
   component: CommunityPage,
@@ -27,10 +27,7 @@ export interface CommunityPost {
   authorName: string;
   authorLocation: string;
   placeName: string;
-  image: string;
   story: string;
-  likes: number;
-  commentsCount: number;
   timeAgo: string;
 }
 
@@ -42,7 +39,6 @@ function CommunityPage() {
     authorName: "",
     placeName: "",
     story: "",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
   });
 
   const handleCreatePost = (e: React.FormEvent) => {
@@ -53,16 +49,13 @@ function CommunityPage() {
       id: `post-${Date.now()}`,
       authorName: user?.name || newPost.authorName || "Explorer",
       authorLocation: "Tamil Nadu",
-      placeName: newPost.placeName || "Ghat Trail",
-      image: newPost.image,
+      placeName: newPost.placeName,
       story: newPost.story,
-      likes: 1,
-      commentsCount: 0,
       timeAgo: "Just now",
     };
 
     setPosts([created, ...posts]);
-    setNewPost({ authorName: "", placeName: "", story: "", image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80" });
+    setNewPost({ authorName: "", placeName: "", story: "" });
     setShowShareModal(false);
   };
 
@@ -71,7 +64,7 @@ function CommunityPage() {
       <PageHeader
         eyebrow="Community"
         title="Stories & Travel Journals"
-        description="Share your photo dumps, ridge-top sunrises, and hidden trail logs with explorers across Tamil Nadu."
+        description="Write about a trip you took in Tamil Nadu."
       />
 
       <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
@@ -79,18 +72,18 @@ function CommunityPage() {
         <div className="flex items-center justify-between gap-4 mb-8 bg-white border border-sky-100 rounded-3xl p-5 shadow-sm text-slate-800">
           <div>
             <h2 className="text-base font-bold text-slate-900 font-sans">Explorer Community Hub</h2>
-            <p className="text-xs text-slate-600 font-mono">Real-time user journals & verified trail photo logs</p>
+            <p className="text-xs text-slate-600 font-mono">Stories from travellers across Tamil Nadu</p>
           </div>
           <Button
             onClick={() => {
               requireAuth(() => {
                 setShowShareModal(true);
-              }, "Sign in to share your story or photo dump with the community.");
+              }, "Sign in to share your story.");
             }}
             size="sm"
             className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer"
           >
-            <Plus className="size-4 mr-1" /> Share Story / Photo Dump
+            <Plus className="size-4 mr-1" /> Share a story
           </Button>
         </div>
 
@@ -109,7 +102,7 @@ function CommunityPage() {
                   </p>
                 </div>
                 <Button
-                  onClick={() => setShowShareModal(true)}
+                  onClick={() => requireAuth(() => setShowShareModal(true), "Sign in to share your story.")}
                   size="sm"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer mt-2"
                 >
@@ -133,18 +126,9 @@ function CommunityPage() {
                       <p className="text-xs text-slate-600 font-mono">{p.authorLocation} • {p.timeAgo}</p>
                     </div>
                   </div>
-                  <img src={p.image} alt={p.placeName} loading="lazy" className="h-80 w-full object-cover" />
                   <div className="space-y-3 p-5">
                     <h3 className="font-extrabold text-base text-slate-900">{p.placeName}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed font-sans">{p.story}</p>
-                    <div className="flex items-center gap-5 pt-2 text-xs text-slate-600 font-mono border-t border-slate-100">
-                      <button className="flex items-center gap-1.5 hover:text-sky-600 transition">
-                        <Heart className="size-4 text-sky-500" /> {p.likes} Likes
-                      </button>
-                      <button className="flex items-center gap-1.5 hover:text-slate-900 transition">
-                        <MessageCircle className="size-4 text-slate-600" /> {p.commentsCount} Comments
-                      </button>
-                    </div>
                   </div>
                 </motion.article>
               ))
@@ -155,16 +139,16 @@ function CommunityPage() {
           <aside className="space-y-4">
             <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-sm text-slate-800 space-y-3">
               <h4 className="font-bold text-sm text-slate-900 font-sans flex items-center gap-2">
-                <Compass className="size-4 text-sky-600" /> Verified Trail Collections
+                <Compass className="size-4 text-sky-600" /> Places to explore
               </h4>
               <div className="grid grid-cols-2 gap-2">
                 {places.slice(0, 4).map((p) => (
-                  <div key={p.slug} className="group relative rounded-xl overflow-hidden h-24 border border-sky-100">
+                  <Link key={p.slug} to="/place/$slug" params={{ slug: p.slug }} className="group relative block rounded-xl overflow-hidden h-24 border border-sky-100">
                     <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2 flex items-end">
                       <span className="text-xs font-bold text-white truncate font-sans">{p.name}</span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -178,7 +162,7 @@ function CommunityPage() {
           <div className="relative w-full max-w-lg bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-sky-100">
               <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <MessageSquare className="size-5 text-sky-700" /> Share Story / Photo Log
+                <MessageSquare className="size-5 text-sky-700" /> Share a story
               </h3>
               <button onClick={() => setShowShareModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
@@ -220,6 +204,10 @@ function CommunityPage() {
                 />
               </div>
 
+              <p className="rounded-xl border border-sky-100 bg-sky-50 p-3 text-slate-700">
+                Stories are not saved yet. Yours shows only to you and disappears when you leave this page.
+              </p>
+
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   type="button"
@@ -233,7 +221,7 @@ function CommunityPage() {
                   size="sm"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl"
                 >
-                  Publish Story →
+                  Show my story
                 </Button>
               </div>
             </form>

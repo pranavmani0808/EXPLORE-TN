@@ -1,17 +1,9 @@
 import { useState, useEffect } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
-  Star,
   MapPin,
   Navigation,
-  Gauge,
-  CalendarDays,
-  Route as RouteIcon,
-  ParkingCircle,
-  Ticket,
-  Clock,
-  ShieldAlert,
   CloudSun,
   Utensils,
   Fuel,
@@ -19,10 +11,8 @@ import {
   ArrowLeft,
   Map,
   CheckCircle2,
-  Camera,
   MessageSquare,
   Award,
-  AlertTriangle,
 } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
 import { PlaceCard } from "@/components/site/place-card";
@@ -32,22 +22,7 @@ import { hasRealPhoto, photoUrl } from "@/lib/place-photos";
 import { haversine } from "@/lib/live-navigation";
 import { recordPlaceVisit, getUserVisits, submitCommunityContribution, getCommunityContributions } from "@/lib/explorer-activity";
 import { useAuthGuard } from "@/lib/auth-guard-context";
-import { getApiBaseUrl } from "@/lib/api-client/config";
-import { LiveDestinationIntelligencePanel } from "@/components/site/live-destination-intelligence-panel";
-import {
-  getPlaceTravelIntelligence,
-  getGeospatialAroundPlace,
-} from "@/lib/data/travel-intelligence";
-import {
-  PlaceTravelInformationSection,
-  SoloTravelerSection,
-  AroundThisPlaceSection,
-  CommunityReportsSection,
-} from "@/components/site/travel-intelligence-components";
-import { getPoiHillIntelligence, PoiHillIntelligence } from "@/lib/data/hill-region-intelligence";
-import { ContextualPoiIntelligenceCard } from "@/components/site/hill-region-intelligence-components";
-import { getKodaiPoiBySlug } from "@/lib/data/kodaikanal-pois";
-import { KodaiPoiDetailView } from "@/components/site/kodai-poi-components";
+import { fetchConditions, type Conditions } from "@/lib/place-conditions";
 import { PlaceSlideGallery } from "@/components/site/place-slide-gallery";
 import { PlaceGuideView } from "@/components/site/place-guide-view";
 import type { RelatedGuide } from "@/lib/data/place-guides";
@@ -55,11 +30,23 @@ import type { PlaceGuide } from "@/lib/data/place-guides/types";
 
 export const Route = createFileRoute("/place/$slug")({
   loader: async ({ params }) => {
-    const place = getPlace(params.slug);
-    if (!place) throw notFound();
+    const { getDistrictSpotPlace, placeFromGuide } = await import("@/lib/district-spot-place");
     // Temples, historical places and hill stations have a detailed, sourced guide.
     const { getPlaceGuide, getRelatedGuides } = await import("@/lib/data/place-guides");
-    const guide = getPlaceGuide(params.slug) ?? getPlaceGuide(place.slug);
+    const named = getPlaceGuide(params.slug);
+    const known = getPlace(params.slug) ?? getDistrictSpotPlace(params.slug);
+    // Some guides cover places that are not in the catalogue.
+    const place = known ?? (named && placeFromGuide(named));
+    if (!place) {
+      // A district name belongs on the district page. getDistrictBySlug falls back to Madurai for unknown names.
+      const { getDistrictBySlug } = await import("@/lib/data/districts");
+      const district = getDistrictBySlug(params.slug)?.slug;
+      if (district && (district !== "madurai" || params.slug.toLowerCase() === "madurai")) {
+        throw redirect({ to: "/districts/$districtSlug", params: { districtSlug: district } });
+      }
+      throw notFound();
+    }
+    const guide = named ?? getPlaceGuide(place.slug);
     return { place, guide, related: guide ? getRelatedGuides(guide) : [] };
   },
   head: ({ loaderData }) => {
@@ -91,16 +78,51 @@ export const Route = createFileRoute("/place/$slug")({
     };
   },
   component: PlacePage,
+  notFoundComponent: PlaceNotFound,
 });
 
-function Fact({ icon: Icon, label, value }: { icon: typeof Gauge; label: string; value: string }) {
+/** Live weather from Open-Meteo. Shows nothing if it cannot be loaded. */
+function WeatherNow({ lat, lng }: { lat: number; lng: number }) {
+  const [now, setNow] = useState<Conditions["now"] | null>(null);
+  useEffect(() => {
+    let live = true;
+    setNow(null);
+    fetchConditions(lat, lng)
+      .then((c) => live && setNow(c.now))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [lat, lng]);
+  if (!now) return null;
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
-        <Icon className="size-3.5 text-primary" aria-hidden /> {label}
+    <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-4 text-sm">
+      <CloudSun className="size-6 shrink-0 text-primary" aria-hidden />
+      <p>
+        <span className="font-semibold">
+          {now.temp}°C now, {now.sky.toLowerCase()}
+        </span>
+        <span className="block text-muted-foreground">
+          Humidity {now.humidity}%, wind {now.wind} km/h. Source: Open-Meteo
+        </span>
       </p>
-      <p className="mt-2 font-display text-sm font-semibold leading-snug">{value}</p>
     </div>
+  );
+}
+
+function PlaceNotFound() {
+  return (
+    <AppShell>
+      <div className="mx-auto max-w-xl px-4 pb-24 pt-36 text-center">
+        <h1 className="text-3xl font-bold">Place not found</h1>
+        <p className="mt-3 text-muted-foreground">
+          We don't have a page for this place. It may be spelled differently, or we haven't added it yet.
+        </p>
+        <Button size="lg" className="mt-6 rounded-2xl" asChild>
+          <Link to="/places">Search all places</Link>
+        </Button>
+      </div>
+    </AppShell>
   );
 }
 
@@ -122,22 +144,13 @@ function GenericPlacePage() {
   const { requireAuth } = useAuthGuard();
   const { place } = Route.useLoaderData() as { place: Place };
 
-  const kodaiPoi = getKodaiPoiBySlug(place.slug);
-
-  if (kodaiPoi) {
-    return (
-      <AppShell>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
-          <KodaiPoiDetailView poi={kodaiPoi} />
-        </div>
-      </AppShell>
-    );
-  }
-
-  const related = places.filter((p) => p.slug !== place.slug).slice(0, 3);
-
-  const travelIntel = getPlaceTravelIntelligence(place.slug);
-  const geospatialData = getGeospatialAroundPlace(place.slug);
+  // Nearest places first, straight-line distance.
+  const nearby = places
+    .filter((p) => p.slug !== place.slug && p.name !== place.name)
+    .map((p) => ({ p, km: haversine([place.latitude, place.longitude], [p.latitude, p.longitude]) / 1000 }))
+    .filter((x) => x.km <= 40)
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 6);
 
   const [hasVisited, setHasVisited] = useState(false);
   const [visitFeedback, setVisitFeedback] = useState<string | null>(null);
@@ -155,6 +168,10 @@ function GenericPlacePage() {
     setCommunityReviews(getCommunityContributions());
   }, [place.slug]);
 
+  const ownReviews = communityReviews.filter(
+    (c) => c.type === "review" && (c.placeSlug === place.slug || c.placeName === place.name),
+  );
+
   const handleRecordVisit = () => {
     requireAuth(() => {
       const res = recordPlaceVisit(place.slug, place.name, place.district, "Manual Explorer Log");
@@ -171,7 +188,7 @@ function GenericPlacePage() {
     requireAuth(() => {
       submitCommunityContribution("review", place.slug, place.name, reviewTitle || "Explorer Review", reviewContent);
       setCommunityReviews(getCommunityContributions());
-      setReviewStatus("Your review has been submitted to the Operations Moderation Queue for verification.");
+      setReviewStatus("Saved on this device. Reviews are not public yet, so other visitors cannot see it.");
       setReviewTitle("");
       setReviewContent("");
       setShowReviewForm(false);
@@ -211,31 +228,18 @@ function GenericPlacePage() {
                 <MapPin className="size-3.5 text-amber-400" /> Explore {place.district} District Guide →
               </Link>
             </div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs font-mono font-bold uppercase px-3 py-1 rounded-full bg-sky-500/25 text-sky-300 border border-sky-400/40 backdrop-blur-sm">
-                {travelIntel.canonicalEntityType || "TOURIST_ATTRACTION"}
-              </span>
-              {travelIntel.confidenceAndProvenance && (
-                <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-sky-500/25 text-sky-200 border border-sky-400/40 backdrop-blur-sm">
-                  🛡️ {travelIntel.confidenceAndProvenance.confidenceScore}% Data Confidence Score
-                </span>
-              )}
-            </div>
-
             <p className="flex items-center gap-2 text-sm text-slate-300 font-mono">
               <MapPin className="size-4 text-sky-400" aria-hidden />
-              <span>{place.district} District · {place.distanceFromChennai} from Chennai</span>
+              <span>
+                {place.district} District
+                {place.distanceFromChennai ? ` · ${place.distanceFromChennai} from Chennai` : ""}
+              </span>
             </p>
             <h1 className="mt-2 text-4xl font-extrabold sm:text-6xl text-white tracking-tight drop-shadow-md">{place.name}</h1>
             <p className="mt-3 max-w-2xl text-base text-slate-200 sm:text-lg font-medium leading-relaxed drop-shadow-sm">{place.tagline}</p>
             
             {/* Dynamic Controls Row */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-mono font-bold text-amber-300 bg-slate-900/80 backdrop-blur-md border border-amber-400/30 shadow-md">
-                <Star className="size-4 fill-amber-400 text-amber-400" aria-hidden />
-                <span>{place.rating} · {place.reviews} verified reviews</span>
-              </span>
-
               <Link
                 to="/routes"
                 search={{ place: place.slug }}
@@ -293,52 +297,6 @@ function GenericPlacePage() {
 
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0 space-y-10">
-            {/* 🚀 LIVE DESTINATION INTELLIGENCE PANEL */}
-            <LiveDestinationIntelligencePanel
-              slug={place.slug}
-              initialName={place.name}
-              initialDistrict={place.district}
-              initialData={travelIntel}
-            />
-
-            {/* 🏞️ CONTEXTUAL POI HILL INTELLIGENCE (CATEGORY SPECIFIC: WATERFALL/VIEWPOINT/TREK/LAKE/TEMPLE) */}
-            <ContextualPoiIntelligenceCard poi={getPoiHillIntelligence(place.slug) || {
-              poiSlug: place.slug,
-              name: place.name,
-              category: place.category.includes("waterfall") ? "waterfall" : place.category.includes("hills") ? "viewpoint" : place.category.includes("spiritual") ? "temple" : "general",
-              district: place.district,
-              latitude: place.latitude,
-              longitude: place.longitude,
-              accessStatus: "Accessible",
-              roadCondition: "Good",
-              parking: { carParking: place.parking as any, bikeParking: "Available", distanceFromAttraction: "On-site" },
-              facilities: {
-                walkingDistance: "100 m",
-                restroom: { available: true, details: "Public restroom near entry" },
-                drinkingWater: { available: true, details: "Stalls available" },
-                foodStalls: { available: true, details: "Local snack shops" },
-                firstAid: { available: true },
-                medicalFacility: { available: "Nearby" }
-              },
-              crowdLevel: "Medium",
-              currentWeather: `${place.weather} · Pleasant`,
-              mobileNetwork: "Airtel 4G · Jio 5G",
-              safetyAdvisories: place.tips,
-              verification: { status: "verified", label: "🟢 Verified Field Profile", source: "ExploreTN Telemetry", lastUpdated: "Today", confidence: 92 }
-            }} />
-
-            {/* 🅿️ TRAVEL & ACCESSIBILITY INTELLIGENCE (PARKING, ROAD, HILL SAFETY) */}
-            <PlaceTravelInformationSection intel={travelIntel} />
-
-            {/* 🛡️ SOLO TRAVELER MODE PERSPECTIVE CARD */}
-            <SoloTravelerSection intel={travelIntel} />
-
-            {/* 🌐 "AROUND THIS PLACE" GEOSPATIAL DISCOVERY & SMART MINI-ITINERARY */}
-            <AroundThisPlaceSection targetSlug={place.slug} geospatialData={geospatialData} />
-
-            {/* 🚨 LIVE COMMUNITY REPORTING & ROAD ALERTS */}
-            <CommunityReportsSection placeSlug={place.slug} />
-
             <section>
               <h2 className="text-2xl font-bold">The story</h2>
               <p className="mt-3 text-muted-foreground leading-relaxed">{place.story}</p>
@@ -346,15 +304,22 @@ function GenericPlacePage() {
 
             <section>
               <h2 className="text-2xl font-bold">Know before you go</h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <Fact icon={Gauge} label="Difficulty" value={place.difficulty} />
-                <Fact icon={CalendarDays} label="Best season" value={place.bestSeason} />
-                <Fact icon={RouteIcon} label="Road condition" value={place.roadCondition} />
-                <Fact icon={ParkingCircle} label="Parking" value={place.parking} />
-                <Fact icon={Ticket} label="Entry fee" value={place.entryFee} />
-                <Fact icon={Clock} label="Timings" value={place.timings} />
-                <Fact icon={ShieldAlert} label="Safety" value={place.safety} />
-                <Fact icon={CloudSun} label="Weather now" value={place.weather} />
+              <div className="mt-4 space-y-3">
+                <WeatherNow lat={place.latitude} lng={place.longitude} />
+                <div className="rounded-2xl border border-border bg-card p-4 text-sm">
+                  <p className="font-semibold">Timings, entry fee and parking are not verified yet</p>
+                  <p className="mt-1 text-muted-foreground">
+                    Please check with the place before you travel.{" "}
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.district}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      Look it up on Google Maps <span aria-hidden>↗</span>
+                    </a>
+                  </p>
+                </div>
               </div>
             </section>
 
@@ -391,14 +356,14 @@ function GenericPlacePage() {
             {/* Community Reviews & Share Experience Section */}
             <section className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-2xl font-bold">Community Experience Logs</h2>
+                <h2 className="text-2xl font-bold">Reviews</h2>
                 <Button
                   onClick={() => setShowReviewForm(!showReviewForm)}
                   size="sm"
                   variant="outline"
                   className="rounded-xl text-xs font-bold border-sky-500/30 text-sky-600 dark:text-sky-400"
                 >
-                  <MessageSquare className="size-3.5 mr-1" /> Share Experience
+                  <MessageSquare className="size-3.5 mr-1" /> Write a review
                 </Button>
               </div>
 
@@ -410,7 +375,7 @@ function GenericPlacePage() {
 
               {showReviewForm && (
                 <form onSubmit={handleReviewSubmit} className="p-5 bg-card border border-border rounded-3xl space-y-3 font-sans">
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Submit Verified Trail Experience</h3>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">Your review</h3>
                   <input
                     type="text"
                     placeholder="Review headline (e.g. Early morning ride recommendation)"
@@ -431,7 +396,7 @@ function GenericPlacePage() {
                       Cancel
                     </Button>
                     <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-xl">
-                      Submit for QA Moderation
+                      Save review
                     </Button>
                   </div>
                 </form>
@@ -439,19 +404,14 @@ function GenericPlacePage() {
 
               {/* Live Explorer Reviews List */}
               <div className="space-y-3">
-                {communityReviews
-                  .filter((c) => c.type === "review" && (c.placeSlug === place.slug || c.placeName === place.name))
-                  .map((c) => (
+                {ownReviews.map((c) => (
                     <div key={c.id} className="rounded-3xl border border-sky-500/30 bg-card p-5 space-y-2">
                       <div className="flex items-center justify-between">
                         <p className="flex items-center gap-2 font-display text-sm font-semibold">
                           {c.userName}
-                          <span className="flex items-center gap-1 text-xs text-amber-700 font-mono">
-                            <Star className="size-3 fill-current" aria-hidden /> {c.rating ? `${c.rating}.0` : "5.0"}
-                          </span>
                         </p>
                         <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-700">
-                          {c.status === "APPROVED" ? "Verified Review" : "In Admin Moderation Queue"}
+                          Only on this device
                         </span>
                       </div>
                       <p className="font-bold text-xs text-foreground">{c.title}</p>
@@ -460,20 +420,11 @@ function GenericPlacePage() {
                     </div>
                   ))}
 
-                {[
-                  ["Santhosh V.", "Rode down at 5 AM on a Sunday and had the whole place to myself. Worth the early alarm."],
-                  ["Divya S.", "Beautiful, but go on a weekday. Weekends get crowded by 10."],
-                ].map(([who, text]) => (
-                  <div key={who} className="rounded-3xl border border-border bg-card p-5">
-                    <p className="flex items-center gap-2 font-display text-sm font-semibold">
-                      {who}
-                      <span className="flex items-center gap-1 text-xs text-amber-700 font-mono">
-                        <Star className="size-3 fill-current" aria-hidden /> 5.0
-                      </span>
-                    </p>
-                    <p className="mt-2 text-sm text-muted-foreground">{text}</p>
-                  </div>
-                ))}
+                {ownReviews.length === 0 && (
+                  <p className="rounded-3xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+                    No reviews yet.
+                  </p>
+                )}
               </div>
             </section>
           </div>
@@ -513,14 +464,21 @@ function GenericPlacePage() {
           </aside>
         </div>
 
-        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <h2 className="mb-6 text-2xl font-bold">Nearby & related</h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <PlaceCard key={p.slug} place={p} />
-            ))}
-          </div>
-        </section>
+        {nearby.length > 0 && (
+          <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+            <h2 className="mb-6 text-2xl font-bold">Nearby places</h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {nearby.map(({ p, km }) => (
+                <div key={p.slug}>
+                  <PlaceCard place={p} />
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    About {km < 1 ? "1" : Math.round(km)} km away in a straight line
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     </AppShell>
   );

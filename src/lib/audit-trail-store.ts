@@ -143,22 +143,7 @@ export function addNotification(notif: Omit<AppNotification, "id" | "time" | "is
 export function getManagedUsers(): ManagedUser[] {
   if (typeof window === "undefined") return [];
   const stored = localStorage.getItem(STORAGE_KEYS.MANAGED_USERS);
-  if (!stored) {
-    const defaultUsers: ManagedUser[] = [
-      {
-        id: "usr-1",
-        name: "Pranav",
-        email: "pranavviper7@gmail.com",
-        role: "super_admin",
-        status: "ACTIVE",
-        district: "Chennai",
-        lastLogin: "Today, 10:21 AM",
-        joinedDate: "Today",
-      },
-    ];
-    localStorage.setItem(STORAGE_KEYS.MANAGED_USERS, JSON.stringify(defaultUsers));
-    return defaultUsers;
-  }
+  if (!stored) return [];
   return JSON.parse(stored);
 }
 

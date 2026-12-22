@@ -470,11 +470,6 @@ function SavedPlacesPage() {
                             <MapPin className="size-3.5 text-sky-600" />
                             {place.district}, TN
                           </span>
-                          {place.rating && (
-                            <span className="flex items-center gap-1 font-bold text-amber-500">
-                              ★ {place.rating}
-                            </span>
-                          )}
                         </div>
 
                         {/* Action buttons */}

@@ -15,7 +15,6 @@ import { Route as R500RouteImport } from './routes/500'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdventuresRouteImport } from './routes/adventures'
 import { Route as AiPlanRouteImport } from './routes/ai-plan'
-import { Route as BillingRouteImport } from './routes/billing'
 import { Route as CoastalHeritageRouteImport } from './routes/coastal-heritage'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DiscoverRouteImport } from './routes/discover'
@@ -53,11 +52,7 @@ import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as LegalRefundsRouteImport } from './routes/legal.refunds'
 import { Route as LegalSecurityRouteImport } from './routes/legal.security'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
-import { Route as PaymentFailedRouteImport } from './routes/payment.failed'
-import { Route as PaymentPendingRouteImport } from './routes/payment.pending'
-import { Route as PaymentSuccessRouteImport } from './routes/payment.success'
 import { Route as PlaceSlugRouteImport } from './routes/place.$slug'
-import { Route as SettingsSecurityRouteImport } from './routes/settings.security'
 import { Route as SignInSplatRouteImport } from './routes/sign-in.$'
 import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
 import { Route as TrailsSlugRouteImport } from './routes/trails.$slug'
@@ -93,11 +88,6 @@ const AdventuresRoute = AdventuresRouteImport.update({
 const AiPlanRoute = AiPlanRouteImport.update({
   id: '/ai-plan',
   path: '/ai-plan',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BillingRoute = BillingRouteImport.update({
-  id: '/billing',
-  path: '/billing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoastalHeritageRoute = CoastalHeritageRouteImport.update({
@@ -286,30 +276,10 @@ const LegalTermsRoute = LegalTermsRouteImport.update({
   path: '/legal/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PaymentFailedRoute = PaymentFailedRouteImport.update({
-  id: '/payment/failed',
-  path: '/payment/failed',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentPendingRoute = PaymentPendingRouteImport.update({
-  id: '/payment/pending',
-  path: '/payment/pending',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
-  id: '/payment/success',
-  path: '/payment/success',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PlaceSlugRoute = PlaceSlugRouteImport.update({
   id: '/place/$slug',
   path: '/place/$slug',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
-  id: '/security',
-  path: '/security',
-  getParentRoute: () => SettingsRoute,
 } as any)
 const SignInSplatRoute = SignInSplatRouteImport.update({
   id: '/sign-in/$',
@@ -349,7 +319,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/adventures': typeof AdventuresRoute
   '/ai-plan': typeof AiPlanRoute
-  '/billing': typeof BillingRoute
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
@@ -367,7 +336,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/routes': typeof RoutesRoute
   '/saved': typeof SavedRoute
-  '/settings': typeof SettingsRouteWithChildren
+  '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
@@ -384,11 +353,7 @@ export interface FileRoutesByFullPath {
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
-  '/payment/failed': typeof PaymentFailedRoute
-  '/payment/pending': typeof PaymentPendingRoute
-  '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
-  '/settings/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -406,7 +371,6 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/adventures': typeof AdventuresRoute
   '/ai-plan': typeof AiPlanRoute
-  '/billing': typeof BillingRoute
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
@@ -424,7 +388,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/routes': typeof RoutesRoute
   '/saved': typeof SavedRoute
-  '/settings': typeof SettingsRouteWithChildren
+  '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
@@ -441,11 +405,7 @@ export interface FileRoutesByTo {
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
-  '/payment/failed': typeof PaymentFailedRoute
-  '/payment/pending': typeof PaymentPendingRoute
-  '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
-  '/settings/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -464,7 +424,6 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/adventures': typeof AdventuresRoute
   '/ai-plan': typeof AiPlanRoute
-  '/billing': typeof BillingRoute
   '/coastal-heritage': typeof CoastalHeritageRoute
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
@@ -482,7 +441,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/routes': typeof RoutesRoute
   '/saved': typeof SavedRoute
-  '/settings': typeof SettingsRouteWithChildren
+  '/settings': typeof SettingsRoute
   '/support': typeof SupportRoute
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
@@ -499,11 +458,7 @@ export interface FileRoutesById {
   '/legal/refunds': typeof LegalRefundsRoute
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
-  '/payment/failed': typeof PaymentFailedRoute
-  '/payment/pending': typeof PaymentPendingRoute
-  '/payment/success': typeof PaymentSuccessRoute
   '/place/$slug': typeof PlaceSlugRoute
-  '/settings/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -523,7 +478,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adventures'
     | '/ai-plan'
-    | '/billing'
     | '/coastal-heritage'
     | '/community'
     | '/discover'
@@ -558,11 +512,7 @@ export interface FileRouteTypes {
     | '/legal/refunds'
     | '/legal/security'
     | '/legal/terms'
-    | '/payment/failed'
-    | '/payment/pending'
-    | '/payment/success'
     | '/place/$slug'
-    | '/settings/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -580,7 +530,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adventures'
     | '/ai-plan'
-    | '/billing'
     | '/coastal-heritage'
     | '/community'
     | '/discover'
@@ -615,11 +564,7 @@ export interface FileRouteTypes {
     | '/legal/refunds'
     | '/legal/security'
     | '/legal/terms'
-    | '/payment/failed'
-    | '/payment/pending'
-    | '/payment/success'
     | '/place/$slug'
-    | '/settings/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -637,7 +582,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/adventures'
     | '/ai-plan'
-    | '/billing'
     | '/coastal-heritage'
     | '/community'
     | '/discover'
@@ -672,11 +616,7 @@ export interface FileRouteTypes {
     | '/legal/refunds'
     | '/legal/security'
     | '/legal/terms'
-    | '/payment/failed'
-    | '/payment/pending'
-    | '/payment/success'
     | '/place/$slug'
-    | '/settings/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -695,7 +635,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AdventuresRoute: typeof AdventuresRoute
   AiPlanRoute: typeof AiPlanRoute
-  BillingRoute: typeof BillingRoute
   CoastalHeritageRoute: typeof CoastalHeritageRoute
   CommunityRoute: typeof CommunityRoute
   DiscoverRoute: typeof DiscoverRoute
@@ -713,7 +652,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RoutesRoute: typeof RoutesRoute
   SavedRoute: typeof SavedRoute
-  SettingsRoute: typeof SettingsRouteWithChildren
+  SettingsRoute: typeof SettingsRoute
   SupportRoute: typeof SupportRoute
   TheniRoute: typeof TheniRoute
   TripPlannerRoute: typeof TripPlannerRoute
@@ -730,9 +669,6 @@ export interface RootRouteChildren {
   LegalRefundsRoute: typeof LegalRefundsRoute
   LegalSecurityRoute: typeof LegalSecurityRoute
   LegalTermsRoute: typeof LegalTermsRoute
-  PaymentFailedRoute: typeof PaymentFailedRoute
-  PaymentPendingRoute: typeof PaymentPendingRoute
-  PaymentSuccessRoute: typeof PaymentSuccessRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
   SignInSplatRoute: typeof SignInSplatRoute
   SignUpSplatRoute: typeof SignUpSplatRoute
@@ -787,13 +723,6 @@ declare module '@tanstack/react-router' {
       path: '/ai-plan'
       fullPath: '/ai-plan'
       preLoaderRoute: typeof AiPlanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/billing': {
-      id: '/billing'
-      path: '/billing'
-      fullPath: '/billing'
-      preLoaderRoute: typeof BillingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coastal-heritage': {
@@ -1055,40 +984,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/payment/failed': {
-      id: '/payment/failed'
-      path: '/payment/failed'
-      fullPath: '/payment/failed'
-      preLoaderRoute: typeof PaymentFailedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment/pending': {
-      id: '/payment/pending'
-      path: '/payment/pending'
-      fullPath: '/payment/pending'
-      preLoaderRoute: typeof PaymentPendingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payment/success': {
-      id: '/payment/success'
-      path: '/payment/success'
-      fullPath: '/payment/success'
-      preLoaderRoute: typeof PaymentSuccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/place/$slug': {
       id: '/place/$slug'
       path: '/place/$slug'
       fullPath: '/place/$slug'
       preLoaderRoute: typeof PlaceSlugRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/settings/security': {
-      id: '/settings/security'
-      path: '/security'
-      fullPath: '/settings/security'
-      preLoaderRoute: typeof SettingsSecurityRouteImport
-      parentRoute: typeof SettingsRoute
     }
     '/sign-in/$': {
       id: '/sign-in/$'
@@ -1135,18 +1036,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface SettingsRouteChildren {
-  SettingsSecurityRoute: typeof SettingsSecurityRoute
-}
-
-const SettingsRouteChildren: SettingsRouteChildren = {
-  SettingsSecurityRoute: SettingsSecurityRoute,
-}
-
-const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
-  SettingsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R403Route: R403Route,
@@ -1154,7 +1043,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AdventuresRoute: AdventuresRoute,
   AiPlanRoute: AiPlanRoute,
-  BillingRoute: BillingRoute,
   CoastalHeritageRoute: CoastalHeritageRoute,
   CommunityRoute: CommunityRoute,
   DiscoverRoute: DiscoverRoute,
@@ -1172,7 +1060,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RoutesRoute: RoutesRoute,
   SavedRoute: SavedRoute,
-  SettingsRoute: SettingsRouteWithChildren,
+  SettingsRoute: SettingsRoute,
   SupportRoute: SupportRoute,
   TheniRoute: TheniRoute,
   TripPlannerRoute: TripPlannerRoute,
@@ -1189,9 +1077,6 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRefundsRoute: LegalRefundsRoute,
   LegalSecurityRoute: LegalSecurityRoute,
   LegalTermsRoute: LegalTermsRoute,
-  PaymentFailedRoute: PaymentFailedRoute,
-  PaymentPendingRoute: PaymentPendingRoute,
-  PaymentSuccessRoute: PaymentSuccessRoute,
   PlaceSlugRoute: PlaceSlugRoute,
   SignInSplatRoute: SignInSplatRoute,
   SignUpSplatRoute: SignUpSplatRoute,

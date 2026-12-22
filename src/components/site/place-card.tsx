@@ -23,7 +23,6 @@ export function PlaceCard({
     place.distanceFromChennai
   );
 
-  const hasRating = typeof place.rating === "number" && place.rating > 0;
   const categoryLabel = getCategoryLabel(place.category);
 
   return (
@@ -47,12 +46,6 @@ export function PlaceCard({
           <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium">
             {categoryLabel}
           </span>
-          {hasRating && (
-            <span className="glass absolute right-3 top-3 flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-amber-400">
-              <Star className="size-3 fill-current" aria-hidden /> {place.rating}
-              {place.reviews ? ` (${place.reviews})` : ""}
-            </span>
-          )}
         </div>
         <div className="relative -mt-10 space-y-1.5 p-5">
           <h3 className="font-display text-lg font-semibold leading-tight text-slate-900 group-hover:text-sky-600 transition-colors">
