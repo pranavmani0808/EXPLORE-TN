@@ -579,7 +579,7 @@ export function DistrictView({ district }: DistrictViewProps) {
       {/* ============================================================ */}
       {/* 3. FILTER & SEARCH CONTROL BAR                                */}
       {/* ============================================================ */}
-      <div className="sticky top-[75px] z-30 py-2.5 my-2 pointer-events-none">
+      <div className="sticky top-22 z-30 py-2.5 my-2 pointer-events-none">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 pointer-events-auto">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-sky-100 p-3 shadow-lg shadow-sky-900/5">
             {/* Category Filter Tabs */}

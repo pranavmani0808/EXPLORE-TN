@@ -2,10 +2,11 @@ import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
+import type { InterestKey } from "@/lib/interests";
 
 export interface InterestCategoryData {
   slug: string;
-  categoryParam: string;
+  interest: InterestKey;
   title: string;
   count: string;
   tagline: string;
@@ -18,7 +19,7 @@ export interface InterestCategoryData {
 export const CURATED_INTERESTS: InterestCategoryData[] = [
   {
     slug: "heritage-temples",
-    categoryParam: "heritage-temples",
+    interest: "temples",
     title: "Heritage & Temples",
     count: "480+ Places",
     tagline: "Living Dravidian architecture, sacred stone carvings & towering gopurams.",
@@ -30,7 +31,7 @@ export const CURATED_INTERESTS: InterestCategoryData[] = [
   },
   {
     slug: "hill-escapes",
-    categoryParam: "hill-escapes",
+    interest: "hills",
     title: "Hill Escapes",
     count: "120+ Viewpoints",
     tagline: "Misty pine forests, cool mountain air & colonial heritage rail routes.",
@@ -42,7 +43,7 @@ export const CURATED_INTERESTS: InterestCategoryData[] = [
   },
   {
     slug: "waterfalls",
-    categoryParam: "waterfalls",
+    interest: "falls",
     title: "Waterfalls & Streams",
     count: "85+ Waterfalls",
     tagline: "Rushing therapeutic river streams, forest plunges & coracle rides.",
@@ -54,7 +55,7 @@ export const CURATED_INTERESTS: InterestCategoryData[] = [
   },
   {
     slug: "coastal",
-    categoryParam: "coastal",
+    interest: "beaches",
     title: "Coastal Journeys",
     count: "140 km Coast",
     tagline: "Pristine ocean horizons, temple shores & legendary coastal drives.",
@@ -66,7 +67,7 @@ export const CURATED_INTERESTS: InterestCategoryData[] = [
   },
   {
     slug: "culinary",
-    categoryParam: "culinary",
+    interest: "food",
     title: "Culinary Trails",
     count: "90+ Local Spots",
     tagline: "Spicy Chettinad feasts, Madurai night food & aromatic filter coffee.",
@@ -78,7 +79,7 @@ export const CURATED_INTERESTS: InterestCategoryData[] = [
   },
   {
     slug: "wildlife",
-    categoryParam: "wildlife",
+    interest: "nature",
     title: "Forest & Wildlife",
     count: "32 Trails",
     tagline: "Untamed elephant corridors, cloud-forest sanctuaries & tiger reserves.",
@@ -135,8 +136,8 @@ export function ExpandableInterestCard({ item }: { item: InterestCategoryData })
 
           {/* Frosted Glass "View collection" Button (visible when expanded) */}
           <Link
-            to="/explore"
-            search={{ category: item.categoryParam }}
+            to="/places"
+            search={{ interest: item.interest }}
             className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-white text-xs font-semibold tracking-wide border border-white/30 backdrop-blur-md bg-white/20 hover:bg-white/35 transition-all duration-300 shadow-sm ${
               isExpanded
                 ? "opacity-100 scale-100 pointer-events-auto translate-y-0"
@@ -462,7 +463,7 @@ export function ExpandableInterestSection() {
         </div>
 
         <Link
-          to="/explore"
+          to="/places"
           className="flex items-center gap-1.5 text-xs font-bold text-sky-600 hover:text-sky-700 dark:text-sky-400 transition"
         >
           <span>Browse All Categories</span>

@@ -119,7 +119,7 @@ export function LocationMiniExplorer({
 
   if (!isOpen || panelState === "closed") {
     return (
-      <div className="fixed bottom-6 right-6 z-40 pointer-events-auto">
+      <div className="fixed bottom-24 right-6 lg:bottom-6 z-40 pointer-events-auto">
         <button
           type="button"
           onClick={() => setPanelState("expanded")}
@@ -135,7 +135,7 @@ export function LocationMiniExplorer({
   // STATE 1 — COMPACT
   if (panelState === "compact") {
     return (
-      <div className="fixed bottom-6 right-6 z-40 w-80 sm:w-96 pointer-events-auto animate-in slide-in-from-bottom duration-300">
+      <div className="fixed bottom-24 right-6 lg:bottom-6 z-40 w-80 sm:w-96 pointer-events-auto animate-in slide-in-from-bottom duration-300">
         <div className="bg-white/95 backdrop-blur-2xl border border-sky-200 rounded-3xl p-4 text-slate-900 shadow-2xl flex items-center justify-between">
           <div>
             <div className="flex items-center gap-1.5 text-xs font-bold text-sky-600 font-mono">
@@ -171,7 +171,7 @@ export function LocationMiniExplorer({
 
   // STATE 2 — EXPANDED
   return (
-    <aside className="fixed bottom-6 right-6 z-40 w-80 sm:w-[400px] h-[65vh] sm:h-[70vh] max-h-[640px] pointer-events-auto animate-in slide-in-from-bottom duration-300 font-sans">
+    <aside className="fixed bottom-24 right-6 lg:bottom-6 z-40 w-80 sm:w-[400px] h-[65vh] sm:h-[70vh] max-h-[640px] pointer-events-auto animate-in slide-in-from-bottom duration-300 font-sans">
       <div className="h-full bg-white/95 backdrop-blur-2xl border border-sky-200 rounded-3xl p-4 shadow-2xl flex flex-col overflow-hidden text-slate-900">
         {/* Drag Handle Bar */}
         <div

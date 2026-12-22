@@ -132,8 +132,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
           {/* Top Right Explore CTA Button */}
           <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20">
             <Link
-              to="/place/$slug"
-              params={{ slug: current.slug }}
+              to={current.trail ? `/trails/${current.trail}` : `/place/${current.slug}`}
               className="inline-flex items-center gap-2 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-950 border border-white/40 px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-xl group"
             >
               <span>Explore</span>
@@ -144,7 +143,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
           {/* GIANT CENTER TYPOGRAPHY EFFECT ("Harbour" style in user image) */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 px-4">
             <AnimatePresence mode="wait">
-              <motion.h1
+              <motion.h2
                 key={current.id}
                 initial={{ opacity: 0, y: 15, scale: 0.96 }}
                 animate={{ opacity: 0.9, y: 0, scale: 1 }}
@@ -156,7 +155,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 }}
               >
                 {getShortTitle(current.title, current.district)}
-              </motion.h1>
+              </motion.h2>
             </AnimatePresence>
           </div>
 

@@ -39,7 +39,9 @@ export interface IconicAttraction {
   activities: string;
   image: string;
   category: string;
-  slug: string;
+  slug?: string;
+  /** Set instead of slug when the site has a trail page but no place page. */
+  trail?: string;
 }
 
 // 1. "Things to do wherever you're going" - Top Row Destinations
@@ -106,7 +108,7 @@ export const ICONIC_ATTRACTIONS: IconicAttraction[] = [
     activities: "42 experiences",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1280px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     category: "heritage",
-    slug: "thanjavur-city",
+    slug: "thanjavur",
   },
   {
     id: "dhanushkodi",
@@ -115,7 +117,7 @@ export const ICONIC_ATTRACTIONS: IconicAttraction[] = [
     activities: "24 experiences",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Road_to_Arichal_Munai.jpg/1280px-Road_to_Arichal_Munai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     category: "beaches",
-    slug: "mahabalipuram",
+    slug: "dhanushkodi",
   },
   {
     id: "nilgiri-railway",
@@ -124,7 +126,7 @@ export const ICONIC_ATTRACTIONS: IconicAttraction[] = [
     activities: "19 experiences",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/NMR_train_at_Ketti_05-02-26_75.jpeg/1280px-NMR_train_at_Ketti_05-02-26_75.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     category: "hills",
-    slug: "kodaikanal",
+    trail: "nilgiri-mountain-railway",
   },
   {
     id: "hogenakkal",
@@ -133,7 +135,7 @@ export const ICONIC_ATTRACTIONS: IconicAttraction[] = [
     activities: "27 experiences",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Hogenakkal_Falls_4.jpg/1280px-Hogenakkal_Falls_4.jpg",
     category: "waterfalls",
-    slug: "theni",
+    slug: "hogenakkal-falls",
   },
   {
     id: "shore-temple",
@@ -251,7 +253,9 @@ export function ThingsToDoSection() {
         category: string;
         timeNeeded: string;
         image: string;
-        slug: string;
+        /** Page on the site. Without a slug or trail the card opens the district page. */
+        slug?: string;
+        trail?: string;
         rating: number;
         description: string;
       }>;
@@ -268,7 +272,7 @@ export function ThingsToDoSection() {
           category: "Heritage Mountain Train",
           timeNeeded: "3 - 4 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/NMR_train_at_Ketti_05-02-26_75.jpeg/1280px-NMR_train_at_Ketti_05-02-26_75.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          trail: "nilgiri-mountain-railway",
           rating: 4.9,
           description: "Centuries-old Swiss rack-and-pinion steam locomotive chugging through 16 tunnels and 250 bridges.",
         },
@@ -277,7 +281,7 @@ export function ThingsToDoSection() {
           category: "Highest Peak in Nilgiris",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doddabetta-Peak.jpg/1280px-Doddabetta-Peak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          slug: "doddabetta-peak",
           rating: 4.8,
           description: "Highest vantage point (2,637m) in Tamil Nadu offering panoramic vistas of Bandipur and Nilgiri ridges.",
         },
@@ -286,7 +290,7 @@ export function ThingsToDoSection() {
           category: "Scenic Lake & Boating",
           timeNeeded: "2.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Boat_Pykara_Lake_Nilgiris_Aug25_A7CR_07407.jpg/1280px-Boat_Pykara_Lake_Nilgiris_Aug25_A7CR_07407.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          slug: "pykara-falls",
           rating: 4.7,
           description: "Sacred Toda tribal river cascading down stepped cliffs with tranquil speed boat rides.",
         },
@@ -295,7 +299,7 @@ export function ThingsToDoSection() {
           category: "Exotic Flora Sanctuary",
           timeNeeded: "1.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG/1280px-Botanical_Gardens_-_Ootacamund_%28Ooty%29_-_India_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          slug: "botanical-garden-ooty",
           rating: 4.6,
           description: "Terraced English gardens established in 1848, featuring a 20-million-year-old fossilized tree trunk.",
         },
@@ -321,7 +325,7 @@ export function ThingsToDoSection() {
           category: "Cliff Edge Panoramic Walk",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/View_from_Coaker%27s_Walk_in_Kodaikanal.jpg/1280px-View_from_Coaker%27s_Walk_in_Kodaikanal.jpg",
-          slug: "kodaikanal",
+          slug: "coakers-walk",
           rating: 4.8,
           description: "Pedestrian cliff walk built along mountain contours overlooking dolphin nose ridge and Pambar valley.",
         },
@@ -330,7 +334,7 @@ export function ThingsToDoSection() {
           category: "Granite Monoliths & Chasm",
           timeNeeded: "2 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Pillar_Rocks%2C_Kodaikanal_Hills.jpg/1280px-Pillar_Rocks%2C_Kodaikanal_Hills.jpg",
-          slug: "kodaikanal",
+          slug: "pillar-rocks",
           rating: 4.7,
           description: "Three majestic vertical granite boulders standing 400ft tall shrouded in dramatic afternoon mist.",
         },
@@ -339,7 +343,7 @@ export function ThingsToDoSection() {
           category: "Roadside Mountain Cascade",
           timeNeeded: "45 mins",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/The_Silver_Cascade.jpg/1280px-The_Silver_Cascade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          slug: "silver-cascade",
           rating: 4.6,
           description: "Spectacular 180ft cascade formed by overflow from Kodai Lake, welcome point on the ghat road.",
         },
@@ -365,7 +369,6 @@ export function ThingsToDoSection() {
           category: "Indo-Saracenic Palace",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Madurai_Nayak_Palace_Collage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          slug: "meenakshi-amman-temple",
           rating: 4.8,
           description: "Palatial 17th-century courtyard featuring giant 82ft-high stucco pillars and evening light-and-sound shows.",
         },
@@ -374,7 +377,7 @@ export function ThingsToDoSection() {
           category: "Culinary Heritage Legend",
           timeNeeded: "1 hour",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Famous_Jigarthanda_drink.jpg/1280px-Famous_Jigarthanda_drink.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "meenakshi-amman-temple",
+          slug: "famous-jigarthanda",
           rating: 4.9,
           description: "Taste authentic Kari Dosa, bun parotta, and the chilled Badam Pisin royal cooling elixir.",
         },
@@ -383,7 +386,7 @@ export function ThingsToDoSection() {
           category: "Living 16th-Century Bazaar",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Panoramic_view_of_pudhu_mandapam.jpg/1280px-Panoramic_view_of_pudhu_mandapam.jpg",
-          slug: "meenakshi-amman-temple",
+          slug: "puthu-mandapam",
           rating: 4.7,
           description: "Centuries-old stone hall opposite Meenakshi Temple bustling with Sungudi artisans and bronze casters.",
         },
@@ -400,7 +403,6 @@ export function ThingsToDoSection() {
           category: "Longest Hallway in the World",
           timeNeeded: "2.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/1280px-Ramanathaswamy_temple7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
           rating: 4.9,
           description: "World-famous 1,212 carved pillars and 22 sacred teertham wells right on the oceanic coastline.",
         },
@@ -409,7 +411,7 @@ export function ThingsToDoSection() {
           category: "Two-Oceans Confluence",
           timeNeeded: "3 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/1280px-Ramanathaswamy_temple7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
+          slug: "dhanushkodi",
           rating: 4.9,
           description: "Ruins of the 1964 submerged township where Bay of Bengal meets the Indian Ocean.",
         },
@@ -418,7 +420,7 @@ export function ThingsToDoSection() {
           category: "Engineering Wonder Over Ocean",
           timeNeeded: "1 hour",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pamban_Bridge_Train_Passing.jpg/1280px-Pamban_Bridge_Train_Passing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
+          trail: "pamban-ocean-rail-corridor",
           rating: 4.8,
           description: "India's first sea bridge opened in 1914 with iconic Scherzer lifting bridge mechanism.",
         },
@@ -427,7 +429,6 @@ export function ThingsToDoSection() {
           category: "Presidential Memorial & Museum",
           timeNeeded: "1 hour",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg/1280px-Front_view_of_APJ_Abdul_Kalam_Memorial_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
           rating: 4.7,
           description: "Tribute to India's People's President featuring missile replicas, personal memorabilia and heritage garden.",
         },
@@ -471,7 +472,7 @@ export function ThingsToDoSection() {
           category: "Coastal Beach Lifestyle",
           timeNeeded: "2 hours",
           image: "/images/photo-coming-soon.svg",
-          slug: "mahabalipuram",
+          slug: "mahabalipuram-beach",
           rating: 4.7,
           description: "Learn to catch gentle waves with local surf schools followed by fresh catch at beachside shacks.",
         },
@@ -488,7 +489,7 @@ export function ThingsToDoSection() {
           category: "Chola Imperial Grandeur",
           timeNeeded: "2.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1280px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "thanjavur-city",
+          slug: "thanjavur",
           rating: 5.0,
           description: "Thousand-year-old architectural titan built in 1010 AD with an 80-tonne single granite capstone vimana.",
         },
@@ -497,7 +498,7 @@ export function ThingsToDoSection() {
           category: "Palace Art Gallery & Bell Tower",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Thanjavur_Maratha_Palace-WUS02790.jpg/1280px-Thanjavur_Maratha_Palace-WUS02790.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "thanjavur-city",
+          slug: "thanjavur-maratha-palace",
           rating: 4.7,
           description: "Royal residence of Nayak and Maratha rulers housing priceless ancient bronze statues and rare manuscripts.",
         },
@@ -506,7 +507,6 @@ export function ThingsToDoSection() {
           category: "Oldest Library in Asia",
           timeNeeded: "1.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/2013-Sarasvati-Mahal-Library-101.JPG/1280px-2013-Sarasvati-Mahal-Library-101.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "thanjavur-city",
           rating: 4.8,
           description: "Historical repository containing 60,000+ rare palm-leaf manuscripts and ancient cartographic atlases.",
         },
@@ -515,7 +515,6 @@ export function ThingsToDoSection() {
           category: "GI-Tagged Handicraft Trail",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Thanjavur_Dancing_Dolls.jpg/1280px-Thanjavur_Dancing_Dolls.jpg",
-          slug: "thanjavur-city",
           rating: 4.6,
           description: "Watch master artisans craft gold-foil Thanjavur paintings and oscillating Thalayatti Bommai dolls.",
         },
@@ -532,7 +531,6 @@ export function ThingsToDoSection() {
           category: "Offshore Spiritual Monument",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Rock_memorial_of_Vivekananda.jpg/1280px-Rock_memorial_of_Vivekananda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
           rating: 4.9,
           description: "Iconic granite island memorial built in 1970 where Swami Vivekananda attained enlightenment.",
         },
@@ -541,7 +539,6 @@ export function ThingsToDoSection() {
           category: "Monumental Tamil Landmark",
           timeNeeded: "1.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Thiruvalluvar_Statue_at_Kanyakumari_02.jpg/1280px-Thiruvalluvar_Statue_at_Kanyakumari_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
           rating: 4.8,
           description: "Soaring 133-foot stone colossus honoring the author of the Tirukkural on an ocean islet.",
         },
@@ -550,7 +547,6 @@ export function ThingsToDoSection() {
           category: "Triveni Sangam Natural Spectacle",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Sunrise_in_kanyakumari.jpg",
-          slug: "mahabalipuram",
           rating: 4.8,
           description: "One of the few spots on earth where both sunrise and sunset can be viewed from the exact same beach.",
         },
@@ -559,7 +555,7 @@ export function ThingsToDoSection() {
           category: "Kerala-Tamil Wooden Heritage",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Padmanabhapuram_main_entrance.jpg/1280px-Padmanabhapuram_main_entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
+          slug: "padmanabhapuram-palace",
           rating: 4.7,
           description: "16th-century Travancore wooden fortress with rosewood ceilings, antique murals, and Belgian mirrors.",
         },
@@ -576,7 +572,7 @@ export function ThingsToDoSection() {
           category: "Highest Viewpoint Trek",
           timeNeeded: "3 hours",
           image: "https://live.staticflickr.com/3430/3191168556_87fbbbb430_b.jpg",
-          slug: "kodaikanal",
+          slug: "swamimalai-hills",
           rating: 4.7,
           description: "Rewarding cake-shaped summit trail offering breathtaking views across the entire green valley.",
         },
@@ -585,7 +581,6 @@ export function ThingsToDoSection() {
           category: "Lakeside Boating & Deer Park",
           timeNeeded: "1.5 hours",
           image: "/images/photo-coming-soon.svg",
-          slug: "kodaikanal",
           rating: 4.5,
           description: "Calm water body in the center of the hill station with row-boating, pedal-boating and garden walks.",
         },
@@ -594,7 +589,6 @@ export function ThingsToDoSection() {
           category: "Forest Waterfall Trail",
           timeNeeded: "2 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Jalagamparai_Falls_%283976643944%29.jpg/1280px-Jalagamparai_Falls_%283976643944%29.jpg",
-          slug: "theni",
           rating: 4.6,
           description: "Attaru river waterfall dropping in two cascades amidst fragrant herbal forest vegetation.",
         },
@@ -603,7 +597,7 @@ export function ThingsToDoSection() {
           category: "Aero & Rope Sports",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/India_-_Yelagiri_Hills_Adventure_Camp_-_10_-_beautiful_area_%284031753986%29.jpg/1280px-India_-_Yelagiri_Hills_Adventure_Camp_-_10_-_beautiful_area_%284031753986%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "kodaikanal",
+          slug: "paragliding-yelagiri",
           rating: 4.6,
           description: "Zip-lining, rock climbing, and paragliding workshops over the scenic hills of northern Tamil Nadu.",
         },
@@ -620,7 +614,7 @@ export function ThingsToDoSection() {
           category: "Medicinal Herbal Waterfall",
           timeNeeded: "2 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Courtallam_Main_Falls.JPG/1280px-Courtallam_Main_Falls.JPG",
-          slug: "theni",
+          slug: "courtallam-main-falls",
           rating: 4.9,
           description: "Rivers flowing through dense herbal forests create this natural therapeutic outdoor bath.",
         },
@@ -629,7 +623,7 @@ export function ThingsToDoSection() {
           category: "5-Pronged Cascade",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Courtallam_Five_falls.JPG/1280px-Courtallam_Five_falls.JPG",
-          slug: "theni",
+          slug: "five-falls",
           rating: 4.8,
           description: "Split into five streams resembling the five heads of Adishesha serpent over smooth rocky tiers.",
         },
@@ -638,7 +632,7 @@ export function ThingsToDoSection() {
           category: "Secluded Valley Cascades",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/TNT18-32_Old_Courtallam_falls_in_lean_season.jpg/1280px-TNT18-32_Old_Courtallam_falls_in_lean_season.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "theni",
+          slug: "old-courtallam-falls",
           rating: 4.7,
           description: "Tucked amidst rocks and valleys, offering peaceful bathing away from the crowded town center.",
         },
@@ -647,7 +641,7 @@ export function ThingsToDoSection() {
           category: "Pilgrim Trek & Sacred Grove",
           timeNeeded: "2.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Shenbagadevifalls.jpg/1280px-Shenbagadevifalls.jpg",
-          slug: "theni",
+          slug: "shenbaga-devi-falls",
           rating: 4.7,
           description: "Ancient forest temple dedicated to Goddess Shenbaga Devi, accessible via a picturesque trail.",
         },
@@ -664,7 +658,7 @@ export function ThingsToDoSection() {
           category: "Round Bamboo Boat Adventure",
           timeNeeded: "2 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Hogenakkal_Coracle.jpg/1280px-Hogenakkal_Coracle.jpg",
-          slug: "theni",
+          slug: "hogenakkal-falls",
           rating: 4.9,
           description: "Spinning coracle boats drifting through vertical black canyon walls right into roaring spray.",
         },
@@ -673,7 +667,7 @@ export function ThingsToDoSection() {
           category: "Panoramic Suspension Walk",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/View_of_hogenakkal_falls_from_hanging_bridge.jpg/1280px-View_of_hogenakkal_falls_from_hanging_bridge.jpg",
-          slug: "theni",
+          slug: "hogenakkal-falls",
           rating: 4.8,
           description: "Overlook the smoke-like mist formed by high water force plunging into ancient rocky chasms.",
         },
@@ -682,7 +676,6 @@ export function ThingsToDoSection() {
           category: "Rustic Culinary Specialty",
           timeNeeded: "1 hour",
           image: "/images/photo-coming-soon.svg",
-          slug: "theni",
           rating: 4.8,
           description: "Freshly caught Kaveri river fish seasoned with native spices and roasted crisply on open tava.",
         },
@@ -691,7 +684,6 @@ export function ThingsToDoSection() {
           category: "Traditional Herbal Therapy",
           timeNeeded: "1 hour",
           image: "/images/photo-coming-soon.svg",
-          slug: "theni",
           rating: 4.6,
           description: "Renowned riverside Ayurvedic masseurs providing invigorating herbal body massages.",
         },
@@ -708,7 +700,7 @@ export function ThingsToDoSection() {
           category: "Iconic Mountain Drive",
           timeNeeded: "3 hours",
           image: "/images/photo-coming-soon.svg",
-          slug: "kodaikanal",
+          slug: "valparai",
           rating: 5.0,
           description: "Thrilling drive from Pollachi through dense Anamalai Tiger Reserve with sweeping reservoir views.",
         },
@@ -717,7 +709,6 @@ export function ThingsToDoSection() {
           category: "Second Deepest Dam in Asia",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Lower_sholayar_dam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          slug: "kodaikanal",
           rating: 4.8,
           description: "Massive hydroelectric reservoir flanked by misty rolling tea gardens and wild evergreen woods.",
         },
@@ -726,7 +717,7 @@ export function ThingsToDoSection() {
           category: "Foothill Gardens & Waterfalls",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Aliyar_dam_reservoir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-          slug: "kodaikanal",
+          slug: "aliyar-dam",
           rating: 4.7,
           description: "Pleasant stopover at the base of Valparai with natural water rapids and manicured theme parks.",
         },
@@ -735,7 +726,6 @@ export function ThingsToDoSection() {
           category: "Tribal Valley Viewpoint",
           timeNeeded: "2 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Nallamudi_Poonjolai_view_point.jpg/1280px-Nallamudi_Poonjolai_view_point.jpg",
-          slug: "kodaikanal",
           rating: 4.8,
           description: "Walk through private tea plantations to view deep valleys, silver streams and Anamudi peak.",
         },
@@ -752,7 +742,7 @@ export function ThingsToDoSection() {
           category: "Gothic Coastal Cathedral",
           timeNeeded: "2 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Velankanni_Church_2026.jpg/1280px-Velankanni_Church_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "mahabalipuram",
+          slug: "velankanni-basilica",
           rating: 4.9,
           description: "Gleaming white cathedral with distinctive neo-Gothic spires receiving millions of pilgrims.",
         },
@@ -761,7 +751,7 @@ export function ThingsToDoSection() {
           category: "Coastal Beach & Sunset Walk",
           timeNeeded: "1.5 hours",
           image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Velankanni_Beach_102.JPG/1280px-Velankanni_Beach_102.JPG",
-          slug: "mahabalipuram",
+          slug: "velankanni-beach",
           rating: 4.6,
           description: "Sandy coastal stretch with souvenir bazaars, handmade seashell crafts, and sunrise ocean views.",
         },
@@ -770,7 +760,6 @@ export function ThingsToDoSection() {
           category: "Maritime Navigation Tower",
           timeNeeded: "1 hour",
           image: "/images/photo-coming-soon.svg",
-          slug: "mahabalipuram",
           rating: 4.6,
           description: "Historic maritime port beacon offering bird's-eye views of active fishing boat fleets.",
         },
@@ -779,7 +768,7 @@ export function ThingsToDoSection() {
           category: "Ancient Coastal Murugan Shrine",
           timeNeeded: "1.5 hours",
           image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sikkal_temple.jpg/1280px-Sikkal_temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-          slug: "thanjavur-city",
+          slug: "sikkal-singaravelar-temple",
           rating: 4.7,
           description: "Celebrated Chola shrine where Lord Murugan received his divine Vel (spear) to vanquish evil.",
         },
@@ -851,8 +840,13 @@ export function ThingsToDoSection() {
                 {currentHubData.places.map((place, idx) => (
                   <Link
                     key={idx}
-                    to="/place/$slug"
-                    params={{ slug: place.slug }}
+                    to={
+                      place.slug
+                        ? `/place/${place.slug}`
+                        : place.trail
+                          ? `/trails/${place.trail}`
+                          : currentHubData.route
+                    }
                     className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-3 hover:border-sky-300 hover:shadow-md transition-all duration-200"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100 mb-2.5">
@@ -932,7 +926,7 @@ export function ThingsToDoSection() {
                   valparai: "/districts/coimbatore",
                   velankanni: "/districts/nagapattinam",
                 };
-                const targetRoute = districtRoutes[card.id] || "/explore";
+                const targetRoute = districtRoutes[card.id] || "/places";
                 navigate({ to: targetRoute });
               }}
               onCustomizeClick={(card) => {
@@ -950,7 +944,7 @@ export function ThingsToDoSection() {
                   valparai: "/districts/coimbatore",
                   velankanni: "/districts/nagapattinam",
                 };
-                navigate({ to: districtRoutes[card.id] || "/explore" });
+                navigate({ to: districtRoutes[card.id] || "/places" });
               }}
             />
           </div>

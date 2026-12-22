@@ -98,73 +98,15 @@ test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
     }
   });
 
-  test("3. Explore Page (/explore): Category Switching, Place Cards & Modal Preview", async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("etn_onboarding_completed", "true");
-      localStorage.setItem("etn_cookie_consent", "accepted");
-    });
-
-    await page.goto("/explore", { waitUntil: "networkidle" });
-    await page.waitForTimeout(1000);
-    await dismissModalsIfPresent(page);
-
-    const bodyText = await page.textContent("body");
-    expect(bodyText).not.toContain("System Signal Interrupted (500)");
-
-    // Test category button clicks on the left sidebar
-    const categoryButtons = page.locator("aside button:has(p.truncate)");
-    const catCount = await categoryButtons.count();
-    console.log(`[AUDIT] Found ${catCount} category buttons on /explore sidebar.`);
-    expect(catCount).toBeGreaterThan(0);
-
-    // Switch through a few categories (Waterfalls, Beaches, Hills)
-    for (let i = 0; i < Math.min(catCount, 4); i++) {
-      const catBtn = categoryButtons.nth(i);
-      await catBtn.click();
-      await page.waitForTimeout(300);
-    }
-
-    // Test Place Details Button click -> PlaceQuickDetailsModal
-    const detailsButtons = page.locator("button:has-text('Details')");
-    const detailsCount = await detailsButtons.count();
-    console.log(`[AUDIT] Found ${detailsCount} Place Details buttons.`);
-    expect(detailsCount).toBeGreaterThan(0);
-
-    await detailsButtons.first().click();
-    await page.waitForTimeout(600);
-
-    // Verify Quick Details Modal opens with content
-    const modal = page.locator(".fixed.inset-0.z-50");
-    await expect(modal).toBeVisible({ timeout: 5000 });
-    console.log("[PASS] Quick Details Modal opened successfully.");
-
-    // Close the Quick Details Modal
-    const modalCloseBtn = modal.locator("button:has([class*='lucide-x'])").first();
-    await modalCloseBtn.click();
-    await page.waitForTimeout(300);
-    console.log("[PASS] Quick Details Modal closed smoothly.");
-  });
-
-  test("4. Category Exploration Routes: /explore/temples, /explore/beaches, /explore/hills, /explore/waterfalls", async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("etn_onboarding_completed", "true");
-      localStorage.setItem("etn_cookie_consent", "accepted");
-    });
-
-    const categories = ["temples", "beaches", "hills", "waterfalls", "heritage", "food"];
-
-    for (const cat of categories) {
-      await page.goto(`/explore/${cat}`, { waitUntil: "domcontentloaded" });
-      await page.waitForTimeout(600);
-
-      const body = await page.textContent("body");
-      expect(body).not.toContain("System Signal Interrupted (500)");
-      expect(body).not.toContain("TypeError: QA is not a constructor");
-
-      // Verify place items or district groups rendered
-      const title = await page.title();
-      console.log(`[PASS] /explore/${cat} - Page Title: ${title}`);
-      expect(title.length).toBeGreaterThan(0);
+  test("3. Old Explore addresses open the matching Places page", async ({ page }) => {
+    for (const [from, to] of [
+      ["/explore", /\/places$/],
+      ["/explore?category=waterfall", /\/places\?interest=falls/],
+      ["/explore/temples", /\/places\?interest=temples/],
+      ["/explore/arupadai", /\/trails\/arupadai-veedu/],
+    ] as const) {
+      await page.goto(from, { waitUntil: "domcontentloaded" });
+      await expect(page).toHaveURL(to);
     }
   });
 

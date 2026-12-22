@@ -30,7 +30,7 @@ export function CategoriesManagementModule() {
       placesCount: 0,
     });
 
-    toast.success(`Category "${added.title}" created! It now reflects live on the user experience page (/explore).`);
+    toast.success(`Category "${added.title}" created.`);
     setNewTitle("");
     setNewSubtitle("");
     setShowAddModal(false);
