@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import {
@@ -9,6 +9,7 @@ import {
   Landmark,
   Languages,
   Map,
+  Navigation,
   Route,
   Search,
   Settings,
@@ -50,7 +51,7 @@ const isPlacesPath = (path: string) =>
   );
 
 const NAV_LINK =
-  "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors xl:px-3.5";
+  "inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold whitespace-nowrap transition-colors xl:px-3";
 const NAV_IDLE = "text-slate-700 hover:bg-white/70 hover:text-slate-900";
 const NAV_ACTIVE = "bg-primary text-primary-foreground shadow-sm";
 const MENU_LINK =
@@ -58,14 +59,13 @@ const MENU_LINK =
 const ICON_BUTTON =
   "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/50 bg-white/50 text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-primary";
 
-export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
+export function FloatingNav({ onSearch, onSpots }: { onSearch?: () => void; onSpots: () => void }) {
   const { pathname } = useLocation();
   const { lang, toggleLang } = useLang();
   const { user } = useAuthGuard();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState("");
   const showStories = useShowStories();
-  const openedAt = useRef(0);
   const ta = lang === "ta";
   const isAdminRoute = pathname.startsWith("/admin");
 
@@ -142,13 +142,16 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
   const links = [
     { to: "/places", label: ta ? "ஆராயுங்கள்" : "Explore", icon: Compass },
-    { to: "/map", label: ta ? "வரைபடம்" : "Map", icon: Map },
+    { to: "/explore", label: ta ? "வரைபட உலா" : "Map Explorer", icon: Map },
+    { to: "/map", label: ta ? "வரைபடம்" : "Map", icon: Navigation },
     ...(showStories
       ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel Guides", icon: Users }]
       : []),
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
   ] as const;
-  const inDestinations = isPlacesPath(pathname) && !/^\/places(\/|$)/.test(pathname);
+  // The icons make room first when the bar gets narrow.
+  const iconSize = cn("size-4", showStories ? "max-2xl:hidden" : "max-xl:hidden");
+  const inDestinations = isPlacesPath(pathname) && !/^\/(places|explore)(\/|$)/.test(pathname);
 
   return (
     <header
@@ -179,19 +182,18 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
           <NavigationMenu.Root
             value={menu}
-            onValueChange={(value) => {
-              if (value) openedAt.current = Date.now();
-              setMenu(value);
-            }}
+            onValueChange={setMenu}
             aria-label="Main Navigation"
             className="hidden lg:block"
           >
             <NavigationMenu.List className="flex items-center gap-0.5 rounded-full border border-white/60 bg-white/60 p-1">
               <NavigationMenu.Item value="places" className="relative">
                 <NavigationMenu.Trigger
-                  // Hover already opened it: a click right after must not close it again.
+                  // Hover shows the menu; a click opens the full-screen window.
                   onClick={(e) => {
-                    if (menu && Date.now() - openedAt.current < 500) e.preventDefault();
+                    e.preventDefault();
+                    setMenu("");
+                    onSpots();
                   }}
                   className={cn(
                     NAV_LINK,
@@ -199,7 +201,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                     inDestinations ? NAV_ACTIVE : NAV_IDLE,
                   )}
                 >
-                  <Landmark className="size-4" aria-hidden />
+                  <Landmark className={iconSize} aria-hidden />
                   {ta ? "மாவட்டங்கள்" : "Destinations"}
                   <ChevronDown
                     className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
@@ -276,7 +278,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                   <NavigationMenu.Item key={l.to}>
                     <NavigationMenu.Link asChild active={active}>
                       <Link to={l.to} className={cn(NAV_LINK, active ? NAV_ACTIVE : NAV_IDLE)}>
-                        <l.icon className="size-4" aria-hidden />
+                        <l.icon className={iconSize} aria-hidden />
                         {l.label}
                       </Link>
                     </NavigationMenu.Link>
@@ -350,7 +352,7 @@ const TAB =
   "flex min-h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 px-1 text-xs font-semibold whitespace-nowrap transition-colors";
 
 /** Fixed bottom bar on phones and tablets. AppShell adds the matching space under the page. */
-export function MobileTabBar() {
+export function MobileTabBar({ onSpots }: { onSpots: () => void }) {
   const { pathname } = useLocation();
   const { lang } = useLang();
   const ta = lang === "ta";
@@ -392,14 +394,14 @@ export function MobileTabBar() {
             {label}
           </Link>
         ))}
-        <MoreMenu active={moreActive} />
+        <MoreMenu active={moreActive} onSpots={onSpots} />
       </div>
     </nav>
   );
 }
 
 /** Everything that does not fit in the bottom bar. */
-function MoreMenu({ active }: { active: boolean }) {
+function MoreMenu({ active, onSpots }: { active: boolean; onSpots: () => void }) {
   const { pathname } = useLocation();
   const { lang, toggleLang } = useLang();
   const { user, openAuthModal } = useAuthGuard();
@@ -409,6 +411,7 @@ function MoreMenu({ active }: { active: boolean }) {
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
+    { to: "/explore", label: ta ? "வரைபட உலா" : "Map Explorer", icon: Map },
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
     ...(showStories
       ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel Guides", icon: BookOpen }]
@@ -439,6 +442,17 @@ function MoreMenu({ active }: { active: boolean }) {
           {ta ? "மற்ற பக்கங்கள், சுயவிவரம், மொழி" : "Other pages, profile and language"}
         </SheetDescription>
         <div className="mt-3">
+          <button
+            type="button"
+            className={row}
+            onClick={() => {
+              setOpen(false);
+              onSpots();
+            }}
+          >
+            <Landmark className="size-5 text-primary" aria-hidden />
+            {ta ? "அனைத்து இடங்கள்" : "All places"}
+          </button>
           {links.map(({ to, label, icon: Icon }) => (
             <Link key={to} to={to} className={row}>
               <Icon className="size-5 text-primary" aria-hidden />

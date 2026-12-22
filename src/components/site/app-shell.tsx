@@ -1,10 +1,12 @@
-import { useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
 import { useScrollAnimations } from "@/components/site/gsap-provider";
 import { FloatingNav, MobileTabBar } from "@/components/site/floating-nav";
 import { SearchPanel } from "@/components/site/search-panel";
 import { cn } from "@/lib/utils";
 
 import { SiteFooter } from "@/components/site/site-footer";
+
+const SpotsWindow = lazy(() => import("@/components/site/spots-window"));
 
 export function AppShell({
   children,
@@ -16,6 +18,7 @@ export function AppShell({
   hideFooter?: boolean;
 }) {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [spotsOpen, setSpotsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollAnimations(rootRef);
   return (
@@ -28,11 +31,16 @@ export function AppShell({
         className,
       )}
     >
-      <FloatingNav onSearch={() => setSearchOpen(true)} />
+      <FloatingNav onSearch={() => setSearchOpen(true)} onSpots={() => setSpotsOpen(true)} />
       <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
+      {spotsOpen && (
+        <Suspense>
+          <SpotsWindow onClose={() => setSpotsOpen(false)} />
+        </Suspense>
+      )}
       <main>{children}</main>
       {!hideFooter && <SiteFooter />}
-      <MobileTabBar />
+      <MobileTabBar onSpots={() => setSpotsOpen(true)} />
     </div>
   );
 }

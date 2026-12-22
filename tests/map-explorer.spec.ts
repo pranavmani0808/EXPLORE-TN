@@ -1,0 +1,60 @@
+import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("etn_onboarding_completed", "true");
+    localStorage.setItem("etn_cookie_consent", "true");
+  });
+});
+
+test("Map Explorer: add two places and see the road between them", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.locator("header").getByRole("link", { name: "Map Explorer" }).click();
+  await expect(page).toHaveURL(/\/explore/);
+  const add = page.getByRole("button", { name: /^Add .* to the map$/ });
+  await expect(add).toHaveCount(6);
+  await add.nth(0).click();
+  const trip = page.locator("#your-trip");
+  await expect(trip).toContainText("Add a second place");
+  await add.nth(1).click();
+  await expect(trip).toContainText(/Whole trip: [\d,]+ km|Road distance not available/, { timeout: 15000 });
+  // The trip is in the address, so it survives a reload.
+  await page.reload();
+  await expect(trip.locator("li")).toHaveCount(2);
+  await trip.getByRole("link", { name: "Plan route" }).click();
+  await expect(page).toHaveURL(/\/map\?stops=/);
+});
+
+test("Map Explorer: the themes, filters and old links work", async ({ page }) => {
+  await page.goto("/explore?category=waterfall", { waitUntil: "networkidle" });
+  await expect(page.locator("#theme-title")).toHaveText("Waterfalls");
+  const status = page.locator("section[aria-labelledby=theme-title] [role=status]");
+  await expect(status).toHaveText(/^\d+ places$/, { timeout: 15000 });
+  const all = parseInt((await status.textContent())!);
+  await page.getByLabel("District").selectOption("Tenkasi");
+  await expect.poll(async () => parseInt((await status.textContent())!)).toBeLessThan(all);
+  await page.getByLabel("Search in this theme").fill("zzzz");
+  await expect(page.getByText("No place matches.")).toBeVisible();
+});
+
+test("Destinations opens the full-screen window with every place", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Destinations" }).click();
+  const dialog = page.getByRole("dialog", { name: /Explore places and famous spots/ });
+  await expect(dialog.getByRole("region", { name: "Temples" })).toBeVisible({ timeout: 20000 });
+  await dialog.getByLabel("Place or district").fill("Ekambareswarar");
+  await dialog.getByRole("link", { name: /^Plan a route to Ekambareswarar/ }).first().click();
+  await expect(page).toHaveURL(/\/map\?place=/);
+  await expect(dialog).toBeHidden();
+});
+
+test("Trail map: tapping a stop selects it, Whole trail resets", async ({ page }) => {
+  await page.goto("/trails/arupadai-veedu", { waitUntil: "networkidle" });
+  const stops = page.locator("section[aria-labelledby=trail-map] li button");
+  await expect(stops).toHaveCount(6);
+  await expect(page.locator(".leaflet-container").first()).toBeVisible();
+  await stops.nth(2).click();
+  await expect(stops.nth(2)).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Whole trail" }).click();
+  await expect(stops.nth(2)).toHaveAttribute("aria-pressed", "false");
+});

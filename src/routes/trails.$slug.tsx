@@ -3,8 +3,7 @@ import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { TrailView } from "@/components/site/trail-view";
 import { getTrail, MOVED_TRAILS } from "@/lib/data/trails";
-import { orderStopsByRoad } from "@/lib/order-stops";
-import { CHENNAI } from "@/lib/road-route";
+import { loadTrailStops } from "@/lib/trail-stops";
 
 export const Route = createFileRoute("/trails/$slug")({
   loader: async ({ params }) => {
@@ -18,21 +17,7 @@ export const Route = createFileRoute("/trails/$slug")({
         stops: trail.stations.map((s) => ({ ...s, label: s.code, slug: undefined, image: "" })),
       };
     }
-    const { findPlace, photoOf } = await import("@/lib/place-page");
-    const found = await Promise.all(
-      trail.stops.map(async ({ slug, label }) => {
-        // A stop only the database knows is left out while the database is down.
-        const p = await findPlace(slug).catch(() => undefined);
-        if (!p) return undefined;
-        const { name, nameTa, district, state, latitude, longitude, tagline } = p;
-        const image = (await photoOf(p))?.url ?? "";
-        return { slug, label, name, nameTa, district, state, latitude, longitude, tagline, image };
-      }),
-    );
-    const stops = found
-      .filter((s) => !!s)
-      .map((s) => ({ ...s, lat: s.latitude, lng: s.longitude }));
-    return { trail, stops: orderStopsByRoad(stops, { lat: CHENNAI[0], lng: CHENNAI[1] }) };
+    return { trail, stops: await loadTrailStops(trail) };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Trail not found");

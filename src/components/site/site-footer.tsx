@@ -65,6 +65,9 @@ export function SiteFooter() {
             <Link to="/districts" className={LINK}>
               {t("All 38 districts")}
             </Link>
+            <Link to="/explore" className={LINK}>
+              {t("Map Explorer")}
+            </Link>
             <Link to="/map" className={LINK}>
               {t("Map")}
             </Link>
