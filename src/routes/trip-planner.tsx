@@ -583,7 +583,7 @@ function TripPlannerPage() {
     });
 
     if (destCoords) {
-      const m = L.marker([destCoords.lat, destCoords.lng], { icon: makeDotIcon("#3b82f6", `🏁 ${destName || "Destination"}`) }).addTo(map);
+      const m = L.marker([destCoords.lat, destCoords.lng], { icon: makeDotIcon("#0C4A6E", `🏁 ${destName || "Destination"}`) }).addTo(map);
       markersRef.current.push(m);
       bounds.extend([destCoords.lat, destCoords.lng]);
     }
