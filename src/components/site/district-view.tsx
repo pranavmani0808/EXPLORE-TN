@@ -1,566 +1,457 @@
-import { useT } from "@/hooks/use-lang";
-import { useState, useMemo, useRef, useEffect } from "react";
-import { SafeImage } from "@/components/ui/safe-image";
-import { useGSAP } from "@gsap/react";
-import { DistrictData, DistrictCategoryKey, DistrictSpot } from "@/lib/data/districts";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  MapPin,
-  Clock,
-  Search,
-  Utensils,
-  ShoppingBag,
-  Landmark,
-  Compass,
-  Sparkles,
-  Map,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { cn } from "@/lib/utils";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
+import { StateTag } from "@/components/site/state-tag";
+import { SafeImage } from "@/components/ui/safe-image";
+import { useLang, useT } from "@/hooks/use-lang";
+import type { DistrictCategoryKey, DistrictData, DistrictSpot } from "@/lib/data/districts";
+import type { DistrictGuide } from "@/lib/data/place-guides";
+import { hasRealPhoto, photoUrl, samePlace } from "@/lib/place-photos";
 import { currentSlug } from "@/lib/place-redirects";
-import { DistrictPlacesCollectionTable } from "@/components/site/district-places-collection-table";
-import { getEventsForDistrict } from "@/lib/data/events-data";
-import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+export type DistrictTab = "places" | "food" | "stay" | "map";
 
-interface DistrictViewProps {
-  district: DistrictData;
-}
-
-const CATEGORY_TABS: { key: DistrictCategoryKey; label: string; icon: string }[] = [
-  { key: "all", label: "All places", icon: "📍" },
-  { key: "tourist-spots", label: "Tourist spots", icon: "🏛️" },
-  { key: "food-spots", label: "Food spots", icon: "🍲" },
-  { key: "temples", label: "Temples", icon: "🛕" },
-  { key: "hills", label: "Hills and nature", icon: "⛰️" },
-  { key: "falls", label: "Waterfalls", icon: "💦" },
-  { key: "beaches", label: "Beaches", icon: "🌊" },
-  { key: "thrift-streets", label: "Shopping streets", icon: "🛍️" },
+const TABS: [DistrictTab, string][] = [
+  ["places", "Places"],
+  ["food", "Food"],
+  ["stay", "Stay"],
+  ["map", "Map"],
 ];
 
-export function DistrictView({ district }: DistrictViewProps) {
+const FILTERS: [DistrictCategoryKey, string][] = [
+  ["all", "All"],
+  ["tourist-spots", "Sights"],
+  ["temples", "Temples"],
+  ["hills", "Hills and views"],
+  ["falls", "Waterfalls"],
+  ["beaches", "Beaches"],
+  ["thrift-streets", "Shopping"],
+];
+
+const PAGE = 12;
+
+/** Drops doubles and puts places with a photo first. */
+function mergeSpots(all: DistrictSpot[]): DistrictSpot[] {
+  const out: DistrictSpot[] = [];
+  for (const spot of all) {
+    if (!spot.latitude || !spot.longitude) continue;
+    const twin = out.find((o) => samePlace(o, spot));
+    if (!twin) out.push({ ...spot });
+    // Keep the first entry, but take a real photo from the second when it has none.
+    else if (!hasRealPhoto(twin.image) && hasRealPhoto(spot.image)) twin.image = spot.image;
+  }
+  return out.sort((a, b) => Number(hasRealPhoto(b.image)) - Number(hasRealPhoto(a.image)));
+}
+
+export function DistrictView({
+  district,
+  guides,
+  tab,
+  onTab,
+}: {
+  district: DistrictData;
+  guides: DistrictGuide[];
+  tab: DistrictTab;
+  onTab: (tab: DistrictTab) => void;
+}) {
   const t = useT();
-  const navigate = useNavigate();
-  // A district without its own photo borrows a real photo of one of its spots instead of showing the placeholder.
-  const isPlaceholder = (src?: string) => !src || src.includes("photo-coming-soon");
-  const heroImage = isPlaceholder(district.heroImage)
-    ? (district.spots.find((s) => !isPlaceholder(s.image))?.image ?? district.heroImage)
-    : district.heroImage;
-  const containerRef = useRef<HTMLDivElement>(null);
-  const spotScrollRef = useRef<HTMLDivElement>(null);
-  const [isMounted, setIsMounted] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<DistrictCategoryKey>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeSpotId, setActiveSpotId] = useState<string | null>(null);
+  // The route loads the spots from the database.
+  const spots = useMemo(() => mergeSpots(district.spots), [district.spots]);
+  const [onMap, setOnMap] = useState<string | null>(null);
 
-  const handleScrollLeft = () => {
-    if (spotScrollRef.current) {
-      spotScrollRef.current.scrollBy({ left: -420, behavior: "smooth" });
-    }
-  };
+  const hill = guides.find((g) => g.kind === "hill");
+  const hero = [district.heroImage, ...district.spots.map((s) => s.image)].find(hasRealPhoto);
+  const name = district.name.replace(/ District/, "");
 
-  const handleScrollRight = () => {
-    if (spotScrollRef.current) {
-      spotScrollRef.current.scrollBy({ left: 420, behavior: "smooth" });
-    }
-  };
-
-  // The route loads these from the database.
-  const dynamicSpots = district.spots;
-  useEffect(() => setIsMounted(true), []);
-
-  // Filter spots based on category & search query
-  const filteredSpots = useMemo(() => {
-    return dynamicSpots.filter((spot) => {
-      const matchesCategory = selectedCategory === "all" || spot.category === selectedCategory;
-      const matchesSearch =
-        !searchQuery.trim() ||
-        spot.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        spot.tagline.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        spot.highlights.some((h) => h.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (spot.mustTry &&
-          spot.mustTry.some((m) => m.toLowerCase().includes(searchQuery.toLowerCase())));
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [dynamicSpots, selectedCategory, searchQuery]);
-
-  const counts = useMemo(() => {
-    return {
-      tourist: dynamicSpots.filter((s) => s.category === "tourist-spots").length,
-      food: dynamicSpots.filter((s) => s.category === "food-spots").length,
-      temples: dynamicSpots.filter((s) => s.category === "temples").length,
-      hills: dynamicSpots.filter((s) => s.category === "hills").length,
-      falls: dynamicSpots.filter((s) => s.category === "falls").length,
-      beaches: dynamicSpots.filter((s) => s.category === "beaches").length,
-      thrift: dynamicSpots.filter((s) => s.category === "thrift-streets").length,
-    };
-  }, [dynamicSpots]);
-
-  // GSAP Entrance & Scroll Animations (Instant text readability & no scroll delays)
-  useGSAP(
-    () => {
-      // 1. Subtle smooth entrance for hero elements without opacity delays
-      gsap.from(".gsap-hero-center-badge", { y: -8, duration: 0.4, ease: "power2.out" });
-      gsap.from(".gsap-hero-center-card", { y: 10, duration: 0.4, ease: "power2.out" });
-
-      // 2. Ensure all spot cards and sections are immediately fully visible
-      gsap.set(".gsap-spot-card, #district-map-section, .gsap-spotlight-box", {
-        opacity: 1,
-        y: 0,
-        x: 0,
-      });
-    },
-    { scope: containerRef, dependencies: [district, selectedCategory, searchQuery] },
-  );
-
-  const handleSpotFocus = (spot: DistrictSpot) => {
-    setActiveSpotId(spot.id);
-
-    // Smoothly scroll the map into viewport so user clearly sees the focused spot
-    const mapSection = document.getElementById("district-map-section");
-    if (mapSection) {
-      mapSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      gsap.fromTo(mapSection, { scale: 0.985 }, { scale: 1, duration: 0.35, ease: "power2.out" });
-    }
-  };
-
-  const handleCategoryTabClick = (key: DistrictCategoryKey, e: React.MouseEvent) => {
-    setSelectedCategory(key);
-    gsap.fromTo(
-      e.currentTarget,
-      { scale: 0.92 },
-      { scale: 1, duration: 0.4, ease: "elastic.out(1.2, 0.4)" },
-    );
+  const showOnMap = (spot: DistrictSpot) => {
+    setOnMap(spot.id);
+    onTab("map");
   };
 
   return (
-    <div
-      ref={containerRef}
-      className="relative min-h-screen bg-slate-50 text-slate-800 font-sans overflow-x-hidden"
-    >
-      {/* ============================================================ */}
-      {/* FIXED FULL-PAGE BACKGROUND HERO IMAGE LAYER                   */}
-      {/* ============================================================ */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        <SafeImage
-          src={heroImage}
-          alt=""
-          className="h-full w-full object-cover object-center opacity-10 scale-105 filter brightness-105 contrast-100"
-        />
-        {/* Multi-stage Light Sky Gradient & Dot Grid Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-sky-50/70 via-slate-50/90 to-slate-50" />
-        <div className="absolute inset-0 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:28px_28px] opacity-10" />
-      </div>
-
-      <div className="relative z-10">
-        {/* ============================================================ */}
-        {/* 1. TOP HERO TITLE BLOCK                                      */}
-        {/* ============================================================ */}
-        <div className="relative overflow-hidden bg-transparent pt-28 pb-12 text-left">
-          {/* Visible Background Hero Image Layer with Right-Side Showcase Gradient */}
-          <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <SafeImage
-              src={heroImage}
-              alt=""
-              className="gsap-hero-bg h-full w-full object-cover object-right sm:object-center opacity-30 scale-105 filter brightness-105 contrast-105"
+    <article className="bg-white font-sans text-[#0B1B33]">
+      <header className="bg-sky-50">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-24 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <div>
+            <p className="flex items-center gap-2 text-sm text-slate-600">
+              <MapPin className="size-4 shrink-0 text-[#0670B8]" aria-hidden />
+              {district.region}
+            </p>
+            <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
+          </div>
+          {hero && (
+            <img
+              src={photoUrl(hero)}
+              alt={name}
+              width={1280}
+              height={853}
+              fetchPriority="high"
+              className="aspect-[16/9] w-full rounded-2xl bg-sky-100 object-cover sm:aspect-[3/2]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/90 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-b from-sky-100/50 via-transparent to-slate-50" />
-            <div className="absolute inset-0 bg-grid-slate-900/5 [mask-image:linear-gradient(90deg,white,rgba(255,255,255,0.2))]" />
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="max-w-3xl space-y-4 text-left">
-              {/* Left-Aligned Badges */}
-              <div className="flex flex-wrap items-center justify-start gap-2.5">
-                <Badge
-                  variant="secondary"
-                  className="gsap-hero-center-badge bg-sky-100 text-sky-800 border-sky-200 uppercase text-xs tracking-wider font-extrabold px-4 py-1.5 backdrop-blur-md shadow-xs"
-                >
-                  <Compass className="mr-1.5 size-4 text-sky-600" />
-                  {t("{region} · District Guide", { region: district.region })}
-                </Badge>
-              </div>
-
-              {/* Left-Aligned Title Block */}
-              <div className="gsap-hero-center-title space-y-2">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-sky-900 tracking-tight leading-none drop-shadow-sm font-display">
-                  {district.name}
-                </h1>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ============================================================ */}
-        {/* 2. SPLIT SECTION (LEFT: DISTRICT OVERVIEW / RIGHT: STICKY MAP) */}
-        {/* ============================================================ */}
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* LEFT COLUMN (7 COLS): RICH DISTRICT DESCRIPTION & OVERVIEW */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="gsap-hero-center-card bg-white border border-sky-100 rounded-3xl p-6 md:p-8 shadow-xl space-y-5">
-                {/* Stat Pills */}
-                <div className="flex flex-wrap items-center justify-start gap-3">
-                  <div className="gsap-stat-pill rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-bold text-sky-700 flex items-center gap-1.5">
-                    <Landmark className="size-3.5 text-sky-600" />
-                    <span>{t("{n} Temples", { n: counts.temples })}</span>
-                  </div>
-                  <div className="gsap-stat-pill rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-bold text-sky-700 flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-sky-600" />
-                    <span>{t("{n} Tourist Spots", { n: counts.tourist })}</span>
-                  </div>
-                  <div className="gsap-stat-pill rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-bold text-sky-700 flex items-center gap-1.5">
-                    <Utensils className="size-3.5 text-sky-600" />
-                    <span>{t("{n} Food spots", { n: counts.food })}</span>
-                  </div>
-                  <div className="gsap-stat-pill rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs font-bold text-sky-700 flex items-center gap-1.5">
-                    <ShoppingBag className="size-3.5 text-sky-600" />
-                    <span>{t("{n} Bazaars", { n: counts.thrift })}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN (5 COLS): STICKY BOUNDARY-LOCKED MAP */}
-            <div className="lg:col-span-5 sticky top-[140px] space-y-4">
-              <div
-                id="district-map-section"
-                className="transform-gpu rounded-3xl border border-sky-100 bg-white p-4 shadow-xl space-y-3"
-              >
-                <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="grid size-7 place-items-center rounded-lg bg-sky-50 text-sky-600 font-bold border border-sky-100">
-                      <Map className="size-4" />
-                    </span>
-                    <div>
-                      <h4 className="font-display font-bold text-sm text-slate-900">
-                        {t("{district} Boundary Map", { district: district.name })}
-                      </h4>
-                      <p className="text-xs text-slate-500">
-                        {t("Centre: {at}", { at: district.centerCoords.join(", ") })}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Leaflet Map Frame */}
-                <div className="h-[440px] w-full rounded-2xl overflow-hidden border border-slate-200 relative shadow-inner">
-                  {isMounted ? (
-                    <DistrictExplorerMap
-                      spots={dynamicSpots}
-                      centerCoords={district.centerCoords}
-                      defaultZoom={district.defaultZoom}
-                      selectedCategory={selectedCategory}
-                      activeSpotId={activeSpotId}
-                      onSelectSpot={(spot) => spot && setActiveSpotId(spot.id)}
-                      className="size-full"
-                    />
-                  ) : (
-                    <div className="size-full bg-slate-50 flex items-center justify-center text-slate-500 font-mono text-xs">
-                      {t("Loading {district} Boundary Map...", { district: district.name })}
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
-                  <span className="text-sky-700 font-semibold">
-                    {t("{n} places on the map", { n: dynamicSpots.length })}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ============================================================ */}
-        {/* 3. FILTER & SEARCH CONTROL BAR                                */}
-        {/* ============================================================ */}
-        <div className="sticky top-22 z-30 py-2.5 my-2 pointer-events-none">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 pointer-events-auto">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-sky-100 p-3 shadow-lg shadow-sky-900/5">
-              {/* Category Filter Tabs */}
-              <div className="flex w-full sm:w-auto items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-                {CATEGORY_TABS.map((tab) => {
-                  const isActive = selectedCategory === tab.key;
-                  return (
-                    <Button
-                      key={tab.key}
-                      variant={isActive ? "default" : "outline"}
-                      size="sm"
-                      onClick={(e) => handleCategoryTabClick(tab.key, e)}
-                      className={`rounded-full text-xs font-medium shrink-0 transition-all ${
-                        isActive
-                          ? "bg-primary text-primary-foreground font-extrabold hover:bg-primary/90 shadow-sm"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50 hover:text-sky-700"
-                      }`}
-                    >
-                      <span className="mr-1.5">{tab.icon}</span>
-                      {t(tab.label)}
-                    </Button>
-                  );
-                })}
-              </div>
-
-              {/* Search Input */}
-              <div className="relative w-full sm:w-80">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
-                <Input
-                  type="text"
-                  placeholder={t("Search {district} spots, landmarks...", {
-                    district: district.name,
-                  })}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-9 h-9 rounded-full bg-slate-50 border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus-visible:ring-sky-500"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ============================================================ */}
-        {/* 4. DISTRICT SPOTS CATALOG LIST                                */}
-        {/* ============================================================ */}
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-            <div>
-              <h3 className="font-display text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span>
-                  {selectedCategory === "all"
-                    ? t("All places in {name}", { name: district.name })
-                    : t(CATEGORY_TABS.find((c) => c.key === selectedCategory)?.label ?? "")}
-                </span>
-              </h3>
-              <p className="text-xs text-slate-500">
-                {t("Scroll sideways, or choose Show on map to centre a place")}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Badge
-                variant="outline"
-                className="border-sky-200 bg-sky-50 text-sky-700 text-xs font-bold"
-              >
-                {t("{n} places", { n: filteredSpots.length })}
-              </Badge>
-              {/* Left & Right Horizontal Scroll Navigation Buttons */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleScrollLeft}
-                  aria-label={t("Scroll left")}
-                  className="grid size-8 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition active:scale-95 shadow-xs"
-                >
-                  <ChevronLeft className="size-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleScrollRight}
-                  aria-label={t("Scroll right")}
-                  className="grid size-8 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition active:scale-95 shadow-xs"
-                >
-                  <ChevronRight className="size-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {filteredSpots.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-200 bg-white p-12 text-center">
-              <Compass className="mx-auto size-10 text-slate-500 mb-3 animate-spin-slow" />
-              <h4 className="font-bold text-base text-slate-800">{t("No places found")}</h4>
-              <p className="mt-1 text-xs text-slate-500">
-                {t("No {district} places match your search.", { district: district.name })}
-              </p>
-              <Button
-                size="sm"
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSearchQuery("");
-                }}
-                className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold rounded-xl"
-              >
-                {t("Reset filters")}
-              </Button>
-            </div>
-          ) : (
-            <div
-              ref={spotScrollRef}
-              className="flex gap-5 overflow-x-auto snap-x snap-mandatory py-2 pb-6 scrollbar-none scroll-smooth"
-            >
-              {filteredSpots.map((spot) => {
-                const isSelected = activeSpotId === spot.id;
-                return (
-                  <Card
-                    key={spot.id}
-                    onClick={() => handleSpotFocus(spot)}
-                    className={`gsap-spot-card transform-gpu cursor-pointer overflow-hidden bg-white border transition-all duration-300 shrink-0 w-[340px] sm:w-[400px] snap-start flex flex-col justify-between ${
-                      isSelected
-                        ? "border-sky-500 ring-2 ring-sky-500/20 shadow-xl"
-                        : "border-slate-200 hover:border-sky-300 hover:shadow-md"
-                    }`}
-                  >
-                    <CardContent className="p-5 flex flex-col justify-between h-full space-y-4">
-                      {/* Spot Image Thumbnail */}
-                      <div className="relative h-44 w-full shrink-0 overflow-hidden rounded-2xl bg-slate-100">
-                        <SafeImage
-                          src={spot.image}
-                          alt={spot.name}
-                          className="size-full object-cover transition-transform duration-500 hover:scale-105"
-                          loading="lazy"
-                        />
-                        <Badge className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 border-sky-100 text-xs font-bold shadow-xs">
-                          {spot.categoryLabel}
-                        </Badge>
-                      </div>
-
-                      {/* Spot Details Column */}
-                      <div className="space-y-3 flex-1 flex flex-col justify-between">
-                        <div>
-                          <h4 className="font-display font-bold text-base text-slate-900 hover:text-sky-600 transition-colors line-clamp-1">
-                            {spot.name}
-                          </h4>
-                          <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 mt-1.5">
-                            {spot.description}
-                          </p>
-                        </div>
-
-                        {/* Address & Highlights */}
-                        <div className="space-y-1 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                          <div className="flex items-center gap-1.5 truncate">
-                            <MapPin className="size-3 text-sky-600 shrink-0" />
-                            <span className="truncate">{spot.address}</span>
-                          </div>
-                          {spot.timings && (
-                            <div className="flex items-center gap-1.5 truncate">
-                              <Clock className="size-3 text-amber-600 shrink-0" />
-                              <span className="truncate">{spot.timings}</span>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2">
-                          <div className="flex flex-wrap gap-1">
-                            {spot.highlights.slice(0, 2).map((h, idx) => (
-                              <span
-                                key={idx}
-                                className="rounded bg-sky-50 px-2 py-0.5 text-xs text-sky-700 border border-sky-100 font-medium"
-                              >
-                                {h}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <Link
-                              to="/place/$slug"
-                              params={{ slug: currentSlug(spot.id) }}
-                              onClick={(e) => e.stopPropagation()}
-                              className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition"
-                            >
-                              <span>{t("Details")}</span>
-                            </Link>
-
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSpotFocus(spot);
-                              }}
-                              className={cn(
-                                "flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold transition",
-                                isSelected
-                                  ? "bg-primary text-primary-foreground font-extrabold"
-                                  : "bg-slate-100 text-sky-700 hover:bg-sky-600 hover:text-white font-bold",
-                              )}
-                            >
-                              <span>{t("Focus")}</span>
-                              <ArrowRight className="size-3" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
           )}
         </div>
+      </header>
 
-        {/* ============================================================ */}
-        {/* 5. SPOTLIGHT SECTIONS: CRAFTS, BAZAARS & FOOD TRAILS          */}
-        {/* ============================================================ */}
-        <div className="relative overflow-hidden bg-transparent py-14">
-          {/* Ambient Glow Orbs */}
-          <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-sky-200/40 blur-[140px] pointer-events-none" />
-          <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-blue-100/40 blur-[140px] pointer-events-none" />
-
-          {/* Subtle Radial Mesh Grid overlay */}
-          <div className="absolute inset-0 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:24px_24px] opacity-10 pointer-events-none" />
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 space-y-12">
-            {/* UPCOMING DISTRICT EVENTS & FESTIVALS SECTION */}
-            {(() => {
-              const districtEvents = getEventsForDistrict(district.slug || district.name);
-              if (districtEvents.length === 0) return null;
-              return (
-                <div className="mt-12 rounded-3xl border border-sky-100 bg-white p-6 md:p-8 space-y-6 shadow-xl">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                    <div>
-                      <Badge className="bg-sky-50 text-sky-700 border-sky-200 text-xs tracking-wider uppercase font-semibold px-3 py-1 mb-2">
-                        {t("Experiences & Festivals")}
-                      </Badge>
-                      <h3 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
-                        {t("Festivals & Events in {district}", { district: district.name })}
-                      </h3>
-                      <p className="text-xs text-slate-500 mt-1">
-                        {t("Celebrations you can plan a visit around.")}
-                      </p>
-                    </div>
-                    <a
-                      href={`/events?district=${encodeURIComponent(district.name)}`}
-                      className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1 shrink-0"
-                    >
-                      {t("All events in {district}", { district: district.name })}
-                    </a>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {districtEvents.map((evt) => (
-                      <EventDiscoveryCard key={evt.id} event={evt} />
-                    ))}
-                  </div>
-                </div>
-              );
-            })()}
-
-            {/* DISTRICT PLACES COLLECTION TABLE (Categorized for all 38 districts) */}
-            <div className="mt-12">
-              <DistrictPlacesCollectionTable
-                district={district}
-                spots={dynamicSpots}
-                onSelectSpot={(spot) =>
-                  navigate({ to: "/place/$slug", params: { slug: currentSlug(spot.id) } })
-                }
-              />
-            </div>
-          </div>
+      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          {hill?.bestTime && (
+            <section>
+              <h2 className="text-h3 font-bold">{t("When to go")}</h2>
+              <p className="mt-2 text-body text-slate-700">
+                {hill.name}: {hill.bestTime}
+              </p>
+            </section>
+          )}
+          <section>
+            <h2 className="text-h3 font-bold">{t("How to reach")}</h2>
+            {hill?.gettingThere?.[0] && (
+              <p className="mt-2 text-body text-slate-700">
+                {hill.gettingThere[0].label}: {hill.gettingThere[0].value}
+              </p>
+            )}
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${district.centerCoords.join(",")}`}
+              target="_blank"
+              rel="noreferrer"
+              className={`mt-1 inline-flex min-h-11 items-center gap-1.5 text-body font-semibold ${LINK}`}
+            >
+              {t("Directions from where you are")} <ArrowUpRight className="size-4" aria-hidden />
+            </a>
+          </section>
         </div>
       </div>
+
+      <div className="sticky top-22 z-20 mt-8 border-y border-sky-100 bg-white">
+        <div
+          role="tablist"
+          aria-label={`${name} guide`}
+          className="mx-auto flex max-w-6xl px-2 sm:px-4"
+          onKeyDown={(e) => {
+            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+            if (!step) return;
+            const at = TABS.findIndex(([key]) => key === tab);
+            const next = TABS[(at + step + TABS.length) % TABS.length]![0];
+            onTab(next);
+            document.getElementById(`tab-${next}`)?.focus();
+          }}
+        >
+          {TABS.map(([key, label]) => (
+            <button
+              key={key}
+              id={`tab-${key}`}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              aria-controls="district-panel"
+              tabIndex={tab === key ? 0 : -1}
+              onClick={() => onTab(key)}
+              className={`min-h-12 flex-1 border-b-2 px-3 text-body font-semibold sm:flex-none sm:px-6 ${FOCUS} ${
+                tab === key
+                  ? "border-[#0670B8] text-[#0670B8]"
+                  : "border-transparent text-slate-600 hover:text-[#0670B8]"
+              }`}
+            >
+              {t(label)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        id="district-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+        className="mx-auto min-h-[24rem] max-w-6xl px-4 py-8 sm:px-6"
+      >
+        {tab === "places" && <Places name={name} guides={guides} spots={spots} onMap={showOnMap} />}
+        {tab === "food" && <Food name={name} spots={spots} guides={guides} />}
+        {tab === "stay" && <Stay name={name} />}
+        {tab === "map" && (
+          <DistrictMap district={district} spots={spots} active={onMap} onActive={setOnMap} />
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Places({
+  name,
+  guides,
+  spots,
+  onMap,
+}: {
+  name: string;
+  guides: DistrictGuide[];
+  spots: DistrictSpot[];
+  onMap: (spot: DistrictSpot) => void;
+}) {
+  const t = useT();
+  const [filter, setFilter] = useState<DistrictCategoryKey>("all");
+  const [count, setCount] = useState(PAGE);
+  // Food has its own tab.
+  const places = spots.filter((s) => s.category !== "food-spots");
+  const filters = FILTERS.filter(
+    ([key]) => key === "all" || places.some((s) => s.category === key),
+  );
+  const shown = places.filter((s) => filter === "all" || s.category === filter);
+
+  return (
+    <>
+      {guides.length > 0 && (
+        <section aria-labelledby="full-guides">
+          <h2 id="full-guides" className="text-h2 font-bold">
+            {t("Full guides")}
+          </h2>
+          <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  to="/place/$slug"
+                  params={{ slug: g.slug }}
+                  className={`group flex items-center gap-4 rounded-xl ${FOCUS}`}
+                >
+                  {g.photo && (
+                    <img
+                      src={g.photo}
+                      alt=""
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      className="size-20 shrink-0 rounded-xl bg-sky-100 object-cover"
+                    />
+                  )}
+                  <span className="min-w-0">
+                    <span className="block text-body font-semibold text-[#0670B8] group-hover:underline">
+                      {g.name}
+                    </span>
+                    <span className="line-clamp-2 text-sm text-slate-600">{g.summary}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="all-places" className={guides.length > 0 ? "mt-10" : ""}>
+        <h2 id="all-places" className="text-h2 font-bold">
+          {t("Places in {district}", { district: name })}
+        </h2>
+        {filters.length > 2 && (
+          <div
+            role="group"
+            aria-label="Kind of place"
+            className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
+          >
+            {filters.map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={filter === key}
+                onClick={() => {
+                  setFilter(key);
+                  setCount(PAGE);
+                }}
+                className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold ${FOCUS} ${
+                  filter === key
+                    ? "border-[#0670B8] bg-[#0670B8] text-white"
+                    : "border-sky-200 text-[#0670B8] hover:bg-sky-50"
+                }`}
+              >
+                {t(label)}
+              </button>
+            ))}
+          </div>
+        )}
+        <ul className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.slice(0, count).map((s) => (
+            <SpotCard key={s.id} spot={s} district={name} onMap={onMap} />
+          ))}
+        </ul>
+        {shown.length > count && (
+          <button
+            type="button"
+            onClick={() => setCount((n) => n + PAGE)}
+            className={`mt-8 min-h-11 rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] hover:bg-sky-50 ${FOCUS}`}
+          >
+            {t("Show {n} more", { n: Math.min(PAGE, shown.length - count) })}
+          </button>
+        )}
+      </section>
+    </>
+  );
+}
+
+function SpotCard({
+  spot,
+  district,
+  onMap,
+}: {
+  spot: DistrictSpot;
+  district: string;
+  onMap: (spot: DistrictSpot) => void;
+}) {
+  const t = useT();
+  const { lang } = useLang();
+  return (
+    <li>
+      <SafeImage
+        src={spot.image}
+        alt=""
+        category={spot.dbCategory}
+        width={640}
+        height={427}
+        className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
+      />
+      <h3 className="mt-3 text-body font-bold">
+        <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
+          {(lang === "ta" && spot.nameTa) || spot.name}
+        </Link>
+        <StateTag state={spot.state} />
+      </h3>
+      <p className="mt-1 line-clamp-2 text-sm text-slate-600">{spot.tagline}</p>
+      <div className="flex gap-5">
+        <button
+          type="button"
+          onClick={() => onMap(spot)}
+          aria-label={`Show ${spot.name} on the map`}
+          className={`min-h-11 text-sm font-semibold ${LINK}`}
+        >
+          {t("On the map")}
+        </button>
+        <a
+          href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${spot.name}, ${district}, Tamil Nadu`)}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Directions to ${spot.name}`}
+          className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
+        >
+          {t("Directions")}
+        </a>
+      </div>
+    </li>
+  );
+}
+
+function Food({
+  name,
+  spots,
+  guides,
+}: {
+  name: string;
+  spots: DistrictSpot[];
+  guides: DistrictGuide[];
+}) {
+  const checked = guides.flatMap((g) => g.food ?? []);
+  const list = [
+    ...checked,
+    ...spots
+      .filter((s) => s.category === "food-spots" && !checked.some((c) => c.name === s.name))
+      .map((s) => ({ name: s.name, text: s.tagline })),
+  ];
+  return (
+    <section aria-labelledby="food">
+      <h2 id="food" className="text-h2 font-bold">
+        Food in {name}
+      </h2>
+      {list.length > 0 ? (
+        <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((f) => (
+            <div key={f.name}>
+              <dt className="text-body font-semibold">{f.name}</dt>
+              <dd className="mt-1 text-body text-slate-700">{f.text}</dd>
+              <dd>
+                <a
+                  href={mapsSearch(`${f.name}, ${name}, Tamil Nadu`)}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Find ${f.name} on Google Maps`}
+                  className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
+                >
+                  Find it
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-3 text-body text-slate-700">
+          We have not listed any food places here yet.
+        </p>
+      )}
+      <MapsLink query={`restaurants in ${name}, Tamil Nadu`} label="All restaurants nearby" />
+    </section>
+  );
+}
+
+function Stay({ name }: { name: string }) {
+  return (
+    <section aria-labelledby="stay">
+      <h2 id="stay" className="text-h2 font-bold">
+        Where to stay in {name}
+      </h2>
+      <p className="mt-3 max-w-[60ch] text-body text-slate-700">
+        We have not checked any hotels ourselves yet, so we do not list them. Google Maps shows
+        prices, photos and reviews for the dates you choose.
+      </p>
+      {[
+        ["hotels", "Hotels"],
+        ["homestays", "Homestays"],
+        ["resorts", "Resorts"],
+      ].map(([query, label]) => (
+        <MapsLink key={query} query={`${query} in ${name}, Tamil Nadu`} label={label!} />
+      ))}
+    </section>
+  );
+}
+
+function MapsLink({ query, label }: { query: string; label: string }) {
+  return (
+    <a
+      href={mapsSearch(query)}
+      target="_blank"
+      rel="noreferrer"
+      className={`mr-3 mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] hover:bg-sky-50 ${FOCUS}`}
+    >
+      {label} <ArrowUpRight className="size-4" aria-hidden />
+      <span className="sr-only">on Google Maps</span>
+    </a>
+  );
+}
+
+function DistrictMap({
+  district,
+  spots,
+  active,
+  onActive,
+}: {
+  district: DistrictData;
+  spots: DistrictSpot[];
+  active: string | null;
+  onActive: (id: string | null) => void;
+}) {
+  // The map library needs the browser, so nothing is drawn on the server.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const select = useMemo(
+    () => (spot: DistrictSpot | null) => spot && onActive(spot.id),
+    [onActive],
+  );
+  return (
+    <div className="isolate h-[70vh] min-h-96 overflow-hidden rounded-2xl border border-sky-100 bg-sky-50">
+      {mounted && (
+        <DistrictExplorerMap
+          spots={spots}
+          centerCoords={district.centerCoords}
+          defaultZoom={district.defaultZoom}
+          selectedCategory="all"
+          activeSpotId={active}
+          onSelectSpot={select}
+          className="size-full"
+        />
+      )}
     </div>
   );
 }

@@ -750,7 +750,7 @@ function PlanBar() {
             {t("Clear")}
           </Button>
           <Button asChild className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90">
-            <Link to="/trip-planner">{t("View plan")}</Link>
+            <Link to="/map" search={{ plan: true }}>{t("View plan")}</Link>
           </Button>
         </div>
       )}

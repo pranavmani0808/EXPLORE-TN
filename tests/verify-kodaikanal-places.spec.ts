@@ -15,7 +15,9 @@ test.describe("Kodaikanal Page & Places Verification", () => {
     // Verify main district headings
     await expect(page.locator("h1")).toContainText(/Dindigul/i);
 
-    // Verify all 6 places exist in the spots list
+    // Open the whole list, then check the 6 places
+    const more = page.getByRole("button", { name: /^Show \d+ more$/ });
+    while (await more.isVisible()) await more.click();
     const bodyText = page.locator("body");
     await expect(bodyText).toContainText("Poondi Village & Lake");
     await expect(bodyText).toContainText("Dolphin's Nose Viewpoint");

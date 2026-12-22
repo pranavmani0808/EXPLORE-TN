@@ -24,25 +24,8 @@ test.describe("Virudhunagar Database & Map Resolution Test Suite", () => {
     expect(resolvedAndal?.latitude).toBeCloseTo(9.5097, 2);
   });
 
-  test("2. Verify Virudhunagar appears in sidebar catalog and search on /routes", async ({ page }) => {
-    await page.goto("/routes", { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(2000);
-
-    const sidebar = page.locator("aside");
-    await expect(sidebar).toBeVisible();
-
-    // Check if Virudhunagar or Srivilliputhur is listed in sidebar catalog
-    const sidebarContent = await sidebar.textContent();
-    expect(sidebarContent).toContain("Virudhunagar");
-    expect(sidebarContent).toContain("Srivilliputhur");
-
-    // Type virudhunagr into destination / origin search
-    const originInput = page.locator("input[placeholder*='origin' i], input[placeholder*='search' i], input[placeholder*='location' i], input[placeholder*='choose' i]").first();
-    if (await originInput.isVisible()) {
-      await originInput.fill("virudhunagr");
-      await page.waitForTimeout(500);
-      console.log("[PASS] Input filled with user query 'virudhunagr'");
-    }
+  test("2. The Virudhunagar page lists Srivilliputhur", async ({ page }) => {
+    await page.goto("/districts/virudhunagar");
+    await expect(page.locator("#district-panel")).toContainText("Srivilliputhur");
   });
-
 });

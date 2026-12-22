@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type L from "leaflet";
 import { DistrictSpot, DistrictCategoryKey } from "@/lib/data/districts";
 import { useT } from "@/hooks/use-lang";
 import { mapTiles, type TileStyle } from "@/lib/map-tiles";
 import { getStoredUserLocation } from "@/lib/user-location-manager";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Star, Clock, X, Layers } from "lucide-react";
+import { MapPin, X } from "lucide-react";
 import { escapeHtml } from "@/lib/html-escape";
 
 interface DistrictExplorerMapProps {
@@ -92,9 +92,13 @@ export function DistrictExplorerMap({
   const [mapStyle, setMapStyle] = useState<TileStyle>("road");
   const t = useT();
   const [hoveredSpot, setHoveredSpot] = useState<DistrictSpot | null>(null);
+  const [ready, setReady] = useState(false);
   const [isPopupDismissed, setIsPopupDismissed] = useState(false);
 
-  const filteredSpots = spots.filter((s) => selectedCategory === "all" || s.category === selectedCategory);
+  const filteredSpots = useMemo(
+    () => spots.filter((s) => selectedCategory === "all" || s.category === selectedCategory),
+    [spots, selectedCategory],
+  );
 
   // Load Google Maps JS SDK in background
   useEffect(() => {
@@ -129,6 +133,7 @@ export function DistrictExplorerMap({
 
         tileLayerRef.current = tileLayer;
         mapInstanceRef.current = map;
+        setReady(true);
       } else {
         mapInstanceRef.current.setMaxBounds(bounds);
         mapInstanceRef.current.setView(centerCoords, defaultZoom);
@@ -140,6 +145,7 @@ export function DistrictExplorerMap({
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
+        setReady(false);
       }
     };
   }, [centerCoords[0], centerCoords[1], defaultZoom, spots]);
@@ -156,7 +162,7 @@ export function DistrictExplorerMap({
     const newTileLayer = LModule.tileLayer(...mapTiles(mapStyle)).addTo(map);
 
     tileLayerRef.current = newTileLayer;
-  }, [mapStyle]);
+  }, [mapStyle, ready]);
 
   // Update Markers
   useEffect(() => {
@@ -250,7 +256,7 @@ export function DistrictExplorerMap({
 
       markersRef.current.set(spot.id, marker);
     });
-  }, [filteredSpots, onSelectSpot]);
+  }, [filteredSpots, onSelectSpot, ready]);
 
   // Handle activeSpotId changes (flying to marker from place card click)
   useEffect(() => {
@@ -260,7 +266,7 @@ export function DistrictExplorerMap({
       setIsPopupDismissed(false);
       mapInstanceRef.current.flyTo([targetSpot.latitude, targetSpot.longitude], 15, { duration: 1.2 });
     }
-  }, [activeSpotId, spots]);
+  }, [activeSpotId, spots, ready]);
 
   const activeOrHoveredSpot = hoveredSpot || spots.find((s) => s.id === activeSpotId);
 
@@ -315,41 +321,10 @@ export function DistrictExplorerMap({
               <MapPin className="size-3 text-sky-600" />
               {activeOrHoveredSpot.address.split(",")[0]}
             </span>
-            {activeOrHoveredSpot.timings && (
-              <span className="flex items-center gap-1">
-                <Clock className="size-3 text-sky-600" />
-                {activeOrHoveredSpot.timings}
-              </span>
-            )}
           </div>
-
-          {activeOrHoveredSpot.mustTry && (
-            <div className="mt-1.5 flex flex-wrap gap-1">
-              {activeOrHoveredSpot.mustTry.slice(0, 2).map((item, idx) => (
-                <span key={idx} className="rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700 border border-sky-100">
-                  • {item}
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       )}
 
-      {/* Floating Map Category Legend */}
-      <div className="absolute bottom-4 right-4 z-[900] flex items-center gap-3 rounded-xl border border-slate-200 bg-white/90 px-3 py-1.5 backdrop-blur-md text-xs shadow-sm">
-        <div className="flex items-center gap-1.5 text-amber-600">
-          <span>🛕</span> <span className="font-bold text-slate-700">Temples</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-sky-600">
-          <span>🏛️</span> <span className="font-bold text-slate-700">Tourist</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-orange-600">
-          <span>🍲</span> <span className="font-bold text-slate-700">Food</span>
-        </div>
-        <div className="flex items-center gap-1.5 text-purple-600">
-          <span>🛍️</span> <span className="font-bold text-slate-700">Thrift Streets</span>
-        </div>
-      </div>
     </div>
   );
 }

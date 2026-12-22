@@ -765,7 +765,7 @@ export function LiveDriveNavigator({
     if (shareRef.current) stopLiveShare(shareRef.current).catch(() => {});
     window.close();
     // A tab that the script did not open cannot close itself; go back to the planner instead.
-    setTimeout(() => window.location.assign("/routes"), 150);
+    setTimeout(() => window.location.assign("/map"), 150);
   };
   const goToStartFirst = () => {
     setFarFromStart(null);

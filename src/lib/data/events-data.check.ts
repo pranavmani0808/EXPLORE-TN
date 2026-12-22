@@ -21,6 +21,8 @@ const christmas = EXPLORE_TN_EVENTS.find((e) => e.slug.startsWith("christmas"))!
 assert.match(christmas.startDate, /-12-24$/);
 assert.equal(hasEnded(christmas), false);
 const sorted = [...EXPLORE_TN_EVENTS].sort(byStart);
-assert.equal(sorted[0], christmas);
+const dated = sorted.filter((e) => !isYearly(e));
+assert.deepEqual(sorted.slice(0, dated.length), dated, "dated events come before undated ones");
+dated.forEach((e, i) => assert.ok(!i || dated[i - 1]!.startDate <= e.startDate, "soonest first"));
 assert.ok(isYearly(sorted.at(-1)!));
 console.log("events-data: ok");

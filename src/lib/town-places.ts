@@ -129,6 +129,8 @@ export function withPages(catalogue: DistrictSpot[]): SpotWithPage[] {
       if (Math.abs(s.latitude - p.latitude) > 0.05 || Math.abs(s.longitude - p.longitude) > 0.05)
         return false;
       if (foldName(s.name) === foldName(p.name)) return true;
+      // "Kodaikanal Town" is not Kodaikanal Lake.
+      if (/\b(town|city)$/i.test(s.name)) return false;
       // Every telling word of the shorter name has to be in the longer one, so that two temples
       // on one street never share a page.
       const theirs = telling(s.name);

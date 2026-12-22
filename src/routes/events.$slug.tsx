@@ -4,7 +4,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { useLang, useT } from "@/hooks/use-lang";
-import { eventDateLabel, findEvent, getUpcomingEvents, hasEnded, isYearly } from "@/lib/data/events-data";
+import { eventDateLabel, findEvent, getUpcomingEvents, hasEnded, isYearly, eventPlace } from "@/lib/data/events-data";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
 import { toast } from "sonner";
@@ -140,7 +140,7 @@ function EventDetailPage() {
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300 font-medium">
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4 text-sky-300" />
-                {t("{locationName}, {district} District", { locationName: event.locationName, district: event.district })}
+                {eventPlace(event)}
               </span>
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-4 text-sky-300" />
@@ -169,6 +169,20 @@ function EventDetailPage() {
               <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                 {event.fullDescription}
               </p>
+              {event.source && (
+                <p className="text-sm text-slate-600">
+                  Dates from{" "}
+                  <a
+                    href={event.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-sky-700 underline underline-offset-4"
+                  >
+                    {event.source.label}
+                  </a>
+                  , checked on {event.source.checked}.
+                </p>
+              )}
             </section>
 
             {/* FESTIVAL DEEP DIVE SECTION */}
@@ -390,7 +404,7 @@ function EventDetailPage() {
         {relatedEvents.length > 0 && (
           <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 space-y-6">
             <h2 className="font-display font-bold text-2xl text-slate-900">
-              {t("More Experiences in {district} & Tamil Nadu", { district: event.district })}
+              {t("More events")}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedEvents.map((rel) => (

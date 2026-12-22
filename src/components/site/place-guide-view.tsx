@@ -1,7 +1,16 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Check, Clock, CloudSun, MapPin, Navigation, Ticket } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Clock,
+  CloudSun,
+  MapPin,
+  Navigation,
+  Ticket,
+} from "lucide-react";
 import {
   BulletList,
   FOCUS,
@@ -11,6 +20,7 @@ import {
   RowList,
 } from "@/components/site/guide-parts";
 import { HillGuideSections, HILL_SECTIONS } from "@/components/site/hill-guide-sections";
+import { PlaceReviews } from "@/components/site/place-reviews";
 import { StateTag } from "@/components/site/state-tag";
 import { SafeImage } from "@/components/ui/safe-image";
 import type { Place } from "@/data/places";
@@ -23,13 +33,7 @@ import type {
   HeritageGuide,
   PlaceGuide,
 } from "@/lib/data/place-guides/types";
-import {
-  getCommunityContributions,
-  getUserVisits,
-  recordPlaceVisit,
-  submitCommunityContribution,
-  type CommunityContribution,
-} from "@/lib/explorer-activity";
+import { getUserVisits, recordPlaceVisit } from "@/lib/explorer-activity";
 import { haversine } from "@/lib/live-navigation";
 import { fetchConditions } from "@/lib/place-conditions";
 import type { NearbyPlace, PagePhoto } from "@/lib/place-page";
@@ -169,6 +173,7 @@ export function PlaceGuideView({
         {guide?.kind !== "hill" && <WeatherNow lat={place.latitude} lng={place.longitude} />}
         {!guide && <StoredFacts place={place} />}
         <NearbyPlaces nearby={nearby} />
+        <PlaceReviews slug={place.slug} name={guide?.name ?? place.name} />
         <BeenHere place={place} name={guide?.name ?? place.name} />
         {guide ? (
           <Sources guide={guide} />
@@ -332,7 +337,9 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
     <GuideSection
       id="nearby"
       title={t("Nearby places")}
-      intro={t("Within 30 km, nearest first. Distances are in a straight line. The road is longer.")}
+      intro={t(
+        "Within 30 km, nearest first. Distances are in a straight line. The road is longer.",
+      )}
     >
       <ul className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3">
         {nearby.map((p) => (
@@ -371,17 +378,11 @@ function BeenHere({ place, name }: { place: Place; name: string }) {
   const t = useT();
   const { requireAuth } = useAuthGuard();
   const [visited, setVisited] = useState(false);
-  const [notes, setNotes] = useState<CommunityContribution[]>([]);
-  const [text, setText] = useState("");
   const [status, setStatus] = useState("");
 
   useEffect(() => {
     setVisited(getUserVisits().some((v) => v.placeSlug === place.slug));
-    setNotes(
-      getCommunityContributions().filter((c) => c.type === "review" && c.placeSlug === place.slug),
-    );
     setStatus("");
-    setText("");
   }, [place.slug]);
 
   const logVisit = () =>
@@ -391,29 +392,11 @@ function BeenHere({ place, name }: { place: Place; name: string }) {
       setStatus(res.message);
     }, `Sign in to log your visit to ${name}.`);
 
-  const send = (e: FormEvent) => {
-    e.preventDefault();
-    const content = text.trim();
-    if (!content) return;
-    requireAuth(() => {
-      const note = submitCommunityContribution(
-        "review",
-        place.slug,
-        name,
-        "Visitor note",
-        content,
-      );
-      setNotes((n) => [note, ...n]);
-      setText("");
-      setStatus("Your note is saved on this device only. Other visitors can't see it yet.");
-    }, `Sign in to share a note about ${name}.`);
-  };
-
   return (
     <GuideSection
       id="been-here"
       title={t("Been here?")}
-      intro={t("Log your visit, or leave a short note to help the next visitor.")}
+      intro={t("Log your visit to keep it in your profile.")}
     >
       <button
         type="button"
@@ -424,45 +407,9 @@ function BeenHere({ place, name }: { place: Place; name: string }) {
         {visited && <Check className="size-4" aria-hidden />}
         {visited ? t("Visit logged") : t("I have been here")}
       </button>
-      <form onSubmit={send} className="mt-5 max-w-xl">
-        <label htmlFor="visitor-note" className="text-sm font-medium">
-          {t("Your note")}
-        </label>
-        <textarea
-          id="visitor-note"
-          rows={3}
-          maxLength={600}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={t("Road, parking, crowd or timings on the day you went")}
-          className={`mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-body placeholder:text-slate-500 ${FOCUS}`}
-        />
-        <button
-          type="submit"
-          disabled={!text.trim()}
-          className={`mt-2 inline-flex min-h-11 items-center rounded-xl bg-[#0670B8] px-5 text-button font-semibold text-white transition-colors enabled:hover:bg-[#055A94] disabled:bg-slate-200 disabled:text-slate-600 ${FOCUS}`}
-        >
-          {t("Send note")}
-        </button>
-      </form>
       <p role="status" className="mt-3 text-sm text-slate-700">
         {status}
       </p>
-      {notes.length === 0 && (
-        <p className="mt-2 text-sm text-slate-600">{t("No visitor notes yet. Be the first.")}</p>
-      )}
-      {notes.length > 0 && (
-        <ul className="mt-2 max-w-xl divide-y divide-sky-100">
-          {notes.map((n) => (
-            <li key={n.id} className="py-3">
-              <p className="text-body text-slate-700">{n.content}</p>
-              <p className="mt-1 text-sm text-slate-600">
-                {n.userName}, {n.submittedAt}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </GuideSection>
   );
 }

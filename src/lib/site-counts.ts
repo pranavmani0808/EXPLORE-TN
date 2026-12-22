@@ -3,14 +3,14 @@ import type { InterestKey } from "./interests";
 
 export const SITE_COUNTS_PATH = "/api/v1/site-counts";
 
-/** Guides stay out of the menus until there are this many approved ones. */
-export const MIN_GUIDES = 3;
+/** Travel stories stay out of the menus until there are this many approved ones. */
+export const MIN_STORIES = 3;
 
 export interface SiteCounts {
   /** Places in the database for each interest. */
   interests: Record<InterestKey, number>;
-  /** Approved guides in the database. */
-  guides: number;
+  /** Approved stories in the database. */
+  stories: number;
 }
 
 const siteCounts = queryOptions({
@@ -26,4 +26,4 @@ const siteCounts = queryOptions({
 /** Undefined until loaded, so a page never shows a made-up number. */
 export const useSiteCounts = () => useQuery(siteCounts).data;
 
-export const useShowGuides = () => (useSiteCounts()?.guides ?? 0) >= MIN_GUIDES;
+export const useShowStories = () => (useSiteCounts()?.stories ?? 0) >= MIN_STORIES;

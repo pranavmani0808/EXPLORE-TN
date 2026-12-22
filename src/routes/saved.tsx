@@ -216,7 +216,7 @@ function SavedPlacesPage() {
                   Explore More Places
                 </Button>
               </Link>
-              <Link to="/routes">
+              <Link to="/map">
                 <Button
                   size="sm"
                   variant="outline"
@@ -484,7 +484,7 @@ function SavedPlacesPage() {
                           </Link>
 
                           <Link
-                            to="/routes"
+                            to="/map"
                             search={{ destination: place.name }}
                           >
                             <Button
@@ -565,7 +565,7 @@ function SavedPlacesPage() {
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3">
-                  <Link to="/routes">
+                  <Link to="/map">
                     <Button className="rounded-2xl bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-black text-xs px-5 py-2.5">
                       <RouteIcon className="size-4 mr-2" />
                       Plan Road Trip Route
@@ -617,7 +617,7 @@ function SavedPlacesPage() {
 
                     <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-white/10">
                       <Link
-                        to="/routes"
+                        to="/map"
                         search={{ destination: route.title }}
                         className="flex-1"
                       >

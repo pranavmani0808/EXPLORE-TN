@@ -1,11 +1,17 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
-import { DistrictView } from "@/components/site/district-view";
+import { DistrictView, type DistrictTab } from "@/components/site/district-view";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { getDistrictBySlug } from "@/lib/data/districts";
 import { fetchDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
 
+const TABS: DistrictTab[] = ["places", "food", "stay", "map"];
+
 export const Route = createFileRoute("/districts/$districtSlug")({
+  validateSearch: (search: Record<string, unknown>): { tab?: DistrictTab } => {
+    const tab = TABS.find((t) => t === search["tab"]);
+    return tab && tab !== "places" ? { tab } : {};
+  },
   loader: async ({ params }) => {
     const district = getDistrictBySlug(params.districtSlug);
     if (!district) throw notFound();
@@ -17,7 +23,9 @@ export const Route = createFileRoute("/districts/$districtSlug")({
         statusCode: 301,
       });
     }
+    const { getDistrictGuides } = await import("@/lib/data/place-guides");
     return {
+      guides: getDistrictGuides(district.slug),
       slug: district.slug,
       name: district.name,
       spots: await fetchDistrictSpotsFromSupabase(district.slug),
@@ -45,10 +53,24 @@ export const Route = createFileRoute("/districts/$districtSlug")({
 });
 
 function DistrictPage() {
-  const { slug, spots } = Route.useLoaderData();
+  const { slug, spots, guides } = Route.useLoaderData();
+  const { tab = "places" } = Route.useSearch();
+  const navigate = Route.useNavigate();
   return (
     <AppShell>
-      <DistrictView key={slug} district={{ ...getDistrictBySlug(slug)!, spots }} />
+      <DistrictView
+        key={slug}
+        district={{ ...getDistrictBySlug(slug)!, spots }}
+        guides={guides}
+        tab={tab}
+        onTab={(next) =>
+          navigate({
+            search: next === "places" ? {} : { tab: next },
+            replace: true,
+            resetScroll: false,
+          })
+        }
+      />
     </AppShell>
   );
 }

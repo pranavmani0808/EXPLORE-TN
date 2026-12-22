@@ -33,7 +33,7 @@ test.describe("Supabase Primary Database & Maps Search E2E Verification", () => 
   });
 
   test("3. Verify Map Markers & Place Card popup interactions on /madurai", async ({ page }) => {
-    await page.goto("/madurai", { waitUntil: "domcontentloaded" });
+    await page.goto("/districts/madurai?tab=map", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1500);
 
     // Verify Madurai district header
@@ -41,26 +41,15 @@ test.describe("Supabase Primary Database & Maps Search E2E Verification", () => 
     await expect(mainTitle).toContainText("Madurai");
 
     // Verify Leaflet map container on Madurai standalone map section
-    const mapSection = page.locator("#district-map-section");
+    const mapSection = page.locator("#district-panel .leaflet-container");
     await expect(mapSection).toBeVisible({ timeout: 10000 });
   });
 
-  test("4. Verify Places resolution API for typo queries", async ({ page }) => {
-    await page.goto("/routes", { waitUntil: "domcontentloaded" });
-    await page.waitForTimeout(1500);
-
-    // Locate origin/destination input
-    const originInput = page.locator("input[placeholder*='origin' i], input[placeholder*='search' i]").first();
-    await expect(originInput).toBeVisible({ timeout: 10000 });
-
-    await originInput.fill("Madurai");
-    await page.waitForTimeout(500);
-
-    // Check sidebar updates with destinations
-    const sidebar = page.locator("aside");
-    await expect(sidebar).toBeVisible();
-    const content = await sidebar.textContent();
-    expect(content).toContain("Madurai");
-    console.log("[PASS] Map routes search correctly fetches and filters places in sidebar catalog.");
+  test("4. The map search finds a town from a typed name", async ({ page }) => {
+    await page.goto("/map", { waitUntil: "domcontentloaded" });
+    const end = page.getByTestId("map-end");
+    await end.fill("Madurai");
+    await page.getByRole("listitem").getByRole("button", { name: /Madurai/ }).first().click();
+    await expect(end).toHaveValue(/Madurai/);
   });
 });

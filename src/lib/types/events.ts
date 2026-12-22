@@ -142,6 +142,7 @@ export interface ExploreTNEvent {
   // Organizer
   organizer?: EventOrganizer; // absent when nobody has confirmed who runs it
   isExploreTnVerified: boolean;
+  source?: { label: string; url: string; checked: string }; // where the date comes from
 
   // Custom Specific Data
   groupTrip?: GroupTripDetails;

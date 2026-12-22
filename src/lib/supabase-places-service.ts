@@ -94,7 +94,7 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     address: row.address || "",
     timings: (sourced && row.timings) || "",
     entryFee: (sourced && row.entry_fee) || undefined,
-    highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[_-]/.test(t)) : [],
+    highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[:_-]/.test(t)) : [],
     dbCategory: row.category ?? undefined,
     state: stateOf(row),
     nameTa: row.name_ta || undefined,

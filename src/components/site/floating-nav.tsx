@@ -22,7 +22,7 @@ import {
 import { ProfileMenu } from "@/components/site/profile-menu";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useLang } from "@/hooks/use-lang";
-import { useShowGuides } from "@/lib/site-counts";
+import { useShowStories } from "@/lib/site-counts";
 import { INTERESTS } from "@/lib/interests";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { cn } from "@/lib/utils";
@@ -57,7 +57,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   const { user } = useAuthGuard();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState("");
-  const showGuides = useShowGuides();
+  const showStories = useShowStories();
   const openedAt = useRef(0);
   const ta = lang === "ta";
   const isAdminRoute = pathname.startsWith("/admin");
@@ -136,8 +136,8 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   const links = [
     { to: "/map", label: ta ? "வரைபடம்" : "Map" },
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events" },
-    ...(showGuides
-      ? [{ to: "/community" as const, label: ta ? "வழிகாட்டிகள்" : "Guides" }]
+    ...(showStories
+      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel stories" }]
       : []),
   ] as const;
 
@@ -355,7 +355,7 @@ export function MobileTabBar() {
       to: "/planner",
       label: ta ? "திட்டம்" : "Plan",
       icon: Route,
-      active: pathname === "/planner" || pathname === "/trip-planner",
+      active: pathname === "/planner",
     },
   ] as const;
   const moreActive = /^\/(events|community|saved|settings|profile)(\/|$)/.test(pathname);
@@ -388,15 +388,15 @@ function MoreMenu({ active }: { active: boolean }) {
   const { pathname } = useLocation();
   const { lang, toggleLang } = useLang();
   const { user, openAuthModal } = useAuthGuard();
-  const showGuides = useShowGuides();
+  const showStories = useShowStories();
   const [open, setOpen] = useState(false);
   const ta = lang === "ta";
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
-    ...(showGuides
-      ? [{ to: "/community" as const, label: ta ? "வழிகாட்டிகள்" : "Guides", icon: BookOpen }]
+    ...(showStories
+      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel stories", icon: BookOpen }]
       : []),
     { to: "/saved", label: ta ? "சேமித்தவை" : "Saved", icon: Bookmark },
     { to: "/settings", label: ta ? "அமைப்புகள்" : "Settings", icon: Settings },

@@ -239,7 +239,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
 function PlaceCards({ places, town }: { places: TownPlace[]; town: string }) {
   const t = useT();
   return (
-    <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="mt-5 grid gap-5 max-sm:[&>li:nth-child(n+5)]:hidden sm:grid-cols-2 lg:grid-cols-4">
       {places.slice(0, SHOWN).map((p, i) => (
         <li
           key={`${p.name}-${p.latitude}`}

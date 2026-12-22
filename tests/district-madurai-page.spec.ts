@@ -12,8 +12,9 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
     const heading = page.locator("h1");
     await expect(heading).toContainText("Madurai");
 
-    // Verify standalone district map container exists
-    const mapSection = page.locator("#district-map-section");
+    // The map has its own tab
+    await page.getByRole("tab", { name: "Map" }).click();
+    const mapSection = page.locator("#district-panel");
     await expect(mapSection).toBeVisible();
 
     // Verify Leaflet tiles container inside map section

@@ -4,11 +4,12 @@ import { supabase } from "./supabase-client";
 import { loadCatalogue } from "./supabase-places-service";
 
 export async function loadSiteCounts(): Promise<SiteCounts> {
-  const [spots, guides] = await Promise.all([
+  const [spots, stories] = await Promise.all([
     loadCatalogue(),
     supabase
-      .from("guide_posts")
-      .select("*", { count: "exact", head: true })
+      .from("community_posts")
+      .select("id", { count: "exact", head: true })
+      .eq("kind", "story")
       .eq("status", "approved"),
   ]);
   const interests = Object.fromEntries(
@@ -17,6 +18,5 @@ export async function loadSiteCounts(): Promise<SiteCounts> {
       spots.filter((s) => (i.cats as readonly string[]).includes(s.dbCategory ?? "")).length,
     ]),
   ) as Record<InterestKey, number>;
-  // The table is missing until its migration is applied: that is no guides.
-  return { interests, guides: guides.error ? 0 : (guides.count ?? 0) };
+  return { interests, stories: stories.error ? 0 : (stories.count ?? 0) };
 }

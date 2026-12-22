@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { Compass, Mail, Phone } from "lucide-react";
 import { useT } from "@/hooks/use-lang";
-import { useShowGuides } from "@/lib/site-counts";
+import { useShowStories } from "@/lib/site-counts";
 
 // TODO(owner): set VITE_CONTACT_EMAIL to a mailbox you own. Until then no address is shown.
 const CONTACT_EMAIL: string | undefined = import.meta.env["VITE_CONTACT_EMAIL"];
@@ -34,7 +34,7 @@ function Column({ title, children }: { title: string; children: ReactNode }) {
 
 export function SiteFooter() {
   const t = useT();
-  const showGuides = useShowGuides();
+  const showStories = useShowStories();
   return (
     <footer className="relative z-10 mt-16 border-t border-border bg-white py-12 font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -74,9 +74,9 @@ export function SiteFooter() {
             <Link to="/events" className={LINK}>
               {t("Events")}
             </Link>
-            {showGuides && (
+            {showStories && (
               <Link to="/community" className={LINK}>
-                {t("Guides")}
+                {t("Travel stories")}
               </Link>
             )}
           </Column>
