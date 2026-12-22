@@ -222,7 +222,7 @@ export function RoutesManagementModule() {
     selectedRoute.waypoints.forEach((wp, idx) => {
       const isStart = idx === 0;
       const isEnd = idx === selectedRoute.waypoints.length - 1;
-      const color = isStart ? "#3b82f6" : isEnd ? "#0EA5E9" : "#f59e0b";
+      const color = isStart ? "#38BDF8" : isEnd ? "#0C4A6E" : "#f59e0b";
 
       const iconHtml = `
         <div style="background: ${color}; color: #000; font-weight: 900; font-size: 11px; padding: 4px 10px; border-radius: 9999px; border: 2px solid #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.6); white-space: nowrap; font-family: sans-serif;">

@@ -302,7 +302,7 @@ export function ExplorePlanMap({
 
         const stopNumber = `${idx + 1}`;
         const isSelected = idx === selectedStopIndex;
-        const markerBg = isSelected ? "#0EA5E9" : "#0f172a";
+        const markerBg = isSelected ? "#0670B8" : "#0f172a";
 
         const customIcon = L.divIcon({
           className: "custom-stop-marker",
@@ -382,7 +382,7 @@ export function ExplorePlanMap({
 
           // Inner navigation route line
           L.polyline(seg.polyline, {
-            color: isSelectedLeg ? "#0EA5E9" : "#0284c7",
+            color: isSelectedLeg ? "#0C4A6E" : "#38BDF8",
             weight: isSelectedLeg ? 6 : 4,
             opacity: 0.95,
             lineJoin: "round",
