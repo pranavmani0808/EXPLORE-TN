@@ -220,7 +220,8 @@ export interface PagePhoto {
 }
 
 /** The place's own photo with its credit. A photo whose source is unknown is not shown. */
-export async function photoOf(place: Place, guide?: PlaceGuide): Promise<PagePhoto | undefined> {
+export async function photoOf(
+  place: Pick<Place, "image" | "photoCredit">, guide?: PlaceGuide): Promise<PagePhoto | undefined> {
   const guidePhoto = guide?.photo && PHOTOS[guide.photo];
   if (guidePhoto) return guidePhoto;
   if (!isUsablePhoto(place.image)) return undefined;

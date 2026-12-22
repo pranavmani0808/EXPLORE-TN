@@ -1,23 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import {
+  AtAGlance,
+  DistrictSection,
+  Festivals,
+  PlanTrip,
+  Season,
+} from "@/components/site/district-about";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
 import { FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
 import { StateTag } from "@/components/site/state-tag";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useLang, useT } from "@/hooks/use-lang";
-import type { DistrictCategoryKey, DistrictData, DistrictSpot } from "@/lib/data/districts";
+import type { DistrictFacts } from "@/lib/data/district-facts";
+import {
+  shortDistrictName,
+  type DistrictCategoryKey,
+  type DistrictData,
+  type DistrictSpot,
+} from "@/lib/data/districts";
 import type { DistrictGuide } from "@/lib/data/place-guides";
-import { hasRealPhoto, photoUrl, samePlace } from "@/lib/place-photos";
+import type { PagePhoto } from "@/lib/place-page";
+import { hasRealPhoto, samePlace } from "@/lib/place-photos";
 import { currentSlug } from "@/lib/place-redirects";
 
-export type DistrictTab = "places" | "food" | "stay" | "map";
-
-const TABS: [DistrictTab, string][] = [
+const SECTIONS: [string, string][] = [
+  ["about", "About"],
   ["places", "Places"],
-  ["food", "Food"],
-  ["stay", "Stay"],
+  ["glance", "At a glance"],
   ["map", "Map"],
+  ["plan", "Plan"],
+  ["season", "Season"],
+  ["festivals", "Festivals"],
 ];
 
 const FILTERS: [DistrictCategoryKey, string][] = [
@@ -27,6 +42,7 @@ const FILTERS: [DistrictCategoryKey, string][] = [
   ["hills", "Hills and views"],
   ["falls", "Waterfalls"],
   ["beaches", "Beaches"],
+  ["food-spots", "Food"],
   ["thrift-streets", "Shopping"],
 ];
 
@@ -48,129 +64,138 @@ function mergeSpots(all: DistrictSpot[]): DistrictSpot[] {
 export function DistrictView({
   district,
   guides,
-  tab,
-  onTab,
+  facts,
+  outline,
+  photo,
+  scrollTo,
 }: {
   district: DistrictData;
   guides: DistrictGuide[];
-  tab: DistrictTab;
-  onTab: (tab: DistrictTab) => void;
+  facts: DistrictFacts;
+  outline: [number, number][][];
+  photo?: PagePhoto | undefined;
+  /** From old links such as ?tab=map. */
+  scrollTo?: string | undefined;
 }) {
   const t = useT();
   // The route loads the spots from the database.
   const spots = useMemo(() => mergeSpots(district.spots), [district.spots]);
   const [onMap, setOnMap] = useState<string | null>(null);
+  const name = shortDistrictName(district.name);
 
-  const hill = guides.find((g) => g.kind === "hill");
-  const hero = [district.heroImage, ...district.spots.map((s) => s.image)].find(hasRealPhoto);
-  const name = district.name.replace(/ District/, "");
+  useEffect(() => {
+    if (scrollTo) document.getElementById(scrollTo)?.scrollIntoView();
+  }, [scrollTo]);
 
   const showOnMap = (spot: DistrictSpot) => {
     setOnMap(spot.id);
-    onTab("map");
+    document.getElementById("map")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <article className="bg-white font-sans text-[#0B1B33]">
-      <header className="bg-sky-50">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-24 sm:px-6 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          <div>
-            <p className="flex items-center gap-2 text-sm text-slate-600">
-              <MapPin className="size-4 shrink-0 text-[#0670B8]" aria-hidden />
-              {district.region}
-            </p>
-            <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
-          </div>
-          {hero && (
-            <img
-              src={photoUrl(hero)}
-              alt={name}
-              width={1280}
-              height={853}
-              fetchPriority="high"
-              className="aspect-[16/9] w-full rounded-2xl bg-sky-100 object-cover sm:aspect-[3/2]"
-            />
+      <header className="relative isolate flex min-h-[26rem] items-end overflow-hidden bg-slate-900 text-white sm:min-h-[32rem]">
+        {photo && (
+          <img
+            src={photo.url}
+            alt=""
+            width={1280}
+            height={853}
+            fetchPriority="high"
+            className="absolute inset-0 -z-10 size-full object-cover"
+          />
+        )}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-slate-950/20"
+        />
+        <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-28 sm:px-6 sm:pb-12">
+          <p className="flex items-center gap-2 text-sm text-white/90">
+            <MapPin className="size-4 shrink-0" aria-hidden />
+            {district.region}
+          </p>
+          <h1 className="mt-2 text-balance font-display text-h1 font-extrabold tracking-tight">
+            {t(name)}
+          </h1>
+          <h2 className="mt-4 text-sm font-semibold text-white/90">{t("Famous for")}</h2>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {facts.famousFor.map((f) => (
+              <li
+                key={f}
+                className="rounded-full border border-white/30 bg-slate-950/50 px-3 py-1 text-sm font-semibold"
+              >
+                {f}
+              </li>
+            ))}
+          </ul>
+          {photo && (
+            <a
+              href={photo.source}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-block text-caption text-white/85 hover:underline"
+            >
+              {t("Photo")}:{" "}
+              {[photo.author, photo.license].filter(Boolean).join(", ") || "Wikimedia Commons"}
+            </a>
           )}
         </div>
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-        <div className="grid gap-x-10 gap-y-6 md:grid-cols-2">
-          {hill?.bestTime && (
-            <section>
-              <h2 className="text-h3 font-bold">{t("When to go")}</h2>
-              <p className="mt-2 text-body text-slate-700">
-                {hill.name}: {hill.bestTime}
-              </p>
-            </section>
-          )}
-          <section>
-            <h2 className="text-h3 font-bold">{t("How to reach")}</h2>
-            {hill?.gettingThere?.[0] && (
-              <p className="mt-2 text-body text-slate-700">
-                {hill.gettingThere[0].label}: {hill.gettingThere[0].value}
-              </p>
-            )}
-            <a
-              href={`https://www.google.com/maps/dir/?api=1&destination=${district.centerCoords.join(",")}`}
-              target="_blank"
-              rel="noreferrer"
-              className={`mt-1 inline-flex min-h-11 items-center gap-1.5 text-body font-semibold ${LINK}`}
-            >
-              {t("Directions from where you are")} <ArrowUpRight className="size-4" aria-hidden />
-            </a>
-          </section>
-        </div>
-      </div>
-
-      <div className="sticky top-22 z-20 mt-8 border-y border-sky-100 bg-white">
-        <div
-          role="tablist"
-          aria-label={`${name} guide`}
-          className="mx-auto flex max-w-6xl px-2 sm:px-4"
-          onKeyDown={(e) => {
-            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-            if (!step) return;
-            const at = TABS.findIndex(([key]) => key === tab);
-            const next = TABS[(at + step + TABS.length) % TABS.length]![0];
-            onTab(next);
-            document.getElementById(`tab-${next}`)?.focus();
-          }}
-        >
-          {TABS.map(([key, label]) => (
-            <button
-              key={key}
-              id={`tab-${key}`}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              aria-controls="district-panel"
-              tabIndex={tab === key ? 0 : -1}
-              onClick={() => onTab(key)}
-              className={`min-h-12 flex-1 border-b-2 px-3 text-body font-semibold sm:flex-none sm:px-6 ${FOCUS} ${
-                tab === key
-                  ? "border-[#0670B8] text-[#0670B8]"
-                  : "border-transparent text-slate-600 hover:text-[#0670B8]"
-              }`}
-            >
-              {t(label)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div
-        id="district-panel"
-        role="tabpanel"
-        aria-labelledby={`tab-${tab}`}
-        className="mx-auto min-h-[24rem] max-w-6xl px-4 py-8 sm:px-6"
+      <nav
+        aria-label={t("On this page")}
+        className="sticky top-22 z-20 border-b border-sky-100 bg-white"
       >
-        {tab === "places" && <Places name={name} guides={guides} spots={spots} onMap={showOnMap} />}
-        {tab === "food" && <Food name={name} spots={spots} guides={guides} />}
-        {tab === "stay" && <Stay name={name} />}
-        {tab === "map" && (
-          <DistrictMap district={district} spots={spots} active={onMap} onActive={setOnMap} />
+        <ul className="mx-auto flex max-w-6xl overflow-x-auto px-2 [scrollbar-width:none] sm:px-4">
+          {SECTIONS.map(([id, label]) => (
+            <li key={id} className="shrink-0">
+              <a
+                href={`#${id}`}
+                className={`flex min-h-12 items-center px-3 text-sm font-semibold text-slate-700 hover:text-[#0670B8] sm:px-4 ${FOCUS}`}
+              >
+                {t(label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div id="district-panel" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+        <DistrictSection id="about" title={t("History")}>
+          <p className="max-w-[70ch] text-body text-slate-700">{facts.history}</p>
+        </DistrictSection>
+
+        <DistrictSection id="places" title={t("Places")}>
+          <Places name={name} guides={guides} spots={spots} onMap={showOnMap} />
+        </DistrictSection>
+
+        <DistrictSection id="glance" title={t("At a glance")}>
+          <AtAGlance slug={district.slug} facts={facts} places={spots.length} />
+        </DistrictSection>
+
+        <DistrictSection id="map" title={t("{district} district map", { district: t(name) })}>
+          <DistrictMap
+            district={district}
+            spots={spots}
+            outline={outline}
+            active={onMap}
+            onActive={setOnMap}
+          />
+        </DistrictSection>
+
+        <DistrictSection id="plan" title={t("Plan your {district} trip", { district: t(name) })}>
+          <PlanTrip name={name} centre={district.centerCoords} />
+        </DistrictSection>
+
+        {facts.climate && (
+          <DistrictSection id="season" title={t("Season")}>
+            <Season climate={facts.climate} heightM={facts.climateHeightM ?? 0} />
+          </DistrictSection>
         )}
+
+        <DistrictSection id="festivals" title={t("Festivals")}>
+          <Festivals slug={district.slug} facts={facts} />
+        </DistrictSection>
       </div>
     </article>
   );
@@ -190,20 +215,16 @@ function Places({
   const t = useT();
   const [filter, setFilter] = useState<DistrictCategoryKey>("all");
   const [count, setCount] = useState(PAGE);
-  // Food has its own tab.
-  const places = spots.filter((s) => s.category !== "food-spots");
-  const filters = FILTERS.filter(
-    ([key]) => key === "all" || places.some((s) => s.category === key),
-  );
-  const shown = places.filter((s) => filter === "all" || s.category === filter);
+  const filters = FILTERS.filter(([key]) => key === "all" || spots.some((s) => s.category === key));
+  const shown = spots.filter((s) => filter === "all" || s.category === filter);
 
   return (
     <>
       {guides.length > 0 && (
         <section aria-labelledby="full-guides">
-          <h2 id="full-guides" className="text-h2 font-bold">
+          <h3 id="full-guides" className="text-h3 font-bold">
             {t("Full guides")}
-          </h2>
+          </h3>
           <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((g) => (
               <li key={g.slug}>
@@ -235,10 +256,7 @@ function Places({
         </section>
       )}
 
-      <section aria-labelledby="all-places" className={guides.length > 0 ? "mt-10" : ""}>
-        <h2 id="all-places" className="text-h2 font-bold">
-          {t("Places in {district}", { district: name })}
-        </h2>
+      <div className={guides.length > 0 ? "mt-10" : ""}>
         {filters.length > 2 && (
           <div
             role="group"
@@ -265,7 +283,7 @@ function Places({
             ))}
           </div>
         )}
-        <ul className="mt-6 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.slice(0, count).map((s) => (
             <SpotCard key={s.id} spot={s} district={name} onMap={onMap} />
           ))}
@@ -279,7 +297,8 @@ function Places({
             {t("Show {n} more", { n: Math.min(PAGE, shown.length - count) })}
           </button>
         )}
-      </section>
+      </div>
+      <GuideFood name={name} guides={guides} />
     </>
   );
 }
@@ -296,14 +315,14 @@ function SpotCard({
   const t = useT();
   const { lang } = useLang();
   return (
-    <li>
+    <li className="card-depth rounded-3xl border border-sky-100 bg-white p-3">
       <SafeImage
         src={spot.image}
         alt=""
         category={spot.dbCategory}
         width={640}
         height={427}
-        className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
+        className="aspect-[3/2] w-full rounded-2xl bg-sky-100 object-cover"
       />
       <h3 className="mt-3 text-body font-bold">
         <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
@@ -335,100 +354,49 @@ function SpotCard({
   );
 }
 
-function Food({
-  name,
-  spots,
-  guides,
-}: {
-  name: string;
-  spots: DistrictSpot[];
-  guides: DistrictGuide[];
-}) {
-  const checked = guides.flatMap((g) => g.food ?? []);
-  const list = [
-    ...checked,
-    ...spots
-      .filter((s) => s.category === "food-spots" && !checked.some((c) => c.name === s.name))
-      .map((s) => ({ name: s.name, text: s.tagline })),
-  ];
+/** Dishes and eating places our own guides checked. */
+function GuideFood({ name, guides }: { name: string; guides: DistrictGuide[] }) {
+  const t = useT();
+  const list = guides.flatMap((g) => g.food ?? []);
+  if (!list.length) return null;
   return (
-    <section aria-labelledby="food">
-      <h2 id="food" className="text-h2 font-bold">
-        Food in {name}
-      </h2>
-      {list.length > 0 ? (
-        <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((f) => (
-            <div key={f.name}>
-              <dt className="text-body font-semibold">{f.name}</dt>
-              <dd className="mt-1 text-body text-slate-700">{f.text}</dd>
-              <dd>
-                <a
-                  href={mapsSearch(`${f.name}, ${name}, Tamil Nadu`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Find ${f.name} on Google Maps`}
-                  className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
-                >
-                  Find it
-                </a>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : (
-        <p className="mt-3 text-body text-slate-700">
-          We have not listed any food places here yet.
-        </p>
-      )}
-      <MapsLink query={`restaurants in ${name}, Tamil Nadu`} label="All restaurants nearby" />
+    <section id="food" aria-labelledby="food-title" className="mt-10 scroll-mt-40">
+      <h3 id="food-title" className="text-h3 font-bold">
+        {t("What to eat")}
+      </h3>
+      <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((f) => (
+          <div key={f.name}>
+            <dt className="text-body font-semibold">{f.name}</dt>
+            <dd className="mt-1 text-sm text-slate-700">{f.text}</dd>
+            <dd>
+              <a
+                href={mapsSearch(`${f.name}, ${name}, Tamil Nadu`)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Find ${f.name} on Google Maps`}
+                className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
+              >
+                {t("Find it")}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
-  );
-}
-
-function Stay({ name }: { name: string }) {
-  return (
-    <section aria-labelledby="stay">
-      <h2 id="stay" className="text-h2 font-bold">
-        Where to stay in {name}
-      </h2>
-      <p className="mt-3 max-w-[60ch] text-body text-slate-700">
-        We have not checked any hotels ourselves yet, so we do not list them. Google Maps shows
-        prices, photos and reviews for the dates you choose.
-      </p>
-      {[
-        ["hotels", "Hotels"],
-        ["homestays", "Homestays"],
-        ["resorts", "Resorts"],
-      ].map(([query, label]) => (
-        <MapsLink key={query} query={`${query} in ${name}, Tamil Nadu`} label={label!} />
-      ))}
-    </section>
-  );
-}
-
-function MapsLink({ query, label }: { query: string; label: string }) {
-  return (
-    <a
-      href={mapsSearch(query)}
-      target="_blank"
-      rel="noreferrer"
-      className={`mr-3 mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] hover:bg-sky-50 ${FOCUS}`}
-    >
-      {label} <ArrowUpRight className="size-4" aria-hidden />
-      <span className="sr-only">on Google Maps</span>
-    </a>
   );
 }
 
 function DistrictMap({
   district,
   spots,
+  outline,
   active,
   onActive,
 }: {
   district: DistrictData;
   spots: DistrictSpot[];
+  outline: [number, number][][];
   active: string | null;
   onActive: (id: string | null) => void;
 }) {
@@ -444,6 +412,7 @@ function DistrictMap({
       {mounted && (
         <DistrictExplorerMap
           spots={spots}
+          outline={outline}
           centerCoords={district.centerCoords}
           defaultZoom={district.defaultZoom}
           selectedCategory="all"

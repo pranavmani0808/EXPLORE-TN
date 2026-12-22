@@ -1,3 +1,4 @@
+import { getDistrictBySlug } from "@/lib/data/districts";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -133,6 +134,87 @@ const DESTINATIONS = [
     name: "Yercaud",
     tagline: "The jewel of the Shevaroys",
     image: commons("0/0e/Yercaud_lake.jpg", 960),
+  },
+  {
+    name: "Thanjavur",
+    tagline: "Big Temple and Thanjavur paintings",
+    image: getDistrictBySlug("thanjavur")?.heroImage,
+  },
+  {
+    name: "Rameswaram",
+    tagline: "Island town by the Pamban Bridge",
+    image: getDistrictBySlug("ramanathapuram")?.heroImage,
+  },
+  {
+    name: "Chennai",
+    tagline: "The capital, on the Bay of Bengal",
+    image: getDistrictBySlug("chennai")?.heroImage,
+  },
+  {
+    name: "Tiruvannamalai",
+    tagline: "Arunachaleswarar Temple",
+    image: getDistrictBySlug("tiruvannamalai")?.heroImage,
+  },
+  {
+    name: "Kanchipuram",
+    tagline: "Silk saris and old temples",
+    image: getDistrictBySlug("kancheepuram")?.heroImage,
+  },
+  {
+    name: "Chidambaram",
+    tagline: "Nataraja Temple",
+    image: getDistrictBySlug("cuddalore")?.heroImage,
+  },
+  {
+    name: "Courtallam",
+    tagline: "Waterfalls of the south",
+    image: getDistrictBySlug("tenkasi")?.heroImage,
+  },
+  {
+    name: "Hogenakkal",
+    tagline: "Falls on the Kaveri",
+    image: getDistrictBySlug("dharmapuri")?.heroImage,
+  },
+  {
+    name: "Velankanni",
+    tagline: "Basilica by the sea",
+    image: getDistrictBySlug("nagapattinam")?.heroImage,
+  },
+  {
+    name: "Karaikudi",
+    tagline: "Chettinad houses",
+    image: getDistrictBySlug("sivaganga")?.heroImage,
+  },
+  {
+    name: "Yelagiri",
+    tagline: "A quiet hill station",
+    image: getDistrictBySlug("tirupathur")?.heroImage,
+  },
+  {
+    name: "Vellore",
+    tagline: "A 16th century fort",
+    image: getDistrictBySlug("vellore")?.heroImage,
+  },
+  { name: "Gingee", tagline: "Hill forts", image: getDistrictBySlug("viluppuram")?.heroImage },
+  {
+    name: "Tirunelveli",
+    tagline: "Nellaiappar Temple",
+    image: getDistrictBySlug("tirunelveli")?.heroImage,
+  },
+  {
+    name: "Thoothukudi",
+    tagline: "Our Lady of Snows Basilica",
+    image: getDistrictBySlug("thoothukudi")?.heroImage,
+  },
+  {
+    name: "Srivilliputhur",
+    tagline: "Andal Temple",
+    image: getDistrictBySlug("virudhunagar")?.heroImage,
+  },
+  {
+    name: "Mayiladuthurai",
+    tagline: "Mayuranathaswami Temple",
+    image: getDistrictBySlug("mayiladuthurai")?.heroImage,
   },
 ];
 
@@ -483,7 +565,9 @@ function Destinations({
           <h2 id="destinations-title" className="font-display text-h2 font-bold text-slate-900">
             {t(title)}
           </h2>
-          <p className="mt-1 text-body text-slate-600">{t("Tap a town to see the places around it.")}</p>
+          <p className="mt-1 text-body text-slate-600">
+            {t("Tap a town to see the places around it.")}
+          </p>
         </div>
       </div>
       <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
@@ -492,7 +576,7 @@ function Destinations({
             <button
               type="button"
               onClick={() => onPick(d.name)}
-              className="group relative block aspect-[3/4] w-full overflow-hidden rounded-3xl bg-slate-200 text-left shadow-md outline-none ring-sky-500 transition hover:-translate-y-1 hover:shadow-xl focus-visible:ring-4 sm:aspect-[4/5]"
+              className="group relative block aspect-[3/4] w-full overflow-hidden card-depth rounded-3xl bg-slate-200 text-left outline-none ring-sky-500 focus-visible:ring-4 sm:aspect-[4/5]"
             >
               <SafeImage
                 src={d.image}
@@ -599,7 +683,10 @@ function NearbySuggestions({
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
                 <span className="text-base font-bold text-slate-900">{m[lang]}</span>
                 {mood === m.key && (
-                  <Check className="size-5 rounded-full bg-primary p-0.5 text-primary-foreground" aria-hidden />
+                  <Check
+                    className="size-5 rounded-full bg-primary p-0.5 text-primary-foreground"
+                    aria-hidden
+                  />
                 )}
               </span>
             </button>
@@ -627,7 +714,9 @@ function NearbySuggestions({
                 {t("Show all kinds of places")}
               </button>
             ) : (
-              t("Nearby places first. Those with a photo and a full description come before the rest.")
+              t(
+                "Nearby places first. Those with a photo and a full description come before the rest.",
+              )
             )}
           </p>
         </div>
@@ -749,8 +838,13 @@ function PlanBar() {
           >
             {t("Clear")}
           </Button>
-          <Button asChild className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90">
-            <Link to="/map" search={{ plan: true }}>{t("View plan")}</Link>
+          <Button
+            asChild
+            className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
+          >
+            <Link to="/map" search={{ plan: true }}>
+              {t("View plan")}
+            </Link>
           </Button>
         </div>
       )}

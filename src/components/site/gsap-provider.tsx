@@ -48,6 +48,7 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useGSAP(
     () => {
+      let stopFocus: (() => void) | undefined;
       try {
         // Section Entrance Reveal (Play once, unbind scroll listener for maximum FPS)
         const sections = gsap.utils.toArray<HTMLElement>(".gsap-section");
@@ -75,16 +76,15 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
             if (heading) tl.from(heading, { opacity: 0, y: 24, duration: 0.5, ease: "power2.out" }, "-=0.55");
           });
 
-          // Focus mode: the section crossing the middle of the screen gets "is-focused";
-          // styles.css blurs the other home sections while one is focused.
-          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => {
-            ScrollTrigger.create({
-              trigger: sec,
-              start: "top 55%",
-              end: "bottom 45%",
-              toggleClass: { targets: sec, className: "is-focused" },
-            });
-          });
+          // Focus mode: the section crossing the middle of the screen gets "is-focused"; styles.css
+          // blurs the others. An observer, because late photos move the page after GSAP measures it.
+          const middle = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((e) => e.target.classList.toggle("is-focused", e.isIntersecting)),
+            { rootMargin: "-50% 0px -50% 0px" },
+          );
+          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => middle.observe(sec));
+          stopFocus = () => middle.disconnect();
         }
 
         // Cards Batch Reveal
@@ -109,6 +109,7 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
       } catch (err) {
         console.warn("GSAP ScrollTrigger notice:", err);
       }
+      return () => stopFocus?.();
     },
     { scope: scopeRef, dependencies: [pathname] }
   );

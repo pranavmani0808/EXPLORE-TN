@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Madurai District Explorer & Dedicated Map Page", () => {
-  test("1. Verify /madurai page loads cleanly with standalone Madurai district map", async ({ page }) => {
+  test("1. Verify /madurai page loads cleanly with standalone Madurai district map", async ({
+    page,
+  }) => {
     await page.goto("/madurai", { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
 
@@ -12,8 +14,10 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
     const heading = page.locator("h1");
     await expect(heading).toContainText("Madurai");
 
-    // The map has its own tab
-    await page.getByRole("tab", { name: "Map" }).click();
+    await page
+      .getByRole("navigation", { name: "On this page" })
+      .getByRole("link", { name: "Map" })
+      .click();
     const mapSection = page.locator("#district-panel");
     await expect(mapSection).toBeVisible();
 
@@ -33,5 +37,57 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
     await expect(heading).toContainText("Madurai");
 
     console.log("[PASS] Dynamic district route /districts/madurai verified.");
+  });
+
+  test("5. The district page has history, facts, map, season and festivals", async ({ page }) => {
+    await page.goto("/districts/madurai", { waitUntil: "networkidle" });
+    for (const name of [
+      "History",
+      "Places",
+      "At a glance",
+      "Madurai district map",
+      "Plan your Madurai trip",
+      "Season",
+      "Festivals",
+    ])
+      await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+    await expect(page.getByText("3,710 sq km")).toBeVisible();
+    await expect(page.locator("#festivals")).toContainText("Chithirai");
+    await expect(page.locator("#map .leaflet-overlay-pane path")).toHaveCount(2);
+    // The page menu stays on screen while scrolling.
+    await page.locator("#festivals").scrollIntoViewIfNeeded();
+    await expect(page.getByRole("navigation", { name: "On this page" })).toBeInViewport();
+  });
+
+  test("6. Destinations: pick a district, and photos open one at a time", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Destinations" }).first().click();
+    const dialog = page.getByRole("dialog");
+    const row = dialog.getByRole("region", { name: "Temples" });
+    const second = row.getByRole("listitem").nth(1);
+    const closed = (await second.boundingBox())!.width;
+    await second.hover();
+    await expect.poll(async () => (await second.boundingBox())!.width).toBeGreaterThan(closed * 3);
+    await expect(row.getByRole("link", { name: /^View place/ })).toHaveCount(1);
+    await dialog.getByRole("button", { name: "By district" }).click();
+    await dialog.getByRole("searchbox", { name: "Search districts" }).fill("chen");
+    await dialog.getByRole("link", { name: "Chennai" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Chennai" })).toBeVisible();
+    await expect(dialog).toBeHidden();
+  });
+
+  test("7. Home: only the section in the middle of the screen is sharp", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page
+      .getByRole("heading", { name: "Explore by interest" })
+      .evaluate((h) => h.scrollIntoView({ block: "center" }));
+    const filter = (i: number) =>
+      page
+        .locator(".gsap-pop")
+        .nth(i)
+        .evaluate((e) => getComputedStyle(e).filter);
+    await expect.poll(() => filter(2)).toBe("none");
+    await expect.poll(() => filter(1)).toContain("blur");
+    await expect.poll(() => filter(3)).toContain("blur");
   });
 });

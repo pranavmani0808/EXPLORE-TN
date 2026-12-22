@@ -2890,6 +2890,9 @@ const HEADQUARTERS: Record<string, string> = {
   tiruvarur: "Thiruvarur",
 };
 
+/** "Dindigul District (Kodaikanal)" is just "Dindigul" in a title. */
+export const shortDistrictName = (name: string) => name.replace(/ (District|&).*$/, "");
+
 export const DISTRICT_DETAILS = Object.values(TAMIL_NADU_DISTRICTS).map((d) => ({
   slug: d.slug,
   name: d.name.replace(/\s+District$/i, ""),

@@ -225,19 +225,32 @@ function Index() {
   return (
     <AppShell className="bg-gradient-to-b from-sky-100/60 via-white to-slate-50">
       <Hero />
-      <ThingsToDoSection />
-      <AttractionsYouCantMissSection />
-      <Interests />
-      <Featured />
-      <Districts />
-      <Trails />
-      <MapPreview />
-      <PlannerSpotlight />
-      <div className={SECTION}>
-        <PeakTravelGuide />
-      </div>
-      <FaqSection />
+      {/* The section in the middle of the screen stays sharp; the ones around it blur. */}
+      {[
+        ThingsToDoSection,
+        AttractionsYouCantMissSection,
+        Interests,
+        Featured,
+        Districts,
+        Trails,
+        MapPreview,
+        PlannerSpotlight,
+        TravelTimes,
+        FaqSection,
+      ].map((Section, i) => (
+        <div key={i} className="gsap-pop">
+          <Section />
+        </div>
+      ))}
     </AppShell>
+  );
+}
+
+function TravelTimes() {
+  return (
+    <div className={SECTION}>
+      <PeakTravelGuide />
+    </div>
   );
 }
 
@@ -369,7 +382,7 @@ function Interests() {
             key={key}
             to="/places"
             search={{ interest: key }}
-            className={`group flex flex-col justify-between rounded-2xl border bg-gradient-to-br to-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${look}`}
+            className={`group flex flex-col justify-between card-depth rounded-2xl border bg-gradient-to-br to-white p-4 ${look}`}
           >
             <span
               className={`grid size-10 place-items-center rounded-xl border bg-white/90 shadow-sm ${iconLook}`}
@@ -408,7 +421,7 @@ function Featured() {
             key={f.slug}
             to="/place/$slug"
             params={{ slug: f.slug }}
-            className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-slate-700/60 p-6 text-white shadow-xl transition-all hover:border-sky-400/80 hover:shadow-2xl ${f.size}`}
+            className={`group relative flex flex-col justify-between card-depth overflow-hidden rounded-3xl border border-slate-700/60 p-6 text-white hover:border-sky-400/80 ${f.size}`}
           >
             <SafeImage
               src={f.image ?? getPlace(f.slug)?.image}
@@ -473,25 +486,22 @@ function Districts() {
             key={d.slug}
             to="/districts/$districtSlug"
             params={{ districtSlug: d.slug }}
-            className="group block overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm transition-all duration-300 hover:border-sky-300 hover:shadow-xl"
+            className="card-depth group relative flex h-72 items-end overflow-hidden rounded-3xl bg-slate-900 text-white"
           >
-            <span className="block h-48 w-full overflow-hidden">
-              <SafeImage
-                src={d.image}
-                alt=""
-                category="heritage"
-                className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </span>
-            <span className="flex min-h-24 items-center justify-between gap-3 p-5">
+            <SafeImage
+              src={d.image}
+              alt=""
+              category="heritage"
+              className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
+            <span className="relative flex w-full items-end justify-between gap-3 p-5">
               <span>
-                <span className="block text-lg font-bold text-slate-900 group-hover:text-sky-700">
-                  {t(d.name)}
-                </span>
-                <span className="mt-1 block text-sm text-slate-600">{t(d.text)}</span>
+                <span className="block text-lg font-bold">{t(d.name)}</span>
+                <span className="mt-1 block text-sm text-white/90">{t(d.text)}</span>
               </span>
               {!!countOf(d.slug) && (
-                <span className="shrink-0 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-bold text-sky-700">
+                <span className="shrink-0 rounded-full border border-white/30 bg-slate-950/60 px-2.5 py-0.5 text-xs font-bold">
                   {t("{n} places", { n: countOf(d.slug) ?? 0 })}
                 </span>
               )}
