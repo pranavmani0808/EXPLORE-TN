@@ -344,6 +344,10 @@ function MapPage() {
   // ── Places ──
   const { data: spots } = useQuery(placesCatalogue);
   const [group, setGroup] = useState<DistrictSpot["category"] | "all">("all");
+  const planning = plan.length > 0;
+  // On a phone the full list of stops would cover the route, so it folds away once there is one.
+  const [showStops, setShowStops] = useState(false);
+  const fold = route && !showStops ? "max-md:hidden" : "";
   const shownSpots = useMemo(
     () =>
       (spots ?? []).filter(
@@ -402,7 +406,8 @@ function MapPage() {
   useEffect(() => {
     const L = Lref.current;
     const map = mapRef.current;
-    if (!mapReady || !L || !map) return;
+    // A trip shows only its own stops and road.
+    if (!mapReady || !L || !map || planning) return;
     const renderer = L.canvas({ padding: 0.3 });
     const layer = L.layerGroup();
     for (const s of shownSpots) {
@@ -425,7 +430,7 @@ function MapPage() {
       renderer.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, shownSpots, lang]);
+  }, [mapReady, shownSpots, lang, planning]);
 
   useEffect(() => {
     const L = Lref.current;
@@ -461,7 +466,7 @@ function MapPage() {
       L.marker([s.lat, s.lng], {
         icon: pin(
           i === 0 ? "#0284C7" : last ? "#dc2626" : "#f59e0b",
-          i === 0 ? "S" : last ? "🏁" : String(i),
+          String(start ? i + 1 : i),
         ),
       })
         .bindTooltip(escapeHtml(s.name))
@@ -473,7 +478,7 @@ function MapPage() {
     }
     const wide = window.innerWidth >= 768;
     const pad = {
-      paddingTopLeft: (wide ? [420, 60] : [30, 450]) as [number, number],
+      paddingTopLeft: (wide ? [420, 60] : [30, route ? 290 : 450]) as [number, number],
       paddingBottomRight: (wide ? [60, 60] : [30, 110]) as [number, number],
     };
     if (route) map.fitBounds(route.coords, pad);
@@ -570,7 +575,7 @@ function MapPage() {
               </div>
             </div>
 
-            <div className="flex items-stretch gap-2">
+            <div className={`flex items-stretch gap-2 ${fold}`}>
               <div className="flex-1 min-w-0 space-y-2">
                 <PlaceBox
                   testId="map-start"
@@ -613,7 +618,7 @@ function MapPage() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-xs font-semibold">
+            <div className={`flex items-center justify-between text-xs font-semibold ${fold}`}>
               <button
                 type="button"
                 onClick={() => setStops((all) => [...all, null])}
@@ -646,7 +651,7 @@ function MapPage() {
 
             {plan.length >= 2 && (
               <div
-                className="rounded-2xl bg-sky-50 border border-sky-100 px-3 py-2 text-sm"
+                className="flex items-center justify-between gap-2 rounded-2xl bg-sky-50 border border-sky-100 px-3 py-2 text-sm"
                 data-testid="map-summary"
               >
                 {routing ? (
@@ -664,6 +669,16 @@ function MapPage() {
                   </span>
                 ) : (
                   <span className="text-rose-700">{routeError}</span>
+                )}
+                {route && (
+                  <button
+                    type="button"
+                    aria-expanded={showStops}
+                    onClick={() => setShowStops(!showStops)}
+                    className="-my-2 min-h-11 shrink-0 font-bold text-sky-700 md:hidden"
+                  >
+                    {t(showStops ? "Hide stops" : "Show stops")}
+                  </button>
                 )}
               </div>
             )}
@@ -745,8 +760,8 @@ function MapPage() {
 
           <div
             role="group"
-            aria-label={t("Show on the map")}
-            className="flex gap-1.5 overflow-x-auto pb-1"
+            aria-label={planning ? t("Places along the way") : t("Show on the map")}
+            className={`flex gap-1.5 overflow-x-auto pb-1 ${fold}`}
           >
             {[{ id: "all" as const, label: "All places", color: OTHER_PIN }, ...PIN_GROUPS].map(
               (g) => (
@@ -772,7 +787,7 @@ function MapPage() {
             <section
               aria-labelledby="along-title"
               data-testid="map-along"
-              className="max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl"
+              className={`max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl ${fold}`}
             >
               <h2 id="along-title" className="text-base font-extrabold text-slate-900">
                 {t("Places along the way")}
