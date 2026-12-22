@@ -128,7 +128,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.carParking}
                 {intel.parking.capacityCars && (
-                  <span className="text-xs font-normal text-muted-foreground ml-1 font-mono">
+                  <span className="block text-xs font-normal text-muted-foreground font-mono sm:ml-1 sm:inline">
                     ({intel.parking.capacityCars})
                   </span>
                 )}
@@ -142,7 +142,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.bikeParking}
                 {intel.parking.capacityBikes && (
-                  <span className="text-xs font-normal text-muted-foreground ml-1 font-mono">
+                  <span className="block text-xs font-normal text-muted-foreground font-mono sm:ml-1 sm:inline">
                     ({intel.parking.capacityBikes})
                   </span>
                 )}
@@ -155,7 +155,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.vanParking || "Available"}
-                <span className="text-xs font-normal text-muted-foreground ml-1 font-mono">
+                <span className="block text-xs font-normal text-muted-foreground font-mono sm:ml-1 sm:inline">
                   ({intel.parking.capacityVans || "Tourist Van Bay"})
                 </span>
               </p>
@@ -167,7 +167,7 @@ export function PlaceTravelInformationSection({ intel }: { intel: PlaceTravelInt
               </p>
               <p className="text-sm font-bold text-foreground">
                 {intel.parking.busParking || "Available"}
-                <span className="text-xs font-normal text-muted-foreground ml-1 font-mono">
+                <span className="block text-xs font-normal text-muted-foreground font-mono sm:ml-1 sm:inline">
                   ({intel.parking.capacityBuses || "Bus Parking Stand"})
                 </span>
               </p>
@@ -695,12 +695,12 @@ export function AroundThisPlaceSection({
         {/* Timeline Steps */}
         <div className="space-y-3 relative before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-0.5 before:bg-emerald-500/30">
           {geospatialData.miniItinerary.steps.map((step) => (
-            <div key={step.stepNumber} className="relative pl-9 flex items-start justify-between gap-3 text-xs">
+            <div key={step.stepNumber} className="relative pl-9 flex flex-col gap-1.5 text-xs sm:flex-row sm:items-start sm:justify-between sm:gap-3">
               <div className="absolute left-1 top-1 size-5 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center border-2 border-background">
                 {step.stepNumber}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <Link
                   to="/place/$slug"
                   params={{ slug: step.slug }}
@@ -711,7 +711,7 @@ export function AroundThisPlaceSection({
                 <p className="text-xs text-muted-foreground mt-0.5">{step.keyHighlight}</p>
               </div>
 
-              <div className="text-right shrink-0">
+              <div className="sm:shrink-0 sm:text-right">
                 <span className="font-mono text-xs font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md">
                   {step.recommendedDuration}
                 </span>
