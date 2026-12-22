@@ -19,20 +19,19 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
-              Tamil Nadu’s curated travel and exploration intelligence platform. Discover hidden Western Ghats trails, Chola heritage temples, coastal roads, and authentic culinary landmarks.
+              Find places to visit in all 38 districts of Tamil Nadu, and plan the trip. Free to use.
             </p>
           </div>
 
             {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Explore Trails</h4>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Explore</h4>
             <div className="flex flex-col space-y-2 text-xs font-medium text-slate-700">
               <Link to="/places" className="hover:text-sky-600 transition">Places to Visit</Link>
-              <Link to="/map" className="hover:text-sky-600 transition">Interactive Map</Link>
-              <Link to="/routes" className="hover:text-sky-600 transition">Curated Ghats & Coastal Routes</Link>
-              <Link to="/planner" className="hover:text-sky-600 transition">AI Route & Trip Planner</Link>
-              <Link to="/community" className="hover:text-sky-600 transition">Community Travel Guides</Link>
-              <Link to="/events" className="hover:text-sky-600 transition">Cultural Festivals & Meets</Link>
+              <Link to="/map" className="hover:text-sky-600 transition">Map</Link>
+              <Link to="/planner" className="hover:text-sky-600 transition">Plan a trip</Link>
+              <Link to="/community" className="hover:text-sky-600 transition">Travel stories</Link>
+              <Link to="/events" className="hover:text-sky-600 transition">Festivals and events</Link>
             </div>
           </div>
 
@@ -100,10 +99,6 @@ export function SiteFooter() {
         {/* Bottom Copyright & Status */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
           <p>© {currentYear} ExploreTN. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-            <span className="size-2 rounded-full bg-sky-500 animate-pulse" />
-            <span>Tamil Nadu GIS & Route Services Live</span>
-          </div>
         </div>
       </div>
     </footer>

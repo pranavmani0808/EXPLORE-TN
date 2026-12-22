@@ -65,7 +65,7 @@ const ROAD_TRAIL_CATALOG: Record<string, TrailData> = {
     ],
     stops: [
       { name: "Valparai 40-Hairpins", district: "Coimbatore", slug: "valparai", description: "Scenic tea valley pass", latitude: 10.3262, longitude: 76.9554 },
-      { name: "Suruli Waterfalls", district: "Theni", slug: "suruli-falls", description: "150ft mountain cascade", latitude: 9.6644, longitude: 77.2711 },
+      { name: "Suruli Waterfalls", district: "Theni", slug: "theni", description: "150ft mountain cascade", latitude: 9.6644, longitude: 77.2711 },
       { name: "Kodaikanal Lake & Sholas", district: "Dindigul", slug: "kodaikanal-lake", description: "Highland lake & pine forest", latitude: 10.2381, longitude: 77.4892 },
       { name: "Doddabetta Peak", district: "The Nilgiris", slug: "doddabetta-peak", description: "Highest peak in Nilgiris", latitude: 11.4005, longitude: 76.7352 }
     ]
@@ -90,7 +90,7 @@ const ROAD_TRAIL_CATALOG: Record<string, TrailData> = {
     stops: [
       { name: "Mahabalipuram Coastal Heritage", district: "Chengalpattu", slug: "shore-temple", description: "7th-century UNESCO monuments", latitude: 12.6269, longitude: 80.1927 },
       { name: "Marina Beach Promenade", district: "Chennai", slug: "marina-beach", description: "13km urban sea beach", latitude: 13.0499, longitude: 80.2824 },
-      { name: "Mathoor Hanging Aqueduct", district: "Kanyakumari", slug: "mathoor-hanging-trough", description: "Asia's highest canal aqueduct", latitude: 8.3283, longitude: 77.3197 }
+      { name: "Mathoor Hanging Aqueduct", district: "Kanyakumari", slug: "mathoor-aqueduct", description: "Asia's highest canal aqueduct", latitude: 8.3283, longitude: 77.3197 }
     ]
   }
 };
@@ -171,21 +171,17 @@ function TrailPage() {
           <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100">
             <Button
               onClick={() => {
-                const isTrain = trail.badge.toLowerCase().includes("rail");
                 navigate({
-                  to: "/routes",
-                  search: {
-                    destination: trail.stops[0]?.slug,
-                    ...(isTrain ? { mode: "train" } : {}),
-                  },
+                  to: "/map",
+                  search: { destination: trail.stops[0]?.slug ?? trail.stops[0]?.name ?? trail.title },
                 });
               }}
               className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md shadow-sky-600/20"
             >
-              <Sparkles className="mr-2 size-4" /> Open Interactive Route Planner
+              <Sparkles className="mr-2 size-4" /> Open on the map
             </Button>
             <Button asChild variant="outline" className="rounded-2xl border-slate-200 text-slate-700 hover:bg-slate-50">
-              <Link to="/routes">Back to All Routes</Link>
+              <Link to="/">Back to home</Link>
             </Button>
           </div>
         </div>

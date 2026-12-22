@@ -187,7 +187,6 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
                       {activeItem.subtitle}
                     </p>
                   </div>
-
                 </div>
 
                 <div className="space-y-2">

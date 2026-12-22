@@ -76,7 +76,7 @@ function PanchaBhootaTrailPage() {
 
   const handlePlanWithAI = () => {
     navigate({
-      to: "/routes",
+      to: "/map",
       search: {
         destination: "arunachaleswarar-temple",
       },
@@ -428,7 +428,6 @@ function PanchaBhootaTrailPage() {
 
                     <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
-                      <span className="font-semibold text-sky-600">Verified Shrine</span>
                     </div>
 
                     {/* Action Buttons */}

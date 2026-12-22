@@ -150,7 +150,7 @@ export class PlaceApiRepository {
           title: "Curated trails for the serious explorer.",
           description: "From 70 hairpin bends in Kolli Hills to misty shola forests in Nilgiris.",
           primaryAction: { label: "Explore 14 Districts", href: "/places" },
-          secondaryAction: { label: "View Ghat Routes", href: "/routes" },
+          secondaryAction: { label: "View Ghat Routes", href: "/map" },
           imageAsset: "/assets/hero-ghats.jpg",
         },
         stats: [
@@ -187,7 +187,7 @@ export class PlaceApiRepository {
         title: "Curated trails for the serious explorer.",
         description: "From 70 hairpin bends in Kolli Hills to misty shola forests in Nilgiris.",
         primaryAction: { label: "Explore 14 Districts", href: "/places" },
-        secondaryAction: { label: "View Ghat Routes", href: "/routes" },
+        secondaryAction: { label: "View Ghat Routes", href: "/map" },
         imageAsset: "/assets/hero-ghats.jpg",
       },
       stats: [

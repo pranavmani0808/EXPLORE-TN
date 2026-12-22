@@ -6,12 +6,12 @@ import { createClient } from "@supabase/supabase-js"
 // The secret key must never be added to this file.
 const runtimeEnv: Record<string, string | undefined> =
   typeof process !== "undefined" ? process.env : {}
-const supabaseUrl =
+export const supabaseUrl =
   import.meta.env.VITE_SUPABASE_URL ||
   runtimeEnv.VITE_SUPABASE_URL ||
   runtimeEnv.SUPABASE_URL ||
   "https://ajxnljrhueiiuwavbrra.supabase.co"
-const supabaseAnonKey =
+export const supabaseAnonKey =
   import.meta.env.VITE_SUPABASE_ANON_KEY ||
   runtimeEnv.VITE_SUPABASE_ANON_KEY ||
   runtimeEnv.SUPABASE_PUBLISHABLE_KEY ||

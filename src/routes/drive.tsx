@@ -47,7 +47,7 @@ function DrivePage() {
             navigation.
           </p>
           <Link
-            to="/routes"
+            to="/map"
             className="inline-block px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm"
           >
             Open the route planner

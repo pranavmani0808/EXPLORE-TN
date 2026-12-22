@@ -355,7 +355,7 @@ export function MobileTabBar() {
       to: "/planner",
       label: ta ? "திட்டம்" : "Plan",
       icon: Route,
-      active: pathname === "/planner" || pathname === "/trip-planner",
+      active: pathname === "/planner",
     },
   ] as const;
   const profileActive = /^\/(saved|settings|profile)(\/|$)/.test(pathname);

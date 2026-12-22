@@ -57,7 +57,7 @@ export type Place = {
   story: string;
   rating?: number;
   reviews?: number;
-  distanceFromChennai?: string;
+  distanceFromChennai?: string | undefined;
   difficulty: "Easy" | "Moderate" | "Hard";
   bestSeason: string;
   roadCondition: string;
@@ -76,6 +76,8 @@ export type Place = {
   latitude: number;
   longitude: number;
 };
+
+const PHOTO_COMING_SOON = "/images/photo-coming-soon.svg";
 
 // Map CANONICAL_PLACES into legacy Place[] format
 // Blank facts (timings, fee, parking...) mean nobody has verified them. Screens must hide them.
@@ -153,7 +155,8 @@ export function getPlace(slug: string): Place | undefined {
       name: kodaiPoi.name,
       district: "Dindigul",
       category: "hills",
-      image: kodaiPoi.images[0] || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+      // The pictures in that file are stock photos, not of the place.
+      image: PHOTO_COMING_SOON,
       tagline: kodaiPoi.shortDescription,
       story: kodaiPoi.description,
       distanceFromChennai: getDistanceFromChennai(kodaiPoi.latitude, kodaiPoi.longitude) || undefined,
@@ -196,7 +199,7 @@ export function getPlace(slug: string): Place | undefined {
       name: canonical.canonicalName || canonical.name,
       district: canonical.district,
       category: cat || "hills",
-      image: canonical.image || "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80",
+      image: canonical.image || PHOTO_COMING_SOON,
       tagline: canonical.tagline || "",
       story: canonical.description || "",
       distanceFromChennai: getDistanceFromChennai(canonical.latitude, canonical.longitude) || undefined,
@@ -219,6 +222,7 @@ export function getPlace(slug: string): Place | undefined {
     };
   }
 
+  // Unknown: the page says "Place not found". Never invent a place here.
   return undefined;
 }
 

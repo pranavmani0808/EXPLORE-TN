@@ -5,7 +5,7 @@
 ## Core Navigation & Pages
 - [ExploreTN Home](https://explore-tn-ochre.vercel.app/): Interactive map explorer, district highlights, signature trails, and travel advisory.
 - [Trip Planner](https://explore-tn-ochre.vercel.app/planner): Custom AI and algorithmic route planner with fuel estimates, travel times, elevation curves, and day-by-day schedules.
-- [Signature Routes](https://explore-tn-ochre.vercel.app/routes): Curated multi-day journeys including East Coast Road, Valparai 40 Hairpin bends, and Madurai-Rameshwaram trails.
+- [Map](https://explore-tn-ochre.vercel.app/map): Every place on one map, with road directions.
 - [Districts Directory](https://explore-tn-ochre.vercel.app/districts): Complete guide to all 38 districts of Tamil Nadu with local attractions, viewpoints, and cultural heritage.
 - [Madurai Guide](https://explore-tn-ochre.vercel.app/districts/madurai): Meenakshi Amman Temple, Nayak architecture, and night culinary food walks.
 - [The Nilgiris Guide](https://explore-tn-ochre.vercel.app/districts/the-nilgiris): Ooty, Coonoor, tea plantation viewpoints, and heritage mountain railways.

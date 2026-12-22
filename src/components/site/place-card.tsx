@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { MapPin, Star, ArrowUpRight } from "lucide-react";
+import { MapPin, ArrowUpRight } from "lucide-react";
 import type { Place } from "@/data/places";
-import { cn, getDistanceFromChennai } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { getCategoryLabel } from "@/lib/categoryLabels";
 import { SafeImage } from "@/components/ui/safe-image";
 
@@ -17,20 +16,10 @@ export function PlaceCard({
   onAddToTrip?: (slug: string) => void;
   isAdded?: boolean;
 }) {
-  const distanceStr = getDistanceFromChennai(
-    place.latitude,
-    place.longitude,
-    place.distanceFromChennai
-  );
-
   const categoryLabel = getCategoryLabel(place.category);
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+    <article
       className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-elevate"
     >
       <Link to="/place/$slug" params={{ slug: place.slug }} className="block">
@@ -40,7 +29,7 @@ export function PlaceCard({
             category={place.category}
             alt={place.name}
             loading="lazy"
-            className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="size-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
           <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium">
@@ -67,6 +56,6 @@ export function PlaceCard({
           </div>
         </div>
       </Link>
-    </motion.article>
+    </article>
   );
 }

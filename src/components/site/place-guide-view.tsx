@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, Check, Clock, MapPin, Navigation, Ticket } from "lucide-react";
 import {
@@ -10,6 +10,7 @@ import {
   RowList,
 } from "@/components/site/guide-parts";
 import { HillGuideSections, HILL_SECTIONS } from "@/components/site/hill-guide-sections";
+import { PlaceReviews } from "@/components/site/place-reviews";
 import { places, type Place } from "@/data/places";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { PHOTOS } from "@/lib/data/place-guides/photos";
@@ -20,13 +21,7 @@ import type {
   HeritageGuide,
   PlaceGuide,
 } from "@/lib/data/place-guides/types";
-import {
-  getCommunityContributions,
-  getUserVisits,
-  recordPlaceVisit,
-  submitCommunityContribution,
-  type CommunityContribution,
-} from "@/lib/explorer-activity";
+import { getUserVisits, recordPlaceVisit } from "@/lib/explorer-activity";
 import { haversine } from "@/lib/live-navigation";
 import { hasRealPhoto, photoUrl } from "@/lib/place-photos";
 
@@ -150,6 +145,7 @@ export function PlaceGuideView({
 
         <div className="mt-10 space-y-10 border-t border-sky-100 pt-8">
           <NearbyPlaces guide={guide} place={place} related={related} />
+          <PlaceReviews slug={place.slug} name={guide.name} />
           <BeenHere guide={guide} place={place} />
           <Sources guide={guide} />
         </div>
@@ -302,17 +298,11 @@ function NearbyPlaces({
 function BeenHere({ guide, place }: { guide: PlaceGuide; place: Place }) {
   const { requireAuth } = useAuthGuard();
   const [visited, setVisited] = useState(false);
-  const [notes, setNotes] = useState<CommunityContribution[]>([]);
-  const [text, setText] = useState("");
   const [status, setStatus] = useState("");
 
   useEffect(() => {
     setVisited(getUserVisits().some((v) => v.placeSlug === place.slug));
-    setNotes(
-      getCommunityContributions().filter((c) => c.type === "review" && c.placeSlug === place.slug),
-    );
     setStatus("");
-    setText("");
   }, [place.slug]);
 
   const logVisit = () =>
@@ -322,29 +312,11 @@ function BeenHere({ guide, place }: { guide: PlaceGuide; place: Place }) {
       setStatus(res.message);
     }, `Sign in to log your visit to ${guide.name}.`);
 
-  const send = (e: FormEvent) => {
-    e.preventDefault();
-    const content = text.trim();
-    if (!content) return;
-    requireAuth(() => {
-      const note = submitCommunityContribution(
-        "review",
-        place.slug,
-        guide.name,
-        "Visitor note",
-        content,
-      );
-      setNotes((n) => [note, ...n]);
-      setText("");
-      setStatus("Your note is saved on this device only. Other visitors can't see it yet.");
-    }, `Sign in to share a note about ${guide.name}.`);
-  };
-
   return (
     <GuideSection
       id="been-here"
       title="Been here?"
-      intro="Log your visit, or leave a short note to help the next visitor."
+      intro="Log your visit to keep it in your profile."
     >
       <button
         type="button"
@@ -355,42 +327,9 @@ function BeenHere({ guide, place }: { guide: PlaceGuide; place: Place }) {
         {visited && <Check className="size-4" aria-hidden />}
         {visited ? "Visit logged" : "I have been here"}
       </button>
-      <form onSubmit={send} className="mt-5 max-w-xl">
-        <label htmlFor="visitor-note" className="text-sm font-medium">
-          Your note
-        </label>
-        <textarea
-          id="visitor-note"
-          rows={3}
-          maxLength={600}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Road, parking, crowd or timings on the day you went"
-          className={`mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-body placeholder:text-slate-500 ${FOCUS}`}
-        />
-        <button
-          type="submit"
-          disabled={!text.trim()}
-          className={`mt-2 inline-flex min-h-11 items-center rounded-xl bg-[#0670B8] px-5 text-button font-semibold text-white transition-colors enabled:hover:bg-[#055A94] disabled:bg-slate-200 disabled:text-slate-600 ${FOCUS}`}
-        >
-          Send note
-        </button>
-      </form>
       <p role="status" className="mt-3 text-sm text-slate-700">
         {status}
       </p>
-      {notes.length > 0 && (
-        <ul className="mt-2 max-w-xl divide-y divide-sky-100">
-          {notes.map((n) => (
-            <li key={n.id} className="py-3">
-              <p className="text-body text-slate-700">{n.content}</p>
-              <p className="mt-1 text-sm text-slate-600">
-                {n.userName}, {n.submittedAt}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </GuideSection>
   );
 }

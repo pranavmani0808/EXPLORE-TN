@@ -130,8 +130,12 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
             <div className="flex items-center gap-1.5 mb-1 text-xs text-slate-500">
               <MapPin className="size-3.5 text-sky-600 shrink-0" />
               <span className="font-semibold text-slate-800">{event.locationName}</span>
-              <span>•</span>
-              <span className="text-slate-500">{event.district} District</span>
+              {event.district && (
+                <>
+                  <span>•</span>
+                  <span className="text-slate-500">{event.district} District</span>
+                </>
+              )}
             </div>
 
             <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-sky-600 transition-colors line-clamp-1">

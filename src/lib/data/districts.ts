@@ -3713,11 +3713,12 @@ export function getDistrictBySlug(slug: string): DistrictData | undefined {
   else if (normalized === "trichy" || normalized === "tiruchirappalli") base = TAMIL_NADU_DISTRICTS["tiruchirappalli"];
   else if (normalized === "kanchi" || normalized === "kancheepuram" || normalized === "kanchipuram") base = TAMIL_NADU_DISTRICTS["kancheepuram"];
   else if (normalized === "kanyakumari" || normalized === "kanniyakumari") base = TAMIL_NADU_DISTRICTS["kanniyakumari"];
-  else if (normalized === "karaikudi" || normalized === "sivaganga") base = TAMIL_NADU_DISTRICTS["sivaganga"];
-  else if (normalized === "yelagiri" || normalized === "tirupathur") base = TAMIL_NADU_DISTRICTS["tirupathur"];
+  else if (normalized === "karaikudi" || normalized === "sivagangai" || normalized === "sivaganga") base = TAMIL_NADU_DISTRICTS["sivaganga"];
+  else if (normalized === "yelagiri" || normalized === "tirupattur" || normalized === "tirupathur") base = TAMIL_NADU_DISTRICTS["tirupathur"];
   else if (normalized === "tuticorin" || normalized === "thoothukudi") base = TAMIL_NADU_DISTRICTS["thoothukudi"];
-  else if (normalized === "gingee" || normalized === "auroville" || normalized === "viluppuram") base = TAMIL_NADU_DISTRICTS["viluppuram"];
-  else base = TAMIL_NADU_DISTRICTS[normalized] || TAMIL_NADU_DISTRICTS["madurai"];
+  else if (normalized === "gingee" || normalized === "auroville" || normalized === "villupuram" || normalized === "viluppuram") base = TAMIL_NADU_DISTRICTS["viluppuram"];
+  else if (normalized === "thiruvarur") base = TAMIL_NADU_DISTRICTS["tiruvarur"];
+  else base = TAMIL_NADU_DISTRICTS[normalized]; // Unknown stays unknown: never show another district.
 
   if (base) {
     return {

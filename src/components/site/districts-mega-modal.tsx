@@ -51,7 +51,7 @@ type CategoryFilter =
   | "ghats"
   | "heritage";
 type ViewMode = "spots" | "regional";
-type SortOption = "rating" | "name" | "district";
+type SortOption = "name" | "district";
 
 // Category rows for the spots list, in display order; anything unmatched goes to "More places".
 const SPOT_ROWS: { title: string; cats: string[] }[] = [
@@ -72,7 +72,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<SortOption>("rating");
+  const [sortBy, setSortBy] = useState<SortOption>("name");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [isDistrictDropdownOpen, setIsDistrictDropdownOpen] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("spots");
@@ -192,7 +192,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         primaryCategory: (p.primaryCategory || "attraction").toLowerCase(),
         tagline: p.tagline || `Famous destination spot in ${p.district}`,
         image: p.image || DEFAULT_FALLBACK_IMAGE,
-        rating: p.rating || 4.7,
         tags: p.tags || [],
         slug: p.slug,
       });
@@ -231,8 +230,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         return false;
       }
 
-      // Minimum Rating filter
-
       // Category filter
       if (activeCategory === "trending") {
         return (
@@ -240,9 +237,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
           s.slug.includes("ooty") ||
           s.slug.includes("kodai") ||
           s.slug.includes("meenakshi") ||
-          s.slug.includes("hogenakkal") ||
-          // 4.7 is the default rating for unrated places, so it would match almost everything.
-          s.rating >= 4.8
+          s.slug.includes("hogenakkal")
         );
       }
 
@@ -317,7 +312,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
     const noPhoto = (sp: any) => (!sp.image || sp.image.includes("photo-coming-soon") ? 1 : 0);
     result.sort((a, b) => {
       if (noPhoto(a) !== noPhoto(b)) return noPhoto(a) - noPhoto(b);
-      if (sortBy === "rating") return b.rating - a.rating;
       if (sortBy === "district") return a.district.localeCompare(b.district);
       return a.name.localeCompare(b.name);
     });
@@ -511,7 +505,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                       "relative grid size-9 sm:size-10 min-w-[36px] min-h-[36px] place-items-center rounded-xl border transition cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                       showAdvanced ||
                         selectedDistrict !== "all" ||
-                        sortBy !== "rating" ||
+                        sortBy !== "name" ||
                         activeCategory !== "all"
                         ? "bg-sky-50 text-sky-700 border-sky-300 shadow-sm"
                         : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50",
@@ -519,7 +513,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   >
                     <Filter className="size-4 text-sky-600" aria-hidden="true" />
                     {(selectedDistrict !== "all" ||
-                      sortBy !== "rating" ||
+                      sortBy !== "name" ||
                       activeCategory !== "all") && (
                       <span
                         className="absolute top-1.5 right-1.5 size-2 rounded-full bg-sky-500 ring-2 ring-white"
@@ -553,7 +547,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                             type="button"
                             onClick={() => {
                               setSelectedDistrict("all");
-                              setSortBy("rating");
+                              setSortBy("name");
                               setActiveCategory("all");
                               setIsDistrictDropdownOpen(false);
                             }}
@@ -703,7 +697,6 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                             </div>
                           )}
                         </div>
-
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -996,7 +989,7 @@ function SpotSlide({
 
   return (
     <Link
-      to="/routes"
+      to="/map"
       search={{ destination: spot.name }}
       onMouseEnter={onActivate}
       onFocus={onActivate}
@@ -1078,7 +1071,7 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
 
   return (
     <Link
-      to="/routes"
+      to="/map"
       search={{ destination: spot.name }}
       onClick={onClose}
       aria-label={`${spot.name}, ${spot.district} District — Plan Route to Spot`}

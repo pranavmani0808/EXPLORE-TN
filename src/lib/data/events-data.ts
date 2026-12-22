@@ -1,7 +1,121 @@
 import { ExploreTNEvent, FestivalCalendarMonth } from "../types/events";
 
-// Yearly public festivals only. Staff events come from the cloud registry (syncEventsFromCloud).
+// Festivals whose next dates are published. They leave the page on their own once they are over.
+const DATED_FESTIVALS: ExploreTNEvent[] = [
+  {
+    id: "fest-indian-dance-festival-mamallapuram-2026",
+    slug: "indian-dance-festival-mamallapuram",
+    title: "Indian Dance Festival, Mamallapuram",
+    shortDescription: "Free classical and folk dance every evening beside the Shore Temple.",
+    fullDescription: "The Tamil Nadu Tourism Department runs this festival at the Shore Temple in Mamallapuram. Five half-hour performances are listed each evening, from Bharatanatyam and Kathak to Therukoothu and Karakattam. Entry is free and there is no booking. The later programme is announced day by day, so check tndancefestival.com before you travel.",
+    category: "festivals",
+    categoryLabel: "Festival",
+    categoryIcon: "🪔",
+    accessType: "FREE",
+    status: "APPROVED",
+    startDate: "2026-12-18",
+    endDate: "2027-01-17",
+    timeText: "5:30 pm to 8:30 pm",
+    locationName: "Shore Temple, Mamallapuram",
+    district: "Chengalpattu",
+    districtSlug: "chengalpattu",
+    destinationPlaceSlug: "mahabalipuram",
+    latitude: 12.6166,
+    longitude: 80.1994,
+    address: "Shore Temple, Mamallapuram",
+    isFree: true,
+    priceDisplay: "Free entry",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/1280px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
+    isExploreTnVerified: false,
+    source: { label: "India Art Review", url: "https://indiaartreview.com/stories/indian-dance-festival-2026-27-mamallapuram/", checked: "22 Dec 2026" },
+    tags: ["Festival"],
+  },
+  {
+    id: "fest-srirangam-vaikunta-ekadasi-2026",
+    slug: "srirangam-vaikunta-ekadasi",
+    title: "Vaikunta Ekadasi festival, Srirangam",
+    shortDescription: "The Ra Pathu days that follow the opening of the Paramapada Vasal.",
+    fullDescription: "The temple's yearly Vaikunta Ekadasi festival began on 9 December. The Paramapada Vasal opened on 20 December, and the Ra Pathu days run until Nammalwar Moksham on 30 December. During Ra Pathu, Namperumal is brought to the Thousand-Pillar Mandapam for darshan. Check the temple's own announcements for darshan arrangements.",
+    category: "festivals",
+    categoryLabel: "Festival",
+    categoryIcon: "🪔",
+    accessType: "FREE",
+    status: "APPROVED",
+    startDate: "2026-12-09",
+    endDate: "2026-12-30",
+    timeText: "See the temple's schedule",
+    locationName: "Sri Ranganathaswamy Temple, Srirangam",
+    district: "Tiruchirappalli",
+    districtSlug: "tiruchirappalli",
+    destinationPlaceSlug: "srirangam-ranganathaswamy-temple",
+    latitude: 10.8625,
+    longitude: 78.6897,
+    address: "Sri Ranganathaswamy Temple, Srirangam",
+    isFree: true,
+    priceDisplay: "Public festival",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Ranganathaswamy_temple_tiruchirappalli.jpg/1280px-Ranganathaswamy_temple_tiruchirappalli.jpg",
+    isExploreTnVerified: false,
+    source: { label: "Live Chennai", url: "https://www.livechennai.com/detailnews.asp?newsid=85415", checked: "22 Dec 2026" },
+    tags: ["Festival"],
+  },
+  {
+    id: "fest-pongal-2027",
+    slug: "pongal",
+    title: "Pongal",
+    shortDescription: "The harvest festival, with three public holidays in a row.",
+    fullDescription: "Pongal is on 15 January 2027, followed by Thiruvalluvar Day on 16 January and Uzhavar Thirunal on 17 January. All three are public holidays in Tamil Nadu, so book buses, trains and rooms early.",
+    category: "festivals",
+    categoryLabel: "Festival",
+    categoryIcon: "🪔",
+    accessType: "FREE",
+    status: "APPROVED",
+    startDate: "2027-01-15",
+    endDate: "2027-01-17",
+    timeText: "All day",
+    locationName: "Across Tamil Nadu",
+    district: "",
+    latitude: 0,
+    longitude: 0,
+    address: "Across Tamil Nadu",
+    isFree: true,
+    priceDisplay: "Public festival",
+    coverImage: "/images/photo-coming-soon.svg",
+    isExploreTnVerified: false,
+    source: { label: "Goodreturns: Tamil Nadu public holidays 2027", url: "https://www.goodreturns.in/news/tamil-nadu-holidays-2027-government-announces-24-public-holidays-check-full-list-and-long-weekends-1543037.html", checked: "22 Dec 2026" },
+    tags: ["Festival"],
+  },
+  {
+    id: "fest-palani-thaipusam-2027",
+    slug: "palani-thaipusam",
+    title: "Thaipusam, Palani",
+    shortDescription: "The Murugan festival that brings walking pilgrims to Palani hill.",
+    fullDescription: "Thaipusam is on 22 January 2027 and is a public holiday in Tamil Nadu. Expect large crowds at Palani and on the roads to it. Check with the temple for darshan and car festival times.",
+    category: "festivals",
+    categoryLabel: "Festival",
+    categoryIcon: "🪔",
+    accessType: "FREE",
+    status: "APPROVED",
+    startDate: "2027-01-22",
+    timeText: "See the temple's schedule",
+    locationName: "Palani Murugan Temple",
+    district: "Dindigul",
+    districtSlug: "dindigul",
+    destinationPlaceSlug: "palani-murugan-temple",
+    latitude: 10.4384,
+    longitude: 77.5204,
+    address: "Palani Murugan Temple",
+    isFree: true,
+    priceDisplay: "Public festival",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Palani_Murugan_Hill_Temple.jpg/1280px-Palani_Murugan_Hill_Temple.jpg",
+    isExploreTnVerified: false,
+    source: { label: "Goodreturns: Tamil Nadu public holidays 2027", url: "https://www.goodreturns.in/news/tamil-nadu-holidays-2027-government-announces-24-public-holidays-check-full-list-and-long-weekends-1543037.html", checked: "22 Dec 2026" },
+    tags: ["Festival"],
+  },
+];
+
+// Public festivals only. Staff events come from the cloud registry (syncEventsFromCloud).
 export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
+  ...DATED_FESTIVALS,
   {
     id: "evt-madurai-chithirai",
     slug: "madurai-chithirai-festival",
@@ -27,11 +141,6 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     isFree: true,
     priceDisplay: "Free Public Cultural Celebration",
     coverImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chithirai_Car_Festival_%40_Madurai.jpg/1280px-Chithirai_Car_Festival_%40_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    galleryImages: [
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1000&auto=format&fit=crop&q=80"
-    ],
     isExploreTnVerified: false,
     festival: {
       festivalName: "Madurai Chithirai Peruvizha",
@@ -97,10 +206,6 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     isFree: true,
     priceDisplay: "Free Public Travel Experience",
     coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg/1280px-Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg",
-    galleryImages: [
-      "https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1512474932049-78ac69eedec9?w=1000&auto=format&fit=crop&q=80"
-    ],
     isExploreTnVerified: false,
     seasonal: {
       seasonLabel: "November – December (Advent & Christmas Season)",
@@ -376,7 +481,18 @@ export function eventDateLabel(e: ExploreTNEvent): string {
 }
 
 /** Events a visitor can still go to. */
-export const getUpcomingEvents = () => getEventsList().filter((e) => !hasEnded(e));
+export const getUpcomingEvents = () => soonestFirst(getEventsList().filter((e) => !hasEnded(e)));
+
+/** Events with a date, nearest first, then the yearly festivals. */
+export const soonestFirst = (events: ExploreTNEvent[]) =>
+  [...events].sort(
+    (a, b) =>
+      Number(isYearly(a)) - Number(isYearly(b)) ||
+      (isYearly(a) ? 0 : (a.endDate || a.startDate).localeCompare(b.endDate || b.startDate)),
+  );
+
+export const eventPlace = (e: ExploreTNEvent) =>
+  e.district ? `${e.locationName}, ${e.district} District` : e.locationName;
 
 export function getEventBySlug(slug: string): ExploreTNEvent | undefined {
   const all = getEventsList();
