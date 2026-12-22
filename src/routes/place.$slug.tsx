@@ -49,18 +49,38 @@ import { ContextualPoiIntelligenceCard } from "@/components/site/hill-region-int
 import { getKodaiPoiBySlug } from "@/lib/data/kodaikanal-pois";
 import { KodaiPoiDetailView } from "@/components/site/kodai-poi-components";
 import { PlaceSlideGallery } from "@/components/site/place-slide-gallery";
+import { PlaceGuideView } from "@/components/site/place-guide-view";
+import type { RelatedGuide } from "@/lib/data/place-guides";
+import type { PlaceGuide } from "@/lib/data/place-guides/types";
 
 export const Route = createFileRoute("/place/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const place = getPlace(params.slug);
     if (!place) throw notFound();
-    return { place };
+    // Temples, historical places and hill stations have a detailed, sourced guide.
+    const { getPlaceGuide, getRelatedGuides } = await import("@/lib/data/place-guides");
+    const guide = getPlaceGuide(params.slug) ?? getPlaceGuide(place.slug);
+    return { place, guide, related: guide ? getRelatedGuides(guide) : [] };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Place not found — ExplorerTN" }, { name: "robots", content: "noindex" }] };
     }
-    const { place } = loaderData;
+    const { place, guide } = loaderData;
+    if (guide) {
+      const title =
+        guide.kind === "hill"
+          ? `${guide.name} travel guide: best time, weather, safety, places`
+          : `${guide.name}: history, timings, what it is famous for`;
+      return {
+        meta: [
+          { title: `${title} — ExplorerTN` },
+          { name: "description", content: guide.summary },
+          { property: "og:title", content: title },
+          { property: "og:description", content: guide.summary },
+        ],
+      };
+    }
     return {
       meta: [
         { title: `${place.name}, ${place.district} — ExplorerTN` },
@@ -85,6 +105,20 @@ function Fact({ icon: Icon, label, value }: { icon: typeof Gauge; label: string;
 }
 
 function PlacePage() {
+  const { place, guide, related } = Route.useLoaderData() as {
+    place: Place;
+    guide?: PlaceGuide;
+    related: RelatedGuide[];
+  };
+  if (!guide) return <GenericPlacePage />;
+  return (
+    <AppShell>
+      <PlaceGuideView key={guide.slug} guide={guide} related={related} place={place} />
+    </AppShell>
+  );
+}
+
+function GenericPlacePage() {
   const { requireAuth } = useAuthGuard();
   const { place } = Route.useLoaderData() as { place: Place };
 
