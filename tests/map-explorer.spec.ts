@@ -58,3 +58,29 @@ test("Trail map: tapping a stop selects it, Whole trail resets", async ({ page }
   await page.getByRole("button", { name: "Whole trail" }).click();
   await expect(stops.nth(2)).toHaveAttribute("aria-pressed", "false");
 });
+
+test("Route through all 6 places: the map shows only those stops and the road", async ({ page }) => {
+  await page.goto("/explore?category=arupadai", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: "Route through all 6 places" }).click();
+  await expect(page).toHaveURL(/\/map\?stops=/);
+  const pins = page.locator(".leaflet-marker-pane .leaflet-marker-icon");
+  await expect(pins).toHaveText(["1", "2", "3", "4", "5", "6"]);
+  await expect(page.locator("path.leaflet-interactive")).toHaveCount(2, { timeout: 30000 });
+  // All other places are drawn on a canvas.
+  await expect(page.locator(".leaflet-container canvas")).toHaveCount(0);
+});
+
+test("The map without a trip still shows every place", async ({ page }) => {
+  await page.goto("/map", { waitUntil: "networkidle" });
+  await expect(page.locator(".leaflet-container canvas")).toHaveCount(1);
+});
+
+test("On a phone the route is not covered by the list of stops", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/map?origin=Madurai&destination=Rameswaram", { waitUntil: "networkidle" });
+  const toggle = page.getByRole("button", { name: "Show stops" });
+  await expect(toggle).toBeVisible({ timeout: 30000 });
+  await expect(page.getByTestId("map-start")).toBeHidden();
+  await toggle.click();
+  await expect(page.getByTestId("map-start")).toHaveValue(/Madurai/);
+});
