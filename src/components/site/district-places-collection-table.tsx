@@ -68,17 +68,17 @@ export function DistrictPlacesCollectionTable({
   const getCategoryBadge = (category: DistrictSpot["category"], label: string) => {
     switch (category) {
       case "tourist-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20">🏛️ Tourist Spot</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">🏛️ Tourist Spot</span>;
       case "food-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">🍲 Food & Sweets</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">🍲 Food & Sweets</span>;
       case "temples":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/10 text-orange-400 border border-orange-500/20">🛕 Temple</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/10 text-orange-700 border border-orange-500/20">🛕 Temple</span>;
       case "hills":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">⛰️ Hills & Forest</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">⛰️ Hills & Forest</span>;
       case "falls":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">💦 Waterfalls</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-700 border border-cyan-500/20">💦 Waterfalls</span>;
       case "beaches":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">🌊 Beach & Shore</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-700 border border-blue-500/20">🌊 Beach & Shore</span>;
       default:
         return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300">{label}</span>;
     }
@@ -107,7 +107,7 @@ export function DistrictPlacesCollectionTable({
 
         {/* Search */}
         <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
           <input
             type="text"
             placeholder={`Search ${district.name} collection...`}
@@ -124,7 +124,7 @@ export function DistrictPlacesCollectionTable({
           onClick={() => setSelectedCategory("all")}
           className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
             selectedCategory === "all"
-              ? "bg-sky-600 text-white shadow-sm"
+              ? "bg-primary text-primary-foreground shadow-sm"
               : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -136,7 +136,7 @@ export function DistrictPlacesCollectionTable({
             onClick={() => setSelectedCategory("tourist-spots")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
               selectedCategory === "tourist-spots"
-                ? "bg-sky-600 text-white shadow-sm"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
@@ -175,7 +175,7 @@ export function DistrictPlacesCollectionTable({
             onClick={() => setSelectedCategory("hills")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
               selectedCategory === "hills"
-                ? "bg-emerald-600 text-white shadow-sm"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
@@ -227,7 +227,7 @@ export function DistrictPlacesCollectionTable({
             <tbody className="divide-y divide-slate-100">
               {filteredSpots.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-slate-400 text-xs">
+                  <td colSpan={6} className="py-8 text-center text-slate-500 text-xs">
                     No places found matching the current search or category filter.
                   </td>
                 </tr>
@@ -293,7 +293,7 @@ export function DistrictPlacesCollectionTable({
                       <div className="inline-flex items-center gap-1 text-amber-600 font-bold">
                         <Star className="size-3 fill-amber-500 text-amber-500" />
                         <span>{spot.rating}</span>
-                        <span className="text-xs text-slate-400 font-normal">
+                        <span className="text-xs text-slate-500 font-normal">
                           ({spot.reviewsCount >= 1000 ? `${(spot.reviewsCount / 1000).toFixed(1)}k` : spot.reviewsCount})
                         </span>
                       </div>

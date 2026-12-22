@@ -238,7 +238,7 @@ function UserSecurityCenterPage() {
                 <Button onClick={() => setShowPiiPreview(!showPiiPreview)} variant="outline" size="sm" className="text-xs border-zinc-700">
                   {showPiiPreview ? "Hide Masked PII" : "Preview Masked PII"}
                 </Button>
-                <Button onClick={handleExportData} size="sm" className="bg-sky-600 hover:bg-sky-500 text-slate-900 gap-1.5 text-xs">
+                <Button onClick={handleExportData} size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground gap-1.5 text-xs">
                   <Download className="w-3.5 h-3.5" /> Export Data JSON
                 </Button>
               </div>

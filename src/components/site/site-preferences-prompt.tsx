@@ -103,7 +103,7 @@ export function CookieBanner() {
               <Button
                 size="sm"
                 onClick={handleAcceptAll}
-                className="text-xs h-8 bg-sky-600 hover:bg-sky-500 text-white font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
+                className="text-xs h-8 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
               >
                 Accept All
               </Button>
@@ -188,7 +188,7 @@ export function CookieBanner() {
             <Button
               size="sm"
               onClick={() => savePreferences(settings)}
-              className="bg-sky-600 hover:bg-sky-500 text-white font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl shadow-sm shadow-sky-600/20"
             >
               Save Preferences
             </Button>

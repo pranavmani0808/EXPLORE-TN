@@ -245,9 +245,9 @@ export function DedicatedMapModal({
         className: `custom-geo-pin-${dist.id}`,
         html: `
           <div style="
-            background: ${isSelected ? '#3b82f6' : '#1e293b'};
-            color: #ffffff;
-            border: 2px solid ${isSelected ? '#93c5fd' : '#64748b'};
+            background: ${isSelected ? '#0670B8' : '#FFFFFF'};
+            color: ${isSelected ? '#FFFFFF' : '#0B1B33'};
+            border: 2px solid ${isSelected ? '#93c5fd' : '#38BDF8'};
             padding: 3px 8px;
             border-radius: 12px;
             font-size: 10px;
@@ -295,11 +295,11 @@ export function DedicatedMapModal({
         className: `custom-leaflet-pin-${place.id}`,
         html: `
           <div style="position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-            ${isSelected ? '<span style="position: absolute; width: 36px; height: 36px; border-radius: 50%; background: rgba(16,185,129,0.35); animation: ping 1.5s infinite;"></span>' : ''}
+            ${isSelected ? '<span style="position: absolute; width: 36px; height: 36px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ''}
             <div style="
-              background: ${isSelected ? '#10b981' : '#0f172a'};
-              color: ${isSelected ? '#000000' : '#ffffff'};
-              border: 2px solid ${isSelected ? '#6ee7b7' : '#38bdf8'};
+              background: ${isSelected ? '#0670B8' : '#FFFFFF'};
+              color: ${isSelected ? '#FFFFFF' : '#0670B8'};
+              border: 2px solid ${isSelected ? '#7DD3FC' : '#38bdf8'};
               width: ${isSelected ? '24px' : '16px'};
               height: ${isSelected ? '24px' : '16px'};
               border-radius: 50%;
@@ -309,7 +309,7 @@ export function DedicatedMapModal({
               box-shadow: 0 4px 14px rgba(0,0,0,0.5);
               transition: all 0.2s ease;
             ">
-              <span style="width: 5px; height: 5px; border-radius: 50%; background: ${isSelected ? '#000000' : '#38bdf8'};"></span>
+              <span style="width: 5px; height: 5px; border-radius: 50%; background: ${isSelected ? '#FFFFFF' : '#0670B8'};"></span>
             </div>
           </div>
         `,
@@ -361,20 +361,20 @@ export function DedicatedMapModal({
   const activeSecondaryCategory = secondaryCategories.find((c) => c.id === activeCategory);
 
   return (
-    <div className="fixed inset-0 z-50 w-screen h-screen bg-[#0B0F14] overflow-hidden font-sans animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 w-screen h-screen bg-sky-50 overflow-hidden font-sans animate-in fade-in duration-200">
       {/* 100% Fullscreen Leaflet Map Container */}
       <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-10" />
 
       {/* Top Floating Header Bar */}
       <header className="absolute top-4 left-4 right-4 z-40 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <div className="flex items-center gap-2.5 bg-[#0a1419]/90 backdrop-blur-xl border border-white/15 px-4 py-2 rounded-full shadow-2xl">
-            <span className="grid size-6 place-items-center rounded-full bg-emerald-500 text-black font-black text-xs">
+          <div className="flex items-center gap-2.5 bg-white backdrop-blur-xl border border-sky-100 px-4 py-2 rounded-full shadow-2xl">
+            <span className="grid size-6 place-items-center rounded-full bg-primary text-primary-foreground font-black text-xs">
               TN
             </span>
             <div>
-              <div role="heading" aria-level={2} className="text-xs font-black text-white leading-none">Tamil Nadu Geographic Directory</div>
-              <p className="text-xs text-emerald-400 font-mono mt-0.5">
+              <div role="heading" aria-level={2} className="text-xs font-black text-slate-900 leading-none">Tamil Nadu Geographic Directory</div>
+              <p className="text-xs text-sky-700 font-mono mt-0.5">
                 38 Districts • 25 Corporations • Local Bodies • Phase 1
               </p>
             </div>
@@ -384,7 +384,7 @@ export function DedicatedMapModal({
             type="button"
             onClick={onClose}
             aria-label="Close Fullscreen Map"
-            className="px-3.5 py-2 bg-rose-500/90 hover:bg-rose-600 text-white font-bold text-xs rounded-full shadow-2xl transition flex items-center gap-1.5 active:scale-95 cursor-pointer backdrop-blur-xl border border-rose-400/30"
+            className="px-3.5 py-2 bg-rose-500/90 hover:bg-rose-600 text-slate-900 font-bold text-xs rounded-full shadow-2xl transition flex items-center gap-1.5 active:scale-95 cursor-pointer backdrop-blur-xl border border-rose-400/30"
           >
             <X className="w-4 h-4" /> Close Map
           </button>
@@ -392,17 +392,17 @@ export function DedicatedMapModal({
 
         {/* Spotlight Search Bar */}
         <div className="relative w-full sm:w-96 pointer-events-auto">
-          <div className="bg-[#0a1419]/90 backdrop-blur-xl border border-white/15 hover:border-emerald-500/40 rounded-full px-3.5 py-2 shadow-2xl flex items-center gap-2 transition">
-            <Search className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="bg-white backdrop-blur-xl border border-sky-100 hover:border-sky-500/40 rounded-full px-3.5 py-2 shadow-2xl flex items-center gap-2 transition">
+            <Search className="w-4 h-4 text-sky-700 shrink-0" />
             <input
               type="text"
               placeholder="Search Tamil Nadu areas (District, City, Town, Village)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-xs text-white placeholder-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
             />
             {searchQuery && (
-              <button type="button" onClick={() => setSearchQuery("")} className="text-slate-400 hover:text-white">
+              <button type="button" onClick={() => setSearchQuery("")} className="text-slate-600 hover:text-slate-900">
                 <X className="w-3.5 h-3.5" />
               </button>
             )}
@@ -410,26 +410,26 @@ export function DedicatedMapModal({
 
           {/* Search Results Dropdown */}
           {geoSearchResults.length > 0 && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-[#0a1419]/95 backdrop-blur-2xl border border-white/20 rounded-2xl shadow-2xl p-2 z-50 max-h-72 overflow-y-auto space-y-1">
-              <div className="px-3 py-1 text-xs font-mono text-emerald-400 font-bold uppercase border-b border-white/10">
+            <div className="absolute top-full left-0 right-0 mt-2 bg-white backdrop-blur-2xl border border-sky-100 rounded-2xl shadow-2xl p-2 z-50 max-h-72 overflow-y-auto space-y-1">
+              <div className="px-3 py-1 text-xs font-mono text-sky-700 font-bold uppercase border-b border-sky-100">
                 Official Geographic Results ({geoSearchResults.length})
               </div>
               {geoSearchResults.map((node) => (
                 <button
                   key={node.id}
                   onClick={() => selectSearchGeoNode(node)}
-                  className="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-white/10 transition flex items-center justify-between text-white"
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-sky-50 transition flex items-center justify-between text-slate-900"
                 >
                   <div>
                     <div className="font-bold flex items-center gap-1.5">
                       <span>{node.nameEn}</span>
-                      <span className="text-slate-400 text-xs">({node.nameTa})</span>
+                      <span className="text-slate-600 text-xs">({node.nameTa})</span>
                     </div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-slate-600">
                       {node.level} · {node.districtName} District · LGD {node.lgdCode}
                     </div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+                  <ArrowRight className="w-3.5 h-3.5 text-sky-700" />
                 </button>
               ))}
             </div>
@@ -442,7 +442,7 @@ export function DedicatedMapModal({
         aria-label="Map Category Filters"
         className="absolute top-16 left-4 z-40 pointer-events-auto flex items-center gap-1.5 max-sm:right-4 max-sm:overflow-x-auto no-scrollbar"
       >
-        <div className="bg-[#0a1419]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-2xl flex items-center gap-1">
+        <div className="bg-white backdrop-blur-xl border border-sky-100 rounded-2xl p-1.5 shadow-2xl flex items-center gap-1">
           {primaryCategories.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
@@ -455,11 +455,11 @@ export function DedicatedMapModal({
                 title={cat.fullLabel}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? "bg-emerald-500 text-black shadow-md"
-                    : "text-slate-300 hover:text-white hover:bg-white/10"
+                    ? "bg-primary text-primary-foreground shadow-md"
+                    : "text-slate-700 hover:text-slate-900 hover:bg-sky-50"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-slate-400"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-black" : "text-slate-600"}`} />
                 <span>{cat.shortLabel}</span>
               </button>
             );
@@ -469,63 +469,63 @@ export function DedicatedMapModal({
 
       {/* Area Information Panel (Side Card overlay) */}
       {selectedGeoNode && (
-        <div className="absolute bottom-6 left-6 z-40 w-full max-w-md bg-[#0a1419]/95 backdrop-blur-2xl border border-white/20 rounded-3xl p-6 shadow-2xl text-white space-y-4 font-sans animate-in slide-in-from-bottom-5 duration-200">
-          <div className="flex items-start justify-between border-b border-white/10 pb-3">
+        <div className="absolute bottom-6 left-6 z-40 w-full max-w-md bg-white backdrop-blur-2xl border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 space-y-4 font-sans animate-in slide-in-from-bottom-5 duration-200">
+          <div className="flex items-start justify-between border-b border-sky-100 pb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-700 border border-blue-500/30">
                   {selectedGeoNode.level}
                 </span>
-                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-700 border border-sky-500/30">
                   {selectedGeoNode.adminType}
                 </span>
               </div>
-              <h2 className="text-xl font-extrabold text-white mt-1">
+              <h2 className="text-xl font-extrabold text-slate-900 mt-1">
                 {selectedGeoNode.nameEn}
               </h2>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-600 font-mono">
                 {selectedGeoNode.nameTa} · {selectedGeoNode.districtName} District
               </p>
             </div>
-            <button onClick={() => setSelectedGeoNode(null)} className="text-slate-400 hover:text-white p-1">
+            <button onClick={() => setSelectedGeoNode(null)} className="text-slate-600 hover:text-slate-900 p-1">
               <X className="w-5 h-5" />
             </button>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-            <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-              <span className="text-xs text-slate-400 block uppercase">LGD CODE</span>
-              <span className="font-bold text-emerald-400">{selectedGeoNode.lgdCode}</span>
+            <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+              <span className="text-xs text-slate-600 block uppercase">LGD CODE</span>
+              <span className="font-bold text-sky-700">{selectedGeoNode.lgdCode}</span>
             </div>
-            <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-              <span className="text-xs text-slate-400 block uppercase">COORDINATES</span>
-              <span className="font-bold text-white">({selectedGeoNode.latitude.toFixed(2)}, {selectedGeoNode.longitude.toFixed(2)})</span>
+            <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+              <span className="text-xs text-slate-600 block uppercase">COORDINATES</span>
+              <span className="font-bold text-slate-900">({selectedGeoNode.latitude.toFixed(2)}, {selectedGeoNode.longitude.toFixed(2)})</span>
             </div>
           </div>
 
           {/* REAL TOURISM DATA LINKED TO AREA */}
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-2">
-            <div className="flex items-center justify-between text-xs border-b border-white/10 pb-2">
-              <span className="font-bold text-white font-mono flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Linked Explore TN Data
+          <div className="rounded-2xl border border-sky-100 bg-sky-50 p-4 space-y-2">
+            <div className="flex items-center justify-between text-xs border-b border-sky-100 pb-2">
+              <span className="font-bold text-slate-900 font-mono flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-sky-700" /> Linked Explore TN Data
               </span>
-              <span className="text-xs text-slate-400 font-mono">
+              <span className="text-xs text-slate-600 font-mono">
                 {areaDetail?.tourismStats.dataAvailability || "LIVE DATABASE"}
               </span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center text-xs font-mono pt-1">
-              <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-xs text-slate-400">DESTINATIONS</div>
-                <div className="text-base font-bold text-emerald-400">{selectedGeoNode.placesCount}</div>
+              <div className="p-2 bg-sky-50 rounded-xl">
+                <div className="text-xs text-slate-600">DESTINATIONS</div>
+                <div className="text-base font-bold text-sky-700">{selectedGeoNode.placesCount}</div>
               </div>
-              <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-xs text-slate-400">ATTRACTIONS</div>
-                <div className="text-base font-bold text-emerald-400">{selectedGeoNode.attractionsCount}</div>
+              <div className="p-2 bg-sky-50 rounded-xl">
+                <div className="text-xs text-slate-600">ATTRACTIONS</div>
+                <div className="text-base font-bold text-sky-700">{selectedGeoNode.attractionsCount}</div>
               </div>
-              <div className="p-2 bg-black/40 rounded-xl">
-                <div className="text-xs text-slate-400">HOTELS</div>
-                <div className="text-base font-bold text-emerald-400">{selectedGeoNode.hotelsCount}</div>
+              <div className="p-2 bg-sky-50 rounded-xl">
+                <div className="text-xs text-slate-600">HOTELS</div>
+                <div className="text-base font-bold text-sky-700">{selectedGeoNode.hotelsCount}</div>
               </div>
             </div>
           </div>
@@ -536,7 +536,7 @@ export function DedicatedMapModal({
                 const searchQ = selectedGeoNode.nameEn.split(" ")[0];
                 setSearchQuery(searchQ);
               }}
-              className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg transition"
+              className="w-full py-2.5 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg transition"
             >
               Explore Places in {selectedGeoNode.nameEn} <ArrowRight className="w-4 h-4" />
             </button>

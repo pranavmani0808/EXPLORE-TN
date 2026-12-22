@@ -12,7 +12,7 @@ export function UxStateListeners() {
     const handleOnline = () => {
       setIsOffline(false);
       toast.success("Back online! Your connection has been restored.", {
-        icon: <CheckCircle2 className="size-4 text-emerald-400" />,
+        icon: <CheckCircle2 className="size-4 text-sky-400" />,
       });
     };
 

@@ -274,7 +274,7 @@ function EventsPage() {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center gap-1.5 border shrink-0 ${
                       isSelected
-                        ? "bg-sky-500 text-white border-sky-400 font-extrabold shadow-sm shadow-sky-500/20"
+                        ? "bg-primary text-primary-foreground border-sky-400 font-extrabold shadow-sm shadow-sky-500/20"
                         : "bg-white text-slate-700 border-slate-200 hover:border-sky-300 hover:text-sky-700"
                     }`}
                   >
@@ -294,11 +294,11 @@ function EventsPage() {
             <section className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-display font-bold text-xl text-white flex items-center gap-2">
-                    <MapPin className="size-5 text-emerald-400" />
+                  <h2 className="font-display font-bold text-xl text-slate-900 flex items-center gap-2">
+                    <MapPin className="size-5 text-sky-700" />
                     Geospatial Event Discovery
                   </h2>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-slate-600">
                     Click any marker to preview event details or open its full itinerary
                   </p>
                 </div>
@@ -317,19 +317,19 @@ function EventsPage() {
           {/* CARDS LIST VIEW */}
           {viewMode === "list" && (
             <section className="space-y-6">
-              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <div className="flex items-center gap-2 text-xs text-zinc-400 font-medium">
-                  <span className="font-bold text-white text-sm">
+              <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+                <div className="flex items-center gap-2 text-xs text-slate-600 font-medium">
+                  <span className="font-bold text-slate-900 text-sm">
                     {filteredEvents.length}
                   </span>
                   <span>Experiences Found</span>
                   {selectedLocation !== "All Tamil Nadu" && (
-                    <span className="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    <span className="bg-sky-500/10 text-sky-700 px-2 py-0.5 rounded-full border border-sky-500/20">
                       in {selectedLocation}
                     </span>
                   )}
                   {selectedCategory !== "all" && (
-                    <span className="bg-teal-500/10 text-teal-300 px-2 py-0.5 rounded-full border border-teal-500/20">
+                    <span className="bg-sky-500/10 text-sky-700 px-2 py-0.5 rounded-full border border-sky-500/20">
                       Category: {CATEGORIES.find((c) => c.id === selectedCategory)?.label}
                     </span>
                   )}
@@ -351,12 +351,12 @@ function EventsPage() {
               </div>
 
               {filteredEvents.length === 0 ? (
-                <div className="py-20 text-center space-y-4 bg-zinc-950/60 rounded-3xl border border-zinc-800/80 p-8">
+                <div className="py-20 text-center space-y-4 bg-white rounded-3xl border border-sky-100 p-8">
                   <AlertTriangle className="size-12 text-amber-400 mx-auto opacity-75" />
-                  <h3 className="font-display font-bold text-lg text-white">
+                  <h3 className="font-display font-bold text-lg text-slate-900">
                     No events or festivals found
                   </h3>
-                  <p className="text-xs text-zinc-400 max-w-md mx-auto">
+                  <p className="text-xs text-slate-600 max-w-md mx-auto">
                     We couldn't find any experiences matching your current filters. Try searching another district or resetting filters.
                   </p>
                   <button
@@ -366,7 +366,7 @@ function EventsPage() {
                       setSelectedCategory("all");
                       setSelectedLocation("All Tamil Nadu");
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold hover:bg-emerald-500/30 transition"
+                    className="px-4 py-2 rounded-xl bg-sky-500/20 text-sky-700 border border-sky-500/40 text-xs font-bold hover:bg-sky-500/30 transition"
                   >
                     View All Experiences
                   </button>

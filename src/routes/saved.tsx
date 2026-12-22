@@ -209,7 +209,7 @@ function SavedPlacesPage() {
               <Link to="/places">
                 <Button
                   size="sm"
-                  className="rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs px-4 py-2.5 shadow-md shadow-sky-500/20 cursor-pointer"
+                  className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs px-4 py-2.5 shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   <Compass className="size-4 mr-1.5" />
                   Explore More Places
@@ -235,7 +235,7 @@ function SavedPlacesPage() {
               onClick={() => setActiveTab("places")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "places"
-                  ? "bg-sky-500 text-white shadow-md font-black"
+                  ? "bg-primary text-primary-foreground shadow-md font-black"
                   : "bg-slate-50 text-slate-600 hover:bg-sky-50 hover:text-sky-700"
               }`}
             >
@@ -257,7 +257,7 @@ function SavedPlacesPage() {
               onClick={() => setActiveTab("routes")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "routes"
-                  ? "bg-sky-500 text-white shadow-md font-black"
+                  ? "bg-primary text-primary-foreground shadow-md font-black"
                   : "bg-slate-50 text-slate-600 hover:bg-sky-50 hover:text-sky-700"
               }`}
             >
@@ -279,7 +279,7 @@ function SavedPlacesPage() {
               onClick={() => setActiveTab("events")}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 activeTab === "events"
-                  ? "bg-sky-500 text-white shadow-md font-black"
+                  ? "bg-primary text-primary-foreground shadow-md font-black"
                   : "bg-slate-50 text-slate-600 hover:bg-sky-50 hover:text-sky-700"
               }`}
             >
@@ -345,7 +345,7 @@ function SavedPlacesPage() {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold transition shrink-0 cursor-pointer ${
                       isSelected
-                        ? "bg-sky-500 text-white font-extrabold shadow-sm"
+                        ? "bg-primary text-primary-foreground font-extrabold shadow-sm"
                         : "bg-white border border-slate-200 text-slate-600 hover:border-sky-300 hover:text-sky-600"
                     }`}
                   >
@@ -376,7 +376,7 @@ function SavedPlacesPage() {
                 </div>
                 {savedPlaces.length === 0 ? (
                   <Link to="/places">
-                    <Button className="rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs px-5 py-2.5 shadow-md shadow-sky-500/20">
+                    <Button className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs px-5 py-2.5 shadow-md shadow-sky-500/20">
                       <Compass className="size-4 mr-2" />
                       Explore Tamil Nadu Places
                     </Button>
@@ -496,7 +496,7 @@ function SavedPlacesPage() {
                           >
                             <Button
                               size="sm"
-                              className="w-full rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs shadow-sm cursor-pointer"
+                              className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-sm cursor-pointer"
                             >
                               <Navigation className="size-3 mr-1" />
                               Route
@@ -518,7 +518,7 @@ function SavedPlacesPage() {
             {savedDrives.length > 0 && (
               <div className="space-y-3" data-testid="saved-drives">
                 <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <Navigation className="size-4 text-emerald-600" /> Saved drives
+                  <Navigation className="size-4 text-sky-600" /> Saved drives
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {savedDrives.map((d) => (
@@ -538,7 +538,7 @@ function SavedPlacesPage() {
                         href={driveHref(d)}
                         target="_blank"
                         rel="noreferrer"
-                        className="shrink-0 px-3 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                        className="shrink-0 px-3 py-2 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-black"
                       >
                         Start drive
                       </a>
@@ -560,7 +560,7 @@ function SavedPlacesPage() {
             )}
             {savedRoutes.length === 0 && savedDrives.length > 0 ? null : savedRoutes.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821] p-12 text-center shadow-sm space-y-4">
-                <div className="inline-flex size-16 place-items-center rounded-3xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+                <div className="inline-flex size-16 place-items-center rounded-3xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
                   <RouteIcon className="size-8" />
                 </div>
                 <div className="max-w-md mx-auto">
@@ -573,7 +573,7 @@ function SavedPlacesPage() {
                 </div>
                 <div className="flex items-center justify-center gap-3">
                   <Link to="/routes">
-                    <Button className="rounded-2xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white dark:text-black font-black text-xs px-5 py-2.5">
+                    <Button className="rounded-2xl bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-black text-xs px-5 py-2.5">
                       <RouteIcon className="size-4 mr-2" />
                       Plan Road Trip Route
                     </Button>
@@ -583,7 +583,7 @@ function SavedPlacesPage() {
                       variant="outline"
                       className="rounded-2xl border-slate-200 dark:border-white/15 text-xs font-bold px-4 py-2.5"
                     >
-                      <Sparkles className="size-4 mr-1.5 text-emerald-500" />
+                      <Sparkles className="size-4 mr-1.5 text-sky-500" />
                       AI Trip Planner
                     </Button>
                   </Link>
@@ -598,7 +598,7 @@ function SavedPlacesPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-bold border border-emerald-500/20 mb-2">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 font-mono text-xs font-bold border border-sky-500/20 mb-2">
                           <RouteIcon className="size-3" />
                           <span>{route.status}</span>
                         </div>
@@ -630,7 +630,7 @@ function SavedPlacesPage() {
                       >
                         <Button
                           size="sm"
-                          className="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white dark:text-black font-extrabold text-xs"
+                          className="w-full rounded-xl bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-extrabold text-xs"
                         >
                           <Navigation className="size-3 mr-1.5" />
                           Open in Fullscreen Map
@@ -649,7 +649,7 @@ function SavedPlacesPage() {
           <div className="space-y-6">
             {savedEventIds.length === 0 ? (
               <div className="text-center py-20 bg-white dark:bg-[#121821] rounded-3xl border border-dashed border-slate-300 dark:border-white/10 p-8 space-y-4">
-                <div className="size-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+                <div className="size-16 rounded-full bg-sky-500/10 text-sky-500 flex items-center justify-center mx-auto">
                   <Calendar className="size-8" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
@@ -659,7 +659,7 @@ function SavedPlacesPage() {
                   Explore group trips, music concerts, temple festivals, and marathons happening across Tamil Nadu and bookmark them to your personal schedule.
                 </p>
                 <Link to="/events">
-                  <Button className="rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-6">
+                  <Button className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6">
                     <Sparkles className="size-4 mr-2" />
                     Discover Tamil Nadu Events →
                   </Button>

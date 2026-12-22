@@ -287,17 +287,17 @@ export function DistrictPlacesAdminModule() {
   };
 
   return (
-    <div className="space-y-6 text-zinc-100">
+    <div className="space-y-6 text-slate-800">
       {/* Top Header Card */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-zinc-900 border border-zinc-800 shadow-xl">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-3xl bg-white border border-sky-100 shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-mono font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/30 text-xs font-mono font-bold">
             <Building2 className="size-3.5" /> 38 DISTRICT TABLES & SUPABASE SYNC
           </div>
-          <h2 className="text-2xl font-black text-white tracking-tight mt-2 font-serif">
+          <h2 className="text-2xl font-black text-slate-900 tracking-tight mt-2 font-serif">
             District-Wise Places Management Table
           </h2>
-          <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
+          <p className="text-xs text-slate-600 mt-1 max-w-2xl">
             Add, modify, or delete places categorized into Tourist Spots, Food, Temples, Hills, Falls, and Beaches across any of the 38 districts of Tamil Nadu.
           </p>
         </div>
@@ -308,9 +308,9 @@ export function DistrictPlacesAdminModule() {
             variant="outline"
             size="sm"
             disabled={isSyncingSupabase}
-            className="border-zinc-700 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs rounded-xl font-bold cursor-pointer"
+            className="border-sky-100 bg-sky-50 hover:bg-sky-50 text-slate-800 text-xs rounded-xl font-bold cursor-pointer"
           >
-            <RefreshCw className={`size-3.5 mr-1.5 ${isSyncingSupabase ? "animate-spin text-amber-400" : ""}`} />
+            <RefreshCw className={`size-3.5 mr-1.5 ${isSyncingSupabase ? "animate-spin text-amber-700" : ""}`} />
             {isSyncingSupabase ? "Syncing Supabase..." : "Sync All to Supabase"}
           </Button>
 
@@ -327,26 +327,26 @@ export function DistrictPlacesAdminModule() {
       {/* Main Workspace: District Selector Left + Places Table Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: District List (3 cols) */}
-        <div className="lg:col-span-4 rounded-3xl bg-zinc-900/90 border border-zinc-800 p-4 space-y-4">
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-800">
+        <div className="lg:col-span-4 rounded-3xl bg-white border border-sky-100 p-4 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-sky-100">
             <div>
-              <h3 className="font-bold text-sm text-white">Select District Table</h3>
-              <p className="text-xs text-zinc-400">{districtList.length} Tamil Nadu Districts</p>
+              <h3 className="font-bold text-sm text-slate-900">Select District Table</h3>
+              <p className="text-xs text-slate-600">{districtList.length} Tamil Nadu Districts</p>
             </div>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 border border-amber-500/30 text-xs font-mono font-bold">
               38 Active
             </span>
           </div>
 
           {/* Search Districts */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-600" />
             <input
               type="text"
               placeholder="Search district (e.g. Virudhunagar, Nilgiris)..."
               value={districtSearch}
               onChange={(e) => setDistrictSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-sky-50 border border-sky-100 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -361,16 +361,16 @@ export function DistrictPlacesAdminModule() {
                   className={`w-full text-left p-3 rounded-2xl transition-all flex items-center justify-between cursor-pointer ${
                     isSelected
                       ? "bg-amber-500 text-zinc-950 font-bold shadow-md shadow-amber-500/20"
-                      : "bg-zinc-950/60 hover:bg-zinc-800 text-zinc-300 border border-zinc-800/80"
+                      : "bg-sky-50 hover:bg-sky-50 text-slate-700 border border-sky-100"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
                     <span className="text-base">{isSelected ? "📍" : "🏛️"}</span>
                     <div className="truncate">
-                      <p className={`text-xs truncate ${isSelected ? "text-zinc-950 font-bold" : "text-white font-medium"}`}>
+                      <p className={`text-xs truncate ${isSelected ? "text-zinc-950 font-bold" : "text-slate-900 font-medium"}`}>
                         {d.name.replace(/\s+District$/i, "")}
                       </p>
-                      <p className={`text-xs truncate ${isSelected ? "text-zinc-900/80" : "text-zinc-500"}`}>
+                      <p className={`text-xs truncate ${isSelected ? "text-zinc-900/80" : "text-slate-600"}`}>
                         {d.region}
                       </p>
                     </div>
@@ -379,8 +379,8 @@ export function DistrictPlacesAdminModule() {
                   <span
                     className={`px-2 py-0.5 rounded-full text-xs font-mono font-bold shrink-0 ${
                       isSelected
-                        ? "bg-zinc-950 text-amber-300"
-                        : "bg-zinc-800 text-zinc-400"
+                        ? "bg-sky-50 text-amber-700"
+                        : "bg-sky-50 text-slate-600"
                     }`}
                   >
                     {d.spots.length} spots
@@ -394,35 +394,35 @@ export function DistrictPlacesAdminModule() {
         {/* Right Column: District Places Table & Inspector (8 cols) */}
         <div className="lg:col-span-8 space-y-5">
           {/* Active District Banner & Filter Bar */}
-          <div className="p-5 rounded-3xl bg-zinc-900 border border-zinc-800 space-y-4">
+          <div className="p-5 rounded-3xl bg-white border border-sky-100 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-xl font-bold text-white font-display">
+                  <h3 className="text-xl font-bold text-slate-900 font-display">
                     {currentDistrict.name} Table
                   </h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">
+                  <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold">
                     {currentDistrict.spots.length} Places Total
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-0.5">{currentDistrict.tagline}</p>
+                <p className="text-xs text-slate-600 mt-0.5">{currentDistrict.tagline}</p>
               </div>
 
               {/* Spot Search */}
               <div className="relative w-full sm:w-64">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-zinc-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-600" />
                 <input
                   type="text"
                   placeholder="Filter places in this district..."
                   value={spotSearch}
                   onChange={(e) => setSpotSearch(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus:outline-none focus:border-amber-500"
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-sky-50 border border-sky-100 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-2 border-t border-zinc-800/80">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-2 border-t border-sky-100">
               {[
                 { key: "all", label: "All Spots", icon: "📍" },
                 { key: "tourist-spots", label: "Tourist", icon: "🏛️" },
@@ -440,7 +440,7 @@ export function DistrictPlacesAdminModule() {
                     className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       isActive
                         ? "bg-amber-500 text-zinc-950 font-bold"
-                        : "bg-zinc-950 text-zinc-400 hover:text-white border border-zinc-800"
+                        : "bg-sky-50 text-slate-600 hover:text-slate-900 border border-sky-100"
                     }`}
                   >
                     <span className="mr-1">{tab.icon}</span>
@@ -452,11 +452,11 @@ export function DistrictPlacesAdminModule() {
           </div>
 
           {/* Places Table */}
-          <div className="rounded-3xl border border-zinc-800 bg-zinc-900/90 overflow-hidden shadow-2xl">
+          <div className="rounded-3xl border border-sky-100 bg-white overflow-hidden shadow-2xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-zinc-800 bg-zinc-950/80 text-xs font-mono uppercase text-zinc-400">
+                  <tr className="border-b border-sky-100 bg-sky-50 text-xs font-mono uppercase text-slate-600">
                     <th className="py-3 px-4">Place Name & Image</th>
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4 hidden md:table-cell">Coordinates</th>
@@ -464,13 +464,13 @@ export function DistrictPlacesAdminModule() {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-zinc-800/60">
+                <tbody className="divide-y divide-sky-100">
                   {filteredSpots.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="py-10 text-center text-zinc-400">
+                      <td colSpan={5} className="py-10 text-center text-slate-600">
                         <Compass className="size-8 mx-auto text-zinc-600 mb-2" />
                         <p className="font-semibold">No places found in {currentDistrict.name} matching filter.</p>
-                        <p className="text-xs text-zinc-500 mt-1">Click "Add Place" above to add new tourist spots, food shops, or temples.</p>
+                        <p className="text-xs text-slate-600 mt-1">Click "Add Place" above to add new tourist spots, food shops, or temples.</p>
                       </td>
                     </tr>
                   ) : (
@@ -490,14 +490,14 @@ export function DistrictPlacesAdminModule() {
                               <img
                                 src={spot.image}
                                 alt={spot.name}
-                                className="size-11 rounded-xl object-cover shrink-0 border border-zinc-800"
+                                className="size-11 rounded-xl object-cover shrink-0 border border-sky-100"
                                 loading="lazy"
                               />
                               <div>
-                                <p className="font-bold text-white text-sm hover:text-amber-400 transition-colors">
+                                <p className="font-bold text-slate-900 text-sm hover:text-amber-700 transition-colors">
                                   {spot.name}
                                 </p>
-                                <p className="text-xs text-zinc-400 line-clamp-1 max-w-[220px]">
+                                <p className="text-xs text-slate-600 line-clamp-1 max-w-[220px]">
                                   {spot.tagline}
                                 </p>
                               </div>
@@ -506,7 +506,7 @@ export function DistrictPlacesAdminModule() {
 
                           {/* Category Badge */}
                           <td className="py-3 px-4 whitespace-nowrap">
-                            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-800 border border-zinc-700 text-zinc-200">
+                            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 border border-sky-100 text-slate-800">
                               {spot.category === "tourist-spots" && "🏛️ Tourist"}
                               {spot.category === "food-spots" && "🍲 Food"}
                               {spot.category === "temples" && "🛕 Temple"}
@@ -518,14 +518,14 @@ export function DistrictPlacesAdminModule() {
                           </td>
 
                           {/* Coordinates */}
-                          <td className="py-3 px-4 hidden md:table-cell text-zinc-400 font-mono text-xs whitespace-nowrap">
+                          <td className="py-3 px-4 hidden md:table-cell text-slate-600 font-mono text-xs whitespace-nowrap">
                             {spot.latitude.toFixed(4)}, {spot.longitude.toFixed(4)}
                           </td>
 
                           {/* Rating */}
                           <td className="py-3 px-4 text-center whitespace-nowrap">
-                            <div className="inline-flex items-center gap-1 font-bold text-amber-400">
-                              <Star className="size-3 fill-amber-400 text-amber-400" />
+                            <div className="inline-flex items-center gap-1 font-bold text-amber-700">
+                              <Star className="size-3 fill-amber-400 text-amber-700" />
                               <span>{spot.rating}</span>
                             </div>
                           </td>
@@ -535,14 +535,14 @@ export function DistrictPlacesAdminModule() {
                             <div className="inline-flex items-center gap-1.5">
                               <button
                                 onClick={() => handleOpenEditModal(spot)}
-                                className="p-1.5 rounded-lg bg-zinc-800 hover:bg-amber-500 hover:text-zinc-950 text-zinc-300 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-sky-50 hover:bg-amber-500 hover:text-zinc-950 text-slate-700 transition-colors cursor-pointer"
                                 title="Edit Place"
                               >
                                 <Edit className="size-3.5" />
                               </button>
                               <button
                                 onClick={() => handleDeleteSpot(spot)}
-                                className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-400 border border-rose-500/20 transition-colors cursor-pointer"
+                                className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 hover:text-slate-900 text-rose-700 border border-rose-500/20 transition-colors cursor-pointer"
                                 title="Delete Place"
                               >
                                 <Trash2 className="size-3.5" />
@@ -560,13 +560,13 @@ export function DistrictPlacesAdminModule() {
 
           {/* Place Inspector Drawer / Details Card */}
           {inspectSpot && (
-            <div className="p-6 rounded-3xl bg-zinc-900 border border-zinc-800 shadow-xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+            <div className="p-6 rounded-3xl bg-white border border-sky-100 shadow-xl space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <div className="flex items-center gap-3">
                   <span className="text-xl">🔍</span>
                   <div>
-                    <h4 className="font-bold text-base text-white">{inspectSpot.name}</h4>
-                    <p className="text-xs text-amber-400 font-mono">{inspectSpot.categoryLabel} • {currentDistrict.name}</p>
+                    <h4 className="font-bold text-base text-slate-900">{inspectSpot.name}</h4>
+                    <p className="text-xs text-amber-700 font-mono">{inspectSpot.categoryLabel} • {currentDistrict.name}</p>
                   </div>
                 </div>
 
@@ -575,7 +575,7 @@ export function DistrictPlacesAdminModule() {
                     onClick={() => handleOpenEditModal(inspectSpot)}
                     size="sm"
                     variant="outline"
-                    className="border-zinc-700 bg-zinc-800 text-xs rounded-xl font-bold cursor-pointer"
+                    className="border-sky-100 bg-sky-50 text-xs rounded-xl font-bold cursor-pointer"
                   >
                     <Edit className="size-3 mr-1" /> Edit
                   </Button>
@@ -583,32 +583,32 @@ export function DistrictPlacesAdminModule() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="h-44 rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-800">
+                <div className="h-44 rounded-2xl overflow-hidden bg-sky-50 border border-sky-100">
                   <img src={inspectSpot.image} alt={inspectSpot.name} className="size-full object-cover" />
                 </div>
 
                 <div className="md:col-span-2 space-y-3 text-xs">
                   <div>
-                    <span className="text-zinc-500 uppercase tracking-widest text-xs font-mono">Description:</span>
-                    <p className="text-zinc-300 mt-0.5 leading-relaxed">{inspectSpot.description}</p>
+                    <span className="text-slate-600 uppercase tracking-widest text-xs font-mono">Description:</span>
+                    <p className="text-slate-700 mt-0.5 leading-relaxed">{inspectSpot.description}</p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-800 text-xs">
+                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-sky-100 text-xs">
                     <div>
-                      <span className="text-zinc-500">Address:</span>
-                      <p className="text-zinc-300 font-medium">{inspectSpot.address}</p>
+                      <span className="text-slate-600">Address:</span>
+                      <p className="text-slate-700 font-medium">{inspectSpot.address}</p>
                     </div>
                     <div>
-                      <span className="text-zinc-500">Timings:</span>
-                      <p className="text-zinc-300 font-medium">{inspectSpot.timings}</p>
+                      <span className="text-slate-600">Timings:</span>
+                      <p className="text-slate-700 font-medium">{inspectSpot.timings}</p>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-zinc-800">
-                    <span className="text-zinc-500 text-xs font-mono uppercase">Highlights:</span>
+                  <div className="pt-2 border-t border-sky-100">
+                    <span className="text-slate-600 text-xs font-mono uppercase">Highlights:</span>
                     <div className="flex flex-wrap gap-1 mt-1">
                       {inspectSpot.highlights.map((h, i) => (
-                        <span key={i} className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-xs">
+                        <span key={i} className="px-2 py-0.5 rounded bg-sky-50 text-slate-700 text-xs">
                           ✓ {h}
                         </span>
                       ))}
@@ -624,21 +624,21 @@ export function DistrictPlacesAdminModule() {
       {/* ADD / EDIT MODAL */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-zinc-800">
+          <div className="w-full max-w-2xl bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-sky-100">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">{isEditing ? "✏️" : "✨"}</span>
                 <div>
-                  <h3 className="font-bold text-lg text-white">
+                  <h3 className="font-bold text-lg text-slate-900">
                     {isEditing ? `Edit "${editingSpot?.name}"` : `Add New Place to ${currentDistrict.name}`}
                   </h3>
-                  <p className="text-xs text-zinc-400">Save directly to {currentDistrict.name} collection table & Supabase</p>
+                  <p className="text-xs text-slate-600">Save directly to {currentDistrict.name} collection table & Supabase</p>
                 </div>
               </div>
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-full hover:bg-zinc-800 text-zinc-400 hover:text-white transition"
+                className="p-1.5 rounded-full hover:bg-sky-50 text-slate-600 hover:text-slate-900 transition"
               >
                 <X className="size-4" />
               </button>
@@ -648,24 +648,24 @@ export function DistrictPlacesAdminModule() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Place Name */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Place / Spot Name *</label>
+                  <label className="font-semibold text-slate-700">Place / Spot Name *</label>
                   <input
                     type="text"
                     required
                     value={formData.name || ""}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Srivilliputhur Andal Temple"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Category */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Category *</label>
+                  <label className="font-semibold text-slate-700">Category *</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value as DistrictSpot["category"] })}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 focus:outline-none focus:border-amber-500"
                   >
                     <option value="tourist-spots">🏛️ Tourist Spot</option>
                     <option value="food-spots">🍲 Food & Sweets</option>
@@ -681,98 +681,98 @@ export function DistrictPlacesAdminModule() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Category Label */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Category Sub-Label</label>
+                  <label className="font-semibold text-slate-700">Category Sub-Label</label>
                   <input
                     type="text"
                     value={formData.categoryLabel || ""}
                     onChange={(e) => setFormData({ ...formData, categoryLabel: e.target.value })}
                     placeholder="e.g. 192ft State Emblem Tower, GI Sweet"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Tagline */}
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Short Tagline</label>
+                  <label className="font-semibold text-slate-700">Short Tagline</label>
                   <input
                     type="text"
                     value={formData.tagline || ""}
                     onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
                     placeholder="One-line summary of this destination"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Description */}
               <div className="space-y-1">
-                <label className="font-semibold text-zinc-300">Detailed Description</label>
+                <label className="font-semibold text-slate-700">Detailed Description</label>
                 <textarea
                   rows={3}
                   value={formData.description || ""}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Provide comprehensive travel context, history, and experience details..."
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               {/* Coordinates */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Latitude (decimal)</label>
+                  <label className="font-semibold text-slate-700">Latitude (decimal)</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.latitude || 0}
                     onChange={(e) => setFormData({ ...formData, latitude: parseFloat(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 focus:outline-none focus:border-amber-500"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Longitude (decimal)</label>
+                  <label className="font-semibold text-slate-700">Longitude (decimal)</label>
                   <input
                     type="number"
                     step="any"
                     value={formData.longitude || 0}
                     onChange={(e) => setFormData({ ...formData, longitude: parseFloat(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Photo URL */}
               <div className="space-y-1">
-                <label className="font-semibold text-zinc-300">Image Photo URL</label>
+                <label className="font-semibold text-slate-700">Image Photo URL</label>
                 <input
                   type="url"
                   value={formData.image || ""}
                   onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                 />
               </div>
 
               {/* Address & Timings */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Address / Location</label>
+                  <label className="font-semibold text-slate-700">Address / Location</label>
                   <input
                     type="text"
                     value={formData.address || ""}
                     onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                     placeholder="e.g. Car Street, Srivilliputhur 626125"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Timings</label>
+                  <label className="font-semibold text-slate-700">Timings</label>
                   <input
                     type="text"
                     value={formData.timings || ""}
                     onChange={(e) => setFormData({ ...formData, timings: e.target.value })}
                     placeholder="e.g. 06:00 AM – 08:30 PM Daily"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -780,35 +780,35 @@ export function DistrictPlacesAdminModule() {
               {/* Highlights & Must Try */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Highlights (comma separated)</label>
+                  <label className="font-semibold text-slate-700">Highlights (comma separated)</label>
                   <input
                     type="text"
                     value={highlightInput}
                     onChange={(e) => setHighlightInput(e.target.value)}
                     placeholder="192ft Emblem Tower, Chola Frescoes, Family Friendly"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-zinc-300">Must Try / Specialties (comma separated)</label>
+                  <label className="font-semibold text-slate-700">Must Try / Specialties (comma separated)</label>
                   <input
                     type="text"
                     value={mustTryInput}
                     onChange={(e) => setMustTryInput(e.target.value)}
                     placeholder="Fresh Milk Palkova, Ennai Parotta"
-                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-amber-500"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Modal Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-sky-100">
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setIsModalOpen(false)}
-                  className="border-zinc-700 bg-zinc-800 text-zinc-300 text-xs rounded-xl"
+                  className="border-sky-100 bg-sky-50 text-slate-700 text-xs rounded-xl"
                 >
                   Cancel
                 </Button>

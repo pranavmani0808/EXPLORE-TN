@@ -296,11 +296,11 @@ function AdminOperationsCenter() {
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-border pb-6">
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-600 dark:text-sky-700 border border-sky-500/20">
+                <span className="h-2 w-2 rounded-full bg-sky-500 animate-pulse" />
                 EXPLORETN TRAVEL INTELLIGENCE CMS
               </span>
-              <span className="text-xs text-muted-foreground font-mono">v3.5 Control Center</span>
+              <span className="text-xs opacity-75 font-mono">v3.5 Control Center</span>
             </div>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl font-serif">
               Geospatial Operations & Travel Intelligence Portal
@@ -312,7 +312,7 @@ function AdminOperationsCenter() {
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
               Refresh Telemetry
             </Button>
-            <Button size="sm" onClick={() => setActiveSection("district_places")} className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm cursor-pointer">
+            <Button size="sm" onClick={() => setActiveSection("district_places")} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm cursor-pointer">
               <Plus className="h-4 w-4" /> Add Place in District
             </Button>
           </div>
@@ -385,12 +385,12 @@ function AdminOperationsCenter() {
                             </div>
                             {item.badge ? (
                               <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${
-                                isActive ? "bg-primary-foreground text-primary" : "bg-emerald-500/10 text-emerald-600"
+                                isActive ? "bg-primary-foreground text-primary" : "bg-sky-500/10 text-sky-600"
                               }`}>
                                 {item.badge}
                               </span>
                             ) : item.count !== undefined ? (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -433,7 +433,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined && (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             )}
                           </button>
                         );
@@ -476,7 +476,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge && (
-                              <span className="rounded-full bg-amber-500/10 text-amber-500 px-2 py-0.5 text-xs font-bold">
+                              <span className="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-xs font-bold">
                                 {item.badge}
                               </span>
                             )}
@@ -520,7 +520,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined ? (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -564,9 +564,9 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge ? (
-                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-xs font-bold">{item.badge}</span>
+                              <span className="rounded-full bg-sky-100 text-sky-800 px-2 py-0.5 text-xs font-bold">{item.badge}</span>
                             ) : item.count !== undefined ? (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -609,7 +609,7 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.count !== undefined && (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             )}
                           </button>
                         );
@@ -696,11 +696,11 @@ function AdminOperationsCenter() {
                               <span>{item.label}</span>
                             </div>
                             {item.badge ? (
-                              <span className="rounded-full bg-emerald-500/10 text-emerald-600 px-2 py-0.5 text-xs font-bold">
+                              <span className="rounded-full bg-sky-100 text-sky-800 px-2 py-0.5 text-xs font-bold">
                                 {item.badge}
                               </span>
                             ) : item.count !== undefined ? (
-                              <span className="text-xs text-muted-foreground font-mono">{item.count}</span>
+                              <span className="text-xs opacity-75 font-mono">{item.count}</span>
                             ) : null}
                           </button>
                         );
@@ -765,7 +765,7 @@ function AdminOperationsCenter() {
                     <h3 className="text-xl font-bold text-foreground font-serif">Activities & Adventures</h3>
                     <p className="text-xs text-muted-foreground">Manage adventure trails, safaris, watersports, and outdoor excursions across Tamil Nadu.</p>
                   </div>
-                  <Button size="sm" onClick={() => setShowAddActivityModal(true)} className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                  <Button size="sm" onClick={() => setShowAddActivityModal(true)} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer">
                     <Plus className="h-4 w-4" /> Add Activity
                   </Button>
                 </div>
@@ -889,7 +889,7 @@ function AdminOperationsCenter() {
                         </div>
                         <div className="flex justify-end gap-2 pt-2">
                           <Button type="button" variant="outline" size="sm" onClick={() => setShowAddActivityModal(false)}>Cancel</Button>
-                          <Button type="submit" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">Save Activity</Button>
+                          <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">Save Activity</Button>
                         </div>
                       </form>
                     </div>
@@ -906,7 +906,7 @@ function AdminOperationsCenter() {
                     <h3 className="text-xl font-bold text-foreground font-serif">Events & Cultural Festivals</h3>
                     <p className="text-xs text-muted-foreground">Manage festivals, temple celebrations, cultural carnivals, and food expos.</p>
                   </div>
-                  <Button size="sm" onClick={() => setShowAddEventModal(true)} className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                  <Button size="sm" onClick={() => setShowAddEventModal(true)} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer">
                     <Plus className="h-4 w-4" /> Create Event
                   </Button>
                 </div>
@@ -1053,7 +1053,7 @@ function AdminOperationsCenter() {
                         </div>
                         <div className="flex justify-end gap-2 pt-2">
                           <Button type="button" variant="outline" size="sm" onClick={() => setShowAddEventModal(false)}>Cancel</Button>
-                          <Button type="submit" size="sm" className="bg-emerald-600 hover:bg-emerald-700 text-white">Publish Event</Button>
+                          <Button type="submit" size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">Publish Event</Button>
                         </div>
                       </form>
                     </div>
@@ -1129,7 +1129,7 @@ function AdminOperationsCenter() {
                       }
                       toast.success("AI Configuration saved successfully.");
                     }}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
                   >
                     Save AI Configurations
                   </Button>
@@ -1152,7 +1152,7 @@ function AdminOperationsCenter() {
                     <h3 className="text-xl font-bold text-foreground font-serif">Users & RBAC Permission Matrix</h3>
                     <p className="text-xs text-muted-foreground">Manage user roles, admin access, and security permissions.</p>
                   </div>
-                  <Button size="sm" onClick={() => setIsUserModalOpen(true)} className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+                  <Button size="sm" onClick={() => setIsUserModalOpen(true)} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer">
                     <Plus className="h-4 w-4" /> Add User
                   </Button>
                 </div>
@@ -1201,7 +1201,7 @@ function AdminOperationsCenter() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="rounded-xl border border-border p-4 bg-background space-y-3">
-                    <h4 className="font-bold text-sm text-emerald-400">🔥 Top Searched Queries</h4>
+                    <h4 className="font-bold text-sm text-sky-700">🔥 Top Searched Queries</h4>
                     <div className="space-y-2 text-xs font-mono">
                       <div className="flex justify-between"><span>"Kodaikanal"</span><span className="font-bold">1,420 searches</span></div>
                       <div className="flex justify-between"><span>"Places near Madurai"</span><span className="font-bold">980 searches</span></div>
@@ -1211,7 +1211,7 @@ function AdminOperationsCenter() {
                   </div>
 
                   <div className="rounded-xl border border-border p-4 bg-background space-y-3">
-                    <h4 className="font-bold text-sm text-amber-400">⚠ No-Result Searches (Content Opportunities)</h4>
+                    <h4 className="font-bold text-sm text-amber-700">⚠ No-Result Searches (Content Opportunities)</h4>
                     <div className="space-y-2 text-xs font-mono">
                       <div className="flex justify-between"><span>"Jigarthanda recipe spots"</span><span className="font-bold text-amber-500">140 queries</span></div>
                       <div className="flex justify-between"><span>"Dhanushkodi night camping"</span><span className="font-bold text-amber-500">95 queries</span></div>
@@ -1239,13 +1239,13 @@ function AdminOperationsCenter() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="p-1 rounded bg-emerald-500/10 text-emerald-500"><BarChart3 className="size-4" /></span>
+                        <span className="p-1 rounded bg-sky-500/10 text-sky-500"><BarChart3 className="size-4" /></span>
                         <h3 className="text-xl font-bold text-foreground font-serif">Live Platform Analytics & Telemetry</h3>
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5">Real-time dynamic traffic, user interactions, and catalog distribution across Tamil Nadu.</p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 border border-emerald-500/20">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-600 border border-sky-500/20">
+                      <span className="h-2 w-2 rounded-full bg-sky-500 animate-pulse" />
                       Live Feed
                     </span>
                   </div>
@@ -1254,7 +1254,7 @@ function AdminOperationsCenter() {
                     <div className="p-4 rounded-xl border border-border bg-background">
                       <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">ACTIVE USERS TODAY</div>
                       <div className="text-2xl font-black text-foreground mt-1 font-mono">{activeUsersCount}</div>
-                      <div className="text-xs text-emerald-500 font-semibold mt-1">● Authenticated</div>
+                      <div className="text-xs text-sky-500 font-semibold mt-1">● Authenticated</div>
                     </div>
                     <div className="p-4 rounded-xl border border-border bg-background">
                       <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider">REGISTERED PLACES</div>
@@ -1325,8 +1325,8 @@ function AdminOperationsCenter() {
                 </h3>
 
                 <div className="space-y-3 text-xs">
-                  <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-300 font-medium">🟠 Coordinates verified for 38 District Places</div>
-                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 font-medium">🔵 User reviews and community submissions active</div>
+                  <div className="p-3 rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-700 font-medium">🟠 Coordinates verified for 38 District Places</div>
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-sky-700 font-medium">🔵 User reviews and community submissions active</div>
                 </div>
               </div>
             )}
@@ -1361,7 +1361,7 @@ function AdminOperationsCenter() {
                       }
                       toast.success("System settings updated successfully.");
                     }}
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer"
                   >
                     Save System Settings
                   </Button>
@@ -1374,16 +1374,16 @@ function AdminOperationsCenter() {
               <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-6">
                 <div className="border-b border-border pb-4">
                   <h3 className="text-xl font-bold text-foreground font-serif flex items-center gap-2">
-                    <Activity className="h-5 w-5 text-emerald-500" /> System Health & Latency Telemetry
+                    <Activity className="h-5 w-5 text-sky-500" /> System Health & Latency Telemetry
                   </h3>
                   <p className="text-xs text-muted-foreground">Real-time status monitor of core microservices & API endpoints.</p>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center"><div className="font-bold text-emerald-400">API Gateway</div><div className="text-lg font-black text-white mt-1">🟢 24ms</div></div>
-                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center"><div className="font-bold text-emerald-400">Database</div><div className="text-lg font-black text-white mt-1">🟢 8ms</div></div>
-                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center"><div className="font-bold text-emerald-400">AI Engine</div><div className="text-lg font-black text-white mt-1">🟢 1.8s</div></div>
-                  <div className="p-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-center"><div className="font-bold text-emerald-400">Supabase Auth</div><div className="text-lg font-black text-white mt-1">🟢 Online</div></div>
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-center"><div className="font-bold text-sky-700">API Gateway</div><div className="text-lg font-black text-slate-900 mt-1">🟢 24ms</div></div>
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-center"><div className="font-bold text-sky-700">Database</div><div className="text-lg font-black text-slate-900 mt-1">🟢 8ms</div></div>
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-center"><div className="font-bold text-sky-700">AI Engine</div><div className="text-lg font-black text-slate-900 mt-1">🟢 1.8s</div></div>
+                  <div className="p-3 rounded-xl border border-sky-500/30 bg-sky-500/10 text-center"><div className="font-bold text-sky-700">Supabase Auth</div><div className="text-lg font-black text-slate-900 mt-1">🟢 Online</div></div>
                 </div>
               </div>
             )}

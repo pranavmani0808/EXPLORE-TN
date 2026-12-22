@@ -92,23 +92,23 @@ export function GeospatialSafetyModule() {
   const wildlifeInfo = activeRoute.wildlifeKey ? CANONICAL_WILDLIFE_CORRIDORS[activeRoute.wildlifeKey] : null;
 
   return (
-    <div className="space-y-6 font-sans text-slate-100">
+    <div className="space-y-6 font-sans text-slate-800">
       {/* Top Banner: Multi-Source Pipeline Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
+            <span className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
               <ShieldAlert className="size-4" /> GEOSPATIAL SAFETY & ROAD INTELLIGENCE PIPELINE
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-2 font-mono">
+          <p className="text-xs text-slate-600 mt-2 font-mono">
             Automated OSM Geometry + DEM Elevation Model + Government Alert Feed (TN Highways, Forest Dept, SDMA)
           </p>
         </div>
 
         <Button
           onClick={() => setShowNewAlertModal(true)}
-          className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-500/20"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-sky-500/20"
         >
           <Plus className="size-4" /> Ingest Official Alert
         </Button>
@@ -116,51 +116,51 @@ export function GeospatialSafetyModule() {
 
       {/* Multi-Source Pipeline Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono">
-        <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
-          <div className="flex items-center justify-between text-slate-400 mb-1">
+        <div className="bg-white border border-sky-100 rounded-2xl p-4 shadow-xl">
+          <div className="flex items-center justify-between text-slate-600 mb-1">
             <span className="text-xs font-bold uppercase">OPENSTREETMAP (OSM)</span>
-            <RouteIcon className="size-4 text-emerald-400" />
+            <RouteIcon className="size-4 text-sky-700" />
           </div>
-          <p className="text-xl font-black text-white">Base Geometry</p>
-          <p className="text-xs text-emerald-400 mt-1">● Auto Curvature Engine</p>
+          <p className="text-xl font-black text-slate-900">Base Geometry</p>
+          <p className="text-xs text-sky-700 mt-1">● Auto Curvature Engine</p>
         </div>
 
-        <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
-          <div className="flex items-center justify-between text-slate-400 mb-1">
+        <div className="bg-white border border-sky-100 rounded-2xl p-4 shadow-xl">
+          <div className="flex items-center justify-between text-slate-600 mb-1">
             <span className="text-xs font-bold uppercase">DEM ELEVATION MODEL</span>
-            <TrendingUp className="size-4 text-amber-400" />
+            <TrendingUp className="size-4 text-amber-700" />
           </div>
-          <p className="text-xl font-black text-amber-300">Gradient Sampling</p>
-          <p className="text-xs text-slate-400 mt-1">Elevation Δ / Distance</p>
+          <p className="text-xl font-black text-amber-700">Gradient Sampling</p>
+          <p className="text-xs text-slate-600 mt-1">Elevation Δ / Distance</p>
         </div>
 
-        <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
-          <div className="flex items-center justify-between text-slate-400 mb-1">
+        <div className="bg-white border border-sky-100 rounded-2xl p-4 shadow-xl">
+          <div className="flex items-center justify-between text-slate-600 mb-1">
             <span className="text-xs font-bold uppercase">GOVERNMENT ALERTS</span>
-            <ShieldCheck className="size-4 text-sky-400" />
+            <ShieldCheck className="size-4 text-sky-700" />
           </div>
-          <p className="text-xl font-black text-sky-300">HIGH Confidence</p>
-          <p className="text-xs text-slate-400 mt-1">TN Highways & Forest Dept</p>
+          <p className="text-xl font-black text-sky-700">HIGH Confidence</p>
+          <p className="text-xs text-slate-600 mt-1">TN Highways & Forest Dept</p>
         </div>
 
-        <div className="bg-[#121821] border border-white/15 rounded-2xl p-4 shadow-xl">
-          <div className="flex items-center justify-between text-slate-400 mb-1">
+        <div className="bg-white border border-sky-100 rounded-2xl p-4 shadow-xl">
+          <div className="flex items-center justify-between text-slate-600 mb-1">
             <span className="text-xs font-bold uppercase">WEATHER RADAR (IMD)</span>
-            <CloudRain className="size-4 text-purple-400" />
+            <CloudRain className="size-4 text-sky-700" />
           </div>
-          <p className="text-xl font-black text-purple-300">Live Warning Zones</p>
-          <p className="text-xs text-slate-400 mt-1">Short-lived Route Overlays</p>
+          <p className="text-xl font-black text-sky-700">Live Warning Zones</p>
+          <p className="text-xs text-slate-600 mt-1">Short-lived Route Overlays</p>
         </div>
       </div>
 
       {/* Main Feature: Automated Road Attribute & Elevation Profiler */}
-      <div className="bg-[#121821] border border-white/15 rounded-3xl p-6 shadow-2xl text-white space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-sky-100 pb-4">
           <div>
             <h3 className="text-base font-bold flex items-center gap-2">
-              <Compass className="size-5 text-emerald-400" /> Automatic Road Attribute & Hairpin Detector
+              <Compass className="size-5 text-sky-700" /> Automatic Road Attribute & Hairpin Detector
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5 font-mono">
+            <p className="text-xs text-slate-600 mt-0.5 font-mono">
               PostGIS Geometry Curve Derivation • Zero Manual Hairpin Entry
             </p>
           </div>
@@ -173,8 +173,8 @@ export function GeospatialSafetyModule() {
                 onClick={() => setSelectedRouteKey(key)}
                 className={`px-3 py-1.5 rounded-xl font-bold transition capitalize cursor-pointer ${
                   selectedRouteKey === key
-                    ? "bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20"
-                    : "bg-white/5 border border-white/10 text-slate-300 hover:text-white"
+                    ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
+                    : "bg-sky-50 border border-sky-100 text-slate-700 hover:text-slate-900"
                 }`}
               >
                 {presetRoutes[key].name.split(" ")[0]}
@@ -187,62 +187,62 @@ export function GeospatialSafetyModule() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Route Overview Cards */}
           <div className="lg:col-span-8 space-y-4 font-mono">
-            <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 bg-sky-50 border border-sky-100 rounded-2xl flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h4 className="text-lg font-bold text-white">{activeRoute.name}</h4>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  District: <strong className="text-amber-300">{activeRoute.district}</strong> • Route Length: <strong className="text-emerald-400">{activeRoute.distKm} km</strong>
+                <h4 className="text-lg font-bold text-slate-900">{activeRoute.name}</h4>
+                <p className="text-xs text-slate-600 mt-0.5">
+                  District: <strong className="text-amber-700">{activeRoute.district}</strong> • Route Length: <strong className="text-sky-700">{activeRoute.distKm} km</strong>
                 </p>
               </div>
 
-              <span className="px-3 py-1 bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold rounded-full">
+              <span className="px-3 py-1 bg-amber-500/15 text-amber-700 border border-amber-500/30 text-xs font-bold rounded-full">
                 Ghat Rating: {elevationAnalysis.ghatDifficulty}
               </span>
             </div>
 
             {/* Derived Parameters Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-xs text-slate-400 font-bold uppercase">HAIRPIN BENDS</span>
-                <p className="text-xl font-black text-amber-400">{elevationAnalysis.hairpinBendsCount} Bends</p>
-                <p className="text-xs text-slate-400">PostGIS Curvature &gt; 110°</p>
+              <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl space-y-1">
+                <span className="text-xs text-slate-600 font-bold uppercase">HAIRPIN BENDS</span>
+                <p className="text-xl font-black text-amber-700">{elevationAnalysis.hairpinBendsCount} Bends</p>
+                <p className="text-xs text-slate-600">PostGIS Curvature &gt; 110°</p>
               </div>
 
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-xs text-slate-400 font-bold uppercase">ELEVATION GAIN</span>
-                <p className="text-xl font-black text-emerald-400">+{elevationAnalysis.elevationGainMeters} m</p>
-                <p className="text-xs text-slate-400">{activeRoute.startElev}m → {activeRoute.endElev}m</p>
+              <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl space-y-1">
+                <span className="text-xs text-slate-600 font-bold uppercase">ELEVATION GAIN</span>
+                <p className="text-xl font-black text-sky-700">+{elevationAnalysis.elevationGainMeters} m</p>
+                <p className="text-xs text-slate-600">{activeRoute.startElev}m → {activeRoute.endElev}m</p>
               </div>
 
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-xs text-slate-400 font-bold uppercase">MAX GRADIENT</span>
-                <p className="text-xl font-black text-rose-400">{elevationAnalysis.maxGradientPercent}% Slope</p>
-                <p className="text-xs text-slate-400">{elevationAnalysis.steepSectionsCount} Steep Sections</p>
+              <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl space-y-1">
+                <span className="text-xs text-slate-600 font-bold uppercase">MAX GRADIENT</span>
+                <p className="text-xl font-black text-rose-700">{elevationAnalysis.maxGradientPercent}% Slope</p>
+                <p className="text-xs text-slate-600">{elevationAnalysis.steepSectionsCount} Steep Sections</p>
               </div>
 
-              <div className="p-3 bg-white/5 border border-white/10 rounded-xl space-y-1">
-                <span className="text-xs text-slate-400 font-bold uppercase">SIGNAL COVERAGE</span>
-                <p className="text-xl font-black text-sky-400">{activeRoute.networkWeakKm} km Weak</p>
-                <p className="text-xs text-slate-400">Low/No Signal Stretch</p>
+              <div className="p-3 bg-sky-50 border border-sky-100 rounded-xl space-y-1">
+                <span className="text-xs text-slate-600 font-bold uppercase">SIGNAL COVERAGE</span>
+                <p className="text-xl font-black text-sky-700">{activeRoute.networkWeakKm} km Weak</p>
+                <p className="text-xs text-slate-600">Low/No Signal Stretch</p>
               </div>
             </div>
 
             {/* Wildlife Reserve Restrictions Notice */}
             {wildlifeInfo && (
-              <div className="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-2xl space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-emerald-400">
+              <div className="p-4 bg-sky-50 border border-sky-500/30 rounded-2xl space-y-2">
+                <div className="flex items-center justify-between text-xs font-bold text-sky-700">
                   <span className="flex items-center gap-1.5">
                     <ShieldCheck className="size-4" /> Official Forest Reserve Notice: {wildlifeInfo.reserveName}
                   </span>
-                  <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full text-xs">
+                  <span className="px-2.5 py-0.5 bg-sky-500/20 text-sky-700 rounded-full text-xs">
                     Confidence: {(wildlifeInfo.confidence.score * 100).toFixed(0)}% ({wildlifeInfo.confidence.source})
                   </span>
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-700">
                   Protected Species: <strong>{wildlifeInfo.species.join(", ")}</strong> • Max Speed Limit: <strong>{wildlifeInfo.speedLimitKmph} km/h</strong>
                 </p>
                 {wildlifeInfo.nightPassRestricted && (
-                  <p className="text-xs font-bold text-amber-300 flex items-center gap-1">
+                  <p className="text-xs font-bold text-amber-700 flex items-center gap-1">
                     <Clock className="size-3.5" /> Night Closure Enforced: {wildlifeInfo.restrictionHours}
                   </p>
                 )}
@@ -251,35 +251,35 @@ export function GeospatialSafetyModule() {
           </div>
 
           {/* Right Column: Multi-Source Confidence Matrix */}
-          <div className="lg:col-span-4 bg-white/5 border border-white/10 rounded-2xl p-4 space-y-3 font-mono text-xs">
-            <h4 className="font-bold text-white border-b border-white/10 pb-2 flex items-center justify-between">
+          <div className="lg:col-span-4 bg-sky-50 border border-sky-100 rounded-2xl p-4 space-y-3 font-mono text-xs">
+            <h4 className="font-bold text-slate-900 border-b border-sky-100 pb-2 flex items-center justify-between">
               <span>Confidence Matrix</span>
-              <span className="text-emerald-400 text-xs">Weighted Evaluation</span>
+              <span className="text-sky-700 text-xs">Weighted Evaluation</span>
             </h4>
 
             <div className="space-y-2 text-xs">
-              <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
+              <div className="p-2.5 bg-sky-50 rounded-xl space-y-1 border border-sky-100">
                 <div className="flex justify-between font-bold">
-                  <span className="text-white">Government Official Alerts</span>
-                  <span className="text-emerald-400">98% (HIGH)</span>
+                  <span className="text-slate-900">Government Official Alerts</span>
+                  <span className="text-sky-700">98% (HIGH)</span>
                 </div>
-                <p className="text-slate-400 text-xs">TN Highways & Forest Checkpost Feeds</p>
+                <p className="text-slate-600 text-xs">TN Highways & Forest Checkpost Feeds</p>
               </div>
 
-              <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
+              <div className="p-2.5 bg-sky-50 rounded-xl space-y-1 border border-sky-100">
                 <div className="flex justify-between font-bold">
-                  <span className="text-white">OSM & DEM Geometry</span>
-                  <span className="text-emerald-400">88% (HIGH)</span>
+                  <span className="text-slate-900">OSM & DEM Geometry</span>
+                  <span className="text-sky-700">88% (HIGH)</span>
                 </div>
-                <p className="text-slate-400 text-xs">Automated Curvature & Slope Sampling</p>
+                <p className="text-slate-600 text-xs">Automated Curvature & Slope Sampling</p>
               </div>
 
-              <div className="p-2.5 bg-white/5 rounded-xl space-y-1 border border-white/5">
+              <div className="p-2.5 bg-sky-50 rounded-xl space-y-1 border border-sky-100">
                 <div className="flex justify-between font-bold">
-                  <span className="text-white">Scout & Community Reports</span>
-                  <span className="text-amber-300">75% (MEDIUM)</span>
+                  <span className="text-slate-900">Scout & Community Reports</span>
+                  <span className="text-amber-700">75% (MEDIUM)</span>
                 </div>
-                <p className="text-slate-400 text-xs">Verified District Scout Submissions</p>
+                <p className="text-slate-600 text-xs">Verified District Scout Submissions</p>
               </div>
             </div>
           </div>
@@ -287,40 +287,40 @@ export function GeospatialSafetyModule() {
       </div>
 
       {/* Active Ingested Safety Alerts Table */}
-      <div className="bg-[#121821] border border-white/15 rounded-3xl p-6 shadow-2xl text-white space-y-4">
+      <div className="bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold flex items-center gap-2">
-            <ShieldAlert className="size-5 text-amber-400" /> Active Ingested Safety Alerts & Operational Directives
+            <ShieldAlert className="size-5 text-amber-700" /> Active Ingested Safety Alerts & Operational Directives
           </h3>
-          <span className="text-xs font-mono text-emerald-400">{alerts.length} Active Feeds</span>
+          <span className="text-xs font-mono text-sky-700">{alerts.length} Active Feeds</span>
         </div>
 
         <div className="space-y-3 font-mono text-xs">
           {alerts.map((a) => (
-            <div key={a.id} className="p-4 bg-white/5 border border-white/10 rounded-2xl space-y-2">
+            <div key={a.id} className="p-4 bg-sky-50 border border-sky-100 rounded-2xl space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold rounded-full text-xs">
+                  <span className="px-2.5 py-0.5 bg-amber-500/15 text-amber-700 border border-amber-500/30 font-bold rounded-full text-xs">
                     {a.alertType}
                   </span>
-                  <span className="font-bold text-white text-sm">{a.title}</span>
+                  <span className="font-bold text-slate-900 text-sm">{a.title}</span>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="px-2.5 py-0.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full font-bold">
+                  <span className="px-2.5 py-0.5 bg-sky-500/15 text-sky-700 border border-sky-500/30 rounded-full font-bold">
                     Confidence: {(a.confidence.score * 100).toFixed(0)}% ({a.confidence.level})
                   </span>
-                  <span className="text-slate-400">• Source: {a.confidence.source}</span>
+                  <span className="text-slate-600">• Source: {a.confidence.source}</span>
                 </div>
               </div>
 
-              <p className="text-slate-300 text-xs font-sans">{a.description}</p>
+              <p className="text-slate-700 text-xs font-sans">{a.description}</p>
 
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-amber-300 font-bold flex items-center gap-1">
+              <div className="pt-2 border-t border-sky-100 flex items-center justify-between text-xs">
+                <span className="text-amber-700 font-bold flex items-center gap-1">
                   <AlertTriangle className="size-3.5" /> Action: {a.actionRequired}
                 </span>
-                <span className="text-slate-400">Location: {a.locationContext}</span>
+                <span className="text-slate-600">Location: {a.locationContext}</span>
               </div>
             </div>
           ))}
@@ -330,35 +330,35 @@ export function GeospatialSafetyModule() {
       {/* Modal: Ingest Official Alert */}
       {showNewAlertModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-3xl border border-zinc-800 bg-[#09090b] p-6 text-white shadow-2xl space-y-4 font-sans text-xs">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+          <div className="w-full max-w-lg rounded-3xl border border-sky-100 bg-sky-50 p-6 text-slate-900 shadow-2xl space-y-4 font-sans text-xs">
+            <div className="flex items-center justify-between border-b border-sky-100 pb-3">
               <h3 className="text-lg font-bold flex items-center gap-2">
-                <ShieldAlert className="size-5 text-emerald-400" />
+                <ShieldAlert className="size-5 text-sky-700" />
                 Ingest Official Safety Directive
               </h3>
-              <button onClick={() => setShowNewAlertModal(false)} className="text-zinc-400 hover:text-white">✕</button>
+              <button onClick={() => setShowNewAlertModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
 
             <form onSubmit={handlePublishAlert} className="space-y-3">
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Alert Title *</label>
+                <label className="block text-slate-600 mb-1 font-bold">Alert Title *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Kolli Hills Hairpin 35 Repair & Gravel Notice"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none font-mono"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none font-mono"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Alert Type</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Alert Type</label>
                   <select
                     value={alertType}
                     onChange={(e) => setAlertType(e.target.value as any)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none font-mono"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none font-mono"
                   >
                     <option value="Ghat Driving Caution">Ghat Driving Caution</option>
                     <option value="Road Closure">Road Closure</option>
@@ -370,11 +370,11 @@ export function GeospatialSafetyModule() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Official Data Source</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Official Data Source</label>
                   <select
                     value={source}
                     onChange={(e) => setSource(e.target.value as any)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none font-mono text-xs"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none font-mono text-xs"
                   >
                     <option value="Tamil Nadu Highways Department">Tamil Nadu Highways Department</option>
                     <option value="Tamil Nadu Forest Department">Tamil Nadu Forest Department</option>
@@ -388,53 +388,53 @@ export function GeospatialSafetyModule() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">Location Context</label>
+                  <label className="block text-slate-600 mb-1 font-bold">Location Context</label>
                   <input
                     type="text"
                     placeholder="e.g. Kolli Hills Hairpin 35"
                     value={locationContext}
                     onChange={(e) => setLocationContext(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-zinc-400 mb-1 font-bold">District</label>
+                  <label className="block text-slate-600 mb-1 font-bold">District</label>
                   <input
                     type="text"
                     placeholder="Namakkal"
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Description Detail *</label>
+                <label className="block text-slate-600 mb-1 font-bold">Description Detail *</label>
                 <textarea
                   rows={3}
                   required
                   placeholder="Official status detail..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-zinc-400 mb-1 font-bold">Recommended Action</label>
+                <label className="block text-slate-600 mb-1 font-bold">Recommended Action</label>
                 <input
                   type="text"
                   placeholder="e.g. Drive below 25 km/h in 2nd gear."
                   value={actionRequired}
                   onChange={(e) => setActionRequired(e.target.value)}
-                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-2.5 text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-sky-100 bg-white p-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                 />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
-                <Button type="button" variant="outline" onClick={() => setShowNewAlertModal(false)} className="border-zinc-800 text-zinc-400">Cancel</Button>
-                <Button type="submit" className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold">Publish to Supabase DB</Button>
+                <Button type="button" variant="outline" onClick={() => setShowNewAlertModal(false)} className="border-sky-100 text-slate-600">Cancel</Button>
+                <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold">Publish to Supabase DB</Button>
               </div>
             </form>
           </div>

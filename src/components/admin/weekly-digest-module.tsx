@@ -58,96 +58,96 @@ export function WeeklyDigestModule() {
   const topSpots = places.slice(0, 5);
 
   return (
-    <div className="space-y-6 font-sans text-slate-100">
+    <div className="space-y-6 font-sans text-slate-800">
       {/* Weekly Top Performance Metric Cards (Live Supabase DB Data) */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
-        <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+        <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 backdrop-blur-xl">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-600">
             <span>REGISTERED USERS</span>
-            <Users className="size-4 text-emerald-400" />
+            <Users className="size-4 text-sky-700" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-white">{usersCount}</span>
-            <span className="text-xs font-mono text-emerald-400 font-bold flex items-center">
+            <span className="text-3xl font-black text-slate-900">{usersCount}</span>
+            <span className="text-xs font-mono text-sky-700 font-bold flex items-center">
               ● Live DB Profile
             </span>
           </div>
-          <div className="mt-1 text-xs text-zinc-400">Admin & active accounts</div>
+          <div className="mt-1 text-xs text-slate-600">Admin & active accounts</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+        <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 backdrop-blur-xl">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-600">
             <span>DATABASE SPOTS</span>
-            <MapPin className="size-4 text-amber-400" />
+            <MapPin className="size-4 text-amber-700" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-amber-400">{places.length}</span>
-            <span className="text-xs font-mono text-emerald-400 font-bold flex items-center">
+            <span className="text-3xl font-black text-amber-700">{places.length}</span>
+            <span className="text-xs font-mono text-sky-700 font-bold flex items-center">
               {verifiedCount} Verified
             </span>
           </div>
-          <div className="mt-1 text-xs text-zinc-400">Hills, Waterfalls & Heritage</div>
+          <div className="mt-1 text-xs text-slate-600">Hills, Waterfalls & Heritage</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+        <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 backdrop-blur-xl">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-600">
             <span>SYSTEM HEALTH</span>
-            <Sparkles className="size-4 text-sky-400" />
+            <Sparkles className="size-4 text-sky-700" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-sky-400">100%</span>
-            <span className="text-xs font-mono text-emerald-400 font-bold flex items-center">
+            <span className="text-3xl font-black text-sky-700">100%</span>
+            <span className="text-xs font-mono text-sky-700 font-bold flex items-center">
               Online
             </span>
           </div>
-          <div className="mt-1 text-xs text-zinc-400">Supabase & Nitro SSR API</div>
+          <div className="mt-1 text-xs text-slate-600">Supabase & Nitro SSR API</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-800 bg-[#09090b]/90 p-5 backdrop-blur-xl">
-          <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+        <div className="rounded-2xl border border-sky-100 bg-sky-50 p-5 backdrop-blur-xl">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-600">
             <span>QUERY RESOLUTION</span>
-            <CheckCircle2 className="size-4 text-emerald-400" />
+            <CheckCircle2 className="size-4 text-sky-700" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-emerald-400">100%</span>
+            <span className="text-3xl font-black text-sky-700">100%</span>
           </div>
-          <div className="mt-1 text-xs text-zinc-400">Support ticket readiness</div>
+          <div className="mt-1 text-xs text-slate-600">Support ticket readiness</div>
         </div>
       </div>
 
       {/* Main Split: Weekly Trending & Broadcast Composer */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Column: Top Weekly Trending Spots & Districts */}
-        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-zinc-800 bg-[#09090b]/90 p-6 backdrop-blur-2xl shadow-xl">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <span className="flex items-center gap-2 text-sm font-bold text-white">
-              <Flame className="size-4 text-amber-400" />
+        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-sky-100 bg-sky-50 p-6 backdrop-blur-2xl shadow-xl">
+          <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+            <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <Flame className="size-4 text-amber-700" />
               Live Database Places (Ranked by Rating)
             </span>
-            <span className="text-xs font-mono text-zinc-400">{places.length} Locations</span>
+            <span className="text-xs font-mono text-slate-600">{places.length} Locations</span>
           </div>
 
           <div className="space-y-3">
             {topSpots.map((item, idx) => (
               <div
                 key={item.id || item.name}
-                className="flex items-center justify-between rounded-2xl border border-zinc-800/80 bg-zinc-900/60 p-3.5"
+                className="flex items-center justify-between rounded-2xl border border-sky-100 bg-white p-3.5"
               >
                 <div className="flex items-center gap-3">
-                  <span className="grid size-7 place-items-center rounded-xl bg-amber-500/15 text-amber-400 font-mono font-bold text-xs">
+                  <span className="grid size-7 place-items-center rounded-xl bg-amber-500/15 text-amber-700 font-mono font-bold text-xs">
                     #{idx + 1}
                   </span>
                   <div>
-                    <div className="text-xs font-bold text-white">{item.name}</div>
-                    <div className="text-xs text-zinc-400">
-                      {item.district} • <span className="text-emerald-400 capitalize">{item.category}</span>
+                    <div className="text-xs font-bold text-slate-900">{item.name}</div>
+                    <div className="text-xs text-slate-600">
+                      {item.district} • <span className="text-sky-700 capitalize">{item.category}</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <div className="text-xs font-mono font-bold text-white">★ {item.rating || 4.9}</div>
-                  <div className="text-xs font-mono text-emerald-400 font-bold">{item.review_count || 100}+ reviews</div>
+                  <div className="text-xs font-mono font-bold text-slate-900">★ {item.rating || 4.9}</div>
+                  <div className="text-xs font-mono text-sky-700 font-bold">{item.review_count || 100}+ reviews</div>
                 </div>
               </div>
             ))}
@@ -155,54 +155,54 @@ export function WeeklyDigestModule() {
         </div>
 
         {/* Right Column: Weekly Broadcast Composer */}
-        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-zinc-800 bg-[#09090b]/90 p-6 backdrop-blur-2xl shadow-xl">
-          <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <span className="flex items-center gap-2 text-sm font-bold text-white">
-              <Radio className="size-4 text-emerald-400" />
+        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-sky-100 bg-sky-50 p-6 backdrop-blur-2xl shadow-xl">
+          <div className="flex items-center justify-between border-b border-sky-100 pb-3">
+            <span className="flex items-center gap-2 text-sm font-bold text-slate-900">
+              <Radio className="size-4 text-sky-700" />
               Weekly Product Digest Broadcaster
             </span>
-            <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-400">
+            <span className="rounded-full bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 text-xs font-mono font-bold text-sky-700">
               Live Banner
             </span>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-mono font-bold text-zinc-400 uppercase mb-1">
+              <label className="block text-xs font-mono font-bold text-slate-600 uppercase mb-1">
                 DIGEST TITLE
               </label>
               <input
                 type="text"
                 value={digestTitle}
                 onChange={(e) => setDigestTitle(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 p-3 text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-sky-100 bg-white p-3 text-xs text-slate-900 placeholder-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-bold text-zinc-400 uppercase mb-1">
+              <label className="block text-xs font-mono font-bold text-slate-600 uppercase mb-1">
                 DIGEST BULLETIN CONTENT
               </label>
               <textarea
                 rows={4}
                 value={digestContent}
                 onChange={(e) => setDigestContent(e.target.value)}
-                className="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 p-3 text-xs text-white placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-sky-100 bg-white p-3 text-xs text-slate-900 placeholder-zinc-500 focus:border-sky-500 focus:outline-none"
               />
             </div>
 
-            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 space-y-1">
-              <div className="text-xs font-mono font-bold text-emerald-400 uppercase">
+            <div className="rounded-2xl border border-sky-500/30 bg-sky-50 p-4 space-y-1">
+              <div className="text-xs font-mono font-bold text-sky-700 uppercase">
                 PREVIEW BANNER ON USER HOMEPAGE:
               </div>
-              <div className="text-xs font-bold text-white">{digestTitle}</div>
-              <div className="text-xs text-emerald-200/90">{digestContent}</div>
+              <div className="text-xs font-bold text-slate-900">{digestTitle}</div>
+              <div className="text-xs text-sky-700">{digestContent}</div>
             </div>
 
             <Button
               onClick={handleBroadcastDigest}
               disabled={isBroadcasting}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 text-xs font-extrabold text-zinc-950 hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-xs font-extrabold text-primary-foreground hover:bg-primary/90 transition shadow-lg shadow-sky-500/20 cursor-pointer"
             >
               <Send className="size-4" />
               {isBroadcasting ? "Broadcasting Digest..." : "Broadcast Weekly Digest to Public App"}

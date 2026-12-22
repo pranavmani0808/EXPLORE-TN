@@ -77,7 +77,7 @@ export function AdventureDetailModal({
 
             {/* Badges Overlay */}
             <div className="absolute top-6 left-6 flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 text-slate-950 px-3.5 py-1 text-xs font-black shadow-lg">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary text-primary-foreground px-3.5 py-1 text-xs font-black shadow-lg">
                 <Flame className="size-3.5" />
                 {activity.category}
               </span>
@@ -85,7 +85,7 @@ export function AdventureDetailModal({
                 {activity.difficulty}
               </span>
               {activity.altitude && (
-                <span className="inline-flex items-center rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-3 py-1 text-xs font-bold backdrop-blur-md">
+                <span className="inline-flex items-center rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 px-3 py-1 text-xs font-bold backdrop-blur-md">
                   ⛰️ {activity.altitude}
                 </span>
               )}
@@ -98,11 +98,11 @@ export function AdventureDetailModal({
               </h2>
               <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-slate-200">
                 <span className="flex items-center gap-1.5 font-semibold">
-                  <MapPin className="size-4 text-emerald-400 shrink-0" />
+                  <MapPin className="size-4 text-sky-400 shrink-0" />
                   {activity.destination}, {activity.state}, {activity.country}
                 </span>
                 <span className="flex items-center gap-1.5 text-slate-300">
-                  <Clock className="size-4 text-emerald-400 shrink-0" />
+                  <Clock className="size-4 text-sky-400 shrink-0" />
                   {activity.duration}
                 </span>
               </div>
@@ -112,20 +112,20 @@ export function AdventureDetailModal({
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-xs">
             <div className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <div className="text-slate-400 font-medium">Est. Price</div>
+              <div className="text-slate-500 font-medium">Est. Price</div>
               <div className="font-extrabold text-slate-900 dark:text-white text-sm mt-0.5">{activity.estimatedPrice}</div>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <div className="text-slate-400 font-medium">Best Season</div>
-              <div className="font-extrabold text-emerald-600 dark:text-emerald-400 text-sm mt-0.5">{activity.bestSeason}</div>
+              <div className="text-slate-500 font-medium">Best Season</div>
+              <div className="font-extrabold text-sky-600 dark:text-sky-400 text-sm mt-0.5">{activity.bestSeason}</div>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <div className="text-slate-400 font-medium">Popularity Score</div>
-              <div className="font-extrabold text-amber-500 text-sm mt-0.5">⭐ {activity.popularityScore} / 100</div>
+              <div className="text-slate-500 font-medium">Popularity Score</div>
+              <div className="font-extrabold text-amber-700 text-sm mt-0.5">⭐ {activity.popularityScore} / 100</div>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <div className="text-slate-400 font-medium">Category</div>
-              <div className="font-extrabold text-indigo-400 text-sm mt-0.5">{activity.category}</div>
+              <div className="text-slate-500 font-medium">Category</div>
+              <div className="font-extrabold text-sky-700 text-sm mt-0.5">{activity.category}</div>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ export function AdventureDetailModal({
               onClick={() => setActiveTab("overview")}
               className={`pb-3 border-b-2 transition-colors ${
                 activeTab === "overview"
-                  ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 font-black"
+                  ? "border-sky-500 text-sky-600 dark:text-sky-400 font-black"
                   : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -145,7 +145,7 @@ export function AdventureDetailModal({
               onClick={() => setActiveTab("location")}
               className={`pb-3 border-b-2 transition-colors ${
                 activeTab === "location"
-                  ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 font-black"
+                  ? "border-sky-500 text-sky-600 dark:text-sky-400 font-black"
                   : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -155,7 +155,7 @@ export function AdventureDetailModal({
               onClick={() => setActiveTab("safety")}
               className={`pb-3 border-b-2 transition-colors ${
                 activeTab === "safety"
-                  ? "border-emerald-500 text-emerald-600 dark:text-emerald-400 font-black"
+                  ? "border-sky-500 text-sky-600 dark:text-sky-400 font-black"
                   : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -181,7 +181,7 @@ export function AdventureDetailModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activity.highlights.map((h, i) => (
                       <div key={i} className="flex items-start gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10 text-xs font-medium text-slate-700 dark:text-slate-200">
-                        <CheckCircle2 className="size-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="size-4 text-sky-700 shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </div>
                     ))}
@@ -190,7 +190,7 @@ export function AdventureDetailModal({
 
                 {/* Tags */}
                 <div>
-                  <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Experience Tags</h4>
+                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Experience Tags</h4>
                   <div className="flex flex-wrap gap-2">
                     {activity.tags.map((t) => (
                       <span key={t} className="px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -217,7 +217,7 @@ export function AdventureDetailModal({
                       <MapControls />
                       <MapMarker latitude={activity.coordinates.lat} longitude={activity.coordinates.lng}>
                         <MarkerContent>
-                          <div className="grid size-9 place-items-center rounded-full bg-emerald-500 text-slate-950 font-black text-xs shadow-xl animate-bounce">
+                          <div className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground font-black text-xs shadow-xl animate-bounce">
                             📍
                           </div>
                         </MarkerContent>
@@ -232,21 +232,21 @@ export function AdventureDetailModal({
                   <h4 className="text-base font-bold text-slate-900 dark:text-white mb-3">How to Reach</h4>
                   <div className="space-y-2.5 text-xs">
                     <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10">
-                      <Plane className="size-4 text-indigo-500 shrink-0 mt-0.5" />
+                      <Plane className="size-4 text-sky-700 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white">Nearest Airport: </span>
                         <span className="text-slate-600 dark:text-slate-300">{activity.howToReach.airport}</span>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10">
-                      <Train className="size-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <Train className="size-4 text-sky-700 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white">Nearest Railway: </span>
                         <span className="text-slate-600 dark:text-slate-300">{activity.howToReach.railway}</span>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10">
-                      <Car className="size-4 text-amber-500 shrink-0 mt-0.5" />
+                      <Car className="size-4 text-amber-700 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold text-slate-900 dark:text-white">Road Access: </span>
                         <span className="text-slate-600 dark:text-slate-300">{activity.howToReach.road}</span>
@@ -264,8 +264,8 @@ export function AdventureDetailModal({
                   <h4 className="text-base font-bold text-slate-900 dark:text-white mb-3">Safety Protocols & Gear</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activity.safetyEquipment.map((s, i) => (
-                      <div key={i} className="flex items-start gap-2.5 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-medium text-emerald-800 dark:text-emerald-300">
-                        <ShieldCheck className="size-4 text-emerald-500 shrink-0 mt-0.5" />
+                      <div key={i} className="flex items-start gap-2.5 p-3 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-xs font-medium text-sky-800 dark:text-sky-300">
+                        <ShieldCheck className="size-4 text-sky-700 shrink-0 mt-0.5" />
                         <span>{s}</span>
                       </div>
                     ))}
@@ -277,7 +277,7 @@ export function AdventureDetailModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {activity.inclusions.map((inc, i) => (
                       <div key={i} className="flex items-center gap-2 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10 text-xs text-slate-700 dark:text-slate-200">
-                        <Award className="size-4 text-amber-500 shrink-0" />
+                        <Award className="size-4 text-amber-700 shrink-0" />
                         <span>{inc}</span>
                       </div>
                     ))}
@@ -301,7 +301,7 @@ export function AdventureDetailModal({
               onClick={onClose}
               className="w-full sm:w-auto"
             >
-              <Button className="w-full sm:w-auto rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-6 shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 text-sm">
+              <Button className="w-full sm:w-auto rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-6 shadow-lg shadow-sky-600/25 flex items-center justify-center gap-2 text-sm">
                 <Sparkles className="size-4" />
                 <span>Plan this trip</span>
                 <ArrowRight className="size-4" />

@@ -412,8 +412,8 @@ export function MarkerContent({ children, className }: MarkerContentProps) {
     >
       {children || (
         <span className="relative flex size-4">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex size-4 rounded-full bg-emerald-500 ring-4 ring-emerald-500/30" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
+          <span className="relative inline-flex size-4 rounded-full bg-sky-500 ring-4 ring-sky-500/30" />
         </span>
       )}
     </motion.div>
@@ -628,7 +628,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
             className={cn(
               "rounded-xl px-2 py-1 text-xs font-semibold capitalize transition-all",
               style === s
-                ? "bg-sky-600 text-white shadow-sm"
+                ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-slate-600 hover:text-slate-900",
             )}
           >
@@ -654,7 +654,7 @@ export interface MapRouteProps {
 
 export function MapRoute({
   coordinates,
-  color = "#10b981",
+  color = "#0EA5E9",
   casingColor = "#0f172a",
   weight = 6,
   casingWeight = 10,
@@ -811,8 +811,8 @@ export interface MapGeoJSONProps {
 
 export function MapGeoJSON({
   data,
-  fillColor = "rgba(16, 185, 129, 0.12)",
-  strokeColor = "#10b981",
+  fillColor = "rgba(14,165,233, 0.12)",
+  strokeColor = "#0EA5E9",
   className,
 }: MapGeoJSONProps) {
   return (
@@ -842,7 +842,7 @@ export function MapClusterLayer({ data, radius = 40, className }: MapClusterLaye
         {data.map((item, idx) => (
           <MapMarker key={idx} latitude={item.latitude} longitude={item.longitude}>
             <MarkerContent>
-              <span className="size-3 rounded-full bg-emerald-500" />
+              <span className="size-3 rounded-full bg-sky-500" />
             </MarkerContent>
           </MapMarker>
         ))}
@@ -853,7 +853,7 @@ export function MapClusterLayer({ data, radius = 40, className }: MapClusterLaye
   return (
     <MapMarker latitude={data[0].latitude} longitude={data[0].longitude}>
       <MarkerContent>
-        <div className="flex size-7 items-center justify-center rounded-full bg-emerald-600 font-display text-xs font-bold text-white shadow-lg ring-4 ring-emerald-500/30">
+        <div className="flex size-7 items-center justify-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground shadow-lg ring-4 ring-sky-500/30">
           {data.length}
         </div>
       </MarkerContent>

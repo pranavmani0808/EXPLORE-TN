@@ -90,7 +90,7 @@ const CAT_COLOR: Record<string, string> = {
   beaches: "text-cyan-800 bg-cyan-100 border-cyan-500/30",
   temples: "text-amber-800 bg-amber-100 border-amber-500/30",
   heritage: "text-purple-800 bg-purple-100 border-purple-500/30",
-  trekking: "text-lime-800 bg-lime-100 border-lime-500/30",
+  trekking: "text-sky-800 bg-sky-100 border-sky-500/30",
   food: "text-orange-800 bg-orange-100 border-orange-500/30",
 };
 
@@ -571,7 +571,7 @@ function TripPlannerPage() {
     });
 
     if (originCoords) {
-      const m = L.marker([originCoords.lat, originCoords.lng], { icon: makeDotIcon("#10b981", `🚦 ${originName || "Start"}`) }).addTo(map);
+      const m = L.marker([originCoords.lat, originCoords.lng], { icon: makeDotIcon("#0EA5E9", `🚦 ${originName || "Start"}`) }).addTo(map);
       markersRef.current.push(m);
       bounds.extend([originCoords.lat, originCoords.lng]);
     }
@@ -728,7 +728,7 @@ function TripPlannerPage() {
                         }
                       }}
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                        originName === c ? "bg-sky-500 text-black" : "bg-sky-50 border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
+                        originName === c ? "bg-primary text-primary-foreground" : "bg-sky-50 border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
                       }`}
                     >
                       {c}
@@ -848,7 +848,7 @@ function TripPlannerPage() {
                         onClick={() => setTravelMode(mode.id)}
                         className={`flex flex-col items-center gap-1 py-2.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
                           travelMode === mode.id
-                            ? "bg-sky-500 text-black border-sky-500"
+                            ? "bg-primary text-primary-foreground border-sky-500"
                             : "bg-sky-50 text-slate-600 border-sky-100 hover:bg-sky-100 hover:text-slate-900"
                         }`}
                       >
@@ -864,7 +864,7 @@ function TripPlannerPage() {
                   type="button"
                   onClick={handleCalculateRoute}
                   disabled={routeLoading || !originText || !destText}
-                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-black font-extrabold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-sky-500/25 cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm transition disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-sky-500/25 cursor-pointer"
                 >
                   {routeLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RouteIcon className="w-4 h-4" />}
                   {routeLoading ? "Calculating..." : "Calculate Route"}
@@ -925,7 +925,7 @@ function TripPlannerPage() {
                           travelMode,
                         )
                       }
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition shadow-lg shadow-emerald-600/25 cursor-pointer"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-sm transition shadow-lg shadow-sky-600/25 cursor-pointer"
                     >
                       <Navigation className="w-4 h-4" /> Start trip · live GPS navigation
                     </button>
@@ -934,7 +934,7 @@ function TripPlannerPage() {
                   {/* Route line: origin → stops → dest */}
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-xs shrink-0">S</span>
+                      <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-xs shrink-0">S</span>
                       <span className="text-sky-700 font-semibold">{originName}</span>
                     </div>
                     {extraStops.map((stop, i) => (
@@ -948,7 +948,7 @@ function TripPlannerPage() {
                       </div>
                     ))}
                     <div className="flex items-center gap-2 text-xs">
-                      <span className="w-5 h-5 rounded-full bg-sky-500 text-black font-bold flex items-center justify-center text-xs shrink-0">E</span>
+                      <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center text-xs shrink-0">E</span>
                       <span className="text-sky-700 font-semibold">{destName}</span>
                     </div>
                   </div>
@@ -1032,7 +1032,7 @@ function TripPlannerPage() {
                       onClick={() => setNearbyCategory(c.id)}
                       className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition cursor-pointer ${
                         nearbyCategory === c.id
-                          ? "bg-sky-500 text-black shadow"
+                          ? "bg-primary text-primary-foreground shadow"
                           : "bg-white border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
                       }`}
                     >
@@ -1092,7 +1092,7 @@ function TripPlannerPage() {
                       onClick={() => setExploreRangeKm(band.id)}
                       className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition cursor-pointer ${
                         exploreRangeKm === band.id
-                          ? "bg-sky-500 text-slate-900 shadow"
+                          ? "bg-primary text-primary-foreground shadow"
                           : "bg-white border border-sky-100 text-slate-600 hover:text-slate-900 hover:bg-sky-100"
                       }`}
                     >

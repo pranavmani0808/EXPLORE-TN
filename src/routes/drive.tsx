@@ -26,7 +26,7 @@ export const Route = createFileRoute("/drive")({
         content: "Turn-by-turn directions with live GPS tracking for your Tamil Nadu trip.",
       },
       { name: "robots", content: "noindex" },
-      { name: "theme-color", content: "#0f6b45" },
+      { name: "theme-color", content: "#0670B8" },
     ],
   }),
   ssr: false,
@@ -48,7 +48,7 @@ function DrivePage() {
           </p>
           <Link
             to="/routes"
-            className="inline-block px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-sm"
+            className="inline-block px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm"
           >
             Open the route planner
           </Link>

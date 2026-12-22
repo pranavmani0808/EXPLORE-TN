@@ -256,7 +256,7 @@ function PlacesPage() {
           </div>
           <Button
             type="submit"
-            className="h-12 rounded-full bg-sky-600 px-5 text-button font-bold text-white hover:bg-sky-500 sm:px-7"
+            className="h-12 rounded-full bg-primary px-5 text-button font-bold text-primary-foreground hover:bg-primary/90 sm:px-7"
           >
             <span className="hidden sm:inline">Explore</span>
             <ArrowRight className="size-4" aria-hidden />
@@ -613,7 +613,7 @@ function NearbySuggestions({
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
                 <span className="text-base font-bold text-white">{m.en}</span>
                 {mood === m.key && (
-                  <Check className="size-5 rounded-full bg-sky-500 p-0.5 text-white" aria-hidden />
+                  <Check className="size-5 rounded-full bg-primary p-0.5 text-primary-foreground" aria-hidden />
                 )}
               </span>
             </button>
@@ -760,7 +760,7 @@ function PlanBar() {
           >
             Clear
           </Button>
-          <Button asChild className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500">
+          <Button asChild className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90">
             <Link to="/trip-planner">View plan</Link>
           </Button>
         </div>
@@ -846,7 +846,7 @@ function PlaceGrid({
                     variant="outline"
                     onClick={() => removeStopFromTrip(stopId(p))}
                     aria-label={`Remove ${p.name} from plan`}
-                    className="rounded-full border-emerald-200 bg-emerald-50 font-bold text-emerald-800 hover:bg-emerald-100"
+                    className="rounded-full border-sky-200 bg-sky-50 font-bold text-sky-800 hover:bg-sky-100"
                   >
                     <Check className="size-4" aria-hidden /> In plan
                   </Button>
@@ -855,7 +855,7 @@ function PlaceGrid({
                     type="button"
                     onClick={() => addToPlan(p, to)}
                     aria-label={`Add ${p.name} to plan`}
-                    className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500"
+                    className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
                   >
                     <Plus className="size-4" aria-hidden /> Add to plan
                   </Button>

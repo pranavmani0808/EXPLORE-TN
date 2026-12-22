@@ -175,7 +175,7 @@ function ProfilePage() {
       <AppShell className="bg-slate-50">
         <div className="mx-auto max-w-2xl px-4 py-36 text-center font-sans">
           <div className="bg-white border border-sky-100 rounded-3xl p-8 shadow-xl text-slate-800">
-            <div className="inline-flex size-16 place-items-center rounded-2xl bg-sky-500 text-white font-black mb-4 shadow-lg shadow-sky-500/20">
+            <div className="inline-flex size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black mb-4 shadow-lg shadow-sky-500/20">
               <Compass className="size-8 text-white" />
             </div>
             <h2 className="text-2xl font-black text-slate-900">Sign in to view your Explorer Passport</h2>
@@ -185,7 +185,7 @@ function ProfilePage() {
             <div className="mt-6 flex items-center justify-center gap-3">
               <Button
                 onClick={() => openAuthModal("Sign in to view your Explorer Passport.")}
-                className="bg-sky-500 hover:bg-sky-600 text-white font-black text-xs rounded-2xl px-6 py-2.5 shadow-lg shadow-sky-500/20 cursor-pointer"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs rounded-2xl px-6 py-2.5 shadow-lg shadow-sky-500/20 cursor-pointer"
               >
                 Sign In to ExplorerTN
               </Button>
@@ -283,7 +283,7 @@ function ProfilePage() {
                 </div>
                 <Link
                   to="/admin"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs shadow-md shadow-sky-500/20 shrink-0 transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-md shadow-sky-500/20 shrink-0 transition"
                 >
                   <LayoutDashboard className="size-4" /> Open Admin Dashboard →
                 </Link>
@@ -293,7 +293,7 @@ function ProfilePage() {
 
           <div className="flex items-center gap-2 shrink-0">
             <Link to="/places">
-              <Button size="lg" className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-sky-500/20 cursor-pointer">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-lg shadow-sky-500/20 cursor-pointer">
                 <Compass className="size-4 mr-1.5" /> Explore Places →
               </Button>
             </Link>
@@ -410,7 +410,7 @@ function ProfilePage() {
                     <p className="text-xs text-slate-500 font-mono mt-0.5">Bookmark places while exploring Tamil Nadu.</p>
                   </div>
                   <Link to="/places">
-                    <Button size="sm" className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-xl mt-1">
+                    <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-xl mt-1">
                       Explore Destinations →
                     </Button>
                   </Link>
@@ -423,7 +423,7 @@ function ProfilePage() {
                       return (
                         <div
                           key={place.id}
-                          className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40 transition group"
+                          className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-sky-500/40 transition group"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             {place.imageUrl ? (
@@ -433,7 +433,7 @@ function ProfilePage() {
                                 className="size-11 rounded-xl object-cover shrink-0"
                               />
                             ) : (
-                              <div className="size-11 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 grid place-items-center shrink-0">
+                              <div className="size-11 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 grid place-items-center shrink-0">
                                 <Bookmark className="size-5" />
                               </div>
                             )}
@@ -441,7 +441,7 @@ function ProfilePage() {
                               <Link
                                 to="/place/$slug"
                                 params={{ slug }}
-                                className="text-xs font-bold text-slate-900 dark:text-white truncate block hover:text-emerald-500 transition"
+                                className="text-xs font-bold text-slate-900 dark:text-white truncate block hover:text-sky-500 transition"
                               >
                                 {place.name}
                               </Link>
@@ -456,7 +456,7 @@ function ProfilePage() {
                               to="/routes"
                               search={{ destination: place.name }}
                               title="Plan Route"
-                              className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-500 hover:bg-emerald-500/10 transition"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-sky-500 hover:bg-sky-500/10 transition"
                             >
                               <Navigation className="size-3.5" />
                             </Link>
@@ -515,7 +515,7 @@ function ProfilePage() {
                   onClick={() => { setActivePasswordTab("change"); setPasswordStatusMsg(null); setResetEmailStatus(null); }}
                   className={`py-2 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     activePasswordTab === "change"
-                      ? "bg-sky-500 text-white shadow-md font-black"
+                      ? "bg-primary text-primary-foreground shadow-md font-black"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -526,7 +526,7 @@ function ProfilePage() {
                   onClick={() => { setActivePasswordTab("forgot"); setPasswordStatusMsg(null); setResetEmailStatus(null); }}
                   className={`py-2 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     activePasswordTab === "forgot"
-                      ? "bg-sky-500 text-white shadow-md font-black"
+                      ? "bg-primary text-primary-foreground shadow-md font-black"
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
@@ -610,7 +610,7 @@ function ProfilePage() {
                   <Button
                     type="submit"
                     disabled={isUpdatingPassword}
-                    className="w-full h-11 bg-sky-500 hover:bg-sky-600 text-white font-black text-xs rounded-2xl shadow-md cursor-pointer"
+                    className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs rounded-2xl shadow-md cursor-pointer"
                   >
                     {isUpdatingPassword ? "Verifying & Updating..." : "Update Password Using Old Password"}
                   </Button>
@@ -622,7 +622,7 @@ function ProfilePage() {
                 <div className="space-y-4">
                   <div className="p-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl space-y-2">
                     <p className="text-xs text-slate-600 dark:text-slate-300 font-mono">
-                      Logged in account email: <strong className="text-emerald-600 dark:text-emerald-400">{currentUser.email}</strong>
+                      Logged in account email: <strong className="text-sky-600 dark:text-sky-400">{currentUser.email}</strong>
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       If you have forgotten your password or want to reset it without entering your old password, click below. A secure one-time password reset link will be dispatched to your email.
@@ -630,8 +630,8 @@ function ProfilePage() {
                   </div>
 
                   {resetEmailStatus && (
-                    <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-600 dark:text-emerald-400 text-xs font-medium flex items-center gap-2">
-                      <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
+                    <div className="p-3 bg-sky-500/10 border border-sky-500/30 rounded-xl text-sky-600 dark:text-sky-400 text-xs font-medium flex items-center gap-2">
+                      <CheckCircle2 className="size-4 shrink-0 text-sky-500" />
                       <span>{resetEmailStatus}</span>
                     </div>
                   )}

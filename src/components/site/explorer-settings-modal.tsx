@@ -472,7 +472,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-6 backdrop-blur-md font-sans text-slate-100">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-sky-950/45 p-3 sm:p-6 backdrop-blur-md font-sans text-slate-100">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -495,7 +495,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               <div className="space-y-4 max-h-[calc(90vh-160px)] overflow-y-auto pr-1">
                 {sidebarGroups.map((group) => (
                   <div key={group.title} className="space-y-1">
-                    <div className="px-2 text-xs font-extrabold font-mono uppercase tracking-wider text-slate-400">
+                    <div className="px-2 text-xs font-extrabold font-mono uppercase tracking-wider text-slate-500">
                       {group.title}
                     </div>
                     {group.items.map((item) => {
@@ -507,7 +507,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           onClick={() => setActiveTab(item.id)}
                           className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold transition cursor-pointer ${
                             isActive
-                              ? "bg-sky-500 text-slate-900 shadow-md shadow-sky-500/20"
+                              ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
                               : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                           }`}
                         >
@@ -526,7 +526,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
             {/* User Quick Switch Footer */}
             <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between px-2 text-xs">
               <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-full bg-sky-500 text-slate-900 font-bold font-mono text-xs">
+                <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground font-bold font-mono text-xs">
                   {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
                 </span>
                 <div className="truncate max-w-[110px]">
@@ -569,10 +569,10 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     }
                   }}
                   className="bg-slate-50/90 border-slate-200/80 shadow-xs"
-                  activeColor="bg-sky-500 text-white font-extrabold shadow-sm"
+                  activeColor="bg-primary text-primary-foreground font-extrabold shadow-sm"
                 />
 
-                <span className="hidden lg:inline text-xs font-semibold text-slate-400">/</span>
+                <span className="hidden lg:inline text-xs font-semibold text-slate-500">/</span>
 
                 <h2 className="hidden md:block text-sm font-bold text-slate-900 capitalize">
                   {activeTab.replace(/_/g, " ")}
@@ -610,7 +610,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
                         <div className="relative">
-                          <span className="grid size-16 place-items-center rounded-2xl bg-sky-500 text-white font-black text-2xl shadow-lg shadow-sky-500/20 font-mono">
+                          <span className="grid size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black text-2xl shadow-lg shadow-sky-500/20 font-mono">
                             {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
                           </span>
                           <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-amber-400 text-slate-900 font-bold text-xs">
@@ -625,13 +625,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             </span>
                           </div>
                           <p className="text-xs text-slate-500 mt-0.5">@{username || "guest"} • {homeLocation || "Tamil Nadu"}</p>
-                          <p className="text-xs text-slate-300 mt-1 italic">"{bio}"</p>
+                          <p className="text-xs text-slate-500 mt-1 italic">"{bio}"</p>
                         </div>
                       </div>
 
                       <div className="text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
                         <div className="text-xs font-mono text-slate-500">EXPLORER LEVEL</div>
-                        <div className="text-xl font-black text-amber-400 font-mono">
+                        <div className="text-xl font-black text-amber-700 font-mono">
                           Level {stats.level} {stats.rankTitle}
                         </div>
                         <div className="text-xs text-sky-600 font-mono font-bold">
@@ -647,15 +647,15 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <div className="text-xs text-slate-500 uppercase">Districts Explored</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
-                        <div className="text-xl font-black text-amber-400">{stats.hillStations}</div>
+                        <div className="text-xl font-black text-amber-700">{stats.hillStations}</div>
                         <div className="text-xs text-slate-500 uppercase">Hill Stations</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
-                        <div className="text-xl font-black text-sky-400">{stats.waterfalls}</div>
+                        <div className="text-xl font-black text-sky-700">{stats.waterfalls}</div>
                         <div className="text-xs text-slate-500 uppercase">Waterfalls</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
-                        <div className="text-xl font-black text-purple-400">{stats.placesVisited}</div>
+                        <div className="text-xl font-black text-purple-700">{stats.placesVisited}</div>
                         <div className="text-xs text-slate-500 uppercase">Places Visited</div>
                       </div>
                     </div>
@@ -709,7 +709,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                     removeSavedPlace(place.id);
                                     toast.success(`Removed ${place.name} from saved`);
                                   }}
-                                  className="p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                                  className="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
                                   title="Remove"
                                 >
                                   <Trash2 className="size-3" />
@@ -858,7 +858,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <span>Change Password</span>
                       </Button>
 
-                      <Button type="submit" className="bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 shadow-md shadow-sky-500/20 cursor-pointer">
+                      <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 shadow-md shadow-sky-500/20 cursor-pointer">
                         Save Profile Changes
                       </Button>
                     </div>
@@ -887,7 +887,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         onClick={() => { setActivePasswordTab("change"); setPasswordStatusMsg(null); setResetEmailStatus(null); }}
                         className={`py-2 rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                           activePasswordTab === "change"
-                            ? "bg-sky-500 text-black shadow-md font-black"
+                            ? "bg-primary text-primary-foreground shadow-md font-black"
                             : "text-slate-500 hover:text-slate-900"
                         }`}
                       >
@@ -898,7 +898,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         onClick={() => { setActivePasswordTab("forgot"); setPasswordStatusMsg(null); setResetEmailStatus(null); }}
                         className={`py-2 rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5 ${
                           activePasswordTab === "forgot"
-                            ? "bg-sky-500 text-black shadow-md font-black"
+                            ? "bg-primary text-primary-foreground shadow-md font-black"
                             : "text-slate-500 hover:text-slate-900"
                         }`}
                       >
@@ -912,7 +912,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <div>
                           <label className="block text-slate-500 mb-1 font-bold">Current (Old) Password</label>
                           <div className="relative">
-                            <Lock className="absolute left-3.5 top-3 size-4 text-slate-400" />
+                            <Lock className="absolute left-3.5 top-3 size-4 text-slate-500" />
                             <input
                               type="password"
                               required
@@ -928,7 +928,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <div>
                             <label className="block text-slate-500 mb-1 font-bold">New Password</label>
                             <div className="relative">
-                              <Key className="absolute left-3.5 top-3 size-4 text-slate-400" />
+                              <Key className="absolute left-3.5 top-3 size-4 text-slate-500" />
                               <input
                                 type="password"
                                 required
@@ -943,7 +943,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <div>
                             <label className="block text-slate-500 mb-1 font-bold">Confirm New Password</label>
                             <div className="relative">
-                              <Key className="absolute left-3.5 top-3 size-4 text-slate-400" />
+                              <Key className="absolute left-3.5 top-3 size-4 text-slate-500" />
                               <input
                                 type="password"
                                 required
@@ -961,13 +961,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             className={`p-3 rounded-xl text-xs font-medium flex items-center gap-2 ${
                               passwordStatusMsg.type === "success"
                                 ? "bg-sky-500/10 border border-sky-500/30 text-sky-600"
-                                : "bg-rose-500/10 border border-rose-500/30 text-rose-400"
+                                : "bg-rose-500/10 border border-rose-500/30 text-rose-700"
                             }`}
                           >
                             {passwordStatusMsg.type === "success" ? (
                               <CheckCircle2 className="size-4 shrink-0 text-sky-600" />
                             ) : (
-                              <AlertCircle className="size-4 shrink-0 text-rose-400" />
+                              <AlertCircle className="size-4 shrink-0 text-rose-700" />
                             )}
                             <span>{passwordStatusMsg.text}</span>
                           </div>
@@ -976,7 +976,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <Button
                           type="submit"
                           disabled={isUpdatingPassword}
-                          className="w-full h-10 bg-sky-500 hover:bg-sky-600 text-slate-900 font-bold text-xs rounded-xl cursor-pointer"
+                          className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl cursor-pointer"
                         >
                           {isUpdatingPassword ? "Verifying & Updating..." : "Update Password Using Old Password"}
                         </Button>
@@ -1088,7 +1088,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             onClick={() => toggleInterest(interest)}
                             className={`px-3.5 py-1.5 rounded-full border text-xs font-bold transition cursor-pointer ${
                               isSel
-                                ? "border-sky-500 bg-sky-500 text-slate-900"
+                                ? "border-sky-500 bg-primary text-primary-foreground"
                                 : "border-slate-200 bg-slate-100 text-slate-500"
                             }`}
                           >
@@ -1116,7 +1116,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
                   {savedPlaces.length === 0 ? (
                     <div className="rounded-3xl border border-slate-200 bg-slate-100/50 p-8 text-center space-y-4">
-                      <div className="grid size-14 place-items-center rounded-2xl bg-zinc-800 text-amber-400 mx-auto">
+                      <div className="grid size-14 place-items-center rounded-2xl bg-sky-50 text-amber-700 mx-auto">
                         <Bookmark className="size-7" />
                       </div>
                       <div className="max-w-md mx-auto">
@@ -1129,7 +1129,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <a
                           href="/places"
                           onClick={onClose}
-                          className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-bold text-slate-900 hover:bg-sky-600 transition"
+                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition"
                         >
                           <Compass className="size-4" />
                           <span>Explore Places & Destinations →</span>
@@ -1165,7 +1165,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                     removeSavedPlace(place.id);
                                     toast.success(`Removed ${place.name} from saved collections`);
                                   }}
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer shrink-0"
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer shrink-0"
                                   title="Remove from saved"
                                 >
                                   <Trash2 className="size-4" />
@@ -1176,7 +1176,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                 <a
                                   href={`/place/${slug}`}
                                   onClick={onClose}
-                                  className="flex-1 py-1.5 text-center rounded-xl bg-zinc-800 hover:bg-zinc-700 text-slate-700 font-bold transition"
+                                  className="flex-1 py-1.5 text-center rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-700 font-bold transition"
                                 >
                                   View Place
                                 </a>
@@ -1197,7 +1197,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <a
                           href="/saved"
                           onClick={onClose}
-                          className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-bold text-slate-900 hover:bg-sky-600 transition"
+                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition"
                         >
                           <Bookmark className="size-4" />
                           <span>Open Full Saved Places & Collections Page ({savedPlaces.length}) →</span>
@@ -1252,7 +1252,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             type="button"
                             onClick={() => toggleAiAvoid(opt)}
                             className={`p-3 rounded-xl border text-left font-bold transition cursor-pointer ${
-                              checked ? "border-amber-500 bg-amber-500/10 text-amber-300" : "border-slate-200 bg-slate-100 text-slate-500"
+                              checked ? "border-amber-500 bg-amber-500/10 text-amber-700" : "border-slate-200 bg-slate-100 text-slate-500"
                             }`}
                           >
                             {checked ? "☑" : "☐"} Avoid {opt}
@@ -1370,7 +1370,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       className={`px-4 py-1.5 rounded-full font-bold transition text-xs cursor-pointer ${
                         userLoc.enabled
                           ? "bg-sky-500/20 text-sky-600 border border-sky-500/40"
-                          : "bg-zinc-800 text-slate-500 border border-slate-300"
+                          : "bg-sky-50 text-slate-500 border border-slate-300"
                       }`}
                     >
                       {userLoc.enabled ? "✓ Enabled" : "Disabled"}
@@ -1400,7 +1400,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             setIsDetectingGps(false);
                           }
                         }}
-                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sky-500 text-slate-900 font-bold hover:bg-sky-600 transition text-xs cursor-pointer shrink-0"
+                        className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition text-xs cursor-pointer shrink-0"
                       >
                         <MapPin className="size-3.5" />
                         <span>{isDetectingGps ? "Detecting Live GPS..." : "Detect Live GPS Location"}</span>
@@ -1422,7 +1422,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           setUserLoc(getStoredUserLocation());
                           toast.success(`Base location updated to ${baseCityInput}`);
                         }}
-                        className="px-4 py-3 rounded-xl bg-zinc-800 text-sky-600 border border-sky-500/30 font-bold hover:bg-zinc-700 transition"
+                        className="px-4 py-3 rounded-xl bg-sky-50 text-sky-600 border border-sky-500/30 font-bold hover:bg-sky-100 transition"
                       >
                         Save Base City
                       </button>
@@ -1467,7 +1467,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               <span>{session.deviceName}</span>
                               <span className="text-xs text-slate-500 font-sans font-normal">({session.browser})</span>
                             </p>
-                            <p className="text-slate-400 text-xs">
+                            <p className="text-slate-500 text-xs">
                               {session.location} • {session.lastActive}
                             </p>
                           </div>
@@ -1485,7 +1485,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               setSessions(updated);
                               toast.success(`Revoked session on ${session.deviceName}`);
                             }}
-                            className="text-rose-400 hover:text-rose-300 font-bold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs transition cursor-pointer"
+                            className="text-rose-700 hover:text-rose-300 font-bold px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs transition cursor-pointer"
                           >
                             Revoke
                           </button>
@@ -1652,7 +1652,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <div className="p-8 text-center border border-dashed border-slate-200 rounded-3xl bg-slate-100/60 text-xs">
                   <CreditCard className="size-8 text-zinc-600 mx-auto mb-2" />
                   <p className="font-bold text-slate-600">Payments & Booking Engine</p>
-                  <p className="text-slate-400 mt-1">Stays & activity reservations system launching in upcoming release.</p>
+                  <p className="text-slate-500 mt-1">Stays & activity reservations system launching in upcoming release.</p>
                 </div>
               )}
 
@@ -1666,7 +1666,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       onClose();
                       window.location.href = "/support";
                     }}
-                    className="bg-sky-500 text-slate-900 font-bold"
+                    className="bg-primary text-primary-foreground font-bold"
                   >
                     Contact Travel Helpdesk
                   </Button>

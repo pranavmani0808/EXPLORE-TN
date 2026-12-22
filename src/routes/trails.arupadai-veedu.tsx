@@ -160,7 +160,7 @@ function ArupadaiVeeduTrailPage() {
               <Button
                 onClick={handlePlanWithAI}
                 size="lg"
-                className="rounded-2xl bg-sky-600 px-6 py-6 font-bold text-white hover:bg-sky-700 shadow-lg shadow-sky-600/20 transition-all cursor-pointer"
+                className="rounded-2xl bg-primary px-6 py-6 font-bold text-primary-foreground hover:bg-primary/90 shadow-lg shadow-sky-600/20 transition-all cursor-pointer"
               >
                 <RouteIcon className="mr-2 size-4 text-white" /> Plan Route on Map{" "}
                 <ArrowRight className="ml-2 size-4 text-white" />
@@ -168,7 +168,7 @@ function ArupadaiVeeduTrailPage() {
 
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
-                  <MapPin className="size-3.5 text-emerald-600" /> 6 Sacred Shrines
+                  <MapPin className="size-3.5 text-sky-600" /> 6 Sacred Shrines
                 </span>
                 <span className="flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
                   <Navigation className="size-3.5 text-sky-600" /> ~1,200 km Circuit
@@ -256,7 +256,7 @@ function ArupadaiVeeduTrailPage() {
                         className={cn(
                           "flex size-7 shrink-0 items-center justify-center rounded-xl text-xs font-black transition-colors mt-0.5",
                           isSelected
-                            ? "bg-sky-600 text-white shadow-sm"
+                            ? "bg-primary text-primary-foreground shadow-sm"
                             : "bg-sky-100 text-sky-700 border border-sky-200 group-hover:bg-sky-600 group-hover:text-white"
                         )}
                       >
@@ -308,8 +308,8 @@ function ArupadaiVeeduTrailPage() {
                           className={cn(
                             "flex size-7 items-center justify-center rounded-full font-black text-xs transition-transform shadow-md cursor-pointer",
                             isSelected
-                              ? "bg-sky-600 text-white scale-125 ring-4 ring-sky-300"
-                              : "bg-sky-500 text-white hover:scale-110 ring-2 ring-white"
+                              ? "bg-primary text-primary-foreground scale-125 ring-4 ring-sky-300"
+                              : "bg-primary text-primary-foreground hover:scale-110 ring-2 ring-white"
                           )}
                         >
                           {idx + 1}
@@ -318,7 +318,7 @@ function ArupadaiVeeduTrailPage() {
                       <MarkerTooltip>{temple.tagline}</MarkerTooltip>
                       <MarkerPopup title={temple.name} rating={temple.rating}>
                         <p className="text-xs text-slate-600">{temple.district} District · Stop #{idx + 1}</p>
-                        <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-sky-600 hover:bg-sky-700 text-white">
+                        <Button asChild size="sm" className="mt-2 w-full rounded-lg text-xs bg-primary hover:bg-primary/90 text-primary-foreground">
                           <Link to="/place/$slug" params={{ slug: temple.slug }}>
                             View Place Details
                           </Link>
@@ -392,7 +392,7 @@ function ArupadaiVeeduTrailPage() {
 
                     <div className="mt-4 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
                       <span>Timings: {temple.timings}</span>
-                      <span className="font-semibold text-emerald-600">Verified Shrine</span>
+                      <span className="font-semibold text-sky-600">Verified Shrine</span>
                     </div>
 
                     {/* Action Buttons */}
@@ -408,13 +408,13 @@ function ArupadaiVeeduTrailPage() {
                         size="sm"
                         className={
                           isAdded
-                            ? "rounded-xl text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
-                            : "rounded-xl text-xs bg-sky-600 text-white hover:bg-sky-700 font-semibold shadow-sm"
+                            ? "rounded-xl text-xs bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100"
+                            : "rounded-xl text-xs bg-primary text-primary-foreground hover:bg-primary/90 font-semibold shadow-sm"
                         }
                       >
                         {isAdded ? (
                           <>
-                            <Check className="mr-1 size-3.5 text-emerald-600" /> Added
+                            <Check className="mr-1 size-3.5 text-sky-600" /> Added
                           </>
                         ) : (
                           <>
@@ -445,7 +445,7 @@ function ArupadaiVeeduTrailPage() {
             <Button
               onClick={handlePlanWithAI}
               size="lg"
-              className="mt-6 rounded-2xl bg-sky-600 text-white hover:bg-sky-700 font-bold px-8 shadow-md shadow-sky-600/25"
+              className="mt-6 rounded-2xl bg-primary text-primary-foreground hover:bg-primary/90 font-bold px-8 shadow-md shadow-sky-600/25"
             >
               <RouteIcon className="mr-2 size-4" /> Open Fullscreen Route Map <ArrowRight className="ml-2 size-4" />
             </Button>

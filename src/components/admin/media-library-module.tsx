@@ -93,25 +93,25 @@ export function MediaLibraryModule() {
   return (
     <div className="space-y-6 font-sans">
       {/* Header Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
+          <span className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
             <FolderKanban className="size-4" /> MEDIA ASSET LIBRARY (SUPABASE DB)
           </span>
-          <span className="text-xs font-mono text-slate-400">{mediaList.length} Verified Media Files</span>
+          <span className="text-xs font-mono text-slate-600">{mediaList.length} Verified Media Files</span>
         </div>
       </div>
 
       {/* Search & Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="relative flex-1 min-w-[240px]">
-          <Search className="absolute left-3.5 top-3 size-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-3 size-4 text-slate-600" />
           <input
             type="text"
             placeholder="Search media files by place name, district, or tag..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-[#121821] border border-white/15 rounded-2xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-sky-100 rounded-2xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function MediaLibraryModule() {
               key={t}
               onClick={() => setTypeFilter(t)}
               className={`px-3 py-1.5 rounded-xl font-bold capitalize transition ${
-                typeFilter === t ? "bg-emerald-500 text-black" : "bg-[#121821] text-slate-300 border border-white/10"
+                typeFilter === t ? "bg-primary text-primary-foreground" : "bg-white text-slate-700 border border-sky-100"
               }`}
             >
               {t}
@@ -140,60 +140,60 @@ export function MediaLibraryModule() {
               onClick={() => setSelectedAsset(item)}
               className={`group relative rounded-2xl overflow-hidden border cursor-pointer transition ${
                 selectedAsset?.id === item.id
-                  ? "border-emerald-500 ring-2 ring-emerald-500/30"
-                  : "border-white/10 bg-[#121821] hover:border-white/30"
+                  ? "border-sky-500 ring-2 ring-sky-500/30"
+                  : "border-sky-100 bg-white hover:border-sky-100"
               }`}
             >
-              <div className="aspect-video relative bg-slate-900 overflow-hidden">
+              <div className="aspect-video relative bg-white overflow-hidden">
                 <img src={item.url} alt={item.filename} className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/70 backdrop-blur-md rounded-md text-xs font-mono text-emerald-400 uppercase">
+                <span className="absolute top-2 left-2 px-2 py-0.5 bg-black/70 backdrop-blur-md rounded-md text-xs font-mono text-sky-400 uppercase">
                   {item.type}
                 </span>
               </div>
               <div className="p-3 space-y-1">
-                <p className="text-xs font-bold text-white truncate font-mono">{item.filename}</p>
-                <p className="text-xs text-slate-400 truncate">{item.exifGps.locationName}</p>
+                <p className="text-xs font-bold text-slate-900 truncate font-mono">{item.filename}</p>
+                <p className="text-xs text-slate-600 truncate">{item.exifGps.locationName}</p>
               </div>
             </div>
           ))}
 
           {filtered.length === 0 && (
-            <div className="col-span-full text-center py-12 border border-dashed border-white/10 rounded-3xl text-slate-400 text-xs font-mono">
+            <div className="col-span-full text-center py-12 border border-dashed border-sky-100 rounded-3xl text-slate-600 text-xs font-mono">
               No media assets match search criteria.
             </div>
           )}
         </div>
 
         {/* Selected Asset Inspector */}
-        <div className="lg:col-span-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-4">
+        <div className="lg:col-span-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900 space-y-4">
           {selectedAsset ? (
             <>
-              <div className="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-slate-900 relative">
+              <div className="aspect-video rounded-2xl overflow-hidden border border-sky-100 bg-white relative">
                 <img src={selectedAsset.url} alt={selectedAsset.filename} className="w-full h-full object-cover" />
               </div>
 
               <div className="space-y-3 font-mono text-xs">
                 <div>
-                  <h4 className="font-bold text-white text-sm break-all">{selectedAsset.filename}</h4>
-                  <p className="text-xs text-emerald-400 mt-0.5">{selectedAsset.exifGps.locationName}</p>
+                  <h4 className="font-bold text-slate-900 text-sm break-all">{selectedAsset.filename}</h4>
+                  <p className="text-xs text-sky-700 mt-0.5">{selectedAsset.exifGps.locationName}</p>
                 </div>
 
-                <div className="p-3 bg-white/5 rounded-2xl space-y-1.5 text-xs">
-                  <div className="flex justify-between"><span className="text-slate-400">Format & Res:</span><span className="text-white">{selectedAsset.format} • {selectedAsset.resolution}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">Uploaded By:</span><span className="text-white">{selectedAsset.uploadedBy}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-400">GPS Coordinates:</span><span className="text-emerald-400">{selectedAsset.exifGps.lat.toFixed(4)}, {selectedAsset.exifGps.lng.toFixed(4)}</span></div>
+                <div className="p-3 bg-sky-50 rounded-2xl space-y-1.5 text-xs">
+                  <div className="flex justify-between"><span className="text-slate-600">Format & Res:</span><span className="text-slate-900">{selectedAsset.format} • {selectedAsset.resolution}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-600">Uploaded By:</span><span className="text-slate-900">{selectedAsset.uploadedBy}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-600">GPS Coordinates:</span><span className="text-sky-700">{selectedAsset.exifGps.lat.toFixed(4)}, {selectedAsset.exifGps.lng.toFixed(4)}</span></div>
                 </div>
 
                 <Button
                   onClick={() => handleCopyUrl(selectedAsset.url)}
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-black font-bold text-xs rounded-xl flex items-center justify-center gap-1.5"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl flex items-center justify-center gap-1.5"
                 >
                   <Copy className="size-3.5" /> Copy Asset CDN URL
                 </Button>
               </div>
             </>
           ) : (
-            <div className="flex items-center justify-center h-48 text-slate-500 text-xs font-mono">
+            <div className="flex items-center justify-center h-48 text-slate-600 text-xs font-mono">
               Select a media asset to inspect details.
             </div>
           )}

@@ -11,7 +11,7 @@ export function SiteFooter() {
           {/* Brand Info */}
           <div className="space-y-3.5">
             <Link to="/" className="flex items-center gap-2.5 group w-fit" aria-label="ExploreTN Home">
-              <span className="grid size-9 place-items-center rounded-xl bg-sky-500 text-white font-black shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
+              <span className="grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground font-black shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
                 <Compass className="size-5 text-white" aria-hidden />
               </span>
               <span className="text-xl font-bold tracking-tight text-slate-900 font-display">
@@ -101,7 +101,7 @@ export function SiteFooter() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
           <p>© {currentYear} ExploreTN. All rights reserved.</p>
           <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-            <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="size-2 rounded-full bg-sky-500 animate-pulse" />
             <span>Tamil Nadu GIS & Route Services Live</span>
           </div>
         </div>

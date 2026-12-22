@@ -443,7 +443,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   className={cn(
                     "px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                     viewMode === "spots"
-                      ? "bg-sky-600 text-white font-black shadow-sm"
+                      ? "bg-primary text-primary-foreground font-black shadow-sm"
                       : "text-slate-600 hover:text-slate-900",
                   )}
                 >
@@ -457,7 +457,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   className={cn(
                     "px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                     viewMode === "regional"
-                      ? "bg-sky-600 text-white font-black shadow-sm"
+                      ? "bg-primary text-primary-foreground font-black shadow-sm"
                       : "text-slate-600 hover:text-slate-900",
                   )}
                 >
@@ -599,7 +599,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                     className={cn(
                                       "size-5 rounded-full flex items-center justify-center border transition-all shrink-0",
                                       isSelected
-                                        ? "bg-sky-500 border-sky-500 text-white shadow-sm"
+                                        ? "bg-primary border-sky-500 text-primary-foreground shadow-sm"
                                         : "border-slate-300 group-hover:border-sky-400 bg-white",
                                     )}
                                   >
@@ -675,7 +675,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                 className={cn(
                                   "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-left transition cursor-pointer",
                                   selectedDistrict === "all"
-                                    ? "bg-sky-500 text-white font-bold shadow-sm"
+                                    ? "bg-primary text-primary-foreground font-bold shadow-sm"
                                     : "text-slate-700 hover:bg-sky-50 hover:text-sky-900",
                                 )}
                               >
@@ -698,7 +698,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                                     className={cn(
                                       "w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-left transition cursor-pointer",
                                       isDistSelected
-                                        ? "bg-sky-500 text-white font-bold shadow-sm"
+                                        ? "bg-primary text-primary-foreground font-bold shadow-sm"
                                         : "text-slate-700 hover:bg-sky-50 hover:text-sky-900",
                                     )}
                                   >
@@ -821,7 +821,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                     className={cn(
                       "flex items-center gap-1.5 rounded-lg px-3 py-1.5 min-h-[36px] text-xs font-bold shrink-0 transition border cursor-pointer focus-visible:ring-2 focus-visible:ring-sky-400",
                       isActive
-                        ? "bg-sky-600 text-white border-sky-600 font-extrabold shadow-sm"
+                        ? "bg-primary text-primary-foreground border-sky-600 font-extrabold shadow-sm"
                         : "bg-slate-50 text-slate-600 border-slate-200 hover:border-sky-300 hover:bg-white hover:text-slate-900",
                     )}
                   >
@@ -864,7 +864,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
                   setSelectedDistrict("all");
                   setActiveCategory("all");
                 }}
-                className="mt-4 rounded-xl bg-sky-600 px-4 py-1.5 text-xs font-bold text-white hover:bg-sky-500 transition shadow-sm"
+                className="mt-4 rounded-xl bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition shadow-sm"
               >
                 Clear All Filters
               </button>
@@ -1148,7 +1148,7 @@ function SpotGridCard({ spot, onClose }: { spot: any; onClose: () => void }) {
         </span>
 
         {/* District Badge */}
-        <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md bg-sky-500 font-black px-2 py-0.5 text-xs text-white shadow-sm">
+        <span className="absolute top-2.5 right-2.5 flex items-center gap-1 rounded-md bg-primary font-black px-2 py-0.5 text-xs text-primary-foreground shadow-sm">
           <MapPin className="size-3 fill-white" aria-hidden="true" />
           {spot.district}
         </span>

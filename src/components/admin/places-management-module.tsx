@@ -311,35 +311,35 @@ export function PlacesManagementModule() {
     <div className="space-y-6 font-sans">
       {/* Top Security Warning Banner */}
       {securityWarning && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-between text-amber-300 text-xs font-sans">
+        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-between text-amber-700 text-xs font-sans">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="size-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="size-4 text-amber-700 shrink-0" />
             <span>{securityWarning}</span>
           </div>
-          <button onClick={() => setSecurityWarning(null)} className="text-amber-400 font-bold hover:underline">
+          <button onClick={() => setSecurityWarning(null)} className="text-amber-700 font-bold hover:underline">
             Dismiss
           </button>
         </div>
       )}
 
       {/* Places Header Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative w-64">
-            <Search className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
+            <Search className="absolute left-3.5 top-2.5 size-4 text-slate-600" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search places or districts..."
-              className="w-full bg-[#0B0F14] border border-white/15 rounded-2xl pl-10 pr-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 font-medium"
+              className="w-full bg-sky-50 border border-sky-100 rounded-2xl pl-10 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-400 font-medium"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#0B0F14] border border-white/15 text-xs text-white rounded-2xl px-3 py-2 focus:outline-none"
+            className="bg-sky-50 border border-sky-100 text-xs text-slate-900 rounded-2xl px-3 py-2 focus:outline-none"
           >
             <option value="all">All Statuses</option>
             <option value="verified">Verified</option>
@@ -351,7 +351,7 @@ export function PlacesManagementModule() {
           <select
             value={districtFilter}
             onChange={(e) => setDistrictFilter(e.target.value)}
-            className="bg-[#0B0F14] border border-white/15 text-xs text-white rounded-2xl px-3 py-2 focus:outline-none"
+            className="bg-sky-50 border border-sky-100 text-xs text-slate-900 rounded-2xl px-3 py-2 focus:outline-none"
           >
             <option value="all">All Districts</option>
             <option value="Theni">Theni</option>
@@ -367,15 +367,15 @@ export function PlacesManagementModule() {
             onClick={handleExportCSV}
             variant="outline"
             size="sm"
-            className="border-white/15 text-white hover:bg-white/10 text-xs rounded-2xl font-bold"
+            className="border-sky-100 text-slate-900 hover:bg-sky-50 text-xs rounded-2xl font-bold"
           >
-            <FileSpreadsheet className="size-4 mr-1 text-emerald-400" /> Export CSV
+            <FileSpreadsheet className="size-4 mr-1 text-sky-700" /> Export CSV
           </Button>
 
           <Button
             onClick={() => setWizardOpen(true)}
             size="sm"
-            className="bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs rounded-2xl shadow-lg shadow-emerald-500/20"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-lg shadow-sky-500/20"
           >
             <Plus className="size-4 mr-1" /> Add Place Wizard
           </Button>
@@ -384,13 +384,13 @@ export function PlacesManagementModule() {
 
       {/* Bulk Action Bar */}
       {selectedSlugs.length > 0 && (
-        <div className="p-4 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl flex items-center justify-between text-xs text-emerald-300 font-mono">
+        <div className="p-4 bg-sky-500/15 border border-sky-500/30 rounded-2xl flex items-center justify-between text-xs text-sky-700 font-mono">
           <span>{selectedSlugs.length} Place(s) Selected</span>
           <div className="flex items-center gap-2">
-            <button onClick={handleBulkVerify} className="px-3 py-1.5 bg-emerald-500 text-black font-bold rounded-xl text-xs">
+            <button onClick={handleBulkVerify} className="px-3 py-1.5 bg-primary text-primary-foreground font-bold rounded-xl text-xs">
               Bulk Verify Selected (Super Admin Only)
             </button>
-            <button onClick={handleBulkDelete} className="px-3 py-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold rounded-xl text-xs">
+            <button onClick={handleBulkDelete} className="px-3 py-1.5 bg-rose-500/20 text-rose-700 border border-rose-500/30 font-bold rounded-xl text-xs">
               Bulk Delete Selected
             </button>
           </div>
@@ -399,11 +399,11 @@ export function PlacesManagementModule() {
 
       {/* Data Table */}
       <div className="grid lg:grid-cols-[1fr_380px] gap-6">
-        <div className="bg-[#121821] border border-white/15 rounded-3xl overflow-hidden shadow-2xl text-white">
+        <div className="bg-white border border-sky-100 rounded-3xl overflow-hidden shadow-2xl text-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-white/10 bg-white/5 text-slate-400 font-mono">
+                <tr className="border-b border-sky-100 bg-sky-50 text-slate-600 font-mono">
                   <th className="p-4 w-10">
                     <input type="checkbox" onChange={handleSelectAll} className="rounded" />
                   </th>
@@ -416,13 +416,13 @@ export function PlacesManagementModule() {
                   <th className="p-4 text-right">ACTIONS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-sans">
+              <tbody className="divide-y divide-sky-100 font-sans">
                 {paginatedPlaces.map((p) => (
                   <tr
                     key={p.slug}
                     onClick={() => setInspectPlace(p)}
                     className={`hover:bg-white/5 transition cursor-pointer ${
-                      inspectPlace?.slug === p.slug ? "bg-emerald-500/10" : ""
+                      inspectPlace?.slug === p.slug ? "bg-sky-500/10" : ""
                     }`}
                   >
                     <td className="p-4" onClick={(e) => e.stopPropagation()}>
@@ -433,16 +433,16 @@ export function PlacesManagementModule() {
                         className="rounded"
                       />
                     </td>
-                    <td className="p-4 font-bold text-white flex items-center gap-3">
+                    <td className="p-4 font-bold text-slate-900 flex items-center gap-3">
                       <img src={p.image} alt={p.name} className="size-10 rounded-xl object-cover shrink-0" />
                       <div>
-                        <p className="font-bold text-sm text-white">{p.name}</p>
-                        <p className="text-xs text-slate-400 font-mono">{p.createdBy}</p>
+                        <p className="font-bold text-sm text-slate-900">{p.name}</p>
+                        <p className="text-xs text-slate-600 font-mono">{p.createdBy}</p>
                       </div>
                     </td>
-                    <td className="p-4 text-slate-300 font-medium">{p.district}</td>
+                    <td className="p-4 text-slate-700 font-medium">{p.district}</td>
                     <td className="p-4">
-                      <span className="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 font-bold uppercase text-xs rounded-full">
+                      <span className="px-2.5 py-1 bg-sky-500/20 text-sky-700 font-bold uppercase text-xs rounded-full">
                         {p.category}
                       </span>
                     </td>
@@ -450,21 +450,21 @@ export function PlacesManagementModule() {
                       <span
                         className={`px-2.5 py-1 rounded-full font-mono text-xs font-bold ${
                           p.status === "Featured"
-                            ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-                            : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+                            ? "bg-amber-500/20 text-amber-700 border border-amber-500/30"
+                            : "bg-sky-500/20 text-sky-700 border border-sky-500/30"
                         }`}
                       >
                         {p.status}
                       </span>
                     </td>
-                    <td className="p-4 font-bold text-amber-400 font-mono">★ {p.rating}</td>
-                    <td className="p-4 text-slate-400 font-mono text-xs">{p.updatedAt}</td>
+                    <td className="p-4 font-bold text-amber-700 font-mono">★ {p.rating}</td>
+                    <td className="p-4 text-slate-600 font-mono text-xs">{p.updatedAt}</td>
                     <td className="p-4 text-right" onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           to="/place/$slug"
                           params={{ slug: p.slug }}
-                          className="p-2 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-xl transition"
+                          className="p-2 bg-sky-50 hover:bg-sky-50 text-slate-700 hover:text-slate-900 rounded-xl transition"
                         >
                           <Eye className="size-4" />
                         </Link>
@@ -472,7 +472,7 @@ export function PlacesManagementModule() {
                           onClick={() => {
                             setPlacesList((prev) => prev.filter((x) => x.slug !== p.slug));
                           }}
-                          className="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-xl transition"
+                          className="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 rounded-xl transition"
                         >
                           <Trash2 className="size-4" />
                         </button>
@@ -484,20 +484,20 @@ export function PlacesManagementModule() {
             </table>
           </div>
 
-          <div className="p-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+          <div className="p-4 border-t border-sky-100 flex items-center justify-between text-xs text-slate-600 font-mono">
             <span>Showing page {currentPage} of {totalPages || 1} ({filtered.length} Total Items)</span>
             <div className="flex gap-2">
               <button
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="px-3 py-1.5 bg-white/5 disabled:opacity-30 rounded-xl font-bold text-white flex items-center gap-1"
+                className="px-3 py-1.5 bg-sky-50 disabled:opacity-30 rounded-xl font-bold text-slate-900 flex items-center gap-1"
               >
                 <ChevronLeft className="size-3.5" /> Previous
               </button>
               <button
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="px-3 py-1.5 bg-white/5 disabled:opacity-30 rounded-xl font-bold text-white flex items-center gap-1"
+                className="px-3 py-1.5 bg-sky-50 disabled:opacity-30 rounded-xl font-bold text-slate-900 flex items-center gap-1"
               >
                 Next <ChevronRight className="size-3.5" />
               </button>
@@ -507,12 +507,12 @@ export function PlacesManagementModule() {
 
         {/* GIS Place Inspector Drawer */}
         {inspectPlace && (
-          <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-4 sticky top-28 h-fit">
+          <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900 space-y-4 sticky top-28 h-fit">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full uppercase font-mono">
+              <span className="text-xs font-bold px-2.5 py-0.5 bg-sky-500/20 text-sky-700 rounded-full uppercase font-mono">
                 {inspectPlace.category}
               </span>
-              <span className="text-xs font-mono text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-xs font-mono text-sky-700 font-bold flex items-center gap-1">
                 <ShieldCheck className="size-3.5" /> {inspectPlace.status}
               </span>
             </div>
@@ -520,17 +520,17 @@ export function PlacesManagementModule() {
             <img src={inspectPlace.image} alt={inspectPlace.name} className="w-full h-36 rounded-2xl object-cover" />
 
             <div>
-              <h3 className="text-base font-black text-white">{inspectPlace.name}</h3>
-              <p className="text-xs text-slate-400">{inspectPlace.district} • Taluk: {inspectPlace.taluk}</p>
+              <h3 className="text-base font-black text-slate-900">{inspectPlace.name}</h3>
+              <p className="text-xs text-slate-600">{inspectPlace.district} • Taluk: {inspectPlace.taluk}</p>
             </div>
 
-            <div className="flex border-b border-white/10 pb-2 gap-2 text-xs font-mono">
+            <div className="flex border-b border-sky-100 pb-2 gap-2 text-xs font-mono">
               {(["details", "nearby", "timeline", "comments"] as const).map((t) => (
                 <button
                   key={t}
                   onClick={() => setActiveInspectorTab(t)}
                   className={`px-2.5 py-1 rounded-xl font-bold capitalize transition ${
-                    activeInspectorTab === t ? "bg-emerald-500 text-black" : "text-slate-400 hover:text-white"
+                    activeInspectorTab === t ? "bg-primary text-primary-foreground" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {t}
@@ -541,21 +541,21 @@ export function PlacesManagementModule() {
             {activeInspectorTab === "details" && (
               <div className="space-y-3 text-xs font-mono animate-in fade-in duration-200">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                    <p className="text-xs text-slate-400">LATITUDE</p>
-                    <p className="font-bold text-emerald-400">{inspectPlace.lat.toFixed(4)}° N</p>
+                  <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                    <p className="text-xs text-slate-600">LATITUDE</p>
+                    <p className="font-bold text-sky-700">{inspectPlace.lat.toFixed(4)}° N</p>
                   </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                    <p className="text-xs text-slate-400">LONGITUDE</p>
-                    <p className="font-bold text-emerald-400">{inspectPlace.lng.toFixed(4)}° E</p>
+                  <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                    <p className="text-xs text-slate-600">LONGITUDE</p>
+                    <p className="font-bold text-sky-700">{inspectPlace.lng.toFixed(4)}° E</p>
                   </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                    <p className="text-xs text-slate-400">ELEVATION</p>
-                    <p className="font-bold text-white">{inspectPlace.elevation}</p>
+                  <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                    <p className="text-xs text-slate-600">ELEVATION</p>
+                    <p className="font-bold text-slate-900">{inspectPlace.elevation}</p>
                   </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                    <p className="text-xs text-slate-400">ENTRY FEE</p>
-                    <p className="font-bold text-white">{inspectPlace.entryFee}</p>
+                  <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                    <p className="text-xs text-slate-600">ENTRY FEE</p>
+                    <p className="font-bold text-slate-900">{inspectPlace.entryFee}</p>
                   </div>
                 </div>
               </div>
@@ -563,14 +563,14 @@ export function PlacesManagementModule() {
 
             {activeInspectorTab === "nearby" && (
               <div className="space-y-2 text-xs font-mono animate-in fade-in duration-200">
-                <p className="text-xs text-emerald-400 font-bold uppercase">PostGIS Proximity Engine (25km)</p>
+                <p className="text-xs text-sky-700 font-bold uppercase">PostGIS Proximity Engine (25km)</p>
                 {inspectPlace.nearbyPlaces.map((np) => (
-                  <div key={np.name} className="p-2.5 bg-white/5 rounded-xl border border-white/5 flex items-center justify-between">
+                  <div key={np.name} className="p-2.5 bg-sky-50 rounded-xl border border-sky-100 flex items-center justify-between">
                     <div>
-                      <p className="font-bold text-white">{np.name}</p>
-                      <p className="text-xs text-slate-400">{np.type}</p>
+                      <p className="font-bold text-slate-900">{np.name}</p>
+                      <p className="text-xs text-slate-600">{np.type}</p>
                     </div>
-                    <span className="text-emerald-400 font-bold">{np.distance}</span>
+                    <span className="text-sky-700 font-bold">{np.distance}</span>
                   </div>
                 ))}
               </div>
@@ -578,11 +578,11 @@ export function PlacesManagementModule() {
 
             {activeInspectorTab === "timeline" && (
               <div className="space-y-2 text-xs font-mono animate-in fade-in duration-200 max-h-48 overflow-y-auto">
-                <p className="text-xs text-emerald-400 font-bold uppercase">Revision History Audit Trail</p>
+                <p className="text-xs text-sky-700 font-bold uppercase">Revision History Audit Trail</p>
                 {inspectPlace.auditLogs.map((log) => (
-                  <div key={log.id} className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                    <p className="font-bold text-white">{log.what}</p>
-                    <p className="text-xs text-slate-400">{log.who} • {log.when}</p>
+                  <div key={log.id} className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                    <p className="font-bold text-slate-900">{log.what}</p>
+                    <p className="text-xs text-slate-600">{log.who} • {log.when}</p>
                   </div>
                 ))}
               </div>
@@ -592,12 +592,12 @@ export function PlacesManagementModule() {
               <div className="space-y-3 text-xs animate-in fade-in duration-200">
                 <div className="space-y-2 max-h-40 overflow-y-auto">
                   {inspectPlace.comments.map((c) => (
-                    <div key={c.id} className="p-2.5 bg-white/5 rounded-xl border border-white/5">
+                    <div key={c.id} className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
                       <div className="flex justify-between font-mono text-xs">
-                        <span className="font-bold text-emerald-400">{c.user} ({c.role})</span>
-                        <span className="text-slate-400">{c.time}</span>
+                        <span className="font-bold text-sky-700">{c.user} ({c.role})</span>
+                        <span className="text-slate-600">{c.time}</span>
                       </div>
-                      <p className="text-slate-200 mt-1">{c.comment}</p>
+                      <p className="text-slate-800 mt-1">{c.comment}</p>
                     </div>
                   ))}
                 </div>
@@ -608,9 +608,9 @@ export function PlacesManagementModule() {
                     value={newCommentText}
                     onChange={(e) => setNewCommentText(e.target.value)}
                     placeholder="Add operational note..."
-                    className="w-full bg-[#0B0F14] border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
+                    className="w-full bg-sky-50 border border-sky-100 rounded-xl px-3 py-1.5 text-xs text-slate-900 focus:outline-none"
                   />
-                  <button onClick={handleAddComment} className="px-3 py-1.5 bg-emerald-500 text-black font-bold rounded-xl text-xs">
+                  <button onClick={handleAddComment} className="px-3 py-1.5 bg-primary text-primary-foreground font-bold rounded-xl text-xs">
                     Post
                   </button>
                 </div>
@@ -623,17 +623,17 @@ export function PlacesManagementModule() {
       {/* MULTI-STEP WIZARD MODAL */}
       {wizardOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 font-sans">
-          <div className="relative w-full max-w-2xl bg-[#121821] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-white">
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+          <div className="relative w-full max-w-2xl bg-white border border-sky-100 rounded-3xl p-6 sm:p-8 shadow-2xl text-slate-900">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-sky-100">
               <div>
-                <span className="text-xs font-mono text-emerald-400 font-bold uppercase">6-STEP PLACE CREATION WIZARD</span>
-                <h3 className="text-xl font-extrabold text-white">
+                <span className="text-xs font-mono text-sky-700 font-bold uppercase">6-STEP PLACE CREATION WIZARD</span>
+                <h3 className="text-xl font-extrabold text-slate-900">
                   Step {wizardStep} of 6: {
                     ["Basic Information", "Map Location & Coordinates", "Details & Timings", "Facilities & Access", "Media & Gallery", "Verification & Publish"][wizardStep - 1]
                   }
                 </h3>
               </div>
-              <button onClick={() => setWizardOpen(false)} className="text-slate-400 hover:text-white">✕</button>
+              <button onClick={() => setWizardOpen(false)} className="text-slate-600 hover:text-slate-900">✕</button>
             </div>
 
             <div className="grid grid-cols-6 gap-1.5 mb-6">
@@ -641,7 +641,7 @@ export function PlacesManagementModule() {
                 <div
                   key={s}
                   className={`h-2 rounded-full transition-all ${
-                    wizardStep >= s ? "bg-emerald-500 shadow-sm shadow-emerald-500/30" : "bg-white/10"
+                    wizardStep >= s ? "bg-sky-500 shadow-sm shadow-sky-500/30" : "bg-sky-50"
                   }`}
                 />
               ))}
@@ -650,22 +650,22 @@ export function PlacesManagementModule() {
             {wizardStep === 1 && (
               <div className="space-y-4 text-xs">
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1">Place Name</label>
+                  <label className="block text-slate-700 font-bold mb-1">Place Name</label>
                   <input
                     type="text"
                     value={wizardData.name}
                     onChange={(e) => setWizardData({ ...wizardData, name: e.target.value })}
                     placeholder="e.g. Suruli Secret Waterfalls"
-                    className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-400"
+                    className="w-full bg-sky-50 border border-sky-100 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-400"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 font-bold mb-1">Category</label>
+                    <label className="block text-slate-700 font-bold mb-1">Category</label>
                     <select
                       value={wizardData.category}
                       onChange={(e) => setWizardData({ ...wizardData, category: e.target.value as CategoryId })}
-                      className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-400"
+                      className="w-full bg-sky-50 border border-sky-100 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-400"
                     >
                       <option value="waterfalls">Waterfalls</option>
                       <option value="temples">Temples</option>
@@ -676,12 +676,12 @@ export function PlacesManagementModule() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-slate-300 font-bold mb-1">District</label>
+                    <label className="block text-slate-700 font-bold mb-1">District</label>
                     <input
                       type="text"
                       value={wizardData.district}
                       onChange={(e) => setWizardData({ ...wizardData, district: e.target.value })}
-                      className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-400"
+                      className="w-full bg-sky-50 border border-sky-100 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-400"
                     />
                   </div>
                 </div>
@@ -690,38 +690,38 @@ export function PlacesManagementModule() {
 
             {wizardStep === 2 && (
               <div className="space-y-4 text-xs font-mono">
-                <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl text-emerald-300 flex items-center justify-between">
+                <div className="p-3 bg-sky-500/10 border border-sky-500/30 rounded-2xl text-sky-700 flex items-center justify-between">
                   <span>Interactive Map Picker: Drop pin & sync PostGIS coordinates</span>
                   <span className="font-bold">PostGIS Engine</span>
                 </div>
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-slate-400 mb-1">LATITUDE</label>
+                    <label className="block text-slate-600 mb-1">LATITUDE</label>
                     <input
                       type="number"
                       step="0.0001"
                       value={wizardData.lat}
                       onChange={(e) => setWizardData({ ...wizardData, lat: parseFloat(e.target.value) || 10.0 })}
-                      className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-emerald-400 font-bold focus:outline-none"
+                      className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-sky-700 font-bold focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">LONGITUDE</label>
+                    <label className="block text-slate-600 mb-1">LONGITUDE</label>
                     <input
                       type="number"
                       step="0.0001"
                       value={wizardData.lng}
                       onChange={(e) => setWizardData({ ...wizardData, lng: parseFloat(e.target.value) || 77.0 })}
-                      className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-emerald-400 font-bold focus:outline-none"
+                      className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-sky-700 font-bold focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-400 mb-1">ELEVATION</label>
+                    <label className="block text-slate-600 mb-1">ELEVATION</label>
                     <input
                       type="text"
                       value={wizardData.elevation}
                       onChange={(e) => setWizardData({ ...wizardData, elevation: e.target.value })}
-                      className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-white font-bold focus:outline-none"
+                      className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 font-bold focus:outline-none"
                     />
                   </div>
                 </div>
@@ -731,11 +731,11 @@ export function PlacesManagementModule() {
             {wizardStep === 3 && (
               <div className="space-y-4 text-xs">
                 <div className="flex items-center justify-between">
-                  <label className="block text-slate-300 font-bold">Story / Description</label>
+                  <label className="block text-slate-700 font-bold">Story / Description</label>
                   <button
                     onClick={handleAIGenerateStory}
                     disabled={isGeneratingAI}
-                    className="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold rounded-xl flex items-center gap-1 hover:bg-emerald-500/30 transition"
+                    className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-xl flex items-center gap-1 hover:bg-sky-500/30 transition"
                   >
                     <Sparkles className="size-3" /> {isGeneratingAI ? "Generating Gemini AI Guide..." : "Generate with Gemini AI"}
                   </button>
@@ -745,7 +745,7 @@ export function PlacesManagementModule() {
                   value={wizardData.description}
                   onChange={(e) => setWizardData({ ...wizardData, description: e.target.value })}
                   placeholder="Provide historical context and trail story..."
-                  className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-3 text-white focus:outline-none focus:border-emerald-400"
+                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-400"
                 />
               </div>
             )}
@@ -753,19 +753,19 @@ export function PlacesManagementModule() {
             {wizardStep === 5 && (
               <div className="space-y-4 text-xs font-mono">
                 <div>
-                  <label className="block text-slate-300 font-bold mb-1 font-sans">Hero Image URL</label>
+                  <label className="block text-slate-700 font-bold mb-1 font-sans">Hero Image URL</label>
                   <input
                     type="text"
                     value={wizardData.heroImage}
                     onChange={(e) => setWizardData({ ...wizardData, heroImage: e.target.value })}
-                    className="w-full bg-[#0B0F14] border border-white/15 rounded-xl p-2.5 text-white focus:outline-none"
+                    className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none"
                   />
                 </div>
 
-                <label className="p-8 border-2 border-dashed border-white/20 rounded-2xl text-center bg-white/5 hover:bg-white/10 transition cursor-pointer block">
-                  <Upload className="size-8 text-emerald-400 mx-auto mb-2" />
-                  <p className="font-bold text-white font-sans">Upload Local Photo File (WebP Pipeline)</p>
-                  <p className="text-xs text-slate-400 mt-1">Converts image to DataURL & extracts EXIF GPS</p>
+                <label className="p-8 border-2 border-dashed border-sky-100 rounded-2xl text-center bg-sky-50 hover:bg-sky-50 transition cursor-pointer block">
+                  <Upload className="size-8 text-sky-700 mx-auto mb-2" />
+                  <p className="font-bold text-slate-900 font-sans">Upload Local Photo File (WebP Pipeline)</p>
+                  <p className="text-xs text-slate-600 mt-1">Converts image to DataURL & extracts EXIF GPS</p>
                   <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
                 </label>
               </div>
@@ -773,27 +773,27 @@ export function PlacesManagementModule() {
 
             {wizardStep === 6 && (
               <div className="space-y-4 text-xs font-sans">
-                <div className="p-4 bg-white/5 border border-white/10 rounded-2xl flex gap-3">
+                <div className="p-4 bg-sky-50 border border-sky-100 rounded-2xl flex gap-3">
                   <img src={wizardData.heroImage} alt="Hero Preview" className="size-20 rounded-xl object-cover shrink-0" />
                   <div>
-                    <span className="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full uppercase font-mono">
+                    <span className="text-xs font-bold px-2 py-0.5 bg-sky-500/20 text-sky-700 rounded-full uppercase font-mono">
                       {wizardData.category}
                     </span>
-                    <h4 className="text-sm font-bold text-white mt-1">{wizardData.name || "Untitled Place"}</h4>
-                    <p className="text-xs text-slate-400">{wizardData.district} • {wizardData.elevation}</p>
+                    <h4 className="text-sm font-bold text-slate-900 mt-1">{wizardData.name || "Untitled Place"}</h4>
+                    <p className="text-xs text-slate-600">{wizardData.district} • {wizardData.elevation}</p>
                   </div>
                 </div>
-                <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-300 font-mono text-xs">
+                <div className="p-3 bg-sky-500/10 border border-sky-500/30 rounded-xl text-sky-700 font-mono text-xs">
                   ✓ Verified by Operations Center ({currentUser?.name || "Pranav"}) • Synced to PostGIS Backend DB
                 </div>
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-6 border-t border-white/10 mt-6 font-mono text-xs">
+            <div className="flex items-center justify-between pt-6 border-t border-sky-100 mt-6 font-mono text-xs">
               <button
                 disabled={wizardStep === 1}
                 onClick={() => setWizardStep((s) => Math.max(1, s - 1) as any)}
-                className="px-4 py-2 bg-white/10 disabled:opacity-30 text-white font-bold rounded-xl flex items-center gap-1"
+                className="px-4 py-2 bg-sky-50 disabled:opacity-30 text-slate-900 font-bold rounded-xl flex items-center gap-1"
               >
                 <ChevronLeft className="size-4" /> Back
               </button>
@@ -801,14 +801,14 @@ export function PlacesManagementModule() {
               {wizardStep < 6 ? (
                 <button
                   onClick={() => setWizardStep((s) => Math.min(6, s + 1) as any)}
-                  className="px-5 py-2 bg-emerald-500 text-black font-extrabold rounded-xl flex items-center gap-1 shadow-lg shadow-emerald-500/20"
+                  className="px-5 py-2 bg-primary text-primary-foreground font-extrabold rounded-xl flex items-center gap-1 shadow-lg shadow-sky-500/20"
                 >
                   Next Step <ChevronRight className="size-4" />
                 </button>
               ) : (
                 <button
                   onClick={handleWizardSubmit}
-                  className="px-6 py-2 bg-emerald-500 hover:bg-emerald-600 text-black font-black rounded-xl shadow-lg shadow-emerald-500/20 flex items-center gap-1"
+                  className="px-6 py-2 bg-primary hover:bg-primary/90 text-primary-foreground font-black rounded-xl shadow-lg shadow-sky-500/20 flex items-center gap-1"
                 >
                   <Check className="size-4" /> Save & Sync PostGIS Node
                 </button>

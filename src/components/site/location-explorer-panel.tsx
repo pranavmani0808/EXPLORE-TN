@@ -173,7 +173,7 @@ export function LocationExplorerPanel({
           <button
             type="button"
             onClick={() => handleQuickPlan("food")}
-            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-xs font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1.5 rounded-xl bg-white/5 border border-slate-200 hover:border-sky-500/40 text-xs font-bold text-sky-300 hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer"
           >
             🍲 Local Food
           </button>
@@ -194,7 +194,7 @@ export function LocationExplorerPanel({
           onClick={() => setActiveCategory("all")}
           className={`px-3 py-1 rounded-full text-xs font-bold transition whitespace-nowrap cursor-pointer ${
             activeCategory === "all"
-              ? "bg-sky-500 text-black shadow-md"
+              ? "bg-primary text-primary-foreground shadow-md"
               : "bg-white/5 text-slate-300 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
           }`}
         >
@@ -207,7 +207,7 @@ export function LocationExplorerPanel({
             onClick={() => setActiveCategory(cat)}
             className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition whitespace-nowrap cursor-pointer ${
               activeCategory === cat
-                ? "bg-sky-500 text-black shadow-md"
+                ? "bg-primary text-primary-foreground shadow-md"
                 : "bg-white/5 text-slate-300 hover:text-slate-900 hover:bg-white/10 border border-slate-200"
             }`}
           >
@@ -264,8 +264,8 @@ export function LocationExplorerPanel({
                   }}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 cursor-pointer ${
                     isAdded
-                      ? "bg-sky-500/20 text-emerald-300 border border-sky-500/40"
-                      : "bg-sky-500 hover:bg-emerald-400 text-black font-extrabold shadow-md"
+                      ? "bg-sky-500/20 text-sky-300 border border-sky-500/40"
+                      : "bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold shadow-md"
                   }`}
                 >
                   {isAdded ? (
@@ -312,7 +312,7 @@ export function LocationExplorerPanel({
 
         <Button
           onClick={handleBuildTrip}
-          className="w-full rounded-2xl bg-sky-500 hover:bg-emerald-600 text-black font-extrabold py-3 shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full rounded-2xl bg-sky-500 hover:bg-primary/90 text-primary-foreground font-extrabold py-3 shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer"
         >
           <Sparkles className="w-4 h-4" /> Build My Trip ({selectedPlaceIds.length} Places) <ArrowRight className="w-4 h-4" />
         </Button>

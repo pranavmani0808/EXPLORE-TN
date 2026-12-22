@@ -22,7 +22,7 @@ export type MapTileStyle = "google-roadmap" | "google-satellite" | "google-terra
 
 const CATEGORY_COLORS: Record<string, { bg: string; border: string; text: string; pinBg: string }> = {
   temples: { bg: "#f59e0b", border: "#d97706", text: "#78350f", pinBg: "#f59e0b" },
-  "tourist-spots": { bg: "#10b981", border: "#059669", text: "#064e3b", pinBg: "#10b981" },
+  "tourist-spots": { bg: "#0EA5E9", border: "#0284C7", text: "#0C4A6E", pinBg: "#0EA5E9" },
   "food-spots": { bg: "#f97316", border: "#ea580c", text: "#7c2d12", pinBg: "#f97316" },
   "thrift-streets": { bg: "#a855f7", border: "#9333ea", text: "#581c87", pinBg: "#a855f7" },
 };
@@ -327,7 +327,7 @@ export function DistrictExplorerMap({
         <button
           onClick={() => setMapStyle("google-roadmap")}
           className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-roadmap" ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            mapStyle === "google-roadmap" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
           🗺️ Google Map
@@ -335,7 +335,7 @@ export function DistrictExplorerMap({
         <button
           onClick={() => setMapStyle("google-satellite")}
           className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-satellite" ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            mapStyle === "google-satellite" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
           🛰️ Satellite
@@ -343,7 +343,7 @@ export function DistrictExplorerMap({
         <button
           onClick={() => setMapStyle("google-terrain")}
           className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "google-terrain" ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            mapStyle === "google-terrain" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
           ⛰️ Topo Terrain
@@ -351,7 +351,7 @@ export function DistrictExplorerMap({
         <button
           onClick={() => setMapStyle("osm")}
           className={`px-2.5 py-1 rounded-lg font-bold transition cursor-pointer ${
-            mapStyle === "osm" ? "bg-sky-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            mapStyle === "osm" ? "bg-primary text-primary-foreground shadow-sm" : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
           }`}
         >
           🌙 Night Map

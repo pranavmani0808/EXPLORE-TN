@@ -302,7 +302,7 @@ export function ExplorePlanMap({
 
         const stopNumber = `${idx + 1}`;
         const isSelected = idx === selectedStopIndex;
-        const markerBg = isSelected ? "#10b981" : "#0f172a";
+        const markerBg = isSelected ? "#0EA5E9" : "#0f172a";
 
         const customIcon = L.divIcon({
           className: "custom-stop-marker",
@@ -343,7 +343,7 @@ export function ExplorePlanMap({
 
         marker.bindPopup(`
           <div style="font-family: system-ui, sans-serif; padding: 4px; max-width: 220px;">
-            <div style="font-size: 10px; font-weight: 700; color: #10b981; text-transform: uppercase;">Stop #${stop.order} · ${escapeHtml(place.district)}</div>
+            <div style="font-size: 10px; font-weight: 700; color: #0EA5E9; text-transform: uppercase;">Stop #${stop.order} · ${escapeHtml(place.district)}</div>
             <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 2px;">${escapeHtml(place.canonicalName || place.name)}</div>
             <div style="font-size: 11px; color: #64748b; margin-top: 4px;">${escapeHtml(place.tagline)}</div>
             <div style="margin-top: 8px; font-size: 11px; background: #f1f5f9; padding: 6px; border-radius: 6px; display: flex; justify-content: space-between;">
@@ -351,7 +351,7 @@ export function ExplorePlanMap({
               <span>ETA: <strong>${legDuration}</strong></span>
             </div>
             <div style="margin-top: 8px; display: flex; gap: 4px;">
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}&travelmode=driving" target="_blank" rel="noopener noreferrer" style="background: #10b981; color: white; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; flex: 1; text-align: center;">
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}&travelmode=driving" target="_blank" rel="noopener noreferrer" style="background: #0EA5E9; color: white; text-decoration: none; padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; flex: 1; text-align: center;">
                 Navigate →
               </a>
             </div>
@@ -382,7 +382,7 @@ export function ExplorePlanMap({
 
           // Inner navigation route line
           L.polyline(seg.polyline, {
-            color: isSelectedLeg ? "#10b981" : "#0284c7",
+            color: isSelectedLeg ? "#0EA5E9" : "#0284c7",
             weight: isSelectedLeg ? 6 : 4,
             opacity: 0.95,
             lineJoin: "round",
@@ -475,17 +475,17 @@ export function ExplorePlanMap({
   return (
     <div className={`space-y-6 ${className}`}>
       {/* Header & Plan Selector */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-sky-100 pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
+            <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-700 bg-sky-50 dark:bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200 dark:border-sky-200">
               <Compass className="size-3.5" /> Canonical Road Route Engine
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-900 tracking-tight mt-1">
             {title || currentPlan?.title || "Explore Road Trip Planner"}
           </h2>
-          {subtitle && <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{subtitle}</p>}
+          {subtitle && <p className="text-sm text-slate-600 dark:text-slate-600 mt-1">{subtitle}</p>}
         </div>
 
         {/* Plan Switcher Pills */}
@@ -501,8 +501,8 @@ export function ExplorePlanMap({
                 }}
                 className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all ${
                   selectedPlanId === p.id
-                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30 scale-[1.02]"
-                    : "bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10"
+                    ? "bg-primary text-primary-foreground shadow-md shadow-sky-600/30 scale-[1.02]"
+                    : "bg-slate-100 dark:bg-sky-50 border border-slate-200 dark:border-sky-100 text-slate-700 dark:text-slate-700 hover:bg-slate-200 dark:hover:bg-sky-50"
                 }`}
               >
                 {p.title}
@@ -513,17 +513,17 @@ export function ExplorePlanMap({
       </div>
 
       {/* Control Bar: Starting Hub & Mode Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-900 border border-slate-800 p-4 text-white shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white border border-sky-100 p-4 text-slate-900 shadow-xl">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Start From:</span>
+            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Start From:</span>
             <select
               value={selectedOrigin.placeId}
               onChange={(e) => {
                 const found = computedOrigins.find((o) => o.placeId === e.target.value);
                 if (found) setSelectedOrigin(found);
               }}
-              className="bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="bg-sky-50 border border-sky-100 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500"
             >
               {computedOrigins.map((o) => (
                 <option key={o.placeId} value={o.placeId}>
@@ -533,11 +533,11 @@ export function ExplorePlanMap({
             </select>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl border border-slate-700">
+          <div className="flex items-center gap-1.5 bg-sky-50 p-1 rounded-xl border border-sky-100">
             <button
               onClick={() => setTravelMode("driving")}
               className={`flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                travelMode === "driving" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+                travelMode === "driving" ? "bg-primary text-primary-foreground shadow" : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <Car className="size-3.5" /> Car
@@ -545,7 +545,7 @@ export function ExplorePlanMap({
             <button
               onClick={() => setTravelMode("motorcycle")}
               className={`flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                travelMode === "motorcycle" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+                travelMode === "motorcycle" ? "bg-primary text-primary-foreground shadow" : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <Bike className="size-3.5" /> Motorcycle
@@ -556,7 +556,7 @@ export function ExplorePlanMap({
         <Button
           onClick={() => setIsTripActive(!isTripActive)}
           className={`h-9 rounded-xl font-bold text-xs ${
-            isTripActive ? "bg-amber-500 text-slate-950 hover:bg-amber-400" : "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
+            isTripActive ? "bg-amber-500 text-slate-950 hover:bg-amber-400" : "bg-primary text-primary-foreground hover:bg-primary/90"
           }`}
         >
           {isTripActive ? <RotateCcw className="mr-1.5 size-4" /> : <Play className="mr-1.5 size-4" />}
@@ -566,30 +566,30 @@ export function ExplorePlanMap({
 
       {/* Summary Cards Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Driving Distance</span>
-          <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+        <div className="rounded-2xl border border-slate-200 dark:border-sky-100 bg-slate-50 dark:bg-sky-50 p-4">
+          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Driving Distance</span>
+          <div className="text-xl font-extrabold text-slate-900 dark:text-slate-900 mt-0.5">
             {routeLoading ? "Calculating..." : `${totalDrivingKm} km`}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Driving Time</span>
-          <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+        <div className="rounded-2xl border border-slate-200 dark:border-sky-100 bg-slate-50 dark:bg-sky-50 p-4">
+          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Driving Time</span>
+          <div className="text-xl font-extrabold text-slate-900 dark:text-slate-900 mt-0.5">
             {routeLoading ? "..." : formatHours(totalDrivingMins)}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-4">
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Visit Duration</span>
-          <div className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+        <div className="rounded-2xl border border-slate-200 dark:border-sky-100 bg-slate-50 dark:bg-sky-50 p-4">
+          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Visit Duration</span>
+          <div className="text-xl font-extrabold text-slate-900 dark:text-slate-900 mt-0.5">
             {formatHours(totalVisitMins)}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
-          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Total Trip Duration</span>
-          <div className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
+        <div className="rounded-2xl border border-sky-500/30 bg-sky-500/10 p-4">
+          <span className="text-xs font-bold text-sky-600 dark:text-sky-700 uppercase tracking-wider">Total Trip Duration</span>
+          <div className="text-xl font-extrabold text-sky-600 dark:text-sky-700 mt-0.5">
             {routeLoading ? "..." : formatHours(totalTripMins)}
           </div>
         </div>
@@ -598,30 +598,30 @@ export function ExplorePlanMap({
       {/* Main Split Layout: Map Left + Timeline Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* MAP DISPLAY COLUMN */}
-        <div className="lg:col-span-6 relative h-[480px] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl">
+        <div className="lg:col-span-6 relative h-[480px] rounded-3xl overflow-hidden border border-slate-200 dark:border-sky-100 shadow-2xl">
           <div ref={mapContainerRef} className="size-full" />
 
           {/* Map Legend Floating Banner */}
-          <div className="absolute top-3 left-3 z-[1000] flex flex-col gap-1 rounded-xl bg-slate-950/85 p-2.5 backdrop-blur-md text-xs text-white border border-slate-800 shadow-md">
+          <div className="absolute top-3 left-3 z-[1000] flex flex-col gap-1 rounded-xl bg-sky-50 p-2.5 backdrop-blur-md text-xs text-slate-900 border border-sky-100 shadow-md">
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-[#0284c7]" /> <span>Start Hub</span>
+              <span className="size-2.5 rounded-full bg-[#0284C7]" /> <span>Start Hub</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-[#0f172a] border border-white" /> <span>Stops (1, 2, 3...)</span>
+              <span className="size-2.5 rounded-full bg-sky-900 border border-white" /> <span>Stops (1, 2, 3...)</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-[#10b981]" /> <span>Active Selected</span>
+              <span className="size-2.5 rounded-full bg-[#0EA5E9]" /> <span>Active Selected</span>
             </div>
           </div>
         </div>
 
         {/* ITINERARY TIMELINE & STOPS RIGHT COLUMN */}
-        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 p-5">
+        <div className="lg:col-span-6 space-y-4 rounded-3xl border border-slate-200 dark:border-sky-100 bg-slate-50 dark:bg-sky-50 p-5">
           <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
+            <h3 className="font-display text-lg font-extrabold text-slate-900 dark:text-slate-900">
               Itinerary Timeline & Stops ({resolvedStops.length})
             </h3>
-            <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold">Canonical Resolved</span>
+            <span className="text-xs font-mono text-sky-600 dark:text-sky-700 font-bold">Canonical Resolved</span>
           </div>
 
           <div className="space-y-3">
@@ -635,15 +635,15 @@ export function ExplorePlanMap({
                   onClick={() => handleSelectStop(idx)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
-                      ? "border-emerald-500 bg-emerald-500/10 shadow-lg ring-1 ring-emerald-500/50"
-                      : "border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-900"
+                      ? "border-sky-500 bg-sky-500/10 shadow-lg ring-1 ring-sky-500/50"
+                      : "border-slate-200 dark:border-sky-100 bg-white dark:bg-white hover:bg-slate-100 dark:hover:bg-white"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
                       <div
                         className={`size-8 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 ${
-                          isSelected ? "bg-emerald-500" : "bg-slate-900"
+                          isSelected ? "bg-primary" : "bg-sky-900"
                         }`}
                       >
                         {idx + 1}
@@ -651,17 +651,17 @@ export function ExplorePlanMap({
 
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-display font-bold text-sm text-slate-900 dark:text-white">{place.canonicalName || place.name}</h4>
-                          <span className="text-xs text-slate-500 font-mono">{stop.placeId}</span>
+                          <h4 className="font-display font-bold text-sm text-slate-900 dark:text-slate-900">{place.canonicalName || place.name}</h4>
+                          <span className="text-xs text-slate-600 font-mono">{stop.placeId}</span>
                         </div>
 
-                        <p className="text-xs text-slate-600 dark:text-slate-400">{place.tagline || place.description}</p>
+                        <p className="text-xs text-slate-600 dark:text-slate-600">{place.tagline || place.description}</p>
 
                         {/* Activities */}
                         {stop.activities && stop.activities.length > 0 && (
                           <div className="flex flex-wrap gap-1 pt-1">
                             {stop.activities.map((act, i) => (
-                              <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-medium">
+                              <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-sky-50 text-slate-700 dark:text-slate-700 font-medium">
                                 {act}
                               </span>
                             ))}
@@ -674,16 +674,16 @@ export function ExplorePlanMap({
                       href={`https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}&travelmode=driving`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
+                      className="text-xs font-bold text-sky-600 dark:text-sky-700 hover:underline shrink-0"
                     >
                       Navigate →
                     </a>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 dark:border-white/10 pt-2 font-mono">
+                  <div className="mt-3 flex items-center justify-between text-xs text-slate-600 border-t border-slate-200 dark:border-sky-100 pt-2 font-mono">
                     <span>Rec. Visit: {stop.visitDurationMinutes || 60} min</span>
                     {isTripActive && itinerarySchedule[idx] && (
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold">
+                      <span className="text-sky-600 dark:text-sky-700 font-bold">
                         Arrival: {itinerarySchedule[idx].arrivalTime}
                       </span>
                     )}

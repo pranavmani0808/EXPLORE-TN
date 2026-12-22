@@ -209,7 +209,7 @@ export function RoutesManagementModule() {
 
     // Inner navigation core polyline
     const polyline = L.polyline(latLngs, {
-      color: "#10b981",
+      color: "#0EA5E9",
       weight: 5,
       opacity: 0.95,
       dashArray: "6, 8",
@@ -222,7 +222,7 @@ export function RoutesManagementModule() {
     selectedRoute.waypoints.forEach((wp, idx) => {
       const isStart = idx === 0;
       const isEnd = idx === selectedRoute.waypoints.length - 1;
-      const color = isStart ? "#3b82f6" : isEnd ? "#10b981" : "#f59e0b";
+      const color = isStart ? "#3b82f6" : isEnd ? "#0EA5E9" : "#f59e0b";
 
       const iconHtml = `
         <div style="background: ${color}; color: #000; font-weight: 900; font-size: 11px; padding: 4px 10px; border-radius: 9999px; border: 2px solid #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.6); white-space: nowrap; font-family: sans-serif;">
@@ -418,31 +418,31 @@ export function RoutesManagementModule() {
     <div className="space-y-6 font-sans">
       {/* Top Security Notification Banner */}
       {securityWarning && (
-        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-between text-amber-300 text-xs font-sans">
+        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-between text-amber-700 text-xs font-sans">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="size-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="size-4 text-amber-700 shrink-0" />
             <span>{securityWarning}</span>
           </div>
-          <button onClick={() => setSecurityWarning(null)} className="text-amber-400 font-bold hover:underline">
+          <button onClick={() => setSecurityWarning(null)} className="text-amber-700 font-bold hover:underline">
             Dismiss
           </button>
         </div>
       )}
 
       {/* Top Control Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div className="flex items-center gap-3">
-          <span className="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
+          <span className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
             <RouteIcon className="size-4" /> GIS ROUTE EDITOR
           </span>
-          <h2 className="text-lg font-black text-white">{selectedRoute.name}</h2>
-          <span className="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-400 font-mono text-xs font-bold rounded-full uppercase border border-emerald-500/30">
+          <h2 className="text-lg font-black text-slate-900">{selectedRoute.name}</h2>
+          <span className="px-2.5 py-0.5 bg-sky-500/20 text-sky-700 font-mono text-xs font-bold rounded-full uppercase border border-sky-500/30">
             {selectedRoute.status}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-2xl cursor-pointer flex items-center gap-1.5">
+          <label className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-2xl cursor-pointer flex items-center gap-1.5">
             <Upload className="size-3.5" /> Upload GPX / KML
             <input type="file" accept=".gpx,.kml,.xml" onChange={handleGPXFileUpload} className="hidden" />
           </label>
@@ -450,7 +450,7 @@ export function RoutesManagementModule() {
           <Button
             onClick={handleAddWaypoint}
             size="sm"
-            className="bg-emerald-500 hover:bg-emerald-600 text-black font-extrabold text-xs rounded-2xl"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl"
           >
             <Plus className="size-4 mr-1" /> Add Waypoint Node
           </Button>
@@ -459,15 +459,15 @@ export function RoutesManagementModule() {
             onClick={handleExportGPX}
             variant="outline"
             size="sm"
-            className="border-white/15 text-white hover:bg-white/10 text-xs rounded-2xl font-bold"
+            className="border-sky-100 text-slate-900 hover:bg-sky-50 text-xs rounded-2xl font-bold"
           >
-            <Download className="size-4 mr-1 text-emerald-400" /> Export GPX
+            <Download className="size-4 mr-1 text-sky-700" /> Export GPX
           </Button>
 
           <select
             value={selectedRoute.status}
             onChange={(e) => handleStatusChange(e.target.value as any)}
-            className="bg-[#0B0F14] border border-white/15 text-xs text-emerald-400 font-mono font-bold rounded-2xl px-3 py-2 focus:outline-none cursor-pointer"
+            className="bg-sky-50 border border-sky-100 text-xs text-sky-700 font-mono font-bold rounded-2xl px-3 py-2 focus:outline-none cursor-pointer"
           >
             <option value="Draft">Draft</option>
             <option value="QA Review">QA Review</option>
@@ -480,8 +480,8 @@ export function RoutesManagementModule() {
       {/* Three-Column GIS Route Workspace Layout */}
       <div className="grid lg:grid-cols-[280px_1fr_360px] gap-6">
         {/* LEFT SIDEBAR: Routes Selector & Waypoints List */}
-        <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-4 h-fit">
-          <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">DIGITAL ROUTES LIST</p>
+        <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900 space-y-4 h-fit">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600">DIGITAL ROUTES LIST</p>
           <div className="space-y-2">
             {routesList.map((r) => (
               <div
@@ -489,23 +489,23 @@ export function RoutesManagementModule() {
                 onClick={() => setSelectedRoute(r)}
                 className={`p-3.5 rounded-2xl border transition cursor-pointer ${
                   selectedRoute.id === r.id
-                    ? "bg-emerald-500/15 border-emerald-400 text-white"
-                    : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10"
+                    ? "bg-sky-500/15 border-sky-400 text-slate-900"
+                    : "bg-sky-50 border-sky-100 text-slate-700 hover:bg-sky-50"
                 }`}
               >
-                <p className="font-extrabold text-xs text-white">{r.name}</p>
-                <p className="text-xs text-slate-400 font-mono mt-1">{r.totalDistance} • {r.hairpinCount} Hairpins</p>
+                <p className="font-extrabold text-xs text-slate-900">{r.name}</p>
+                <p className="text-xs text-slate-600 font-mono mt-1">{r.totalDistance} • {r.hairpinCount} Hairpins</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-white/10">
-            <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">WAYPOINT SEQUENCE ({selectedRoute.waypoints.length})</p>
+          <div className="pt-4 border-t border-sky-100">
+            <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">WAYPOINT SEQUENCE ({selectedRoute.waypoints.length})</p>
             <div className="space-y-1.5 font-mono text-xs">
               {selectedRoute.waypoints.map((w, idx) => (
-                <div key={w.id} className="p-2.5 bg-white/5 rounded-xl border border-white/5 flex items-center justify-between">
-                  <span className="truncate text-slate-200 font-bold">{idx + 1}. {w.name}</span>
-                  <span className="text-xs text-emerald-400 shrink-0">{w.elevation}m</span>
+                <div key={w.id} className="p-2.5 bg-sky-50 rounded-xl border border-sky-100 flex items-center justify-between">
+                  <span className="truncate text-slate-800 font-bold">{idx + 1}. {w.name}</span>
+                  <span className="text-xs text-sky-700 shrink-0">{w.elevation}m</span>
                 </div>
               ))}
             </div>
@@ -514,50 +514,50 @@ export function RoutesManagementModule() {
 
         {/* CENTER COLUMN: Interactive GIS Leaflet Vector Map + Interactive Elevation Graph */}
         <div className="space-y-4">
-          <div className="relative h-[440px] w-full rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+          <div className="relative h-[440px] w-full rounded-3xl overflow-hidden border border-sky-100 shadow-2xl">
             <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-10" />
-            <div className="absolute top-4 right-4 z-20 bg-[#121821]/90 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-full text-xs font-mono text-emerald-400">
+            <div className="absolute top-4 right-4 z-20 bg-white backdrop-blur-md border border-sky-100 px-3 py-1.5 rounded-full text-xs font-mono text-sky-700">
               ● CartoDB Vector GIS Engine
             </div>
           </div>
 
-          <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-2">
+          <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900 space-y-2">
             <div className="flex items-center justify-between font-mono text-xs">
-              <span className="font-bold flex items-center gap-1.5 text-emerald-400">
+              <span className="font-bold flex items-center gap-1.5 text-sky-700">
                 <Activity className="size-4" /> Interactive Elevation Profile (Altitude vs Distance)
               </span>
-              <span className="text-slate-400">Peak Gain: {selectedRoute.elevationGain}</span>
+              <span className="text-slate-600">Peak Gain: {selectedRoute.elevationGain}</span>
             </div>
 
-            <div className="relative h-28 w-full bg-[#0B0F14] rounded-2xl p-2 border border-white/10 overflow-hidden">
+            <div className="relative h-28 w-full bg-sky-50 rounded-2xl p-2 border border-sky-100 overflow-hidden">
               <svg className="w-full h-full" viewBox="0 0 500 100" preserveAspectRatio="none">
                 <path
                   d="M 0 90 L 100 85 L 250 70 L 350 40 L 450 20 L 500 10 L 500 100 L 0 100 Z"
-                  fill="rgba(16, 185, 129, 0.2)"
-                  stroke="#10b981"
+                  fill="rgba(14,165,233, 0.2)"
+                  stroke="#0EA5E9"
                   strokeWidth="2.5"
                 />
               </svg>
 
               {hoveredElevationPoint && (
                 <div
-                  className="absolute top-0 bottom-0 w-0.5 bg-emerald-400"
+                  className="absolute top-0 bottom-0 w-0.5 bg-sky-400"
                   style={{ left: `${(hoveredElevationPoint.distanceKm / 520) * 100}%` }}
                 >
-                  <div className="bg-emerald-500 text-black text-xs font-mono font-bold px-1.5 py-0.5 rounded -translate-x-1/2 -translate-y-full">
+                  <div className="bg-primary text-primary-foreground text-xs font-mono font-bold px-1.5 py-0.5 rounded -translate-x-1/2 -translate-y-full">
                     {hoveredElevationPoint.altitudeMeters}m
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="flex justify-between font-mono text-xs text-slate-400">
+            <div className="flex justify-between font-mono text-xs text-slate-600">
               {selectedRoute.elevationPoints.map((ep) => (
                 <span
                   key={ep.distanceKm}
                   onMouseEnter={() => setHoveredElevationPoint(ep)}
                   onMouseLeave={() => setHoveredElevationPoint(null)}
-                  className="cursor-pointer hover:text-emerald-400 font-bold"
+                  className="cursor-pointer hover:text-sky-700 font-bold"
                 >
                   {ep.distanceKm}km ({ep.altitudeMeters}m)
                 </span>
@@ -567,14 +567,14 @@ export function RoutesManagementModule() {
         </div>
 
         {/* RIGHT INSPECTOR PANEL: Hairpin Profiler, Hazards & Route Details */}
-        <div className="bg-[#121821] border border-white/15 rounded-3xl p-5 shadow-2xl text-white space-y-5 h-fit">
-          <div className="flex border-b border-white/10 pb-2 gap-2 text-xs font-mono">
+        <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900 space-y-5 h-fit">
+          <div className="flex border-b border-sky-100 pb-2 gap-2 text-xs font-mono">
             {(["waypoints", "hairpins", "hazards"] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setActiveTab(t)}
                 className={`px-3 py-1 rounded-xl font-bold capitalize transition ${
-                  activeTab === t ? "bg-emerald-500 text-black" : "text-slate-400 hover:text-white"
+                  activeTab === t ? "bg-primary text-primary-foreground" : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 {t}
@@ -584,23 +584,23 @@ export function RoutesManagementModule() {
 
           {activeTab === "waypoints" && (
             <div className="space-y-3 text-xs animate-in fade-in duration-200">
-              <p className="text-xs font-mono text-emerald-400 font-bold uppercase">Route Key Telemetry</p>
+              <p className="text-xs font-mono text-sky-700 font-bold uppercase">Route Key Telemetry</p>
               <div className="grid grid-cols-2 gap-2 font-mono">
-                <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-xs text-slate-400">TOTAL DISTANCE</p>
-                  <p className="font-bold text-emerald-400">{selectedRoute.totalDistance}</p>
+                <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                  <p className="text-xs text-slate-600">TOTAL DISTANCE</p>
+                  <p className="font-bold text-sky-700">{selectedRoute.totalDistance}</p>
                 </div>
-                <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-xs text-slate-400">RIDING TIME</p>
-                  <p className="font-bold text-white">{selectedRoute.totalTime}</p>
+                <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                  <p className="text-xs text-slate-600">RIDING TIME</p>
+                  <p className="font-bold text-slate-900">{selectedRoute.totalTime}</p>
                 </div>
-                <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-xs text-slate-400">EST. FUEL COST</p>
-                  <p className="font-bold text-white">{selectedRoute.fuelEstimate}</p>
+                <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                  <p className="text-xs text-slate-600">EST. FUEL COST</p>
+                  <p className="font-bold text-slate-900">{selectedRoute.fuelEstimate}</p>
                 </div>
-                <div className="p-2.5 bg-white/5 rounded-xl border border-white/5">
-                  <p className="text-xs text-slate-400">HAIRPIN TURNS</p>
-                  <p className="font-bold text-amber-400">{selectedRoute.hairpinCount} Curves</p>
+                <div className="p-2.5 bg-sky-50 rounded-xl border border-sky-100">
+                  <p className="text-xs text-slate-600">HAIRPIN TURNS</p>
+                  <p className="font-bold text-amber-700">{selectedRoute.hairpinCount} Curves</p>
                 </div>
               </div>
             </div>
@@ -608,19 +608,19 @@ export function RoutesManagementModule() {
 
           {activeTab === "hairpins" && (
             <div className="space-y-3 text-xs font-mono animate-in fade-in duration-200">
-              <p className="text-xs text-emerald-400 font-bold uppercase">Automated Hairpin Detection Profiler</p>
+              <p className="text-xs text-sky-700 font-bold uppercase">Automated Hairpin Detection Profiler</p>
               <div className="space-y-2">
                 {[
                   { bend: "Hairpin Bend #1", radius: "12m", gradient: "8.4%", danger: "Low" },
                   { bend: "Hairpin Bend #9 (Loam's View)", radius: "8m", gradient: "12.1%", danger: "Moderate" },
                   { bend: "Hairpin Bend #14 (Sharp)", radius: "6m", gradient: "14.5%", danger: "High" },
                 ].map((hb) => (
-                  <div key={hb.bend} className="p-2.5 bg-white/5 rounded-xl border border-white/5 space-y-1">
-                    <div className="flex justify-between font-bold text-white">
+                  <div key={hb.bend} className="p-2.5 bg-sky-50 rounded-xl border border-sky-100 space-y-1">
+                    <div className="flex justify-between font-bold text-slate-900">
                       <span>{hb.bend}</span>
-                      <span className={hb.danger === "High" ? "text-rose-400" : "text-amber-400"}>{hb.danger} Risk</span>
+                      <span className={hb.danger === "High" ? "text-rose-700" : "text-amber-700"}>{hb.danger} Risk</span>
                     </div>
-                    <p className="text-xs text-slate-400">Radius: {hb.radius} • Gradient: {hb.gradient}</p>
+                    <p className="text-xs text-slate-600">Radius: {hb.radius} • Gradient: {hb.gradient}</p>
                   </div>
                 ))}
               </div>
@@ -629,14 +629,14 @@ export function RoutesManagementModule() {
 
           {activeTab === "hazards" && (
             <div className="space-y-3 text-xs font-mono animate-in fade-in duration-200">
-              <p className="text-xs text-emerald-400 font-bold uppercase">Active Road Hazards & Alerts</p>
+              <p className="text-xs text-sky-700 font-bold uppercase">Active Road Hazards & Alerts</p>
               <div className="space-y-2">
                 {selectedRoute.hazards.map((hz) => (
-                  <div key={hz.id} className="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300">
-                    <p className="font-bold text-white flex items-center gap-1.5">
-                      <AlertTriangle className="size-3.5 text-rose-400" /> {hz.name}
+                  <div key={hz.id} className="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-700">
+                    <p className="font-bold text-slate-900 flex items-center gap-1.5">
+                      <AlertTriangle className="size-3.5 text-rose-700" /> {hz.name}
                     </p>
-                    <p className="text-xs text-slate-400 mt-0.5">Severity: {hz.severity} • Coordinates: {hz.lat}, {hz.lng}</p>
+                    <p className="text-xs text-slate-600 mt-0.5">Severity: {hz.severity} • Coordinates: {hz.lat}, {hz.lng}</p>
                   </div>
                 ))}
               </div>

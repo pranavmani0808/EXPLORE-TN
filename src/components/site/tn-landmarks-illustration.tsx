@@ -11,7 +11,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
 }) => {
   if (landmark === "kanyakumari") {
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-cyan-950 via-slate-900 to-emerald-950 p-4 border border-cyan-500/30 shadow-xl text-white ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-cyan-950 via-slate-900 to-sky-950 p-4 border border-cyan-500/30 shadow-xl text-white ${className}`}>
         <svg viewBox="0 0 400 140" className="w-full h-28 opacity-95" fill="none">
           {/* Sunset Sun */}
           <circle cx="200" cy="80" r="32" fill="url(#sun-grad)" opacity="0.95" />
@@ -41,7 +41,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
           </defs>
         </svg>
 
-        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-xs font-extrabold text-emerald-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-emerald-500/30 backdrop-blur-md">
+        <div className="absolute bottom-2 left-3 flex items-center gap-1.5 text-xs font-extrabold text-sky-300 bg-slate-950/80 px-2.5 py-1 rounded-full border border-sky-500/30 backdrop-blur-md">
           <span>🗿 Vivekananda Rock & Thiruvalluvar Statue</span>
         </div>
       </div>
@@ -50,7 +50,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
 
   if (landmark === "madurai") {
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-950 via-slate-900 to-emerald-950 p-4 border border-amber-500/30 shadow-xl text-white ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-amber-950 via-slate-900 to-sky-950 p-4 border border-amber-500/30 shadow-xl text-white ${className}`}>
         <svg viewBox="0 0 400 140" className="w-full h-28 opacity-95" fill="none">
           <g transform="translate(150, 5) scale(0.75)">
             <path d="M20,140 L35,20 L65,20 L80,140 Z" fill="#d97706" opacity="0.9" />
@@ -71,7 +71,7 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
 
   if (landmark === "rameswaram") {
     return (
-      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-teal-950 via-slate-900 to-cyan-950 p-4 border border-teal-500/30 shadow-xl text-white ${className}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-b from-sky-950 via-slate-900 to-cyan-950 p-4 border border-sky-500/30 shadow-xl text-white ${className}`}>
         <svg viewBox="0 0 400 140" className="w-full h-28 opacity-95" fill="none">
           {/* Pamban Bridge Pillars */}
           <path d="M0,100 L400,100" stroke="#38bdf8" strokeWidth="4" />
@@ -90,10 +90,10 @@ export const TNLandmarksIllustration: React.FC<TNLandmarkProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 p-4 border border-emerald-500/30 shadow-xl text-white ${className}`}>
+    <div className={`relative overflow-hidden rounded-2xl bg-gradient-to-r from-sky-950 via-sky-900 to-slate-900 p-4 border border-sky-500/30 shadow-xl text-white ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">Tamil Nadu Discovery</span>
+          <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">Tamil Nadu Discovery</span>
           <h4 className="font-bold text-sm text-white">Southern Coastal & Heritage Corridor</h4>
         </div>
         <span className="text-2xl">🌴</span>

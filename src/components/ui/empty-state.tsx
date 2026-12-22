@@ -21,7 +21,7 @@ export function EmptyState({
       case "search":
         return <SearchX className="size-10 text-slate-400" />;
       case "saved_trips":
-        return <MapPin className="size-10 text-emerald-400" />;
+        return <MapPin className="size-10 text-sky-400" />;
       default:
         return <Inbox className="size-10 text-slate-400" />;
     }
