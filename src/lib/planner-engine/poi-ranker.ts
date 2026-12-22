@@ -136,8 +136,8 @@ export function rankAndFilterPOIs(
       description: p.story || p.tagline,
       image: p.image,
       rating: p.rating || 4.5,
-      openingHours: p.timings || "09:00 AM - 06:00 PM",
-      entryFee: p.entryFee || "Free",
+      openingHours: p.timings || "Not verified yet",
+      entryFee: p.entryFee || "Not verified yet",
       numericEntryFee: numericFee,
       parkingInfo: {
         available: p.parking !== "None" && p.parking !== "N/A",

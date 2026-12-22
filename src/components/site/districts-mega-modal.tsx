@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   Filter,
   SlidersHorizontal,
-  Star,
   Building2,
   ChevronDown,
   RotateCcw,

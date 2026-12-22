@@ -220,7 +220,6 @@ export function DistrictPlacesCollectionTable({
                 <th className="py-3.5 px-4">Category</th>
                 <th className="py-3.5 px-4 hidden md:table-cell">Key Highlights / Must-Try</th>
                 <th className="py-3.5 px-4 hidden lg:table-cell">Timings & Access</th>
-                <th className="py-3.5 px-4 text-right">Rating</th>
                 <th className="py-3.5 px-4 text-center">Action</th>
               </tr>
             </thead>
@@ -284,18 +283,7 @@ export function DistrictPlacesCollectionTable({
                     <td className="py-3 px-4 hidden lg:table-cell text-slate-500 whitespace-nowrap">
                       <div className="flex items-center gap-1.5 text-xs">
                         <Clock className="size-3 text-amber-600 shrink-0" />
-                        <span className="truncate max-w-[150px]">{spot.timings}</span>
-                      </div>
-                    </td>
-
-                    {/* Rating */}
-                    <td className="py-3 px-4 text-right whitespace-nowrap">
-                      <div className="inline-flex items-center gap-1 text-amber-600 font-bold">
-                        <Star className="size-3 fill-amber-500 text-amber-500" />
-                        <span>{spot.rating}</span>
-                        <span className="text-xs text-slate-500 font-normal">
-                          ({spot.reviewsCount >= 1000 ? `${(spot.reviewsCount / 1000).toFixed(1)}k` : spot.reviewsCount})
-                        </span>
+                        <span className="truncate max-w-[150px]">{spot.timings || "Not verified yet"}</span>
                       </div>
                     </td>
 

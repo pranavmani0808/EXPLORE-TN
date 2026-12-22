@@ -1,38 +1,26 @@
 import React, { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
-import { getEventBySlug, getEventsList } from "@/lib/data/events-data";
+import { eventDateLabel, findEvent, getUpcomingEvents, hasEnded, isYearly } from "@/lib/data/events-data";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
-import { saveUserBooking, getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
-import { useAuthGuard } from "@/lib/auth-guard-context";
+import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
 import { toast } from "sonner";
 import {
   CalendarDays,
   MapPin,
   Clock,
-  Users,
   ShieldCheck,
   Bookmark,
   Share2,
   Sparkles,
   ArrowRight,
   CheckCircle2,
-  AlertCircle,
   Compass,
-  Building,
-  Phone,
-  Mail,
-  Car,
-  Utensils,
-  Hotel,
-  Info,
-  Calendar,
-  X
 } from "lucide-react";
 
 export const Route = createFileRoute("/events/$slug")({
-  loader: ({ params }) => {
-    const event = getEventBySlug(params.slug);
+  loader: async ({ params }) => {
+    const event = await findEvent(params.slug);
     if (!event) throw notFound();
     return { event };
   },
@@ -54,17 +42,11 @@ export const Route = createFileRoute("/events/$slug")({
 
 function EventDetailPage() {
   const { event } = Route.useLoaderData();
-  const { user } = useAuthGuard();
 
   const [isSaved, setIsSaved] = useState(() => getSavedEventIds().includes(event.id));
-  const [showBookingModal, setShowBookingModal] = useState(false);
-  const [ticketCount, setTicketCount] = useState(1);
-  const [userName, setUserName] = useState(user?.name || "");
-  const [userEmail, setUserEmail] = useState(user?.email || "");
-  const [userPhone, setUserPhone] = useState("");
-  const [isBookingSuccess, setIsBookingSuccess] = useState(false);
+  const ended = hasEnded(event);
 
-  const relatedEvents = getEventsList()
+  const relatedEvents = getUpcomingEvents()
     .filter((e) => e.id !== event.id && (e.category === event.category || e.district === event.district))
     .slice(0, 3);
 
@@ -86,40 +68,6 @@ function EventDetailPage() {
       await navigator.clipboard.writeText(url);
       toast.success("Event link copied to clipboard!");
     }
-  };
-
-  const handleConfirmBooking = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!userName.trim() || !userEmail.trim()) {
-      toast.error("Please fill in your name and email.");
-      return;
-    }
-
-    const pricePerUnit = event.priceNumber || 0;
-    const totalAmount = pricePerUnit * ticketCount;
-
-    saveUserBooking({
-      id: `bk-${Date.now()}`,
-      eventId: event.id,
-      eventTitle: event.title,
-      eventSlug: event.slug,
-      userId: user?.id || "guest",
-      userName: userName.trim(),
-      userEmail: userEmail.trim(),
-      userPhone: userPhone.trim(),
-      bookingType: event.accessType === "GROUP_TRIP" ? "TRIP_SEAT" : "TICKET",
-      numberOfSeats: ticketCount,
-      totalAmount,
-      bookedAt: new Date().toISOString(),
-      status: "CONFIRMED"
-    });
-
-    setIsBookingSuccess(true);
-    toast.success(
-      event.accessType === "GROUP_TRIP"
-        ? `Joined group trip to ${event.locationName}! 🎉`
-        : `Booking confirmed for ${event.title}! 🎉`
-    );
   };
 
   return (
@@ -198,9 +146,9 @@ function EventDetailPage() {
               </span>
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-4 text-sky-300" />
-                {event.startDate} {event.endDate ? `– ${event.endDate}` : ""}
+                {eventDateLabel(event)}
               </span>
-              {event.timeText && (
+              {event.timeText && !isYearly(event) && (
                 <span className="flex items-center gap-1.5">
                   <Clock className="size-4 text-zinc-400" />
                   {event.timeText}
@@ -497,69 +445,54 @@ function EventDetailPage() {
                 </div>
               </div>
 
-              {/* Action Button */}
-              <div>
-                {event.isFree ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleToggleSave();
-                    }}
-                    className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
-                  >
-                    <Bookmark className="size-4" />
-                    <span>{isSaved ? "Saved to Bucket List ✓" : "Add to My Festival Bucket List"}</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setShowBookingModal(true)}
-                    className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
-                  >
-                    <Sparkles className="size-4" />
-                    <span>
-                      {event.accessType === "GROUP_TRIP"
-                        ? "Join Group Trip Now"
-                        : event.accessType === "REGISTRATION_REQUIRED"
-                        ? "Register for Event"
-                        : "Book Tickets"}
-                    </span>
-                  </button>
-                )}
-              </div>
+              {isYearly(event) && (
+                <p className="rounded-2xl border border-sky-200 bg-sky-50 p-3 text-sm text-slate-700">
+                  The dates change every year. Check this year's dates with the temple, church or district office
+                  before you travel.
+                </p>
+              )}
+              {ended && (
+                <p className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm font-semibold text-slate-700">
+                  This event has ended.
+                </p>
+              )}
 
-              {/* Organizer Profile Card */}
-              <div className="pt-4 border-t border-slate-200 space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Organized By
-                </span>
-                <div className="flex items-start gap-3">
-                  <img
-                    src={event.organizer.logo}
-                    alt={event.organizer.name}
-                    className="size-11 rounded-2xl object-cover border border-slate-300 shrink-0"
-                  />
-                  <div className="space-y-0.5 min-w-0">
-                    <p className="font-bold text-sm text-slate-900 flex items-center gap-1.5">
-                      <span className="truncate">{event.organizer.name}</span>
-                      {event.organizer.verified && (
-                        <ShieldCheck className="size-3.5 text-sky-600 shrink-0" />
+              {/* ExploreTN does not take bookings: visitors save the event or contact the organiser. */}
+              <button
+                type="button"
+                onClick={handleToggleSave}
+                className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <Bookmark className={`size-4 ${isSaved ? "fill-current" : ""}`} />
+                <span>{isSaved ? "Saved" : "Save this event"}</span>
+              </button>
+
+              {event.organizer && (
+                <div className="pt-4 border-t border-slate-200 space-y-2 text-sm">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Organised by</p>
+                  <p className="font-bold text-slate-900">{event.organizer.name}</p>
+                  {!ended && (event.organizer.website || event.organizer.email || event.organizer.phone) && (
+                    <>
+                      {!event.isFree && (
+                        <p className="text-slate-600">To book, contact the organiser directly.</p>
                       )}
-                    </p>
-                    <p className="text-xs text-slate-500 leading-snug line-clamp-2">
-                      {event.organizer.description}
-                    </p>
-                  </div>
+                      <div className="flex flex-col gap-1 font-medium text-primary">
+                        {/^https?:\/\//.test(event.organizer.website ?? "") && (
+                          <a href={event.organizer.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                            Website
+                          </a>
+                        )}
+                        {event.organizer.email && (
+                          <a href={`mailto:${event.organizer.email}`} className="hover:underline">{event.organizer.email}</a>
+                        )}
+                        {event.organizer.phone && (
+                          <a href={`tel:${event.organizer.phone.replace(/\s+/g, "")}`} className="hover:underline">{event.organizer.phone}</a>
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
-
-                {event.organizer.totalEventsHosted && (
-                  <div className="flex items-center gap-3 text-xs text-slate-500 font-mono pt-1">
-                    <span>★ {event.organizer.rating || 4.9} Rating</span>
-                    <span>•</span>
-                    <span>{event.organizer.totalEventsHosted} Hosted</span>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -578,139 +511,6 @@ function EventDetailPage() {
           </section>
         )}
 
-        {/* BOOKING / REGISTRATION POPUP MODAL */}
-        {showBookingModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-md animate-in fade-in duration-200">
-            <div
-              className="w-full max-w-md bg-white border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-5"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setShowBookingModal(false);
-                  setIsBookingSuccess(false);
-                }}
-                className="absolute top-5 right-5 text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition"
-              >
-                <X className="size-5" />
-              </button>
-
-              {isBookingSuccess ? (
-                <div className="text-center py-6 space-y-4">
-                  <CheckCircle2 className="size-14 text-sky-600 mx-auto" />
-                  <h3 className="font-display font-bold text-xl text-slate-900">Booking Confirmed!</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    You have successfully secured your spot for <strong>{event.title}</strong>. A confirmation summary has been saved to your ExploreTN account profile.
-                  </p>
-                  <div className="p-3 rounded-xl bg-slate-50 border border-sky-200 text-xs text-sky-700 font-mono">
-                    Booking ID: ETN-{Math.floor(100000 + Math.random() * 900000)}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowBookingModal(false);
-                      setIsBookingSuccess(false);
-                    }}
-                    className="w-full py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs transition"
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div>
-                    <span className="text-xs font-mono font-bold text-sky-600 uppercase">
-                      Confirm Participation
-                    </span>
-                    <h3 className="font-display font-bold text-xl text-slate-900 mt-1">
-                      {event.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {event.startDate} • {event.locationName}
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleConfirmBooking} className="space-y-3.5 text-xs">
-                    <div>
-                      <label className="block text-slate-600 font-semibold mb-1">
-                        Number of Travelers / Seats
-                      </label>
-                      <div className="flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setTicketCount(Math.max(1, ticketCount - 1))}
-                          className="size-8 rounded-lg bg-slate-100 border border-slate-300 text-slate-900 font-bold"
-                        >
-                          -
-                        </button>
-                        <span className="font-mono text-base font-bold text-slate-900 w-8 text-center">
-                          {ticketCount}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setTicketCount(ticketCount + 1)}
-                          className="size-8 rounded-lg bg-slate-100 border border-slate-300 text-slate-900 font-bold"
-                        >
-                          +
-                        </button>
-                        {event.priceNumber && (
-                          <span className="ml-auto text-sm font-bold text-sky-600 font-mono">
-                            Total: ₹{(event.priceNumber * ticketCount).toLocaleString("en-IN")}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-slate-600 font-semibold mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        value={userName}
-                        onChange={(e) => setUserName(e.target.value)}
-                        placeholder="Your Name"
-                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-slate-600 font-semibold mb-1">Email Address *</label>
-                      <input
-                        type="email"
-                        required
-                        value={userEmail}
-                        onChange={(e) => setUserEmail(e.target.value)}
-                        placeholder="you@domain.com"
-                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-slate-600 font-semibold mb-1">Phone Number</label>
-                      <input
-                        type="tel"
-                        value={userPhone}
-                        onChange={(e) => setUserPhone(e.target.value)}
-                        placeholder="+91 98765 43210"
-                        className="w-full p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 focus:border-sky-400 focus:outline-none"
-                      />
-                    </div>
-
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="w-full py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs transition shadow-lg shadow-sky-500/20"
-                      >
-                        Confirm & Reserve ({ticketCount} {ticketCount === 1 ? "Seat" : "Seats"})
-                      </button>
-                    </div>
-                  </form>
-                </>
-              )}
-            </div>
-          </div>
-        )}
       </div>
     </AppShell>
   );

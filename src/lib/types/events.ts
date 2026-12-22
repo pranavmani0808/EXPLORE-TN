@@ -140,7 +140,7 @@ export interface ExploreTNEvent {
   galleryImages?: string[];
 
   // Organizer
-  organizer: EventOrganizer;
+  organizer?: EventOrganizer; // absent when nobody has confirmed who runs it
   isExploreTnVerified: boolean;
 
   // Custom Specific Data

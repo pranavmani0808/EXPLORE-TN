@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { PlaceGuideView } from "@/components/site/place-guide-view";
 import { PlaceNotFound } from "@/components/site/place-not-found";
@@ -7,11 +7,23 @@ import { getPlace } from "@/data/places";
 
 export const Route = createFileRoute("/place/$slug")({
   loader: async ({ params }) => {
-    const place = getPlace(params.slug);
-    if (!place) throw notFound();
+    const { getDistrictSpotPlace, placeFromGuide } = await import("@/lib/district-spot-place");
     // Temples, historical places and hill stations have a detailed, sourced guide.
     const { getPlaceGuide, getRelatedGuides } = await import("@/lib/data/place-guides");
-    const guide = getPlaceGuide(params.slug) ?? getPlaceGuide(place.slug);
+    const named = getPlaceGuide(params.slug);
+    // Some guides cover places that are not in the catalogue.
+    const place =
+      getPlace(params.slug) ??
+      getDistrictSpotPlace(params.slug) ??
+      (named && placeFromGuide(named));
+    if (!place) {
+      const { getDistrictBySlug } = await import("@/lib/data/districts");
+      const district = getDistrictBySlug(params.slug)?.slug;
+      if (district)
+        throw redirect({ to: "/districts/$districtSlug", params: { districtSlug: district } });
+      throw notFound();
+    }
+    const guide = named ?? getPlaceGuide(place.slug);
     return { place, guide, related: guide ? getRelatedGuides(guide) : [] };
   },
   head: ({ loaderData }) => {

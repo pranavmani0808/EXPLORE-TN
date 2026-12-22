@@ -29,6 +29,7 @@ import {
   MfaConfig,
 } from "@/lib/security";
 import { toast } from "sonner";
+import { getCurrentAuthUser } from "@/lib/auth-rbac";
 
 export function SecurityDashboardModule() {
   // SSR guard: localStorage and crypto are browser-only; return null on server render
@@ -110,7 +111,7 @@ export function SecurityDashboardModule() {
   }
 
   function handleSetupMfa() {
-    const config = setupAdminMfa("usr-admin-1", "pranavviper7@gmail.com");
+    const config = setupAdminMfa("usr-admin-1", getCurrentAuthUser()?.email ?? "admin");
     setMfaConfig(config);
     toast.info("MFA Secret generated. Scan QR code or enter token.");
   }

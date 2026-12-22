@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
-import { getEventsList } from "@/lib/data/events-data";
+import { EXPLORE_TN_EVENTS, getUpcomingEvents, hasEnded } from "@/lib/data/events-data";
 import { EventCategory, ExploreTNEvent } from "@/lib/types/events";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { EventDiscoveryMap } from "@/components/events/event-discovery-map";
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/events/")({
       {
         name: "description",
         content:
-          "Find trips, concerts, festivals, marathons, cultural celebrations, workshops and experiences happening across Tamil Nadu.",
+          "Festivals and celebrations across Tamil Nadu that you can plan a trip around.",
       },
       {
         property: "og:title",
@@ -89,12 +89,13 @@ function EventsPage() {
   const [viewMode, setViewMode] = useState<"list" | "map" | "calendar">("list");
   const [showSuggestModal, setShowSuggestModal] = useState(false);
 
-  const [allEvents, setAllEvents] = useState(() => getEventsList());
+  const [allEvents, setAllEvents] = useState(() => EXPLORE_TN_EVENTS.filter((e) => !hasEnded(e)));
 
   React.useEffect(() => {
     const handleEventsChange = () => {
-      setAllEvents(getEventsList());
+      setAllEvents(getUpcomingEvents());
     };
+    handleEventsChange(); // staff events saved in this browser, read after the first render
     window.addEventListener("etn_events_updated", handleEventsChange);
     return () => window.removeEventListener("etn_events_updated", handleEventsChange);
   }, []);
@@ -156,18 +157,14 @@ function EventsPage() {
             </h1>
 
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 leading-relaxed">
-              Find trips, concerts, festivals, marathons, cultural celebrations, workshops and experiences happening across Tamil Nadu. Explore not only by places, but by living moments.
+              Festivals and celebrations you can plan a trip around. Dates move every year, so check before you travel.
             </p>
 
             {/* Quick Stats Pill */}
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-600">
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm">
                 <span className="size-2 rounded-full bg-sky-500" />
-                <strong className="text-slate-900">{allEvents.length}</strong> Curated Experiences
-              </span>
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm">
-                <span className="size-2 rounded-full bg-amber-500" />
-                All 38 Districts Connected
+                <strong className="text-slate-900">{allEvents.length}</strong> to explore
               </span>
               <button
                 type="button"
@@ -189,7 +186,7 @@ function EventsPage() {
                 <Search className="size-4 text-slate-400 absolute left-3.5 top-3" />
                 <input
                   type="text"
-                  placeholder="Search events, trips, festivals, music, marathons..."
+                  placeholder="Search festivals and events..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-9 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white focus:ring-1 focus:ring-sky-500 transition"
@@ -265,7 +262,7 @@ function EventsPage() {
 
             {/* Horizontal Scrollable Category Chips */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
-              {CATEGORIES.map((cat) => {
+              {CATEGORIES.filter((c) => c.id === "all" || allEvents.some((e) => e.category === c.id)).map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
                   <button
@@ -296,7 +293,7 @@ function EventsPage() {
                 <div>
                   <h2 className="font-display font-bold text-xl text-slate-900 flex items-center gap-2">
                     <MapPin className="size-5 text-sky-700" />
-                    Geospatial Event Discovery
+                    Events on the map
                   </h2>
                   <p className="text-xs text-slate-600">
                     Click any marker to preview event details or open its full itinerary
@@ -322,7 +319,7 @@ function EventsPage() {
                   <span className="font-bold text-slate-900 text-sm">
                     {filteredEvents.length}
                   </span>
-                  <span>Experiences Found</span>
+                  <span>found</span>
                   {selectedLocation !== "All Tamil Nadu" && (
                     <span className="bg-sky-500/10 text-sky-700 px-2 py-0.5 rounded-full border border-sky-500/20">
                       in {selectedLocation}
@@ -357,7 +354,7 @@ function EventsPage() {
                     No events or festivals found
                   </h3>
                   <p className="text-xs text-slate-600 max-w-md mx-auto">
-                    We couldn't find any experiences matching your current filters. Try searching another district or resetting filters.
+                    We couldn't find any events matching your current filters. Try searching another district or resetting filters.
                   </p>
                   <button
                     type="button"
@@ -368,7 +365,7 @@ function EventsPage() {
                     }}
                     className="px-4 py-2 rounded-xl bg-sky-500/20 text-sky-700 border border-sky-500/40 text-xs font-bold hover:bg-sky-500/30 transition"
                   >
-                    View All Experiences
+                    View all events
                   </button>
                 </div>
               ) : (

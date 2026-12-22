@@ -1,3 +1,4 @@
+import { eventDateLabel } from "@/lib/data/events-data";
 import React, { useEffect, useRef } from "react";
 import { ExploreTNEvent } from "@/lib/types/events";
 import { getGoogleTileUrl } from "@/lib/google-maps-loader";
@@ -139,7 +140,7 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
             📍 ${escapeHtml(event.locationName)}, ${escapeHtml(event.district)}
           </div>
           <div style="font-size: 11px; color: #475569; font-weight: 600; margin-bottom: 8px;">
-            📅 ${escapeHtml(event.startDate)} • ${escapeHtml(event.priceDisplay)}
+            📅 ${escapeHtml(eventDateLabel(event))} • ${escapeHtml(event.priceDisplay)}
           </div>
           <a href="/events/${escapeHtml(event.slug)}" style="
             display: block;

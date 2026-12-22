@@ -2624,8 +2624,6 @@ export function FullscreenRouteMap({
                             <span className="text-sky-600 font-bold uppercase">{place.primaryCategory}</span>
                             <span aria-hidden="true">•</span>
                             <span>{place.district} District</span>
-                            <span aria-hidden="true">•</span>
-                            
                           </div>
                         </button>
                       </div>
