@@ -134,7 +134,7 @@ function isMatchCategory(p: any, targetCat?: string): boolean {
     return allCats.some(c => c.includes('hidden') || c.includes('offbeat') || c.includes('secret') || c.includes('unexplored') || c.includes('remote'));
   }
   if (target === 'trending' || target === 'popular') {
-    return (p.rating ?? 4.8) >= 4.5 || allCats.some(c => c.includes('trending') || c.includes('popular') || c.includes('featured'));
+    return allCats.some(c => c.includes('trending') || c.includes('popular') || c.includes('featured'));
   }
   if (target === 'nature' || target === 'wildlife') {
     return allCats.some(c => c.includes('nature') || c.includes('wildlife') || c.includes('forest') || c.includes('sanctuary') || c.includes('reserve') || c.includes('park'));
@@ -215,9 +215,6 @@ export class SupabaseDatabaseRepository {
             tagline: s.tagline,
             description: s.description,
             image: s.image,
-            rating: s.rating,
-            reviewsCount: s.reviewsCount,
-            verified: s.verified,
             tags: [s.category, d.slug, ...(s.highlights || []), ...(s.mustTry || [])],
           };
         })
@@ -241,9 +238,6 @@ export class SupabaseDatabaseRepository {
           tagline: t.tagline,
           description: t.story,
           image: t.image,
-          rating: t.rating,
-          reviewsCount: t.reviews,
-          verified: true,
           tags: t.tips || [],
         })),
         ...DEFAULT_PANCHA_BHOOTA_TEMPLES.map(t => ({
@@ -261,9 +255,6 @@ export class SupabaseDatabaseRepository {
           tagline: t.tagline,
           description: t.story,
           image: t.image,
-          rating: t.rating,
-          reviewsCount: t.reviews,
-          verified: true,
           tags: ["temple", "shiva", "pancha_bhoota", t.element, ...(t.tips || [])],
         }))
       ];
@@ -286,12 +277,9 @@ export class SupabaseDatabaseRepository {
           description: p.description || "",
           latitude: p.latitude,
           longitude: p.longitude,
-          rating: p.rating || 4.8,
-          review_count: p.reviewsCount || 100,
           image_url: p.image || "",
           tags: p.tags || [],
           is_featured: true,
-          is_verified: true,
           visibility: "public" as const,
           status: "published" as const,
         };
@@ -333,7 +321,7 @@ export class SupabaseDatabaseRepository {
           .select('*')
           .eq('status', 'published')
           .eq('visibility', 'public')
-          .order('rating', { ascending: false });
+          .order('name');
 
         if (!error && data && data.length > 0) {
           dbRecords = data as SupabasePlaceRecord[];
@@ -432,15 +420,13 @@ export class SupabaseDatabaseRepository {
         primary_category: placeInput.primary_category || category,
         latitude: Number(placeInput.latitude || placeInput.coordinates?.latitude || placeInput.lat) || 10.5,
         longitude: Number(placeInput.longitude || placeInput.coordinates?.longitude || placeInput.lng) || 78.5,
-        tagline: placeInput.tagline || `Verified destination in ${district}`,
-        description: placeInput.description || `Explore ${name} located in ${district}, Tamil Nadu.`,
-        image_url: placeInput.image_url || placeInput.heroImage || placeInput.image || "https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=1000&q=80",
-        rating: Number(placeInput.rating) || 5.0,
-        review_count: Number(placeInput.review_count) || 1,
-        is_verified: true,
+        tagline: placeInput.tagline || "",
+        description: placeInput.description || "",
+        image_url: placeInput.image_url || placeInput.heroImage || placeInput.image || "",
+        is_verified: false,
         visibility: "public",
         status: "published",
-        tags: Array.isArray(placeInput.tags) ? placeInput.tags : [category, district.toLowerCase(), "featured", "verified"],
+        tags: Array.isArray(placeInput.tags) ? placeInput.tags : [category, district.toLowerCase()],
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       };
@@ -753,15 +739,13 @@ export class SupabaseDatabaseRepository {
       subject: query.subject,
       message: query.message,
       status: "Open",
-      ai_suggested_answer: query.aiSuggestedAnswer || `Verified location details for ${query.locationContext}. Support team will assist shortly.`,
+      ai_suggested_answer: query.aiSuggestedAnswer ?? null,
       created_at: new Date().toISOString()
     };
 
-    try {
-      await supabase.from('user_queries').insert([record]);
-    } catch (e) {
-      console.warn("[Supabase DB] Error inserting user query:", e);
-    }
+    // The visitor is told it was sent, so a failed save must reach the form.
+    const { error } = await supabase.from('user_queries').insert([record]);
+    if (error) throw new Error(error.message);
 
     const newItem = {
       id: record.id,
@@ -814,12 +798,12 @@ export class SupabaseDatabaseRepository {
           district: s.district,
           category: s.category || "hills",
           submittedBy: s.submitted_by || "Community Scout",
-          scoutBadge: s.scout_badge || "Verified Scout",
+          scoutBadge: s.scout_badge || "",
           latitude: s.latitude,
           longitude: s.longitude,
           tagline: s.tagline || "",
           description: s.description || "",
-          image: s.image_url || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+          image: s.image_url || "",
           submittedAt: new Date(s.created_at || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           status: s.status || "Pending"
         }));
@@ -849,7 +833,7 @@ export class SupabaseDatabaseRepository {
       longitude: sug.longitude,
       tagline: sug.tagline,
       description: sug.description,
-      image_url: sug.image || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+      image_url: sug.image || "",
       status: "Pending",
       created_at: new Date().toISOString()
     };

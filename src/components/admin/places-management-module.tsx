@@ -1,3 +1,4 @@
+import { toast } from "sonner";
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
@@ -129,7 +130,7 @@ export function PlacesManagementModule() {
     parking: "Paid lot ₹30",
     nearbyFuel: "IOC Station 5km",
     nearbyFood: "Local Halwa Stalls",
-    heroImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
+    heroImage: "",
     status: "Draft" as const,
   });
 
@@ -191,9 +192,9 @@ export function PlacesManagementModule() {
   };
 
   const handleExportCSV = () => {
-    const headers = "Name,District,Category,Status,Rating,Latitude,Longitude\n";
+    const headers = "Name,District,Category,Status,Latitude,Longitude\n";
     const rows = filtered
-      .map((p) => `"${p.name}","${p.district}","${p.category}","${p.status}",${p.rating},${p.lat},${p.lng}`)
+      .map((p) => `"${p.name}","${p.district}","${p.category}","${p.status}",${p.lat},${p.lng}`)
       .join("\n");
     const blob = new Blob([headers + rows], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
@@ -221,20 +222,18 @@ export function PlacesManagementModule() {
       district: wizardData.district,
       category: wizardData.category,
       image: wizardData.heroImage,
-      tagline: wizardData.description || "Newly added spatial place node",
-      story: wizardData.description || "Verified by ExplorerTN Operations Center.",
-      rating: 5.0,
-      reviews: 0,
-      distanceFromChennai: "380 km",
+      tagline: wizardData.description || "",
+      story: wizardData.description || "",
+
       difficulty: "Easy",
       bestSeason: wizardData.bestSeason,
       roadCondition: wizardData.roadCondition,
       parking: wizardData.parking,
       entryFee: wizardData.entryFee,
       timings: wizardData.timings,
-      safety: "Verified safe",
-      weather: "24°C · Clear",
-      tips: ["Check timings before arrival"],
+      safety: "",
+      weather: "",
+      tips: [],
       nearbyFood: [wizardData.nearbyFood],
       nearbyFuel: [wizardData.nearbyFuel],
       x: 45,
@@ -277,9 +276,14 @@ export function PlacesManagementModule() {
 
   const handleAIGenerateStory = async () => {
     setIsGeneratingAI(true);
-    const result = await generatePlaceDescriptionAI(wizardData.name || "Waterfall Spot", wizardData.district);
-    setWizardData((prev) => ({ ...prev, description: result.text }));
-    setIsGeneratingAI(false);
+    try {
+      const result = await generatePlaceDescriptionAI(wizardData.name || "", wizardData.district);
+      setWizardData((prev) => ({ ...prev, description: result.text }));
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "The AI guide writer is not available right now.");
+    } finally {
+      setIsGeneratingAI(false);
+    }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -411,7 +415,6 @@ export function PlacesManagementModule() {
                   <th className="p-4">DISTRICT</th>
                   <th className="p-4">CATEGORY</th>
                   <th className="p-4">STATUS</th>
-                  <th className="p-4">RATING</th>
                   <th className="p-4">LAST UPDATED</th>
                   <th className="p-4 text-right">ACTIONS</th>
                 </tr>
@@ -457,7 +460,6 @@ export function PlacesManagementModule() {
                         {p.status}
                       </span>
                     </td>
-                    <td className="p-4 font-bold text-amber-700 font-mono">★ {p.rating}</td>
                     <td className="p-4 text-slate-600 font-mono text-xs">{p.updatedAt}</td>
                     <td className="p-4 text-right" onClick={(e) => e.stopPropagation()}>
                       <div className="flex items-center justify-end gap-1.5">

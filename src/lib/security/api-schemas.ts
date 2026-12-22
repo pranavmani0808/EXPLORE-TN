@@ -18,7 +18,7 @@ export const CreatePlaceSchema = z.object({
   tagline: z.string().max(200).optional(),
   description: z.string().min(10, "Description must be at least 10 characters").max(2000),
   image_url: z.string().url("Valid image URL required").optional(),
-  rating: z.coerce.number().min(1).max(5).default(4.8),
+  rating: z.coerce.number().min(1).max(5).optional(),
   review_count: z.coerce.number().min(0).default(1),
   tags: z.array(z.string().max(30)).max(20).optional(),
 });

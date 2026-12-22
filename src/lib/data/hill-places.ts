@@ -1,6 +1,6 @@
 import { ExplorerPlace } from "./canonical-places";
 
-export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
+export const TN_HILL_PLACES: Record<string, ExplorerPlace> = {
   "manjolai": {
     id: "p-manjolai-hills",
     canonicalName: "Manjolai Tea Estates & KMTR",
@@ -17,12 +17,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "High-altitude tea estates & mist-shrouded sanctuary inside Kalakkad Mundanthurai Tiger Reserve",
     description: "Nestled at 1,162m elevation in the Kalakkad Mundanthurai Tiger Reserve (KMTR) in Ambasamudram taluk, Manjolai is a serene tea plantation hill haven surrounded by dense evergreen rainforests, Kodayar Dam reservoirs, and rich wildlife habitats.",
     image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tea_plantation-3-manjolai-tirunelveli-India.jpg/1280px-Tea_plantation-3-manjolai-tirunelveli-India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    verified: true,
     source: "Tirunelveli District Administration & TN Forest Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 99,
-    lastVerifiedAt: "2026-10-01T18:40:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["manjolai", "tirunelveli", "ambasamudram", "kmtr", "tea_estates", "hills", "wildlife"],
     highlights: [
@@ -60,12 +55,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "Verdant Eastern Ghats mountain range & Malayali tribal eco-tourism hub",
     description: "Pachamalai (Green Hills) is a scenic Eastern Ghats hill range spanning Tiruchirappalli, Perambalur, and Salem districts. Top Sengattupatti in Thuraiyur taluk serves as the eco-tourism headquarters, featuring forest treehouses, herbal trails, and traditional tribal villages.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     source: "Tiruchirappalli District Administration & Forest Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-10-01T18:40:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["pachamalai", "trichy", "thuraiyur", "eastern_ghats", "hills", "eco_tourism", "treehouses"],
     highlights: [
@@ -102,12 +92,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "Dense sandal forest ghat range & Thamaraikarai plateau in Anthiyur, Erode",
     description: "Located in Anthiyur taluk of Erode District (bordering Karnataka and Salem), Bargur Hills is a rugged Eastern-Western Ghats transition range. Famous for Thamaraikarai plateau, indigenous Bargur cattle, sandalwood forests, and 22 winding hairpin bends.",
     image: "/images/photo-coming-soon.svg",
-    verified: true,
     source: "Erode District Administration & Forest Dept (District corrected from Salem lead)",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 98,
-    lastVerifiedAt: "2026-10-01T18:40:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["bargur", "erode", "anthiyur", "thamaraikarai", "hills", "sandalwood", "wildlife"],
     highlights: [
@@ -145,12 +130,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "Cloud-capped mountain range & tea estate wilderness in Megamalai Tiger Reserve",
     description: "Rising to 1,500m elevation in the Western Ghats of Theni District, Megamalai (High Wavy Mountains) is an eco-sensitive hill sanctuary featuring tea gardens, Manalar & Venniyar dams, cardamon estates, and wildlife in Megamalai Tiger Reserve.",
     image: "https://upload.wikimedia.org/wikipedia/commons/f/fd/Meghamalai_seen_from_the_Thousand_Lingam_Temple%2C_Theni_District.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    verified: true,
     source: "Theni District Administration & TN Forest Dept",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 99,
-    lastVerifiedAt: "2026-10-01T18:40:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["meghamalai", "megamalai", "theni", "highwavys", "tea_estates", "hills", "tiger_reserve"],
     highlights: [
@@ -188,12 +168,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "Peaceful coffee & pepper hill village in the lower Palani Hills range near Bathalagundu",
     description: "Perched at 1,300m in the lower Palani Hills of Dindigul District, Pandrimalai is an unspoiled mountain village surrounded by coffee estates, black pepper plantations, and ancient Murugan temple peaks.",
     image: "https://upload.wikimedia.org/wikipedia/commons/2/26/Kombai_Dam.jpg",
-    verified: true,
     source: "Dindigul District Administration",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 97,
-    lastVerifiedAt: "2026-10-01T18:40:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["pandrimalai", "dindigul", "palani_hills", "bathalagundu", "coffee_estates", "hills", "trekking"],
     highlights: [
@@ -221,7 +196,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     slug: "agastheyarkoodam",
     entityType: "HILL",
     district: "Tirunelveli",
-    state: "Tamil Nadu",
+    state: "Kerala",
     country: "India",
     latitude: 8.6145,
     longitude: 77.2485,
@@ -230,12 +205,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     tagline: "Sacred 1,868m Western Ghats peak, birthplace of Tamil language & UNESCO Biosphere Reserve",
     description: "Standing at 1,868m MSL in the Agasthyamalai Biosphere Reserve, Agastheyarkoodam (Pothigai Malai) is revered as the spiritual abode of Sage Agastya and cradle of the Tamil language. Famed for rare medicinal herbs, Neelakurinji blooms, and cloud forest trekking.",
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Agasthyakoodam_-_panoramio.jpg/1280px-Agasthyakoodam_-_panoramio.jpg",
-    verified: true,
     source: "UNESCO Biosphere Reserve & Kerala/TN Forest Depts",
-    sourceType: "OFFICIAL_GOVERNMENT",
-    confidenceScore: 99,
-    lastVerifiedAt: "2026-10-01T18:50:00Z",
-    verificationStatus: "VERIFIED",
     dataVersion: 1,
     tags: ["agastheyarkoodam", "pothigai_malai", "agasthyamalai", "tirunelveli", "trekking", "mountains", "unesco_reserve"],
     highlights: [

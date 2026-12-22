@@ -19,8 +19,6 @@ export type RouteStopCandidate = {
   detourDistanceKm: number;
   estimatedArrivalTime: string;
   estimatedStopDurationMinutes: number;
-  rating?: number;
-  reviewsCount?: number;
   openingHours?: {
     openTime: string;
     closeTime: string;
@@ -55,8 +53,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 79.6468,
     category: "breakfast" as RouteStopCategory,
     tagline: "Famous South Indian pure veg breakfast & filter coffee highway stop",
-    rating: 4.6,
-    reviewsCount: 8500,
     openTime: "06:00",
     closeTime: "22:30",
     stopDurationMins: 30,
@@ -69,8 +65,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 79.6490,
     category: "fuel" as RouteStopCategory,
     tagline: "Clean rest areas, EV fast charging, premium V-Power fuel & snacks",
-    rating: 4.7,
-    reviewsCount: 3200,
     openTime: "00:00",
     closeTime: "23:59",
     isOpen24Hours: true,
@@ -84,8 +78,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 79.2891,
     category: "lunch" as RouteStopCategory,
     tagline: "Premium vegetarian thali, meals & clean highway rest facilities",
-    rating: 4.5,
-    reviewsCount: 6400,
     openTime: "07:00",
     closeTime: "22:00",
     stopDurationMins: 45,
@@ -98,8 +90,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 78.8821,
     category: "tea" as RouteStopCategory,
     tagline: "Authentic Kumbakonam brass cup degree coffee & hot snacks",
-    rating: 4.8,
-    reviewsCount: 4100,
     openTime: "05:30",
     closeTime: "22:00",
     stopDurationMins: 20,
@@ -112,8 +102,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 78.7047,
     category: "lunch" as RouteStopCategory,
     tagline: "Iconic Kongu style non-veg feasts, biryani & spacious parking",
-    rating: 4.6,
-    reviewsCount: 9200,
     openTime: "11:00",
     closeTime: "23:00",
     stopDurationMins: 50,
@@ -128,8 +116,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.9695,
     category: "dinner" as RouteStopCategory,
     tagline: "World-famous Seeraga Samba mutton biryani & traditional sides",
-    rating: 4.7,
-    reviewsCount: 11400,
     openTime: "11:00",
     closeTime: "23:00",
     stopDurationMins: 45,
@@ -142,8 +128,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.9522,
     category: "fuel" as RouteStopCategory,
     tagline: "24/7 Fuel station, tire pressure check, clean restrooms & coffee shop",
-    rating: 4.5,
-    reviewsCount: 2100,
     openTime: "00:00",
     closeTime: "23:59",
     isOpen24Hours: true,
@@ -157,8 +141,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.9514,
     category: "lunch" as RouteStopCategory,
     tagline: "Authentic Virudhunagar Ennai Parotta & Chettinad curries",
-    rating: 4.7,
-    reviewsCount: 7800,
     openTime: "11:30",
     closeTime: "22:30",
     stopDurationMins: 40,
@@ -171,8 +153,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.7567,
     category: "tea" as RouteStopCategory,
     tagline: "Fresh wheat halwa, hot tea, filter coffee & evening snacks",
-    rating: 4.8,
-    reviewsCount: 5600,
     openTime: "06:00",
     closeTime: "22:00",
     stopDurationMins: 20,
@@ -185,8 +165,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.7210,
     category: "dinner" as RouteStopCategory,
     tagline: "Multicuisine family dining, spacious AC halls & lush garden lounge",
-    rating: 4.6,
-    reviewsCount: 4900,
     openTime: "07:00",
     closeTime: "23:00",
     stopDurationMins: 45,
@@ -199,8 +177,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 77.5385,
     category: "hotel" as RouteStopCategory,
     tagline: "Comfortable overnight stay, ocean views & 24/7 check-in for long drivers",
-    rating: 4.6,
-    reviewsCount: 3800,
     openTime: "00:00",
     closeTime: "23:59",
     isOpen24Hours: true,
@@ -216,8 +192,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 80.1927,
     category: "tea" as RouteStopCategory,
     tagline: "Fresh tender coconut, sea breeze coffee, fried seafood & snacks",
-    rating: 4.6,
-    reviewsCount: 5100,
     openTime: "06:00",
     closeTime: "22:00",
     stopDurationMins: 25,
@@ -230,8 +204,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 80.1600,
     category: "lunch" as RouteStopCategory,
     tagline: "Fresh coastal seafood thali, grilled fish & ocean view dining",
-    rating: 4.7,
-    reviewsCount: 3800,
     openTime: "11:30",
     closeTime: "22:30",
     stopDurationMins: 45,
@@ -244,8 +216,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 79.9530,
     category: "tea" as RouteStopCategory,
     tagline: "Scenic salt pan view coffee stop, traditional snacks & tender coconut",
-    rating: 4.5,
-    reviewsCount: 2900,
     openTime: "06:00",
     closeTime: "21:00",
     stopDurationMins: 20,
@@ -258,8 +228,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 80.2450,
     category: "fuel" as RouteStopCategory,
     tagline: "Clean rest areas, EV fast charging, premium V-Power fuel & convenience store",
-    rating: 4.7,
-    reviewsCount: 4200,
     openTime: "00:00",
     closeTime: "23:59",
     isOpen24Hours: true,
@@ -275,8 +243,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 78.1460,
     category: "lunch" as RouteStopCategory,
     tagline: "Salem style mutton biryani, chicken 65 & highway family dining",
-    rating: 4.5,
-    reviewsCount: 6100,
     openTime: "11:00",
     closeTime: "23:00",
     stopDurationMins: 45,
@@ -289,8 +255,6 @@ const HIGHWAY_RECS_CATALOG = [
     longitude: 76.9558,
     category: "breakfast" as RouteStopCategory,
     tagline: "World famous Coimbatore Sambar Idli, Ghee Roast & Filter Coffee",
-    rating: 4.9,
-    reviewsCount: 18200,
     openTime: "06:00",
     closeTime: "22:00",
     stopDurationMins: 35,
@@ -410,8 +374,6 @@ export class RouteStopRecommendationEngine {
         longitude: p.longitude,
         category: (p.categories.includes("food") ? "lunch" : "tea") as RouteStopCategory,
         tagline: p.tagline,
-        rating: p.rating || 4.5,
-        reviewsCount: p.reviewsCount || 1200,
         openTime: "07:00",
         closeTime: "22:00",
         stopDurationMins: 35,
@@ -508,8 +470,7 @@ export class RouteStopRecommendationEngine {
 
       // 4. Place Quality Scoring Algorithm
       const detourScore = Math.max(0.0, (5.0 - minDetour) * 6.0); // 0 to 30 pts
-      const ratingScore = (cand.rating || 4.5) * 5.0; // 0 to 25 pts
-      const totalScore = detourScore + ratingScore + mealCompatibilityScore + 10.0;
+      const totalScore = detourScore + mealCompatibilityScore + 10.0;
 
       const canonicalMatch = CANONICAL_PLACES.find((p) => p.id === cand.id);
 
@@ -523,8 +484,6 @@ export class RouteStopRecommendationEngine {
         detourDistanceKm: Math.round(minDetour * 10) / 10,
         estimatedArrivalTime: arrivalTimeStr,
         estimatedStopDurationMinutes: cand.stopDurationMins || 30,
-        rating: cand.rating,
-        reviewsCount: cand.reviewsCount,
         openingHours: {
           openTime: cand.openTime,
           closeTime: cand.closeTime,
@@ -549,10 +508,7 @@ export class RouteStopRecommendationEngine {
           primaryCategory: "food",
           tagline: cand.tagline,
           description: cand.tagline,
-          image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-          rating: cand.rating,
-          reviewsCount: cand.reviewsCount,
-          verified: true,
+          image: "",
           tags: ["highway-stop", cat],
         },
       });

@@ -27,7 +27,7 @@ export function generateVerifiedItinerary(
       conversationId: cid,
       traceId,
       request,
-      narrativeSummary: `Destination '${requestedDestName}' could not be verified in the ExploreTN Tamil Nadu database.`,
+      narrativeSummary: `Destination '${requestedDestName}' is not in the ExploreTN list of places.`,
       destinationSummary: {
         name: requestedDestName,
         district: "Unknown",
@@ -51,18 +51,8 @@ export function generateVerifiedItinerary(
         budgetDifference: 0,
         assumptions: ["Destination unverified"]
       },
-      weatherInfo: {
-        tempRange: "N/A",
-        condition: "Data Unavailable",
-        advisory: "Please select a valid Tamil Nadu destination."
-      },
       dailyItineraries: [],
       safetyNotes: ["Please verify destination spelling or pick from suggested Tamil Nadu places."],
-      parkingOverview: {
-        carParkingStatus: "Data Unavailable",
-        bikeParkingStatus: "Data Unavailable",
-        confidence: "Data Unavailable"
-      },
       explanations: [],
       validation: {
         isValid: false,
@@ -169,13 +159,10 @@ export function generateVerifiedItinerary(
     reason: p.reason || `Selected because it matches your travel preferences for ${resolvedDest.canonicalName}.`
   }));
 
-  const narrativeSummary = `Verified ${days}-day itinerary for ${resolvedDest.canonicalName} starting from ${originName} via ${request.transport.mode.toUpperCase()}. Total round-trip road distance is ${totalKm} km with estimated cost ₹${costBreakdown.totalEstimated.toLocaleString("en-IN")}.`;
+  const narrativeSummary = `${days}-day itinerary for ${resolvedDest.canonicalName} starting from ${originName} via ${request.transport.mode.toUpperCase()}. Total round-trip road distance is ${totalKm} km with estimated cost ₹${costBreakdown.totalEstimated.toLocaleString("en-IN")}.`;
 
   const safetyNotes: string[] = [];
   if (routeInfo.advisory) safetyNotes.push(routeInfo.advisory);
-  if (request.travelers.femaleSolo) {
-    safetyNotes.push("🛡️ Solo Female Safety: Highlighted verified, populated attraction corridors with local emergency help points.");
-  }
   if (request.constraints.avoid.length > 0) {
     safetyNotes.push(`🚫 Exclusions Respected: Excluded all activities matching '${request.constraints.avoid.join(", ")}'.`);
   }
@@ -199,18 +186,8 @@ export function generateVerifiedItinerary(
       hairpinBendsInfo: routeInfo.hairpinBendsInfo
     },
     costBreakdown,
-    weatherInfo: {
-      tempRange: resolvedDest.canonicalName.toLowerCase() === "kodaikanal" || resolvedDest.canonicalName.toLowerCase() === "ooty" ? "14–22°C" : "24–34°C",
-      condition: resolvedDest.canonicalName.toLowerCase() === "kodaikanal" ? "Misty & Pleasant" : "Sunny & Clear",
-      advisory: routeInfo.ghatSectionDetected ? "Mountain mist expected in early morning hours." : undefined
-    },
     dailyItineraries,
     safetyNotes,
-    parkingOverview: {
-      carParkingStatus: "🟢 Verified Parking Available",
-      bikeParkingStatus: "🟢 Verified Bike Parking",
-      confidence: "Verified"
-    },
     explanations,
     validation,
     confidence: {

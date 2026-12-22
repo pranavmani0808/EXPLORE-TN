@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { useT } from "@/hooks/use-lang";
 import { PHOTO_CREDITS } from "@/lib/data/photo-credits";
+import { photoUrl } from "@/lib/place-photos";
+import { placesCatalogue } from "@/lib/supabase-places-service";
 
 export const Route = createFileRoute("/legal/photo-credits")({
   head: () => ({
@@ -11,18 +15,30 @@ export const Route = createFileRoute("/legal/photo-credits")({
   component: PhotoCreditsPage,
 });
 
+const fileOf = (source: string) => decodeURIComponent(source.split("/").pop() ?? source);
+
 function PhotoCreditsPage() {
+  const t = useT();
+  const catalogue = useQuery(placesCatalogue);
+  const stored = (catalogue.data ?? []).flatMap((s) =>
+    s.photoCredit && s.image
+      ? [{ ...s.photoCredit, subject: s.name, url: photoUrl(s.image), licenseUrl: undefined }]
+      : [],
+  );
+  // The database comes first. The list in the code still covers photos of places that are not in it.
+  const inDatabase = new Set(stored.map((c) => fileOf(c.source)));
+  const credits = [...stored, ...PHOTO_CREDITS.filter((c) => !inDatabase.has(fileOf(c.source)))];
+
   return (
     <main className="mx-auto max-w-5xl px-4 pt-32 pb-20">
-      <h1 className="font-display text-3xl font-bold text-slate-900">Photo credits</h1>
+      <h1 className="font-display text-3xl font-bold text-slate-900">{t("Photo credits")}</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Place photos come from Wikimedia Commons under free licenses. Each one is credited to its author below, with a
-        link to its source and license.
+        {t("Place photos come from Wikimedia Commons under free licenses. Each one is credited to its author below, with a link to its source and license.")}
       </p>
       <ul className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-        {PHOTO_CREDITS.map((c) => (
+        {credits.map((c) => (
           <li key={c.url + c.subject} className="flex items-center gap-4 p-3 text-xs">
-            <img src={c.url} alt={c.subject} loading="lazy" className="size-14 shrink-0 rounded-lg object-cover" />
+            <img src={c.url} alt="" loading="lazy" className="size-14 shrink-0 rounded-lg object-cover" />
             <div className="min-w-0">
               <p className="font-semibold text-slate-900">{c.subject}</p>
               <p className="text-slate-600">
@@ -44,7 +60,7 @@ function PhotoCreditsPage() {
         ))}
       </ul>
       <Link to="/" className="mt-8 inline-block text-sm font-semibold text-sky-600">
-        ← Back to ExploreTN
+        ← {t("Back to ExploreTN")}
       </Link>
     </main>
   );

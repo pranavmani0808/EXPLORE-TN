@@ -6037,7 +6037,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-    "subject": "Hogenakkal Niagara Falls",
+    "subject": "Hogenakkal Falls",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Hogenakkal_Falls_4.jpg/1280px-Hogenakkal_Falls_4.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Hogenakkal_Falls_4.jpg",
     "author": "Rangan Datta Wiki",

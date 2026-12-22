@@ -174,18 +174,8 @@ export interface VerifiedItineraryResponse {
     hairpinBendsInfo?: string;
   };
   costBreakdown: CostBreakdown;
-  weatherInfo: {
-    tempRange: string;
-    condition: string;
-    advisory?: string;
-  };
   dailyItineraries: DailyItinerary[];
   safetyNotes: string[];
-  parkingOverview: {
-    carParkingStatus: string;
-    bikeParkingStatus: string;
-    confidence: "Verified" | "Partially Verified" | "Data Unavailable";
-  };
   explanations: Array<{
     placeName: string;
     reason: string;

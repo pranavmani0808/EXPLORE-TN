@@ -174,7 +174,7 @@ export const APIRoute = createAPIFileRoute("/api/v1/user/sync")({
           {
             user_id: targetId,
             xp: role === "super_admin" ? 1000 : 100,
-            rank_title: role === "super_admin" ? "Super Admin" : "Verified Explorer",
+            rank_title: role === "super_admin" ? "Super Admin" : "Explorer",
             district_count: role === "super_admin" ? 38 : 1,
             last_active_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),

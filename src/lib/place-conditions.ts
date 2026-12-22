@@ -1,6 +1,8 @@
 import { WMO } from "./trip-overview";
 
 export interface Conditions {
+  /** When Open-Meteo measured this, Indian time: "3:15 pm". */
+  at: string;
   now: { temp: number; feels: number; sky: string; humidity: number; wind: number };
   days: { date: string; sky: string; min: number; max: number; rainChance: number | null }[];
 }
@@ -16,7 +18,9 @@ export async function fetchConditions(lat: number, lng: number): Promise<Conditi
   const { current, daily } = await get(
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FKolkata&forecast_days=5`,
   );
+  const [hour, minute] = current.time.slice(11, 16).split(":").map(Number);
   return {
+    at: `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour < 12 ? "am" : "pm"}`,
     now: {
       temp: Math.round(current.temperature_2m),
       feels: Math.round(current.apparent_temperature),

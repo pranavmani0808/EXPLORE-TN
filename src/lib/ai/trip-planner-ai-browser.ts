@@ -15,14 +15,14 @@ export type { PlanResult, UnderstandResult };
 // Once the server says the AI is off (no key), stop asking for this page load.
 let disabled = false;
 
-/** The server only answers signed-in travellers. */
-export class SignInNeededError extends Error {
+/** A visitor without an account has used the free plans of the day. */
+export class GuestLimitError extends Error {
   constructor() {
-    super("sign_in");
+    super("guest_limit");
   }
 }
 
-async function call<T>(body: unknown): Promise<T | null> {
+async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
   if (disabled) return null;
   let res: Response;
   try {
@@ -35,6 +35,7 @@ async function call<T>(body: unknown): Promise<T | null> {
       headers: {
         "Content-Type": "application/json",
         ...(token && { Authorization: `Bearer ${token}` }),
+        ...(ticket && { "X-Plan-Ticket": ticket }),
       },
       body: JSON.stringify(body),
       // The server stops trying models after 45 seconds.
@@ -43,7 +44,11 @@ async function call<T>(body: unknown): Promise<T | null> {
   } catch {
     return null;
   }
-  if (res.status === 401) throw new SignInNeededError();
+  if (res.status === 429) {
+    const { reason } = await res.json().catch(() => ({}) as { reason?: string });
+    if (reason === "guest_limit") throw new GuestLimitError();
+    return null;
+  }
   try {
     if (
       res.status === 503 &&
@@ -104,6 +109,7 @@ export async function planTripWithAi(input: {
   /** Place ids of the plan they have now, so a "different plan" can avoid them. */
   previous?: string[];
   candidates: Candidate[];
+  ticket?: string | undefined;
 }): Promise<{
   days: Candidate[][];
   notes: Record<string, string>;
@@ -111,23 +117,26 @@ export async function planTripWithAi(input: {
   summary: string;
 } | null> {
   const byId = new Map(input.candidates.map((p) => [p.id, p]));
-  const out = await call<PlanResult>({
-    step: "plan",
-    request: input.request.slice(0, 600),
-    destination: input.destination,
-    days: input.days,
-    interests: input.interests,
-    wishes: input.wishes?.slice(0, 200) || undefined,
-    previous: (input.previous ?? []).slice(0, 40),
-    places: input.candidates.map((p) => ({
-      id: p.id,
-      name: p.name.slice(0, 120),
-      category: categoryOf(p),
-      km: p.distanceKm,
-      hours: realHours(p)?.slice(0, 80),
-      about: (p.description || p.tagline || "").slice(0, 200) || undefined,
-    })),
-  });
+  const out = await call<PlanResult>(
+    {
+      step: "plan",
+      request: input.request.slice(0, 600),
+      destination: input.destination,
+      days: input.days,
+      interests: input.interests,
+      wishes: input.wishes?.slice(0, 200) || undefined,
+      previous: (input.previous ?? []).slice(0, 40),
+      places: input.candidates.map((p) => ({
+        id: p.id,
+        name: p.name.slice(0, 120),
+        category: categoryOf(p),
+        km: p.distanceKm,
+        hours: realHours(p)?.slice(0, 80),
+        about: (p.description || p.tagline || "").slice(0, 200) || undefined,
+      })),
+    },
+    input.ticket,
+  );
   if (!out?.days) return null;
 
   // Check everything again here: only real places, each once, at most three a day.

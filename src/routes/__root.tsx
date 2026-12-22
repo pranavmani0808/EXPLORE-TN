@@ -2,13 +2,14 @@ import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHeader } from "@tanstack/react-start/server";
 
 import appCss from "../styles.css?url";
 import { reportAppError } from "../lib/app-error-reporting";
@@ -20,33 +21,9 @@ import { UxStateListeners } from "../components/site/ux-state-listeners";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { GsapGlobalProvider } from "../components/site/gsap-provider";
 import { RouteLoadingBar } from "../components/site/route-loading-bar";
+import { NotFoundPage } from "../components/site/not-found-page";
+import { LangProvider, langFromCookie } from "../hooks/use-lang";
 import { SeoStructuredData } from "../components/site/seo-structured-data";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-800 font-sans">
-      <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-3xl border border-sky-100 shadow-xl text-center space-y-4">
-        <div className="size-16 mx-auto rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shadow-sm">
-          <span className="text-3xl">🧭</span>
-        </div>
-        <h1 className="text-6xl font-black text-sky-600 tracking-tight">404</h1>
-        <h2 className="text-xl font-extrabold text-slate-900">Destination Off the Map</h2>
-        <p className="text-xs text-slate-500 leading-relaxed">
-          The trail or route page you're looking for doesn't exist or has been relocated in Tamil
-          Nadu.
-        </p>
-        <div className="pt-4">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 text-xs font-bold text-primary-foreground transition-all hover:bg-primary/90 shadow-md shadow-sky-600/20"
-          >
-            Go Back Home →
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
@@ -90,7 +67,16 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+// Palani temple by Spsarvana, CC BY-SA 4.0 (credited on /place/palani-murugan-temple).
+const SHARE_PHOTO =
+  "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Palani_Murugan_Hill_Temple.jpg/1280px-Palani_Murugan_Hill_Temple.jpg";
+
+const readLang = createIsomorphicFn()
+  .server(() => langFromCookie(getRequestHeader("cookie")))
+  .client(() => langFromCookie(document.cookie));
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  beforeLoad: () => ({ lang: readLang() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -99,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
+          "ExploreTN helps you discover heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
       {
         name: "robots",
@@ -113,15 +99,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
+          "ExploreTN helps you discover heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
       {
         property: "og:image",
         content:
-          "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85",
+          SHARE_PHOTO,
       },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@ExploreTN" },
       { name: "twitter:creator", content: "@ExploreTN" },
@@ -129,16 +113,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "ExploreTN helps you discover verified heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
+          "ExploreTN helps you discover heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
       },
       {
         name: "twitter:image",
         content:
-          "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1200&h=630&q=85",
+          SHARE_PHOTO,
       },
     ],
     links: [
-      { rel: "canonical", href: "https://explore-tn-ochre.vercel.app/" },
       { rel: "alternate", type: "application/rss+xml", href: "/feed.xml" },
       {
         rel: "stylesheet",
@@ -156,13 +139,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: () => <NotFoundPage />,
   errorComponent: ErrorComponent,
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { lang } = Route.useRouteContext();
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>
@@ -177,10 +161,11 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, lang } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <LangProvider lang={lang}>
       <SeoStructuredData />
       <AuthGuardProvider>
         <GsapGlobalProvider>
@@ -192,6 +177,7 @@ function RootComponent() {
           <CookieBanner />
         </GsapGlobalProvider>
       </AuthGuardProvider>
+      </LangProvider>
     </QueryClientProvider>
   );
 }

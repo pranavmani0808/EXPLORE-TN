@@ -566,10 +566,9 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
       coordinates: [parsedLat, parsedLng],
       elevation: "1,200m MSL",
       nearestTown: newPlaceDistrict,
-      distanceFromChennai: "320 km",
       bestMonths: ["Oct", "Nov", "Dec", "Jan", "Feb"],
-      image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop",
-      heroImage: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop",
+      image: "",
+      heroImage: "",
       activities: ["Trekking", "Photography", "Sightseeing"],
       seasonalNotes: "Verified post-monsoon accessibility.",
       permitRequired: false,
@@ -793,7 +792,6 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                   <div className="pt-2 font-mono text-xs space-y-1">
                     <p><strong>Source / Provenance:</strong> <span className="text-sky-600 font-bold">Official Tourism Board & Forest Dept</span></p>
                     <p><strong>Category:</strong> {selectedPlace.category}</p>
-                    <p><strong>Distance:</strong> {selectedPlace.distanceFromChennai} from Chennai</p>
                     <p><strong>Best Time:</strong> {selectedPlace.bestMonths.join(", ")}</p>
                   </div>
                 </div>

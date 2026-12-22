@@ -3,9 +3,17 @@ import { haversine } from "@/lib/live-navigation";
 
 const PLACEHOLDER = "photo-coming-soon";
 
-/** True when the image is a real photo, not the "Photo coming soon" card or a missing value. */
+/** Stock photo sites: their pictures are never of the place itself. */
+const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|loremflickr/;
+
+/** False for missing values, the placeholder card and stock pictures. */
+export function isUsablePhoto(image?: string | null): image is string {
+  return !!image && !image.includes(PLACEHOLDER) && !STOCK.test(image);
+}
+
+/** True when the image is a hosted photo of the place, not a stock picture or a missing value. */
 export function hasRealPhoto(image?: string | null): image is string {
-  return !!image && !image.includes(PLACEHOLDER) && /^(https?:)?\/\//.test(image);
+  return isUsablePhoto(image) && /^(https?:)?\/\//.test(image);
 }
 
 /** Wikimedia photos in the catalogue are of the place itself; other stock photos are shared by many places. */

@@ -1,6 +1,5 @@
 import { CandidatePOI, StructuredTripRequest } from "./types";
 import { places, Place } from "@/data/places";
-import { getDistanceFromChennai } from "@/lib/utils";
 
 // Calculate distance between two lat/lng pairs in KM
 export function getHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -111,12 +110,6 @@ export function rankAndFilterPOIs(
       }
     }
 
-    if (travelers.femaleSolo) {
-      if (p.rating && p.rating >= 4.5) {
-        score += 15;
-        reasons.push("High rating & verified safe location");
-      }
-    }
 
     // Parse Entry Fee
     let numericFee = 0;
@@ -135,15 +128,14 @@ export function rankAndFilterPOIs(
       longitude: p.longitude,
       description: p.story || p.tagline,
       image: p.image,
-      rating: p.rating || 4.5,
-      openingHours: p.timings || "Not verified yet",
-      entryFee: p.entryFee || "Not verified yet",
+      openingHours: p.timings || "Not known",
+      entryFee: p.entryFee || "Not known",
       numericEntryFee: numericFee,
       parkingInfo: {
         available: p.parking !== "None" && p.parking !== "N/A",
         bike: true,
         car: !p.parking.toLowerCase().includes("narrow"),
-        statusText: p.parking || "Verified Parking Spot"
+        statusText: p.parking || "Not known"
       },
       difficulty: p.difficulty || "Easy",
       accessibility: {

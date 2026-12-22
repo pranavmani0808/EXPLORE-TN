@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getGoogleTileUrl, loadGoogleMapsScript } from "@/lib/google-maps-loader";
+import { mapTiles } from "@/lib/map-tiles";
 
 // Types & Interfaces
 export interface LatLng {
@@ -92,6 +92,9 @@ export interface MapProps {
   fitKey?: number;
 }
 
+const tilesFor = (style: MapStyle) =>
+  mapTiles(style === "satellite" ? "satellite" : style === "outdoors" ? "terrain" : "road");
+
 export function Map({
   center: initialCenter = [10.5, 78.5], // Default Tamil Nadu center
   zoom: initialZoom = 7,
@@ -135,29 +138,14 @@ export function Map({
           center: initialCenter,
           zoom: initialZoom,
           zoomControl: false,
-          attributionControl: false,
+          attributionControl: true,
           dragging: interactive,
           scrollWheelZoom: interactive,
           touchZoom: interactive,
           doubleClickZoom: interactive,
         });
 
-        const getTileUrl = (s: MapStyle) => {
-          if (s === "satellite") {
-            return getGoogleTileUrl("satellite");
-          }
-          if (s === "outdoors") {
-            return getGoogleTileUrl("terrain");
-          }
-          return getGoogleTileUrl("roadmap");
-        };
-
-        loadGoogleMapsScript().catch(() => {});
-
-        const tileLayer = L.tileLayer(getTileUrl(initialStyle), {
-          maxZoom: 19,
-          subdomains: "abcd",
-        }).addTo(map);
+        const tileLayer = L.tileLayer(...tilesFor(initialStyle)).addTo(map);
 
         tileLayerRef.current = tileLayer;
         leafletMapRef.current = map;
@@ -256,14 +244,7 @@ export function Map({
       map.removeLayer(tileLayerRef.current);
     }
 
-    const tileUrl =
-      style === "satellite"
-        ? getGoogleTileUrl("satellite")
-        : style === "outdoors"
-        ? getGoogleTileUrl("terrain")
-        : getGoogleTileUrl("roadmap");
-
-    const newTiles = L.tileLayer(tileUrl, { maxZoom: 19, subdomains: "abcd" });
+    const newTiles = L.tileLayer(...tilesFor(style));
     newTiles.addTo(map);
     tileLayerRef.current = newTiles;
   }, [style]);
@@ -443,11 +424,10 @@ export function MarkerLabel({ children, className }: MarkerLabelProps) {
 export interface MarkerPopupProps {
   children?: ReactNode;
   title?: string;
-  rating?: number;
   className?: string;
 }
 
-export function MarkerPopup({ children, title, rating, className }: MarkerPopupProps) {
+export function MarkerPopup({ children, title, className }: MarkerPopupProps) {
   const { isSelected } = useMarker();
   const { setSelectedMarkerId } = useMap();
 
@@ -476,11 +456,6 @@ export function MarkerPopup({ children, title, rating, className }: MarkerPopupP
         {title && (
           <div className="mb-1.5 flex items-center justify-between pr-4">
             <h4 className="font-display text-xs font-semibold text-foreground">{title}</h4>
-            {rating && (
-              <span className="flex items-center gap-1 text-xs font-semibold text-amber-500">
-                <Star className="size-3 fill-amber-500" /> {rating}
-              </span>
-            )}
           </div>
         )}
 

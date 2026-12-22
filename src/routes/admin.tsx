@@ -981,7 +981,7 @@ function AdminOperationsCenter() {
                             contact: "admin@exploretn.com",
                             ticketPrice: "Free Entry",
                             bookingUrl: "#",
-                            imageUrl: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800",
+                            imageUrl: "",
                             isRecurring: true,
                             status: "Upcoming",
                             isPublished: true,

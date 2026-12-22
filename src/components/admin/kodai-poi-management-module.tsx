@@ -32,7 +32,7 @@ import {
   updateKodaiPoi,
   deleteKodaiPoi
 } from "@/lib/data/kodaikanal-pois";
-import { VerificationStatusBadge, KODAI_CATEGORY_META } from "@/components/site/kodai-poi-components";
+import { KODAI_CATEGORY_META } from "./kodai-poi-badges";
 
 export function KodaiPoiManagementModule() {
   const [pois, setPois] = useState<KodaiPoiRecord[]>([]);
@@ -95,7 +95,7 @@ export function KodaiPoiManagementModule() {
     latitude: 10.2381,
     longitude: 77.4892,
     elevation: 2133,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"],
+    images: [""],
     gallery: [],
     accessibility: "Fully Accessible",
     openingHours: "6:00 AM - 6:00 PM",
@@ -137,9 +137,7 @@ export function KodaiPoiManagementModule() {
       nearestHospital: "Government Hospital Kodaikanal",
       isRemoteStretch: false
     },
-    lastVerified: "Today",
-    dataSource: "Official District Records",
-    confidence: 95
+    dataSource: "",
   });
 
   return (
@@ -177,13 +175,6 @@ export function KodaiPoiManagementModule() {
         <div className="p-3.5 rounded-xl bg-white border border-sky-100">
           <span className="text-slate-600">Total Mapped POIs</span>
           <p className="text-lg font-bold text-slate-900 mt-0.5">{pois.length}</p>
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-white border border-sky-100">
-          <span className="text-slate-600">Verified On-Ground</span>
-          <p className="text-lg font-bold text-sky-700 mt-0.5">
-            {pois.filter((p) => p.confidence >= 90).length}
-          </p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-white border border-sky-100">
@@ -252,7 +243,7 @@ export function KodaiPoiManagementModule() {
                     <td className="py-3.5 px-4">
                       <div className="flex items-center gap-3">
                         <img
-                          src={poi.images[0] || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"}
+                          src={poi.images[0]}
                           alt={poi.name}
                           className="w-10 h-10 rounded-lg object-cover bg-sky-50 shrink-0"
                         />
@@ -276,7 +267,6 @@ export function KodaiPoiManagementModule() {
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <VerificationStatusBadge status={poi.confidence >= 90 ? "verified" : "community"} />
                       <div className="text-slate-600 text-xs mt-1">{poi.dataSource}</div>
                     </td>
 

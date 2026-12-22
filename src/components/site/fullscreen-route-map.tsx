@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence, useDragControls } from "motion/react";
-import { getGoogleTileUrl } from "@/lib/google-maps-loader";
+import { mapTiles } from "@/lib/map-tiles";
 import {
   MapPin,
   Navigation,
@@ -37,7 +37,7 @@ import {
   GeographicArea,
   getPlacesWithinArea,
   searchEntities,
-  resolvePlaceById,
+  resolvePlace,
   searchLocations,
   ExplorerPlace,
   PlaceCategory,
@@ -121,11 +121,11 @@ const TN_DISTRICTS: { name: string; lat: number; lng: number; zoom: number }[] =
 const ROUTE_LEG_CACHE = new Map<string, { distanceKm: number; durationMins: number; polyline: [number, number][] }>();
 
 // Canonical id/slug first, then the site's own place pages (e.g. Arupadai Veedu temples),
-// then the fuzzy resolver, which falls back to a generic Madurai point for unknown names.
+// then the fuzzy resolver. Null when nothing has that name.
 // Category chips shown in the side panel (keep in step with the chip list below).
 const SIDEBAR_CATEGORY_IDS = ["temples", "heritage", "waterfalls", "hills", "beaches", "food", "museums", "trekking"];
 
-function resolveRoutePlace(placeId: string): ExplorerPlace {
+function resolveRoutePlace(placeId: string): ExplorerPlace | null {
   const raw = (placeId || "").toLowerCase().trim();
   const known = CANONICAL_PLACES.find((p) => p.id.toLowerCase() === raw || p.slug.toLowerCase() === raw);
   if (known) return known;
@@ -145,18 +145,16 @@ function resolveRoutePlace(placeId: string): ExplorerPlace {
       primaryCategory: local.category,
       tagline: local.tagline,
       image: local.image,
-      verified: true,
     } as ExplorerPlace;
   }
-  return resolvePlaceById(placeId);
+  return resolvePlace(placeId);
 }
 
 // The user's saved home town as a route origin, or null when it is not set or not a known place.
 export function resolveHomeOrigin(): ExplorerPlace | null {
   const home = getUserHomeLocation();
   if (!home.isConfigured || !home.name) return null;
-  const p = resolveRoutePlace(home.name);
-  return p.id === `p-${home.name.toLowerCase().trim()}` ? null : p;
+  return resolveRoutePlace(home.name);
 }
 
 export function FullscreenRouteMap({
@@ -198,7 +196,6 @@ export function FullscreenRouteMap({
         category: place.primaryCategory || "all",
         district: place.district || "Tamil Nadu",
         imageUrl: place.image,
-        rating: place.rating,
         savedAt: new Date().toISOString(),
       });
       toast.success(`Saved ${place.canonicalName || place.name} to collection ⭐`);
@@ -227,7 +224,7 @@ export function FullscreenRouteMap({
   }>(() => {
     if (initialPlaceId) {
       const p = resolveRoutePlace(initialPlaceId);
-      return { type: "POI", areaName: p.district || "Tamil Nadu", selectedPOI: p };
+      if (p) return { type: "POI", areaName: p.district || "Tamil Nadu", selectedPOI: p };
     }
     if (initialArea) {
       const cleanAreaKey = initialArea.toLowerCase().replace(/[-+]/g, " ").trim();
@@ -246,6 +243,7 @@ export function FullscreenRouteMap({
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<PlaceCategory>(() => {
     if (!initialPlaceId) return "all";
     const p = resolveRoutePlace(initialPlaceId);
+    if (!p) return "all";
     const cats = [p.primaryCategory, ...(p.categories || [])] as string[];
     return (cats.find((c) => SIDEBAR_CATEGORY_IDS.includes(c)) as PlaceCategory) || "all";
   });
@@ -265,7 +263,7 @@ export function FullscreenRouteMap({
     return initialOriginPlaceId ? resolveRoutePlace(initialOriginPlaceId) : null;
   });
   const [waypoints, setWaypoints] = useState<ExplorerPlace[]>(() =>
-    (initialStopIds || []).filter(Boolean).map((id) => resolveRoutePlace(id))
+    (initialStopIds || []).filter(Boolean).flatMap((id) => resolveRoutePlace(id) ?? [])
   );
   const [waypointQuery, setWaypointQuery] = useState("");
   const [excludedStopIds, setExcludedStopIds] = useState<Set<string>>(new Set());
@@ -424,9 +422,6 @@ export function FullscreenRouteMap({
           primaryCategory: "all",
           tagline: "User Live GPS Location",
           description: "Live GPS coordinates detected from browser location API.",
-          rating: 5.0,
-          reviewsCount: 1,
-          verified: true,
           source: "Device GPS",
           tags: ["gps"],
         };
@@ -535,9 +530,7 @@ export function FullscreenRouteMap({
       primaryCategory: "food",
       tagline: candidate.tagline,
       description: candidate.reason,
-      image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-      rating: candidate.rating,
-      verified: true,
+      image: "",
       source: "Route Stop Engine",
       tags: ["rest-stop", candidate.category],
     };
@@ -737,13 +730,10 @@ export function FullscreenRouteMap({
           center: [10.8, 78.7],
           zoom: 7,
           zoomControl: false,
-          attributionControl: false,
+          attributionControl: true,
         });
 
-        L.tileLayer(getGoogleTileUrl("roadmap"), {
-          maxZoom: 19,
-          subdomains: "abcd",
-        }).addTo(map);
+        L.tileLayer(...mapTiles()).addTo(map);
 
         leafletMapRef.current = map;
         polylineGroupRef.current = L.layerGroup().addTo(map);
@@ -1605,7 +1595,6 @@ export function FullscreenRouteMap({
                         longitude: item.area.longitude,
                         categories: ["all"],
                         primaryCategory: "all",
-                        verified: true,
                       } : null);
 
                       if (!targetPlace) return null;
@@ -1716,7 +1705,6 @@ export function FullscreenRouteMap({
                         longitude: item.area.longitude,
                         categories: ["all"],
                         primaryCategory: "all",
-                        verified: true,
                       } : null);
 
                       if (!targetPlace) return null;
@@ -1857,7 +1845,6 @@ export function FullscreenRouteMap({
                         longitude: item.area.longitude,
                         categories: ["all"],
                         primaryCategory: "all",
-                        verified: true,
                       } : null);
 
                       if (!targetPlace) return null;
@@ -1932,7 +1919,6 @@ export function FullscreenRouteMap({
                         longitude: city.lng,
                         categories: ["all"],
                         primaryCategory: "all",
-                        verified: true,
                       };
                       setSelectedOrigin(placeObj);
                       setIsDirectionsFocusMode(false);
@@ -2491,7 +2477,6 @@ export function FullscreenRouteMap({
                           longitude: item.area.longitude,
                           categories: ["all"],
                           primaryCategory: "all",
-                          verified: true,
                         } : null);
 
                         if (!placeObj || stops.some(s => s.id === placeObj.id)) return null;
@@ -2566,7 +2551,7 @@ export function FullscreenRouteMap({
             >
               {placesInScope.length === 0 ? (
                 <div className="p-6 text-center text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-2xl my-2 space-y-2">
-                  <p>No verified tourist places found in {mapScope.areaName} for this category filter.</p>
+                  <p>No places found in {mapScope.areaName} for this category filter.</p>
                   <button
                     type="button"
                     onClick={() => {

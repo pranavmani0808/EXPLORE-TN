@@ -238,7 +238,6 @@ export function LocationExplorerPanel({
                 <div className="flex-1">
                   <div className="flex items-center gap-1.5">
                     <h4 className="text-xs font-extrabold text-slate-900">{place.canonicalName || place.name}</h4>
-                    {place.verified && <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />}
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{place.tagline}</p>
                 </div>

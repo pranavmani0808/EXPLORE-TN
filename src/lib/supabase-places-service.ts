@@ -1,7 +1,9 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "./supabase-client";
-import { getCategoryFallback } from "@/components/ui/safe-image";
-import { DistrictSpot, DistrictCategoryKey } from "./data/districts";
+import { currentSlug } from "./place-redirects";
+import type { DistrictSpot } from "./data/districts";
+import { getKindLabel } from "./categoryLabels";
+import { isUsablePhoto } from "./place-photos";
 
 /**
  * Normalizes user-facing district slug into the Supabase table name
@@ -64,29 +66,48 @@ function mapDbCategoryToSpotCategory(cat: string): DistrictSpot["category"] {
   return "tourist-spots";
 }
 
+const AROUND_STATES = ["Kerala", "Karnataka", "Andhra Pradesh", "Puducherry"];
+
+/** The stored state, or the one its address ends with. Rows with neither are in a Tamil Nadu district table. */
+function stateOf(row: any): string {
+  const address: string = row.address ?? "";
+  return row.state || AROUND_STATES.find((s) => address.includes(s)) || "Tamil Nadu";
+}
+
 /**
- * Converts a database row from places_<district> into a frontend DistrictSpot
+ * Converts a database row from places_<district> into a frontend DistrictSpot.
+ * The ratings, review counts, timings and "verified" flags in these tables have no source, so they are left
+ * out. Timings and fees show once `facts_source_url` says where they came from.
  */
 export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
-  const category = mapDbCategoryToSpotCategory(row.category);
+  const sourced = !!row.facts_source_url;
   return {
-    id: row.slug || row.id,
+    id: currentSlug(row.slug || row.id),
     name: row.name,
-    category,
-    categoryLabel: row.sub_category || row.category || "Must-Visit Attraction",
-    tagline: row.description?.slice(0, 100) || row.name,
+    category: mapDbCategoryToSpotCategory(row.category),
+    categoryLabel: getKindLabel(row.category),
+    tagline: row.description?.slice(0, 100) || "",
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
     longitude: Number(row.longitude) || 0,
-    image: row.image_url || getCategoryFallback(row.category),
-    rating: Number(row.rating) || 4.7,
-    reviewsCount: Number(row.review_count) || 500,
+    image: isUsablePhoto(row.image_url) ? row.image_url : "",
     address: row.address || "",
-    timings: row.timings || "Open Daily: 6:00 AM – 6:00 PM",
-    highlights: Array.isArray(row.tags) && row.tags.length > 0 ? row.tags : [row.category || "Heritage", "Scenic View"],
-    mustTry: Array.isArray(row.tags) ? row.tags.filter((t: string) => !t.includes("_")) : undefined,
-    verified: row.is_verified ?? true,
+    timings: (sourced && row.timings) || "",
+    entryFee: (sourced && row.entry_fee) || undefined,
+    highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[_-]/.test(t)) : [],
     dbCategory: row.category ?? undefined,
+    state: stateOf(row),
+    nameTa: row.name_ta || undefined,
+    descriptionTa: row.description_ta || undefined,
+    factsCheckedAt: row.facts_checked_at || undefined,
+    factsSourceUrl: row.facts_source_url || undefined,
+    photoCredit: row.image_source_url
+      ? {
+          author: row.image_author || "",
+          license: row.image_license || "",
+          source: row.image_source_url,
+        }
+      : undefined,
   };
 }
 
@@ -95,26 +116,20 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
  */
 export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Promise<DistrictSpot[]> {
   try {
-    const tableName = getDistrictTableName(districtSlug);
-    const { data, error } = await supabase
-      .from(tableName)
-      .select("*")
-      .order("rating", { ascending: false });
-
-    if (error) {
-      console.warn(`[SupabasePlacesService] Error querying ${tableName}:`, error.message);
-      return [];
-    }
-
-    if (!data || data.length === 0) {
-      return [];
-    }
-
-    return data.map((row) => ({ ...mapSupabaseRowToDistrictSpot(row), district: districtSlug }));
-  } catch (err: any) {
-    console.warn(`[SupabasePlacesService] Exception querying district spots:`, err?.message);
+    return await loadDistrictSpots(districtSlug);
+  } catch (err) {
+    console.warn(`[SupabasePlacesService] ${districtSlug}:`, err instanceof Error ? err.message : err);
     return [];
   }
+}
+
+async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> {
+  const { data, error } = await supabase
+    .from(getDistrictTableName(districtSlug))
+    .select("*")
+    .order("name");
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => ({ ...mapSupabaseRowToDistrictSpot(row), district: districtSlug }));
 }
 
 /**
@@ -132,23 +147,31 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
     "vellore", "viluppuram", "virudhunagar", "around"
   ];
 
-  try {
-    const promises = districtSlugs.map((slug) => fetchDistrictSpotsFromSupabase(slug));
-    const results = await Promise.all(promises);
-    return results.flat();
-  } catch (err) {
-    console.warn("[SupabasePlacesService] Error in fetchAllDistrictSpotsFromSupabase:", err);
-    return [];
+  // One unreadable table fails the whole load: a place in it must not look like it does not exist.
+  return (await Promise.all(districtSlugs.map(loadDistrictSpots))).flat();
+}
+
+const CATALOGUE_TTL = 10 * 60_000;
+let catalogue: { at: number; spots: Promise<DistrictSpot[]> } | undefined;
+
+/** Every place, loaded once per 10 minutes on the server and in the browser. Fails when the database cannot be read. */
+export function loadCatalogue(): Promise<DistrictSpot[]> {
+  if (!catalogue || Date.now() - catalogue.at > CATALOGUE_TTL) {
+    const spots = fetchAllDistrictSpotsFromSupabase().then((all) => {
+      if (!all.length) throw new Error("The places catalogue did not load");
+      return all;
+    });
+    const entry = { at: Date.now(), spots };
+    catalogue = entry;
+    // A failed load is not kept, so the next visitor tries again.
+    spots.catch(() => catalogue === entry && (catalogue = undefined));
   }
+  return catalogue.spots;
 }
 
 /** Every place, shared by the pages that search or plan across all of them. */
 export const placesCatalogue = queryOptions({
   queryKey: ["all-district-places"],
-  queryFn: async () => {
-    const spots = await fetchAllDistrictSpotsFromSupabase();
-    if (!spots.length) throw new Error("The places catalogue did not load");
-    return spots;
-  },
-  staleTime: 10 * 60_000,
+  queryFn: loadCatalogue,
+  staleTime: CATALOGUE_TTL,
 });

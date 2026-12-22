@@ -48,7 +48,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       // Privileged roles come only from the server-side users table (sync reply below).
       role: "explorer",
       status: "active",
-      rank: "Verified Explorer",
+      rank: "Explorer",
       districtCount: 1,
     };
     (async () => {
@@ -73,7 +73,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       const { syncGuestDraftToUserAccount } = await import("./user-saved-trips");
       const synced = syncGuestDraftToUserAccount(signedIn.id);
       if (synced) {
-        toast.success(`Welcome ${signedIn.name}! Your AI trip (${synced.origin} → ${synced.destination}) has been saved to your account 🎉`);
+        toast.success(`Saved "${synced.title}" to your trips`);
       }
     } catch (err) {
       console.error("Error syncing guest draft:", err);
@@ -116,7 +116,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     clearAuthSession();
     setUser(null);
     await clerk.signOut().catch(() => null);
-    toast.info("Signed out of ExplorerTN");
+    toast.info("Signed out of ExploreTN");
   };
 
   return (

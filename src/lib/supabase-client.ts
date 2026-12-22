@@ -7,12 +7,12 @@ import { createClient } from "@supabase/supabase-js"
 const runtimeEnv: Record<string, string | undefined> =
   typeof process !== "undefined" ? process.env : {}
 const supabaseUrl =
-  import.meta.env.VITE_SUPABASE_URL ||
+  import.meta.env?.VITE_SUPABASE_URL ||
   runtimeEnv.VITE_SUPABASE_URL ||
   runtimeEnv.SUPABASE_URL ||
   "https://ajxnljrhueiiuwavbrra.supabase.co"
 const supabaseAnonKey =
-  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  import.meta.env?.VITE_SUPABASE_ANON_KEY ||
   runtimeEnv.VITE_SUPABASE_ANON_KEY ||
   runtimeEnv.SUPABASE_PUBLISHABLE_KEY ||
   "sb_publishable_7iBDUCQZQoCO6zg6KamalA_kdzdjk-8"

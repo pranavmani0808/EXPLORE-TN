@@ -50,8 +50,8 @@ export interface KodaiPoiRecord {
   
   // Parking & Facilities
   parking: {
-    carParking: "Available" | "Limited" | "Not Available" | "Information not yet verified";
-    bikeParking: "Available" | "Limited" | "Not Available" | "Information not yet verified";
+    carParking: "Available" | "Limited" | "Not Available" | "Not known";
+    bikeParking: "Available" | "Limited" | "Not Available" | "Not known";
     parkingDistance: string;
     parkingFee: string;
   };
@@ -120,9 +120,7 @@ export interface KodaiPoiRecord {
     remoteStretchWarning?: string;
   };
 
-  lastVerified: string;
   dataSource: string;
-  confidence: number;
 }
 
 // ---------------------------------------------------------
@@ -141,8 +139,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2381,
     longitude: 77.4892,
     elevation: 2133,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "06:00 AM – 06:30 PM (Boating: 09:00 AM – 05:30 PM)",
     entryFee: "Free Entry around perimeter · Boating: ₹200–₹450",
@@ -170,12 +168,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       boating: { available: true, details: "KTTDC & Boat Club row & pedal boats" },
       photographyArea: { available: true, details: "Panoramic willow shore photo points" },
     },
-    nearbyEssentials: [
-      { id: "es_1", name: "Lake Road Municipal Car Stand", type: "parking", distance: "50 m", direction: "East", available: true, verificationStatus: "verified" },
-      { id: "es_2", name: "Tibetan Brothers Kitchen", type: "food", distance: "120 m", direction: "North", available: true, verificationStatus: "verified" },
-      { id: "es_3", name: "Lake Perimeter Restroom Plaza", type: "restroom", distance: "80 m", direction: "South", available: true, verificationStatus: "verified" },
-      { id: "es_4", name: "Indian Oil Petrol Station", type: "fuel", distance: "1.4 km", direction: "West", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Bryant Park", slug: "bryant-park", distance: "400 m" },
       { name: "Coaker's Walk", slug: "coakers-walk", distance: "800 m" },
@@ -195,9 +188,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (1.2 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "KTTDC & Explorer Field Inspection",
-    confidence: 98,
   },
   {
     id: "kodai_poi_2",
@@ -211,8 +202,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2355,
     longitude: 77.4925,
     elevation: 2125,
-    images: ["https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 06:00 PM Daily",
     entryFee: "₹30 Adults · ₹15 Children · Camera ₹50",
@@ -237,10 +228,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       medicalFacility: { available: true, details: "GH Hospital 1 km" },
       photographyArea: { available: true, details: "Terraced rose garden backdrop" },
     },
-    nearbyEssentials: [
-      { id: "es_5", name: "Bryant Park Gate Parking", type: "parking", distance: "100 m", direction: "West", available: true, verificationStatus: "verified" },
-      { id: "es_6", name: "Park Side Restrooms", type: "restroom", distance: "30 m", direction: "Inside", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "300 m" },
       { name: "Coaker's Walk", slug: "coakers-walk", distance: "500 m" },
@@ -260,9 +248,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (1 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Horticulture Department & Field Check",
-    confidence: 97,
   },
   {
     id: "kodai_poi_3",
@@ -276,8 +262,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2325,
     longitude: 77.4942,
     elevation: 2150,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "07:00 AM – 07:00 PM Daily",
     entryFee: "₹30 Entry · Telescope House ₹20",
@@ -306,10 +292,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       visibilityGrade: "Crystal Clear Valley View",
       bestViewingPeriod: "07:00 AM – 09:30 AM",
     },
-    nearbyEssentials: [
-      { id: "es_7", name: "Noyce Road Parking Lot", type: "parking", distance: "200 m", direction: "North", available: true, verificationStatus: "verified" },
-      { id: "es_8", name: "Walkside Tea & Coffee Corner", type: "food", distance: "50 m", direction: "East", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Bryant Park", slug: "bryant-park", distance: "500 m" },
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "800 m" },
@@ -329,9 +312,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (800m)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Team Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_4",
@@ -345,8 +326,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2458,
     longitude: 77.5142,
     elevation: 1800,
-    images: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "Open 24 Hours (Best viewed 08:00 AM – 06:00 PM)",
     entryFee: "Free Entry",
@@ -378,10 +359,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       bathingAllowed: false,
       depthAdvisory: "Strictly view from safety barricade.",
     },
-    nearbyEssentials: [
-      { id: "es_9", name: "Silver Cascade Shoulder Parking", type: "parking", distance: "150 m", direction: "West", available: true, verificationStatus: "verified" },
-      { id: "es_10", name: "Highway Tea & Bajji Stall", type: "food", distance: "20 m", direction: "Roadside", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Shembaganur Museum", slug: "shembaganur-museum", distance: "3 km" },
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "8 km" },
@@ -401,9 +379,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Shenbaganur PHC (3.2 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Dindigul Forest Department Telemetry",
-    confidence: 97,
   },
   {
     id: "kodai_poi_5",
@@ -417,8 +393,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2185,
     longitude: 77.4982,
     elevation: 2010,
-    images: ["https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Steep Walk Required",
     openingHours: "06:00 AM – 05:30 PM",
     entryFee: "Free Entry · Camera ₹20",
@@ -447,10 +423,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       visibilityGrade: "Crystal Clear Valley View",
       bestViewingPeriod: "07:00 AM – 10:30 AM",
     },
-    nearbyEssentials: [
-      { id: "es_11", name: "Pambarpuram Trailhead Parking", type: "parking", distance: "1.2 km", direction: "Up-trail", available: true, verificationStatus: "verified" },
-      { id: "es_12", name: "Trailside Tea Stall", type: "food", distance: "80 m", direction: "Trail", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Vattakanal", slug: "vattakanal", distance: "1.5 km" },
       { name: "Pambar Falls", slug: "pambar-falls", distance: "2 km" },
@@ -471,9 +444,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "1.2 km rocky trail walk required.",
     },
-    lastVerified: "Today",
     dataSource: "Kodai Guides Association",
-    confidence: 95,
   },
   {
     id: "kodai_poi_6",
@@ -487,8 +458,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2085,
     longitude: 77.4682,
     elevation: 2160,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 04:30 PM",
     entryFee: "₹10 Adults · Camera ₹20",
@@ -517,10 +488,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       visibilityGrade: "Misty Cloud Cover",
       bestViewingPeriod: "09:00 AM – 11:30 AM",
     },
-    nearbyEssentials: [
-      { id: "es_13", name: "Pillar Rocks Forest Parking", type: "parking", distance: "100 m", direction: "Gate", available: true, verificationStatus: "verified" },
-      { id: "es_14", name: "Forest Gate Refreshment Kiosk", type: "food", distance: "30 m", direction: "Gate", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Guna Caves", slug: "guna-caves", distance: "400 m" },
       { name: "Moir Point", slug: "moir-point", distance: "1.5 km" },
@@ -540,9 +508,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (7.2 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Forest Department & Field Check",
-    confidence: 97,
   },
   {
     id: "kodai_poi_7",
@@ -556,8 +522,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2045,
     longitude: 77.4632,
     elevation: 2180,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 04:30 PM",
     entryFee: "₹10 Entry · Camera ₹20",
@@ -582,10 +548,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       medicalFacility: { available: "Nearby", details: "Kodai GH (8.5 km)" },
       photographyArea: { available: true, details: "Dramatic pine root walkways" },
     },
-    nearbyEssentials: [
-      { id: "es_15", name: "Guna Caves Main Forest Parking", type: "parking", distance: "200 m", direction: "Gate", available: true, verificationStatus: "verified" },
-      { id: "es_16", name: "Pine Grove Snack Counter", type: "food", distance: "50 m", direction: "Entry", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Pillar Rocks", slug: "pillar-rocks", distance: "400 m" },
       { name: "Pine Forest", slug: "pine-forest", distance: "1 km" },
@@ -608,9 +571,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (8.5 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Forest Department & Field Check",
-    confidence: 98,
   },
   {
     id: "kodai_poi_8",
@@ -624,8 +585,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2112,
     longitude: 77.4721,
     elevation: 2150,
-    images: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 05:00 PM",
     entryFee: "₹10 Adults · Camera ₹20",
@@ -653,10 +614,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     categorySpecs: {
       wildlifeAdvisory: "Monkeys present; keep food in bags.",
     },
-    nearbyEssentials: [
-      { id: "es_17", name: "Pine Forest Road Stand", type: "parking", distance: "50 m", direction: "Roadside", available: true, verificationStatus: "verified" },
-      { id: "es_18", name: "Pine Tea Kiosk", type: "food", distance: "20 m", direction: "Entry", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Guna Caves", slug: "guna-caves", distance: "1 km" },
       { name: "Moir Point", slug: "moir-point", distance: "1.2 km" },
@@ -676,9 +634,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (6 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Team Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_9",
@@ -692,8 +648,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2012,
     longitude: 77.4521,
     elevation: 2190,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "06:00 AM – 05:00 PM",
     entryFee: "₹10 Adults",
@@ -721,9 +677,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       visibilityGrade: "Crystal Clear Valley View",
       bestViewingPeriod: "08:00 AM – 11:00 AM",
     },
-    nearbyEssentials: [
-      { id: "es_19", name: "Moir Point Forest Checkpost Parking", type: "parking", distance: "50 m", direction: "Gate", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Berijam Lake", slug: "berijam-lake", distance: "18 km (Forest Road)" },
       { name: "Pillar Rocks", slug: "pillar-rocks", distance: "1.5 km" },
@@ -744,9 +698,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "Gate to Berijam Lake requires Forest Dept permit.",
     },
-    lastVerified: "Today",
     dataSource: "Forest Department Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_10",
@@ -760,8 +712,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2145,
     longitude: 77.4812,
     elevation: 2130,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "07:00 AM – 06:00 PM",
     entryFee: "Free Entry",
@@ -790,9 +742,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       visibilityGrade: "Crystal Clear Valley View",
       bestViewingPeriod: "09:00 AM – 11:30 AM",
     },
-    nearbyEssentials: [
-      { id: "es_20", name: "Green Valley Market Parking", type: "parking", distance: "200 m", direction: "Market", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Kodaikanal Golf Club", slug: "golf-club", distance: "500 m" },
       { name: "Pillar Rocks", slug: "pillar-rocks", distance: "2.5 km" },
@@ -812,9 +762,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (4.5 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Team Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_11",
@@ -828,8 +776,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.1834,
     longitude: 77.3912,
     elevation: 2150,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Permit Restricted",
     openingHours: "09:30 AM – 03:00 PM (Entry stops at 01:00 PM)",
     entryFee: "Forest Permit ₹50/head + Vehicle Fee",
@@ -857,9 +805,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       wildlifeAdvisory: "Wild Indian Gaur (Bison) & Elephant crossing zone. Stay near designated shore area.",
       remoteStretchWarning: "NO mobile signal for 18 km inside forest.",
     },
-    nearbyEssentials: [
-      { id: "es_21", name: "Berijam Forest Gate Parking", type: "parking", distance: "50 m", direction: "Shore", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Moir Point", slug: "moir-point", distance: "18 km" },
       { name: "Poombarai Village", slug: "poombarai-village", distance: "14 km" },
@@ -884,9 +830,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "18 km remote forest stretch with zero mobile signal and no shops.",
     },
-    lastVerified: "Today",
     dataSource: "Tamil Nadu Forest Department (Dindigul)",
-    confidence: 99,
   },
   {
     id: "kodai_poi_12",
@@ -900,8 +844,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2512,
     longitude: 77.3512,
     elevation: 1950,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 05:00 PM Daily",
     entryFee: "₹20 Entry · Coracle Ride ₹100",
@@ -926,10 +870,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "Eco-Tourism Ticket Counter" },
       medicalFacility: { available: "Limited", details: "Poombarai PHC (14 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_22", name: "Mannavanur Eco Lake Parking", type: "parking", distance: "200 m", direction: "Shore", available: true, verificationStatus: "verified" },
-      { id: "es_23", name: "Mannavanur Village Mess", type: "food", distance: "300 m", direction: "Village", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Mannavanur Sheep Farm", slug: "mannavanur-sheep-farm", distance: "1 km" },
       { name: "Poombarai Village", slug: "poombarai-village", distance: "14 km" },
@@ -950,9 +891,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "34 km drive from Kodai town; fill fuel before starting.",
     },
-    lastVerified: "Today",
     dataSource: "Forest Department & Field Check",
-    confidence: 97,
   },
   {
     id: "kodai_poi_13",
@@ -966,8 +905,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2582,
     longitude: 77.3482,
     elevation: 1960,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 05:00 PM Daily",
     entryFee: "₹20 Adults",
@@ -991,9 +930,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "CSWRI Farm Office" },
       medicalFacility: { available: "Limited", details: "Poombarai PHC (15 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_24", name: "CSWRI Farm Gate Stand", type: "parking", distance: "50 m", direction: "Gate", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Mannavanur Lake", slug: "mannavanur-lake", distance: "1 km" },
       { name: "Poombarai Village", slug: "poombarai-village", distance: "15 km" },
@@ -1013,9 +950,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Poombarai PHC (15 km)",
       isRemoteStretch: true,
     },
-    lastVerified: "Today",
     dataSource: "ICAR CSWRI & Field Inspection",
-    confidence: 96,
   },
   {
     id: "kodai_poi_14",
@@ -1029,8 +964,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2482,
     longitude: 77.4982,
     elevation: 2180,
-    images: ["https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "07:00 AM – 12:00 PM & 04:30 PM – 08:00 PM",
     entryFee: "Free Entry",
@@ -1058,9 +993,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     categorySpecs: {
       dressRequirement: "Modest attire covering shoulders & knees.",
     },
-    nearbyEssentials: [
-      { id: "es_25", name: "Kurinji Temple Car Stand", type: "parking", distance: "50 m", direction: "Front", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Chettiar Park", slug: "chettiar-park", distance: "1.2 km" },
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "4 km" },
@@ -1080,9 +1013,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (3.5 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Hindu Religious & Charitable Endowments",
-    confidence: 97,
   },
   {
     id: "kodai_poi_15",
@@ -1096,8 +1027,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2422,
     longitude: 77.5012,
     elevation: 2160,
-    images: ["https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 05:00 PM Daily",
     entryFee: "₹15 Adults",
@@ -1121,9 +1052,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "Park Ticket Counter" },
       medicalFacility: { available: true, details: "Kodai GH (3 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_26", name: "Chettiar Park Entry Stand", type: "parking", distance: "30 m", direction: "Gate", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Kurinji Andavar Temple", slug: "kurinji-andavar-temple", distance: "1.2 km" },
     ],
@@ -1142,9 +1071,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (3 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Kodaikanal Municipality Telemetry",
-    confidence: 95,
   },
   {
     id: "kodai_poi_16",
@@ -1158,8 +1085,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2412,
     longitude: 77.4782,
     elevation: 2110,
-    images: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Steep Walk Required",
     openingHours: "10:00 AM – 05:00 PM Daily",
     entryFee: "Free Entry",
@@ -1188,9 +1115,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       bathingAllowed: false,
       depthAdvisory: "Slippery wet rocks near falls base.",
     },
-    nearbyEssentials: [
-      { id: "es_27", name: "Bear Shola Forest Road Stand", type: "parking", distance: "250 m", direction: "Gate", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "2.5 km" },
     ],
@@ -1209,9 +1134,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (2.5 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Forest Department Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_17",
@@ -1225,8 +1148,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2245,
     longitude: 77.4912,
     elevation: 2080,
-    images: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Steep Walk Required",
     openingHours: "08:00 AM – 05:00 PM",
     entryFee: "Free Entry",
@@ -1255,9 +1178,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       bathingAllowed: true,
       depthAdvisory: "Shallow step pools; caution on wet algae rocks.",
     },
-    nearbyEssentials: [
-      { id: "es_28", name: "Pambar Trail Roadside Stand", type: "parking", distance: "400 m", direction: "Road", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Dolphin's Nose", slug: "dolphins-nose", distance: "2 km" },
     ],
@@ -1276,9 +1197,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (4 km)",
       isRemoteStretch: true,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Team Telemetry",
-    confidence: 94,
   },
   {
     id: "kodai_poi_18",
@@ -1292,8 +1211,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2212,
     longitude: 77.4882,
     elevation: 2060,
-    images: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Steep Walk Required",
     openingHours: "09:00 AM – 05:00 PM",
     entryFee: "Free Entry",
@@ -1334,9 +1253,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (5 km)",
       isRemoteStretch: true,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check",
-    confidence: 90,
   },
   {
     id: "kodai_poi_19",
@@ -1350,8 +1267,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2182,
     longitude: 77.4792,
     elevation: 2120,
-    images: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1434394354979-a235cd36269d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "Open 24 Hours",
     entryFee: "Free Entry",
@@ -1392,9 +1309,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (4 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check",
-    confidence: 94,
   },
   {
     id: "kodai_poi_20",
@@ -1408,8 +1323,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2312,
     longitude: 77.4912,
     elevation: 2140,
-    images: ["https://images.unsplash.com/photo-1548625361-18a0026e632b?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1548625361-18a0026e632b?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "07:00 AM – 06:00 PM Daily",
     entryFee: "Free Entry",
@@ -1451,9 +1366,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (600m)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Parish Office & Field Inspection",
-    confidence: 97,
   },
   {
     id: "kodai_poi_21",
@@ -1467,8 +1380,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2382,
     longitude: 77.5182,
     elevation: 1850,
-    images: ["https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "10:00 AM – 11:30 AM & 03:30 PM – 05:00 PM (Closed Sundays)",
     entryFee: "₹20 Adults · ₹10 Students",
@@ -1509,9 +1422,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Shenbaganur PHC (400m)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Sacred Heart College Archives",
-    confidence: 96,
   },
   {
     id: "kodai_poi_22",
@@ -1525,8 +1436,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2312,
     longitude: 77.4652,
     elevation: 2343,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "10:00 AM – 12:00 PM & 02:00 PM – 04:00 PM (Museum)",
     entryFee: "₹10 Entry",
@@ -1567,9 +1478,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (4 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Indian Institute of Astrophysics",
-    confidence: 98,
   },
   {
     id: "kodai_poi_23",
@@ -1583,8 +1492,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2582,
     longitude: 77.4082,
     elevation: 1920,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "Open 24 Hours (Temple: 06:00 AM – 12:30 PM & 04:30 PM – 07:30 PM)",
     entryFee: "Free Entry",
@@ -1608,10 +1517,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "Poombarai Primary Health Center (PHC)" },
       medicalFacility: { available: true, details: "Poombarai PHC (200m)" },
     },
-    nearbyEssentials: [
-      { id: "es_29", name: "Poombarai Temple Square Stand", type: "parking", distance: "100 m", direction: "Square", available: true, verificationStatus: "official" },
-      { id: "es_30", name: "Poombarai PHC Center", type: "medical", distance: "200 m", direction: "Main Road", available: true, verificationStatus: "official" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Mannavanur Lake", slug: "mannavanur-lake", distance: "14 km" },
       { name: "Berijam Lake", slug: "berijam-lake", distance: "14 km" },
@@ -1632,9 +1538,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "18 km drive from Kodai town; fill fuel before starting.",
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Inspection & Temple HRCE",
-    confidence: 97,
   },
   {
     id: "kodai_poi_24",
@@ -1648,8 +1552,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2542,
     longitude: 77.4852,
     elevation: 2190,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "07:00 AM – 06:00 PM",
     entryFee: "Free Entry",
@@ -1694,9 +1598,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (4 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check",
-    confidence: 94,
   },
   {
     id: "kodai_poi_25",
@@ -1710,8 +1612,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.1912,
     longitude: 77.4412,
     elevation: 2210,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Permit Restricted",
     openingHours: "09:00 AM – 03:00 PM",
     entryFee: "Forest Permit Required",
@@ -1760,9 +1662,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "Remote reserve forest route.",
     },
-    lastVerified: "Today",
     dataSource: "Forest Department Telemetry",
-    confidence: 96,
   },
   {
     id: "kodai_poi_26",
@@ -1776,8 +1676,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.1982,
     longitude: 77.4482,
     elevation: 2200,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "09:00 AM – 04:30 PM",
     entryFee: "Free Entry",
@@ -1818,9 +1718,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (11 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check",
-    confidence: 94,
   },
   {
     id: "kodai_poi_27",
@@ -1834,8 +1732,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2242,
     longitude: 77.4952,
     elevation: 2090,
-    images: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "Open 24 Hours",
     entryFee: "Free Entry",
@@ -1876,9 +1774,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (3.5 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check",
-    confidence: 93,
   },
   {
     id: "kodai_poi_28",
@@ -1892,8 +1788,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2212,
     longitude: 77.4982,
     elevation: 2040,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Steep Walk Required",
     openingHours: "Open 24 Hours",
     entryFee: "Free Entry",
@@ -1918,10 +1814,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "Local Homestay Association" },
       medicalFacility: { available: false, details: "Kodai GH (4.5 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_31", name: "Vattakanal Village Car Stand", type: "parking", distance: "100 m", direction: "Stand", available: true, verificationStatus: "verified" },
-      { id: "es_32", name: "Altaf's Cafe Vattakanal", type: "food", distance: "50 m", direction: "Cliff", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Dolphin's Nose", slug: "dolphins-nose", distance: "1.5 km" },
       { name: "Pambar Falls", slug: "pambar-falls", distance: "1.5 km" },
@@ -1942,9 +1835,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "Narrow steep road; drive carefully.",
     },
-    lastVerified: "Today",
     dataSource: "Explore Field Check & Vattakanal Homestays",
-    confidence: 96,
   },
   {
     id: "kodai_poi_29",
@@ -1958,8 +1849,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2202,
     longitude: 77.4962,
     elevation: 2050,
-    images: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Trek Access Only",
     openingHours: "06:00 AM – 05:00 PM",
     entryFee: "Free Trail Access",
@@ -2008,9 +1899,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Kodai GH (6 km)",
       isRemoteStretch: true,
     },
-    lastVerified: "Today",
     dataSource: "Kodai Trekking Association",
-    confidence: 96,
   },
   {
     id: "kodai_poi_30",
@@ -2024,8 +1913,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.1912,
     longitude: 77.4112,
     elevation: 2220,
-    images: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1000&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Permit Restricted",
     openingHours: "09:30 AM – 03:00 PM (Pass stops at 01:00 PM)",
     entryFee: "Forest Permit Required",
@@ -2074,9 +1963,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "Protected reserve forest route; no fuel, food or mobile network.",
     },
-    lastVerified: "Today",
     dataSource: "Tamil Nadu Forest Department",
-    confidence: 99,
   },
   {
     id: "kodai_poi_31",
@@ -2091,12 +1978,12 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     longitude: 77.3443,
     elevation: 1945,
     images: [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+      "",
+      ""
     ],
     gallery: [
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+      "",
+      ""
     ],
     accessibility: "Fully Accessible",
     openingHours: "Open 24 Hours (Best visited 06:00 AM – 05:00 PM)",
@@ -2126,10 +2013,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       elevationProfile: "1,945 m MSL high-altitude basin",
       agriculturalSpecialty: "Stepped terrace farming of Kodaikanal GI Malai Poondu (Hill Garlic), cabbage & potatoes",
     },
-    nearbyEssentials: [
-      { id: "es_poondi_1", name: "Poondi Village Center Stand", type: "parking", distance: "50 m", direction: "Village Center", available: true, verificationStatus: "verified" },
-      { id: "es_poondi_2", name: "Poondi Hill Viewpoint Tea Stall", type: "food", distance: "80 m", direction: "Valley View", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Mannavanur Lake", slug: "mannavanur-lake", distance: "12 km" },
       { name: "Poombarai Village", slug: "poombarai-village", distance: "16 km" },
@@ -2155,9 +2039,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       isRemoteStretch: true,
       remoteStretchWarning: "Remote countryside stretch 36 km from Kodaikanal; check vehicle condition and fuel.",
     },
-    lastVerified: "Today",
     dataSource: "Dindigul Tourism & Field Inspection",
-    confidence: 97,
   },
   {
     id: "poi_kookal_lake",
@@ -2171,8 +2053,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.2985,
     longitude: 77.3624,
     elevation: 1890,
-    images: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "06:00 AM – 06:00 PM Daily",
     entryFee: "Free Public Access",
@@ -2197,10 +2079,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: "Limited", details: "Village clinic" },
       medicalFacility: { available: "Nearby", details: "Poombarai PHC (12 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_kookal_1", name: "Kookal Village Stand", type: "parking", distance: "100 m", direction: "East", available: true, verificationStatus: "verified" },
-      { id: "es_kookal_2", name: "Kookal Tea & Snack Point", type: "food", distance: "80 m", direction: "Village", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Poombarai Village", slug: "poombarai-village", distance: "14 km" },
       { name: "Mannavanur Lake", slug: "mannavanur-lake", distance: "18 km" },
@@ -2221,9 +2100,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Poombarai PHC (12 km)",
       isRemoteStretch: true,
     },
-    lastVerified: "Today",
     dataSource: "Dindigul Tourism & Field Inspection",
-    confidence: 96,
   },
   {
     id: "poi_kumbakkarai_falls",
@@ -2237,8 +2114,8 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     latitude: 10.1792,
     longitude: 77.5318,
     elevation: 400,
-    images: ["https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80"],
-    gallery: ["https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"],
+    images: [""],
+    gallery: [""],
     accessibility: "Fully Accessible",
     openingHours: "08:00 AM – 04:30 PM Daily",
     entryFee: "₹15 Adults, ₹10 Children",
@@ -2264,10 +2141,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       firstAid: { available: true, details: "Forest Guard post at entrance" },
       medicalFacility: { available: "Nearby", details: "Periyakulam GH (8 km)" },
     },
-    nearbyEssentials: [
-      { id: "es_kumbakkarai_1", name: "Kumbakkarai Forest Parking", type: "parking", distance: "30 m", direction: "Entrance", available: true, verificationStatus: "official" },
-      { id: "es_kumbakkarai_2", name: "Falls Road Refreshment Stalls", type: "food", distance: "50 m", direction: "Gate", available: true, verificationStatus: "verified" },
-    ],
+    nearbyEssentials: [],
     nearbyPlaces: [
       { name: "Silver Cascade Falls", slug: "silver-cascade-falls", distance: "28 km (up hill)" },
       { name: "Kodaikanal Lake", slug: "kodaikanal-lake", distance: "35 km" },
@@ -2287,9 +2161,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
       nearestHospital: "Periyakulam GH (8 km)",
       isRemoteStretch: false,
     },
-    lastVerified: "Today",
     dataSource: "Tamil Nadu Forest Department & Field Inspection",
-    confidence: 98,
   },
 ];
 
@@ -2344,7 +2216,7 @@ export function updateKodaiPoi(poiId: string, updated: Partial<KodaiPoiRecord>):
   const pois = getAllKodaiPois();
   const index = pois.findIndex((p) => p.id === poiId || p.slug === poiId);
   if (index !== -1) {
-    pois[index] = { ...pois[index], ...updated, lastVerified: "Just now" };
+    pois[index] = { ...pois[index], ...updated };
     saveAllKodaiPois(pois);
     return pois[index];
   }

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { currentSlug } from "@/lib/place-redirects";
 import { motion, AnimatePresence } from "motion/react";
 import {
   MapPin, Navigation, Car, Bike, Footprints, Clock, Route as RouteIcon,
@@ -12,7 +13,6 @@ import {
 import { AppShell } from "@/components/site/app-shell";
 import { toast } from "sonner";
 import { openLiveDrive } from "@/lib/live-navigation";
-import { PlaceQuickDetailsModal } from "@/components/site/place-quick-details-modal";
 import {
   CANONICAL_PLACES,
   searchEntities,
@@ -28,11 +28,12 @@ import {
 } from "@/lib/trip-store";
 import { loadTnPlaces, suggestPlaces, type TnPlaceList } from "@/lib/tn-places";
 import { savePlaceToCollection, getSavedPlaces } from "@/lib/explorer-gamification";
+import { mapTiles } from "@/lib/map-tiles";
 
 export const Route = createFileRoute("/trip-planner")({
   head: () => ({
     meta: [
-      { title: "Smart Trip Planner — ExplorerTN" },
+      { title: "Smart Trip Planner — ExploreTN" },
       { name: "description", content: "Plan your Tamil Nadu road trip with interactive maps, nearby discovery, route calculation and budget estimation." },
     ],
   }),
@@ -341,7 +342,7 @@ function TripPlannerPage() {
   const [showDestDrop, setShowDestDrop] = useState(false);
 
   // ── Selected place for Quick Details Modal
-  const [detailsModalPlace, setDetailsModalPlace] = useState<any | null>(null);
+  const navigate = useNavigate();
 
   // ── Trip config
   const [travelMode, setTravelMode] = useState<"driving" | "motorcycle" | "walking" | "cycling">("driving");
@@ -518,17 +519,11 @@ function TripPlannerPage() {
       leafletModRef.current = L;
       if (!mapContainerRef.current || leafletMapRef.current) return;
 
-      map = L.map(mapContainerRef.current, { zoomControl: false, attributionControl: false })
+      map = L.map(mapContainerRef.current, { zoomControl: false, attributionControl: true })
         .setView([10.5, 78.5], 7);
       leafletMapRef.current = map;
 
-      try {
-        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
-        const tileUrl = getGoogleTileUrl("roadmap");
-        L.tileLayer(tileUrl, { maxZoom: 20 }).addTo(map);
-      } catch {
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
-      }
+      L.tileLayer(...mapTiles()).addTo(map);
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
       setMapReady(true);
@@ -1052,7 +1047,7 @@ function TripPlannerPage() {
                       key={place.id}
                       place={place}
                       onAddToTrip={handleAddNearbyToTrip}
-                      onOpenDetails={(p) => setDetailsModalPlace(p)}
+                      onOpenDetails={(p) => navigate({ to: "/place/$slug", params: { slug: currentSlug(p.slug) } })}
                       isInTrip={tripStopIds.has(place.id)}
                     />
                   ))}
@@ -1117,7 +1112,7 @@ function TripPlannerPage() {
                         key={place.id}
                         place={place}
                         onAddToTrip={handleAddNearbyToTrip}
-                        onOpenDetails={(p) => setDetailsModalPlace(p)}
+                        onOpenDetails={(p) => navigate({ to: "/place/$slug", params: { slug: currentSlug(p.slug) } })}
                         isInTrip={tripStopIds.has(place.id)}
                       />
                     ))}
@@ -1161,18 +1156,6 @@ function TripPlannerPage() {
           )}
         </div>
 
-        {/* ─── Destination Intelligence Quick Details Modal ─── */}
-        <PlaceQuickDetailsModal
-          place={detailsModalPlace}
-          isOpen={!!detailsModalPlace}
-          onClose={() => setDetailsModalPlace(null)}
-          onToggleTrip={(p) => {
-            if (detailsModalPlace) {
-              handleAddNearbyToTrip(detailsModalPlace);
-            }
-          }}
-          isAddedToTrip={detailsModalPlace ? tripStopIds.has(detailsModalPlace.id) : false}
-        />
       </div>
     </AppShell>
   );

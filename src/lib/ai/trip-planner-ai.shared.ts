@@ -19,6 +19,8 @@ export const MAX_AI_DAYS = 10;
 export const MAX_STOPS_PER_DAY = 3;
 /** Most other towns a multi-city trip spends days in, besides the destination. */
 export const MAX_PLACES = 4;
+/** Plans a visitor can make in a day without an account. */
+export const GUEST_PLANS_PER_DAY = 3;
 export const PLANNER_AI_PATH = "/api/v1/planner/ai";
 
 export type UnderstandResult = {
@@ -34,6 +36,8 @@ export type UnderstandResult = {
   /** Other towns to spend days in before the destination, in visiting order. */
   places: string[];
   reply: string;
+  /** Guests only: lets the browser ask for the days of this plan. */
+  ticket?: string;
   /** One practical tip for their needs (budget, kids, solo, rain), or empty. */
   tip: string;
 };

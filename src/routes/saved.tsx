@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -48,13 +49,13 @@ import {
 export const Route = createFileRoute("/saved")({
   head: () => ({
     meta: [
-      { title: "Saved Places & Collections — ExplorerTN" },
+      { title: "Saved Places & Collections — ExploreTN" },
       {
         name: "description",
         content:
           "Manage and view all your saved destinations, hill stations, temples, waterfalls, and custom expedition routes across Tamil Nadu.",
       },
-      { property: "og:title", content: "Saved Places & Collections — ExplorerTN" },
+      { property: "og:title", content: "Saved Places & Collections — ExploreTN" },
       {
         property: "og:description",
         content: "View your bookmarked places and saved travel itineraries across Tamil Nadu.",
@@ -410,11 +411,8 @@ function SavedPlacesPage() {
                     >
                       {/* Image Thumbnail Header */}
                       <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                        <img
-                          src={
-                            place.imageUrl ||
-                            "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80"
-                          }
+                        <SafeImage
+                          src={place.imageUrl}
                           alt={place.name}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"

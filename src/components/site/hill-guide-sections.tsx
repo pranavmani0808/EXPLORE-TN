@@ -170,7 +170,7 @@ function RightNow({ guide }: { guide: HillGuide }) {
                 ))}
               </ul>
               <p className="mt-2 text-caption text-slate-600">
-                High, low and chance of rain. Forecast by Open-Meteo.
+                High, low and chance of rain. Open-Meteo, as of {w.at}.
               </p>
             </>
           ) : (

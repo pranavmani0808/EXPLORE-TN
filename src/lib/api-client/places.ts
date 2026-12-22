@@ -138,68 +138,6 @@ export class PlaceApiRepository {
     return [];
   }
 
-  // Experience-Oriented BFF Endpoint 1: Screen-Level Home Bundle
-  static async fetchHomeExperience(): Promise<HomeExperienceDTO> {
-    try {
-      const places = await SupabaseDatabaseRepository.getPublicPlaces();
-      const placesCount = places.length > 0 ? `${places.length}+` : "105+";
-
-      return {
-        hero: {
-          eyebrow: "Tamil Nadu Ghats & Coasts",
-          title: "Curated trails for the serious explorer.",
-          description: "From 70 hairpin bends in Kolli Hills to misty shola forests in Nilgiris.",
-          primaryAction: { label: "Explore 14 Districts", href: "/places" },
-          secondaryAction: { label: "View Ghat Routes", href: "/routes" },
-          imageAsset: "/assets/hero-ghats.jpg",
-        },
-        stats: [
-          { label: "Verified Places", value: placesCount },
-          { label: "Ghat Routes", value: "42" },
-          { label: "District Guides", value: "38" },
-          { label: "Community Scouts", value: "1,240" },
-        ],
-        curatedCollections: [
-          {
-            id: "col-1",
-            slug: "hairpin-bends",
-            title: "The 70 Hairpin Pass",
-            itemCount: 8,
-            coverImage: "/assets/cat-hairpin.jpg",
-            tagline: "Kolli Hills & Valparai ghat runs",
-          },
-          {
-            id: "col-2",
-            slug: "shola-waterfalls",
-            title: "High Altitude Waterfalls",
-            itemCount: 12,
-            coverImage: "/assets/cat-waterfalls.jpg",
-            tagline: "Post-monsoon cascades in Nilgiris & Theni",
-          },
-        ],
-      };
-    } catch (err) {
-      console.warn("[PlaceApiRepository] Home Experience notice:", err);
-    }
-    return {
-      hero: {
-        eyebrow: "Tamil Nadu Ghats & Coasts",
-        title: "Curated trails for the serious explorer.",
-        description: "From 70 hairpin bends in Kolli Hills to misty shola forests in Nilgiris.",
-        primaryAction: { label: "Explore 14 Districts", href: "/places" },
-        secondaryAction: { label: "View Ghat Routes", href: "/routes" },
-        imageAsset: "/assets/hero-ghats.jpg",
-      },
-      stats: [
-        { label: "Verified Places", value: "105+" },
-        { label: "Ghat Routes", value: "42" },
-        { label: "District Guides", value: "38" },
-        { label: "Community Scouts", value: "1,240" },
-      ],
-      curatedCollections: [],
-    };
-  }
-
   // Experience-Oriented BFF Endpoint 3: Screen-Level Single Place Page DTO
   static async fetchTripExperience(slug: string): Promise<TripExperienceDTO | null> {
     try {
@@ -221,9 +159,6 @@ export class PlaceApiRepository {
             tagline: place.tagline || "",
             description: place.description,
             image: place.image_url || "",
-            rating: place.rating,
-            reviewsCount: place.review_count,
-            verified: place.is_verified ?? true,
             tags: place.tags || [],
           },
           nearbyPlaces: [],

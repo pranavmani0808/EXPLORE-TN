@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
+import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
+import { useLang, useT } from "@/hooks/use-lang";
 import { eventDateLabel, findEvent, getUpcomingEvents, hasEnded, isYearly } from "@/lib/data/events-data";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
@@ -8,13 +11,10 @@ import { toast } from "sonner";
 import {
   CalendarDays,
   MapPin,
-  Clock,
-  ShieldCheck,
   Bookmark,
   Share2,
   Sparkles,
   ArrowRight,
-  CheckCircle2,
   Compass,
 } from "lucide-react";
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/events/$slug")({
   },
   head: ({ loaderData }) => {
     const event = loaderData?.event;
-    if (!event) return { meta: [{ title: "Event — ExploreTN" }] };
+    if (!event) return notFoundHead("Event not found");
     return {
       meta: [
         { title: `${event.title} — ExploreTN Events` },
@@ -38,6 +38,7 @@ export const Route = createFileRoute("/events/$slug")({
     };
   },
   component: EventDetailPage,
+  notFoundComponent: () => <NotFoundPage title="Event not found" />,
 });
 
 function EventDetailPage() {
@@ -45,6 +46,10 @@ function EventDetailPage() {
 
   const [isSaved, setIsSaved] = useState(() => getSavedEventIds().includes(event.id));
   const ended = hasEnded(event);
+  const { lang } = useLang();
+  const t = useT();
+  const website = event.organizer?.website ?? "";
+  const organiserSite = /^https?:\/\//.test(website) && URL.canParse(website) ? new URL(website) : undefined;
 
   const relatedEvents = getUpcomingEvents()
     .filter((e) => e.id !== event.id && (e.category === event.category || e.district === event.district))
@@ -75,7 +80,7 @@ function EventDetailPage() {
       <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-24">
         {/* HERO BANNER SECTION */}
         <section className="relative w-full h-[360px] sm:h-[460px] overflow-hidden bg-zinc-950">
-          <img
+          <SafeImage
             src={event.coverImage}
             alt={event.title}
             className="w-full h-full object-cover object-center"
@@ -88,7 +93,7 @@ function EventDetailPage() {
               to="/events"
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/80 border border-zinc-700 text-xs font-semibold text-zinc-300 hover:text-white backdrop-blur-md transition"
             >
-              ← Back to Events
+              {t("← Back to Events")}
             </Link>
 
             <div className="flex items-center gap-2">
@@ -96,7 +101,7 @@ function EventDetailPage() {
                 type="button"
                 onClick={handleShare}
                 className="size-9 rounded-full bg-zinc-950/80 border border-zinc-700 flex items-center justify-center text-zinc-300 hover:text-white backdrop-blur-md transition cursor-pointer"
-                title="Share event"
+                title={t("Share event")}
               >
                 <Share2 className="size-4" />
               </button>
@@ -123,13 +128,6 @@ function EventDetailPage() {
                 <span>{event.categoryLabel}</span>
               </span>
 
-              {event.isExploreTnVerified && (
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-semibold backdrop-blur-md">
-                  <ShieldCheck className="size-3.5 text-sky-400" />
-                  ExploreTN Verified
-                </span>
-              )}
-
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-900/80 text-zinc-300 border border-zinc-700 text-xs font-mono backdrop-blur-md">
                 {event.priceDisplay}
               </span>
@@ -142,21 +140,24 @@ function EventDetailPage() {
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300 font-medium">
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4 text-sky-300" />
-                {event.locationName}, {event.district} District
+                {t("{locationName}, {district} District", { locationName: event.locationName, district: event.district })}
               </span>
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-4 text-sky-300" />
-                {eventDateLabel(event)}
+                {eventDateLabel(event, lang)}
               </span>
-              {event.timeText && !isYearly(event) && (
-                <span className="flex items-center gap-1.5">
-                  <Clock className="size-4 text-zinc-400" />
-                  {event.timeText}
-                </span>
-              )}
             </div>
           </div>
         </section>
+
+        {ended && (
+          <p
+            role="status"
+            className="border-b border-amber-300 bg-amber-100 px-4 py-4 text-center text-base font-bold text-amber-950"
+          >
+            {t("This event has ended")}
+          </p>
+        )}
 
         {/* MAIN DETAIL GRID */}
         <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -164,131 +165,27 @@ function EventDetailPage() {
           <div className="lg:col-span-2 space-y-8">
             {/* Overview Section */}
             <section className="space-y-4 rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-              <h2 className="font-display font-bold text-xl text-slate-900">About the Experience</h2>
+              <h2 className="font-display font-bold text-xl text-slate-900">{t("About this event")}</h2>
               <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                 {event.fullDescription}
               </p>
             </section>
-
-            {/* GROUP TRIP SPECIALIZED SECTION */}
-            {event.groupTrip && (
-              <section className="space-y-6 rounded-3xl bg-white border border-sky-200 p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-                  <div>
-                    <span className="text-xs uppercase font-bold tracking-wider text-sky-600 font-mono">
-                      Curated Road Expedition
-                    </span>
-                    <h2 className="font-display font-bold text-xl text-slate-900">
-                      Group Trip Itinerary & Inclusions
-                    </h2>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-xs text-slate-500">Capacity</span>
-                    <p className="text-sm font-bold text-sky-600">
-                      {event.groupTrip.joinedCount} / {event.groupTrip.totalSeats} Joined
-                    </p>
-                  </div>
-                </div>
-
-                {/* Day-by-day Itinerary */}
-                <div className="space-y-4">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Day-by-Day Schedule
-                  </h3>
-                  {event.groupTrip.itinerary.map((day) => (
-                    <div
-                      key={day.day}
-                      className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-xs font-black">
-                          DAY {day.day}
-                        </span>
-                        <h4 className="font-bold text-sm text-slate-900">{day.title}</h4>
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{day.description}</p>
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {day.highlights.map((h, i) => (
-                          <span
-                            key={i}
-                            className="px-2 py-0.5 rounded-lg bg-slate-50 text-xs text-sky-700 border border-slate-200"
-                          >
-                            ✓ {h}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Inclusions & Exclusions */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-sky-200 space-y-2">
-                    <h4 className="text-xs font-bold text-sky-600 uppercase tracking-wider">
-                      What's Included
-                    </h4>
-                    <ul className="text-xs text-slate-600 space-y-1.5">
-                      {event.groupTrip.inclusions.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="size-3.5 text-sky-600 shrink-0 mt-0.5" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-rose-500/20 space-y-2">
-                    <h4 className="text-xs font-bold text-rose-600 uppercase tracking-wider">
-                      Not Included
-                    </h4>
-                    <ul className="text-xs text-slate-500 space-y-1.5">
-                      {event.groupTrip.exclusions.map((item, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-rose-600 font-bold shrink-0">✕</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Transit & Stay Specs */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                  <div className="space-y-1">
-                    <span className="text-slate-500 font-semibold">🚍 Transportation:</span>
-                    <p className="font-medium text-slate-900">{event.groupTrip.transportation}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-slate-500 font-semibold">🏨 Accommodation:</span>
-                    <p className="font-medium text-slate-900">{event.groupTrip.accommodation}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-slate-500 font-semibold">📍 Assembly Point:</span>
-                    <p className="font-medium text-slate-900">{event.groupTrip.meetingPoint}</p>
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-slate-500 font-semibold">⚠️ Cancellation:</span>
-                    <p className="font-medium text-slate-500">{event.groupTrip.cancellationPolicy}</p>
-                  </div>
-                </div>
-              </section>
-            )}
 
             {/* FESTIVAL DEEP DIVE SECTION */}
             {event.festival && (
               <section className="space-y-6 rounded-3xl bg-white border border-amber-500/30 p-6 sm:p-8">
                 <div className="border-b border-slate-200 pb-4">
                   <span className="text-xs uppercase font-bold tracking-wider text-amber-600 font-mono">
-                    Living Tamil Heritage
+                    {t("Festival")}
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
-                    Cultural Significance & Travel Guide
+                    {t("The festival and how to visit")}
                   </h2>
                 </div>
 
                 <div className="space-y-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600">
-                    History & Lore
+                    {t("History")}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {event.festival.history}
@@ -297,7 +194,7 @@ function EventDetailPage() {
 
                 <div className="space-y-3">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600">
-                    Major Rituals & Processions
+                    {t("Main rituals and processions")}
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {event.festival.majorActivities.map((act, idx) => (
@@ -314,7 +211,7 @@ function EventDetailPage() {
 
                 <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-2">
                   <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <Compass className="size-4" /> Best Spots to Experience the Festival
+                    <Compass className="size-4" /> {t("Where to see it")}
                   </h4>
                   <ul className="text-xs text-slate-600 space-y-1">
                     {event.festival.bestPlacesToExperience.map((spot, idx) => (
@@ -328,7 +225,7 @@ function EventDetailPage() {
 
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                    Traveler Tips for Festival Season
+                    {t("Travel tips")}
                   </h4>
                   <ul className="text-xs text-slate-600 space-y-1.5">
                     {event.festival.travelTips.map((tip, idx) => (
@@ -347,17 +244,17 @@ function EventDetailPage() {
               <section className="space-y-6 rounded-3xl bg-white border border-sky-500/30 p-6 sm:p-8">
                 <div className="border-b border-slate-200 pb-4">
                   <span className="text-xs uppercase font-bold tracking-wider text-sky-600 font-mono">
-                    Seasonal Destination Guide
+                    {t("Season")}
                   </span>
                   <h2 className="font-display font-bold text-xl text-slate-900">
-                    Festive Street Routes, Lights & Local Cuisine
+                    {t("Lights, streets and food")}
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <h4 className="text-xs font-bold text-sky-700 uppercase tracking-wider">
-                      Illuminated Churches & Streets
+                      {t("Churches and streets")}
                     </h4>
                     <ul className="text-xs text-slate-600 space-y-1.5">
                       {event.seasonal.festiveStreetsAndChurches.map((item, idx) => (
@@ -371,7 +268,7 @@ function EventDetailPage() {
 
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider">
-                      Festive Local Flavors
+                      {t("Local food")}
                     </h4>
                     <ul className="text-xs text-slate-600 space-y-1.5">
                       {event.seasonal.localFoodHighlights.map((item, idx) => (
@@ -391,21 +288,21 @@ function EventDetailPage() {
               <section className="p-5 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className="text-xs uppercase tracking-wider font-bold text-sky-600 font-mono">
-                    ExploreTN Destination Integration
+                    {t("Plan your visit")}
                   </span>
                   <h4 className="font-display font-bold text-base text-slate-900">
-                    Visiting {event.district} for this event?
+                    {t("Visiting {district} for this event?", { district: event.district })}
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Discover handpicked waterfalls, viewpoints, hotels & street food across {event.district} District.
+                    {t("See places to visit in {district} District.", { district: event.district })}
                   </p>
                 </div>
                 <Link
-                  to={`/districts/$districtSlug` as any}
+                  to="/districts/$districtSlug"
                   params={{ districtSlug: event.districtSlug }}
                   className="px-4 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shrink-0 transition"
                 >
-                  <span>Explore {event.district} Guide</span>
+                  <span>{t("Explore {district} Guide", { district: event.district })}</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </section>
@@ -417,69 +314,61 @@ function EventDetailPage() {
             <div className="sticky top-28 rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-2xl backdrop-blur-xl">
               <div>
                 <span className="text-xs font-mono font-bold text-sky-600 uppercase tracking-wider">
-                  Access & Participation
+                  {t("Entry")}
                 </span>
                 <div className="flex items-baseline justify-between mt-1">
                   <span className="text-2xl font-black text-slate-900 font-mono">
                     {event.priceDisplay}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {event.isFree ? "Public Admission" : "Per Explorer"}
+                    {event.isFree ? "" : "per person"}
                   </span>
                 </div>
               </div>
 
               {/* Status & Available Seats */}
               <div className="space-y-2 pt-2 border-t border-slate-200 text-xs">
-                {event.totalCapacity && (
-                  <div className="flex items-center justify-between text-slate-600">
-                    <span>Available Capacity:</span>
-                    <strong className="text-slate-900 font-mono">
-                      {event.availableSeats ?? event.totalCapacity} / {event.totalCapacity}
-                    </strong>
-                  </div>
-                )}
                 <div className="flex items-center justify-between text-slate-600">
-                  <span>Location:</span>
-                  <span className="text-sky-600 font-semibold">{event.district} District</span>
+                  <span>{t("Location:")}</span>
+                  <span className="text-sky-600 font-semibold">{t("{district} District", { district: event.district })}</span>
                 </div>
               </div>
 
               {isYearly(event) && (
                 <p className="rounded-2xl border border-sky-200 bg-sky-50 p-3 text-sm text-slate-700">
-                  The dates change every year. Check this year's dates with the temple, church or district office
-                  before you travel.
+                  {t("The dates change every year. Check with the temple before you travel.")}
                 </p>
               )}
-              {ended && (
-                <p className="rounded-2xl border border-slate-200 bg-slate-50 p-3 text-sm font-semibold text-slate-700">
-                  This event has ended.
-                </p>
-              )}
-
               {/* ExploreTN does not take bookings: visitors save the event or contact the organiser. */}
+              {!ended && (
               <button
                 type="button"
                 onClick={handleToggleSave}
                 className="w-full py-3 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer"
               >
                 <Bookmark className={`size-4 ${isSaved ? "fill-current" : ""}`} />
-                <span>{isSaved ? "Saved" : "Save this event"}</span>
+                <span>{isSaved ? t("Saved") : t("Save this event")}</span>
               </button>
+              )}
 
               {event.organizer && (
                 <div className="pt-4 border-t border-slate-200 space-y-2 text-sm">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Organised by</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{t("Organised by")}</p>
                   <p className="font-bold text-slate-900">{event.organizer.name}</p>
                   {!ended && (event.organizer.website || event.organizer.email || event.organizer.phone) && (
                     <>
                       {!event.isFree && (
-                        <p className="text-slate-600">To book, contact the organiser directly.</p>
+                        <p className="text-slate-600">{t("To book, contact the organiser directly.")}</p>
                       )}
                       <div className="flex flex-col gap-1 font-medium text-primary">
-                        {/^https?:\/\//.test(event.organizer.website ?? "") && (
-                          <a href={event.organizer.website} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                            Website
+                        {organiserSite && (
+                          <a
+                            href={organiserSite.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:underline"
+                          >
+                            {t("Visit {site}", { site: organiserSite.hostname.replace(/^www\./, "") })}
                           </a>
                         )}
                         {event.organizer.email && (
@@ -501,7 +390,7 @@ function EventDetailPage() {
         {relatedEvents.length > 0 && (
           <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 space-y-6">
             <h2 className="font-display font-bold text-2xl text-slate-900">
-              More Experiences in {event.district} & Tamil Nadu
+              {t("More Experiences in {district} & Tamil Nadu", { district: event.district })}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedEvents.map((rel) => (

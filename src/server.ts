@@ -1,5 +1,7 @@
 import { clerkClient } from "@clerk/tanstack-react-start/server";
-import { getPlaceTravelIntelligence } from "./lib/data/travel-intelligence";
+import { roadKmFromChennai } from "./lib/road-distance.server";
+import { SITE_COUNTS_PATH } from "./lib/site-counts";
+import { loadSiteCounts } from "./lib/site-counts.server";
 import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality";
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -22,7 +24,8 @@ import {
 import { checkRateLimit, getClientIp } from "./lib/security/rate-limiter";
 import { AiUnavailableError, aiConfigured } from "./lib/ai/llm.server";
 import { PlannerAiInput, runPlannerAi } from "./lib/ai/trip-planner-ai.server";
-import { PLANNER_AI_PATH } from "./lib/ai/trip-planner-ai.shared";
+import { countGuestPlan, guestTicket, spendGuestTicket } from "./lib/ai/guest-plans.server";
+import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
@@ -61,7 +64,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     return new Response(
       JSON.stringify({
         status: "Healthy",
-        service: "ExplorerTN Core API",
+        service: "ExploreTN Core API",
         timestamp: new Date().toISOString(),
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
@@ -359,7 +362,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
               {
                 user_id: targetId,
                 xp: role === "super_admin" ? 1000 : 100,
-                rank_title: role === "super_admin" ? "Super Admin" : "Verified Explorer",
+                rank_title: role === "super_admin" ? "Super Admin" : "Explorer",
                 district_count: role === "super_admin" ? 38 : 1,
                 last_active_at: new Date().toISOString(),
                 updated_at: new Date().toISOString(),
@@ -454,38 +457,28 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     }
   }
 
-  // 1c. Place Intelligence Endpoint: GET /api/v1/places/:slug/intelligence
-  if (path.startsWith("/api/v1/places/") && path.endsWith("/intelligence") && method === "GET") {
-    const slug = path.replace("/api/v1/places/", "").replace("/intelligence", "");
-    const intel = getPlaceTravelIntelligence(slug);
-    return new Response(
-      JSON.stringify({ status: "success", data: intel }),
-      {
-        status: 200,
-        headers: {
-          "Content-Type": "application/json",
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-        },
-      }
-    );
+  // 1b. Real place and guide counts for the home page and menus
+  if (path === SITE_COUNTS_PATH && method === "GET") {
+    const counts = await loadSiteCounts().catch(() => null);
+    return new Response(JSON.stringify(counts ?? { error: "Counts are not available" }), {
+      status: counts ? 200 : 503,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": counts ? "public, s-maxage=3600" : "no-store",
+      },
+    });
   }
 
-  // 1c-ii. Place Weather Endpoint: GET /api/v1/places/:slug/weather
-  if (path.startsWith("/api/v1/places/") && path.endsWith("/weather") && method === "GET") {
-    const slug = path.replace("/api/v1/places/", "").replace("/weather", "");
-    const intel = getPlaceTravelIntelligence(slug) as any;
-    const weather = intel?.liveTelemetry?.weather || {
-      temperatureC: 28,
-      condition: "Pleasant",
-      humidityPercent: 65,
-      windSpeedKmh: 12,
-      uvIndex: 4,
-      advisory: "Clear skies and comfortable exploration conditions.",
-    };
-    return new Response(
-      JSON.stringify({ status: "success", data: weather }),
-      { status: 200, headers: { "Content-Type": "application/json" } }
-    );
+  // 1c. Road distance from Chennai: GET /api/v1/road-distance?slug=
+  if (path === "/api/v1/road-distance" && method === "GET") {
+    const km = await roadKmFromChennai(url.searchParams.get("slug") ?? "", getClientIp(request));
+    return new Response(JSON.stringify(km ? { km } : { error: "No road distance" }), {
+      status: km ? 200 : 404,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": km ? "public, s-maxage=2592000" : "no-store",
+      },
+    });
   }
 
   // 1d. Data Quality Audit Endpoint: GET /api/v1/places/audit/data-quality
@@ -511,18 +504,17 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   }
 
   // 1z. AI trip planner for /planner: Gemini on the server, the key never reaches the browser.
-  // Signed-in users only (401 otherwise); 503 when no AI key is set.
+  // Guests get a few plans a day, signed-in travellers more; 503 when no AI key is set.
   if (path === PLANNER_AI_PATH && method === "POST") {
     const json = (body: unknown, status: number, extra: Record<string, string> = {}) =>
       new Response(JSON.stringify(body), {
         status,
         headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...extra },
       });
-    // Only signed-in travellers can use the AI planner.
     const plannerUser = await verifySignedIn(request);
-    if (!plannerUser) return json({ error: "Sign in to use the AI planner", reason: "sign_in" }, 401);
+    const guestIp = plannerUser ? undefined : getClientIp(request);
     if (!aiConfigured()) return json({ error: "AI planner is not configured" }, 503);
-    const rateLimit = await checkRateLimit(`planner-ai:${plannerUser}`, {
+    const rateLimit = await checkRateLimit(`planner-ai:${plannerUser ?? guestIp}`, {
       limit: 20,
       windowMs: 60000,
     });
@@ -539,8 +531,22 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       return json({ error: "Invalid JSON" }, 400);
     }
     if (!parsed.success) return json({ error: "Validation Error" }, 400);
+    const limitReached = () =>
+      json({ error: "Free plans used up for today", reason: "guest_limit" }, 429);
     try {
-      return json({ data: await runPlannerAi(parsed.data) }, 200);
+      if (!guestIp) return json({ data: await runPlannerAi(parsed.data) }, 200);
+      if (parsed.data.step === "plan") {
+        if (!(await spendGuestTicket(request.headers.get("x-plan-ticket") ?? undefined, guestIp)))
+          return limitReached();
+        return json({ data: await runPlannerAi(parsed.data) }, 200);
+      }
+      const read = (await runPlannerAi(parsed.data)) as UnderstandResult;
+      // Only a message that leads to a plan counts, not the questions before it.
+      if (read.action === "plan" && read.destination && read.days) {
+        if (!(await countGuestPlan(guestIp))) return limitReached();
+        read.ticket = guestTicket(guestIp);
+      }
+      return json({ data: read }, 200);
     } catch (err) {
       console.error("[planner-ai]", err instanceof Error ? err.message : err);
       // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
@@ -605,7 +611,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
       // Greetings
       if (["hi", "hello", "hey", "greetings"].includes(lowerMsg)) {
-        const greetingMsg = "Hi! I am your ExplorerTN Trip Copilot. Tell me your starting city, budget, or where you want to travel (e.g., 'Plan a trip inside Madurai', 'Plan a trip to Kodaikanal', or 'Plan a River Rafting trip to Rishikesh').";
+        const greetingMsg = "Hi! I am your ExploreTN Trip Copilot. Tell me your starting city, budget, or where you want to travel (e.g., 'Plan a trip inside Madurai', 'Plan a trip to Kodaikanal', or 'Plan a River Rafting trip to Rishikesh').";
         return new Response(
           JSON.stringify({
             data: {
@@ -686,7 +692,6 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
               withinBudget: verifiedResult.costBreakdown.withinBudget,
               assumptions: verifiedResult.costBreakdown.assumptions.join(" · ")
             },
-            weather: verifiedResult.weatherInfo,
             timeline: (verifiedResult.dailyItineraries[0]?.activities || []).map(a => ({
               time: a.timeSlot,
               name: a.title,

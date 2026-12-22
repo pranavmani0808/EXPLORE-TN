@@ -21,7 +21,7 @@ export function validateGeneratedItinerary(
     requested: reqDestName,
     actual: resolvedDestName,
     status: destinationMatch ? "passed" : "failed",
-    message: destinationMatch ? "Destination verified" : `Destination mismatch: expected '${reqDestName}', got '${resolvedDestName}'`
+    message: destinationMatch ? "Destination matches" : `Destination mismatch: expected '${reqDestName}', got '${resolvedDestName}'`
   });
   if (!destinationMatch) errors.push(`Destination mismatch: '${reqDestName}' vs '${resolvedDestName}'`);
 
@@ -35,7 +35,7 @@ export function validateGeneratedItinerary(
     requested: `${requestedDays} days`,
     actual: `${generatedDays} days`,
     status: durationMatch ? "passed" : "failed",
-    message: durationMatch ? `Duration verified (${requestedDays} / ${generatedDays} days)` : `Duration mismatch: requested ${requestedDays} days, generated ${generatedDays} days`
+    message: durationMatch ? `Duration matches (${requestedDays} / ${generatedDays} days)` : `Duration mismatch: requested ${requestedDays} days, generated ${generatedDays} days`
   });
   if (!durationMatch) errors.push(`Duration mismatch: requested ${requestedDays} days, generated ${generatedDays} days`);
 
@@ -85,7 +85,7 @@ export function validateGeneratedItinerary(
     actual: `₹${costBreakdown.totalEstimated}`,
     status: budgetMatch ? "passed" : "warning",
     message: budgetMatch
-      ? "Budget verified"
+      ? "Within budget"
       : `Estimated cost (₹${costBreakdown.totalEstimated}) exceeds requested budget (₹${costBreakdown.budgetAmount})`
   });
 
@@ -95,7 +95,7 @@ export function validateGeneratedItinerary(
     requested: request.transport.mode.toUpperCase(),
     actual: request.transport.mode.toUpperCase(),
     status: "passed",
-    message: `Transport mode verified: ${request.transport.mode.toUpperCase()}`
+    message: `Transport mode: ${request.transport.mode.toUpperCase()}`
   });
 
   const isValid = destinationMatch && durationMatch && exclusionsRespected && noDuplicatePois;

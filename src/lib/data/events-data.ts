@@ -1,6 +1,16 @@
 import { ExploreTNEvent, FestivalCalendarMonth } from "../types/events";
 
-// Yearly public festivals only. Staff events come from the cloud registry (syncEventsFromCloud).
+// Yearly public festivals only. Temple festivals follow the Tamil calendar, so they have no date here:
+// a blank startDate shows as "Dates vary each year". Staff events come from the cloud registry (syncEventsFromCloud).
+const todayInIndia = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+
+/** Christmas is the one date here that never moves, so the next one is always known. */
+function christmasDates() {
+  const today = todayInIndia();
+  const year = Number(today.slice(0, 4)) + (today > `${today.slice(0, 4)}-12-25` ? 1 : 0);
+  return { startDate: `${year}-12-24`, endDate: `${year}-12-25` };
+}
+
 export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
   {
     id: "evt-madurai-chithirai",
@@ -13,25 +23,19 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     categoryIcon: "🪔",
     accessType: "FREE",
     status: "APPROVED",
-    startDate: "2026-04-28",
-    endDate: "2026-05-10",
-    timeText: "All-Day Festivities & Morning Rituals",
+    startDate: "",
+    timeText: "",
     isAllDay: true,
     locationName: "Arulmigu Meenakshi Amman Temple & Vaigai River Bed",
     district: "Madurai",
     districtSlug: "madurai",
-    destinationPlaceSlug: "meenakshi-temple",
+    destinationPlaceSlug: "meenakshi-amman-temple",
     latitude: 9.9195,
     longitude: 78.1193,
     address: "Meenakshi Amman Temple, Masi Streets & Goripalayam Vaigai Bridge, Madurai 625001",
     isFree: true,
-    priceDisplay: "Free Public Cultural Celebration",
+    priceDisplay: "Free",
     coverImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Chithirai_Car_Festival_%40_Madurai.jpg/1280px-Chithirai_Car_Festival_%40_Madurai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    galleryImages: [
-      "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1000&auto=format&fit=crop&q=80"
-    ],
     isExploreTnVerified: false,
     festival: {
       festivalName: "Madurai Chithirai Peruvizha",
@@ -65,8 +69,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
         "Wear breathable cotton clothes and comfortable footwear; expect dense festive crowds.",
         "Stay hydrated at the free community neer-moru (spiced buttermilk) pandals set up along all streets.",
         "Combine your visit with evening street food trails at Simmakkal & West Masi Street."
-      ],
-      officialSource: "HR&CE Dept, Government of Tamil Nadu & Madurai Heritage Trust"
+      ]
     },
     tags: ["Temple Festival", "Cultural Heritage", "Madurai", "Vaigai", "Chithirai", "Free Event"],
     featured: true
@@ -77,33 +80,27 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     slug: "christmas-south-tamil-nadu",
     title: "Christmas in South Tamil Nadu (Nagercoil & Kanyakumari)",
     shortDescription: "Destination seasonal travel experience: fairy-lit cathedral streets, midnight carols, plum cakes, and coastal festive cheer.",
-    fullDescription: "From early November through the New Year, southern Tamil Nadu — encompassing Nagercoil, Kanyakumari, Marthandam, and Colachel — transforms into one of India's most enchanting Christmas travel destinations. Centuries-old gothic churches glow with elaborate lighting installations, towering illuminated stars hang from every doorway, street bazaars brim with traditional plum cakes, and sea-breeze carol walks welcome travelers.",
+    fullDescription: "Southern Tamil Nadu — encompassing Nagercoil, Kanyakumari, Marthandam, and Colachel — lights up for Christmas. Centuries-old gothic churches glow with elaborate lighting installations, towering illuminated stars hang from every doorway, street bazaars brim with traditional plum cakes, and sea-breeze carol walks welcome travelers.",
     category: "seasonal",
     categoryLabel: "Seasonal Celebrations",
     categoryIcon: "🎄",
     accessType: "FREE",
     status: "APPROVED",
-    startDate: "2026-11-25",
-    endDate: "2026-12-31",
-    timeText: "Evening Lighting & Midnight Services",
+    ...christmasDates(),
+    timeText: "",
     isAllDay: true,
     locationName: "Nagercoil, Kanyakumari, Marthandam & Colachel",
     district: "Kanniyakumari",
     districtSlug: "kanniyakumari",
-    destinationPlaceSlug: "kanyakumari",
     latitude: 8.1833,
     longitude: 77.4119,
     address: "St. Xavier's Cathedral (Kottar) & coastal towns across Kanniyakumari District",
     isFree: true,
-    priceDisplay: "Free Public Travel Experience",
+    priceDisplay: "Free",
     coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg/1280px-Christmas_Light_Decoration_at_CSI_Home_Church%2C_Nagercoil.jpg",
-    galleryImages: [
-      "https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=1000&auto=format&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1512474932049-78ac69eedec9?w=1000&auto=format&fit=crop&q=80"
-    ],
     isExploreTnVerified: false,
     seasonal: {
-      seasonLabel: "November – December (Advent & Christmas Season)",
+      seasonLabel: "December",
       regionCovered: "Nagercoil, Kanyakumari, Marthandam, Colachel, Kottar",
       festiveStreetsAndChurches: [
         "St. Xavier's Cathedral, Kottar (historic 1600s cathedral with midnight carols)",
@@ -142,9 +139,8 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     categoryIcon: "🪔",
     accessType: "FREE",
     status: "APPROVED",
-    startDate: "2026-11-24",
-    endDate: "2026-11-26",
-    timeText: "Dusk Flame Lighting @ 06:00 PM",
+    startDate: "",
+    timeText: "",
     isAllDay: true,
     locationName: "Arulmigu Arunachaleswarar Temple & Mount Arunachala",
     district: "Tiruvannamalai",
@@ -154,7 +150,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     longitude: 79.0677,
     address: "Arunachaleswarar Temple & Girivalam Path, Tiruvannamalai 606601",
     isFree: true,
-    priceDisplay: "Free Public Cultural Celebration",
+    priceDisplay: "Free",
     coverImage: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Thiruvannamalai_Maha_Karthigai_Deepam_%285200919082%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     isExploreTnVerified: false,
     festival: {
@@ -181,8 +177,7 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
         "Arrive two days prior or use public transport, as district traffic is regulated 10km away on the main Deepam day.",
         "Ensure comfortable slip-on footwear if walking the 14km Girivalam barefoot.",
         "Respect temple photography guidelines and queue procedures."
-      ],
-      officialSource: "Arunachaleswarar Devasthanam & HR&CE Department"
+      ]
     },
     tags: ["Karthigai Deepam", "Tiruvannamalai", "Girivalam", "Festival", "Temple Heritage"],
     featured: true
@@ -351,32 +346,84 @@ export function getEventsList(): ExploreTNEvent[] {
     const custom: ExploreTNEvent[] = customRaw ? JSON.parse(customRaw) : [];
 
     const combined = [...custom, ...EXPLORE_TN_EVENTS];
-    return combined.filter((e) => !deletedIds.includes(e.id));
+    return combined.filter((e) => !deletedIds.includes(e.id) && isListed(e));
   } catch {}
   return EXPLORE_TN_EVENTS;
 }
 
-const todayInIndia = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+/** A yearly festival whose date for the next year nobody has confirmed. */
+export const isYearly = (e: ExploreTNEvent) => !e.startDate;
 
-/** Festivals that come back every year; their dates move, so only the usual months are shown. */
-export const isYearly = (e: ExploreTNEvent) => !!e.festival?.annualRecurring || !!e.seasonal;
+export const hasEnded = (e: ExploreTNEvent) =>
+  !isYearly(e) && new Date(endOf(e)).getTime() < Date.now();
 
-export const hasEnded = (e: ExploreTNEvent) => !isYearly(e) && (e.endDate || e.startDate) < todayInIndia();
-
-const DAY = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const day = (iso: string) => {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : DAY.format(d);
+/** A plain date lasts until midnight in India. */
+const endOf = (e: ExploreTNEvent) => {
+  const end = e.endDate || e.startDate;
+  return end.includes("T") ? end : `${end}T23:59:59+05:30`;
 };
 
-/** "Every year, April - May" for festivals, "15 Nov 2026 to 16 Nov 2026" for the rest. */
-export function eventDateLabel(e: ExploreTNEvent): string {
-  if (isYearly(e)) return `Every year, ${e.festival?.typicalMonth ?? e.seasonal?.seasonLabel}`;
-  return e.endDate && e.endDate !== e.startDate ? `${day(e.startDate)} to ${day(e.endDate)}` : day(e.startDate);
+function formatWhen(iso: string, lang: "en" | "ta"): string {
+  const timed = iso.includes("T");
+  const d = new Date(timed ? iso : `${iso}T00:00:00+05:30`);
+  if (Number.isNaN(d.getTime())) return "";
+  const options = { timeZone: "Asia/Kolkata" } as const;
+  const parts = new Intl.DateTimeFormat(lang === "ta" ? "ta-IN" : "en-IN", {
+    ...options,
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).formatToParts(d);
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const date = `${get("weekday")}, ${get("day")} ${get("month")} ${get("year")}`;
+  if (!timed) return date;
+  const time = d.toLocaleTimeString(lang === "ta" ? "ta-IN" : "en-IN", {
+    ...options,
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  return `${date} · ${lang === "ta" ? time : time.toUpperCase()}`;
 }
 
+/** "Sat, 15 Nov 2026 · 5:30 AM", a range for longer events, or the usual months when the date moves every year. */
+export function eventDateLabel(e: ExploreTNEvent, lang: "en" | "ta" = "en"): string {
+  if (isYearly(e)) {
+    const month = e.festival?.typicalMonth ?? e.seasonal?.seasonLabel;
+    const varies = lang === "ta" ? "தேதி ஆண்டுதோறும் மாறும்" : "Dates vary each year";
+    return month ? `${varies} · ${month}` : varies;
+  }
+  const start = formatWhen(e.startDate, lang);
+  return e.endDate && e.endDate !== e.startDate
+    ? `${start} – ${formatWhen(e.endDate, lang)}`
+    : start;
+}
+
+/**
+ * TODO (owner's decision): ExploreTN is free and takes no bookings, so paid group trips are hidden. Set
+ * VITE_SHOW_PAID_TRIPS=true to list them again, or remove them for good.
+ */
+const SHOW_PAID_TRIPS = import.meta.env?.["VITE_SHOW_PAID_TRIPS"] === "true";
+const isListed = (e: ExploreTNEvent) =>
+  SHOW_PAID_TRIPS || !(e.groupTrip || e.accessType === "GROUP_TRIP" || e.category === "trips");
+
+const startTime = (e: ExploreTNEvent) => (isYearly(e) ? Infinity : new Date(e.startDate).getTime());
+
+/** Soonest first. Festivals without a confirmed date come last. */
+export const byStart = (a: ExploreTNEvent, b: ExploreTNEvent) =>
+  startTime(a) === startTime(b) ? 0 : startTime(a) - startTime(b);
+
 /** Events a visitor can still go to. */
-export const getUpcomingEvents = () => getEventsList().filter((e) => !hasEnded(e));
+export const getUpcomingEvents = () => getEventsList()
+    .filter((e) => !hasEnded(e))
+    .sort(byStart);
+
+/** Events that are over, most recent first. */
+export const getPastEvents = () =>
+  getEventsList()
+    .filter(hasEnded)
+    .sort((a, b) => byStart(b, a));
 
 export function getEventBySlug(slug: string): ExploreTNEvent | undefined {
   const all = getEventsList();
@@ -394,7 +441,7 @@ export async function findEvent(slug: string): Promise<ExploreTNEvent | undefine
       .eq("category", "GLOBAL_EVENT_REGISTRY")
       .maybeSingle();
     const cloud: ExploreTNEvent[] = data?.description ? (JSON.parse(data.description).events ?? []) : [];
-    return cloud.find((e) => e.slug === slug || e.id === slug);
+    return cloud.find((e) => (e.slug === slug || e.id === slug) && isListed(e));
   } catch {
     return undefined;
   }
