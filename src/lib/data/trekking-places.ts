@@ -108,7 +108,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Highest peak in Yelagiri Hills at 1,438m MSL offering panoramic valley vistas",
     description: "Swamimalai is the highest peak in the Yelagiri hill range (1,438m MSL) in Tirupattur District, Tamil Nadu (~230 km from Chennai). A popular 3 km step-and-dirt trail ascends from Mangalam village through green hamlets to a hilltop Shiva shrine.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Yelagiri_Trekking.jpg/1280px-Yelagiri_Trekking.jpg",
     verified: true,
     source: "Tamil Nadu Tourism & Tirupattur District Admin",
     sourceType: "OFFICIAL_GOVERNMENT",

@@ -187,7 +187,7 @@ export const VERIFIED_TN_HILL_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Peaceful coffee & pepper hill village in the lower Palani Hills range near Bathalagundu",
     description: "Perched at 1,300m in the lower Palani Hills of Dindigul District, Pandrimalai is an unspoiled mountain village surrounded by coffee estates, black pepper plantations, and ancient Murugan temple peaks.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/2/26/Kombai_Dam.jpg",
     verified: true,
     source: "Dindigul District Administration",
     sourceType: "OFFICIAL_GOVERNMENT",

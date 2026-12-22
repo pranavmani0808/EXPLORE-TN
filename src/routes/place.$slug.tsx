@@ -186,7 +186,7 @@ function GenericPlacePage() {
             src={place.image}
             alt={place.name}
             onError={(e) => {
-              e.currentTarget.src = "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=80";
+              e.currentTarget.src = "/images/photo-coming-soon.svg";
             }}
             initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}

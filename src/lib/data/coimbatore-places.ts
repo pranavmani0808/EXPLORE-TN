@@ -548,7 +548,7 @@ export const COIMBATORE_REGIONAL_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "temples",
     tagline: "Hilltop Ranganathar temple nestled in dense reserve forest near Periyanaickenpalayam",
     description: "Palamalai is a tranquil hill peak near Periyanaickenpalayam north of Coimbatore, home to Sri Palamalai Ranganathar Temple reached via a 6 km winding hill drive or trekking steps.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/CULTURE_AND_NATURE.jpg/1280px-CULTURE_AND_NATURE.jpg",
     verified: true,
     source: "HR&CE Department",
     sourceType: "OFFICIAL_GOVERNMENT",

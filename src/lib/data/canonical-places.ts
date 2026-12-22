@@ -253,7 +253,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "temples",
     tagline: "Third abode atop Sivagiri hill where Lord Dhandayuthapani stands in ascetic wisdom with a staff",
     description: "One of the most visited pilgrimage sites in India. Home to the legendary Navapashanam deity consecrated by Sage Bogar.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/d/dc/Pazhamuthir_solai_Murugan_1.JPG",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Palani_Murugan_Hill_Temple.jpg/1280px-Palani_Murugan_Hill_Temple.jpg",
     verified: true,
     source: "Tamil Nadu HR&CE Dept",
     sourceType: "OFFICIAL_GOVERNMENT",
@@ -679,7 +679,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Live CTC tea leaf processing demonstration with green tea tasting",
     description: "Operational tea factory providing live walkthrough of Nilgiri tea manufacturing.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/d/db/Ooty_lake.jpg",
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Tea_Factory%2C_Ooty.jpg",
     verified: true,
     tags: ["tea", "factory", "museum", "ooty"]
   },
