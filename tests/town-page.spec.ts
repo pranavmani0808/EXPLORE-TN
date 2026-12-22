@@ -50,3 +50,26 @@ test("A town with no e-pass rule says so, and a town outside Tamil Nadu still ha
   await expect(about.getByRole("heading", { name: "Weather" })).toBeVisible({ timeout: 30000 });
   await expect(about.getByRole("heading", { name: /History/ })).toHaveCount(0);
 });
+
+test("SIM reports show as counts, ask for sign-in, and hide when they cannot be loaded", async ({
+  page,
+}) => {
+  let ready = true;
+  await page.route(/\/rpc\/network_summary/, (route) =>
+    ready
+      ? route.fulfill({
+          json: [{ operator: "jio", good: 3, weak: 1, none: 0, latest: "2026-12-20T10:00:00Z" }],
+        })
+      : route.fulfill({ status: 404, json: { message: "no function" } }),
+  );
+  await page.goto("/places?q=Ooty");
+  await expect(page.getByText("Good: 3 · Weak: 1")).toBeVisible({ timeout: 30000 });
+  await page.getByRole("button", { name: "I was there: report my SIM" }).click();
+  await expect(page.getByText("Which SIM did you use?")).toHaveCount(0);
+  ready = false;
+  await page.goto("/places?q=Ooty");
+  await expect(page.getByRole("heading", { name: "Mobile network" })).toBeVisible({
+    timeout: 30000,
+  });
+  await expect(page.getByText("What visitors say")).toHaveCount(0);
+});

@@ -152,7 +152,7 @@ export function TownOverview({
           </div>
         )}
         <div className={CARD}>
-          <NetworkCheck />
+          <NetworkCheck town={name} />
         </div>
         <div className={CARD}>
           <AirNow lat={lat} lng={lng} note={t("A live model estimate, not a roadside sensor.")} />
