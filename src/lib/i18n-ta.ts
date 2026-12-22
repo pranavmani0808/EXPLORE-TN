@@ -728,4 +728,5 @@ export const TA: Record<string, string> = {
   "Our Lady of Snows Basilica": "பனிமய மாதா பேராலயம்",
   "Andal Temple": "ஆண்டாள் கோயில்",
   "Mayuranathaswami Temple": "மயூரநாதசுவாமி கோயில்",
+  "{n} more places here": "இங்கே மேலும் {n} இடங்கள்",
 };

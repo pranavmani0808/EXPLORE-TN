@@ -17,7 +17,9 @@ test("Map Explorer: add two places and see the road between them", async ({ page
   const trip = page.locator("#your-trip");
   await expect(trip).toContainText("Add a second place");
   await add.nth(1).click();
-  await expect(trip).toContainText(/Whole trip: [\d,]+ km|Road distance not available/, { timeout: 15000 });
+  await expect(trip).toContainText(/Whole trip: [\d,]+ km|Road distance not available/, {
+    timeout: 15000,
+  });
   // The trip is in the address, so it survives a reload.
   await page.reload();
   await expect(trip.locator("li")).toHaveCount(2);
@@ -43,7 +45,10 @@ test("Destinations opens the full-screen window with every place", async ({ page
   const dialog = page.getByRole("dialog", { name: /Explore places and famous spots/ });
   await expect(dialog.getByRole("region", { name: "Temples" })).toBeVisible({ timeout: 20000 });
   await dialog.getByLabel("Place or district").fill("Ekambareswarar");
-  await dialog.getByRole("link", { name: /^Plan a route to Ekambareswarar/ }).first().click();
+  await dialog
+    .getByRole("link", { name: /^Plan a route to Ekambareswarar/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/map\?place=/);
   await expect(dialog).toBeHidden();
 });
@@ -59,20 +64,34 @@ test("Trail map: tapping a stop selects it, Whole trail resets", async ({ page }
   await expect(stops.nth(2)).toHaveAttribute("aria-pressed", "false");
 });
 
-test("Route through all 6 places: the map shows only those stops and the road", async ({ page }) => {
+test("Route through all 6 places: the map shows only those stops and the road", async ({
+  page,
+}) => {
   await page.goto("/explore?category=arupadai", { waitUntil: "networkidle" });
   await page.getByRole("link", { name: "Route through all 6 places" }).click();
   await expect(page).toHaveURL(/\/map\?stops=/);
   const pins = page.locator(".leaflet-marker-pane .leaflet-marker-icon");
   await expect(pins).toHaveText(["1", "2", "3", "4", "5", "6"]);
   await expect(page.locator("path.leaflet-interactive")).toHaveCount(2, { timeout: 30000 });
-  // All other places are drawn on a canvas.
-  await expect(page.locator(".leaflet-container canvas")).toHaveCount(0);
+  await expect(page.locator(".map-pin")).toHaveCount(0);
 });
 
-test("The map without a trip still shows every place", async ({ page }) => {
+test("The map shows famous places from afar and more when you zoom in", async ({ page }) => {
   await page.goto("/map", { waitUntil: "networkidle" });
-  await expect(page.locator(".leaflet-container canvas")).toHaveCount(1);
+  const pins = page.locator(".map-pin");
+  await expect(pins.first()).toBeVisible({ timeout: 20000 });
+  expect(await pins.count()).toBeLessThanOrEqual(40);
+  await expect(page.locator(".map-pin-more")).toHaveCount(0);
+  await page.locator('.map-pin[aria-label^="Arulmigu Meenakshi"]').click();
+  await expect(page.getByTestId("map-place")).toContainText("Meenakshi");
+  await page.getByRole("button", { name: "Zoom in" }).click();
+  const group = page.locator(".map-pin:has(.map-pin-more)");
+  await expect(group.first()).toBeVisible();
+  await page
+    .getByRole("group", { name: "Show on the map" })
+    .getByRole("button", { name: "Beaches" })
+    .click();
+  await expect(page.locator('.map-pin img:not([src*="beaches"])')).toHaveCount(0);
 });
 
 test("On a phone the route is not covered by the list of stops", async ({ page }) => {
