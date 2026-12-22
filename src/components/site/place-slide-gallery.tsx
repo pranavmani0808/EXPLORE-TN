@@ -47,7 +47,7 @@ export function PlaceSlideGallery({ photos, placeName, category, className, hide
   const current = viewer === null ? null : shown[viewer];
 
   return (
-    <>
+    <section>
       {heading && <h2 className="text-2xl font-bold">{heading}</h2>}
       <div
         role="list"
@@ -67,7 +67,7 @@ export function PlaceSlideGallery({ photos, placeName, category, className, hide
               className={cn(
                 "group relative min-h-0 min-w-0 overflow-hidden rounded-3xl bg-muted",
                 "transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                isActive ? "grow-[5]" : "grow",
+                isActive ? "grow-[4]" : "grow",
               )}
               style={{ flexBasis: 0 }}
               onMouseEnter={() => setActive(i)}
@@ -123,15 +123,8 @@ export function PlaceSlideGallery({ photos, placeName, category, className, hide
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5">
                 <span className="text-sm font-bold text-orange-400">{String(i + 1).padStart(2, "0")}</span>
-                {(isActive || photo.title) && (
-                  <p
-                    className={cn(
-                      "mt-1 font-bold leading-tight text-white transition-all duration-500",
-                      isActive ? "text-xl sm:text-2xl" : "hidden text-base sm:line-clamp-3 sm:block",
-                    )}
-                  >
-                    {label}
-                  </p>
+                {isActive && (
+                  <p className="mt-1 text-xl font-bold leading-tight text-white sm:text-2xl">{label}</p>
                 )}
                 {photo.caption && (
                   <p
@@ -182,6 +175,6 @@ export function PlaceSlideGallery({ photos, placeName, category, className, hide
           )}
         </DialogContent>
       </Dialog>
-    </>
+    </section>
   );
 }

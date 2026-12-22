@@ -339,20 +339,18 @@ function PlacePage() {
               ].filter((t, i, all) => all.findIndex((o) => o.image === t.image) === i);
               if (!tiles.length) return null;
               return (
-                <section>
-                  <PlaceSlideGallery
-                    heading="Gallery"
-                    className="mt-4"
-                    placeName={place.name}
-                    category={place.category}
-                    hideBroken
-                    photos={tiles.map((t) => ({
-                      src: photoUrl(t.image),
-                      alt: t.caption,
-                      title: t.caption,
-                    }))}
-                  />
-                </section>
+                <PlaceSlideGallery
+                  heading="Gallery"
+                  className="mt-4"
+                  placeName={place.name}
+                  category={place.category}
+                  hideBroken
+                  photos={tiles.map((t) => ({
+                    src: photoUrl(t.image),
+                    alt: t.caption,
+                    title: t.caption,
+                  }))}
+                />
               );
             })()}
 
