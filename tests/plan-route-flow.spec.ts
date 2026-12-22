@@ -8,9 +8,9 @@ test.describe("E2E Verification: Plan Route flow to Trails & Routes map with ori
     });
   });
 
-  test("1. Navbar 'Plan trip' opens the planner", async ({ page }) => {
+  test("1. Navbar 'Plan Your Next Route' opens the planner", async ({ page }) => {
     await page.goto("/");
-    await page.locator("header").getByRole("link", { name: "Plan trip" }).click();
+    await page.locator("header").getByRole("link", { name: "Plan Your Next Route" }).click();
     await expect(page).toHaveURL(/\/planner/);
   });
 

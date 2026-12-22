@@ -18,5 +18,5 @@ export async function loadSiteCounts(): Promise<SiteCounts> {
       spots.filter((s) => (i.cats as readonly string[]).includes(s.dbCategory ?? "")).length,
     ]),
   ) as Record<InterestKey, number>;
-  return { interests, stories: stories.error ? 0 : (stories.count ?? 0) };
+  return { places: spots.length, interests, stories: stories.error ? 0 : (stories.count ?? 0) };
 }

@@ -26,7 +26,7 @@ const LINK = "flex min-h-9 w-fit items-center gap-2 hover:text-primary hover:und
 function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="text-sm font-bold text-foreground">{title}</h2>
+      <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900">{title}</h2>
       <div className="mt-2 text-sm text-foreground/80">{children}</div>
     </div>
   );
@@ -36,7 +36,7 @@ export function SiteFooter() {
   const t = useT();
   const showStories = useShowStories();
   return (
-    <footer className="relative z-10 mt-16 border-t border-border bg-white py-12 font-sans">
+    <footer className="relative z-10 mt-16 border-t-2 border-slate-200 bg-white py-14 shadow-[0_-10px_30px_rgba(0,0,0,0.02)] font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -44,7 +44,7 @@ export function SiteFooter() {
               to="/"
               className="flex w-fit items-center gap-2.5 font-display text-xl font-bold text-foreground"
             >
-              <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+              <span className="grid size-9 place-items-center rounded-xl bg-sky-500 text-white shadow-md shadow-sky-500/25">
                 <Compass className="size-5" aria-hidden />
               </span>
               <span>
@@ -76,7 +76,7 @@ export function SiteFooter() {
             </Link>
             {showStories && (
               <Link to="/community" className={LINK}>
-                {t("Travel stories")}
+                {t("Travel guides")}
               </Link>
             )}
           </Column>

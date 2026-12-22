@@ -7,6 +7,8 @@ export const SITE_COUNTS_PATH = "/api/v1/site-counts";
 export const MIN_STORIES = 3;
 
 export interface SiteCounts {
+  /** All places in the database. */
+  places: number;
   /** Places in the database for each interest. */
   interests: Record<InterestKey, number>;
   /** Approved stories in the database. */

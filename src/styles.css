@@ -81,27 +81,27 @@
   --radius: 1rem;
 
   /* Fresh White & Light Sky Blue Theme (Airbnb / Coastal Escape Style) */
-  --background: #FFFFFF;
-  --foreground: #0B1B33;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
   --surface: #FFFFFF;
   --surface-2: #F0F9FF;
   --card: #FFFFFF;
-  --card-foreground: #0B1B33;
+  --card-foreground: #0F172A;
   --popover: #FFFFFF;
-  --popover-foreground: #0B1B33;
-  --primary: #0670B8;
+  --popover-foreground: #0F172A;
+  --primary: #0284C7;
   --primary-foreground: #FFFFFF;
-  --secondary: #E3F1FA;
-  --secondary-foreground: #075A93;
+  --secondary: #E0F2FE;
+  --secondary-foreground: #0369A1;
   --muted: #F1F5F9;
-  --muted-foreground: #526077;
-  --accent: #E3F1FA;
-  --accent-foreground: #075A93;
+  --muted-foreground: #64748B;
+  --accent: #E0F2FE;
+  --accent-foreground: #0284C7;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
   --border: #E2E8F0;
   --input: #E2E8F0;
-  --ring: #0670B8;
+  --ring: #38BDF8;
 
   --forest: #0EA5E9;
   --forest-foreground: #FFFFFF;
@@ -113,8 +113,8 @@
   --sunset: #F97316;
   --sunset-foreground: #FFFFFF;
   --emerald-glow: #38BDF8;
-  --gold: #FFB84D;
-  --gold-foreground: #0B1B33;
+  --gold: #F59E0B;
+  --gold-foreground: #0F172A;
 
   --gradient-hero: linear-gradient(
     160deg,

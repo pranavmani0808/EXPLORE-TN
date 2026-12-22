@@ -10,8 +10,8 @@
  *   Buttons & nav     14–16px      14–16px      0.875–1rem
  *   Captions          12–14px      12–14px      0.75–0.875rem
  *
- * Nothing on any of the three sites renders below 12px or above 48px.
- * Keep this file identical in all three repos.
+ * Nothing renders below 12px. text-6xl to text-9xl keep Tailwind's own sizes for the large
+ * home page lettering; the Admin and Event repos still cap those at 48px.
  */
 
 @theme {
@@ -25,14 +25,6 @@
   --text-3xl: 1.875rem; /* 30px H2 */
   --text-4xl: 2.25rem; /* 36px H1 */
   --text-5xl: 3rem; /* 48px H1 max */
-  --text-6xl: 3rem;
-  --text-6xl--line-height: 1.1;
-  --text-7xl: 3rem;
-  --text-7xl--line-height: 1.1;
-  --text-8xl: 3rem;
-  --text-8xl--line-height: 1.1;
-  --text-9xl: 3rem;
-  --text-9xl--line-height: 1.1;
 
   /* Named roles: use text-h1, text-h2, text-h3, text-body, text-article,
      text-button and text-caption in new code. Fluid between phone and desktop. */
@@ -58,10 +50,6 @@
     --text-3xl: 1.5rem; /* 24px H2 max on mobile */
     --text-4xl: 1.75rem; /* 28px H1 min on mobile */
     --text-5xl: 2.25rem; /* 36px H1 max on mobile */
-    --text-6xl: 2.25rem;
-    --text-7xl: 2.25rem;
-    --text-8xl: 2.25rem;
-    --text-9xl: 2.25rem;
   }
 }
 

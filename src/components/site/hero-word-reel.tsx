@@ -87,6 +87,9 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
               {t("Pick a small photo to see that place.")}
             </p>
           </div>
+          <span className="hidden text-xs text-slate-600 sm:block">
+            {t("Click a photo or use the arrow keys")}
+          </span>
         </div>
 
         {/* Main Hero Card Canvas */}
@@ -141,7 +144,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 animate={{ opacity: 0.9, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -15, scale: 0.98 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="font-display font-extrabold text-white text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-center drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)] max-w-5xl leading-none select-none opacity-85"
+                className="font-display font-extrabold text-white text-5xl sm:text-7xl md:text-8xl tracking-tight text-center drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)] max-w-5xl leading-none select-none opacity-85"
                 style={{
                   letterSpacing: "-0.03em",
                 }}

@@ -18,6 +18,8 @@ export interface RoadTrail extends TrailText {
   kind: "road";
   /** Listed in the traditional order when `order` names one. The page works out the road order. */
   stops: TrailStop[];
+  /** Round trip from Chennai in road order, driving only. OSRM on OpenStreetMap roads, 23 Dec 2026. Measure again when stops change. */
+  road?: { km: number; hours: number };
   order?: { title: string; text: string };
 }
 
@@ -41,6 +43,7 @@ const ROAD: RoadTrail[] = [
   {
     kind: "road",
     slug: "pancha-bhoota",
+    road: { km: 933, hours: 13 },
     title: "Pancha Bhoota: five temples, five elements",
     badge: "Temple trail",
     description:
@@ -57,6 +60,7 @@ const ROAD: RoadTrail[] = [
   {
     kind: "road",
     slug: "arupadai-veedu",
+    road: { km: 1567, hours: 21 },
     title: "Arupadai Veedu: the six abodes of Murugan",
     badge: "Temple trail",
     description: "The six main temples of Lord Murugan, all in Tamil Nadu.",
@@ -72,6 +76,7 @@ const ROAD: RoadTrail[] = [
   {
     kind: "road",
     slug: "kolli-hills-70-hairpins",
+    road: { km: 727, hours: 11 },
     title: "Kolli Hills 70 Hairpins",
     badge: "Hill road",
     description:
@@ -95,6 +100,7 @@ const ROAD: RoadTrail[] = [
   {
     kind: "road",
     slug: "coromandel-coastal",
+    road: { km: 1217, hours: 17 },
     title: "Coromandel coast drive",
     badge: "Coast road",
     description:
