@@ -181,7 +181,7 @@ function EventsPage() {
         </section>
 
         {/* CONTROLS BAR: SEARCH, LOCATION, VIEW TOGGLE */}
-        <section className="sticky top-16 z-30 bg-white/95 backdrop-blur-xl border-b border-sky-100 py-3.5 px-4 sm:px-6 shadow-sm">
+        <section className="sticky top-22 z-30 bg-white/95 backdrop-blur-xl border-b border-sky-100 py-3.5 px-4 sm:px-6 shadow-sm">
           <div className="max-w-7xl mx-auto space-y-3">
             <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
               {/* Search Bar */}

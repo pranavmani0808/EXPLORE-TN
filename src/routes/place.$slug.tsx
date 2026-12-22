@@ -49,18 +49,38 @@ import { ContextualPoiIntelligenceCard } from "@/components/site/hill-region-int
 import { getKodaiPoiBySlug } from "@/lib/data/kodaikanal-pois";
 import { KodaiPoiDetailView } from "@/components/site/kodai-poi-components";
 import { PlaceSlideGallery } from "@/components/site/place-slide-gallery";
+import { PlaceGuideView } from "@/components/site/place-guide-view";
+import type { RelatedGuide } from "@/lib/data/place-guides";
+import type { PlaceGuide } from "@/lib/data/place-guides/types";
 
 export const Route = createFileRoute("/place/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const place = getPlace(params.slug);
     if (!place) throw notFound();
-    return { place };
+    // Temples, historical places and hill stations have a detailed, sourced guide.
+    const { getPlaceGuide, getRelatedGuides } = await import("@/lib/data/place-guides");
+    const guide = getPlaceGuide(params.slug) ?? getPlaceGuide(place.slug);
+    return { place, guide, related: guide ? getRelatedGuides(guide) : [] };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Place not found — ExplorerTN" }, { name: "robots", content: "noindex" }] };
     }
-    const { place } = loaderData;
+    const { place, guide } = loaderData;
+    if (guide) {
+      const title =
+        guide.kind === "hill"
+          ? `${guide.name} travel guide: best time, weather, safety, places`
+          : `${guide.name}: history, timings, what it is famous for`;
+      return {
+        meta: [
+          { title: `${title} — ExplorerTN` },
+          { name: "description", content: guide.summary },
+          { property: "og:title", content: title },
+          { property: "og:description", content: guide.summary },
+        ],
+      };
+    }
     return {
       meta: [
         { title: `${place.name}, ${place.district} — ExplorerTN` },
@@ -85,6 +105,20 @@ function Fact({ icon: Icon, label, value }: { icon: typeof Gauge; label: string;
 }
 
 function PlacePage() {
+  const { place, guide, related } = Route.useLoaderData() as {
+    place: Place;
+    guide?: PlaceGuide;
+    related: RelatedGuide[];
+  };
+  if (!guide) return <GenericPlacePage />;
+  return (
+    <AppShell>
+      <PlaceGuideView key={guide.slug} guide={guide} related={related} place={place} />
+    </AppShell>
+  );
+}
+
+function GenericPlacePage() {
   const { requireAuth } = useAuthGuard();
   const { place } = Route.useLoaderData() as { place: Place };
 
@@ -147,7 +181,7 @@ function PlacePage() {
   return (
     <AppShell>
       <article className="font-sans">
-        <div className="relative h-[70vh] overflow-hidden">
+        <div className="relative flex min-h-[70vh] items-end overflow-hidden">
           <motion.img
             src={place.image}
             alt={place.name}
@@ -160,7 +194,7 @@ function PlacePage() {
             className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-900/30" />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+          <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-24 sm:px-6">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <Link
                 to="/places"

@@ -381,7 +381,7 @@ function MapPage() {
       <div className="relative h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] w-full lg:h-[100dvh] overflow-hidden">
         <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Map" />
 
-        <div className="absolute z-[600] left-3 right-3 top-20 sm:top-24 md:right-auto md:w-[380px] space-y-2">
+        <div className="absolute z-[600] left-3 right-3 top-22 sm:top-24 md:right-auto md:w-[380px] space-y-2">
           <div className="rounded-3xl bg-white/97 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h1 className="text-base font-extrabold text-slate-900 flex items-center gap-2">

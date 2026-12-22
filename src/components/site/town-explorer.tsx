@@ -58,7 +58,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
 
   return (
     <>
-      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-24 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-28">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-28 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-32">
         <div className={RISE} lang={lang}>
           <h1 className="font-display text-h1 font-extrabold text-balance text-foreground">
             {ta ? "தமிழ்நாட்டில் எங்கே போகிறீர்கள்?" : "Where in Tamil\u00a0Nadu are you going?"}
@@ -150,7 +150,7 @@ export function TownExplorer({ town: picked }: { town?: string }) {
         ref={resultsRef}
         aria-labelledby="town-places-title"
         aria-busy={loading}
-        className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-14 sm:px-6"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-14 sm:px-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
           <h2
