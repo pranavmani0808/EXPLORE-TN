@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { ExploreSpotCard } from "@/components/site/explore-spot-card";
-import { ThingsToDoSection } from "@/components/site/things-to-do-section";
+import { DistrictPicker } from "@/components/site/district-picker";
+import { ExpandingSpots } from "@/components/site/expanding-spots";
 import { Button } from "@/components/ui/button";
 import { useLang, useT } from "@/hooks/use-lang";
 import { areasOf, filterSpots, useExploreSpots, type ExploreSpot } from "@/lib/explore-spots";
@@ -20,7 +21,7 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
   const t = useT();
   const { lang } = useLang();
   const { spots, isError, refetch } = useExploreSpots();
-  const [byTown, setByTown] = useState(false);
+  const [byDistrict, setByDistrict] = useState(false);
   const [interest, setInterest] = useState("");
   const [text, setText] = useState("");
   const [area, setArea] = useState("");
@@ -46,7 +47,7 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
               <div className="mr-auto min-w-0 pr-12 lg:pr-0">
                 <DialogPrimitive.Title className="flex flex-wrap items-center gap-2 font-display text-lg font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                   {t("Explore places and famous spots")}
-                  {found && !byTown && (
+                  {found && !byDistrict && (
                     <span className="rounded-full bg-sky-100 px-2.5 py-0.5 font-sans text-xs font-bold text-sky-800">
                       {t("{n} places", { n: found.length.toLocaleString("en-IN") })}
                     </span>
@@ -57,19 +58,19 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
                 </DialogPrimitive.Description>
               </div>
               <div className="flex rounded-full border border-slate-200 bg-slate-100 p-1">
-                {[false, true].map((towns) => (
+                {[false, true].map((districts) => (
                   <button
-                    key={String(towns)}
+                    key={String(districts)}
                     type="button"
-                    aria-pressed={byTown === towns}
-                    onClick={() => setByTown(towns)}
+                    aria-pressed={byDistrict === districts}
+                    onClick={() => setByDistrict(districts)}
                     className="min-h-10 cursor-pointer rounded-full px-4 text-sm font-bold text-slate-700 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                   >
-                    {towns ? t("By town") : t("All places")}
+                    {districts ? t("By district") : t("All places")}
                   </button>
                 ))}
               </div>
-              {!byTown && (
+              {!byDistrict && (
                 <>
                   <div className="relative min-w-40 flex-1 lg:max-w-64">
                     <Search
@@ -111,7 +112,7 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
                 <X className="size-5" aria-hidden />
               </DialogPrimitive.Close>
             </div>
-            {!byTown && (
+            {!byDistrict && (
               <div className="mx-auto mt-3 flex max-w-[1500px] gap-2 overflow-x-auto pb-1">
                 {[{ key: "", en: "All places", ta: t("All places") }, ...INTERESTS].map((i) => (
                   <button
@@ -130,8 +131,8 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
 
           <div className="flex-1 overflow-y-auto bg-slate-50 px-4 py-6 sm:px-8">
             <div className="mx-auto max-w-[1500px]">
-              {byTown ? (
-                <ThingsToDoSection />
+              {byDistrict ? (
+                <DistrictPicker />
               ) : isError ? (
                 <div role="alert" className="py-16 text-center">
                   <p>{t("The places could not be loaded.")}</p>
@@ -244,13 +245,7 @@ function SpotRow({
           <ChevronRight className="size-5" aria-hidden />
         </button>
       </div>
-      <ul ref={strip} className="flex snap-x gap-4 overflow-x-auto pb-3">
-        {spots.slice(0, IN_ROW).map((s) => (
-          <li key={s.slug} className="w-72 shrink-0 snap-start">
-            <RouteCard spot={s} />
-          </li>
-        ))}
-      </ul>
+      <ExpandingSpots ref={strip} spots={spots.slice(0, IN_ROW)} />
     </section>
   );
 }

@@ -16,6 +16,8 @@ interface DistrictExplorerMapProps {
   activeSpotId: string | null;
   onSelectSpot: (spot: DistrictSpot | null) => void;
   facilityFilters?: Record<string, boolean>;
+  /** The district boundary, [lat, lng] rings. Everything outside it is faded. */
+  outline?: [number, number][][];
   className?: string;
 }
 
@@ -81,6 +83,7 @@ export function DistrictExplorerMap({
   selectedCategory,
   activeSpotId,
   onSelectSpot,
+  outline,
   className = "h-[540px] w-full rounded-3xl overflow-hidden shadow-2xl border border-zinc-800",
 }: DistrictExplorerMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -115,13 +118,16 @@ export function DistrictExplorerMap({
       if (isCancelled || !mapContainerRef.current) return;
 
       leafletRef.current = LModule;
-      const bounds = computeDistrictBounds(LModule, centerCoords, spots);
+      const edge = outline && LModule.latLngBounds(outline.flat());
+      const bounds = edge?.pad(0.3) ?? computeDistrictBounds(LModule, centerCoords, spots);
 
       if (!mapInstanceRef.current) {
         const map = LModule.map(mapContainerRef.current, {
           center: centerCoords,
           zoom: defaultZoom,
-          minZoom: 9,
+          minZoom: outline ? 7 : 9,
+          // Quarter steps, so the whole district fills the frame on a phone too.
+          zoomSnap: outline ? 0.25 : 1,
           maxZoom: 18,
           maxBounds: bounds,
           maxBoundsViscosity: 0.8,
@@ -132,6 +138,20 @@ export function DistrictExplorerMap({
         const tileLayer = LModule.tileLayer(...mapTiles()).addTo(map);
 
         tileLayerRef.current = tileLayer;
+        if (outline && edge) {
+          const world: [number, number][] = [[-60, 0], [-60, 180], [80, 180], [80, 0]];
+          LModule.polygon([world, ...outline], {
+            stroke: false,
+            fillColor: "#f8fafc",
+            fillOpacity: 0.85,
+            interactive: false,
+          }).addTo(map);
+          LModule.polygon(
+            outline.map((ring) => [ring]),
+            { color: "#0670B8", weight: 3, fill: false, interactive: false },
+          ).addTo(map);
+          map.fitBounds(edge, { padding: [16, 16] });
+        }
         mapInstanceRef.current = map;
         setReady(true);
       } else {
@@ -148,7 +168,7 @@ export function DistrictExplorerMap({
         setReady(false);
       }
     };
-  }, [centerCoords[0], centerCoords[1], defaultZoom, spots]);
+  }, [centerCoords[0], centerCoords[1], defaultZoom, spots, outline]);
 
   useEffect(() => {
     const map = mapInstanceRef.current;
