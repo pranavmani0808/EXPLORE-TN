@@ -163,7 +163,7 @@ function PlacePage() {
           <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-10 sm:px-6">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <Link
-                to="/explore"
+                to="/places"
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white bg-slate-900/70 backdrop-blur-md border border-white/20 hover:bg-slate-800 transition"
               >
                 <ArrowLeft className="size-3.5" aria-hidden /> Back to All Places

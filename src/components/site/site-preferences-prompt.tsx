@@ -69,7 +69,7 @@ export function CookieBanner() {
     <>
       {/* Cookie Banner */}
       {showBanner && (
-        <div className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 p-5 rounded-2xl bg-white/95 border border-sky-100 shadow-2xl backdrop-blur-xl text-slate-800 animate-in fade-in slide-in-from-bottom-5">
+        <div className="fixed bottom-20 lg:bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 p-5 rounded-2xl bg-white/95 border border-sky-100 shadow-2xl backdrop-blur-xl text-slate-800 animate-in fade-in slide-in-from-bottom-5">
           <div className="flex items-start gap-3">
             <div className="p-2.5 rounded-xl bg-sky-50 text-sky-600 border border-sky-200 shrink-0">
               <Cookie className="size-5 text-sky-600" />

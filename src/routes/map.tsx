@@ -378,7 +378,7 @@ function MapPage() {
 
   return (
     <AppShell hideFooter>
-      <div className="relative h-[100dvh] w-full overflow-hidden">
+      <div className="relative h-[calc(100dvh-4rem-env(safe-area-inset-bottom))] w-full lg:h-[100dvh] overflow-hidden">
         <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Map" />
 
         <div className="absolute z-[600] left-3 right-3 top-20 sm:top-24 md:right-auto md:w-[380px] space-y-2">

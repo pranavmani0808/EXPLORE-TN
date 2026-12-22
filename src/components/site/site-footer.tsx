@@ -27,7 +27,8 @@ export function SiteFooter() {
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">Explore Trails</h4>
             <div className="flex flex-col space-y-2 text-xs font-medium text-slate-700">
-              <Link to="/explore" className="hover:text-sky-600 transition">Interactive Map Explorer</Link>
+              <Link to="/places" className="hover:text-sky-600 transition">Places to Visit</Link>
+              <Link to="/map" className="hover:text-sky-600 transition">Interactive Map</Link>
               <Link to="/routes" className="hover:text-sky-600 transition">Curated Ghats & Coastal Routes</Link>
               <Link to="/planner" className="hover:text-sky-600 transition">AI Route & Trip Planner</Link>
               <Link to="/community" className="hover:text-sky-600 transition">Community Travel Guides</Link>

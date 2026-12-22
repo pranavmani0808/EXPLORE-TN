@@ -81,27 +81,27 @@
   --radius: 1rem;
 
   /* Fresh White & Light Sky Blue Theme (Airbnb / Coastal Escape Style) */
-  --background: #F8FAFC;
-  --foreground: #0F172A;
+  --background: #FFFFFF;
+  --foreground: #0B1B33;
   --surface: #FFFFFF;
   --surface-2: #F0F9FF;
   --card: #FFFFFF;
-  --card-foreground: #0F172A;
+  --card-foreground: #0B1B33;
   --popover: #FFFFFF;
-  --popover-foreground: #0F172A;
-  --primary: #0284C7;
+  --popover-foreground: #0B1B33;
+  --primary: #0670B8;
   --primary-foreground: #FFFFFF;
-  --secondary: #E0F2FE;
-  --secondary-foreground: #0369A1;
+  --secondary: #E3F1FA;
+  --secondary-foreground: #075A93;
   --muted: #F1F5F9;
-  --muted-foreground: #64748B;
-  --accent: #E0F2FE;
-  --accent-foreground: #0284C7;
+  --muted-foreground: #526077;
+  --accent: #E3F1FA;
+  --accent-foreground: #075A93;
   --destructive: #EF4444;
   --destructive-foreground: #FFFFFF;
   --border: #E2E8F0;
   --input: #E2E8F0;
-  --ring: #38BDF8;
+  --ring: #0670B8;
 
   --forest: #0EA5E9;
   --forest-foreground: #FFFFFF;
@@ -113,8 +113,8 @@
   --sunset: #F97316;
   --sunset-foreground: #FFFFFF;
   --emerald-glow: #38BDF8;
-  --gold: #F59E0B;
-  --gold-foreground: #0F172A;
+  --gold: #FFB84D;
+  --gold-foreground: #0B1B33;
 
   --gradient-hero: linear-gradient(
     160deg,
@@ -305,7 +305,7 @@
 
 /* WCAG 2.4.7 High-Contrast Focus Visible Outline */
 :focus-visible {
-  outline: 2px solid #10b981 !important;
+  outline: 2px solid var(--primary) !important;
   outline-offset: 2px !important;
 }
 
@@ -368,4 +368,20 @@
   body:has(.gsap-pop.is-focused) .gsap-pop:not(.is-focused) {
     filter: blur(4px) opacity(0.45);
   }
+}
+
+/* Place cards: a slight tilt, lift and deeper shadow on hover and keyboard focus. */
+.card-depth {
+  box-shadow: 0 1px 2px rgb(11 27 51 / 0.06), 0 6px 18px rgb(11 27 51 / 0.07);
+  transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card-depth:hover,
+  .card-depth:focus-within {
+    transform: perspective(900px) translateY(-6px) rotateX(2deg) rotateY(-1.5deg);
+  }
+}
+.card-depth:hover,
+.card-depth:focus-within {
+  box-shadow: 0 4px 8px rgb(11 27 51 / 0.08), 0 20px 36px rgb(11 27 51 / 0.16);
 }

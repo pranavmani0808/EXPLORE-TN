@@ -206,7 +206,7 @@ function SavedPlacesPage() {
 
             {/* Quick Action Buttons */}
             <div className="flex flex-wrap items-center gap-3">
-              <Link to="/explore">
+              <Link to="/places">
                 <Button
                   size="sm"
                   className="rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs px-4 py-2.5 shadow-md shadow-sky-500/20 cursor-pointer"
@@ -375,7 +375,7 @@ function SavedPlacesPage() {
                   </p>
                 </div>
                 {savedPlaces.length === 0 ? (
-                  <Link to="/explore">
+                  <Link to="/places">
                     <Button className="rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs px-5 py-2.5 shadow-md shadow-sky-500/20">
                       <Compass className="size-4 mr-2" />
                       Explore Tamil Nadu Places

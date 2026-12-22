@@ -20,7 +20,6 @@ import { Route as CoastalHeritageRouteImport } from './routes/coastal-heritage'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as DriveRouteImport } from './routes/drive'
-import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as HillEscapesRouteImport } from './routes/hill-escapes'
 import { Route as HillsOfTnRouteImport } from './routes/hills-of-tn'
 import { Route as LoginRouteImport } from './routes/login'
@@ -43,6 +42,7 @@ import { Route as DistrictsIndexRouteImport } from './routes/districts.index'
 import { Route as DistrictsDistrictSlugRouteImport } from './routes/districts.$districtSlug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
+import { Route as ExploreIndexRouteImport } from './routes/explore.index'
 import { Route as ExploreCategoryRouteImport } from './routes/explore.$category'
 import { Route as FollowIdRouteImport } from './routes/follow.$id'
 import { Route as LegalCommunityGuidelinesRouteImport } from './routes/legal.community-guidelines'
@@ -118,11 +118,6 @@ const DiscoverRoute = DiscoverRouteImport.update({
 const DriveRoute = DriveRouteImport.update({
   id: '/drive',
   path: '/drive',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HillEscapesRoute = HillEscapesRouteImport.update({
@@ -235,10 +230,15 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExploreIndexRoute = ExploreIndexRouteImport.update({
+  id: '/explore/',
+  path: '/explore/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreCategoryRoute = ExploreCategoryRouteImport.update({
-  id: '/$category',
-  path: '/$category',
-  getParentRoute: () => ExploreRoute,
+  id: '/explore/$category',
+  path: '/explore/$category',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const FollowIdRoute = FollowIdRouteImport.update({
   id: '/follow/$id',
@@ -354,7 +354,6 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
   '/drive': typeof DriveRoute
-  '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
   '/login': typeof LoginRoute
@@ -398,6 +397,7 @@ export interface FileRoutesByFullPath {
   '/trip/$id': typeof TripIdRoute
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -411,7 +411,6 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
   '/drive': typeof DriveRoute
-  '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
   '/login': typeof LoginRoute
@@ -455,6 +454,7 @@ export interface FileRoutesByTo {
   '/trip/$id': typeof TripIdRoute
   '/districts': typeof DistrictsIndexRoute
   '/events': typeof EventsIndexRoute
+  '/explore': typeof ExploreIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -469,7 +469,6 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/discover': typeof DiscoverRoute
   '/drive': typeof DriveRoute
-  '/explore': typeof ExploreRouteWithChildren
   '/hill-escapes': typeof HillEscapesRoute
   '/hills-of-tn': typeof HillsOfTnRoute
   '/login': typeof LoginRoute
@@ -513,6 +512,7 @@ export interface FileRoutesById {
   '/trip/$id': typeof TripIdRoute
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/explore/': typeof ExploreIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -528,7 +528,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/discover'
     | '/drive'
-    | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
     | '/login'
@@ -572,6 +571,7 @@ export interface FileRouteTypes {
     | '/trip/$id'
     | '/districts/'
     | '/events/'
+    | '/explore/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -585,7 +585,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/discover'
     | '/drive'
-    | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
     | '/login'
@@ -629,6 +628,7 @@ export interface FileRouteTypes {
     | '/trip/$id'
     | '/districts'
     | '/events'
+    | '/explore'
   id:
     | '__root__'
     | '/'
@@ -642,7 +642,6 @@ export interface FileRouteTypes {
     | '/community'
     | '/discover'
     | '/drive'
-    | '/explore'
     | '/hill-escapes'
     | '/hills-of-tn'
     | '/login'
@@ -686,6 +685,7 @@ export interface FileRouteTypes {
     | '/trip/$id'
     | '/districts/'
     | '/events/'
+    | '/explore/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -700,7 +700,6 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   DiscoverRoute: typeof DiscoverRoute
   DriveRoute: typeof DriveRoute
-  ExploreRoute: typeof ExploreRouteWithChildren
   HillEscapesRoute: typeof HillEscapesRoute
   HillsOfTnRoute: typeof HillsOfTnRoute
   LoginRoute: typeof LoginRoute
@@ -721,6 +720,7 @@ export interface RootRouteChildren {
   WesternGhatsRoute: typeof WesternGhatsRoute
   DistrictsDistrictSlugRoute: typeof DistrictsDistrictSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
+  ExploreCategoryRoute: typeof ExploreCategoryRoute
   FollowIdRoute: typeof FollowIdRoute
   LegalCommunityGuidelinesRoute: typeof LegalCommunityGuidelinesRoute
   LegalCookiesRoute: typeof LegalCookiesRoute
@@ -742,6 +742,7 @@ export interface RootRouteChildren {
   TripIdRoute: typeof TripIdRoute
   DistrictsIndexRoute: typeof DistrictsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  ExploreIndexRoute: typeof ExploreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -821,13 +822,6 @@ declare module '@tanstack/react-router' {
       path: '/drive'
       fullPath: '/drive'
       preLoaderRoute: typeof DriveRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hill-escapes': {
@@ -984,12 +978,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore/': {
+      id: '/explore/'
+      path: '/explore'
+      fullPath: '/explore/'
+      preLoaderRoute: typeof ExploreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore/$category': {
       id: '/explore/$category'
-      path: '/$category'
+      path: '/explore/$category'
       fullPath: '/explore/$category'
       preLoaderRoute: typeof ExploreCategoryRouteImport
-      parentRoute: typeof ExploreRoute
+      parentRoute: typeof rootRouteImport
     }
     '/follow/$id': {
       id: '/follow/$id'
@@ -1134,17 +1135,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface ExploreRouteChildren {
-  ExploreCategoryRoute: typeof ExploreCategoryRoute
-}
-
-const ExploreRouteChildren: ExploreRouteChildren = {
-  ExploreCategoryRoute: ExploreCategoryRoute,
-}
-
-const ExploreRouteWithChildren =
-  ExploreRoute._addFileChildren(ExploreRouteChildren)
-
 interface SettingsRouteChildren {
   SettingsSecurityRoute: typeof SettingsSecurityRoute
 }
@@ -1169,7 +1159,6 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   DiscoverRoute: DiscoverRoute,
   DriveRoute: DriveRoute,
-  ExploreRoute: ExploreRouteWithChildren,
   HillEscapesRoute: HillEscapesRoute,
   HillsOfTnRoute: HillsOfTnRoute,
   LoginRoute: LoginRoute,
@@ -1190,6 +1179,7 @@ const rootRouteChildren: RootRouteChildren = {
   WesternGhatsRoute: WesternGhatsRoute,
   DistrictsDistrictSlugRoute: DistrictsDistrictSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
+  ExploreCategoryRoute: ExploreCategoryRoute,
   FollowIdRoute: FollowIdRoute,
   LegalCommunityGuidelinesRoute: LegalCommunityGuidelinesRoute,
   LegalCookiesRoute: LegalCookiesRoute,
@@ -1211,6 +1201,7 @@ const rootRouteChildren: RootRouteChildren = {
   TripIdRoute: TripIdRoute,
   DistrictsIndexRoute: DistrictsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  ExploreIndexRoute: ExploreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

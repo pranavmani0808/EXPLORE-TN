@@ -4,7 +4,7 @@ test.describe("ExploreTN Animation & Scroll Performance Audit", () => {
   const routesToTest = [
     { name: "Ariyalur District Page", path: "/districts/ariyalur" },
     { name: "Madurai District Page", path: "/districts/madurai" },
-    { name: "Explore Map Page", path: "/explore" },
+    { name: "Explore Map Page", path: "/places" },
     { name: "Home Page", path: "/" },
   ];
 
