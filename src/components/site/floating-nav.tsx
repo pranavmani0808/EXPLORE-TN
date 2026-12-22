@@ -136,12 +136,17 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b bg-white font-sans transition-shadow duration-200",
-        scrolled ? "border-border shadow-[0_4px_20px_rgb(11_27_51/0.08)]" : "border-transparent",
-      )}
+      // The strip around the bar lets clicks through to the page.
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 font-sans sm:px-4"
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6">
+      <div
+        className={cn(
+          "pointer-events-auto mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 rounded-2xl border border-border bg-white px-3 transition-shadow duration-200 motion-reduce:transition-none sm:px-4",
+          scrolled
+            ? "shadow-[0_12px_32px_rgb(11_27_51/0.18)]"
+            : "shadow-[0_6px_20px_rgb(11_27_51/0.1)]",
+        )}
+      >
         <div className="flex items-center gap-2 xl:gap-6">
           <Link
             to="/"
