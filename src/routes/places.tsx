@@ -1,5 +1,13 @@
 import { getDistrictBySlug } from "@/lib/data/districts";
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
@@ -43,6 +51,11 @@ import {
   getStoredUserLocation,
   getUserHomeLocation,
 } from "@/lib/user-location-manager";
+
+// Its data (guides, district boundaries) is large, and only a page about one town needs it.
+const TownOverview = lazy(() =>
+  import("@/components/site/town-overview").then((m) => ({ default: m.TownOverview })),
+);
 
 export const Route = createFileRoute("/places")({
   validateSearch: (search: Record<string, unknown>): { q?: string; interest?: InterestKey } => {
@@ -271,8 +284,11 @@ function PlacesPage() {
     go(text);
   };
 
+  // "Kanyakumari" is found as its district, "Kanniyakumari".
   const featured = destination
-    ? DESTINATIONS.find((d) => d.name.toLowerCase() === destination.name.toLowerCase())
+    ? DESTINATIONS.find((d) =>
+        [destination.name, q].some((n) => n?.toLowerCase() === d.name.toLowerCase()),
+      )
     : undefined;
 
   return (
@@ -387,6 +403,23 @@ function PlacesPage() {
               >
                 {t("Show all kinds of places around {town}", { town: destination.name })}
               </Link>
+            )}
+            {destination.centre && !interest && (
+              <Suspense
+                fallback={
+                  <p role="status" className="min-h-[60vh] pt-10 text-center text-slate-600">
+                    {t("Loading...")}
+                  </p>
+                }
+              >
+                <TownOverview
+                  key={destination.name}
+                  name={featured?.name ?? destination.name}
+                  typed={q ?? destination.name}
+                  centre={destination.centre}
+                  spots={spots!}
+                />
+              </Suspense>
             )}
             {groups.length > 1 && (
               <nav

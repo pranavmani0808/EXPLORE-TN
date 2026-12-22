@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Phone, TriangleAlert } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import {
   BulletList,
   FOCUS,
@@ -9,9 +8,9 @@ import {
   mapsSearch,
   RowList,
 } from "@/components/site/guide-parts";
+import { AirNow, Notices, WeatherNow } from "@/components/site/live-conditions";
 import { PHOTOS } from "@/lib/data/place-guides/photos";
 import type { HillCategory, HillGuide, HillSpot } from "@/lib/data/place-guides/types";
-import { fetchAirQuality, fetchConditions } from "@/lib/place-conditions";
 
 export const HILL_SECTIONS = [
   ["now", "Right now"],
@@ -120,130 +119,18 @@ export function HillGuideSections({ guide }: { guide: HillGuide }) {
 }
 
 function RightNow({ guide }: { guide: HillGuide }) {
-  const weather = useQuery({
-    queryKey: ["guide-weather", guide.slug],
-    queryFn: () => fetchConditions(guide.lat, guide.lng),
-    staleTime: 10 * 60_000,
-    retry: 1,
-  });
-  const air = useQuery({
-    queryKey: ["guide-air", guide.slug],
-    queryFn: () => fetchAirQuality(guide.lat, guide.lng),
-    staleTime: 10 * 60_000,
-    retry: 1,
-  });
-  const w = weather.data;
-
   return (
     <GuideSection id="now" title={`${guide.name} right now`}>
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-        <div aria-live="polite">
-          <h3 className="text-h3 font-bold">Weather</h3>
-          {w ? (
-            <>
-              <p className="mt-2 flex items-baseline gap-3">
-                <span className="text-h1 font-extrabold">{w.now.temp}°C</span>
-                <span className="text-body text-slate-700">{w.now.sky}</span>
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                Feels like {w.now.feels}°C. Humidity {w.now.humidity}%. Wind {w.now.wind} km/h.
-              </p>
-              <ul className="mt-5 grid grid-cols-5 gap-2 text-center">
-                {w.days.map((d, i) => (
-                  <li key={d.date} className="rounded-xl bg-sky-50 px-1 py-3">
-                    <p className="text-caption text-slate-600">
-                      {i === 0
-                        ? "Today"
-                        : new Date(`${d.date}T00:00:00Z`).toLocaleDateString("en-IN", {
-                            weekday: "short",
-                            timeZone: "UTC",
-                          })}
-                    </p>
-                    <p className="mt-1 text-body font-bold">{d.max}°</p>
-                    <p className="text-sm text-slate-600">{d.min}°</p>
-                    {d.rainChance != null && (
-                      <p className="mt-1 text-caption text-[#0670B8]">
-                        {d.rainChance}%<span className="sr-only"> chance of rain</span>
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-caption text-slate-600">
-                High, low and chance of rain. Open-Meteo, as of {w.at}.
-              </p>
-            </>
-          ) : (
-            <LoadState failed={weather.isError} retry={() => weather.refetch()} what="weather" />
-          )}
-        </div>
-        <div aria-live="polite">
-          <h3 className="text-h3 font-bold">Air quality</h3>
-          {air.data ? (
-            <>
-              <p className="mt-2 flex items-baseline gap-3">
-                <span className="text-h1 font-extrabold">{air.data.aqi}</span>
-                <span className="text-body text-slate-700">{air.data.level}</span>
-              </p>
-              <p className="mt-1 text-sm text-slate-600">
-                US AQI. Lower is cleaner, and under 50 is good. PM2.5 is {air.data.pm25} and PM10 is{" "}
-                {air.data.pm10} µg/m³.
-              </p>
-              <p className="mt-3 text-body text-slate-700">{air.data.advice}</p>
-            </>
-          ) : (
-            <LoadState failed={air.isError} retry={() => air.refetch()} what="air quality" />
-          )}
-          <p className="mt-3 text-caption text-slate-600">{guide.air}</p>
-        </div>
+        <WeatherNow lat={guide.lat} lng={guide.lng} />
+        <AirNow lat={guide.lat} lng={guide.lng} note={guide.air} />
       </div>
-
       {guide.notices.length > 0 && (
-        <div className="mt-8 rounded-2xl bg-amber-50 p-5">
-          <h3 className="flex items-center gap-2 text-h3 font-bold">
-            <TriangleAlert className="size-5 text-amber-700" aria-hidden /> Before you leave home
-          </h3>
-          <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
-            {guide.notices.map((n) => (
-              <div key={n.title}>
-                <dt className="text-body font-semibold">{n.title}</dt>
-                <dd className="mt-1 text-body text-slate-700">
-                  {n.text}
-                  {n.url && (
-                    <a
-                      href={n.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`flex min-h-11 w-fit items-center gap-1 text-sm font-semibold ${LINK}`}
-                    >
-                      {n.title === "E-pass needed" ? "Get the e-pass" : "Read more"}
-                      <ArrowUpRight className="size-3.5" aria-hidden />
-                    </a>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <div className="mt-8">
+          <Notices notices={guide.notices} />
         </div>
       )}
     </GuideSection>
-  );
-}
-
-function LoadState({ failed, retry, what }: { failed: boolean; retry: () => void; what: string }) {
-  if (!failed)
-    return <p className="mt-2 min-h-40 text-body text-slate-600">Loading live {what}…</p>;
-  return (
-    <p className="mt-2 text-body text-slate-700">
-      Live {what} did not load.{" "}
-      <button
-        type="button"
-        onClick={retry}
-        className={`min-h-11 cursor-pointer font-semibold ${LINK}`}
-      >
-        Try again
-      </button>
-    </p>
   );
 }
 

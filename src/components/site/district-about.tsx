@@ -122,7 +122,16 @@ export function PlanTrip({ name, centre }: { name: string; centre: [number, numb
   );
 }
 
-export function Season({ climate, heightM }: { climate: number[][]; heightM: number }) {
+export function Season({
+  climate,
+  heightM,
+  narrow,
+}: {
+  climate: number[][];
+  heightM: number;
+  /** Half a page wide, so never twelve months in one row. */
+  narrow?: boolean;
+}) {
   const t = useT();
   const { lang } = useLang();
   const month = (i: number, style: "short" | "long") =>
@@ -141,7 +150,9 @@ export function Season({ climate, heightM }: { climate: number[][]; heightM: num
         )}
         {t("Most rain:")} <strong>{month(wettest, "long")}</strong>.
       </p>
-      <ol className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
+      <ol
+        className={`mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 ${narrow ? "" : "lg:grid-cols-12"}`}
+      >
         {climate.map(([high, low, rain], i) => (
           <li
             key={i}

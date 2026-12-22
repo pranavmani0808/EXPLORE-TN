@@ -55,7 +55,8 @@ import { currentSlug } from "@/lib/place-redirects";
 import { withPages } from "@/lib/town-places";
 import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
-import { pinIcon, pinIconUrl, pinSize, pinsAt, rankPlaces, type PinIcon } from "@/lib/map-pins";
+import { pinIconUrl, pinsAt, rankPlaces, type PinIcon } from "@/lib/map-pins";
+import { drawPlacePins } from "@/lib/place-pins";
 import { getActiveTrip } from "@/lib/trip-store";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
@@ -408,56 +409,13 @@ function MapPage() {
     const map = mapRef.current;
     // A trip shows only its own stops and road.
     if (!mapReady || !L || !map || planning) return;
-    const layer = L.layerGroup().addTo(map);
     const ranked = rankPlaces(shownSpots);
-    let zoom = -1;
-    let groups: ReturnType<typeof pinsAt<DistrictSpot>> = [];
-    const draw = () => {
-      if (map.getZoom() !== zoom) {
-        zoom = map.getZoom();
-        groups = pinsAt(
-          ranked,
-          zoom,
-          (s) => map.project([s.latitude, s.longitude], zoom),
-          group === "all",
-        );
-      }
-      layer.clearLayers();
-      const size = pinSize(zoom);
-      const view = map.getBounds().pad(0.2);
-      for (const { place: s, hidden } of groups) {
-        if (!view.contains([s.latitude, s.longitude])) continue;
-        const more = hidden.length
-          ? `<span class="map-pin-more" aria-hidden="true">+${hidden.length}</span>`
-          : "";
-        const label = hidden.length
-          ? `${nameOf(s)}, ${t("{n} more places here", { n: hidden.length })}`
-          : nameOf(s);
-        const marker = L.marker([s.latitude, s.longitude], {
-          icon: L.divIcon({
-            className: "map-pin",
-            iconSize: [size, size],
-            iconAnchor: [size / 2, size * 0.92],
-            html: `<img src="${pinIconUrl(pinIcon(s))}" alt="" width="${size}" height="${size}" draggable="false" />${more}`,
-          }),
-          // Lower on the screen is nearer, so it is drawn in front.
-          riseOnHover: true,
-        })
-          .bindTooltip(escapeHtml(label), { direction: "top", offset: [0, -size * 0.85] })
-          .on("click", () => {
-            if (hidden.length) map.flyTo([s.latitude, s.longitude], Math.min(zoom + 2, 18));
-            else setPicked(s);
-          })
-          .addTo(layer);
-        marker.getElement()?.setAttribute("aria-label", label);
-      }
-    };
-    draw();
-    map.on("moveend", draw);
-    return () => {
-      map.off("moveend", draw);
-      layer.remove();
-    };
+    return drawPlacePins(L, map, {
+      groupsAt: (zoom, at) => pinsAt(ranked, zoom, at, group === "all"),
+      label: (s, more) =>
+        more ? `${nameOf(s)}, ${t("{n} more places here", { n: more })}` : nameOf(s),
+      onPick: setPicked,
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mapReady, shownSpots, group, lang, planning]);
 
