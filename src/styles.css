@@ -391,3 +391,26 @@
   --success-border: #bae6fd;
   --success-text: #075a93;
 }
+
+/* The 3D place icons on /map. */
+.leaflet-container .leaflet-marker-pane .map-pin img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgb(15 35 60 / 0.35));
+  transition: transform 0.15s ease-out;
+  transform-origin: bottom;
+}
+.leaflet-container .map-pin:hover img,
+.leaflet-container .map-pin:focus-visible img {
+  transform: scale(1.2);
+}
+.map-pin-more {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #0b1b33;
+  color: #fff;
+  font: 700 12px/18px var(--font-sans, sans-serif);
+}

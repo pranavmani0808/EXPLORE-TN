@@ -55,6 +55,7 @@ import { currentSlug } from "@/lib/place-redirects";
 import { withPages } from "@/lib/town-places";
 import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
+import { pinIcon, pinIconUrl, pinSize, pinsAt, rankPlaces, type PinIcon } from "@/lib/map-pins";
 import { getActiveTrip } from "@/lib/trip-store";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
@@ -100,14 +101,13 @@ function suggestionsFor(query: string, list: TnPlaceList | null): PlaceSuggestio
 const LOCATION_WAIT_MS = 5000;
 
 /** Pin groups, the same ones the place pages use. */
-const PIN_GROUPS: { id: DistrictSpot["category"]; label: string; color: string }[] = [
-  { id: "temples", label: "Temples", color: "#b45309" },
-  { id: "falls", label: "Waterfalls", color: "#0369a1" },
-  { id: "hills", label: "Hills", color: "#15803d" },
-  { id: "food-spots", label: "Food and markets", color: "#be123c" },
-  { id: "beaches", label: "Beaches", color: "#0e7490" },
+const PIN_GROUPS: { id: DistrictSpot["category"]; label: string; icon: PinIcon }[] = [
+  { id: "temples", label: "Temples", icon: "temple" },
+  { id: "falls", label: "Waterfalls", icon: "falls" },
+  { id: "hills", label: "Hills", icon: "hills" },
+  { id: "food-spots", label: "Food and markets", icon: "food" },
+  { id: "beaches", label: "Beaches", icon: "beaches" },
 ];
-const OTHER_PIN = "#475569";
 const groupOf = (s: DistrictSpot) => (s.category === "thrift-streets" ? "food-spots" : s.category);
 
 function PlaceBox({
@@ -408,29 +408,58 @@ function MapPage() {
     const map = mapRef.current;
     // A trip shows only its own stops and road.
     if (!mapReady || !L || !map || planning) return;
-    const renderer = L.canvas({ padding: 0.3 });
-    const layer = L.layerGroup();
-    for (const s of shownSpots) {
-      const color = PIN_GROUPS.find((g) => g.id === groupOf(s))?.color ?? OTHER_PIN;
-      L.circleMarker([s.latitude, s.longitude], {
-        renderer,
-        radius: 6,
-        color: "#fff",
-        weight: 1.5,
-        fillColor: color,
-        fillOpacity: 0.95,
-      })
-        .bindTooltip(escapeHtml(nameOf(s)))
-        .on("click", () => setPicked(s))
-        .addTo(layer);
-    }
-    layer.addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    const ranked = rankPlaces(shownSpots);
+    let zoom = -1;
+    let groups: ReturnType<typeof pinsAt<DistrictSpot>> = [];
+    const draw = () => {
+      if (map.getZoom() !== zoom) {
+        zoom = map.getZoom();
+        groups = pinsAt(
+          ranked,
+          zoom,
+          (s) => map.project([s.latitude, s.longitude], zoom),
+          group === "all",
+        );
+      }
+      layer.clearLayers();
+      const size = pinSize(zoom);
+      const view = map.getBounds().pad(0.2);
+      for (const { place: s, hidden } of groups) {
+        if (!view.contains([s.latitude, s.longitude])) continue;
+        const more = hidden.length
+          ? `<span class="map-pin-more" aria-hidden="true">+${hidden.length}</span>`
+          : "";
+        const label = hidden.length
+          ? `${nameOf(s)}, ${t("{n} more places here", { n: hidden.length })}`
+          : nameOf(s);
+        const marker = L.marker([s.latitude, s.longitude], {
+          icon: L.divIcon({
+            className: "map-pin",
+            iconSize: [size, size],
+            iconAnchor: [size / 2, size * 0.92],
+            html: `<img src="${pinIconUrl(pinIcon(s))}" alt="" width="${size}" height="${size}" draggable="false" />${more}`,
+          }),
+          // Lower on the screen is nearer, so it is drawn in front.
+          riseOnHover: true,
+        })
+          .bindTooltip(escapeHtml(label), { direction: "top", offset: [0, -size * 0.85] })
+          .on("click", () => {
+            if (hidden.length) map.flyTo([s.latitude, s.longitude], Math.min(zoom + 2, 18));
+            else setPicked(s);
+          })
+          .addTo(layer);
+        marker.getElement()?.setAttribute("aria-label", label);
+      }
+    };
+    draw();
+    map.on("moveend", draw);
     return () => {
+      map.off("moveend", draw);
       layer.remove();
-      renderer.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, shownSpots, lang, planning]);
+  }, [mapReady, shownSpots, group, lang, planning]);
 
   useEffect(() => {
     const L = Lref.current;
@@ -464,10 +493,7 @@ function MapPage() {
       const last = i === plan.length - 1;
       if (i === 0 && !start) return; // "Your location" already has the blue dot
       L.marker([s.lat, s.lng], {
-        icon: pin(
-          i === 0 ? "#0284C7" : last ? "#dc2626" : "#f59e0b",
-          String(start ? i + 1 : i),
-        ),
+        icon: pin(i === 0 ? "#0284C7" : last ? "#dc2626" : "#f59e0b", String(start ? i + 1 : i)),
       })
         .bindTooltip(escapeHtml(s.name))
         .addTo(group);
@@ -763,24 +789,21 @@ function MapPage() {
             aria-label={planning ? t("Places along the way") : t("Show on the map")}
             className={`flex gap-1.5 overflow-x-auto pb-1 ${fold}`}
           >
-            {[{ id: "all" as const, label: "All places", color: OTHER_PIN }, ...PIN_GROUPS].map(
-              (g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  aria-pressed={group === g.id}
-                  onClick={() => setGroup(g.id)}
-                  className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-sky-600 aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white"
-                >
-                  <span
-                    className="size-2.5 rounded-full ring-1 ring-white"
-                    style={{ background: g.color }}
-                    aria-hidden
-                  />
-                  {t(g.label)}
-                </button>
-              ),
-            )}
+            {[
+              { id: "all" as const, label: "All places", icon: "other" as const },
+              ...PIN_GROUPS,
+            ].map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                aria-pressed={group === g.id}
+                onClick={() => setGroup(g.id)}
+                className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-sky-600 aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white"
+              >
+                <img src={pinIconUrl(g.icon)} alt="" width={24} height={24} />
+                {t(g.label)}
+              </button>
+            ))}
           </div>
 
           {route && along.length > 0 && (
