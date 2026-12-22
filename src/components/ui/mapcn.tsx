@@ -557,6 +557,13 @@ export interface MapControlsProps {
   className?: string;
 }
 
+/** "dark" is the plain road map; only its frame is dark. */
+const MAP_STYLE_LABEL: Record<MapStyle, string> = {
+  dark: "Map",
+  outdoors: "Terrain",
+  satellite: "Satellite",
+};
+
 export function MapControls({ position = "top-right", className }: MapControlsProps) {
   const { setZoom, style, setStyle, resetView } = useMap();
 
@@ -607,7 +614,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
                 : "text-slate-600 hover:text-slate-900",
             )}
           >
-            {s}
+            {MAP_STYLE_LABEL[s]}
           </button>
         ))}
       </div>

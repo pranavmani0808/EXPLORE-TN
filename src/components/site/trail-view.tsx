@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { MapPin, Route as RouteIcon } from "lucide-react";
+import { MapPin, RotateCcw, Route as RouteIcon } from "lucide-react";
 import { StateTag } from "@/components/site/state-tag";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +18,7 @@ import type { Trail } from "@/lib/data/trails";
 import { encodeStops } from "@/lib/live-navigation";
 import { CHENNAI } from "@/lib/road-route";
 import { fetchTrailRoadRoute } from "@/lib/trail-road-route";
+import { cn } from "@/lib/utils";
 
 export interface TrailViewStop {
   slug: string | undefined;
@@ -35,6 +37,8 @@ export interface TrailViewStop {
 export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop[] }) {
   const { lang } = useLang();
   const t = useT();
+  const [focused, setFocused] = useState<number>();
+  const [fitKey, setFitKey] = useState(0);
   const road = trail.kind === "road";
   const points = stops.map((s): [number, number] => [s.latitude, s.longitude]);
   const route = useQuery({
@@ -82,28 +86,88 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
       </header>
 
       {points.length > 0 && (
-        <div className="h-[440px] overflow-hidden rounded-3xl border border-slate-200">
-          <Map
-            center={points[0]!}
-            zoom={8}
-            fitPoints={road ? [CHENNAI, ...points] : points}
-            style="outdoors"
-            className="size-full"
-          >
-            <MapControls position="top-right" />
-            {line && line.length > 1 && <MapRoute coordinates={line} color="#075985" weight={4} />}
-            {stops.map((s, i) => (
-              <MapMarker key={s.name} latitude={s.latitude} longitude={s.longitude}>
-                <MarkerContent>
-                  <span className="flex size-8 items-center justify-center rounded-full bg-sky-800 text-sm font-bold text-white shadow-md ring-2 ring-white">
-                    {i + 1}
-                  </span>
-                </MarkerContent>
-                <MarkerTooltip>{nameOf(s)}</MarkerTooltip>
-              </MapMarker>
-            ))}
-          </Map>
-        </div>
+        <section aria-labelledby="trail-map">
+          <h2 id="trail-map" className="font-display text-2xl font-bold">
+            {t("Trail map")}
+          </h2>
+          <div className="mt-5 grid gap-5 lg:h-[36rem] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+            <div className="flex max-h-96 flex-col rounded-3xl border border-sky-100 bg-white p-4 shadow-sm lg:max-h-none lg:min-h-0">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <p className="text-sm text-slate-700">{t("Tap a stop to see it on the map")}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFocused(undefined);
+                    setFitKey(fitKey + 1);
+                  }}
+                  className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-sky-800 hover:bg-sky-50"
+                >
+                  {t("Whole trail")} <RotateCcw className="size-4" aria-hidden />
+                </button>
+              </div>
+              <ol className="mt-3 flex-1 space-y-2.5 overflow-y-auto p-0.5">
+                {stops.map((s, i) => (
+                  <li key={s.name}>
+                    <button
+                      type="button"
+                      aria-pressed={i === focused}
+                      onClick={() => setFocused(i)}
+                      className="group flex w-full cursor-pointer gap-3 rounded-2xl border border-slate-200 p-3 text-left hover:border-sky-300 aria-pressed:border-sky-500 aria-pressed:bg-sky-50"
+                    >
+                      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sky-100 text-sm font-bold text-sky-800 group-aria-pressed:bg-primary group-aria-pressed:text-primary-foreground">
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block font-bold text-slate-900">{nameOf(s)}</span>
+                        <span className="block text-xs text-slate-600">{s.district}</span>
+                        {s.tagline && (
+                          <span className="mt-0.5 line-clamp-1 text-sm text-slate-700">
+                            {s.tagline}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="h-[440px] overflow-hidden rounded-3xl border border-slate-200 lg:h-auto">
+              <Map
+                center={points[focused ?? 0]!}
+                zoom={focused === undefined ? 8 : 12}
+                fitKey={fitKey}
+                fitPoints={road ? [CHENNAI, ...points] : points}
+                style="dark"
+                className="size-full"
+              >
+                <MapControls position="top-right" />
+                {line && line.length > 1 && (
+                  <MapRoute coordinates={line} color="#075985" weight={4} />
+                )}
+                {stops.map((s, i) => (
+                  <MapMarker
+                    key={s.name}
+                    latitude={s.latitude}
+                    longitude={s.longitude}
+                    onClick={() => setFocused(i)}
+                  >
+                    <MarkerContent>
+                      <span
+                        className={cn(
+                          "flex items-center justify-center rounded-full text-sm font-bold text-white shadow-md ring-2 ring-white",
+                          i === focused ? "size-11 bg-sky-900" : "size-8 bg-sky-600",
+                        )}
+                      >
+                        {i + 1}
+                      </span>
+                    </MarkerContent>
+                    <MarkerTooltip>{nameOf(s)}</MarkerTooltip>
+                  </MapMarker>
+                ))}
+              </Map>
+            </div>
+          </div>
+        </section>
       )}
 
       <section aria-labelledby="trail-stops">

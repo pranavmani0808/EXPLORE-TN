@@ -50,7 +50,7 @@ test.describe('Explore TN Website Tests', () => {
 
   // TC_NAV_001: Navigation to Destinations / Places page
   test('TC_NAV_001: should navigate to Destinations/Places page via navigation link', async ({ page }) => {
-    await page.getByRole('button', { name: 'Destinations' }).click();
+    await page.getByRole('button', { name: 'Destinations' }).hover();
     await page.getByRole('link', { name: 'Waterfalls', exact: true }).first().click();
     await expect(page).toHaveURL(/\/places\?interest=falls/);
   });
@@ -66,7 +66,7 @@ test.describe('Explore TN Website Tests', () => {
 
   // TC_NAV_003: Return to home page by clicking website logo
   test('TC_NAV_003: should return to home page when clicking brand logo', async ({ page }) => {
-    await page.goto(`${baseURL}/explore`, { waitUntil: 'load' });
+    await page.goto(`${baseURL}/places`, { waitUntil: 'load' });
     await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/.*\/places/);
 

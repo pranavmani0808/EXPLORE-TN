@@ -7,7 +7,7 @@ export const SITE_COUNTS_PATH = "/api/v1/site-counts";
 export const MIN_STORIES = 3;
 
 export interface SiteCounts {
-  /** All places in the database. */
+  /** Places in Tamil Nadu; the database also has some in the neighbouring states. */
   places: number;
   /** Places in the database for each interest. */
   interests: Record<InterestKey, number>;

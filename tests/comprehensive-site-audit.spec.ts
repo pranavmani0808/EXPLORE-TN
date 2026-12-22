@@ -93,10 +93,10 @@ test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
     }
   });
 
-  test("3. Old Explore addresses open the matching Places page", async ({ page }) => {
+  test("3. Explore addresses open Map Explorer or the matching page", async ({ page }) => {
     for (const [from, to] of [
-      ["/explore", /\/places$/],
-      ["/explore?category=waterfall", /\/places\?interest=falls/],
+      ["/explore", /\/explore$/],
+      ["/explore?category=waterfall", /\/explore\?category=/],
       ["/explore/temples", /\/places\?interest=temples/],
       ["/explore/arupadai", /\/trails\/arupadai-veedu/],
     ] as const) {
