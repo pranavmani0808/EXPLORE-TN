@@ -1,13 +1,20 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
+import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell, PageHeader } from "@/components/site/app-shell";
+import { AppShell } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
 import type { DistrictSpot } from "@/lib/data/districts";
+import thanjavurImg from "@/assets/thanjavur-temple-gateway.jpg";
+import catBeaches from "@/assets/cat-beaches.jpg";
+import catCamping from "@/assets/cat-camping.jpg";
+import catFood from "@/assets/cat-food.jpg";
+import catTemples from "@/assets/cat-temples.jpg";
+import catWaterfalls from "@/assets/cat-waterfalls.jpg";
 import {
+  PLACE_GROUPS,
   byDistance,
   groupByCategory,
   placesForDestination,
@@ -56,6 +63,89 @@ export const Route = createFileRoute("/places")({
   component: PlacesPage,
 });
 
+// Wikimedia Commons photos the site already uses for these places (see the place data files).
+const commons = (path: string, width = 1280) =>
+  // Commons only serves standard widths (960, 1280...).
+  `https://upload.wikimedia.org/wikipedia/commons/thumb/${path}/${width}px-${path.split("/").pop()}`;
+
+const HERO_SLIDES = [
+  { src: thanjavurImg, caption: "Brihadeeswarar Temple, Thanjavur" },
+  {
+    src: commons("d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg"),
+    caption: "Kodaikanal Lake in the morning mist",
+  },
+  {
+    src: commons("2/2a/Mist_Mountains_Courtallam_TN_Jan22_R16_05490.jpg"),
+    caption: "Western Ghats above Courtallam",
+  },
+  {
+    src: commons("5/5b/Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg"),
+    caption: "Vivekananda Rock, Kanyakumari",
+  },
+];
+
+const DESTINATIONS = [
+  {
+    name: "Ooty",
+    tagline: "Lakes, tea and the toy train",
+    image: commons("c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg", 960),
+  },
+  {
+    name: "Kodaikanal",
+    tagline: "Misty lake and pine forests",
+    image: commons("d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg", 960),
+  },
+  {
+    name: "Munnar",
+    tagline: "Rolling tea estates",
+    image: commons("b/b9/Munnar_Overview.jpg", 960),
+  },
+  {
+    name: "Madurai",
+    tagline: "The temple city",
+    image: commons(
+      "e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+      960,
+    ),
+  },
+  {
+    name: "Kanyakumari",
+    tagline: "Where three seas meet",
+    image: commons("5/5b/Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg", 960),
+  },
+  {
+    name: "Mahabalipuram",
+    tagline: "Shore temples and rock art",
+    image: commons("7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg", 960),
+  },
+  {
+    name: "Valparai",
+    tagline: "Hairpin bends and tea",
+    image: commons("1/12/Tea_Estates_in_Valparai.jpg", 960),
+  },
+  {
+    name: "Yercaud",
+    tagline: "The jewel of the Shevaroys",
+    image: commons("0/0e/Yercaud_lake.jpg", 960),
+  },
+];
+
+const MOODS = [
+  { key: "falls", label: "Waterfalls", image: catWaterfalls, cats: ["falls"] },
+  { key: "hills", label: "Hills & views", image: catCamping, cats: ["hill", "viewpoint"] },
+  { key: "temples", label: "Temples", image: catTemples, cats: ["temple"] },
+  { key: "beaches", label: "Beaches", image: catBeaches, cats: ["beach"] },
+  {
+    key: "heritage",
+    label: "Heritage & forts",
+    image: thanjavurImg,
+    cats: ["heritage", "fort", "museum"],
+  },
+  { key: "food", label: "Food & markets", image: catFood, cats: ["market"] },
+];
+
+const GROUP_LABEL = new Map(PLACE_GROUPS);
+
 function PlacesPage() {
   const { q } = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -76,23 +166,45 @@ function PlacesPage() {
   );
   const total = groups.reduce((n, g) => n + g.places.length, 0);
 
+  const go = (place: string) => {
+    navigate({ search: place.trim() ? { q: place.trim() } : {} });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const onSearch = (e: FormEvent) => {
     e.preventDefault();
-    navigate({ search: text.trim() ? { q: text.trim() } : {} });
+    go(text);
   };
+
+  const featured = destination
+    ? DESTINATIONS.find((d) => d.name.toLowerCase() === destination.name.toLowerCase())
+    : undefined;
 
   return (
     <AppShell>
-      <PageHeader
-        eyebrow="Explore"
-        title="Where do you want to go?"
-        description="Type a destination to see its waterfalls, viewpoints, lakes, temples and more, grouped by category."
-      />
-      <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <form onSubmit={onSearch} role="search" className="flex gap-2">
+      <Hero
+        key={featured?.name ?? "all"}
+        compact={!!destination}
+        image={featured?.image}
+        eyebrow={destination ? "Explore" : "Explore Tamil Nadu & beyond"}
+        title={destination ? `Explore ${destination.name}` : "Where do you want to go?"}
+        description={
+          destination
+            ? catalogue.data
+              ? total
+                ? `${total} ${total === 1 ? "place" : "places"} in ${groups.length} ${groups.length === 1 ? "category" : "categories"}, grouped by what you would like to see.`
+                : `We have no places listed for ${destination.name} yet.`
+              : "Finding places..."
+            : "Misty hills, temple towns, hidden waterfalls and quiet beaches. Pick a place and we'll show you everything worth seeing around it."
+        }
+      >
+        <form
+          onSubmit={onSearch}
+          role="search"
+          className="flex gap-2 rounded-full bg-white/95 p-1.5 shadow-2xl shadow-black/30 ring-1 ring-white/60 backdrop-blur"
+        >
           <div className="relative flex-1">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400"
               aria-hidden
             />
             <input
@@ -101,18 +213,34 @@ function PlacesPage() {
               onChange={(e) => setText(e.target.value)}
               maxLength={80}
               aria-label="Destination"
-              placeholder="Ooty, Munnar, Wayanad, Coorg..."
-              className="h-12 w-full rounded-full border border-slate-200 bg-white pl-11 pr-4 text-base text-slate-900 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              placeholder="Try Ooty, Munnar, Madurai..."
+              className="h-12 w-full rounded-full bg-transparent pl-12 pr-3 text-body text-slate-900 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-sky-500"
             />
           </div>
           <Button
             type="submit"
-            className="h-12 rounded-full bg-sky-600 px-6 font-bold text-white hover:bg-sky-500"
+            className="h-12 rounded-full bg-sky-600 px-5 text-button font-bold text-white hover:bg-sky-500 sm:px-7"
           >
-            Search
+            <span className="hidden sm:inline">Explore</span>
+            <ArrowRight className="size-4" aria-hidden />
           </Button>
         </form>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-caption font-semibold text-white/80">Popular:</span>
+          {DESTINATIONS.slice(0, 6).map((d) => (
+            <button
+              key={d.name}
+              type="button"
+              onClick={() => go(d.name)}
+              className="rounded-full border border-white/40 bg-white/15 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
+            >
+              {d.name}
+            </button>
+          ))}
+        </div>
+      </Hero>
 
+      <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
         {catalogue.isPending ? (
           <p role="status" className="py-16 text-center text-slate-500">
             Loading places...
@@ -129,29 +257,27 @@ function PlacesPage() {
             </Button>
           </div>
         ) : !destination ? (
-          <NearbySuggestions spots={catalogue.data} />
+          <>
+            <Destinations onPick={go} />
+            <NearbySuggestions spots={catalogue.data} />
+          </>
         ) : (
           <>
-            <div role="status" className="mt-10">
-              <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-                Places in {destination.name}
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                {total
-                  ? `${total} ${total === 1 ? "place" : "places"} in ${groups.length} ${groups.length === 1 ? "category" : "categories"}`
-                  : `We have no places listed for ${destination.name} yet.`}
-              </p>
-            </div>
-
+            <h2 role="status" className="sr-only">
+              Places in {destination.name}
+            </h2>
             {groups.length > 1 && (
-              <nav aria-label="Categories" className="mt-5 flex flex-wrap gap-2">
+              <nav
+                aria-label="Categories"
+                className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+              >
                 {groups.map((g) => (
                   <a
                     key={g.key}
                     href={`#${g.key}`}
-                    className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-sm font-semibold text-sky-800 hover:bg-sky-100"
+                    className="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800"
                   >
-                    {g.label} ({g.places.length})
+                    {g.label} <span className="text-slate-400">{g.places.length}</span>
                   </a>
                 ))}
               </nav>
@@ -163,7 +289,7 @@ function PlacesPage() {
                 aria-labelledby={`${g.key}-title`}
                 className="scroll-mt-28 pt-10"
               >
-                <h3 id={`${g.key}-title`} className="font-display text-xl font-bold text-slate-900">
+                <h3 id={`${g.key}-title`} className="font-display text-h2 font-bold text-slate-900">
                   {g.label}
                 </h3>
                 <PlaceGrid
@@ -180,7 +306,7 @@ function PlacesPage() {
 
             {!total && destination.centre && (
               <section className="pt-10">
-                <h3 className="font-display text-xl font-bold text-slate-900">
+                <h3 className="font-display text-h2 font-bold text-slate-900">
                   Nearest places we have
                 </h3>
                 <PlaceGrid
@@ -190,11 +316,162 @@ function PlacesPage() {
                 />
               </section>
             )}
+
+            {!total && <Destinations onPick={go} title="Or try one of these" />}
           </>
         )}
       </div>
       <PlanBar />
     </AppShell>
+  );
+}
+
+/** Full-bleed photo header; without a fixed image it slowly cycles through HERO_SLIDES. */
+function Hero({
+  compact,
+  image,
+  caption,
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  compact: boolean;
+  image?: string;
+  caption?: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  const [firstFailed, setFirstFailed] = useState(false);
+  const all =
+    image && !firstFailed
+      ? [{ src: image, caption: caption ?? "" }]
+      : image
+        ? [HERO_SLIDES[0]]
+        : HERO_SLIDES;
+  // Only rotate to a photo once it has loaded, so a slow or blocked one never leaves a blank hero.
+  const [ready, setReady] = useState<string[]>([]);
+  const slides = all.filter((s, i) => i === 0 || ready.includes(s.src));
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setIndex((i) => i + 1), 6500);
+    return () => window.clearInterval(t);
+  }, [slides.length]);
+  const active = slides[index % slides.length];
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-8 sm:pt-28">
+      <header
+        className={`relative isolate flex overflow-hidden rounded-[2rem] bg-slate-900 shadow-2xl shadow-slate-900/20 ${
+          compact ? "min-h-[400px] sm:min-h-[440px]" : "min-h-[560px] sm:min-h-[min(78vh,680px)]"
+        }`}
+      >
+        {all.map((s, i) => (
+          <img
+            key={s.src}
+            src={s.src}
+            alt=""
+            aria-hidden
+            onLoad={() => setReady((r) => (r.includes(s.src) ? r : [...r, s.src]))}
+            onError={() => i === 0 && image && setFirstFailed(true)}
+            fetchPriority={i === 0 ? "high" : "low"}
+            style={{ transition: "opacity 1.2s ease, transform 8s ease-out" }}
+            className={`absolute inset-0 -z-10 size-full object-cover motion-reduce:!transition-none ${
+              s === active ? "scale-105 opacity-100" : "scale-100 opacity-0"
+            }`}
+          />
+        ))}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/10"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/60 via-transparent to-transparent"
+        />
+        <div className="flex w-full flex-col justify-end px-5 pb-10 pt-16 sm:px-12 sm:pb-14">
+          <p className="text-caption font-bold uppercase tracking-[0.25em] text-amber-300">
+            {eyebrow}
+          </p>
+          <h1 className="mt-3 max-w-3xl font-display text-h1 font-extrabold tracking-tight text-white">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-2xl text-body text-white/85 sm:text-lg">{description}</p>
+          <div className="mt-8 max-w-3xl">{children}</div>
+        </div>
+        {active?.caption && (
+          <p className="absolute bottom-4 right-6 hidden items-center gap-1 text-caption text-white/70 lg:flex">
+            <MapPin className="size-3.5" aria-hidden /> {active.caption}
+          </p>
+        )}
+        {slides.length > 1 && (
+          <div className="absolute right-6 top-6 hidden gap-1.5 sm:flex" aria-hidden>
+            {slides.map((s) => (
+              <span
+                key={s.src}
+                className={`h-1.5 rounded-full bg-white transition-all duration-500 ${
+                  s === active ? "w-6 opacity-100" : "w-1.5 opacity-50"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </header>
+    </div>
+  );
+}
+
+function Destinations({
+  onPick,
+  title = "Trending destinations",
+}: {
+  onPick: (name: string) => void;
+  title?: string;
+}) {
+  return (
+    <section aria-labelledby="destinations-title" className="pt-14">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2 id="destinations-title" className="font-display text-h2 font-bold text-slate-900">
+            {title}
+          </h2>
+          <p className="mt-1 text-body text-slate-500">Tap a place to see everything around it.</p>
+        </div>
+      </div>
+      <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {DESTINATIONS.map((d) => (
+          <li key={d.name} className="w-[70%] shrink-0 snap-start sm:w-auto">
+            <button
+              type="button"
+              onClick={() => onPick(d.name)}
+              className="group relative block aspect-[3/4] w-full overflow-hidden rounded-3xl bg-slate-200 text-left shadow-md outline-none ring-sky-500 transition hover:-translate-y-1 hover:shadow-xl focus-visible:ring-4 sm:aspect-[4/5]"
+            >
+              <SafeImage
+                src={d.image}
+                alt=""
+                category="hills"
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"
+              />
+              <span className="absolute inset-x-0 bottom-0 p-5">
+                <span className="block font-display text-h3 font-bold text-white">{d.name}</span>
+                <span className="mt-1 block text-sm text-white/80">{d.tagline}</span>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-amber-300 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  Explore <ArrowRight className="size-4" aria-hidden />
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -205,6 +482,7 @@ function NearbySuggestions({ spots }: { spots: DistrictSpot[] }) {
     centre: DEFAULT_USER_LOCATION.coords!,
   });
   const [locating, setLocating] = useState(false);
+  const [mood, setMood] = useState<string | null>(null);
 
   useEffect(() => {
     const stored = getStoredUserLocation();
@@ -228,29 +506,101 @@ function NearbySuggestions({ spots }: { spots: DistrictSpot[] }) {
     }
   };
 
+  const picked = MOODS.find((m) => m.key === mood);
+  const places = useMemo(
+    () =>
+      byDistance(
+        picked ? spots.filter((s) => picked.cats.includes(s.dbCategory ?? "")) : spots,
+        near.centre,
+      ).slice(0, 12),
+    [spots, picked, near.centre],
+  );
+
+  const pickMood = (key: string) => {
+    setMood((m) => (m === key ? null : key));
+    document.getElementById("suggestions")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <section className="pt-10" aria-labelledby="suggestions-title">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="suggestions-title" className="font-display text-2xl font-bold text-slate-900">
-          Suggested places near {near.name}
+    <>
+      <section aria-labelledby="moods-title" className="pt-14">
+        <h2 id="moods-title" className="font-display text-h2 font-bold text-slate-900">
+          What are you in the mood for?
         </h2>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={locate}
-          disabled={locating}
-          className="rounded-full"
-        >
-          <LocateFixed className="size-4" aria-hidden />{" "}
-          {locating ? "Finding you..." : "Use my location"}
-        </Button>
-      </div>
-      <PlaceGrid
-        places={byDistance(spots, near.centre).slice(0, 12)}
-        from={near.name}
-        to={near.name === "you" ? undefined : near}
-      />
-    </section>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {MOODS.map((m) => (
+            <li key={m.key}>
+              <button
+                type="button"
+                onClick={() => pickMood(m.key)}
+                aria-pressed={mood === m.key}
+                className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl text-left shadow-sm outline-none ring-offset-2 transition hover:shadow-lg focus-visible:ring-4 focus-visible:ring-sky-500 lg:aspect-square ${
+                  mood === m.key ? "ring-4 ring-sky-500" : ""
+                }`}
+              >
+                <img
+                  src={m.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
+                />
+                <span
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-slate-950/5"
+                />
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
+                  <span className="text-base font-bold text-white">{m.label}</span>
+                  {mood === m.key && (
+                    <Check
+                      className="size-5 rounded-full bg-sky-500 p-0.5 text-white"
+                      aria-hidden
+                    />
+                  )}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="suggestions" className="scroll-mt-28 pt-14" aria-labelledby="suggestions-title">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="suggestions-title" className="font-display text-h2 font-bold text-slate-900">
+              {picked ? `${picked.label} near ${near.name}` : `Close to ${near.name}`}
+            </h2>
+            <p className="mt-1 text-body text-slate-500">
+              {picked ? (
+                <button
+                  type="button"
+                  onClick={() => setMood(null)}
+                  className="font-semibold text-sky-700 hover:underline"
+                >
+                  Show all kinds of places
+                </button>
+              ) : (
+                "The nearest places worth a visit, closest first."
+              )}
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={locate}
+            disabled={locating}
+            className="rounded-full"
+          >
+            <LocateFixed className="size-4" aria-hidden />{" "}
+            {locating ? "Finding you..." : "Use my location"}
+          </Button>
+        </div>
+        {places.length ? (
+          <PlaceGrid places={places} from={near.name} to={near.name === "you" ? undefined : near} />
+        ) : (
+          <p className="py-12 text-center text-slate-500">No places of this kind yet.</p>
+        )}
+      </section>
+    </>
   );
 }
 
@@ -341,57 +691,80 @@ function PlaceGrid({
 }) {
   const planned = new Set(usePlan()?.stops.map((s) => s.id));
   return (
-    <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {places.map((p) => (
-        <li
-          key={`${p.district}-${p.id}`}
-          className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-        >
-          <SafeImage src={p.image} alt={p.name} className="h-44 w-full object-cover" />
-          <div className="flex flex-1 flex-col p-4">
-            <h4 className="font-bold text-slate-900">{p.name}</h4>
-            {from && (
-              <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                <MapPin className="size-3.5 text-sky-600" aria-hidden />
-                {p.distanceKm < 1 ? "Less than 1 km" : `About ${p.distanceKm} km`} from {from},
-                straight line
-              </p>
-            )}
-            <p className="mt-2 line-clamp-3 text-sm text-slate-600">{p.description}</p>
-            <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-              <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Directions to ${p.name}`}
-                className="flex w-fit items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline"
-              >
-                <Navigation className="size-4" aria-hidden /> Directions
-              </a>
-              {planned.has(stopId(p)) ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => removeStopFromTrip(stopId(p))}
-                  aria-label={`Remove ${p.name} from plan`}
-                  className="rounded-full border-emerald-200 bg-emerald-50 font-bold text-emerald-800 hover:bg-emerald-100"
-                >
-                  <Check className="size-4" aria-hidden /> In plan
-                </Button>
-              ) : (
-                <Button
-                  type="button"
-                  onClick={() => addToPlan(p, to)}
-                  aria-label={`Add ${p.name} to plan`}
-                  className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500"
-                >
-                  <Plus className="size-4" aria-hidden /> Add to plan
-                </Button>
+    <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {places.map((p) => {
+        const label = GROUP_LABEL.get(p.dbCategory ?? "") ?? p.categoryLabel;
+        return (
+          <li
+            key={`${p.district}-${p.id}`}
+            className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          >
+            <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+              <SafeImage
+                src={p.image}
+                alt={p.name}
+                category={p.category}
+                loading="lazy"
+                className="size-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"
+              />
+              {label && label !== "More places" && (
+                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur">
+                  {label}
+                </span>
+              )}
+              {from && (
+                <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-slate-950/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+                  <MapPin className="size-3.5" aria-hidden />
+                  {p.distanceKm < 1 ? "Under 1 km" : `${p.distanceKm} km`} from {from}
+                </span>
               )}
             </div>
-          </div>
-        </li>
-      ))}
+            <div className="flex flex-1 flex-col p-5">
+              <h4 className="font-display text-lg font-bold leading-snug text-slate-900">
+                {p.name}
+              </h4>
+              {p.description && (
+                <p className="mt-2 line-clamp-2 text-sm text-slate-600">{p.description}</p>
+              )}
+              <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Directions to ${p.name}`}
+                  className="flex w-fit items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-sky-700"
+                >
+                  <Navigation className="size-4" aria-hidden /> Directions
+                </a>
+                {planned.has(stopId(p)) ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => removeStopFromTrip(stopId(p))}
+                    aria-label={`Remove ${p.name} from plan`}
+                    className="rounded-full border-emerald-200 bg-emerald-50 font-bold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <Check className="size-4" aria-hidden /> In plan
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    onClick={() => addToPlan(p, to)}
+                    aria-label={`Add ${p.name} to plan`}
+                    className="rounded-full bg-sky-600 font-bold text-white hover:bg-sky-500"
+                  >
+                    <Plus className="size-4" aria-hidden /> Add to plan
+                  </Button>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 }
