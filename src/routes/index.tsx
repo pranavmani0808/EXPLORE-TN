@@ -102,9 +102,9 @@ const TOP_PLACES = [
   "meenakshi-amman-temple",
   "mahabalipuram",
   "kodaikanal",
-  "brihadeeswarar-temple",
+  "thanjavur",
   "ooty",
-  "rameswaram-ramanathaswamy-temple",
+  "dhanushkodi",
 ].flatMap((slug) => places.find((p) => p.slug === slug) ?? []);
 
 const ROUTES = [

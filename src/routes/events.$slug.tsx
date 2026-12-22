@@ -164,7 +164,7 @@ function EventDetailPage() {
           <div className="lg:col-span-2 space-y-8">
             {/* Overview Section */}
             <section className="space-y-4 rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
-              <h2 className="font-display font-bold text-xl text-slate-900">About the Experience</h2>
+              <h2 className="font-display font-bold text-xl text-slate-900">About</h2>
               <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                 {event.fullDescription}
               </p>
@@ -405,13 +405,13 @@ function EventDetailPage() {
               <section className="p-5 rounded-3xl bg-gradient-to-r from-sky-50 via-white to-white border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <span className="text-xs uppercase tracking-wider font-bold text-sky-600 font-mono">
-                    ExploreTN Destination Integration
+                    Nearby
                   </span>
                   <h4 className="font-display font-bold text-base text-slate-900">
                     Visiting {event.district} for this event?
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Discover handpicked waterfalls, viewpoints, hotels & street food across {event.district} District.
+                    See places to visit, food and stays in {event.district} District.
                   </p>
                 </div>
                 <Link
@@ -431,14 +431,14 @@ function EventDetailPage() {
             <div className="sticky top-28 rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-2xl backdrop-blur-xl">
               <div>
                 <span className="text-xs font-mono font-bold text-sky-600 uppercase tracking-wider">
-                  Access & Participation
+                  Entry
                 </span>
                 <div className="flex items-baseline justify-between mt-1">
                   <span className="text-2xl font-black text-slate-900 font-mono">
                     {event.priceDisplay}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {event.isFree ? "Public Admission" : "Per Explorer"}
+                    {event.isFree ? "Open to everyone" : "Per person"}
                   </span>
                 </div>
               </div>
@@ -515,7 +515,7 @@ function EventDetailPage() {
         {relatedEvents.length > 0 && (
           <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16 space-y-6">
             <h2 className="font-display font-bold text-2xl text-slate-900">
-              More Experiences in {event.district} & Tamil Nadu
+              More events
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {relatedEvents.map((rel) => (

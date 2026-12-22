@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, ChevronDown, MapPin } from "lucide-react";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
 import { BulletList, FOCUS, LINK, mapsSearch, RowList } from "@/components/site/guide-parts";
 import { getPlace } from "@/data/places";
@@ -189,11 +189,12 @@ export function DistrictView({
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <details className="border-t border-sky-100 pt-2">
+        <details className="group border-t border-sky-100 pt-2">
           <summary
             className={`flex min-h-12 cursor-pointer items-center rounded-lg text-h3 font-bold ${FOCUS}`}
           >
             More about {name}
+            <ChevronDown className="ml-2 size-5 text-[#0670B8] transition-transform group-open:rotate-180" aria-hidden />
           </summary>
           <div className="grid gap-8 pb-4 pt-2 lg:grid-cols-2">
             <div className="max-w-[65ch] space-y-4 text-body text-slate-700">

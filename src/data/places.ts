@@ -57,7 +57,7 @@ export type Place = {
   story: string;
   rating?: number;
   reviews?: number;
-  distanceFromChennai?: string;
+  distanceFromChennai?: string | undefined;
   difficulty: "Easy" | "Moderate" | "Hard";
   bestSeason: string;
   roadCondition: string;

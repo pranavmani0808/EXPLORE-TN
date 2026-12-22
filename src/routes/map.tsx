@@ -199,7 +199,7 @@ function MapPage() {
     let stale = false;
     const missing: string[] = [];
     const find = async (name?: string) => {
-      if (!name) return null;
+      if (!name || name === "current-location") return null;
       const spot = await findMapSpot(name).catch(() => undefined);
       if (!spot) missing.push(name);
       return spot ?? null;

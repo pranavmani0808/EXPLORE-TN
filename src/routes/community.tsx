@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/site/app-shell";
 import { FOCUS } from "@/components/site/guide-parts";
+import { SafeImage } from "@/components/ui/safe-image";
 import { places } from "@/data/places";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { fetchCommunityPosts, postDate, sendCommunityPost, shrinkPhoto } from "@/lib/community";
@@ -124,7 +125,7 @@ function CommunityPage() {
                     params={{ slug: p.slug }}
                     className={`block rounded-xl ${FOCUS}`}
                   >
-                    <img
+                    <SafeImage
                       src={p.image}
                       alt=""
                       loading="lazy"

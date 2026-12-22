@@ -99,10 +99,6 @@ export function SiteFooter() {
         {/* Bottom Copyright & Status */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-slate-600">
           <p>© {currentYear} ExploreTN. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-xs font-mono text-slate-500">
-            <span className="size-2 rounded-full bg-sky-500 animate-pulse" />
-            <span>Tamil Nadu GIS & Route Services Live</span>
-          </div>
         </div>
       </div>
     </footer>

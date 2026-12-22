@@ -46,6 +46,12 @@ export async function findMapSpot(text: string): Promise<MapSpot | undefined> {
   const same = (values: (string | undefined)[]) =>
     values.some((v) => v && names.includes(foldName(v)));
 
+  // Areas first: the page address "ooty" belongs to Doddabetta Peak, but a link to Ooty means the town.
+  const area = Object.values(GEOGRAPHIC_AREAS).find((a) =>
+    same([a.id, a.slug, a.name, a.canonicalName]),
+  );
+  if (area) return { name: area.name, lat: area.latitude, lng: area.longitude };
+
   const place = CANONICAL_PLACES.find((p) =>
     same([p.id, p.slug, p.name, p.canonicalName, ...(p.aliases ?? [])]),
   );
@@ -56,11 +62,6 @@ export async function findMapSpot(text: string): Promise<MapSpot | undefined> {
       lng: place.longitude,
       sublabel: place.district,
     };
-
-  const area = Object.values(GEOGRAPHIC_AREAS).find((a) =>
-    same([a.id, a.slug, a.name, a.canonicalName]),
-  );
-  if (area) return { name: area.name, lat: area.latitude, lng: area.longitude };
 
   const listed = suggestPlaces(text, [], await loadTnPlaces(), 5).find((s) => same([s.name]));
   return listed && { name: listed.name, lat: listed.lat, lng: listed.lng, sublabel: listed.sublabel };
