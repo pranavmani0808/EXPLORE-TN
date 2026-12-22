@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { MapPin, Star } from "lucide-react";
@@ -93,7 +94,7 @@ export function TamilNaduMap({
             top: `calc(${hovered.y}% + 20px)`,
           }}
         >
-          <img src={hovered.image} alt="" className="h-24 w-full object-cover" loading="lazy" />
+          <SafeImage src={hovered.image} alt="" className="h-24 w-full object-cover" loading="lazy" />
           <div className="p-3">
             <p className="font-display text-sm font-semibold">{hovered.name}</p>
             <p className="text-xs text-muted-foreground">{hovered.district}</p>

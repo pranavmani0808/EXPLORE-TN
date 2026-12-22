@@ -30,9 +30,6 @@ export interface KodaiFoodSpot {
   latitude: number;
   longitude: number;
   image: string;
-  rating: number;
-  reviewsCount: number;
-  verified: boolean;
 }
 
 export interface KodaiTransitOption {
@@ -155,9 +152,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2295,
     longitude: 77.4985,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.9,
-    reviewsCount: 2900,
-    verified: true
   },
   {
     rank: 2,
@@ -179,9 +173,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2355,
     longitude: 77.4912,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.8,
-    reviewsCount: 1850,
-    verified: true
   },
   {
     rank: 3,
@@ -203,9 +194,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2338,
     longitude: 77.4892,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.8,
-    reviewsCount: 3400,
-    verified: true
   },
   {
     rank: 4,
@@ -227,9 +215,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2312,
     longitude: 77.4948,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.7,
-    reviewsCount: 2150,
-    verified: true
   },
   {
     rank: 5,
@@ -251,9 +236,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2342,
     longitude: 77.4875,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.6,
-    reviewsCount: 3800,
-    verified: true
   },
   {
     rank: 6,
@@ -275,9 +257,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2368,
     longitude: 77.4925,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.7,
-    reviewsCount: 1620,
-    verified: true
   },
   {
     rank: 7,
@@ -299,9 +278,6 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     latitude: 10.2318,
     longitude: 77.4870,
     image: "/images/photo-coming-soon.svg",
-    rating: 4.6,
-    reviewsCount: 4500,
-    verified: true
   }
 ];
 

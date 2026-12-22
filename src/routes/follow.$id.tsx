@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Clock, Flag, Loader2, LocateFixed, MapPin, Navigation } from "lucide-react";
 import { getLiveShare, type LiveShareView } from "@/lib/live-share";
 import { formatDuration, formatMetres } from "@/lib/live-navigation";
+import { mapTiles } from "@/lib/map-tiles";
 
 // Family view of a live location shared from /drive: the car on a map, the destination, the
 // distance left and the expected arrival time. It checks for a new position every 10 seconds.
@@ -93,14 +94,7 @@ function FollowPage() {
       Lref.current = L;
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.1, 78.6], 7);
       mapRef.current = map;
-      let roadUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-      try {
-        const { getGoogleTileUrl } = await import("@/lib/google-maps-loader");
-        roadUrl = getGoogleTileUrl("roadmap");
-      } catch {
-        /* keep OpenStreetMap */
-      }
-      L.tileLayer(roadUrl, { maxZoom: 20, attribution: "Map data © Google / OpenStreetMap" }).addTo(
+      L.tileLayer(...mapTiles()).addTo(
         map,
       );
       map.on("dragstart", () => setFollowing(false));

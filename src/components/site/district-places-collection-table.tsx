@@ -1,4 +1,6 @@
+import { useT } from "@/hooks/use-lang";
 import React, { useState, useMemo } from "react";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Link } from "@tanstack/react-router";
 import {
   Compass,
@@ -31,6 +33,7 @@ export function DistrictPlacesCollectionTable({
   spots,
   onSelectSpot
 }: DistrictPlacesCollectionTableProps) {
+  const t = useT();
   const activeSpots = spots || district.spots || [];
   const [selectedCategory, setSelectedCategory] = useState<CollectionCategoryFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -68,17 +71,17 @@ export function DistrictPlacesCollectionTable({
   const getCategoryBadge = (category: DistrictSpot["category"], label: string) => {
     switch (category) {
       case "tourist-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">🏛️ Tourist Spot</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">{t("Tourist Spot")}</span>;
       case "food-spots":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">🍲 Food & Sweets</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-700 border border-amber-500/20">{t("Food & Sweets")}</span>;
       case "temples":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/10 text-orange-700 border border-orange-500/20">🛕 Temple</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-500/10 text-orange-700 border border-orange-500/20">{t("Temple")}</span>;
       case "hills":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">⛰️ Hills & Forest</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/10 text-sky-700 border border-sky-500/20">{t("Hills & Forest")}</span>;
       case "falls":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-700 border border-cyan-500/20">💦 Waterfalls</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-700 border border-cyan-500/20">{t("Waterfalls")}</span>;
       case "beaches":
-        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-700 border border-blue-500/20">🌊 Beach & Shore</span>;
+        return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-700 border border-blue-500/20">{t("Beach & Shore")}</span>;
       default:
         return <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-zinc-800 text-zinc-300">{label}</span>;
     }
@@ -94,15 +97,12 @@ export function DistrictPlacesCollectionTable({
               <TableIcon className="w-5 h-5" />
             </span>
             <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-              {district.name} Places Collection Table
+              {t("All places in {district}", { district: district.name })}
             </h2>
             <span className="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-mono font-bold">
-              {district.spots.length} Places Mapped
+              {t("{n} places", { n: district.spots.length })}
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
-            Categorized database table of tourist spots, iconic foods, temples, hill ranges, and water bodies across {district.name}, synced with Supabase collections.
-          </p>
         </div>
 
         {/* Search */}
@@ -110,7 +110,7 @@ export function DistrictPlacesCollectionTable({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500" />
           <input
             type="text"
-            placeholder={`Search ${district.name} collection...`}
+            placeholder={t("Search places in {district}", { district: district.name })}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-sky-500 shadow-xs"
@@ -128,7 +128,7 @@ export function DistrictPlacesCollectionTable({
               : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
           }`}
         >
-          All Places ({categoryStats.all})
+          {t("All Places ({n})", { n: categoryStats.all })}
         </button>
 
         {categoryStats.tourist > 0 && (
@@ -140,7 +140,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            🏛️ Tourist Spots ({categoryStats.tourist})
+            {t("Tourist Spots ({n})", { n: categoryStats.tourist })}
           </button>
         )}
 
@@ -153,7 +153,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            🍲 Food & Sweets ({categoryStats.food})
+            {t("Food & Sweets ({n})", { n: categoryStats.food })}
           </button>
         )}
 
@@ -166,7 +166,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            🛕 Temples ({categoryStats.temples})
+            {t("Temples ({n})", { n: categoryStats.temples })}
           </button>
         )}
 
@@ -179,7 +179,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            ⛰️ Hills & Forests ({categoryStats.hills})
+            {t("Hills & Forests ({n})", { n: categoryStats.hills })}
           </button>
         )}
 
@@ -192,7 +192,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            💦 Waterfalls & Dams ({categoryStats.falls})
+            {t("Waterfalls & Dams ({n})", { n: categoryStats.falls })}
           </button>
         )}
 
@@ -205,7 +205,7 @@ export function DistrictPlacesCollectionTable({
                 : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50"
             }`}
           >
-            🌊 Beaches ({categoryStats.beaches})
+            {t("Beaches ({n})", { n: categoryStats.beaches })}
           </button>
         )}
       </div>
@@ -216,18 +216,18 @@ export function DistrictPlacesCollectionTable({
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs font-mono uppercase text-slate-500">
-                <th className="py-3.5 px-4">Place / Spot Name</th>
-                <th className="py-3.5 px-4">Category</th>
-                <th className="py-3.5 px-4 hidden md:table-cell">Key Highlights / Must-Try</th>
-                <th className="py-3.5 px-4 hidden lg:table-cell">Timings & Access</th>
-                <th className="py-3.5 px-4 text-center">Action</th>
+                <th className="py-3.5 px-4">{t("Place")}</th>
+                <th className="py-3.5 px-4">{t("Category")}</th>
+                <th className="py-3.5 px-4 hidden md:table-cell">{t("Known for")}</th>
+                <th className="py-3.5 px-4 hidden lg:table-cell">{t("Timings")}</th>
+                <th className="py-3.5 px-4 text-center">{t("Action")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {filteredSpots.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-slate-500 text-xs">
-                    No places found matching the current search or category filter.
+                    {t("No places found matching the current search or category filter.")}
                   </td>
                 </tr>
               ) : (
@@ -240,7 +240,7 @@ export function DistrictPlacesCollectionTable({
                     {/* Place Name & Thumbnail */}
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
-                        <img
+                        <SafeImage
                           src={spot.image}
                           alt={spot.name}
                           className="size-11 rounded-xl object-cover shrink-0 border border-slate-200 group-hover:scale-105 transition-transform"
@@ -268,7 +268,7 @@ export function DistrictPlacesCollectionTable({
                         {spot.mustTry && spot.mustTry.length > 0
                           ? spot.mustTry.slice(0, 2).map((item, i) => (
                               <span key={i} className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-medium">
-                                ⭐ {item}
+                                {item}
                               </span>
                             ))
                           : spot.highlights.slice(0, 2).map((h, i) => (
@@ -281,10 +281,12 @@ export function DistrictPlacesCollectionTable({
 
                     {/* Timings */}
                     <td className="py-3 px-4 hidden lg:table-cell text-slate-500 whitespace-nowrap">
-                      <div className="flex items-center gap-1.5 text-xs">
-                        <Clock className="size-3 text-amber-600 shrink-0" />
-                        <span className="truncate max-w-[150px]">{spot.timings || "Not verified yet"}</span>
-                      </div>
+                      {spot.timings && (
+                        <div className="flex items-center gap-1.5 text-xs">
+                          <Clock className="size-3 text-amber-600 shrink-0" />
+                          <span className="truncate max-w-[150px]">{spot.timings}</span>
+                        </div>
+                      )}
                     </td>
 
                     {/* Action */}
@@ -297,7 +299,7 @@ export function DistrictPlacesCollectionTable({
                         }}
                         className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-600 hover:text-white text-sky-700 text-xs font-semibold border border-sky-200 transition-all inline-flex items-center gap-1"
                       >
-                        <span>Focus</span>
+                        <span>{t("Focus")}</span>
                         <ChevronRight className="size-3" />
                       </button>
                     </td>

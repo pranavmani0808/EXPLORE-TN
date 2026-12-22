@@ -82,3 +82,48 @@ export function getCategoryLabel(slug?: string, lang?: "en" | "ta"): string {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
+
+/** One place of each kind: database categories and the site's own category ids. */
+const KIND: Record<string, [en: string, ta: string]> = {
+  temple: ["Temple", "கோவில்"],
+  temples: ["Temple", "கோவில்"],
+  spiritual: ["Temple", "கோவில்"],
+  "heritage-temples": ["Temple", "கோவில்"],
+  heritage: ["Historical place", "வரலாற்று இடம்"],
+  fort: ["Fort", "கோட்டை"],
+  museum: ["Museum", "அருங்காட்சியகம்"],
+  museums: ["Museum", "அருங்காட்சியகம்"],
+  lake: ["Lake", "ஏரி"],
+  rivers: ["River", "ஆறு"],
+  dams: ["Dam", "அணை"],
+  falls: ["Waterfall", "நீர்வீழ்ச்சி"],
+  waterfalls: ["Waterfall", "நீர்வீழ்ச்சி"],
+  hill: ["Hill", "மலை"],
+  hills: ["Hill", "மலை"],
+  "hill-escapes": ["Hill", "மலை"],
+  mountains: ["Mountain", "மலை"],
+  viewpoint: ["Viewpoint", "காட்சி முனை"],
+  beach: ["Beach", "கடற்கரை"],
+  beaches: ["Beach", "கடற்கரை"],
+  coastal: ["Coast", "கடலோரம்"],
+  wildlife: ["Wildlife", "வனவிலங்கு"],
+  nature: ["Nature", "இயற்கை"],
+  park: ["Park", "பூங்கா"],
+  market: ["Market", "சந்தை"],
+  shopping: ["Market", "சந்தை"],
+  "thrift-streets": ["Market", "சந்தை"],
+  food: ["Food", "உணவு"],
+  "food-spots": ["Food", "உணவு"],
+  cave: ["Cave", "குகை"],
+  adventure: ["Adventure", "சாகசம்"],
+  trekking: ["Trek", "மலையேற்றம்"],
+  treks: ["Trek", "மலையேற்றம்"],
+  offroad: ["Scenic road", "இயற்கைச் சாலை"],
+};
+
+/** What a single place is, in words: "Waterfall", never the raw "falls" or "waterfalls". */
+export function getKindLabel(kind?: string | null, lang: "en" | "ta" = "en"): string {
+  const hit = KIND[(kind ?? "").toLowerCase().trim()];
+  if (hit) return hit[lang === "ta" ? 1 : 0];
+  return lang === "ta" ? "இடம்" : "Place";
+}

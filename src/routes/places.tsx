@@ -3,19 +3,17 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
+import { StateTag } from "@/components/site/state-tag";
+import { NoPhoto } from "@/components/ui/no-photo";
 import { AppShell } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
 import type { DistrictSpot } from "@/lib/data/districts";
 import thanjavurImg from "@/assets/thanjavur-temple-gateway.jpg";
-import catBeaches from "@/assets/cat-beaches.jpg";
-import catCamping from "@/assets/cat-camping.jpg";
-import catFood from "@/assets/cat-food.jpg";
-import catTemples from "@/assets/cat-temples.jpg";
-import catWaterfalls from "@/assets/cat-waterfalls.jpg";
 import {
   PLACE_GROUPS,
   byDistance,
+  byQuality,
   groupByCategory,
   placesForDestination,
   type Centre,
@@ -26,6 +24,7 @@ import {
   titleCase,
   type Destination,
 } from "@/lib/find-destination";
+import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { foldName } from "@/lib/tn-places";
@@ -108,11 +107,6 @@ const DESTINATIONS = [
     image: commons("d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg", 960),
   },
   {
-    name: "Munnar",
-    tagline: "Rolling tea estates",
-    image: commons("b/b9/Munnar_Overview.jpg", 960),
-  },
-  {
     name: "Madurai",
     tagline: "The temple city",
     image: commons(
@@ -142,20 +136,13 @@ const DESTINATIONS = [
   },
 ];
 
-const INTEREST_IMAGES: Record<InterestKey, string> = {
-  temples: catTemples,
-  heritage: thanjavurImg,
-  hills: catCamping,
-  falls: catWaterfalls,
-  beaches: catBeaches,
-  nature: commons("c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg", 960),
-  food: catFood,
-};
 const PAGE_SIZE = 12;
 
 const GROUP_LABEL = new Map(PLACE_GROUPS);
 
 function PlacesPage() {
+  const t = useT();
+  const { lang } = useLang();
   const { q, interest: interestKey } = Route.useSearch();
   const interest = findInterest(interestKey);
   const navigate = Route.useNavigate();
@@ -212,26 +199,26 @@ function PlacesPage() {
         key={featured?.name ?? "all"}
         compact={!!destination || !!interest}
         image={featured?.image}
-        eyebrow={destination ? "Explore" : "Explore Tamil Nadu & beyond"}
+        eyebrow={destination ? t("Explore") : t("Explore Tamil Nadu & beyond")}
         title={
           destination
             ? interest
-              ? `${interest.en} around ${destination.name}`
-              : `Explore ${destination.name}`
+              ? t("{interest} around {town}", { interest: interest[lang], town: destination.name })
+              : t("Explore {town}", { town: destination.name })
             : interest
-              ? `${interest.en} in and around Tamil Nadu`
-              : "Where do you want to go?"
+              ? t("{interest} in and around Tamil Nadu", { interest: interest[lang] })
+              : t("Where do you want to go?")
         }
         description={
           destination
             ? catalogue.data && !match.isLoading
               ? total
-                ? `${total} ${total === 1 ? "place" : "places"} in ${groups.length} ${groups.length === 1 ? "category" : "categories"}, grouped by what you would like to see.`
-                : `We have no ${interest ? "places of this kind" : "places"} listed for ${destination.name} yet.`
-              : "Finding places..."
+                ? t("{n} places, grouped by what you would like to see.", { n: total })
+                : t("We have no places listed for {town} yet.", { town: destination.name })
+              : t("Finding places...")
             : interest
-              ? "The closest ones come first. Type a town to see what is around it."
-              : "Misty hills, temple towns, hidden waterfalls and quiet beaches. Pick a place and we'll show you everything worth seeing around it."
+              ? t("Type a town to see what is around it.")
+              : t("Type a town, or pick one below, to see the places around it.")
         }
       >
         <form
@@ -249,8 +236,8 @@ function PlacesPage() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               maxLength={80}
-              aria-label="Destination"
-              placeholder="Try Ooty, Munnar, Madurai..."
+              aria-label={t("Destination")}
+              placeholder={t("Try Ooty, Madurai, Yercaud...")}
               className="h-12 w-full rounded-full bg-transparent pl-12 pr-3 text-body text-slate-900 outline-none placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-sky-500"
             />
           </div>
@@ -258,12 +245,13 @@ function PlacesPage() {
             type="submit"
             className="h-12 rounded-full bg-primary px-5 text-button font-bold text-primary-foreground hover:bg-primary/90 sm:px-7"
           >
-            <span className="hidden sm:inline">Explore</span>
+            <span className="hidden sm:inline">{t("Explore")}</span>
+            <span className="sr-only sm:hidden">{t("Explore")}</span>
             <ArrowRight className="size-4" aria-hidden />
           </Button>
         </form>
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-caption font-semibold text-white/80">Popular:</span>
+          <span className="text-caption font-semibold text-white/80">{t("Popular:")}</span>
           {DESTINATIONS.slice(0, 6).map((d) => (
             <button
               key={d.name}
@@ -280,17 +268,17 @@ function PlacesPage() {
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
         {catalogue.isPending || match.isLoading ? (
           <p role="status" className="py-16 text-center text-slate-500">
-            Loading places...
+            {t("Loading places...")}
           </p>
         ) : catalogue.isError ? (
           <div role="alert" className="py-16 text-center text-slate-600">
-            <p>The places could not be loaded.</p>
+            <p>{t("The places could not be loaded.")}</p>
             <Button
               variant="outline"
               className="mt-4 rounded-full"
               onClick={() => catalogue.refetch()}
             >
-              Try again
+              {t("Try again")}
             </Button>
           </div>
         ) : !destination ? (
@@ -307,7 +295,7 @@ function PlacesPage() {
         ) : (
           <>
             <h2 role="status" className="sr-only">
-              Places in {destination.name}
+              {t("Places in {town}", { town: destination.name })}
             </h2>
             {interest && (
               <Link
@@ -315,12 +303,12 @@ function PlacesPage() {
                 search={{ q }}
                 className="mt-8 inline-flex min-h-11 items-center font-semibold text-sky-700 hover:underline"
               >
-                Show all kinds of places around {destination.name}
+                {t("Show all kinds of places around {town}", { town: destination.name })}
               </Link>
             )}
             {groups.length > 1 && (
               <nav
-                aria-label="Categories"
+                aria-label={t("Categories")}
                 className="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
               >
                 {groups.map((g) => (
@@ -329,7 +317,7 @@ function PlacesPage() {
                     href={`#${g.key}`}
                     className="shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800"
                   >
-                    {g.label} <span className="text-slate-400">{g.places.length}</span>
+                    {t(g.label)} <span className="text-slate-500">{g.places.length}</span>
                   </a>
                 ))}
               </nav>
@@ -342,7 +330,7 @@ function PlacesPage() {
                 className="scroll-mt-28 pt-10"
               >
                 <h3 id={`${g.key}-title`} className="font-display text-h2 font-bold text-slate-900">
-                  {g.label}
+                  {t(g.label)}
                 </h3>
                 <PlaceGrid
                   places={g.places}
@@ -359,7 +347,7 @@ function PlacesPage() {
             {!total && destination.centre && (
               <section className="pt-10">
                 <h3 className="font-display text-h2 font-bold text-slate-900">
-                  Nearest places we have
+                  {t("Nearest places we have")}
                 </h3>
                 <PlaceGrid
                   places={byDistance(spots!, destination.centre).slice(0, 6)}
@@ -396,6 +384,7 @@ function Hero({
   description: string;
   children: ReactNode;
 }) {
+  const t = useT();
   const [firstFailed, setFirstFailed] = useState(false);
   const all =
     image && !firstFailed
@@ -455,9 +444,12 @@ function Hero({
           <div className="mt-8 max-w-3xl">{children}</div>
         </div>
         {active?.caption && (
-          <p className="absolute bottom-4 right-6 hidden items-center gap-1 text-caption text-white/70 lg:flex">
-            <MapPin className="size-3.5" aria-hidden /> {active.caption}
-          </p>
+          <Link
+            to="/legal/photo-credits"
+            className="absolute bottom-4 right-6 hidden items-center gap-1 text-caption text-white/85 hover:underline lg:flex"
+          >
+            <MapPin className="size-3.5" aria-hidden /> {active.caption} · {t("Photo credits")}
+          </Link>
         )}
         {slides.length > 1 && (
           <div className="absolute right-6 top-6 hidden gap-1.5 sm:flex" aria-hidden>
@@ -478,19 +470,20 @@ function Hero({
 
 function Destinations({
   onPick,
-  title = "Trending destinations",
+  title = "Popular destinations",
 }: {
   onPick: (name: string) => void;
   title?: string;
 }) {
+  const t = useT();
   return (
     <section aria-labelledby="destinations-title" className="pt-14">
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 id="destinations-title" className="font-display text-h2 font-bold text-slate-900">
-            {title}
+            {t(title)}
           </h2>
-          <p className="mt-1 text-body text-slate-500">Tap a place to see everything around it.</p>
+          <p className="mt-1 text-body text-slate-600">{t("Tap a town to see the places around it.")}</p>
         </div>
       </div>
       <ul className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
@@ -513,10 +506,10 @@ function Destinations({
                 className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent"
               />
               <span className="absolute inset-x-0 bottom-0 p-5">
-                <span className="block font-display text-h3 font-bold text-white">{d.name}</span>
-                <span className="mt-1 block text-sm text-white/80">{d.tagline}</span>
+                <span className="block font-display text-h3 font-bold text-white">{t(d.name)}</span>
+                <span className="mt-1 block text-sm text-white/80">{t(d.tagline)}</span>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-amber-300 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                  Explore <ArrowRight className="size-4" aria-hidden />
+                  {t("Explore")} <ArrowRight className="size-4" aria-hidden />
                 </span>
               </span>
             </button>
@@ -537,6 +530,8 @@ function NearbySuggestions({
   mood?: InterestKey;
   onMood: (key?: InterestKey) => void;
 }) {
+  const t = useT();
+  const { lang } = useLang();
   const [near, setNear] = useState<{ name: string; centre: Centre }>({
     name: "Chennai",
     centre: DEFAULT_USER_LOCATION.coords!,
@@ -561,7 +556,7 @@ function NearbySuggestions({
     try {
       setNear({ name: "you", centre: (await detectBrowserGPSLocation()).coords });
     } catch {
-      toast.error("Could not get your location. Allow location access and try again.");
+      toast.error(t("Could not get your location. Allow location access and try again."));
     } finally {
       setLocating(false);
     }
@@ -570,7 +565,7 @@ function NearbySuggestions({
   const picked = findInterest(mood);
   const places = useMemo(
     () =>
-      byDistance(
+      byQuality(
         picked
           ? spots.filter((s) => (picked.cats as readonly string[]).includes(s.dbCategory ?? ""))
           : spots,
@@ -587,7 +582,7 @@ function NearbySuggestions({
   const moods = (
     <section aria-labelledby="moods-title" className="pt-14">
       <h2 id="moods-title" className="font-display text-h2 font-bold text-slate-900">
-        What are you in the mood for?
+        {t("What are you in the mood for?")}
       </h2>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {INTERESTS.map((m) => (
@@ -600,18 +595,9 @@ function NearbySuggestions({
                 mood === m.key ? "ring-4 ring-sky-500" : ""
               }`}
             >
-              <img
-                src={INTEREST_IMAGES[m.key]}
-                alt=""
-                loading="lazy"
-                className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
-              />
-              <span
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-slate-950/5"
-              />
+              <NoPhoto category={m.cats[0]} decorative className="absolute inset-0 size-full" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
-                <span className="text-base font-bold text-white">{m.en}</span>
+                <span className="text-base font-bold text-slate-900">{m[lang]}</span>
                 {mood === m.key && (
                   <Check className="size-5 rounded-full bg-primary p-0.5 text-primary-foreground" aria-hidden />
                 )}
@@ -627,7 +613,9 @@ function NearbySuggestions({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="suggestions-title" className="font-display text-h2 font-bold text-slate-900">
-            {picked ? `${picked.en} near ${near.name}` : `Close to ${near.name}`}
+            {picked
+              ? t("{interest} near {town}", { interest: picked[lang], town: t(near.name) })
+              : t("Close to {town}", { town: t(near.name) })}
           </h2>
           <p className="mt-1 text-body text-slate-500">
             {picked ? (
@@ -636,10 +624,10 @@ function NearbySuggestions({
                 onClick={() => onMood(undefined)}
                 className="font-semibold text-sky-700 hover:underline"
               >
-                Show all kinds of places
+                {t("Show all kinds of places")}
               </button>
             ) : (
-              "The nearest places worth a visit, closest first."
+              t("Nearby places first. Those with a photo and a full description come before the rest.")
             )}
           </p>
         </div>
@@ -651,7 +639,7 @@ function NearbySuggestions({
           className="rounded-full"
         >
           <LocateFixed className="size-4" aria-hidden />{" "}
-          {locating ? "Finding you..." : "Use my location"}
+          {locating ? t("Finding you...") : t("Use my location")}
         </Button>
       </div>
       {places.length ? (
@@ -669,13 +657,13 @@ function NearbySuggestions({
                 onClick={() => setShown((n) => n + PAGE_SIZE)}
                 className="h-11 rounded-full px-6 font-semibold"
               >
-                Show more places
+                {t("Show more places")}
               </Button>
             </div>
           )}
         </>
       ) : (
-        <p className="py-12 text-center text-slate-500">No places of this kind yet.</p>
+        <p className="py-12 text-center text-slate-500">{t("No places of this kind yet.")}</p>
       )}
     </section>
   );
@@ -741,6 +729,7 @@ function addToPlan(p: DistrictSpot, to?: { name: string; centre: Centre }) {
 }
 
 function PlanBar() {
+  const t = useT();
   const count = usePlan()?.stops.length ?? 0;
   return (
     <div
@@ -750,7 +739,7 @@ function PlanBar() {
       {count > 0 && (
         <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-sky-100 bg-white py-2 pl-5 pr-2 shadow-xl">
           <span className="text-sm font-bold text-slate-900">
-            {count} {count === 1 ? "place" : "places"} in your plan
+            {t("{n} places in your plan", { n: count })}
           </span>
           <Button
             type="button"
@@ -758,10 +747,10 @@ function PlanBar() {
             onClick={clearActiveTrip}
             className="rounded-full px-3 text-slate-600"
           >
-            Clear
+            {t("Clear")}
           </Button>
           <Button asChild className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90">
-            <Link to="/trip-planner">View plan</Link>
+            <Link to="/trip-planner">{t("View plan")}</Link>
           </Button>
         </div>
       )}
@@ -779,6 +768,8 @@ function PlaceGrid({
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre };
 }) {
+  const t = useT();
+  const { lang } = useLang();
   const planned = new Set(usePlan()?.stops.map((s) => s.id));
   return (
     <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -787,13 +778,13 @@ function PlaceGrid({
         return (
           <li
             key={`${p.district}-${p.id}`}
-            className="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
               <SafeImage
                 src={p.image}
-                alt={p.name}
-                category={p.category}
+                alt=""
+                category={p.dbCategory ?? p.category}
                 loading="lazy"
                 className="size-full object-cover transition duration-700 group-hover:scale-105"
               />
@@ -803,61 +794,61 @@ function PlaceGrid({
               />
               {label && label !== "More places" && (
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur">
-                  {label}
+                  {t(label)}
                 </span>
               )}
               {from && (
                 <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-slate-950/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                   <MapPin className="size-3.5" aria-hidden />
-                  {p.distanceKm < 1 ? "Under 1 km" : `${p.distanceKm} km`} from {from}
+                  {t("{km} km from {town}", { km: Math.max(1, p.distanceKm), town: t(from) })}
                 </span>
               )}
             </div>
             <div className="flex flex-1 flex-col p-5">
               <h4 className="font-display text-lg font-bold leading-snug text-slate-900">
-                {p.pageSlug ? (
-                  <Link
-                    to="/place/$slug"
-                    params={{ slug: p.pageSlug }}
-                    className="hover:text-primary hover:underline"
-                  >
-                    {p.name}
-                  </Link>
-                ) : (
-                  p.name
-                )}
+                <Link
+                  to="/place/$slug"
+                  params={{ slug: p.pageSlug }}
+                  // The link covers the whole card.
+                  className="after:absolute after:inset-0 after:rounded-3xl hover:text-primary"
+                >
+                  {(lang === "ta" && p.nameTa) || p.name}
+                </Link>
               </h4>
+              <StateTag state={p.state} className="mt-2" />
               {p.description && (
-                <p className="mt-2 line-clamp-2 text-sm text-slate-600">{p.description}</p>
+                <p className="mt-2 line-clamp-2 text-sm text-slate-600">
+                  {(lang === "ta" && p.descriptionTa) || p.description}
+                </p>
               )}
-              <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+              <div className="relative z-10 mt-auto flex w-fit items-center justify-between gap-3 pt-4">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Directions to ${p.name}`}
+                  aria-label={t("Directions to {name} (opens Google Maps)", { name: p.name })}
                   className="flex w-fit items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-sky-700"
                 >
-                  <Navigation className="size-4" aria-hidden /> Directions
+                  <Navigation className="size-4" aria-hidden /> {t("Directions")}
                 </a>
                 {planned.has(stopId(p)) ? (
                   <Button
                     type="button"
                     variant="outline"
                     onClick={() => removeStopFromTrip(stopId(p))}
-                    aria-label={`Remove ${p.name} from plan`}
+                    aria-label={t("Remove {name} from plan", { name: p.name })}
                     className="rounded-full border-sky-200 bg-sky-50 font-bold text-sky-800 hover:bg-sky-100"
                   >
-                    <Check className="size-4" aria-hidden /> In plan
+                    <Check className="size-4" aria-hidden /> {t("In plan")}
                   </Button>
                 ) : (
                   <Button
                     type="button"
                     onClick={() => addToPlan(p, to)}
-                    aria-label={`Add ${p.name} to plan`}
+                    aria-label={t("Add {name} to plan", { name: p.name })}
                     className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
                   >
-                    <Plus className="size-4" aria-hidden /> Add to plan
+                    <Plus className="size-4" aria-hidden /> {t("Add to plan")}
                   </Button>
                 )}
               </div>
