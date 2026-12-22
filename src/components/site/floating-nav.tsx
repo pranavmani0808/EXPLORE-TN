@@ -14,13 +14,20 @@ import {
   Settings,
   Shield,
   User,
+  Users,
   BookOpen,
   Bookmark,
   CalendarDays,
   Ellipsis,
 } from "lucide-react";
 import { ProfileMenu } from "@/components/site/profile-menu";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useLang } from "@/hooks/use-lang";
 import { useShowStories } from "@/lib/site-counts";
 import { INTERESTS } from "@/lib/interests";
@@ -43,13 +50,13 @@ const isPlacesPath = (path: string) =>
   );
 
 const NAV_LINK =
-  "relative inline-flex h-11 items-center gap-1 rounded-lg px-3 text-base font-semibold whitespace-nowrap transition-colors hover:bg-secondary/60 hover:text-primary xl:px-4";
-const NAV_ACTIVE =
-  "text-primary after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-primary xl:after:inset-x-4";
+  "inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold whitespace-nowrap transition-colors xl:px-3.5";
+const NAV_IDLE = "text-slate-700 hover:bg-white/70 hover:text-slate-900";
+const NAV_ACTIVE = "bg-primary text-primary-foreground shadow-sm";
 const MENU_LINK =
   "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 hover:text-primary";
 const ICON_BUTTON =
-  "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground transition-colors hover:bg-secondary/70 hover:text-primary";
+  "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-white/50 bg-white/50 text-slate-700 shadow-sm transition-colors hover:bg-white hover:text-primary";
 
 export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   const { pathname } = useLocation();
@@ -134,12 +141,14 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
   }
 
   const links = [
-    { to: "/map", label: ta ? "வரைபடம்" : "Map" },
-    { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events" },
+    { to: "/places", label: ta ? "ஆராயுங்கள்" : "Explore", icon: Compass },
+    { to: "/map", label: ta ? "வரைபடம்" : "Map", icon: Map },
     ...(showStories
-      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel stories" }]
+      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel Guides", icon: Users }]
       : []),
+    { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
   ] as const;
+  const inDestinations = isPlacesPath(pathname) && !/^\/places(\/|$)/.test(pathname);
 
   return (
     <header
@@ -148,10 +157,10 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
     >
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 rounded-2xl border border-border bg-white px-3 transition-shadow duration-200 motion-reduce:transition-none sm:px-4",
-          scrolled
-            ? "shadow-[0_12px_32px_rgb(11_27_51/0.18)]"
-            : "shadow-[0_6px_20px_rgb(11_27_51/0.1)]",
+          "pointer-events-auto mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 rounded-full border px-3 backdrop-blur-xl transition-colors duration-300 motion-reduce:transition-none sm:px-4",
+          scrolled || pathname !== "/"
+            ? "border-sky-200/80 bg-white/95 shadow-[0_12px_40px_rgba(2,132,199,0.1)]"
+            : "border-white/50 bg-white/40 shadow-sm",
         )}
       >
         <div className="flex items-center gap-2 xl:gap-6">
@@ -160,7 +169,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             className="flex min-h-11 shrink-0 items-center gap-2.5"
             aria-label="ExploreTN home"
           >
-            <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
+            <span className="grid size-9 place-items-center rounded-full bg-sky-500 text-white shadow-md shadow-sky-500/25">
               <Compass className="size-5" aria-hidden />
             </span>
             <span className="font-display text-xl font-bold tracking-tight text-foreground">
@@ -177,7 +186,7 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             aria-label="Main Navigation"
             className="hidden lg:block"
           >
-            <NavigationMenu.List className="flex items-center">
+            <NavigationMenu.List className="flex items-center gap-0.5 rounded-full border border-white/60 bg-white/60 p-1">
               <NavigationMenu.Item value="places" className="relative">
                 <NavigationMenu.Trigger
                   // Hover already opened it: a click right after must not close it again.
@@ -187,16 +196,17 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                   className={cn(
                     NAV_LINK,
                     "group cursor-pointer",
-                    isPlacesPath(pathname) ? NAV_ACTIVE : "text-foreground",
+                    inDestinations ? NAV_ACTIVE : NAV_IDLE,
                   )}
                 >
-                  {ta ? "இடங்கள்" : "Places"}
+                  <Landmark className="size-4" aria-hidden />
+                  {ta ? "மாவட்டங்கள்" : "Destinations"}
                   <ChevronDown
                     className="size-4 transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none"
                     aria-hidden
                   />
                 </NavigationMenu.Trigger>
-                <NavigationMenu.Content className="absolute left-0 top-full w-[34rem] rounded-2xl border border-border bg-white p-4 shadow-[0_20px_50px_rgb(11_27_51/0.16)] duration-200 animate-in fade-in slide-in-from-top-2 motion-reduce:animate-none">
+                <NavigationMenu.Content className="absolute left-0 top-full mt-2 w-[34rem] rounded-3xl border border-border bg-white p-4 shadow-[0_20px_50px_rgb(11_27_51/0.16)] duration-200 animate-in fade-in slide-in-from-top-2 motion-reduce:animate-none">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <p
@@ -265,10 +275,8 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
                 return (
                   <NavigationMenu.Item key={l.to}>
                     <NavigationMenu.Link asChild active={active}>
-                      <Link
-                        to={l.to}
-                        className={cn(NAV_LINK, active ? NAV_ACTIVE : "text-foreground")}
-                      >
+                      <Link to={l.to} className={cn(NAV_LINK, active ? NAV_ACTIVE : NAV_IDLE)}>
+                        <l.icon className="size-4" aria-hidden />
                         {l.label}
                       </Link>
                     </NavigationMenu.Link>
@@ -294,39 +302,46 @@ export function FloatingNav({ onSearch }: { onSearch?: () => void }) {
             onClick={toggleLang}
             lang={ta ? "en" : "ta"}
             aria-label={ta ? "Show menus in English" : "மெனுவைத் தமிழில் காட்டு"}
-            className="flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+            className="flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/50 bg-white/50 px-3 text-sm font-semibold text-sky-800 shadow-sm transition-colors hover:border-primary hover:text-primary"
           >
             <Languages className="size-4" aria-hidden />
-            {ta ? "English" : "தமிழ் மெனு"}
+            {ta ? "English" : "தமிழ்"}
           </button>
           <Link
             to="/planner"
-            className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold whitespace-nowrap text-gold-foreground transition hover:brightness-95 lg:inline-flex"
+            className="hidden h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold whitespace-nowrap text-primary-foreground shadow-sm transition hover:bg-primary/90 lg:inline-flex"
           >
             <Route className="size-4" aria-hidden />
-            {ta ? "பயணத் திட்டம்" : "Plan trip"}
+            <span className="lg:max-xl:sr-only">{ta ? "அடுத்த பயணம்" : "Plan Your Next Route"}</span>
+          </Link>
+          <Link
+            to="/saved"
+            aria-label={ta ? "சேமித்தவை" : "Saved places"}
+            title={ta ? "சேமித்தவை" : "Saved places"}
+            className={cn(ICON_BUTTON, "max-lg:hidden")}
+          >
+            <Bookmark className="size-5" aria-hidden />
           </Link>
           <div className="hidden lg:block">
             <ProfileMenu>
               <button
                 type="button"
-                aria-label={ta ? "சுயவிவரம்" : "Profile"}
-                title={ta ? "சுயவிவரம்" : "Profile"}
-                className={cn(ICON_BUTTON, "border border-border")}
+                aria-label={ta ? "சுயவிவரமும் அமைப்புகளும்" : "Profile and settings"}
+                title={ta ? "சுயவிவரமும் அமைப்புகளும்" : "Profile and settings"}
+                className={ICON_BUTTON}
               >
                 {user?.name ? (
                   <span className="text-sm font-bold" aria-hidden>
                     {user.name.trim().charAt(0).toUpperCase()}
                   </span>
                 ) : (
-                  <User className="size-5" aria-hidden />
+                  <Settings className="size-5" aria-hidden />
                 )}
               </button>
             </ProfileMenu>
           </div>
         </div>
       </div>
-
     </header>
   );
 }
@@ -346,7 +361,7 @@ export function MobileTabBar() {
     { to: "/", label: ta ? "முகப்பு" : "Home", icon: Home, active: pathname === "/" },
     {
       to: "/places",
-      label: ta ? "இடங்கள்" : "Places",
+      label: ta ? "ஆராயுங்கள்" : "Explore",
       icon: Landmark,
       active: isPlacesPath(pathname),
     },
@@ -362,7 +377,7 @@ export function MobileTabBar() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgb(11_27_51/0.08)] lg:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-2xl border border-sky-100 bg-white/95 shadow-xl backdrop-blur-xl lg:hidden"
       aria-label="Mobile Bottom Bar"
     >
       <div className="mx-auto flex h-16 max-w-xl items-center">
@@ -396,7 +411,7 @@ function MoreMenu({ active }: { active: boolean }) {
   const links = [
     { to: "/events", label: ta ? "நிகழ்வுகள்" : "Events", icon: CalendarDays },
     ...(showStories
-      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel stories", icon: BookOpen }]
+      ? [{ to: "/community" as const, label: ta ? "பயணக் கதைகள்" : "Travel Guides", icon: BookOpen }]
       : []),
     { to: "/saved", label: ta ? "சேமித்தவை" : "Saved", icon: Bookmark },
     { to: "/settings", label: ta ? "அமைப்புகள்" : "Settings", icon: Settings },
@@ -415,7 +430,10 @@ function MoreMenu({ active }: { active: boolean }) {
           {ta ? "மேலும்" : "More"}
         </button>
       </SheetTrigger>
-      <SheetContent side="bottom" className="rounded-t-3xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <SheetContent
+        side="bottom"
+        className="rounded-t-3xl pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+      >
         <SheetTitle>{ta ? "மேலும்" : "More"}</SheetTitle>
         <SheetDescription className="sr-only">
           {ta ? "மற்ற பக்கங்கள், சுயவிவரம், மொழி" : "Other pages, profile and language"}

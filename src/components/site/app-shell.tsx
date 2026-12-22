@@ -24,7 +24,7 @@ export function AppShell({
       className={cn(
         "min-h-screen bg-background overflow-x-hidden",
         // Room for the fixed bottom bar, footer included. Full-screen pages manage their own.
-        !hideFooter && "pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0",
+        !hideFooter && "pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-0",
         className,
       )}
     >

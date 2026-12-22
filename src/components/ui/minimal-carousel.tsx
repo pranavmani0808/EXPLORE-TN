@@ -181,7 +181,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                         {card.title}
                       </h4>
                       <p className={`${activeId && !hideExpandedCard ? "text-xs sm:text-xs" : "text-sm sm:text-base"} 
-                                     font-semibold text-white/60 truncate`}>
+                                     font-semibold text-white/90 truncate`}>
                         {card.value}
                       </p>
                     </div>

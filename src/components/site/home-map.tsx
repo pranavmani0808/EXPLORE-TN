@@ -82,8 +82,8 @@ export function HomeMap() {
           <div role="button" tabindex="0" aria-label="${escapeHtml(place.name)} map pin" title="${escapeHtml(place.name)}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
             ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ""}
             <div style="
-              background: ${isSelected ? "#0670B8" : "#FFFFFF"};
-              color: ${isSelected ? "#FFFFFF" : "#0670B8"};
+              background: ${isSelected ? "#34D399" : "#0B1B33"};
+              color: ${isSelected ? "#0B1B33" : "#FFFFFF"};
               border: 2px solid ${isSelected ? "#7DD3FC" : "#38bdf8"};
               width: ${isSelected ? "24px" : "20px"};
               height: ${isSelected ? "24px" : "20px"};
@@ -129,15 +129,15 @@ export function HomeMap() {
   }, [filteredPlaces, selectedPlace]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-4xl border border-sky-100 bg-sky-50 p-4 sm:p-6 shadow-2xl">
+    <div className="relative w-full overflow-hidden rounded-4xl border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-2xl">
       {/* Top Header Bar inside Map */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-20 relative">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-xl bg-white border border-sky-500/40 text-sky-700 font-black text-xs shadow-md">
+          <span className="grid size-8 place-items-center rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-400 font-black text-xs shadow-md">
             TN
           </span>
           <div>
-            <h3 className="font-display text-base font-extrabold text-slate-900 tracking-tight leading-none">
+            <h3 className="font-display text-base font-extrabold text-white tracking-tight leading-none">
               {t("Places on the map")}
             </h3>
           </div>
@@ -154,8 +154,8 @@ export function HomeMap() {
                 aria-pressed={isActive}
                 className={`px-3 py-1 rounded-full text-xs font-bold capitalize transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-md ring-2 ring-sky-400/80"
-                    : "bg-sky-50 text-slate-700 hover:bg-sky-50 hover:text-slate-900 border border-sky-100"
+                    ? "bg-emerald-400 text-slate-950 shadow-md"
+                    : "bg-slate-900 text-slate-200 hover:bg-slate-800 hover:text-white border border-slate-700"
                 }`}
               >
                 {cat === "all" ? t("All") : getCategoryLabel(cat)}
@@ -166,13 +166,13 @@ export function HomeMap() {
       </div>
 
       {/* Main Map Container */}
-      <div className="relative h-[480px] sm:h-[560px] w-full rounded-3xl overflow-hidden border border-sky-100 shadow-2xl">
+      <div className="relative h-[480px] sm:h-[560px] w-full rounded-3xl overflow-hidden border border-slate-800">
         <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-10" />
 
         {/* Selected Place Overlay Card inside Map (Apple Maps Style) */}
         {selectedPlace && (
           <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-30 pointer-events-auto">
-            <div className="bg-white border border-sky-100 rounded-3xl p-4 shadow-2xl backdrop-blur-2xl text-slate-900">
+            <div className="bg-slate-900 border border-slate-700 rounded-3xl p-4 shadow-2xl text-white">
               <div className="flex gap-3">
                 <SafeImage
                   src={selectedPlace.image}
@@ -182,19 +182,19 @@ export function HomeMap() {
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold px-2 py-0.5 bg-sky-500/20 text-sky-700 rounded-full uppercase">
+                    <span className="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full uppercase">
                       {getCategoryLabel(selectedPlace.category)}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 mt-1">{selectedPlace.name}</h4>
-                  <p className="text-xs text-slate-600 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-sky-700" /> {selectedPlace.district}
+                  <h4 className="text-sm font-bold text-white mt-1">{selectedPlace.name}</h4>
+                  <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 text-emerald-400" /> {selectedPlace.district}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link
                       to="/place/$slug"
                       params={{ slug: selectedPlace.slug }}
-                      className="px-3 py-1.5 bg-primary hover:bg-primary/90 font-bold text-primary-foreground text-xs rounded-xl transition flex items-center gap-1"
+                      className="px-3 py-1.5 bg-emerald-400 hover:bg-emerald-300 font-bold text-slate-950 text-xs rounded-xl transition flex items-center gap-1"
                     >
                       {t("View place")} <ArrowRight className="size-3" aria-hidden />
                     </Link>

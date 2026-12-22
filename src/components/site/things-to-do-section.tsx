@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState, type ElementType } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
@@ -94,7 +94,17 @@ export const ICONIC_ATTRACTIONS: IconicAttraction[] = [
   },
 ];
 
-const HUBS = [
+interface Hub {
+  id: string;
+  title: string;
+  color: string;
+  icon: ElementType;
+  district: string;
+  /** For towns knownTown() has no position for. From public/data's Tamil Nadu place list. */
+  centre?: { lat: number; lng: number };
+}
+
+const HUBS: Hub[] = [
   { id: "ooty", title: "Ooty", color: "bg-[#0284c7]", icon: Mountain, district: "the-nilgiris" },
   {
     id: "kodaikanal",
@@ -102,6 +112,7 @@ const HUBS = [
     color: "bg-[#0ea5e9]",
     icon: FaCloud,
     district: "dindigul",
+    centre: { lat: 10.2337, lng: 77.492 },
   },
   { id: "madurai", title: "Madurai", color: "bg-[#3b82f6]", icon: Landmark, district: "madurai" },
   {
@@ -110,6 +121,7 @@ const HUBS = [
     color: "bg-[#0284c7]",
     icon: Waves,
     district: "ramanathapuram",
+    centre: { lat: 9.2845, lng: 79.3126 },
   },
   {
     id: "kanniyakumari",
@@ -132,13 +144,21 @@ const HUBS = [
     icon: BsBookmarkStarFill,
     district: "thanjavur",
   },
-  { id: "yelagiri", title: "Yelagiri", color: "bg-[#0284c7]", icon: Trees, district: "tirupathur" },
+  {
+    id: "yelagiri",
+    title: "Yelagiri",
+    color: "bg-[#0284c7]",
+    icon: Trees,
+    district: "tirupathur",
+    centre: { lat: 12.5893, lng: 78.6324 },
+  },
   {
     id: "courtallam",
     title: "Courtallam",
     color: "bg-[#0ea5e9]",
     icon: Waves,
     district: "tenkasi",
+    centre: { lat: 8.9329, lng: 77.2715 },
   },
   {
     id: "hogenakkal",
@@ -146,6 +166,7 @@ const HUBS = [
     color: "bg-[#0284c7]",
     icon: Footprints,
     district: "dharmapuri",
+    centre: { lat: 12.1214, lng: 77.7777 },
   },
   {
     id: "valparai",
@@ -160,6 +181,7 @@ const HUBS = [
     color: "bg-[#1d4ed8]",
     icon: Church,
     district: "nagapattinam",
+    centre: { lat: 10.6819, lng: 79.8497 },
   },
 ];
 
@@ -170,8 +192,18 @@ export function ThingsToDoSection() {
   const { data: catalogue } = useQuery(placesCatalogue);
   const [hubId, setHubId] = useState("ooty");
   const hub = HUBS.find((h) => h.id === hubId)!;
-  const town = knownTown(hub.title);
-  const places = catalogue && town ? placesInTown(town, catalogue).slice(0, 4) : [];
+  const near = useMemo(
+    () =>
+      catalogue &&
+      Object.fromEntries(
+        HUBS.map((h) => {
+          const town = h.centre ? { name: h.title, centre: h.centre } : knownTown(h.title);
+          return [h.id, town ? placesInTown(town, catalogue) : []];
+        }),
+      ),
+    [catalogue],
+  );
+  const places = near?.[hubId]?.slice(0, 4) ?? [];
   const districtLink = {
     to: "/districts/$districtSlug",
     params: { districtSlug: hub.district },
@@ -182,7 +214,12 @@ export function ThingsToDoSection() {
       <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
         {t("Things to do wherever you're going")}
       </h2>
-      <p className="mb-6 mt-1 text-sm text-slate-600">{t("Pick a town to see places near it.")}</p>
+      <div className="mb-6 mt-1 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-slate-600">{t("Pick a town to see places near it.")}</p>
+        <span className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-700">
+          {t("Showing: {town}", { town: t(hub.title) })}
+        </span>
+      </div>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="rounded-3xl border border-sky-100 bg-white/80 p-5 shadow-sm sm:p-6 lg:col-span-7">
@@ -233,6 +270,7 @@ export function ThingsToDoSection() {
                   <h4 className="mt-0.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-sky-700">
                     {p.name}
                   </h4>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">{p.text}</p>
                 </Link>
               ))}
             </motion.div>
@@ -240,12 +278,20 @@ export function ThingsToDoSection() {
         </div>
 
         <div className="lg:col-span-5">
+          <div className="mb-2 flex justify-between px-2 text-xs font-bold text-slate-600">
+            <span>{t("Towns (tap to switch)")}</span>
+            <span className="text-sky-700">{t("{n} towns", { n: HUBS.length })}</span>
+          </div>
           <MinimalCarousel
-            cards={HUBS.map((h) => ({ ...h, title: t(h.title), value: "" }))}
+            cards={HUBS.map((h) => ({
+              ...h,
+              title: t(h.title),
+              value: near ? t("{n} places nearby", { n: near[h.id]!.length }) : "",
+            }))}
             activeId={hubId}
             hideExpandedCard
             gridClassName="grid-cols-2 gap-2.5 sm:gap-3"
-            cardClassName="h-[96px] sm:h-[104px]"
+            cardClassName="h-[108px] sm:h-[116px]"
             onCardSelect={(id) => id && setHubId(id)}
           />
         </div>

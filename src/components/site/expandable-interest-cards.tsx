@@ -65,6 +65,22 @@ export function ExpandableTrailCard({ trail }: { trail: RoadTrail }) {
         </div>
       </div>
 
+      {trail.road && (
+        <dl className="mt-2.5 grid grid-cols-2 gap-2 rounded-2xl border border-sky-100 bg-sky-50/70 p-3 text-xs">
+          {[
+            ["Stops", String(trail.stops.length)],
+            ["Distance", t("{n} km", { n: trail.road.km.toLocaleString("en-IN") })],
+            ["Start and end", t("Chennai")],
+            ["Driving time", t("About {n} hours", { n: trail.road.hours })],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="font-semibold text-sky-700">{t(label!)}</dt>
+              <dd className="font-bold text-slate-900">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       {/* Clear Small Description */}
       <div className="mt-2.5 px-1">
         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2">
@@ -112,6 +128,13 @@ export function ExpandableTrailCard({ trail }: { trail: RoadTrail }) {
             }`}
           />
         </button>
+        <Link
+          to="/trails/$slug"
+          params={{ slug: trail.slug }}
+          className="flex items-center gap-0.5 text-xs font-bold text-sky-700 hover:text-sky-800"
+        >
+          {t("Explore trail")} <ArrowUpRight className="size-3" aria-hidden />
+        </Link>
       </div>
     </div>
   );
