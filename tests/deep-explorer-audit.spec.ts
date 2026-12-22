@@ -38,18 +38,18 @@ test.describe("ExploreTN Chrome Browser Deep Audit", () => {
     expect(count).toBeGreaterThanOrEqual(0);
   });
 
-  test("3. Explore Categories & Place Cards — /explore", async ({ page }) => {
-    await page.goto("/explore", { waitUntil: "networkidle" });
+  test("3. Places by interest — /places", async ({ page }) => {
+    await page.goto("/places", { waitUntil: "networkidle" });
     await page.waitForTimeout(1000);
 
     // Verify Page Heading
     const bodyText = await page.textContent("body");
-    expect(bodyText).toContain("Discover Tamil Nadu Your Way");
+    expect(bodyText).toContain("Where do you want to go?");
 
     // Verify Category Tabs or Place Cards
-    const cards = page.locator("a[href*='/explore'], a[href*='/place'], article, [class*='card']");
+    const cards = page.locator("a[href*='/place'], article, [class*='card']");
     const count = await cards.count();
-    console.log(`[PASS] /explore contains ${count} interactive place & category cards.`);
+    console.log(`[PASS] /places contains ${count} interactive place & category cards.`);
     expect(count).toBeGreaterThan(0);
   });
 

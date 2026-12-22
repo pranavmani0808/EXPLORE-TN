@@ -20,8 +20,16 @@ import {
   placesForDestination,
   type Centre,
 } from "@/lib/destination-places";
-import { findDestination, titleCase } from "@/lib/find-destination";
+import {
+  findDestination,
+  findExactDestination,
+  titleCase,
+  type Destination,
+} from "@/lib/find-destination";
+import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { foldName } from "@/lib/tn-places";
+import { matchTown, withPages, type SpotWithPage } from "@/lib/town-places";
 import {
   addStopToTrip,
   clearActiveTrip,
@@ -37,17 +45,21 @@ import {
 } from "@/lib/user-location-manager";
 
 export const Route = createFileRoute("/places")({
-  validateSearch: (search: Record<string, unknown>): { q?: string } => {
+  validateSearch: (search: Record<string, unknown>): { q?: string; interest?: InterestKey } => {
     const q = String(search.q ?? "")
       .trim()
       .slice(0, 80);
-    return q ? { q } : {};
+    const interest = findInterest(String(search.interest ?? ""))?.key;
+    return { ...(q && { q }), ...(interest && { interest }) };
   },
   head: ({ match }) => {
     const q = match.search.q;
+    const interest = findInterest(match.search.interest);
     const title = q
       ? `Places to visit in ${titleCase(q)} — ExploreTN`
-      : "Explore places by destination — ExploreTN";
+      : interest
+        ? `${interest.en} in and around Tamil Nadu — ExploreTN`
+        : "Explore places by destination — ExploreTN";
     const description = q
       ? `Waterfalls, viewpoints, lakes and more around ${titleCase(q)}, grouped by category.`
       : "Type a destination and see its waterfalls, viewpoints, lakes, temples and more, grouped by category.";
@@ -130,39 +142,54 @@ const DESTINATIONS = [
   },
 ];
 
-const MOODS = [
-  { key: "falls", label: "Waterfalls", image: catWaterfalls, cats: ["falls"] },
-  { key: "hills", label: "Hills & views", image: catCamping, cats: ["hill", "viewpoint"] },
-  { key: "temples", label: "Temples", image: catTemples, cats: ["temple"] },
-  { key: "beaches", label: "Beaches", image: catBeaches, cats: ["beach"] },
-  {
-    key: "heritage",
-    label: "Heritage & forts",
-    image: thanjavurImg,
-    cats: ["heritage", "fort", "museum"],
-  },
-  { key: "food", label: "Food & markets", image: catFood, cats: ["market"] },
-];
+const INTEREST_IMAGES: Record<InterestKey, string> = {
+  temples: catTemples,
+  heritage: thanjavurImg,
+  hills: catCamping,
+  falls: catWaterfalls,
+  beaches: catBeaches,
+  nature: commons("c/c8/Ooty_Lake_in_Tamil_Nadu_04.jpg", 960),
+  food: catFood,
+};
+const PAGE_SIZE = 12;
 
 const GROUP_LABEL = new Map(PLACE_GROUPS);
 
 function PlacesPage() {
-  const { q } = Route.useSearch();
+  const { q, interest: interestKey } = Route.useSearch();
+  const interest = findInterest(interestKey);
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q ?? "");
   useEffect(() => setText(q ?? ""), [q]);
 
   const catalogue = useQuery(placesCatalogue);
 
-  const destination = useMemo(() => (q ? findDestination(q) : null), [q]);
+  const spots = useMemo(() => catalogue.data && withPages(catalogue.data), [catalogue.data]);
+
+  const exact = useMemo(() => (q ? findExactDestination(q) : null), [q]);
+  const match = useQuery({
+    queryKey: ["town", q?.toLowerCase()],
+    queryFn: () => matchTown(q!),
+    enabled: !!q && !exact,
+    staleTime: Infinity,
+  });
+  const destination = useMemo((): Destination | null => {
+    if (!q) return null;
+    if (exact) return exact;
+    // A place's own full name wins over typos and short names of towns.
+    const place = spots?.find((s) => foldName(s.name) === foldName(q) && s.latitude);
+    return place
+      ? { name: place.name, centre: { lat: place.latitude, lng: place.longitude } }
+      : (match.data?.town ?? { name: titleCase(q), centre: null });
+  }, [q, exact, spots, match.data]);
   const groups = useMemo(
     () =>
-      q && destination && catalogue.data
+      q && destination && spots
         ? groupByCategory(
-            placesForDestination(catalogue.data, [q, destination.name], destination.centre),
-          )
+            placesForDestination(spots, [q, destination.name], destination.centre),
+          ).filter((g) => !interest || (interest.cats as readonly string[]).includes(g.key))
         : [],
-    [q, destination, catalogue.data],
+    [q, destination, spots, interest],
   );
   const total = groups.reduce((n, g) => n + g.places.length, 0);
 
@@ -183,18 +210,28 @@ function PlacesPage() {
     <AppShell>
       <Hero
         key={featured?.name ?? "all"}
-        compact={!!destination}
+        compact={!!destination || !!interest}
         image={featured?.image}
         eyebrow={destination ? "Explore" : "Explore Tamil Nadu & beyond"}
-        title={destination ? `Explore ${destination.name}` : "Where do you want to go?"}
+        title={
+          destination
+            ? interest
+              ? `${interest.en} around ${destination.name}`
+              : `Explore ${destination.name}`
+            : interest
+              ? `${interest.en} in and around Tamil Nadu`
+              : "Where do you want to go?"
+        }
         description={
           destination
-            ? catalogue.data
+            ? catalogue.data && !match.isLoading
               ? total
                 ? `${total} ${total === 1 ? "place" : "places"} in ${groups.length} ${groups.length === 1 ? "category" : "categories"}, grouped by what you would like to see.`
-                : `We have no places listed for ${destination.name} yet.`
+                : `We have no ${interest ? "places of this kind" : "places"} listed for ${destination.name} yet.`
               : "Finding places..."
-            : "Misty hills, temple towns, hidden waterfalls and quiet beaches. Pick a place and we'll show you everything worth seeing around it."
+            : interest
+              ? "The closest ones come first. Type a town to see what is around it."
+              : "Misty hills, temple towns, hidden waterfalls and quiet beaches. Pick a place and we'll show you everything worth seeing around it."
         }
       >
         <form
@@ -241,7 +278,7 @@ function PlacesPage() {
       </Hero>
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
-        {catalogue.isPending ? (
+        {catalogue.isPending || match.isLoading ? (
           <p role="status" className="py-16 text-center text-slate-500">
             Loading places...
           </p>
@@ -258,14 +295,29 @@ function PlacesPage() {
           </div>
         ) : !destination ? (
           <>
-            <Destinations onPick={go} />
-            <NearbySuggestions spots={catalogue.data} />
+            {!interest && <Destinations onPick={go} />}
+            <NearbySuggestions
+              spots={spots!}
+              mood={interestKey}
+              onMood={(key) =>
+                navigate({ search: key ? { interest: key } : {}, resetScroll: false })
+              }
+            />
           </>
         ) : (
           <>
             <h2 role="status" className="sr-only">
               Places in {destination.name}
             </h2>
+            {interest && (
+              <Link
+                to="/places"
+                search={{ q }}
+                className="mt-8 inline-flex min-h-11 items-center font-semibold text-sky-700 hover:underline"
+              >
+                Show all kinds of places around {destination.name}
+              </Link>
+            )}
             {groups.length > 1 && (
               <nav
                 aria-label="Categories"
@@ -310,7 +362,7 @@ function PlacesPage() {
                   Nearest places we have
                 </h3>
                 <PlaceGrid
-                  places={byDistance(catalogue.data, destination.centre).slice(0, 6)}
+                  places={byDistance(spots!, destination.centre).slice(0, 6)}
                   from={destination.name}
                   to={{ name: destination.name, centre: destination.centre }}
                 />
@@ -476,13 +528,22 @@ function Destinations({
 }
 
 /** Suggestions near the saved GPS location, else the home town from settings, else Chennai. */
-function NearbySuggestions({ spots }: { spots: DistrictSpot[] }) {
+function NearbySuggestions({
+  spots,
+  mood,
+  onMood,
+}: {
+  spots: SpotWithPage[];
+  mood?: InterestKey;
+  onMood: (key?: InterestKey) => void;
+}) {
   const [near, setNear] = useState<{ name: string; centre: Centre }>({
     name: "Chennai",
     centre: DEFAULT_USER_LOCATION.coords!,
   });
   const [locating, setLocating] = useState(false);
-  const [mood, setMood] = useState<string | null>(null);
+  const [shown, setShown] = useState(PAGE_SIZE);
+  useEffect(() => setShown(PAGE_SIZE), [mood]);
 
   useEffect(() => {
     const stored = getStoredUserLocation();
@@ -506,100 +567,129 @@ function NearbySuggestions({ spots }: { spots: DistrictSpot[] }) {
     }
   };
 
-  const picked = MOODS.find((m) => m.key === mood);
+  const picked = findInterest(mood);
   const places = useMemo(
     () =>
       byDistance(
-        picked ? spots.filter((s) => picked.cats.includes(s.dbCategory ?? "")) : spots,
+        picked
+          ? spots.filter((s) => (picked.cats as readonly string[]).includes(s.dbCategory ?? ""))
+          : spots,
         near.centre,
-      ).slice(0, 12),
+      ),
     [spots, picked, near.centre],
   );
 
-  const pickMood = (key: string) => {
-    setMood((m) => (m === key ? null : key));
+  const pickMood = (key: InterestKey) => {
+    onMood(mood === key ? undefined : key);
     document.getElementById("suggestions")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  return (
-    <>
-      <section aria-labelledby="moods-title" className="pt-14">
-        <h2 id="moods-title" className="font-display text-h2 font-bold text-slate-900">
-          What are you in the mood for?
-        </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {MOODS.map((m) => (
-            <li key={m.key}>
+  const moods = (
+    <section aria-labelledby="moods-title" className="pt-14">
+      <h2 id="moods-title" className="font-display text-h2 font-bold text-slate-900">
+        What are you in the mood for?
+      </h2>
+      <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        {INTERESTS.map((m) => (
+          <li key={m.key}>
+            <button
+              type="button"
+              onClick={() => pickMood(m.key)}
+              aria-pressed={mood === m.key}
+              className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl text-left shadow-sm outline-none ring-offset-2 transition hover:shadow-lg focus-visible:ring-4 focus-visible:ring-sky-500 lg:aspect-square ${
+                mood === m.key ? "ring-4 ring-sky-500" : ""
+              }`}
+            >
+              <img
+                src={INTEREST_IMAGES[m.key]}
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-slate-950/5"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
+                <span className="text-base font-bold text-white">{m.en}</span>
+                {mood === m.key && (
+                  <Check className="size-5 rounded-full bg-sky-500 p-0.5 text-white" aria-hidden />
+                )}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+  const list = (
+    <section id="suggestions" className="scroll-mt-28 pt-14" aria-labelledby="suggestions-title">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="suggestions-title" className="font-display text-h2 font-bold text-slate-900">
+            {picked ? `${picked.en} near ${near.name}` : `Close to ${near.name}`}
+          </h2>
+          <p className="mt-1 text-body text-slate-500">
+            {picked ? (
               <button
                 type="button"
-                onClick={() => pickMood(m.key)}
-                aria-pressed={mood === m.key}
-                className={`group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl text-left shadow-sm outline-none ring-offset-2 transition hover:shadow-lg focus-visible:ring-4 focus-visible:ring-sky-500 lg:aspect-square ${
-                  mood === m.key ? "ring-4 ring-sky-500" : ""
-                }`}
+                onClick={() => onMood(undefined)}
+                className="font-semibold text-sky-700 hover:underline"
               >
-                <img
-                  src={m.image}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-110"
-                />
-                <span
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-slate-950/5"
-                />
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
-                  <span className="text-base font-bold text-white">{m.label}</span>
-                  {mood === m.key && (
-                    <Check
-                      className="size-5 rounded-full bg-sky-500 p-0.5 text-white"
-                      aria-hidden
-                    />
-                  )}
-                </span>
+                Show all kinds of places
               </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="suggestions" className="scroll-mt-28 pt-14" aria-labelledby="suggestions-title">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 id="suggestions-title" className="font-display text-h2 font-bold text-slate-900">
-              {picked ? `${picked.label} near ${near.name}` : `Close to ${near.name}`}
-            </h2>
-            <p className="mt-1 text-body text-slate-500">
-              {picked ? (
-                <button
-                  type="button"
-                  onClick={() => setMood(null)}
-                  className="font-semibold text-sky-700 hover:underline"
-                >
-                  Show all kinds of places
-                </button>
-              ) : (
-                "The nearest places worth a visit, closest first."
-              )}
-            </p>
-          </div>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={locate}
-            disabled={locating}
-            className="rounded-full"
-          >
-            <LocateFixed className="size-4" aria-hidden />{" "}
-            {locating ? "Finding you..." : "Use my location"}
-          </Button>
+            ) : (
+              "The nearest places worth a visit, closest first."
+            )}
+          </p>
         </div>
-        {places.length ? (
-          <PlaceGrid places={places} from={near.name} to={near.name === "you" ? undefined : near} />
-        ) : (
-          <p className="py-12 text-center text-slate-500">No places of this kind yet.</p>
-        )}
-      </section>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={locate}
+          disabled={locating}
+          className="rounded-full"
+        >
+          <LocateFixed className="size-4" aria-hidden />{" "}
+          {locating ? "Finding you..." : "Use my location"}
+        </Button>
+      </div>
+      {places.length ? (
+        <>
+          <PlaceGrid
+            places={places.slice(0, shown)}
+            from={near.name}
+            to={near.name === "you" ? undefined : near}
+          />
+          {places.length > shown && (
+            <div className="mt-8 text-center">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShown((n) => n + PAGE_SIZE)}
+                className="h-11 rounded-full px-6 font-semibold"
+              >
+                Show more places
+              </Button>
+            </div>
+          )}
+        </>
+      ) : (
+        <p className="py-12 text-center text-slate-500">No places of this kind yet.</p>
+      )}
+    </section>
+  );
+
+  // Someone who came for an interest sees its places first.
+  return picked ? (
+    <>
+      {list}
+      {moods}
+    </>
+  ) : (
+    <>
+      {moods}
+      {list}
     </>
   );
 }
@@ -655,7 +745,7 @@ function PlanBar() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-3 bottom-24 z-40 flex justify-center sm:bottom-6"
+      className="pointer-events-none fixed inset-x-3 bottom-24 z-40 flex justify-center lg:bottom-6"
     >
       {count > 0 && (
         <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-sky-100 bg-white py-2 pl-5 pr-2 shadow-xl">
@@ -684,7 +774,7 @@ function PlaceGrid({
   from,
   to,
 }: {
-  places: (DistrictSpot & { distanceKm: number })[];
+  places: (SpotWithPage & { distanceKm: number })[];
   from?: string;
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre };
@@ -725,7 +815,17 @@ function PlaceGrid({
             </div>
             <div className="flex flex-1 flex-col p-5">
               <h4 className="font-display text-lg font-bold leading-snug text-slate-900">
-                {p.name}
+                {p.pageSlug ? (
+                  <Link
+                    to="/place/$slug"
+                    params={{ slug: p.pageSlug }}
+                    className="hover:text-primary hover:underline"
+                  >
+                    {p.name}
+                  </Link>
+                ) : (
+                  p.name
+                )}
               </h4>
               {p.description && (
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">{p.description}</p>

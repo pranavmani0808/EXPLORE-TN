@@ -19,10 +19,18 @@ export function AppShell({
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollAnimations(rootRef);
   return (
-    <div ref={rootRef} className={cn("min-h-screen bg-background overflow-x-hidden", className)}>
+    <div
+      ref={rootRef}
+      className={cn(
+        "min-h-screen bg-background overflow-x-hidden",
+        // Room for the fixed bottom bar, footer included. Full-screen pages manage their own.
+        !hideFooter && "pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0",
+        className,
+      )}
+    >
       <FloatingNav onSearch={() => setSearchOpen(true)} />
       <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
-      <main className="pb-24 sm:pb-0">{children}</main>
+      <main>{children}</main>
       {!hideFooter && <SiteFooter />}
       <MobileTabBar />
     </div>

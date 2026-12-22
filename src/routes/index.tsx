@@ -2,9 +2,7 @@ import { useState, useRef } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
-  Search,
   ArrowRight,
-  Compass,
   Mountain,
   Sparkles,
   MapPin,
@@ -20,20 +18,17 @@ import {
   Map as MapIcon,
   Route as RouteIcon,
   ShieldAlert,
-  Info,
   Navigation,
   ChevronLeft,
   ChevronRight,
   Bell,
   Activity,
 } from "lucide-react";
-import heroImg from "@/assets/thanjavur-temple-gateway.jpg";
 import { AppShell } from "@/components/site/app-shell";
-import { HeroParticles } from "@/components/site/hero-particles";
 import { GoogleMapHero } from "@/components/site/google-map-hero";
 import { DedicatedMapModal } from "@/components/site/dedicated-map-modal";
 import { PlaceCard } from "@/components/site/place-card";
-import { SearchPanel } from "@/components/site/search-panel";
+import { TownExplorer } from "@/components/site/town-explorer";
 import { Button } from "@/components/ui/button";
 import { places } from "@/data/places";
 import { PeakTravelGuide } from "@/components/site/peak-travel-guide";
@@ -47,6 +42,12 @@ import { AeoFaqAuthoritySection } from "@/components/site/aeo-faq-authority-sect
 import { SafeImage } from "@/components/ui/safe-image";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { town?: string } => {
+    const town = String(search.town ?? "")
+      .trim()
+      .slice(0, 80);
+    return town ? { town } : {};
+  },
   head: () => ({
     meta: [
       { title: "ExploreTN — Discover Tamil Nadu Trails, Temples & Ghats" },
@@ -85,6 +86,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+import type { InterestKey } from "@/lib/interests";
 import { getCategoryLabel } from "@/lib/categoryLabels";
 import type { Place } from "@/data/places";
 
@@ -92,7 +94,7 @@ import type { Place } from "@/data/places";
 const INTEREST_CATEGORIES = [
   {
     slug: "heritage-temples",
-    categoryParam: "heritage-temples",
+    interest: "temples" as InterestKey,
     title: "Heritage & Temples",
     icon: Landmark,
     count: "480+ Places",
@@ -102,7 +104,7 @@ const INTEREST_CATEGORIES = [
   },
   {
     slug: "hill-escapes",
-    categoryParam: "hill-escapes",
+    interest: "hills" as InterestKey,
     title: "Hill Escapes",
     icon: Mountain,
     count: "120+ Viewpoints",
@@ -112,7 +114,7 @@ const INTEREST_CATEGORIES = [
   },
   {
     slug: "waterfalls",
-    categoryParam: "waterfalls",
+    interest: "falls" as InterestKey,
     title: "Waterfalls & Streams",
     icon: CloudRain,
     count: "85+ Waterfalls",
@@ -122,7 +124,7 @@ const INTEREST_CATEGORIES = [
   },
   {
     slug: "coastal",
-    categoryParam: "coastal",
+    interest: "beaches" as InterestKey,
     title: "Coastal Journeys",
     icon: Waves,
     count: "140 km Coast",
@@ -132,7 +134,7 @@ const INTEREST_CATEGORIES = [
   },
   {
     slug: "culinary",
-    categoryParam: "culinary",
+    interest: "food" as InterestKey,
     title: "Culinary Trails",
     icon: Utensils,
     count: "90+ Local Spots",
@@ -142,7 +144,7 @@ const INTEREST_CATEGORIES = [
   },
   {
     slug: "wildlife",
-    categoryParam: "wildlife",
+    interest: "nature" as InterestKey,
     title: "Forest & Wildlife",
     icon: Trees,
     count: "32 Trails",
@@ -268,7 +270,7 @@ const FEATURED_SLUGS = [
 
 function Index() {
   const navigate = useNavigate();
-  const [searchOpen, setSearchOpen] = useState(false);
+  const { town } = Route.useSearch();
   const [isDedicatedMapOpen, setIsDedicatedMapOpen] = useState(false);
   const [addedTrips, setAddedTrips] = useState<Record<string, boolean>>({});
   const trailsScrollRef = useRef<HTMLDivElement>(null);
@@ -292,134 +294,15 @@ function Index() {
   ).filter(Boolean) as Place[];
 
   return (
-    <AppShell className="bg-slate-50">
-      {/* Background Subtle Gradient & Light Backdrop */}
-      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Soft Sky & Crisp White Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-sky-100/60 via-white/80 to-slate-50" />
-      </div>
-
-      <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} hotkey={false} />
-
+    <AppShell>
       <DedicatedMapModal
         isOpen={isDedicatedMapOpen}
         onClose={() => setIsDedicatedMapOpen(false)}
       />
 
       <div className="relative z-10">
-        {/* SECTION 1: HERO & SEARCH (Airbnb / Popz Design Spec) */}
-        <section className="relative min-h-[70vh] overflow-hidden bg-transparent pt-20 sm:pt-28">
-          {/* The photo's sky runs into the page's light blue on the left and white at the bottom. */}
-          <div className="absolute inset-0 bg-gradient-to-b from-sky-200/80 via-sky-100/60 to-transparent" />
-          <motion.img
-            src={heroImg}
-            alt=""
-            width={1600}
-            height={1200}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="absolute bottom-0 right-0 top-14 w-full object-cover object-top [mask-composite:intersect] h-[calc(100%-3.5rem)] [mask-image:linear-gradient(to_bottom,transparent,rgb(0_0_0/0.25)_12%,transparent)] lg:w-[60%] lg:[mask-image:linear-gradient(to_right,transparent_10%,rgb(0_0_0/0.25)_35%,black_65%),linear-gradient(to_bottom,transparent,black_18%,black_60%,transparent_95%)]"
-          />
-          <HeroParticles className="absolute inset-0 -z-0" />
-          <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-14">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="group relative inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/90 px-4 py-1.5 text-xs font-bold text-sky-800 backdrop-blur-md cursor-help shadow-sm"
-            >
-              <Compass className="size-3.5 text-sky-600" />
-              <span>1,240 places · 38 districts · checked by locals</span>
-              <Info className="size-3 text-sky-500 hover:text-sky-700 transition" />
-              {/* Interactive Info Tooltip */}
-              <div className="absolute top-full left-0 mt-2 hidden w-80 rounded-2xl border border-sky-100 bg-white p-3 text-xs text-slate-600 shadow-2xl group-hover:block z-30">
-                <p className="font-bold text-sky-900 mb-1">Local Verification Protocol</p>
-                Coordinates, parking locations, entry fees, and opening hours are verified against local contributor reports and official district records.
-              </div>
-            </motion.div>
-
-            {/* Popz Design Hero Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="mt-6 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl leading-[1.05]"
-            >
-              Explore Tamil Nadu.
-              <br />
-              <span className="text-sky-600">Beyond the usual.</span>
-            </motion.h1>
-
-            {/* Clear Benefit-Driven Value Proposition Above the Fold */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="aeo-value-proposition mt-5 max-w-2xl text-base text-slate-800 lg:max-w-xl xl:max-w-2xl sm:text-lg leading-relaxed font-normal"
-            >
-              ExploreTN <strong>helps</strong> travelers discover 1,240+ verified heritage temples, secret waterfalls, and Western Ghats viewpoints across all 38 districts. It <strong>automates</strong> personalized itinerary planning with real road distances and elevation profiles, and <strong>reduces</strong> travel preparation time.
-            </motion.p>
-
-            {/* Airbnb Style Large Search Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="mt-8 flex max-w-xl items-center gap-2 rounded-full border border-sky-100 bg-white p-2 shadow-xl hover:shadow-2xl transition backdrop-blur-md"
-            >
-              <Search className="ml-3 size-5 text-sky-500 shrink-0" />
-              <input
-                type="text"
-                readOnly
-                onClick={() => setSearchOpen(true)}
-                placeholder="Search places, districts, or trails..."
-                className="w-full bg-transparent px-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none cursor-pointer"
-              />
-              <kbd className="hidden md:inline-flex items-center rounded bg-slate-100 px-2 py-0.5 text-xs font-mono text-slate-500 border border-slate-200 shrink-0">
-                {typeof navigator !== "undefined" && /Mac/i.test(navigator.platform || "") ? "⌘K" : "Ctrl K"}
-              </kbd>
-              <Button
-                onClick={() => setSearchOpen(true)}
-                className="rounded-full bg-sky-500 px-6 text-xs font-bold text-white hover:bg-sky-600 transition self-stretch h-auto py-2.5 shadow-md shadow-sky-500/20"
-              >
-                Search
-              </Button>
-            </motion.div>
-
-            {/* Popz Design Primary & Secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className="mt-8 flex flex-wrap items-center gap-4"
-            >
-              <Link
-                to="/routes"
-                className="flex items-center gap-2 rounded-full bg-sky-500 px-7 py-3 text-sm font-extrabold text-white hover:bg-sky-600 transition shadow-lg shadow-sky-500/20"
-              >
-                <Navigation className="size-4 text-white fill-white" />
-                <span>Plan Route</span>
-                <ArrowRight className="size-4" />
-              </Link>
-
-              <Link
-                to="/explore"
-                className="flex items-center gap-2 rounded-full border border-sky-200 bg-white px-7 py-3 text-sm font-bold text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 transition shadow-sm"
-              >
-                <span>Browse places</span>
-              </Link>
-            </motion.div>
-          </div>
-          <Link
-            to="/legal/photo-credits"
-            className="mt-8 block text-xs text-slate-600 hover:text-sky-700 lg:absolute lg:bottom-3 lg:right-6 lg:mt-0"
-          >
-            Thanjavur Big Temple, around 1010 CE · Photo: Sarath1989, CC BY-SA 4.0
-          </Link>
-        </div>
-      </section>
+        {/* SECTION 1: TOWN SEARCH AND ITS PLACES */}
+        <TownExplorer town={town} />
 
       {/* THINGS TO DO WHEREVER YOU'RE GOING */}
       <div className="gsap-pop">
@@ -444,7 +327,7 @@ function Index() {
             <p className="mt-1 text-sm text-slate-500">Curated collections based on travel themes across Tamil Nadu</p>
           </div>
           <Link
-            to="/explore"
+            to="/places"
             className="flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700"
           >
             <span>All Categories</span>
@@ -458,8 +341,8 @@ function Index() {
             return (
               <Link
                 key={cat.slug}
-                to="/explore"
-                search={{ category: cat.categoryParam }}
+                to="/places"
+                search={{ interest: cat.interest }}
                 className={`group flex flex-col justify-between rounded-2xl border ${cat.border} bg-gradient-to-br ${cat.bg} p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-sky-300 shadow-sm`}
               >
                 <span className={`grid size-10 place-items-center rounded-xl bg-white/90 border ${cat.border} ${cat.text} shadow-sm group-hover:scale-105 transition-transform`}>
@@ -488,7 +371,7 @@ function Index() {
             <p className="mt-1 text-sm text-slate-500">Iconic landmarks, sacred temple towers, and tranquil hill stations across Tamil Nadu</p>
           </div>
           <Link
-            to="/explore"
+            to="/places"
             className="flex items-center gap-1 text-xs font-bold text-sky-600 hover:text-sky-700"
           >
             <span>View All Places</span>
@@ -815,7 +698,7 @@ function Index() {
             <p className="mt-1 text-sm text-slate-500">Discover places geographically across all districts of Tamil Nadu</p>
           </div>
           <Link
-            to="/explore"
+            to="/map"
             className="flex items-center gap-2 rounded-full bg-sky-500 px-5 py-2 text-xs font-bold text-white hover:bg-sky-600 transition shadow-md shadow-sky-500/20"
           >
             <MapIcon className="size-3.5" />

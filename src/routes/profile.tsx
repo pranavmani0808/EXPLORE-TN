@@ -292,7 +292,7 @@ function ProfilePage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <Link to="/explore">
+            <Link to="/places">
               <Button size="lg" className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-2xl shadow-lg shadow-sky-500/20 cursor-pointer">
                 <Compass className="size-4 mr-1.5" /> Explore Places →
               </Button>
@@ -341,7 +341,7 @@ function ProfilePage() {
               <TamilNaduMap compact />
             </div>
 
-            <Link to="/explore" className="w-full">
+            <Link to="/places" className="w-full">
               <Button variant="outline" size="sm" className="w-full border-sky-200 bg-slate-50 text-slate-800 hover:bg-sky-50 hover:text-sky-700 text-xs font-bold rounded-2xl">
                 <Search className="size-3.5 mr-1.5 text-sky-600" /> Find Nearby Places
               </Button>
@@ -409,7 +409,7 @@ function ProfilePage() {
                     <h4 className="text-sm font-bold text-slate-900">No saved destinations yet.</h4>
                     <p className="text-xs text-slate-500 font-mono mt-0.5">Bookmark places while exploring Tamil Nadu.</p>
                   </div>
-                  <Link to="/explore">
+                  <Link to="/places">
                     <Button size="sm" className="bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-xl mt-1">
                       Explore Destinations →
                     </Button>

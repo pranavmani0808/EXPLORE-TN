@@ -62,7 +62,7 @@ function RoutesPage() {
   return (
     <FullscreenRouteMap
       isOpen={true}
-      onClose={() => navigate({ to: "/explore" })}
+      onClose={() => navigate({ to: "/places" })}
       initialOriginPlaceId={search.origin}
       initialDestinationPlaceId={search.destination}
       initialTravelMode={search.mode}

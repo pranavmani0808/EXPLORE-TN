@@ -5,7 +5,7 @@ test.describe("ExploreTN UI Alignment & Logic Audit", () => {
     { path: "/", name: "Home Page" },
     { path: "/madurai", name: "Madurai District Explorer" },
     { path: "/routes", name: "Ghat & Highway Routes" },
-    { path: "/explore", name: "Interactive Map Explorer" },
+    { path: "/places", name: "Interactive Map Explorer" },
     { path: "/login", name: "Auth Gateway" },
     { path: "/admin", name: "Admin CMS Portal" }
   ];

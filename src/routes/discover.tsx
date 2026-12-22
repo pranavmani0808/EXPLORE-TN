@@ -24,7 +24,7 @@ function FullScreenDiscoverPage() {
       isOpen={isOpen}
       onClose={() => {
         setIsOpen(false);
-        window.location.href = "/explore";
+        window.location.href = "/places";
       }}
     />
   );

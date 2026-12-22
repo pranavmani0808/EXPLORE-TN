@@ -1127,7 +1127,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                       <div>
                         <a
-                          href="/explore"
+                          href="/places"
                           onClick={onClose}
                           className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-5 py-2.5 text-xs font-bold text-slate-900 hover:bg-sky-600 transition"
                         >

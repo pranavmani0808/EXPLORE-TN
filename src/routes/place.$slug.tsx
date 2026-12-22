@@ -147,7 +147,7 @@ function PlacePage() {
   return (
     <AppShell>
       <article className="font-sans">
-        <div className="relative h-[70vh] overflow-hidden">
+        <div className="relative flex min-h-[70vh] items-end overflow-hidden">
           <motion.img
             src={place.image}
             alt={place.name}
@@ -160,10 +160,10 @@ function PlacePage() {
             className="absolute inset-0 size-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-900/30" />
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+          <div className="relative mx-auto w-full max-w-6xl px-4 pb-10 pt-24 sm:px-6">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <Link
-                to="/explore"
+                to="/places"
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white bg-slate-900/70 backdrop-blur-md border border-white/20 hover:bg-slate-800 transition"
               >
                 <ArrowLeft className="size-3.5" aria-hidden /> Back to All Places

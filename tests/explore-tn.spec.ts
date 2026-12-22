@@ -40,29 +40,18 @@ test.describe('Explore TN Website Tests (explore-tn-ochre.vercel.app)', () => {
 
   // TC_HP_003: Hero Section Elements
   test('TC_HP_003: should display hero section elements (title, CTA, subtitle) correctly', async ({ page }) => {
-    // Hero headline and subtitle
-    await expect(page.locator('h1').first()).toContainText('Explore Tamil Nadu');
-    await expect(page.locator('text=Beyond the usual.').first()).toBeVisible();
-    
-    // Call-to-action buttons in Hero
-    const planTripCta = page.locator('a[href="/planner"]').filter({ hasText: 'Plan My Trip' }).first();
-    await expect(planTripCta).toBeVisible();
-
-    const browsePlacesCta = page.locator('a[href="/explore"]').filter({ hasText: 'Browse places' }).first();
-    await expect(browsePlacesCta).toBeVisible();
+    await expect(page.locator('h1').first()).toContainText(/Where in Tamil\sNadu are you going\?/);
+    await expect(page.getByText('Free to use. No packages, no booking charges.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Show places' })).toBeVisible();
+    await page.getByRole('button', { name: 'Ooty', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Places to visit in Ooty' })).toBeVisible();
   });
 
   // TC_NAV_001: Navigation to Destinations / Places page
   test('TC_NAV_001: should navigate to Destinations/Places page via navigation link', async ({ page }) => {
-    const placesLink = page.locator('nav a[href="/explore"]').first();
-    if (await placesLink.isVisible()) {
-      await placesLink.click();
-      await expect(page).toHaveURL(/.*\/explore/);
-    } else {
-      const browsePlaces = page.locator('a[href="/explore"]').filter({ hasText: 'Browse places' }).first();
-      await browsePlaces.click();
-      await expect(page).toHaveURL(/.*\/explore/);
-    }
+    await page.getByRole('button', { name: 'Places', exact: true }).click();
+    await page.getByRole('link', { name: 'Waterfalls', exact: true }).first().click();
+    await expect(page).toHaveURL(/\/places\?interest=falls/);
   });
 
   // TC_NAV_002: Navigation to Guides / Community page
@@ -149,7 +138,7 @@ test.describe('Explore TN Website Tests (explore-tn-ochre.vercel.app)', () => {
     expect(isBottomBarVisible || isHamburgerVisible).toBeTruthy();
 
     if (isBottomBarVisible) {
-      await expect(mobileBottomBar.locator('a[href="/explore"]').first()).toBeVisible();
+      await expect(mobileBottomBar.locator('a[href="/places"]').first()).toBeVisible();
       await expect(mobileBottomBar.locator('a[href="/planner"]').first()).toBeVisible();
     }
   });

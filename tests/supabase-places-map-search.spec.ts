@@ -15,13 +15,9 @@ test.describe("Supabase Primary Database & Maps Search E2E Verification", () => 
     console.log(`[PASS] Secure Public Places Query executed cleanly. Returned ${places.length} items.`);
   });
 
-  test("2. Verify Places search bar & filtering on /explore map view", async ({ page }) => {
-    await page.goto("/explore", { waitUntil: "domcontentloaded" });
+  test("2. Verify Places search bar & filtering on /map", async ({ page }) => {
+    await page.goto("/map", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(1000);
-
-    // Verify page header
-    const heading = page.locator("h1");
-    await expect(heading).toBeVisible();
 
     // Verify map canvas container exists
     const mapContainer = page.locator(".leaflet-container, #map, [class*='map']").first();

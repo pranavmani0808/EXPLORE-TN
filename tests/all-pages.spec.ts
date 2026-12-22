@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const ROUTES = [
   { path: "/", title: "Home" },
   { path: "/ai-plan", title: "AI Travel Planner" },
-  { path: "/explore", title: "Explore Destinations" },
+  { path: "/places", title: "Explore Destinations" },
   { path: "/districts", title: "Districts" },
   { path: "/districts/madurai", title: "Madurai District" },
   { path: "/districts/coimbatore", title: "Coimbatore District" },
