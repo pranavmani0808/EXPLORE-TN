@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import { saveFestivalSuggestion } from "@/lib/events-state-manager";
+import { useAuthGuard } from "@/lib/auth-guard-context";
+import { sendCommunityPost } from "@/lib/community";
 import { toast } from "sonner";
 import { X, Sparkles, Send, CheckCircle2 } from "lucide-react";
 
@@ -13,13 +14,13 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
   onClose
 }) => {
   const [festivalName, setFestivalName] = useState("");
-  const [district, setDistrict] = useState("Madurai");
+  const [district, setDistrict] = useState("");
   const [location, setLocation] = useState("");
-  const [typicalMonth, setTypicalMonth] = useState("Chithirai (April-May)");
+  const [typicalMonth, setTypicalMonth] = useState("");
   const [description, setDescription] = useState("");
-  const [culturalSignificance, setCulturalSignificance] = useState("");
-  const [submitterName, setSubmitterName] = useState("");
-  const [submitterEmail, setSubmitterEmail] = useState("");
+  const { requireAuth, user } = useAuthGuard();
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   if (!isOpen) return null;
@@ -31,22 +32,31 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
       return;
     }
 
-    saveFestivalSuggestion({
-      id: `fest-sugg-${Date.now()}`,
-      festivalName: festivalName.trim(),
-      district,
-      location: location.trim() || district,
-      typicalMonth,
-      description: description.trim(),
-      culturalSignificance: culturalSignificance.trim(),
-      submitterName: submitterName.trim() || "Local Explorer",
-      submitterEmail: submitterEmail.trim() || "explorer@exploretn.com",
-      submittedAt: new Date().toISOString().split("T")[0],
-      status: "PENDING_REVIEW"
-    });
+    requireAuth(() => void send(), "Sign in to send a festival suggestion.");
+  };
 
-    setIsSubmitted(true);
-    toast.success("Suggestion saved on this device.");
+  const send = async () => {
+    setSending(true);
+    setError("");
+    try {
+      await sendCommunityPost({
+        kind: "festival",
+        authorName: user?.name,
+        subject: festivalName.trim().slice(0, 120),
+        body: [
+          `District: ${district.trim() || "not given"}`,
+          `Place: ${location.trim() || "not given"}`,
+          `Usual month: ${typicalMonth.trim() || "not given"}`,
+          "",
+          description.trim(),
+        ].join("\n"),
+      });
+      setIsSubmitted(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -66,16 +76,16 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
         {isSubmitted ? (
           <div className="text-center py-8 space-y-4">
             <CheckCircle2 className="size-14 text-sky-700 mx-auto" />
-            <h3 className="font-display font-bold text-xl text-slate-900">Thank You, Explorer!</h3>
+            <h3 className="font-display font-bold text-xl text-slate-900">Thank you</h3>
             <p className="text-xs text-slate-700 max-w-sm mx-auto leading-relaxed">
-              Your suggestion is saved on this device only. We can't receive suggestions online yet.
+              Our team will check your suggestion before adding it to the calendar.
             </p>
             <button
               type="button"
               onClick={onClose}
               className="mt-4 px-5 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition"
             >
-              Close Window
+              Close
             </button>
           </div>
         ) : (
@@ -143,6 +153,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                 <label className="block text-slate-700 font-semibold mb-1">Description & Traditions *</label>
                 <textarea
                   rows={3}
+                  maxLength={1500}
                   required
                   placeholder="Describe the major rituals, dress codes, music, or best spots to witness it..."
                   value={description}
@@ -151,28 +162,11 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div>
-                  <label className="block text-slate-600 text-xs mb-1">Your Name</label>
-                  <input
-                    type="text"
-                    placeholder="Explorer Name"
-                    value={submitterName}
-                    onChange={(e) => setSubmitterName(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 text-xs"
-                  />
-                </div>
-                <div>
-                  <label className="block text-slate-600 text-xs mb-1">Your Email</label>
-                  <input
-                    type="email"
-                    placeholder="email@example.com"
-                    value={submitterEmail}
-                    onChange={(e) => setSubmitterEmail(e.target.value)}
-                    className="w-full p-2 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 text-xs"
-                  />
-                </div>
-              </div>
+              {error && (
+                <p role="alert" className="text-sm font-medium text-rose-700">
+                  {error}
+                </p>
+              )}
 
               <div className="pt-2 flex items-center justify-end gap-2.5">
                 <button
@@ -184,9 +178,10 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                 </button>
                 <button
                   type="submit"
+                  disabled={sending}
                   className="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shadow-md shadow-sky-400/20"
                 >
-                  <Send className="size-3.5" /> Save suggestion
+                  <Send className="size-3.5" /> {sending ? "Sending" : "Send suggestion"}
                 </button>
               </div>
             </form>

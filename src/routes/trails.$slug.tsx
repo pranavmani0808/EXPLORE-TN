@@ -171,21 +171,19 @@ function TrailPage() {
           <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100">
             <Button
               onClick={() => {
-                const isTrain = trail.badge.toLowerCase().includes("rail");
                 navigate({
                   to: "/map",
                   search: {
                     destination: trail.stops[0]?.slug,
-                    ...(isTrain ? { mode: "train" } : {}),
                   },
                 });
               }}
               className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md shadow-sky-600/20"
             >
-              <Sparkles className="mr-2 size-4" /> Open Interactive Route Planner
+              <Sparkles className="mr-2 size-4" /> Open on the map
             </Button>
             <Button asChild variant="outline" className="rounded-2xl border-slate-200 text-slate-700 hover:bg-slate-50">
-              <Link to="/map">Back to All Routes</Link>
+              <Link to="/">Back to home</Link>
             </Button>
           </div>
         </div>
@@ -249,7 +247,6 @@ function TrailPage() {
 
               {trail.stops.map((stop, idx) => {
                 const isActive = activeStopIndex === idx;
-                const isTrain = !!stop.code;
                 return (
                   <MapMarker key={stop.name} latitude={stop.latitude} longitude={stop.longitude}>
                     <MarkerContent>

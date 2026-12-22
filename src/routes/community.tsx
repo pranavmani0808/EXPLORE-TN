@@ -1,233 +1,263 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { Plus, Compass, Sparkles, MessageSquare } from "lucide-react";
-import { AppShell, PageHeader } from "@/components/site/app-shell";
-import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
+import { AppShell } from "@/components/site/app-shell";
+import { FOCUS } from "@/components/site/guide-parts";
 import { places } from "@/data/places";
 import { useAuthGuard } from "@/lib/auth-guard-context";
+import { fetchCommunityPosts, postDate, sendCommunityPost, shrinkPhoto } from "@/lib/community";
+import { hasRealPhoto } from "@/lib/place-photos";
 
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Community Feed — ExplorerTN" },
+      { title: "Travel stories from visitors — ExploreTN" },
       {
         name: "description",
-        content: "Travel stories from people exploring Tamil Nadu.",
+        content: "Trip stories and photos from people who travelled in Tamil Nadu. Share yours too.",
       },
-      { property: "og:title", content: "Community Feed — ExplorerTN" },
-      { property: "og:description", content: "Travel stories from people exploring Tamil Nadu." },
+      { property: "og:title", content: "Travel stories from visitors — ExploreTN" },
+      {
+        property: "og:description",
+        content: "Trip stories and photos from people who travelled in Tamil Nadu.",
+      },
     ],
   }),
   component: CommunityPage,
 });
 
-export interface CommunityPost {
-  id: string;
-  authorName: string;
-  authorLocation: string;
-  placeName: string;
-  story: string;
-  timeAgo: string;
-}
+const PRIMARY = `inline-flex min-h-11 items-center justify-center rounded-xl bg-[#0670B8] px-5 text-button font-semibold text-white transition-colors enabled:hover:bg-[#055A94] disabled:bg-slate-200 disabled:text-slate-600 ${FOCUS}`;
+const INPUT = `mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-body placeholder:text-slate-500 ${FOCUS}`;
+
+const PICKS = places.filter((p) => hasRealPhoto(p.image)).slice(0, 4);
 
 function CommunityPage() {
-  const { requireAuth, user } = useAuthGuard();
-  const [posts, setPosts] = useState<CommunityPost[]>([]);
-  const [showShareModal, setShowShareModal] = useState(false);
-  const [newPost, setNewPost] = useState({
-    authorName: "",
-    placeName: "",
-    story: "",
+  const { requireAuth } = useAuthGuard();
+  const [writing, setWriting] = useState(false);
+  const [sent, setSent] = useState(false);
+  const stories = useQuery({
+    queryKey: ["stories"],
+    queryFn: () => fetchCommunityPosts("story"),
+    staleTime: 60_000,
+    retry: false,
   });
-
-  const handleCreatePost = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newPost.story.trim()) return;
-
-    const created: CommunityPost = {
-      id: `post-${Date.now()}`,
-      authorName: user?.name || newPost.authorName || "Explorer",
-      authorLocation: "Tamil Nadu",
-      placeName: newPost.placeName,
-      story: newPost.story,
-      timeAgo: "Just now",
-    };
-
-    setPosts([created, ...posts]);
-    setNewPost({ authorName: "", placeName: "", story: "" });
-    setShowShareModal(false);
-  };
+  const write = () =>
+    requireAuth(() => {
+      setSent(false);
+      setWriting(true);
+    }, "Sign in to share your story.");
+  const list = stories.data ?? [];
 
   return (
     <AppShell>
-      <PageHeader
-        eyebrow="Community"
-        title="Stories & Travel Journals"
-        description="Write about a trip you took in Tamil Nadu."
-      />
-
-      <div className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        {/* Action Header */}
-        <div className="flex items-center justify-between gap-4 mb-8 bg-white border border-sky-100 rounded-3xl p-5 shadow-sm text-slate-800">
-          <div>
-            <h2 className="text-base font-bold text-slate-900 font-sans">Explorer Community Hub</h2>
-            <p className="text-xs text-slate-600 font-mono">Stories from travellers across Tamil Nadu</p>
-          </div>
-          <Button
-            onClick={() => {
-              requireAuth(() => {
-                setShowShareModal(true);
-              }, "Sign in to share your story.");
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 font-sans text-[#0B1B33] sm:px-6 sm:pt-32">
+        <h1 className="text-h1 font-extrabold tracking-tight">Travel stories</h1>
+        <p className="mt-3 max-w-[60ch] text-article text-slate-700">
+          Trips in Tamil Nadu, told by the people who went. Our team checks every story before it
+          shows here.
+        </p>
+        {!writing && (
+          <button type="button" onClick={write} className={`mt-6 ${PRIMARY}`}>
+            Share your story
+          </button>
+        )}
+        <p role="status" className="mt-3 text-body font-medium text-[#0670B8]">
+          {sent && "Thank you. Your story shows here after our team checks it."}
+        </p>
+        {writing && (
+          <StoryForm
+            onClose={() => setWriting(false)}
+            onSent={() => {
+              setWriting(false);
+              setSent(true);
             }}
-            size="sm"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer"
-          >
-            <Plus className="size-4 mr-1" /> Share a story
-          </Button>
-        </div>
+          />
+        )}
 
-        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-          {/* Main Feed */}
-          <div className="space-y-6">
-            {posts.length === 0 ? (
-              <div className="bg-white border border-sky-100 rounded-3xl p-10 text-center text-slate-800 space-y-4 shadow-sm">
-                <div className="inline-flex size-14 place-items-center rounded-2xl bg-sky-50 border border-sky-200 text-sky-600">
-                  <Sparkles className="size-7" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-black text-slate-900 font-sans">Be the First Explorer to Share a Story!</h3>
-                  <p className="text-xs text-slate-600 max-w-md mx-auto mt-1 font-mono">
-                    No posts yet. Share your secret waterfall finds, hairpins, and travel logs with the Tamil Nadu community.
-                  </p>
-                </div>
-                <Button
-                  onClick={() => requireAuth(() => setShowShareModal(true), "Sign in to share your story.")}
-                  size="sm"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-md shadow-sky-500/20 cursor-pointer mt-2"
-                >
-                  <Plus className="size-4 mr-1" /> Create First Community Post
-                </Button>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+          <section aria-label="Stories">
+            {stories.isPending ? (
+              <p className="text-body text-slate-600">Loading stories</p>
+            ) : list.length === 0 ? (
+              <div className="rounded-2xl bg-sky-50 p-6">
+                <h2 className="text-h3 font-bold">No stories yet</h2>
+                <p className="mt-1 text-body text-slate-700">
+                  Been somewhere good? Yours can be the first.
+                </p>
               </div>
             ) : (
-              posts.map((p) => (
-                <motion.article
-                  key={p.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm text-slate-800 font-sans"
-                >
-                  <div className="flex items-center gap-3 p-4 border-b border-slate-100">
-                    <span className="grid size-10 place-items-center rounded-2xl bg-primary text-primary-foreground font-black text-sm">
-                      {p.authorName.slice(0, 2).toUpperCase()}
-                    </span>
-                    <div>
-                      <p className="font-bold text-sm text-slate-900">{p.authorName}</p>
-                      <p className="text-xs text-slate-600 font-mono">{p.authorLocation} • {p.timeAgo}</p>
-                    </div>
-                  </div>
-                  <div className="space-y-3 p-5">
-                    <h3 className="font-extrabold text-base text-slate-900">{p.placeName}</h3>
-                    <p className="text-xs text-slate-600 leading-relaxed font-sans">{p.story}</p>
-                  </div>
-                </motion.article>
-              ))
-            )}
-          </div>
-
-          {/* Right Sidebar: Curated Regional Collections */}
-          <aside className="space-y-4">
-            <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-sm text-slate-800 space-y-3">
-              <h4 className="font-bold text-sm text-slate-900 font-sans flex items-center gap-2">
-                <Compass className="size-4 text-sky-600" /> Places to explore
-              </h4>
-              <div className="grid grid-cols-2 gap-2">
-                {places.slice(0, 4).map((p) => (
-                  <Link key={p.slug} to="/place/$slug" params={{ slug: p.slug }} className="group relative block rounded-xl overflow-hidden h-24 border border-sky-100">
-                    <img src={p.image} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-2 flex items-end">
-                      <span className="text-xs font-bold text-white truncate font-sans">{p.name}</span>
-                    </div>
-                  </Link>
+              <ul className="space-y-10">
+                {list.map((s) => (
+                  <li key={s.id}>
+                    <article>
+                      {s.photo_url && (
+                        <img
+                          src={s.photo_url}
+                          alt={`${s.subject}, photo by ${s.author_name}`}
+                          loading="lazy"
+                          className="mb-4 max-h-[32rem] w-full rounded-2xl object-cover"
+                        />
+                      )}
+                      <h2 className="text-h3 font-bold">{s.subject}</h2>
+                      <p className="mt-0.5 text-sm text-slate-600">
+                        {s.author_name}, {postDate(s.created_at)}
+                      </p>
+                      <p className="mt-3 max-w-[65ch] whitespace-pre-line text-body text-slate-700">
+                        {s.body}
+                      </p>
+                    </article>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            )}
+          </section>
+
+          <aside aria-labelledby="picks-title">
+            <h2 id="picks-title" className="text-h3 font-bold">
+              Places to write about
+            </h2>
+            <ul className="mt-3 grid grid-cols-2 gap-3">
+              {PICKS.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to="/place/$slug"
+                    params={{ slug: p.slug }}
+                    className={`block rounded-xl ${FOCUS}`}
+                  >
+                    <img
+                      src={p.image}
+                      alt=""
+                      loading="lazy"
+                      className="h-24 w-full rounded-xl object-cover"
+                    />
+                    <span className="mt-1 block text-sm font-semibold">{p.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </aside>
         </div>
       </div>
-
-      {/* Share Story Modal */}
-      {showShareModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sky-950/45 backdrop-blur-md animate-in fade-in duration-200 font-sans">
-          <div className="relative w-full max-w-lg bg-white border border-sky-100 rounded-3xl p-6 shadow-2xl text-slate-900">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-sky-100">
-              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <MessageSquare className="size-5 text-sky-700" /> Share a story
-              </h3>
-              <button onClick={() => setShowShareModal(false)} className="text-slate-600 hover:text-slate-900">✕</button>
-            </div>
-
-            <form onSubmit={handleCreatePost} className="space-y-4 text-xs font-sans">
-              <div>
-                <label className="block text-slate-700 font-bold mb-1">Your Name</label>
-                <input
-                  type="text"
-                  required
-                  value={newPost.authorName}
-                  onChange={(e) => setNewPost({ ...newPost, authorName: e.target.value })}
-                  placeholder="e.g. Karthik Rider"
-                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-700 font-bold mb-1">Place / Trail Name</label>
-                <input
-                  type="text"
-                  required
-                  value={newPost.placeName}
-                  onChange={(e) => setNewPost({ ...newPost, placeName: e.target.value })}
-                  placeholder="e.g. Kolli Hills Hairpin Pass #42"
-                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
-                />
-              </div>
-
-              <div>
-                <label className="block text-slate-700 font-bold mb-1">Your Trail Journal / Review</label>
-                <textarea
-                  rows={4}
-                  required
-                  value={newPost.story}
-                  onChange={(e) => setNewPost({ ...newPost, story: e.target.value })}
-                  placeholder="Describe road conditions, fog level, waterfalls flow, and tips..."
-                  className="w-full bg-sky-50 border border-sky-100 rounded-xl p-2.5 text-slate-900 focus:outline-none focus:border-sky-400 font-medium"
-                />
-              </div>
-
-              <p className="rounded-xl border border-sky-100 bg-sky-50 p-3 text-slate-700">
-                Stories are not saved yet. Yours shows only to you and disappears when you leave this page.
-              </p>
-
-              <div className="pt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowShareModal(false)}
-                  className="px-4 py-2 bg-sky-50 text-slate-900 font-bold rounded-xl"
-                >
-                  Cancel
-                </button>
-                <Button
-                  type="submit"
-                  size="sm"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold rounded-xl"
-                >
-                  Show my story
-                </Button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </AppShell>
+  );
+}
+
+function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => void }) {
+  const { user } = useAuthGuard();
+  const firstField = useRef<HTMLInputElement>(null);
+  const [place, setPlace] = useState("");
+  const [text, setText] = useState("");
+  const [photo, setPhoto] = useState<string>();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => firstField.current?.focus(), []);
+
+  const pickPhoto = async (file: File | undefined) => {
+    setPhoto(undefined);
+    setError("");
+    if (!file) return;
+    setBusy(true);
+    try {
+      setPhoto(await shrinkPhoto(file));
+    } catch {
+      setError("This photo could not be opened. Try a JPG or PNG.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const send = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const wanted = place.trim();
+      const slug = places.find((p) => p.name.toLowerCase() === wanted.toLowerCase())?.slug;
+      await sendCommunityPost({
+        kind: "story",
+        authorName: user?.name,
+        subject: wanted,
+        body: text.trim(),
+        ...(slug && { subjectSlug: slug }),
+        ...(photo && { photo }),
+      });
+      onSent();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={send} className="max-w-xl space-y-5 rounded-2xl border border-sky-100 bg-sky-50 p-5">
+      <div>
+        <label htmlFor="story-place" className="text-sm font-semibold">
+          Which place?
+        </label>
+        <input
+          ref={firstField}
+          id="story-place"
+          required
+          maxLength={120}
+          list="story-places"
+          value={place}
+          onChange={(e) => setPlace(e.target.value)}
+          className={INPUT}
+        />
+        <datalist id="story-places">
+          {places.map((p) => (
+            <option key={p.slug} value={p.name} />
+          ))}
+        </datalist>
+      </div>
+      <div>
+        <label htmlFor="story-text" className="text-sm font-semibold">
+          How was it?
+        </label>
+        <textarea
+          id="story-text"
+          required
+          rows={5}
+          maxLength={2000}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="What you saw, how you got there, what others should know"
+          className={INPUT}
+        />
+      </div>
+      <div>
+        <label htmlFor="story-photo" className="text-sm font-semibold">
+          Photo you took (optional)
+        </label>
+        <input
+          id="story-photo"
+          type="file"
+          accept="image/*"
+          onChange={(e) => void pickPhoto(e.target.files?.[0])}
+          className={`mt-1 block w-full text-sm file:mr-3 file:min-h-11 file:rounded-xl file:border-0 file:bg-white file:px-4 file:font-semibold file:text-[#0670B8] ${FOCUS}`}
+        />
+        {photo && (
+          <img src={photo} alt="Your photo" className="mt-3 h-40 rounded-xl object-cover" />
+        )}
+      </div>
+      {error && (
+        <p role="alert" className="text-sm font-medium text-rose-700">
+          {error}
+        </p>
+      )}
+      <div className="flex gap-3">
+        <button type="submit" disabled={busy || !place.trim() || !text.trim()} className={PRIMARY}>
+          {busy ? "Please wait" : "Send story"}
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className={`min-h-11 rounded-xl px-4 text-button font-semibold text-[#0670B8] hover:bg-white ${FOCUS}`}
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
   );
 }

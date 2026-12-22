@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
-import { EXPLORE_TN_EVENTS, getUpcomingEvents, hasEnded } from "@/lib/data/events-data";
+import { EXPLORE_TN_EVENTS, getUpcomingEvents, hasEnded, soonestFirst } from "@/lib/data/events-data";
 import { EventCategory, ExploreTNEvent } from "@/lib/types/events";
 import { EventDiscoveryCard } from "@/components/events/event-discovery-card";
 import { EventDiscoveryMap } from "@/components/events/event-discovery-map";
@@ -89,7 +89,7 @@ function EventsPage() {
   const [viewMode, setViewMode] = useState<"list" | "map" | "calendar">("list");
   const [showSuggestModal, setShowSuggestModal] = useState(false);
 
-  const [allEvents, setAllEvents] = useState(() => EXPLORE_TN_EVENTS.filter((e) => !hasEnded(e)));
+  const [allEvents, setAllEvents] = useState(() => soonestFirst(EXPLORE_TN_EVENTS.filter((e) => !hasEnded(e))));
 
   React.useEffect(() => {
     const handleEventsChange = () => {
