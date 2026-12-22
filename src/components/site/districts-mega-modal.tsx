@@ -397,7 +397,7 @@ export function DistrictsMegaModal({ isOpen, onClose, lang = "en" }: DistrictsMe
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex flex-col bg-white/98 backdrop-blur-2xl text-slate-800 overflow-hidden font-sans outline-none"
+        className="pointer-events-auto fixed inset-0 z-[100] flex flex-col bg-white/98 backdrop-blur-2xl text-slate-800 overflow-hidden font-sans outline-none"
       >
         {/* Top Header Controls - Compact & Modern */}
         <div className="shrink-0 border-b border-sky-100 bg-white/95 px-4 py-3 sm:px-8">
