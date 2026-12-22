@@ -145,6 +145,14 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                       e.stopPropagation();
                       setActiveId(isSelected && !hideExpandedCard ? null : card.id);
                     }}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={isSelected}
+                    onKeyDown={(e) => {
+                      if (e.key !== "Enter" && e.key !== " ") return;
+                      e.preventDefault();
+                      setActiveId(card.id);
+                    }}
                     whileHover={{ scale: isSelected ? 1.06 : 1.03 }}
                     whileTap={{ scale: 0.94 }}
                     animate={{
