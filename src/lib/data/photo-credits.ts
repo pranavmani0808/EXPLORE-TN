@@ -1,6 +1,7 @@
 // Generated from Wikimedia Commons metadata. Each photo is freely licensed; attribution is shown on /legal/photo-credits.
 import { DEC19_CREDITS } from "./photo-credits-dec19";
 import { DEC22_CREDITS } from "./photo-credits-dec22";
+import { DEC23_CREDITS } from "./photo-credits-dec23";
 export interface PhotoCredit { subject: string; url: string; source: string; author: string; license: string; licenseUrl: string }
 
 const BASE_CREDITS: PhotoCredit[] = [
@@ -6759,7 +6760,7 @@ function licenseUrl(license: string): string {
 
 export const PHOTO_CREDITS: PhotoCredit[] = [
   ...BASE_CREDITS,
-  ...[...DEC19_CREDITS, ...DEC22_CREDITS].map(([subject, file, author, license]) => ({
+  ...[...DEC19_CREDITS, ...DEC22_CREDITS, ...DEC23_CREDITS].map(([subject, file, author, license]) => ({
     subject,
     url: `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=1280`,
     source: `https://commons.wikimedia.org/wiki/File:${file}`,

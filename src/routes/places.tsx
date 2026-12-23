@@ -13,7 +13,6 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { StateTag } from "@/components/site/state-tag";
-import { NoPhoto } from "@/components/ui/no-photo";
 import { AppShell } from "@/components/site/app-shell";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
@@ -637,6 +636,20 @@ function Destinations({
   );
 }
 
+/** One real Tamil Nadu photo per mood tile. Credits are in photo-credits-dec23.ts. */
+const MOOD_PHOTOS: Record<InterestKey, string> = {
+  temples: commons(
+    "a/a0/Darasuram%2C_Airavatesvara_Temple%2C_Mandapa_at_night_4%2C_India.jpg",
+    500,
+  ),
+  heritage: commons("5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg", 500),
+  hills: commons("3/35/Pic_from_Lamb%27s_Rock.jpg", 500),
+  falls: commons("7/70/Thirparappu_waterfalls_in_Thamilnadu_%2827957%29.jpg", 500),
+  beaches: commons("2/24/Silver_Beach_New.jpg", 500),
+  nature: commons("7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg", 500),
+  food: commons("5/5f/Meal_BananaLeaf.JPG", 500),
+};
+
 /** Suggestions near the saved GPS location, else the home town from settings, else Chennai. */
 function NearbySuggestions({
   spots,
@@ -712,9 +725,19 @@ function NearbySuggestions({
                 mood === m.key ? "ring-4 ring-sky-500" : ""
               }`}
             >
-              <NoPhoto category={m.cats[0]} decorative className="absolute inset-0 size-full" />
+              <SafeImage
+                src={MOOD_PHOTOS[m.key]}
+                category={m.cats[0]}
+                width={500}
+                height={375}
+                className="absolute inset-0 size-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
+              />
+              <span
+                className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent"
+                aria-hidden
+              />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-3">
-                <span className="text-base font-bold text-slate-900">{m[lang]}</span>
+                <span className="text-base font-bold text-white">{m[lang]}</span>
                 {mood === m.key && (
                   <Check
                     className="size-5 rounded-full bg-primary p-0.5 text-primary-foreground"
