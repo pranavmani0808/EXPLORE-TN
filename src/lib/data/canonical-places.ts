@@ -264,7 +264,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "thrift-streets",
     tagline: "Traditional Sungudi cotton & silk saree bazaar",
     description: "Shopping artery famous for genuine tie-and-dye Madurai Sungudi sarees.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Madurai,_India.jpg?width=1280#shows=Madurai%20and%20the%20Meenakshi%20Temple%20towers",
     
     dataVersion: 1,
     tags: ["silk", "sungudi", "bazaar"]
@@ -304,7 +304,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "food-spots",
     tagline: "Pioneer of 3-layer Madurai Kari Dosa in Simmakkal",
     description: "70-year-old legendary mess famous for 3-tiered Kari Dosa and mutton chukka.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Madurai_kari_dosa.jpg?width=1280#shows=Kari%20dosa",
     
     dataVersion: 1,
     tags: ["karidosa", "konarmess", "food"]
@@ -464,7 +464,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls",
     tagline: "Valley of Waterfalls and Meghamalai Cloud Peak",
     description: "Famous 150-foot cascading falls in Theni district.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Suruli_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chinna_suruli.jpg?width=1280#shows=Chinna%20Suruli%20Falls",
     source: "Tamil Nadu Forest Dept",
     dataVersion: 1,
     tags: ["waterfall", "caves"]
@@ -484,7 +484,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Highest mountain in the Nilgiri Hills at 2,637m MSL",
     description: "The highest peak in the Nilgiri Mountains offering 360-degree views.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg/1280px-Nilgiri_Biosphere_Reserve-Doddabetta-WUS06030.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dodda_Betta_Peak,_Ooty_-_panoramio.jpg?width=1280",
     source: "Tamil Nadu Forest Dept",
     dataVersion: 1,
     tags: ["highest_peak", "viewpoint"]
@@ -576,7 +576,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Live CTC tea leaf processing demonstration with green tea tasting",
     description: "Operational tea factory providing live walkthrough of Nilgiri tea manufacturing.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/4/48/The_Tea_Factory%2C_Ooty.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Inside_of_the_tea_factory.jpg?width=1280",
     tags: ["tea", "factory", "museum", "ooty"]
   },
   chennai: {
@@ -632,7 +632,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls",
     tagline: "Lesser-known cave-like waterfall cascade reached via hill trekking trail",
     description: "Secluded monsoon waterfall near Kumarakovil in Kanyakumari district with cave-like rock formations.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ulakkaruvi_11.jpg?width=1280#shows=Ulakkaruvi%2C%20Kanniyakumari",
     tags: ["waterfall", "cave_cascade", "kanyakumari"]
   },
   "mathoor-aqueduct": {
@@ -666,7 +666,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls",
     tagline: "Rural stream cascade & check dam water spot near Velimalai foothills",
     description: "Natural mountain stream cascade in Kalkulam / Velimalai area of Kanyakumari.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Puthen_Dam_,_Ponmanai.jpg?width=1280#shows=Puthen%20Dam%2C%20Ponmanai",
     tags: ["waterfall", "stream", "kanyakumari"]
   },
   "netta-lake-locality": {
@@ -683,7 +683,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "rivers",
     tagline: "Scenic rubber plantation locality along Chittar Dam backwaters",
     description: "Lesser-known rural hamlet near Kadayal / Kaliyal along the Chittar Dam backwater catchment.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Chittar_dam_reservoir.jpg?width=1280#shows=Chittar%20Reservoir",
     tags: ["reservoir", "backwaters", "kanyakumari"]
   },
   "kaalimalai-trek": {
@@ -700,7 +700,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "trekking",
     tagline: "Western Ghats hill trek leading to hilltop Kali shrine with valley views",
     description: "A steep hill trekking trail near Khamakshi area in Kanyakumari district.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Perunchani_Dam_,_Manalodai_(62067).jpg?width=1280#shows=Perunchani%20Dam",
     tags: ["trekking", "hill_temple", "kanyakumari"]
   },
   "thellanthi-village": {
@@ -717,7 +717,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "tourist-places",
     tagline: "Offbeat agrarian village 15km north of Nagercoil with lush paddy fields & ponds",
     description: "Serene rural locality under Thovalai Block featuring traditional paddy fields and lotus ponds.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Topview_of_azhagai.jpg?width=1280#shows=Azhagiapandiapuram",
     tags: ["rural_tourism", "countryside", "kanyakumari"]
   },
 
@@ -1066,7 +1066,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "heritage",
     tagline: "Land of Srivilliputhur Andal Gopuram (TN Seal), Ennai Parotta & Sivakasi",
     description: "Historic district featuring Srivilliputhur Andal Temple (official seal of Government of Tamil Nadu), Kamarajar Memorial House, Sivakasi printing hub, and famous culinary parotta legends.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D_%28%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%29.JPG/1280px-%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D_%28%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/%E0%AE%B5%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%A8%E0%AE%95%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%8D_%E0%AE%A4%E0%AF%86%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%B3%E0%AE%AE%E0%AF%8D.JPG?width=1280",
     placeType: "city",
     minZoom: 1,
     aliases: ["virudhunagr", "virudhunagar", "virudhunagar district", "srivilliputhur", "sivakasi", "virdhunagar", "virudunagar"],
@@ -1164,7 +1164,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls",
     tagline: "Kasi of the South & Gateway to Courtallam Herbal Falls",
     description: "Scenic Western Ghats foothills town famous for Kasi Viswanathar Temple and Courtallam cascades.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg/1280px-Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kasi_Viswanathar_temple,_Tenkasi_2014_(3).jpg?width=1280",
     placeType: "city",
     minZoom: 1,
     aliases: ["tenkasi", "kasi viswanathar"],
@@ -1202,7 +1202,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "waterfalls",
     tagline: "300ft Cascading Waterfall in Kolli Hills",
     description: "Stunning 300-foot waterfall situated in a deep valley of Kolli Hills near Arapaleeswarar Temple.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tourists_at_Agaya_Gangai.jpg/1280px-Tourists_at_Agaya_Gangai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg?width=1280",
     aliases: ["agaya gangai", "agayagangai", "kolli falls"],
     tags: ["kolli", "waterfalls", "namakkal"]
   },

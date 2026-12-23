@@ -16,9 +16,9 @@ export function hasRealPhoto(image?: string | null): image is string {
   return isUsablePhoto(image) && /^(https?:)?\/\//.test(image);
 }
 
-/** Wikimedia photos in the catalogue are of the place itself; other stock photos are shared by many places. */
+/** Wikimedia photos in the catalogue are of the place itself, unless their note says otherwise. */
 function isPlacePhoto(image: string) {
-  return image.includes("wikimedia.org");
+  return image.includes("wikimedia.org") && !photoShows(image);
 }
 
 /**
@@ -27,6 +27,20 @@ function isPlacePhoto(image: string) {
  */
 export function photoUrl(image: string) {
   return image.replace(/^https?:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/");
+}
+
+/**
+ * What the picture shows when it is not the place itself but its area or dish, stored in the address as "#shows=...".
+ * The note travels with the photo, so every page can say so. Undefined for a photo of the place.
+ */
+export function photoShows(image?: string | null): string | undefined {
+  const note = image?.split("#shows=")[1];
+  if (!note) return undefined;
+  try {
+    return decodeURIComponent(note);
+  } catch {
+    return undefined;
+  }
 }
 
 const norm = (s: string) =>

@@ -11,6 +11,7 @@ import {
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
 import { FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
 import { StateTag } from "@/components/site/state-tag";
+import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useLang, useT } from "@/hooks/use-lang";
 import type { DistrictFacts } from "@/lib/data/district-facts";
@@ -316,14 +317,17 @@ function SpotCard({
   const { lang } = useLang();
   return (
     <li className="card-depth rounded-3xl border border-sky-100 bg-white p-3">
-      <SafeImage
-        src={spot.image}
-        alt=""
-        category={spot.dbCategory}
-        width={640}
-        height={427}
-        className="aspect-[3/2] w-full rounded-2xl bg-sky-100 object-cover"
-      />
+      <div className="relative">
+        <SafeImage
+          src={spot.image}
+          alt=""
+          category={spot.dbCategory}
+          width={640}
+          height={427}
+          className="aspect-[3/2] w-full rounded-2xl bg-sky-100 object-cover"
+        />
+        <PhotoNote image={spot.image} />
+      </div>
       <h3 className="mt-3 text-body font-bold">
         <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
           {(lang === "ta" && spot.nameTa) || spot.name}

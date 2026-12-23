@@ -22,7 +22,9 @@ import {
 import { HillGuideSections, HILL_SECTIONS } from "@/components/site/hill-guide-sections";
 import { PlaceReviews } from "@/components/site/place-reviews";
 import { StateTag } from "@/components/site/state-tag";
+import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
+import { photoShows } from "@/lib/place-photos";
 import type { Place } from "@/data/places";
 import { useLang, useT, type Lang } from "@/hooks/use-lang";
 import { useAuthGuard } from "@/lib/auth-guard-context";
@@ -129,7 +131,7 @@ export function PlaceGuideView({
               <SafeImage
                 src={photo?.url}
                 category={place.kind ?? place.category}
-                alt={name}
+                alt={photoShows(photo?.url) ?? name}
                 width={1280}
                 height={853}
                 loading="eager"
@@ -138,6 +140,7 @@ export function PlaceGuideView({
               />
               {photo && (
                 <figcaption className="mt-2 text-caption text-slate-600">
+                  {photoShows(photo.url) && `${photoShows(photo.url)}. `}
                   {t("Photo")}:{" "}
                   <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
                     {photo.author || "Wikimedia Commons"}
@@ -349,14 +352,17 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
               params={{ slug: p.slug }}
               className={`group block rounded-xl ${FOCUS}`}
             >
-              <SafeImage
-                src={p.image}
-                category={p.kind}
-                alt=""
-                width={640}
-                height={427}
-                className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
-              />
+              <span className="relative block">
+                <SafeImage
+                  src={p.image}
+                  category={p.kind}
+                  alt=""
+                  width={640}
+                  height={427}
+                  className="aspect-[3/2] w-full rounded-xl bg-sky-100 object-cover"
+                />
+                <PhotoNote image={p.image} />
+              </span>
               <span className="mt-2 block text-body font-semibold group-hover:text-[#0670B8]">
                 {(lang === "ta" && p.nameTa) || p.name}
               </span>

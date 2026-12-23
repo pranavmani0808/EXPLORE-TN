@@ -14,6 +14,7 @@ import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from
 import { toast } from "sonner";
 import { StateTag } from "@/components/site/state-tag";
 import { AppShell } from "@/components/site/app-shell";
+import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Button } from "@/components/ui/button";
 import type { DistrictSpot } from "@/lib/data/districts";
@@ -644,7 +645,7 @@ const MOOD_PHOTOS: Record<InterestKey, string> = {
   ),
   heritage: commons("5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg", 500),
   hills: commons("3/35/Pic_from_Lamb%27s_Rock.jpg", 500),
-  falls: commons("7/70/Thirparappu_waterfalls_in_Thamilnadu_%2827957%29.jpg", 500),
+  falls: "https://commons.wikimedia.org/wiki/Special:FilePath/Thirparappufalls.JPG?width=500",
   beaches: commons("2/24/Silver_Beach_New.jpg", 500),
   nature: commons("7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg", 500),
   food: commons("5/5f/Meal_BananaLeaf.JPG", 500),
@@ -942,6 +943,7 @@ function PlaceGrid({
                 aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"
               />
+              <PhotoNote image={p.image} className="bottom-auto right-3 top-12" />
               {label && label !== "More places" && (
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur">
                   {t(label)}
