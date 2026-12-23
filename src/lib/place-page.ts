@@ -209,8 +209,9 @@ export async function nearbyPlaces(place: Place): Promise<NearbyPlace[]> {
   }));
 }
 
-/** "…/thumb/7/75/Name.jpg/1280px-Name.jpg" and "…/7/75/Name.jpg" are the same Commons file. */
-const commonsFile = (url: string) => /\/commons\/(?:thumb\/)?\w\/\w\w\/([^/?]+)/.exec(url)?.[1];
+/** "…/thumb/7/75/Name.jpg/1280px-Name.jpg", "…/7/75/Name.jpg" and "…/Special:FilePath/Name.jpg" are the same Commons file. */
+const commonsFile = (url: string) =>
+  /(?:\/commons\/(?:thumb\/)?\w\/\w\w|\/Special:FilePath)\/([^/?#]+)/.exec(url)?.[1];
 
 export interface PagePhoto {
   url: string;

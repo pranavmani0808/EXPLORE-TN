@@ -268,6 +268,7 @@ export const TA: Record<string, string> = {
   "Facts checked on {date}": "விவரங்கள் சரிபார்க்கப்பட்ட நாள்: {date}",
   "{km} km from Chennai by road": "சென்னையிலிருந்து சாலை வழியாக {km} கி.மீ.",
   "{km} km from Chennai (straight line)": "சென்னையிலிருந்து {km} கி.மீ. (நேர்கோட்டுத் தூரம்)",
+  "Photo: {what}": "படம்: {what}",
   "Humidity {h}%, wind {w} km/h. Open-Meteo, as of {time}.":
     "ஈரப்பதம் {h}%, காற்று {w} கி.மீ./மணி. Open-Meteo, {time} நிலவரம்.",
   Timings: "நேரம்",

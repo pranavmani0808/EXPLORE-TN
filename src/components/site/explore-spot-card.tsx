@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { StateTag } from "@/components/site/state-tag";
+import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useLang } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
@@ -34,6 +35,7 @@ export function ExploreSpotCard({
             category={spot.category}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           />
+          <PhotoNote image={spot.image} />
           {spot.category && (
             <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-bold text-sky-800 shadow-sm">
               {getKindLabel(spot.category, lang)}

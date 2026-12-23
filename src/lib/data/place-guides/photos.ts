@@ -78,10 +78,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
       "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg",
   },
   "Bryant_Park,_Kodaikanal_1": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Bryant_Park%2C_Kodaikanal_1.jpg/1280px-Bryant_Park%2C_Kodaikanal_1.jpg",
-    author: "Ishfaq Shams",
-    license: "CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Bryant_Park,_Kodaikanal_1.jpg",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Flower_Show_in_Bryant_Park,_Kodaikanal.jpg?width=1280",
+    author: "KARTY JazZ",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Flower_Show_in_Bryant_Park,_Kodaikanal.jpg",
   },
   "Coonoor.JPG": {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Coonoor.JPG/1280px-Coonoor.JPG",
@@ -184,10 +184,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Kiliyur_waterfalls_near_Yercaud.jpg",
   },
   Kodaikanal_Bear_Shola_Falls: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Kodaikanal_Bear_Shola_Falls.JPG/1280px-Kodaikanal_Bear_Shola_Falls.JPG",
-    author: "Marcus334",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/BearShola.jpg?width=1280",
+    author: "Nijumania",
     license: "CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Kodaikanal_Bear_Shola_Falls.JPG",
+    source: "https://commons.wikimedia.org/wiki/File:BearShola.jpg",
   },
   "Kodaikanal_lake.jpg": {
     url: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kodaikanal_lake.jpg",
@@ -318,10 +318,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Poombarai_village_(1).jpg",
   },
   Ramanathaswamy_temple7: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/1280px-Ramanathaswamy_temple7.JPG",
-    author: "Ssriram mt",
-    license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Ramanathaswamy_temple7.JPG",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rameswaram_temple_(1).jpg?width=1280",
+    author: "Vinayaraj",
+    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Rameswaram_temple_(1).jpg",
   },
   Ranganathaswamy_temple_tiruchirappalli: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Ranganathaswamy_temple_tiruchirappalli.jpg/1280px-Ranganathaswamy_temple_tiruchirappalli.jpg",
@@ -348,10 +348,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:SUCHINDAM_(3).jpg",
   },
   Samayapuram_Mariyamman_Temple_Entrance: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Samayapuram_Mariyamman_Temple_Entrance-1.jpg/1280px-Samayapuram_Mariyamman_Temple_Entrance-1.jpg",
-    author: "TRYPPN P.Periyannan, Tiruchirappalli",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Samayapuram_Mariyamman_Temple_Entrance-21.jpg?width=1280",
+    author: "TRYPPN, P.Periyannan, Tiruchirappalli.",
     license: "Public domain",
-    source: "https://commons.wikimedia.org/wiki/File:Samayapuram_Mariyamman_Temple_Entrance-1.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Samayapuram_Mariyamman_Temple_Entrance-21.jpg",
   },
   Sangagiri_hill_3: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Sangagiri_hill_3.jpg/1280px-Sangagiri_hill_3.jpg",
@@ -380,10 +380,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:St_Catherine_Falls.jpg",
   },
   Swamimalai_temple: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Swamimalai_temple.jpg/1280px-Swamimalai_temple.jpg",
-    author: "Jothi Balaji",
-    license: "CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Swamimalai_temple.jpg",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Swamimalaimuruga7.jpg?width=1280",
+    author: "பா.ஜம்புலிங்கம்",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Swamimalaimuruga7.jpg",
   },
   Tea_Estates_in_Valparai: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Tea_Estates_in_Valparai.jpg/1280px-Tea_Estates_in_Valparai.jpg",
@@ -392,10 +392,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Tea_Estates_in_Valparai.jpg",
   },
   "Thanjavur_Maratha_Palace-WUS02790": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Thanjavur_Maratha_Palace-WUS02790.jpg/1280px-Thanjavur_Maratha_Palace-WUS02790.jpg",
-    author: "Rainer Halama",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rajarajan_palace.jpg?width=1280",
+    author: "Deepak Dakshin . R",
     license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Thanjavur_Maratha_Palace-WUS02790.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Rajarajan_palace.jpg",
   },
   The_Pykara_Waterfalls: {
     url: "https://upload.wikimedia.org/wikipedia/commons/9/9e/The_Pykara_Waterfalls.jpg",
@@ -404,10 +404,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:The_Pykara_Waterfalls.jpg",
   },
   The_Silver_Cascade: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/The_Silver_Cascade.jpg/1280px-The_Silver_Cascade.jpg",
-    author: "Challiyan",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Silver_cascade_Falls.jpg?width=1280",
+    author: "Keerthirajan007",
     license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:The_Silver_Cascade.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Silver_cascade_Falls.jpg",
   },
   Thiruchendur11: {
     url: "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruchendur11.jpg",
@@ -454,10 +454,10 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Tiruvanaikaval5.jpg",
   },
   Tourists_at_Agaya_Gangai: {
-    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Tourists_at_Agaya_Gangai.jpg/1280px-Tourists_at_Agaya_Gangai.jpg",
-    author: "Chinchu.c",
-    license: "CC BY 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Tourists_at_Agaya_Gangai.jpg",
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg?width=1280",
+    author: "S. PRAVEEN KUMAR",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
   },
   Vaitheeswarankovil5: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Vaitheeswarankovil5.JPG/1280px-Vaitheeswarankovil5.JPG",

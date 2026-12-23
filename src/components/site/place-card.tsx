@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { StateTag } from "@/components/site/state-tag";
 import { useLang } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
+import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
 
 export function PlaceCard({
@@ -40,6 +41,7 @@ export function PlaceCard({
             className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
+          <PhotoNote image={place.image} className="bottom-auto top-3" />
           <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium">
             {categoryLabel}
           </span>
