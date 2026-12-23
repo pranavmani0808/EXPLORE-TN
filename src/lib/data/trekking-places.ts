@@ -334,7 +334,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "wildlife",
     tagline: "Red sanders reserve forest & eco-tourism center in Seshachalam Biosphere Reserve",
     description: "Situated on the Chennai-Kadapa highway (~110 km from Chennai), Mamandur is a historic forest eco-tourism station inside the UNESCO Seshachalam Biosphere Reserve. Known for rare Red Sanders trees, birdwatching trails, and colonial forest bungalows.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Seshachalam_Hills.jpg?width=1280#shows=Seshachalam%20hills",
     source: "AP Forest Department (Eco-Tourism)",
     dataVersion: 1,
     tags: ["mamandur", "seshachalam", "red_sanders", "forest_trails", "birdwatching", "andhra_pradesh", "eco_tourism"],

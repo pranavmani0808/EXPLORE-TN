@@ -542,7 +542,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   coimbatore: {
     slug: "coimbatore",
     name: "Coimbatore District",
-    heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Adiyogi_Shiva_steel_burst_2018.jpg/1280px-Adiyogi_Shiva_steel_burst_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Siruvani_hills-2-coimbatore-India.jpg?width=1280",
     region: "Kongu Nadu, Western Tamil Nadu",
     centerCoords: [11.0168, 76.9558],
     defaultZoom: 12,
@@ -808,7 +808,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   tenkasi: {
     slug: "tenkasi",
     name: "Tenkasi District",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Courtallam_Main_Falls.JPG/1280px-Courtallam_Main_Falls.JPG",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Mist_Mountains_Courtallam_TN_Jan22_R16_05490.jpg?width=1280",
     region: "Southern Western Ghats",
     centerCoords: [8.9593, 77.3134],
     defaultZoom: 12,
@@ -888,7 +888,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   tirunelveli: {
     slug: "tirunelveli",
     name: "Tirunelveli District",
-    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_Tower_Nellai.jpg?width=1280",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Papanasam_Dam_1.jpg?width=1280",
     region: "Deep Southern Tamil Nadu",
     centerCoords: [8.7139, 77.7567],
     defaultZoom: 12,
@@ -982,7 +982,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   madurai: {
     slug: "madurai",
     name: "Madurai District",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/1280px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Madurai,_India.jpg?width=1280",
     region: "South Tamil Nadu",
     centerCoords: [9.9252, 78.1198],
     defaultZoom: 13,
@@ -1092,7 +1092,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   dindigul: {
     slug: "dindigul",
     name: "Dindigul District (Kodaikanal)",
-    heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Evening.jpg/1280px-Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Evening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Dindigul_fort_Cannons.jpg?width=1280",
     region: "Western Ghats Hill & Valley Region",
     centerCoords: [10.2381, 77.4892],
     defaultZoom: 12,
@@ -1148,7 +1148,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 10.2185,
         longitude: 77.4982,
-        image: "",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Dolphin_nose.jpg?width=1280",
         address: "Pambarpuram / Vattakanal Trailhead, Kodaikanal 624101",
         timings: "",
         highlights: [],
@@ -1629,7 +1629,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   "the-nilgiris": {
     slug: "the-nilgiris",
     name: "The Nilgiris District (Ooty)",
-    heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/NMR_train_at_Ketti_05-02-26_75.jpeg/1280px-NMR_train_at_Ketti_05-02-26_75.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Tea_estates_at_Hubbathalai_near_Coonoor,_Nilgiris.jpg?width=1280",
     region: "Western Ghats Blue Mountains",
     centerCoords: [11.4102, 76.695],
     defaultZoom: 12,
@@ -1944,7 +1944,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 11.3533,
         longitude: 76.7972,
-        image: "",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sim's_Park,_Coonoor_JEG9191.jpg?width=1280",
         address: "Walker's Hill Road, Coonoor, The Nilgiris 643101",
         timings: "",
         highlights: [],
@@ -2021,7 +2021,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 11.4118,
         longitude: 76.7052,
-        image: "/images/photo-coming-soon.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Ooty_town_from_Elkhill.jpg?width=1280#shows=Ooty%20town",
         address: "144, Commercial Road, Ooty, Tamil Nadu 643001",
         timings: "",
         highlights: [],
@@ -2036,7 +2036,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 11.4178,
         longitude: 76.7025,
-        image: "",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/View_of_the_Ooty_town_from_Elkhill.jpg?width=1280#shows=Ooty%20town",
         address: "King's Cliff, Havelock Road, Ooty 643001",
         timings: "",
         highlights: [],
@@ -2175,7 +2175,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   thanjavur: {
     slug: "thanjavur",
     name: "Thanjavur District",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg/1280px-Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_%28edit%29.jpg",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Brihadisvara_temple-Thanjavur-Tamilnadu.jpg?width=1280",
     region: "Cauvery Delta Region",
     centerCoords: [10.787, 79.1378],
     defaultZoom: 13,
@@ -2227,7 +2227,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   thoothukudi: {
     slug: "thoothukudi",
     name: "Thoothukudi District",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Our_lady_of_snows_basilica.JPG/1280px-Our_lady_of_snows_basilica.JPG",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Thoothukudi_-_Salt_Pan_at_Sunset.jpg?width=1280",
     region: "Gulf of Mannar Coastline",
     centerCoords: [8.7642, 78.1348],
     defaultZoom: 13,
@@ -2371,7 +2371,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   krishnagiri: {
     slug: "krishnagiri",
     name: "Krishnagiri District",
-    heroImage: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Krishnagiri_Dam.jpg",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Krishnagiri_KRP_Dam.jpg?width=1280",
     region: "Northern Border Highlands",
     centerCoords: [12.5266, 78.2146],
     defaultZoom: 12,
@@ -2623,7 +2623,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 12.5833,
         longitude: 78.6333,
-        image: "/images/photo-coming-soon.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Yelagiri_Hill.jpg?width=1280#shows=Yelagiri%20hill",
         address: "Kottur Takeoff Point / Raneri Landing, Yelagiri Hills 635853",
         timings: "",
         highlights: [],
@@ -2635,7 +2635,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
   tiruppur: {
     slug: "tiruppur",
     name: "Tiruppur District",
-    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Avinashi_Temple.jpg?width=1280",
+    heroImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Amaravathi_Dam_and_reservoir_-_panoramio_(1).jpg?width=1280",
     region: "Kongu Region Industrial Hub",
     centerCoords: [11.1085, 77.3411],
     defaultZoom: 12,
@@ -2743,7 +2743,7 @@ export const TAMIL_NADU_DISTRICTS: Record<string, DistrictData> = {
         description: "",
         latitude: 9.5115,
         longitude: 77.6340,
-        image: "/images/photo-coming-soon.svg",
+        image: "https://commons.wikimedia.org/wiki/Special:FilePath/Andal_Temple.jpg?width=1280#shows=Andal%20Temple%2C%20Srivilliputhur",
         address: "South Car Street & Bazaar, Srivilliputhur 626125",
         timings: "",
         highlights: [],
@@ -2864,12 +2864,19 @@ export function getDistrictBySlug(slug: string): DistrictData | undefined {
   return base;
 }
 
-export function getAllDistrictsList(): { slug: string; name: string; region: string; spotsCount: number }[] {
+export function getAllDistrictsList(): {
+  slug: string;
+  name: string;
+  region: string;
+  heroImage: string;
+  spotsCount: number;
+}[] {
   return Object.values(TAMIL_NADU_DISTRICTS).map((d) => ({
     slug: d.slug,
     // Kodaikanal is a town in Dindigul district, not a district of its own.
     name: d.slug === "dindigul" ? "Dindigul (Kodaikanal)" : d.name,
     region: d.region,
+    heroImage: d.heroImage,
     spotsCount: d.spots.length,
   }));
 }
