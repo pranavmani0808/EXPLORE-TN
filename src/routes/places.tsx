@@ -645,7 +645,7 @@ const MOOD_PHOTOS: Record<InterestKey, string> = {
   ),
   heritage: commons("5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg", 500),
   hills: commons("3/35/Pic_from_Lamb%27s_Rock.jpg", 500),
-  falls: "https://commons.wikimedia.org/wiki/Special:FilePath/Thirparappufalls.JPG?width=500",
+  falls: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Thirparappufalls.JPG/500px-Thirparappufalls.JPG",
   beaches: commons("2/24/Silver_Beach_New.jpg", 500),
   nature: commons("7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg", 500),
   food: commons("5/5f/Meal_BananaLeaf.JPG", 500),

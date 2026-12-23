@@ -58,7 +58,6 @@ export const Route = createFileRoute("/")({
       { name: "description", content: DESCRIPTION },
       { property: "og:site_name", content: "ExploreTN" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: URL },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { name: "twitter:card", content: "summary" },
@@ -66,7 +65,6 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
-      { rel: "canonical", href: URL },
       { rel: "alternate", type: "application/rss+xml", href: "/feed.xml" },
     ],
   }),

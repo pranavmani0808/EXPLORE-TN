@@ -734,7 +734,7 @@ export const HILL_GUIDES: HillGuide[] = [
     ],
     sources: [
       wiki("Yercaud"),
-      { label: "Salem district: Yercaud", url: "https://salem.nic.in/tourist-place/yercaud/" },
+      { label: "Salem district: Yercaud", url: "https://salem.nic.in/yercaud-tourist-places-salem/" },
       { label: "MangoCabs: Yercaud guide", url: "https://www.mangocabs.in/travel/yercaud" },
       TREKS,
       ...WOMEN,

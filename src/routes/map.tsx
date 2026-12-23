@@ -87,8 +87,19 @@ export const Route = createFileRoute("/map")({
     ],
   }),
   ssr: false,
+  // The map only draws in the browser. Until then the page still says what it is.
+  pendingComponent: MapPending,
   component: MapPage,
 });
+
+function MapPending() {
+  const t = useT();
+  return (
+    <AppShell hideFooter>
+      <h1 className="px-4 pt-32 text-center text-base font-extrabold text-slate-900">{t("Map")}</h1>
+    </AppShell>
+  );
+}
 
 type Spot = DriveStop & { sublabel?: string };
 
