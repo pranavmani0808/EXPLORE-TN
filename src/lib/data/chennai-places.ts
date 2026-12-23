@@ -1968,7 +1968,7 @@ export const CHENNAI_EXPANDED_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "entertainment",
     tagline: "Magical night-time illuminated park inside Maragatha Poonga featuring giant LED light sculptures",
     description: "Located on East Raja Street inside TTDC Maragatha Poonga in Mamallapuram (Mahabalipuram), Mahab's Glow Garden is a mesmerizing day-to-night theme park. It comes alive after dusk with thousands of color-changing LED installations depicting wildlife, sea creatures, fantasy tunnels, and children's amusement rides.",
-    image: "",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(2).jpg?width=1280#shows=Sculpture%20shop%2C%20Mahabalipuram",
     source: "TTDC Maragatha Poonga",
     dataVersion: 1,
     tags: ["glow_garden", "mahabalipuram", "mamallapuram", "maragatha_poonga", "led_art", "night_park", "light_show", "ecr"],

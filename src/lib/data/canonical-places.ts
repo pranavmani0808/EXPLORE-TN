@@ -364,7 +364,7 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
     primaryCategory: "hills",
     tagline: "Mini Switzerland of Tamil Nadu with emerald stepped farming & reservoir",
     description: "Remote mountain village 36km from Kodaikanal featuring terraced garlic farms, Poondi reservoir, and trekking routes.",
-    image: "/images/photo-coming-soon.svg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mannavanur_Lake.jpg?width=1280#shows=Mannavanur%20Lake%20nearby",
     source: "Dindigul Tourism & Field Inspection",
     dataVersion: 1,
     tags: ["poondi", "kodaikanal", "dindigul", "lake", "terrace_farming", "hills"]
