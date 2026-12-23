@@ -6,6 +6,7 @@ import { Command as CommandPrimitive } from "cmdk";
 import { Building2, Landmark, MapPin, Search, X } from "lucide-react";
 import { useLang } from "@/hooks/use-lang";
 import { INTERESTS } from "@/lib/interests";
+import { findPincode, readPincode } from "@/lib/pincodes";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { foldName, loadTnPlaces, suggestPlaces, type PlaceSuggestion } from "@/lib/tn-places";
 import { knownTown, QUICK_PICKS, SIGHTS } from "@/lib/town-places";
@@ -84,18 +85,34 @@ function SearchBox({ close }: { close: () => void }) {
     enabled: !!typed,
     staleTime: Infinity,
   });
+  const pincode = readPincode(settled);
+  const pinArea = useQuery({
+    queryKey: ["pincode", pincode],
+    queryFn: () => findPincode(pincode!),
+    enabled: !!pincode,
+    staleTime: Infinity,
+  });
   const known = settled ? knownTown(settled) : null;
-  const pages = placesNamed(settled, OWN_PLACES);
+  const pages = pincode ? [] : placesNamed(settled, OWN_PLACES);
   // A town opens by name, so only the biggest of several with one name is listed.
-  const towns = suggestPlaces(settled, [], list.data ?? null, 12)
+  const towns = suggestPlaces(pincode ? "" : settled, [], list.data ?? null, 12)
     .filter((t, i, all) => all.findIndex((o) => foldName(o.name) === foldName(t.name)) === i)
     .slice(0, 5);
   if (known && !towns.some((t) => foldName(t.name) === foldName(known.name)))
     towns.unshift({ id: "known", name: known.name, sublabel: "", ...known.centre });
+  if (pinArea.data) towns.unshift(pinArea.data);
 
   // The full catalogue is 39 requests, so it is only read when nothing else matched.
-  const nothing = !!settled && !list.isPending && !pages.length && !towns.length;
-  const catalogue = useQuery({ ...placesCatalogue, enabled: nothing && settled.length > 2 });
+  const nothing =
+    !!settled &&
+    !list.isPending &&
+    !(pincode && pinArea.isPending) &&
+    !pages.length &&
+    !towns.length;
+  const catalogue = useQuery({
+    ...placesCatalogue,
+    enabled: nothing && !pincode && settled.length > 2,
+  });
   const others = nothing
     ? placesNamed(
         settled,
@@ -111,7 +128,13 @@ function SearchBox({ close }: { close: () => void }) {
   const searching =
     typed !== settled ||
     (!!settled && list.isPending) ||
-    (nothing && settled.length > 2 && catalogue.isPending);
+    (!!pincode && pinArea.isPending) ||
+    (nothing && !pincode && settled.length > 2 && catalogue.isPending);
+
+  // Results come after the typing stops, so the first one is marked then, ready for Enter.
+  const first = towns[0]?.id ?? pages[0]?.id ?? others[0]?.id ?? "";
+  const [marked, setMarked] = useState("");
+  useEffect(() => setMarked(first), [first, settled]);
 
   const openTown = (q: string) => {
     close();
@@ -135,7 +158,14 @@ function SearchBox({ close }: { close: () => void }) {
   );
 
   return (
-    <CommandPrimitive shouldFilter={false} label={ta ? "தேடல்" : "Search"} loop lang={lang}>
+    <CommandPrimitive
+      shouldFilter={false}
+      value={marked}
+      onValueChange={setMarked}
+      label={ta ? "தேடல்" : "Search"}
+      loop
+      lang={lang}
+    >
       <DialogPrimitive.Title className="sr-only">
         {ta ? "ஊர் அல்லது இடத்தைத் தேடுக" : "Search for a town or place"}
       </DialogPrimitive.Title>
@@ -146,7 +176,7 @@ function SearchBox({ close }: { close: () => void }) {
           value={text}
           onValueChange={setText}
           maxLength={80}
-          placeholder={ta ? "ஊர் அல்லது இடத்தின் பெயர்" : "Type a town or place"}
+          placeholder={ta ? "ஊர், இடம் அல்லது பின்கோடு" : "Type a town, place or pincode"}
           className="h-12 min-w-0 flex-1 bg-transparent px-1 text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
         <DialogPrimitive.Close
@@ -189,7 +219,12 @@ function SearchBox({ close }: { close: () => void }) {
             {towns.length > 0 && (
               <CommandPrimitive.Group heading={ta ? "ஊர்கள்" : "Towns"} className={GROUP}>
                 {towns.map((t) => (
-                  <Result key={t.id} item={t} icon={Building2} onSelect={() => openTown(t.name)} />
+                  <Result
+                    key={t.id}
+                    item={t}
+                    icon={Building2}
+                    onSelect={() => openTown(t === pinArea.data ? pincode! : t.name)}
+                  />
                 ))}
               </CommandPrimitive.Group>
             )}
@@ -218,9 +253,13 @@ function SearchBox({ close }: { close: () => void }) {
             {nothing && !others.length && (
               <>
                 <p role="status" className="px-3 pt-4 text-base text-foreground">
-                  {ta
-                    ? `"${settled}" கிடைக்கவில்லை. எழுத்தைச் சரிபார்க்கவும், அல்லது அருகிலுள்ள பெரிய ஊரை முயலவும்.`
-                    : `We could not find "${settled}". Check the spelling, or try the nearest bigger town.`}
+                  {pincode
+                    ? ta
+                      ? `${pincode} என்ற பின்கோடு எங்களிடம் இல்லை. ஊரின் பெயரை முயலவும்.`
+                      : `We do not have the pincode ${pincode}. Try the name of the town instead.`
+                    : ta
+                      ? `"${settled}" கிடைக்கவில்லை. எழுத்தைச் சரிபார்க்கவும், அல்லது அருகிலுள்ள பெரிய ஊரை முயலவும்.`
+                      : `We could not find "${settled}". Check the spelling, or try the nearest bigger town.`}
                 </p>
                 {popular}
               </>

@@ -3,6 +3,7 @@ import { DISTRICT_DETAILS, type DistrictSpot } from "./data/districts";
 import { byDistance, type Centre } from "./destination-places";
 import { findDestination, findExactDestination, titleCase } from "./find-destination";
 import { findNearbyTown } from "./nearby-towns";
+import { findPincode, readPincode } from "./pincodes";
 import { hasRealPhoto, photoUrl } from "./place-photos";
 import { foldName, loadTnPlaces, suggestPlaces } from "./tn-places";
 
@@ -36,6 +37,12 @@ export function knownTown(typed: string): Town | null {
 
 /** The town the visitor typed, or names close to it. Never swaps in a different-looking town. */
 export async function matchTown(typed: string): Promise<TownMatch> {
+  if (readPincode(typed)) {
+    const area = await findPincode(typed).catch(() => null);
+    return area
+      ? { town: { name: area.name, centre: { lat: area.lat, lng: area.lng } } }
+      : { town: null, suggestions: [] };
+  }
   const known = knownTown(typed);
   if (known) return { town: known };
 

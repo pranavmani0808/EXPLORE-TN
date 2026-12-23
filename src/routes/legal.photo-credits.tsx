@@ -59,6 +59,20 @@ function PhotoCreditsPage() {
           </li>
         ))}
       </ul>
+      <h2 className="mt-10 font-display text-xl font-bold text-slate-900">{t("Place and pincode data")}</h2>
+      <p className="mt-2 text-sm text-slate-600">
+        {t(
+          "Pincodes come from India Post's directory on data.gov.in, under the Government Open Data License - India. Towns and villages come from OpenStreetMap contributors.",
+        )}
+      </p>
+      <p className="mt-2 flex flex-wrap gap-4 text-sm">
+        <a href="https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month" target="_blank" rel="noreferrer" className="text-sky-600 underline">
+          {t("Pincode directory")}
+        </a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="text-sky-600 underline">
+          {t("Map data license")}
+        </a>
+      </p>
       <Link to="/" className="mt-8 inline-block text-sm font-semibold text-sky-600">
         ← {t("Back to ExploreTN")}
       </Link>

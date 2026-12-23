@@ -56,6 +56,7 @@ import { currentSlug } from "@/lib/place-redirects";
 import { withPages } from "@/lib/town-places";
 import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
+import { findPincode, readPincode } from "@/lib/pincodes";
 import {
   groupPins,
   pinIcon,
@@ -167,7 +168,17 @@ function PlaceBox({
   const [text, setText] = useState("");
   const [focused, setFocused] = useState(false);
   const [list, setList] = useState<TnPlaceList | null>(null);
-  const shown = useMemo(() => (focused ? suggestionsFor(text, list) : []), [focused, text, list]);
+  const pincode = readPincode(text);
+  const area = useQuery({
+    queryKey: ["pincode", pincode],
+    queryFn: () => findPincode(pincode!),
+    enabled: !!pincode,
+    staleTime: Infinity,
+  }).data;
+  const shown = useMemo(() => {
+    if (!focused) return [];
+    return pincode ? (area ? [area] : []) : suggestionsFor(text, list);
+  }, [focused, text, list, pincode, area]);
 
   return (
     <div className="relative flex items-center gap-2">
