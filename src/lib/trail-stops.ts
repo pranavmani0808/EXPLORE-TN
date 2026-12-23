@@ -5,13 +5,14 @@ import { CHENNAI } from "./road-route";
 /** A road trail's stops with their details, in driving order from Chennai and back. */
 export async function loadTrailStops(trail: RoadTrail) {
   const { findPlace, photoOf } = await import("./place-page");
+  const { getPlaceGuide } = await import("./data/place-guides");
   const found = await Promise.all(
     trail.stops.map(async ({ slug, label }) => {
       // A stop only the database knows is left out while the database is down.
       const p = await findPlace(slug).catch(() => undefined);
       if (!p) return undefined;
       const { name, nameTa, district, state, latitude, longitude, tagline } = p;
-      const image = (await photoOf(p))?.url ?? "";
+      const image = (await photoOf(p, getPlaceGuide(slug)))?.url ?? "";
       return { slug, label, name, nameTa, district, state, latitude, longitude, tagline, image };
     }),
   );

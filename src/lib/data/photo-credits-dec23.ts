@@ -143,4 +143,5 @@ export const DEC23_CREDITS: [string, string, string, string][] = [
   ["Sculpture shop, Mahabalipuram", "Sculptures_on_display_at_Mahabalipuram_street_shops_2K22TNKAN_(2).jpg", "Vinayaraj", "CC BY-SA 4.0"],
   ["Seshachalam hills", "Seshachalam_Hills.jpg", "Hari dhandapani", "CC0"],
   ["Pongal kolam, Chennai", "Kolam_Pongal_1stMain_Uthandi_Jan23_A7C_04891.jpg", "Timothy A. Gonsalves", "CC BY-SA 4.0"],
+  ["Pidari Rathas, Mahabalipuram", "Mahabalipuram-Pidari_Rathas-WUS02002.jpg", "Rainer Halama", "CC BY-SA 4.0"],
 ];

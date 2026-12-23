@@ -137,8 +137,10 @@ export async function findPlace(slug: string): Promise<Place | undefined> {
     // The page still works from the code when the database is down.
     const row = (await loadCatalogue().catch(() => [])).find((s) => s.id === known.slug);
     if (!row) return known;
-    const { state, ...facts } = storedFacts(row);
-    return { ...known, ...facts, state: known.state ?? state };
+    const { state, photoCredit, ...facts } = storedFacts(row);
+    // The credit belongs to the database's photo, so the two are used together or not at all.
+    const photo = isUsablePhoto(row.image) ? { image: row.image, photoCredit } : {};
+    return { ...known, ...facts, ...photo, state: known.state ?? state };
   }
   // Fails when the database is down: a place we cannot look up is not a place that does not exist.
   const row = (await loadCatalogue()).find((s) => s.id === q);
@@ -169,7 +171,7 @@ export async function nearbyPlaces(place: Place): Promise<NearbyPlace[]> {
       kind: g.kind as string,
       latitude: g.lat,
       longitude: g.lng,
-      image: (g.photo && PHOTOS[g.photo]?.url) || "",
+      image: (g.photo && PHOTOS[g.photo]?.url) || getPlace(g.slug)?.image || "",
       state: undefined as string | undefined,
       nameTa: undefined as string | undefined,
     })),
