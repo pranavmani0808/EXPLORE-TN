@@ -38,6 +38,24 @@ export function getStoredUserLocation(): UserLocation {
   return DEFAULT_USER_LOCATION;
 }
 
+/** The home town typed in Settings or onboarding, or on the account. Never guessed from GPS. */
+export function getHomeTown(): string | null {
+  if (typeof window === "undefined") return null;
+  const text = (value: unknown) => (typeof value === "string" && value.trim()) || null;
+  const typed = (key: string) =>
+    text(JSON.parse(localStorage.getItem(key) ?? "null")?.homeLocation);
+  try {
+    const user = getCurrentAuthUser() as { id?: string; city?: unknown } | null;
+    return (
+      (user?.id ? typed(`etn_user_preferences_${user.id}`) : null) ??
+      text(user?.city) ??
+      typed("etn_user_preferences_guest")
+    );
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Returns the user's configured hometown from their explorer profile/settings.
  * Prioritizes:
@@ -48,30 +66,8 @@ export function getStoredUserLocation(): UserLocation {
 export function getUserHomeLocation(): { name: string; isConfigured: boolean } {
   if (typeof window === "undefined") return { name: "Madurai", isConfigured: false };
   try {
-    const user = getCurrentAuthUser();
-    // 1. Check user preferences storage key
-    const prefKey = user && user.id ? `etn_user_preferences_${user.id}` : "etn_user_preferences_guest";
-    const rawPref = localStorage.getItem(prefKey);
-    if (rawPref) {
-      const parsed = JSON.parse(rawPref);
-      if (parsed.homeLocation && typeof parsed.homeLocation === "string" && parsed.homeLocation.trim()) {
-        return { name: parsed.homeLocation.trim(), isConfigured: true };
-      }
-    }
-
-    // 2. Check auth user city if present
-    if (user && (user as any).city && typeof (user as any).city === "string" && (user as any).city.trim()) {
-      return { name: (user as any).city.trim(), isConfigured: true };
-    }
-
-    // 3. Check general guest preferences if user preferences had no homeLocation
-    const guestPref = localStorage.getItem("etn_user_preferences_guest");
-    if (guestPref) {
-      const parsed = JSON.parse(guestPref);
-      if (parsed.homeLocation && typeof parsed.homeLocation === "string" && parsed.homeLocation.trim()) {
-        return { name: parsed.homeLocation.trim(), isConfigured: true };
-      }
-    }
+    const town = getHomeTown();
+    if (town) return { name: town, isConfigured: true };
 
     // 4. Check stored GPS user location
     const storedLoc = getStoredUserLocation();

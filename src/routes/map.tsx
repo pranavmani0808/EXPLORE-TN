@@ -11,6 +11,7 @@ import {
   Bike,
   Car,
   Footprints,
+  House,
   Loader2,
   LocateFixed,
   MapPin,
@@ -55,9 +56,19 @@ import { currentSlug } from "@/lib/place-redirects";
 import { withPages } from "@/lib/town-places";
 import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
-import { pinIconUrl, pinsAt, rankPlaces, type PinIcon } from "@/lib/map-pins";
+import {
+  groupPins,
+  pinIconUrl,
+  pinsAt,
+  pinSize,
+  rankPlaces,
+  SPLIT_ZOOM,
+  type PinIcon,
+} from "@/lib/map-pins";
 import { drawPlacePins } from "@/lib/place-pins";
 import { getActiveTrip } from "@/lib/trip-store";
+import { findHome, saveHome } from "@/lib/home-spot";
+import { isHome, leaveFrom, newOnTheWay } from "@/lib/way-home";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
 // live turn-by-turn navigation on /drive.
@@ -321,6 +332,53 @@ function MapPage() {
     [origin?.lat, origin?.lng, origin?.name, stops, end],
   );
 
+  // ── Head back home ──
+  /** Set while planning the way home: the trip just done, and the boxes to put back on cancel. */
+  const [homeward, setHomeward] = useState<{
+    trip: Spot[];
+    before: { start: Spot | null; stops: (Spot | null)[]; end: Spot | null };
+  } | null>(null);
+  const [findingHome, setFindingHome] = useState(false);
+  const homeAsk = useRef(0);
+  const goHome = async (trip: Spot[]) => {
+    const ask = ++homeAsk.current;
+    setHomeward({ trip, before: { start, stops, end } });
+    setShowStops(false);
+    setPicked(null);
+    setStops([]);
+    setEnd(null);
+    setFindingHome(true);
+    const home = await findHome();
+    if (ask !== homeAsk.current) return;
+    setFindingHome(false);
+    if (trip.length) setStart(leaveFrom(trip, home));
+    if (home) setEnd(home);
+  };
+  const pickHome = (spot: Spot) => {
+    saveHome(spot);
+    setEnd(spot);
+    // A round trip already ended at home, so leave from the stop before that.
+    if (homeward?.trip.length && start && isHome(start, spot))
+      setStart(leaveFrom(homeward.trip, spot));
+  };
+  const cancelHome = () => {
+    homeAsk.current++;
+    setFindingHome(false);
+    if (homeward) {
+      setStart(homeward.before.start);
+      setStops(homeward.before.stops);
+      setEnd(homeward.before.end);
+    }
+    setHomeward(null);
+    setPicked(null);
+  };
+  const alreadyHome = !!homeward && !!origin && !!end && isHome(origin, end);
+  const setOff = homeward?.trip[0];
+  useEffect(() => {
+    if (search.home) void goHome(first);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search.home]);
+
   // Route preview
   useEffect(() => {
     if (plan.length < 2) {
@@ -348,7 +406,7 @@ function MapPage() {
   const planning = plan.length > 0;
   // On a phone the full list of stops would cover the route, so it folds away once there is one.
   const [showStops, setShowStops] = useState(false);
-  const fold = route && !showStops ? "max-md:hidden" : "";
+  const fold = route && !showStops && !alreadyHome ? "max-md:hidden" : "";
   const shownSpots = useMemo(
     () =>
       (spots ?? []).filter(
@@ -357,11 +415,12 @@ function MapPage() {
     [spots, group],
   );
   const along = useMemo(() => {
-    if (!route) return [];
+    if (!route || plan.length < 2 || alreadyHome) return [];
     const near = (a: Spot, s: DistrictSpot) =>
       Math.abs(a.lat - s.latitude) < 0.005 && Math.abs(a.lng - s.longitude) < 0.005;
-    return placesAlongRoute(route, shownSpots).filter((s) => !plan.some((p) => near(p, s)));
-  }, [route, shownSpots, plan]);
+    const all = placesAlongRoute(route, shownSpots).filter((s) => !plan.some((p) => near(p, s)));
+    return homeward ? newOnTheWay(all, homeward.trip, plan[0], plan[plan.length - 1]) : all;
+  }, [route, shownSpots, plan, homeward, alreadyHome]);
   const canAddStop = stops.length < 8;
   /** Puts the place between the stops it lies between on the road, so the drive never doubles back. */
   const addStop = (s: DistrictSpot & { alongKm: number }) => {
@@ -407,17 +466,20 @@ function MapPage() {
   useEffect(() => {
     const L = Lref.current;
     const map = mapRef.current;
-    // A trip shows only its own stops and road.
-    if (!mapReady || !L || !map || planning) return;
-    const ranked = rankPlaces(shownSpots);
+    // A trip shows only its own stops and road. The way home also shows what there is to see on it.
+    if (!mapReady || !L || !map || (planning && !homeward)) return;
+    const ranked = rankPlaces(planning ? along : shownSpots);
     return drawPlacePins(L, map, {
-      groupsAt: (zoom, at) => pinsAt(ranked, zoom, at, group === "all"),
+      groupsAt: (zoom, at) =>
+        planning
+          ? groupPins(ranked, at, zoom >= SPLIT_ZOOM ? 0 : pinSize(zoom) * 1.2)
+          : pinsAt(ranked, zoom, at, group === "all"),
       label: (s, more) =>
         more ? `${nameOf(s)}, ${t("{n} more places here", { n: more })}` : nameOf(s),
       onPick: setPicked,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mapReady, shownSpots, group, lang, planning]);
+  }, [mapReady, shownSpots, group, lang, planning, homeward, along]);
 
   useEffect(() => {
     const L = Lref.current;
@@ -462,8 +524,12 @@ function MapPage() {
     }
     const wide = window.innerWidth >= 768;
     const pad = {
-      paddingTopLeft: (wide ? [420, 60] : [30, route ? 290 : 450]) as [number, number],
-      paddingBottomRight: (wide ? [60, 60] : [30, 110]) as [number, number],
+      paddingTopLeft: (wide ? [420, 60] : [30, route ? (homeward ? 330 : 290) : 450]) as [
+        number,
+        number,
+      ],
+      // On a phone the places on the way home sit in a sheet at the bottom.
+      paddingBottomRight: (wide ? [60, 60] : [30, homeward ? 300 : 110]) as [number, number],
     };
     if (route) map.fitBounds(route.coords, pad);
     else if (plan.length)
@@ -474,7 +540,7 @@ function MapPage() {
     else if (pts[0]) map.setView(pts[0], 12);
     else if (look) map.setView([look.lat, look.lng], 13);
     else if (me && !search.place) map.setView([me.lat, me.lng], 11);
-  }, [mapReady, me, route, plan, start, end, look, search.place]);
+  }, [mapReady, me, route, plan, start, end, look, search.place, homeward]);
 
   useEffect(() => {
     if (!look || !spots) return;
@@ -536,7 +602,12 @@ function MapPage() {
           <div className="rounded-3xl bg-white/97 backdrop-blur-xl border border-slate-200 shadow-2xl p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h1 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <Navigation className="size-4 text-sky-600" /> {t("Map")}
+                {homeward ? (
+                  <House className="size-4 text-sky-600" />
+                ) : (
+                  <Navigation className="size-4 text-sky-600" />
+                )}{" "}
+                {t(homeward ? "Way back home" : "Map")}
               </h1>
               <div className="flex gap-1" role="radiogroup" aria-label={t("Travel mode")}>
                 {MODES.map((m) => {
@@ -585,16 +656,23 @@ function MapPage() {
                 <PlaceBox
                   testId="map-end"
                   value={end}
-                  placeholder={t("Where to?")}
+                  placeholder={t(
+                    !homeward
+                      ? "Where to?"
+                      : findingHome
+                        ? "Finding your home…"
+                        : "Type your home town",
+                  )}
+                  focusNow={!!homeward && !findingHome && !end}
                   dot="bg-rose-600"
-                  onPick={setEnd}
+                  onPick={homeward ? pickHome : setEnd}
                   onClear={end ? () => setEnd(null) : undefined}
                 />
               </div>
               <button
                 type="button"
                 onClick={swap}
-                disabled={!end}
+                disabled={!end || !!homeward}
                 className="self-center p-2 rounded-xl text-slate-500 hover:bg-slate-100 disabled:opacity-30"
                 aria-label={t("Swap start and end")}
               >
@@ -626,6 +704,30 @@ function MapPage() {
                 locError && <span className="text-rose-700 text-right">{t(locError)}</span>
               )}
             </div>
+
+            {homeward && !findingHome && !end && setOff && (
+              <button
+                type="button"
+                data-testid="map-home-start"
+                onClick={() =>
+                  pickHome(setOff.name === "Your location" ? { ...setOff, name: "Home" } : setOff)
+                }
+                className="flex min-h-11 w-full items-center gap-2 rounded-xl border border-sky-200 bg-sky-50 px-3 text-left text-sm font-semibold text-sky-800 hover:bg-sky-100"
+              >
+                <House className="size-4 shrink-0" aria-hidden />
+                <span className="truncate">
+                  {setOff.name === "Your location"
+                    ? t("Home is where I started")
+                    : t("Home is {name}", { name: setOff.name })}
+                </span>
+              </button>
+            )}
+
+            {alreadyHome && (
+              <p role="status" className="text-sm font-medium text-slate-700">
+                {t("You are already home. Change the start to where your trip ends.")}
+              </p>
+            )}
 
             {linkError && (
               <p role="alert" className="text-sm font-medium text-rose-700">
@@ -678,7 +780,9 @@ function MapPage() {
                 <Navigation className="size-4" />
                 {t(
                   !end
-                    ? "Choose where you're going"
+                    ? homeward
+                      ? "Choose your home"
+                      : "Choose where you're going"
                     : needsStart
                       ? "Choose a start"
                       : "Start drive",
@@ -704,7 +808,28 @@ function MapPage() {
               )}
             </div>
 
-            {!end && saved.length > 0 && (
+            {homeward ? (
+              <button
+                type="button"
+                data-testid="map-home-cancel"
+                onClick={cancelHome}
+                className="flex min-h-9 items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-sky-700"
+              >
+                <X className="size-4" aria-hidden />
+                {t(homeward.trip.length ? "Back to my trip" : "Cancel")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                data-testid="map-head-home"
+                onClick={() => goHome(plan)}
+                className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-sky-200 bg-white px-3 text-sm font-bold text-sky-800 hover:bg-sky-50 ${fold}`}
+              >
+                <House className="size-4" aria-hidden /> {t("Head back home")}
+              </button>
+            )}
+
+            {!end && !homeward && saved.length > 0 && (
               <div className="pt-1" data-testid="map-saved-trips">
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-1">
                   {t("Saved trips")}
@@ -768,10 +893,14 @@ function MapPage() {
             <section
               aria-labelledby="along-title"
               data-testid="map-along"
-              className={`max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl ${fold}`}
+              className={`max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl ${
+                homeward
+                  ? "max-md:fixed max-md:inset-x-3 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))]"
+                  : fold
+              }`}
             >
               <h2 id="along-title" className="text-base font-extrabold text-slate-900">
-                {t("Places along the way")}
+                {t(homeward ? "Places to see on the way home" : "Places along the way")}
               </h2>
               <p className="text-sm text-slate-600">
                 {t("Within 10 km of your road, in driving order")}
@@ -834,13 +963,16 @@ function MapPage() {
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
+                disabled={!!homeward && planning && !canAddStop}
                 onClick={() => {
-                  setEnd({ name: picked.name, lat: picked.latitude, lng: picked.longitude });
+                  const onWay = homeward && along.find((s) => s.id === picked.id);
+                  if (onWay) addStop(onWay);
+                  else setEnd({ name: picked.name, lat: picked.latitude, lng: picked.longitude });
                   setPicked(null);
                 }}
                 className="min-h-11 flex-1 rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground hover:bg-primary/90"
               >
-                {t("Go here")}
+                {t(homeward && planning ? "Add stop" : "Go here")}
               </button>
               <Link
                 to="/place/$slug"
@@ -853,11 +985,20 @@ function MapPage() {
           </div>
         )}
 
+        {route && homeward && !routing && spots && !along.length && !alreadyHome && (
+          <p
+            data-testid="map-along-none"
+            className="absolute z-[600] bottom-24 left-3 right-3 rounded-2xl border border-slate-200 bg-white p-3 text-sm text-slate-700 shadow-xl md:bottom-6 md:right-auto md:w-[380px]"
+          >
+            {t("No new places within 10 km of your road home.")}
+          </p>
+        )}
+
         {me && !picked && (
           <button
             type="button"
             onClick={() => mapRef.current?.setView([me.lat, me.lng], 15)}
-            className="absolute z-[600] right-3 bottom-48 sm:bottom-28 size-11 rounded-full bg-white shadow-xl flex items-center justify-center text-sky-700"
+            className={`absolute z-[600] right-3 bottom-48 sm:bottom-28 size-11 rounded-full bg-white shadow-xl flex items-center justify-center text-sky-700 ${homeward && route ? "max-md:hidden" : ""}`}
             aria-label={t("Show my location")}
           >
             <LocateFixed className="size-5" />

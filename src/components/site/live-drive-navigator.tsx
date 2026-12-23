@@ -25,6 +25,7 @@ import {
   BookmarkCheck,
   Copy,
   Fuel,
+  House,
   Radio,
   Share2,
   Toilet,
@@ -52,6 +53,8 @@ import { getPlacesWithinRadius } from "@/lib/geo-radius";
 import { buildPhotoIndex, photoFor, photoPlacesNear, samePlace } from "@/lib/place-photos";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { getCurrentAuthUser } from "@/lib/auth-rbac";
+import { savedHome } from "@/lib/home-spot";
+import { isHome } from "@/lib/way-home";
 import { mapTiles } from "@/lib/map-tiles";
 import {
   fetchRouteAmenities,
@@ -767,6 +770,12 @@ export function LiveDriveNavigator({
     // A tab that the script did not open cannot close itself; go back to the planner instead.
     setTimeout(() => window.location.assign("/map"), 150);
   };
+  // Trip done: plan the way home on the map, unless this drive ended there.
+  const home = arrived ? savedHome() : null;
+  const headHomeHref =
+    home && isHome(plan[plan.length - 1], home)
+      ? null
+      : `/map?home=true&stops=${encodeURIComponent(encodeStops(plan))}${mode === "cycling" ? "" : `&mode=${mode}`}`;
   const goToStartFirst = () => {
     setFarFromStart(null);
     if (fix) buildRoute([fix.lat, fix.lng], 0);
@@ -1040,6 +1049,15 @@ export function LiveDriveNavigator({
               <div>
                 <p className="text-xl font-extrabold leading-tight">You have arrived</p>
                 <p className="text-sm opacity-90">{finalStop.name}</p>
+                {headHomeHref && (
+                  <a
+                    href={headHomeHref}
+                    data-testid="drive-head-home"
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-sky-800 hover:bg-sky-50"
+                  >
+                    <House className="w-4 h-4" aria-hidden /> Head back home
+                  </a>
+                )}
               </div>
             </div>
           ) : guide ? (

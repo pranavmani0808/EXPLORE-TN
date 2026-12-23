@@ -13,9 +13,11 @@ export type MapSearch = {
   mode?: DriveMode;
   place?: string;
   plan?: boolean;
+  home?: boolean;
 };
 
-/** `place` only shows a place, `destination` starts a route to it, `plan` loads the places picked on /places. */
+/** `place` only shows a place, `destination` starts a route to it, `plan` loads the places picked on /places,
+ * `home` heads back home from the trip in `stops`. */
 export function readMapSearch(search: Record<string, unknown>): MapSearch {
   const text = (value: unknown, max = 300) =>
     String(value ?? "")
@@ -33,5 +35,6 @@ export function readMapSearch(search: Record<string, unknown>): MapSearch {
     ...(mode && { mode }),
     ...(place && { place }),
     ...(search["plan"] ? { plan: true } : {}),
+    ...(search["home"] ? { home: true } : {}),
   };
 }
