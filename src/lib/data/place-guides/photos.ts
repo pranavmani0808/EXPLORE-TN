@@ -244,6 +244,12 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Madurai_Nayak_Palace_Collage.jpg",
   },
+  "Mahabalipuram-Pidari_Rathas": {
+    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahabalipuram-Pidari_Rathas-WUS02002.jpg?width=1280",
+    author: "Rainer Halama",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Pidari_Rathas-WUS02002.jpg",
+  },
   "Shore_Temple_-Mamallapuram": {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg/1280px-Shore_Temple_-Mamallapuram_-Tamil_Nadu_-N-TN-C55.jpg",
     author: "Swarna1311",
