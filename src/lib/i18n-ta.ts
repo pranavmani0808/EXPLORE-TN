@@ -214,6 +214,11 @@ export const TA: Record<string, string> = {
   "{n} places, grouped by what you would like to see.": "{n} இடங்கள், நீங்கள் பார்க்க விரும்பும் வகைப்படி.",
   "We have no places listed for {town} yet.": "{town} பகுதிக்கு இன்னும் இடங்கள் சேர்க்கப்படவில்லை.",
   "Finding places...": "இடங்கள் தேடப்படுகின்றன...",
+  "Pincodes come from India Post's directory on data.gov.in, under the Government Open Data License - India. Towns and villages come from OpenStreetMap contributors.":
+    "பின்கோடுகள் data.gov.in தளத்தில் உள்ள இந்திய அஞ்சல் துறையின் பட்டியலிலிருந்து, இந்திய அரசின் திறந்த தரவு உரிமத்தின் கீழ் பெறப்பட்டவை. ஊர்களும் கிராமங்களும் OpenStreetMap பங்களிப்பாளர்களிடமிருந்து பெறப்பட்டவை.",
+  "Pincode directory": "பின்கோடு பட்டியல்",
+  "Map data license": "வரைபடத் தரவு உரிமம்",
+  "Place and pincode data": "ஊர் மற்றும் பின்கோடு தரவு",
   "Type a town to see what is around it.": "ஊரின் பெயரை உள்ளிட்டால், சுற்றியுள்ள இடங்களைக் காணலாம்.",
   "Type a town, or pick one below, to see the places around it.":
     "ஊரின் பெயரை உள்ளிடுங்கள், அல்லது கீழே ஒன்றைத் தேர்ந்தெடுங்கள்.",
