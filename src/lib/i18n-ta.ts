@@ -203,6 +203,7 @@ export const TA: Record<string, string> = {
   "Places to see on the way home": "வீடு திரும்பும் வழியில் பார்க்க வேண்டிய இடங்கள்",
   "No new places within 10 km of your road home.":
     "வீடு திரும்பும் சாலையிலிருந்து 10 கி.மீ.க்குள் புதிய இடங்கள் இல்லை.",
+  "Show {name} on the map": "{name} என்ற இடத்தை வரைபடத்தில் காட்டு",
   "Show my location": "என் இருப்பிடத்தைக் காட்டு",
   Explore: "பாருங்கள்",
   "Explore Tamil Nadu & beyond": "தமிழ்நாடும் அதன் எல்லைப் பகுதிகளும்",

@@ -58,6 +58,7 @@ import { findMapSpot } from "@/lib/map-spots";
 import { readMapSearch } from "@/lib/map-search";
 import {
   groupPins,
+  pinIcon,
   pinIconUrl,
   pinsAt,
   pinSize,
@@ -121,6 +122,22 @@ const PIN_GROUPS: { id: DistrictSpot["category"]; label: string; icon: PinIcon }
   { id: "beaches", label: "Beaches", icon: "beaches" },
 ];
 const groupOf = (s: DistrictSpot) => (s.category === "thrift-streets" ? "food-spots" : s.category);
+
+/** Room to leave at the map's edges, so the panels don't cover what it shows. */
+function clearOf(hasRoute: boolean, homeward: boolean) {
+  const wide = window.innerWidth >= 768;
+  return {
+    paddingTopLeft: (wide ? [420, 60] : [30, hasRoute ? (homeward ? 330 : 290) : 450]) as [
+      number,
+      number,
+    ],
+    // On a phone the places on the way home sit in a sheet at the bottom.
+    paddingBottomRight: (wide ? [60, 60] : [30, homeward ? 300 : 110]) as [number, number],
+  };
+}
+
+/** How long the mouse rests on a place in the list before the map flies there. */
+const HOVER_MS = 200;
 
 function PlaceBox({
   value,
@@ -522,15 +539,7 @@ function MapPage() {
       if (start) pts.push([start.lat, start.lng]);
       if (end) pts.push([end.lat, end.lng]);
     }
-    const wide = window.innerWidth >= 768;
-    const pad = {
-      paddingTopLeft: (wide ? [420, 60] : [30, route ? (homeward ? 330 : 290) : 450]) as [
-        number,
-        number,
-      ],
-      // On a phone the places on the way home sit in a sheet at the bottom.
-      paddingBottomRight: (wide ? [60, 60] : [30, homeward ? 300 : 110]) as [number, number],
-    };
+    const pad = clearOf(!!route, !!homeward);
     if (route) map.fitBounds(route.coords, pad);
     else if (plan.length)
       map.fitBounds(
@@ -541,6 +550,65 @@ function MapPage() {
     else if (look) map.setView([look.lat, look.lng], 13);
     else if (me && !search.place) map.setView([me.lat, me.lng], 11);
   }, [mapReady, me, route, plan, start, end, look, search.place, homeward]);
+
+  // ── Look at a place in the list: the map flies there and back, the trip stays as it is ──
+  const [preview, setPreview] = useState<DistrictSpot | null>(null);
+  const hover = useRef<{ id?: string; timer?: ReturnType<typeof setTimeout> }>({});
+  const stopHover = () => {
+    clearTimeout(hover.current.timer);
+    hover.current = {};
+  };
+  const hoverPlace = (s: DistrictSpot) => {
+    if (hover.current.id === s.id) return;
+    stopHover();
+    hover.current = { id: s.id, timer: setTimeout(() => showPlace(s), HOVER_MS) };
+  };
+  const showPlace = (s: DistrictSpot) => {
+    setPicked(null);
+    setPreview(s);
+  };
+  const flight = () => ({
+    ...clearOf(!!route, !!homeward),
+    animate: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    duration: 1.2,
+  });
+  const backToRoute = () => {
+    stopHover();
+    if (!preview) return;
+    setPreview(null);
+    if (route) mapRef.current?.flyToBounds(route.coords, flight());
+  };
+  useEffect(() => {
+    const L = Lref.current;
+    const map = mapRef.current;
+    if (!L || !map || !preview) return;
+    const at: [number, number] = [preview.latitude, preview.longitude];
+    const mark = L.circleMarker(at, {
+      radius: 26,
+      color: "#0284c7",
+      weight: 4,
+      fillColor: "#38bdf8",
+      fillOpacity: 0.25,
+      interactive: false,
+    })
+      .bindTooltip(escapeHtml(nameOf(preview)), {
+        permanent: true,
+        direction: "bottom",
+        offset: [0, 26],
+      })
+      .addTo(map);
+    // Flying between two far places zooms out, moves over and zooms in again.
+    map.flyToBounds([at, at], { ...flight(), maxZoom: 13 });
+    return () => {
+      mark.remove();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preview]);
+  // A new route is shown whole by the map effect above.
+  useEffect(() => {
+    setPreview(null);
+    return stopHover;
+  }, [route]);
 
   useEffect(() => {
     if (!look || !spots) return;
@@ -893,6 +961,7 @@ function MapPage() {
             <section
               aria-labelledby="along-title"
               data-testid="map-along"
+              onPointerLeave={(e) => e.pointerType === "mouse" && backToRoute()}
               className={`max-h-[32dvh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-xl ${
                 homeward
                   ? "max-md:fixed max-md:inset-x-3 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))]"
@@ -907,7 +976,26 @@ function MapPage() {
               </p>
               <ul className="mt-2 divide-y divide-slate-100">
                 {along.slice(0, 60).map((s) => (
-                  <li key={s.id} className="flex items-center gap-2 py-2">
+                  <li
+                    key={s.id}
+                    // Moving, not entering: scrolling the list under a still mouse must not move the map.
+                    onPointerMove={(e) => e.pointerType === "mouse" && hoverPlace(s)}
+                    className={`-mx-2 flex items-center gap-2 rounded-xl px-2 py-2 transition-colors ${preview?.id === s.id ? "bg-sky-50" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={preview?.id === s.id}
+                      aria-label={t("Show {name} on the map", { name: nameOf(s) })}
+                      onClick={(e) => {
+                        // The mouse already shows the place by hovering; a tap or key press toggles it.
+                        const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+                        if (!mouse && preview?.id === s.id) backToRoute();
+                        else showPlace(s);
+                      }}
+                      className="grid size-11 shrink-0 place-items-center rounded-xl hover:bg-sky-100"
+                    >
+                      <img src={pinIconUrl(pinIcon(s))} alt="" width={32} height={32} />
+                    </button>
                     <div className="min-w-0 flex-1">
                       <Link
                         to="/place/$slug"
