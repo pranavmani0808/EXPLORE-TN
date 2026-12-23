@@ -75,9 +75,23 @@ const readLang = createIsomorphicFn()
   .server(() => langFromCookie(getRequestHeader("cookie")))
   .client(() => langFromCookie(document.cookie));
 
+const SITE = "https://explore-tn-ochre.vercel.app";
+
+/**
+ * The one address search engines should keep for a page. Links like /planner?destination=Ooty or
+ * /map?stops=… open the same page, so the query is dropped. Only the /places interest lists differ.
+ */
+function canonicalUrl(match: { pathname: string; search: unknown } | undefined): string {
+  const path = match?.pathname.replace(/\/+$/, "") || "/";
+  const interest = path === "/places" && (match?.search as { interest?: string }).interest;
+  return SITE + path + (interest ? `?interest=${encodeURIComponent(interest)}` : "");
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   beforeLoad: () => ({ lang: readLang() }),
-  head: () => ({
+  head: ({ matches }) => {
+    const url = canonicalUrl(matches.at(-1));
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -94,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:site_name", content: "ExploreTN" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://explore-tn-ochre.vercel.app/" },
+      { property: "og:url", content: url },
       { property: "og:title", content: "ExploreTN — Discover Tamil Nadu Trails, Temples & Ghats" },
       {
         property: "og:description",
@@ -122,6 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     links: [
+      { rel: "canonical", href: url },
       { rel: "alternate", type: "application/rss+xml", href: "/feed.xml" },
       {
         rel: "stylesheet",
@@ -136,7 +151,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico" },
     ],
-  }),
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: () => <NotFoundPage />,

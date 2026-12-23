@@ -2,6 +2,7 @@ import { clerkClient } from "@clerk/tanstack-react-start/server";
 import { roadKmFromChennai } from "./lib/road-distance.server";
 import { SITE_COUNTS_PATH } from "./lib/site-counts";
 import { loadSiteCounts } from "./lib/site-counts.server";
+import { sitemapXml } from "./lib/sitemap.server";
 import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality";
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -467,6 +468,16 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": counts ? "public, s-maxage=3600" : "no-store",
+      },
+    });
+  }
+
+  if (path === "/sitemap.xml" && method === "GET") {
+    const { xml, complete } = await sitemapXml();
+    return new Response(xml, {
+      headers: {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": complete ? "public, s-maxage=3600" : "no-store",
       },
     });
   }

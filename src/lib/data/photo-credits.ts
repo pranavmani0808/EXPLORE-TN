@@ -6758,11 +6758,21 @@ function licenseUrl(license: string): string {
   return "";
 }
 
+/**
+ * The photo's own address. Special:FilePath links go through a redirect that Wikimedia refuses (429)
+ * when a page asks for many at once. A few entries hold the whole path, because Wikimedia shortens very long names.
+ */
+function directUrl(folder: string, file: string): string {
+  const base = `https://upload.wikimedia.org/wikipedia/commons/${folder}`;
+  if (folder.includes("1280px-")) return base;
+  return folder.startsWith("thumb/") ? `${base}/${file}/1280px-${file}` : `${base}/${file}`;
+}
+
 export const PHOTO_CREDITS: PhotoCredit[] = [
   ...BASE_CREDITS,
-  ...[...DEC19_CREDITS, ...DEC22_CREDITS, ...DEC23_CREDITS].map(([subject, file, author, license]) => ({
+  ...[...DEC19_CREDITS, ...DEC22_CREDITS, ...DEC23_CREDITS].map(([subject, file, author, license, folder]) => ({
     subject,
-    url: `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=1280`,
+    url: directUrl(folder, file),
     source: `https://commons.wikimedia.org/wiki/File:${file}`,
     author,
     license,

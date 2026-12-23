@@ -6,6 +6,7 @@ import { PHOTOS } from "@/lib/data/place-guides/photos";
 import type { PlaceGuide } from "@/lib/data/place-guides/types";
 import { haversine } from "@/lib/live-navigation";
 import { isUsablePhoto, photoUrl, samePlace } from "@/lib/place-photos";
+import { currentSlug } from "@/lib/place-redirects";
 import { loadCatalogue } from "@/lib/supabase-places-service";
 
 const CATEGORY: Record<string, CategoryId> = {
@@ -128,6 +129,12 @@ export function districtForSlug(slug: string): string | undefined {
   return district === q ? district : undefined;
 }
 
+/** The slug a place's page really lives at. Other slugs for it only redirect there. */
+export function pageSlug(slug: string): string {
+  const q = currentSlug(slug);
+  return getPlaceGuide(q)?.slug ?? getPlace(q)?.slug ?? q;
+}
+
 /** The place a slug names, from the code or the database. Undefined only when neither has it. */
 export async function findPlace(slug: string): Promise<Place | undefined> {
   const q = slug.toLowerCase().trim();
@@ -201,7 +208,7 @@ export async function nearbyPlaces(place: Place): Promise<NearbyPlace[]> {
     if (!out.some((o) => o.p.slug === n.p.slug || samePlace(o.p, n.p))) out.push(n);
   }
   return out.map(({ p, km }) => ({
-    slug: p.slug,
+    slug: pageSlug(p.slug),
     name: p.name,
     nameTa: p.nameTa,
     kind: p.kind,
@@ -212,8 +219,11 @@ export async function nearbyPlaces(place: Place): Promise<NearbyPlace[]> {
 }
 
 /** "…/thumb/7/75/Name.jpg/1280px-Name.jpg", "…/7/75/Name.jpg" and "…/Special:FilePath/Name.jpg" are the same Commons file. */
-const commonsFile = (url: string) =>
-  /(?:\/commons\/(?:thumb\/)?\w\/\w\w|\/Special:FilePath)\/([^/?#]+)/.exec(url)?.[1];
+const commonsFile = (url: string) => {
+  const file = /(?:\/commons\/(?:thumb\/)?\w\/\w\w|\/Special:FilePath)\/([^/?#]+)/.exec(url)?.[1];
+  // "Name,_x.jpg" and "Name%2C_x.jpg" are the same file too.
+  return file && encodeURIComponent(decodeURIComponent(file));
+};
 
 export interface PagePhoto {
   url: string;

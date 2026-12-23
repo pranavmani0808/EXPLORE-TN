@@ -12,7 +12,7 @@ const HELPLINES = [
   {
     label: "Tamil Nadu Tourism (toll free)",
     number: "1800-425-31111",
-    source: "https://www.tamilnadutourism.tn.gov.in/contact-us",
+    source: "https://tamilnadutourism.tn.gov.in/contact",
   },
   {
     label: "Forest Department 24x7 helpline",

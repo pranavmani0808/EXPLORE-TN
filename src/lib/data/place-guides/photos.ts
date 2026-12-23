@@ -78,7 +78,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
       "https://commons.wikimedia.org/wiki/File:Brihadisvara_Temple_during_Maha_Shivaratri-WUS03611_(edit).jpg",
   },
   "Bryant_Park,_Kodaikanal_1": {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Flower_Show_in_Bryant_Park,_Kodaikanal.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flower_Show_in_Bryant_Park,_Kodaikanal.jpg/1280px-Flower_Show_in_Bryant_Park,_Kodaikanal.jpg",
     author: "KARTY JazZ",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Flower_Show_in_Bryant_Park,_Kodaikanal.jpg",
@@ -184,7 +184,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Kiliyur_waterfalls_near_Yercaud.jpg",
   },
   Kodaikanal_Bear_Shola_Falls: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/BearShola.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e8/BearShola.jpg",
     author: "Nijumania",
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:BearShola.jpg",
@@ -245,7 +245,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Madurai_Nayak_Palace_Collage.jpg",
   },
   "Mahabalipuram-Pidari_Rathas": {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Mahabalipuram-Pidari_Rathas-WUS02002.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Mahabalipuram-Pidari_Rathas-WUS02002.jpg/1280px-Mahabalipuram-Pidari_Rathas-WUS02002.jpg",
     author: "Rainer Halama",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Mahabalipuram-Pidari_Rathas-WUS02002.jpg",
@@ -324,7 +324,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Poombarai_village_(1).jpg",
   },
   Ramanathaswamy_temple7: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rameswaram_temple_(1).jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Rameswaram_temple_(1).jpg/1280px-Rameswaram_temple_(1).jpg",
     author: "Vinayaraj",
     license: "CC BY-SA 3.0",
     source: "https://commons.wikimedia.org/wiki/File:Rameswaram_temple_(1).jpg",
@@ -354,7 +354,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:SUCHINDAM_(3).jpg",
   },
   Samayapuram_Mariyamman_Temple_Entrance: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Samayapuram_Mariyamman_Temple_Entrance-21.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Samayapuram_Mariyamman_Temple_Entrance-21.jpg/1280px-Samayapuram_Mariyamman_Temple_Entrance-21.jpg",
     author: "TRYPPN, P.Periyannan, Tiruchirappalli.",
     license: "Public domain",
     source: "https://commons.wikimedia.org/wiki/File:Samayapuram_Mariyamman_Temple_Entrance-21.jpg",
@@ -386,7 +386,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:St_Catherine_Falls.jpg",
   },
   Swamimalai_temple: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Swamimalaimuruga7.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Swamimalaimuruga7.jpg/1280px-Swamimalaimuruga7.jpg",
     author: "பா.ஜம்புலிங்கம்",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Swamimalaimuruga7.jpg",
@@ -398,7 +398,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Tea_Estates_in_Valparai.jpg",
   },
   "Thanjavur_Maratha_Palace-WUS02790": {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Rajarajan_palace.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Rajarajan_palace.jpg/1280px-Rajarajan_palace.jpg",
     author: "Deepak Dakshin . R",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Rajarajan_palace.jpg",
@@ -410,13 +410,13 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:The_Pykara_Waterfalls.jpg",
   },
   The_Silver_Cascade: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Silver_cascade_Falls.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Silver_cascade_Falls.jpg/1280px-Silver_cascade_Falls.jpg",
     author: "Keerthirajan007",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Silver_cascade_Falls.jpg",
   },
   Thiruchendur11: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Thiruchendur11.jpg",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Thiruchendur11.jpg/1280px-Thiruchendur11.jpg",
     author: "Ssriram mt",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Thiruchendur11.jpg",
@@ -460,7 +460,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:Tiruvanaikaval5.jpg",
   },
   Tourists_at_Agaya_Gangai: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg?width=1280",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg/1280px-Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
     author: "S. PRAVEEN KUMAR",
     license: "CC BY-SA 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
@@ -503,7 +503,7 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     source: "https://commons.wikimedia.org/wiki/File:01Yelagiri_Hills.jpg",
   },
   Yelagiri_Lake2: {
-    url: "https://commons.wikimedia.org/wiki/Special:FilePath/Yelagiri_Lake2.jpg",
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Yelagiri_Lake2.jpg/1280px-Yelagiri_Lake2.jpg",
     author: "Ashwin Kumar",
     license: "CC BY-SA 2.0",
     source: "https://commons.wikimedia.org/wiki/File:Yelagiri_Lake2.jpg",

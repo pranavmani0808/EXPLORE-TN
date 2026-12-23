@@ -90,7 +90,7 @@ const DATED_FESTIVALS: ExploreTNEvent[] = [
     address: "Across Tamil Nadu",
     isFree: true,
     priceDisplay: "Public festival",
-    coverImage: "https://commons.wikimedia.org/wiki/Special:FilePath/Kolam_Pongal_1stMain_Uthandi_Jan23_A7C_04891.jpg?width=1280",
+    coverImage: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Kolam_Pongal_1stMain_Uthandi_Jan23_A7C_04891.jpg/1280px-Kolam_Pongal_1stMain_Uthandi_Jan23_A7C_04891.jpg",
     isExploreTnVerified: false,
     source: { label: "Goodreturns: Tamil Nadu public holidays 2027", url: "https://www.goodreturns.in/news/tamil-nadu-holidays-2027-government-announces-24-public-holidays-check-full-list-and-long-weekends-1543037.html", checked: "22 Dec 2026" },
     tags: ["Festival"],
