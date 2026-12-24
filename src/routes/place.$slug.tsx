@@ -3,6 +3,7 @@ import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { PlaceGuideView } from "@/components/site/place-guide-view";
 import { currentSlug } from "@/lib/place-redirects";
+import { breadcrumbs, placeLd, snippet } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/place/$slug")({
   loader: async ({ params }) => {
@@ -38,7 +39,12 @@ export const Route = createFileRoute("/place/$slug")({
       : guide.kind === "hill"
         ? `${guide.name} travel guide: best time, weather, safety, places`
         : `${guide.name}: history, timings, what it is famous for`;
-    const description = guide?.summary ?? place.story;
+    const summary = guide?.summary ?? place.story;
+    const where = [place.district, place.state ?? "Tamil Nadu"].filter(Boolean).join(", ");
+    const description = snippet(
+      summary || `${place.name} in ${where}: photo, location on the map, directions and places nearby.`,
+    );
+    const name = guide?.name ?? place.name;
     return {
       meta: [
         { title: `${title} — ExploreTN` },
@@ -46,6 +52,11 @@ export const Route = createFileRoute("/place/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         ...(photo ? [{ property: "og:image", content: photo.url }] : []),
+        placeLd(place, { name, description: summary || description, image: photo?.url }),
+        breadcrumbs([
+          ["Places", "/places"],
+          [name, `/place/${encodeURIComponent(place.slug)}`],
+        ]),
       ],
     };
   },

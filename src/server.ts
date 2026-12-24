@@ -2,6 +2,8 @@ import { clerkClient } from "@clerk/tanstack-react-start/server";
 import { roadKmFromChennai } from "./lib/road-distance.server";
 import { SITE_COUNTS_PATH } from "./lib/site-counts";
 import { loadSiteCounts } from "./lib/site-counts.server";
+import { movedToOwnDomain, siteFile } from "./lib/site-files.server";
+import { CATALOGUE_PATH, loadCatalogue } from "./lib/supabase-places-service";
 import { sitemapXml } from "./lib/sitemap.server";
 import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality";
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
@@ -192,78 +194,6 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     }
 
-    // GET stays intentionally unauthenticated: the sign-in modal checks an
-    // email before a session exists. Rate limiting above blunts enumeration.
-    if (method === "GET") {
-      try {
-        const email = url.searchParams.get("email")?.trim().toLowerCase();
-        if (!email || !email.includes("@")) {
-          return new Response(
-            JSON.stringify({ valid: false, message: "Valid email parameter required" }),
-            { status: 400, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        // Check if user exists in public.users
-        const { data: userRecord } = await supabaseAdmin
-          .from("users")
-          .select("id, email, status, role")
-          .eq("email", email)
-          .maybeSingle();
-
-        // Also verify in auth.users (the service key is configured at this point)
-        let authUser = null;
-        try {
-          const { data: authList } = await supabaseAdmin.auth.admin.listUsers();
-          authUser = authList?.users?.find((u) => u.email?.toLowerCase() === email) || null;
-        } catch (authErr) {
-          console.warn("[User Sync API] auth list check warning:", authErr);
-        }
-
-        const emailFound = Boolean(userRecord || authUser);
-
-        if (!emailFound) {
-          return new Response(
-            JSON.stringify({
-              exists: false,
-              emailFound: false,
-              valid: false,
-              message: "Email ID not registered. Create an account to explore Tamil Nadu.",
-            }),
-            { status: 404, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        if (userRecord?.status === "suspended" || userRecord?.status === "blocked") {
-          return new Response(
-            JSON.stringify({
-              exists: true,
-              emailFound: true,
-              valid: false,
-              message: "User account has been deactivated or suspended.",
-            }),
-            { status: 403, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        return new Response(
-          JSON.stringify({
-            valid: true,
-            exists: true,
-            emailFound: true,
-            role: userRecord?.role || "explorer",
-            status: userRecord?.status || "active",
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        );
-      } catch (err: any) {
-        return new Response(
-          JSON.stringify({ valid: false, error: "Verification failed" }),
-          { status: 500, headers: { "Content-Type": "application/json" } }
-        );
-      }
-    }
-
     if (method === "POST") {
       if (!verified) return unauthorized();
 
@@ -392,6 +322,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         );
       }
     }
+
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json", Allow: "POST" },
+    });
   }
 
   // 1b. Places API Endpoints for Real-Time Reflection of Admin Created Spots
@@ -470,6 +405,23 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         "Cache-Control": counts ? "public, s-maxage=3600" : "no-store",
       },
     });
+  }
+
+  // 1b-2. The whole places list, kept at Vercel's edge so visitors do not each read 39 database tables
+  if (path === CATALOGUE_PATH && method === "GET") {
+    const spots = await loadCatalogue().catch(() => null);
+    return new Response(JSON.stringify(spots ?? { error: "Places are not available" }), {
+      status: spots ? 200 : 503,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": spots ? "public, s-maxage=600, stale-while-revalidate=86400" : "no-store",
+      },
+    });
+  }
+
+  if (method === "GET" || method === "HEAD") {
+    const file = siteFile(path);
+    if (file) return file;
   }
 
   if (path === "/sitemap.xml" && method === "GET") {
@@ -853,6 +805,9 @@ function applySecurityHeaders(res: Response): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const moved = movedToOwnDomain(new URL(request.url));
+      if (moved) return moved;
+
       const apiResponse = await handleApiRequest(request);
       if (apiResponse) return applySecurityHeaders(apiResponse);
 

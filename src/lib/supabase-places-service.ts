@@ -151,13 +151,27 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
   return (await Promise.all(districtSlugs.map(loadDistrictSpots))).flat();
 }
 
+export const CATALOGUE_PATH = "/api/v1/catalogue";
+
+/** The browser's copy comes ready-made from our server's cache, or from the database when that fails. */
+async function fetchCatalogue(): Promise<DistrictSpot[]> {
+  try {
+    const res = await fetch(CATALOGUE_PATH);
+    if (res.ok) return await res.json();
+  } catch {
+    // Read the database below.
+  }
+  return fetchAllDistrictSpotsFromSupabase();
+}
+
 const CATALOGUE_TTL = 10 * 60_000;
 let catalogue: { at: number; spots: Promise<DistrictSpot[]> } | undefined;
 
 /** Every place, loaded once per 10 minutes on the server and in the browser. Fails when the database cannot be read. */
 export function loadCatalogue(): Promise<DistrictSpot[]> {
   if (!catalogue || Date.now() - catalogue.at > CATALOGUE_TTL) {
-    const spots = fetchAllDistrictSpotsFromSupabase().then((all) => {
+    const load = typeof window === "undefined" ? fetchAllDistrictSpotsFromSupabase : fetchCatalogue;
+    const spots = load().then((all) => {
       if (!all.length) throw new Error("The places catalogue did not load");
       return all;
     });

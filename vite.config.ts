@@ -37,6 +37,15 @@ export default defineConfig({
         },
       },
     },
+    // Only the server needs one file (see codeSplitting above). Visitors download each page's code when they open it.
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: { output: { codeSplitting: true } },
+          rollupOptions: { output: { inlineDynamicImports: false } },
+        },
+      },
+    },
     ssr: {
       noExternal: ["@tanstack/react-router", "@tanstack/react-start"],
       target: "node",
