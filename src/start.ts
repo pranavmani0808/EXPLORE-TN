@@ -1,6 +1,7 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
+import { reportServerError } from "./lib/sentry.server";
 import { clerkMiddleware } from "@clerk/tanstack-react-start/server";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
@@ -11,6 +12,7 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
       throw error;
     }
     console.error(error);
+    reportServerError(error, "page");
     return new Response(renderErrorPage(), {
       status: 500,
       headers: { "content-type": "text/html; charset=utf-8" },
