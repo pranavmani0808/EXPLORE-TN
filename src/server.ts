@@ -9,6 +9,7 @@ import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality"
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { reportServerError } from "./lib/sentry.server";
 import { resolvePlace } from "./lib/data/canonical-places";
 import { SupabaseDatabaseRepository } from "./lib/supabase-database";
 import { generateItineraryTimeline, getDestinationProfile } from "./lib/planner-timeline";
@@ -188,6 +189,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     try {
       supabaseAdmin = getSupabaseAdminClient();
     } catch (configErr) {
+      reportServerError(configErr, "user:sync");
       return new Response(
         JSON.stringify({ error: "Supabase service key is not configured on server" }),
         { status: 500, headers: { "Content-Type": "application/json" } }
@@ -316,6 +318,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       } catch (err: any) {
+        reportServerError(err, "user:sync");
         return new Response(
           JSON.stringify({ error: err?.message || "Internal server error" }),
           { status: 500, headers: { "Content-Type": "application/json" } }
@@ -388,6 +391,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     } catch (err: any) {
       console.error("[places:create]", err instanceof Error ? err.message : err);
+      reportServerError(err, "places:create");
       return new Response(
         JSON.stringify({ error: { message: "Failed to create place" } }),
         { status: 500, headers: { "Content-Type": "application/json" } }
@@ -397,7 +401,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
   // 1b. Real place and guide counts for the home page and menus
   if (path === SITE_COUNTS_PATH && method === "GET") {
-    const counts = await loadSiteCounts().catch(() => null);
+    const counts = await loadSiteCounts().catch((err) => {
+      reportServerError(err, "site-counts");
+      return null;
+    });
     return new Response(JSON.stringify(counts ?? { error: "Counts are not available" }), {
       status: counts ? 200 : 503,
       headers: {
@@ -409,7 +416,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
   // 1b-2. The whole places list, kept at Vercel's edge so visitors do not each read 39 database tables
   if (path === CATALOGUE_PATH && method === "GET") {
-    const spots = await loadCatalogue().catch(() => null);
+    const spots = await loadCatalogue().catch((err) => {
+      reportServerError(err, "catalogue");
+      return null;
+    });
     return new Response(JSON.stringify(spots ?? { error: "Places are not available" }), {
       status: spots ? 200 : 503,
       headers: {
@@ -517,6 +527,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       return json({ data: read }, 200);
     } catch (err) {
       console.error("[planner-ai]", err instanceof Error ? err.message : err);
+      reportServerError(err, "planner-ai");
       // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
       const known = err instanceof AiUnavailableError;
       return json(
@@ -677,6 +688,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     } catch (err: any) {
       console.error("[planner-chat]", err instanceof Error ? err.message : err);
+      reportServerError(err, "planner-chat");
       return new Response(
         JSON.stringify({
           error: {
@@ -701,6 +713,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       const { error } = await supabase.from("users").update({ status: "deleted" }).eq("id", userId)
       if (error) {
         console.error("[user:delete]", error.message)
+        reportServerError(error, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
       await supabase.from("user_profiles").delete().eq("user_id", userId)
@@ -710,6 +723,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         await clerkClient().users.deleteUser(userId)
       } catch (err) {
         console.error("[user:delete] Clerk", err instanceof Error ? err.message : err)
+        reportServerError(err, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete sign-in" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
 
@@ -731,6 +745,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
   const err = consumeLastCapturedError();
   console.error(err ?? new Error(`h3 swallowed SSR error: ${body}`));
+  reportServerError(err ?? new Error("h3 swallowed SSR error"), "page");
   return new Response(renderErrorPage(err || body), {
     status: 500,
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -817,6 +832,7 @@ export default {
       return applySecurityHeaders(normalized);
     } catch (error) {
       console.error(error);
+      reportServerError(error, "server");
       return applySecurityHeaders(
         new Response(renderErrorPage(error), {
           status: 500,

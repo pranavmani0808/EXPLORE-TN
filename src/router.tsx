@@ -1,6 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+import { startErrorReporting } from "./lib/app-error-reporting";
 
 export const getRouter = () => {
   const queryClient = new QueryClient({
@@ -21,6 +22,8 @@ export const getRouter = () => {
     defaultPreloadDelay: 50,  // Trigger preload after 50ms hover
     defaultPreloadStaleTime: 30_000, // Preloaded routes stay fresh for 30s
   });
+
+  startErrorReporting(router);
 
   return router;
 };

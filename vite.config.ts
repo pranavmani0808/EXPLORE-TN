@@ -25,6 +25,11 @@ export default defineConfig({
     },
   },
   vite: {
+    define: {
+      // Lets an error report say which deployment it came from.
+      __APP_RELEASE__: JSON.stringify(process.env["VERCEL_GIT_COMMIT_SHA"] ?? ""),
+      __APP_ENVIRONMENT__: JSON.stringify(process.env["VERCEL_ENV"] ?? "local"),
+    },
     build: {
       rolldownOptions: {
         output: {
@@ -41,6 +46,8 @@ export default defineConfig({
     environments: {
       client: {
         build: {
+          // Sentry reads these to show our own code in error reports. The repository is public, so they reveal nothing new.
+          sourcemap: true,
           rolldownOptions: { output: { codeSplitting: true } },
           rollupOptions: { output: { inlineDynamicImports: false } },
         },
