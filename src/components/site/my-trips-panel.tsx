@@ -13,6 +13,7 @@ import {
   type TripStatus,
   type TravelMode,
 } from "@/lib/user-saved-trips";
+import { postDate } from "@/lib/community";
 import { computeTripAchievements, tripKm } from "@/lib/trip-achievements";
 
 function useUserTrips() {
@@ -47,7 +48,7 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
   const schedule = () => {
     if (!date) return toast.error("Pick a start date first.");
     updateUserTrip(userId, trip.id, { status: "upcoming", startDate: date });
-    toast.success(`${trip.title} scheduled for ${date}`);
+    toast.success(`${trip.title} scheduled for ${postDate(date)}`);
   };
   const complete = () => {
     const distance = Number(km);
@@ -66,10 +67,10 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
             {trip.origin} → {trip.destination} • {trip.days} day{trip.days === 1 ? "" : "s"} • {(trip.stops || []).length} stops
             {tripKm(trip) ? ` • ${Math.round(tripKm(trip))} km` : ""}
           </p>
-          {status === "upcoming" && trip.startDate && <p className="text-sky-700 font-semibold mt-0.5">Starts {trip.startDate}</p>}
+          {status === "upcoming" && trip.startDate && <p className="text-sky-700 font-semibold mt-0.5">Starts {postDate(trip.startDate)}</p>}
           {status === "completed" && (
             <p className="text-sky-700 font-semibold mt-0.5">
-              Completed {trip.completedAt?.slice(0, 10)} • {trip.travelMode ?? "—"}
+              Completed {trip.completedAt && postDate(trip.completedAt)} • {trip.travelMode ?? "—"}
             </p>
           )}
         </div>

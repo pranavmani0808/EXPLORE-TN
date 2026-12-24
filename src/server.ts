@@ -627,7 +627,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
       // Greetings
       if (["hi", "hello", "hey", "greetings"].includes(lowerMsg)) {
-        const greetingMsg = "Hi! I am your ExploreTN Trip Copilot. Tell me your starting city, budget, or where you want to travel (e.g., 'Plan a trip inside Madurai', 'Plan a trip to Kodaikanal', or 'Plan a River Rafting trip to Rishikesh').";
+        const greetingMsg = "Hi! I am your ExploreTN Trip Copilot. Tell me your starting city, budget, or where you want to travel (e.g., 'Plan a trip inside Madurai', 'Plan a trip to Kodaikanal', or 'Plan a trip to Ooty').";
         return new Response(
           JSON.stringify({
             data: {
@@ -641,7 +641,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
                 discoveryPhase: session.discoveryPhase
               },
               missingFields: ["destination"],
-              recommendations: ["Madurai", "Kodaikanal", "Ooty", "Rishikesh"],
+              recommendations: ["Madurai", "Kodaikanal", "Ooty", "Rameswaram"],
               route: { distanceKm: 0, durationMinutes: 0, geometry: { type: "LineString", coordinates: [] }, provider: "OSRM Routing Engine", profile: "motorcycle" },
               elevation: { gainMeters: 0, highestMeters: 0, lowestMeters: 0 },
               costEstimate: { fuelCost: "₹0", total: 0, budget: 3000, withinBudget: true, assumptions: "N/A" },

@@ -39,6 +39,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skiper96, TabItemOrSeparator } from "@/components/ui/skiper96";
 import { getCurrentAuthUser, UserProfile, updateProfileUser } from "@/lib/auth-rbac";
+import { useLang } from "@/hooks/use-lang";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { getClerkSessionToken } from "@/lib/supabase-client";
 import { syncUserWithServer } from "@/lib/user-sync";
@@ -98,6 +99,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   const [activeTab, setActiveTab] = useState(defaultTab);
   const { user: clerkUser } = useUser();
   const clerk = useClerk();
+  const { lang, toggleLang } = useLang();
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
   useEffect(() => {
@@ -111,7 +113,6 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   const [phone, setPhone] = useState("");
   const [bio, setBio] = useState("");
   const [homeLocation, setHomeLocation] = useState("");
-  const [language, setLanguage] = useState("English");
   const [emergencyContact, setEmergencyContact] = useState("");
   const [age, setAge] = useState("");
   const [heightCm, setHeightCm] = useState("");
@@ -1233,7 +1234,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 mb-2">Avoid Parameters</h4>
+                    <h4 className="font-bold text-slate-900 mb-2">Things to avoid</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {["Toll roads", "Unpaved roads", "Difficult ghat roads", "Highways"].map((opt) => {
                         const checked = aiAvoidOptions.includes(opt);
@@ -1254,7 +1255,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 mb-2">Prefer Parameters</h4>
+                    <h4 className="font-bold text-slate-900 mb-2">Things you prefer</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {["Scenic routes", "Tourist attractions", "Food stops", "Viewpoints", "Less crowded places"].map((opt) => {
                         const checked = aiPreferOptions.includes(opt);
@@ -1469,7 +1470,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {/* TAB 11: NOTIFICATIONS */}
               {activeTab === "notifications" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
-                  <h3 className="text-base font-bold text-slate-900">Granular Notification Channels</h3>
+                  <h3 className="text-base font-bold text-slate-900">How we notify you</h3>
                   <div className="flex gap-4">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={channels.push} onChange={(e) => setChannels({ ...channels, push: e.target.checked })} />
@@ -1490,12 +1491,12 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div>
                       <label className="block text-slate-500 mb-1 font-bold">Display Language</label>
                       <select
-                        value={language}
-                        onChange={(e) => setLanguage(e.target.value)}
+                        value={lang}
+                        onChange={(e) => e.target.value !== lang && toggleLang()}
                         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900"
                       >
-                        <option value="English">English</option>
-                        <option value="Tamil">தமிழ் (Tamil)</option>
+                        <option value="en">English</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
                       </select>
                     </div>
 
