@@ -4,6 +4,7 @@ import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { TrailView } from "@/components/site/trail-view";
 import { getTrail, MOVED_TRAILS } from "@/lib/data/trails";
 import { loadTrailStops } from "@/lib/trail-stops";
+import { breadcrumbs, itemList } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/trails/$slug")({
   loader: async ({ params }) => {
@@ -21,13 +22,20 @@ export const Route = createFileRoute("/trails/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Trail not found");
-    const { title, description } = loaderData.trail;
+    const { title, description, slug } = loaderData.trail;
+    const stops = loaderData.stops.flatMap((s) =>
+      s.slug ? [{ name: s.name, path: `/place/${s.slug}` }] : [],
+    );
+    const photo = loaderData.stops.find((s) => s.image?.startsWith("http"))?.image;
     return {
       meta: [
         { title: `${title} — ExploreTN` },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        ...(photo ? [{ property: "og:image", content: photo }] : []),
+        ...(stops.length ? [itemList(title, stops)] : []),
+        breadcrumbs([[title, `/trails/${slug}`]]),
       ],
     };
   },

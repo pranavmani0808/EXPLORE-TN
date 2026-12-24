@@ -17,6 +17,7 @@ import {
   ArrowRight,
   Compass,
 } from "lucide-react";
+import { breadcrumbs, eventLd } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/events/$slug")({
   loader: async ({ params }) => {
@@ -33,7 +34,12 @@ export const Route = createFileRoute("/events/$slug")({
         { name: "description", content: event.shortDescription },
         { property: "og:title", content: event.title },
         { property: "og:description", content: event.shortDescription },
-        { property: "og:image", content: event.coverImage },
+        ...(event.coverImage ? [{ property: "og:image", content: event.coverImage }] : []),
+        ...[eventLd(event)].filter((ld) => ld !== undefined),
+        breadcrumbs([
+          ["Events", "/events"],
+          [event.title, `/events/${event.slug}`],
+        ]),
       ],
     };
   },

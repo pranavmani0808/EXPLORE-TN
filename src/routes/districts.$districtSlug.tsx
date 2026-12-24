@@ -4,6 +4,8 @@ import { DistrictView } from "@/components/site/district-view";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { getDistrictBySlug } from "@/lib/data/districts";
 import { hasRealPhoto } from "@/lib/place-photos";
+import { SITE_URL } from "@/lib/site-url";
+import { breadcrumbs, itemList, ldJson, snippet } from "@/lib/structured-data";
 import { fetchDistrictSpotsFromSupabase } from "@/lib/supabase-places-service";
 
 /** The page had tabs once; old links to one scroll to that part of the page. */
@@ -46,23 +48,45 @@ export const Route = createFileRoute("/districts/$districtSlug")({
       spots,
     };
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? {
-          meta: [
-            { title: `Places to visit in ${loaderData.name} — ExploreTN` },
-            {
-              name: "description",
-              content: `Temples, hills, food and other places in ${loaderData.name}, on a map.`,
-            },
-            { property: "og:title", content: `Places to visit in ${loaderData.name}` },
-            {
-              property: "og:description",
-              content: `Temples, hills, food and other places in ${loaderData.name}, on a map.`,
-            },
-          ],
-        }
-      : notFoundHead("District not found"),
+  head: ({ loaderData }) => {
+    if (!loaderData) return notFoundHead("District not found");
+    const { slug, facts, spots, photo } = loaderData;
+    // People search for "places to visit in Madurai", not "Madurai District".
+    const name = loaderData.name.replace(/\s+District$/i, "");
+    const title = `Places to visit in ${name}, Tamil Nadu`;
+    const known = facts.famousFor.slice(0, 3).join(", ");
+    const description = snippet(
+      `Places to visit in ${name}${known && `, known for ${known}`}. Temples, hills, food and more, with photos and a map.`,
+    );
+    return {
+      meta: [
+        { title: `${title} — ExploreTN` },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        ...(photo ? [{ property: "og:image", content: photo.url }] : []),
+        ldJson({
+          "@type": "TouristDestination",
+          name: `${name}, Tamil Nadu`,
+          description,
+          url: `${SITE_URL}/districts/${slug}`,
+          ...(photo && { image: photo.url }),
+        }),
+        ...(spots.length
+          ? [
+              itemList(
+                title,
+                spots.map((s) => ({ name: s.name, path: `/place/${encodeURIComponent(s.id)}` })),
+              ),
+            ]
+          : []),
+        breadcrumbs([
+          ["Districts", "/districts"],
+          [name, `/districts/${slug}`],
+        ]),
+      ],
+    };
+  },
   component: DistrictPage,
   notFoundComponent: () => <NotFoundPage title="District not found" />,
 });

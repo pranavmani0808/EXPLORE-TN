@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /ops
 
 Sitemap: https://explore-tn-ochre.vercel.app/sitemap.xml
