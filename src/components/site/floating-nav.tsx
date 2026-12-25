@@ -100,8 +100,8 @@ export function FloatingNav({ onSearch, onSpots }: { onSearch?: () => void; onSp
                 <Shield className="size-6 text-white" aria-hidden />
               </span>
               <span className="font-display text-xl font-extrabold tracking-tight text-slate-900">
-                {t("Explore")}
-                <span className="text-sky-600">{t("TN")}</span>
+                Explore
+                <span className="text-sky-600">TN</span>
               </span>
             </Link>
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-mono font-bold text-sky-700">
@@ -178,8 +178,8 @@ export function FloatingNav({ onSearch, onSpots }: { onSearch?: () => void; onSp
               <Compass className="size-5" aria-hidden />
             </span>
             <span className="font-display text-xl font-bold tracking-tight text-foreground">
-              {t("Explore")}
-              <span className="text-primary">{t("TN")}</span>
+              Explore
+              <span className="text-primary">TN</span>
             </span>
           </Link>
 

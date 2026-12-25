@@ -38,6 +38,18 @@ export const DISTRICT_FIX: Record<string, string> = {
 
 /** The database files these under another kind of place, so they stood under the wrong heading. */
 export const CATEGORY_FIX: Record<string, string> = {
+  // Filed as temples in the database, so they showed under Places of worship. Checked 25 December 2026.
+  "agaya-gangai-falls": "falls",
+  "ayyanar-falls-rajapalayam-hills": "falls",
+  dhimbam: "viewpoint",
+  "kolli-hills": "hill",
+  "mahabalipuram-beach": "beach",
+  "palani-view": "viewpoint",
+  pandrimalai: "hill",
+  "pilavakkal-dam-foot-hills-falls": "lake",
+  "poombarai-terraced-village": "hill",
+  "toda-village-tribal-settlement": "heritage",
+  "valli-chunai-falls": "falls",
   "besant-nagar-shopping": "market",
   coimbatore: "other",
   dindigul: "other",

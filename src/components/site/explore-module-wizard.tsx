@@ -59,7 +59,7 @@ export function ExploreModuleWizard({
             <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-sky-600 to-sky-700 text-white shadow-md">
               <Compass className="size-5" />
             </div>
-            <span>{t("Explore")}<span className="text-sky-700">{t("TN")}</span></span>
+            <span>Explore<span className="text-sky-700">TN</span></span>
           </Link>
 
           <div className="flex items-center gap-4 text-xs font-semibold">
