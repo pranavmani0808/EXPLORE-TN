@@ -41,6 +41,7 @@ import { haversine } from "@/lib/live-navigation";
 import { useContent, type TaTexts } from "@/lib/localize";
 import { fetchConditions } from "@/lib/place-conditions";
 import type { NearbyPlace, PagePhoto } from "@/lib/place-page";
+import type { PlaceText } from "@/lib/place-text";
 import { CHENNAI } from "@/lib/road-route";
 
 const HERITAGE_SECTIONS = [
@@ -63,6 +64,7 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 export function PlaceGuideView({
   place,
   guide: source,
+  text,
   nearby,
   photo,
   roadKm,
@@ -72,6 +74,8 @@ export function PlaceGuideView({
   place: Place;
   /** Sourced long-form guide. Places without one show only what is stored about them. */
   guide: PlaceGuide | undefined;
+  /** Sourced overview and history of a place without a guide. */
+  text: PlaceText | undefined;
   nearby: NearbyPlace[];
   photo: PagePhoto | undefined;
   /** Measured road distance from Chennai, when we hold one. */
@@ -86,7 +90,8 @@ export function PlaceGuideView({
   const inLang = useContent(ta);
   const guide = inLang(source);
   const name = (lang === "ta" && place.nameTa) || (guide?.name ?? place.name);
-  const translated = lang === "ta" ? place.descriptionTa : undefined;
+  const [overview, history] = text?.[lang === "ta" ? "ta" : "en"] ?? [];
+  const translated = lang === "ta" && !guide ? place.descriptionTa : undefined;
   const kind = getKindLabel(guide?.kind === "hill" ? "hill" : (place.kind ?? place.category), lang);
   const sections: readonly (readonly [string, string])[] = guide ? HERITAGE_SECTIONS : [];
   const destination = guide
@@ -128,11 +133,8 @@ export function PlaceGuideView({
               <StateTag state={place.state} className="mt-2" />
               <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
               <p className="mt-4 max-w-[60ch] text-article text-slate-700">
-                {translated ?? guide?.summary ?? place.story}
+                {overview ?? translated ?? guide?.summary ?? place.story}
               </p>
-              {lang === "ta" && !translated && (
-                <p className="mt-2 text-sm text-slate-600">{t("Tamil coming soon")}</p>
-              )}
               <DistanceFromChennai place={place} roadKm={roadKm} />
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
@@ -198,10 +200,23 @@ export function PlaceGuideView({
       <div className="mx-auto max-w-6xl space-y-10 px-4 pb-16 pt-10 sm:px-6">
         {guide && guide.kind !== "hill" && <HeritageBody guide={guide} />}
         {guide?.kind !== "hill" && <WeatherNow lat={place.latitude} lng={place.longitude} />}
+        {history && (
+          <GuideSection id="history" title={t("History")}>
+            <Prose paragraphs={[history]} />
+          </GuideSection>
+        )}
         {!guide && <StoredFacts place={place} />}
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={guide?.name ?? place.name} />
         <BeenHere place={place} name={guide?.name ?? place.name} />
+        {text && (
+          <p className="text-sm text-slate-600">
+            {t("Source")}:{" "}
+            <a href={text.source} target="_blank" rel="noreferrer" className={LINK}>
+              {t("Wikipedia")}
+            </a>
+          </p>
+        )}
         {guide ? (
           <Sources guide={guide} />
         ) : (

@@ -164,7 +164,13 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
   ];
 
   // One unreadable table fails the whole load: a place in it must not look like it does not exist.
-  return onePerPage((await Promise.all(districtSlugs.map(loadDistrictSpots))).flat());
+  const spots = onePerPage((await Promise.all(districtSlugs.map(loadDistrictSpots))).flat());
+  const { default: tamil } = await import("./data/ta/places.json");
+  const names: Record<string, string[] | undefined> = tamil;
+  return spots.map((s) => {
+    const [nameTa, descriptionTa] = names[s.id] ?? [];
+    return { ...s, nameTa: s.nameTa ?? nameTa, descriptionTa: s.descriptionTa ?? descriptionTa };
+  });
 }
 
 export const CATALOGUE_PATH = "/api/v1/catalogue";
