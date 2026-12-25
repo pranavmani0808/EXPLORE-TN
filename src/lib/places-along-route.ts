@@ -32,3 +32,65 @@ export function placesAlongRoute<T extends { latitude: number; longitude: number
     })
     .sort((a, b) => a.alongKm - b.alongKm);
 }
+
+/** On the road, for a driver: a short turn off it. */
+const ON_ROAD_KM = 5;
+const SIDE_TRIP_KM = 50;
+/** Places this close to the start or the end belong to that town, not to the drive. */
+const TOWN_KM = 15;
+const STRETCH_KM = 50;
+const PER_STRETCH = 3;
+
+type Stop = {
+  latitude: number;
+  longitude: number;
+  name: string;
+  image?: string;
+  description?: string;
+  dbCategory?: string | undefined;
+};
+
+/**
+ * The few places worth stopping for on a drive, in driving order: at most three in every 50 km, right on the
+ * road where there are any. A stretch with fewer than two of those also gets side trips up to 50 km away.
+ */
+export function stopsOnTheWay<T extends Stop>(
+  route: { coords: NavRoute["coords"]; cum: NavRoute["cum"] },
+  places: T[],
+): (T & { alongKm: number; offKm: number; sideTrip: boolean })[] {
+  const ends = [route.coords[0]!, route.coords.at(-1)!];
+  const total = route.cum.at(-1)! / 1000;
+  const stretches: (T & { alongKm: number; offKm: number })[][] = [];
+  for (const p of placesAlongRoute(route, places, SIDE_TRIP_KM)) {
+    if (p.alongKm < TOWN_KM || total - p.alongKm < TOWN_KM) continue;
+    if (ends.some((e) => haversine(e, [p.latitude, p.longitude]) < TOWN_KM * 1000)) continue;
+    // Rows for a whole town are not a stop.
+    if (/ (city|town|corporation|municipality)$/i.test(p.name)) continue;
+    (stretches[Math.floor(p.alongKm / STRETCH_KM)] ??= []).push(p);
+  }
+  // Every kind gets a turn: one that is already in the list counts for less.
+  const used: Record<string, number> = {};
+  const score = (p: (typeof stretches)[number][number]) =>
+    (p.image ? 4 : 0) +
+    Math.min(4, (p.description?.length ?? 0) / 60) -
+    2 * (used[p.dbCategory ?? ""] ?? 0) -
+    p.offKm / 10;
+  return stretches.flatMap((stretch) => {
+    const onRoad = stretch.filter((p) => p.offKm <= ON_ROAD_KM);
+    const picked: typeof stretch = [];
+    const take = (pool: typeof stretch) => {
+      const left = [...pool];
+      while (left.length && picked.length < PER_STRETCH) {
+        const best = left.reduce((a, b) => (score(b) > score(a) ? b : a));
+        left.splice(left.indexOf(best), 1);
+        picked.push(best);
+        used[best.dbCategory ?? ""] = (used[best.dbCategory ?? ""] ?? 0) + 1;
+      }
+    };
+    take(onRoad);
+    if (onRoad.length < 2) take(stretch.filter((p) => p.offKm > ON_ROAD_KM));
+    return picked
+      .sort((a, b) => a.alongKm - b.alongKm)
+      .map((p) => ({ ...p, sideTrip: p.offKm > ON_ROAD_KM }));
+  });
+}

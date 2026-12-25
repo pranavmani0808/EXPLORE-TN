@@ -28,8 +28,13 @@ export const Route = createFileRoute("/place/$slug")({
     if (!place) throw notFound();
     if (place.slug !== params.slug && !named) throw move(place.slug);
     const guide = named ?? getPlaceGuide(place.slug);
-    const [nearby, photo] = await Promise.all([nearbyPlaces(place), photoOf(place, guide)]);
-    return { place, guide, nearby, photo };
+    const [nearby, photo, { storedRoadKm }] = await Promise.all([
+      nearbyPlaces(place),
+      photoOf(place, guide),
+      import("@/lib/road-km"),
+    ]);
+    const roadKm = storedRoadKm(place.slug, place.latitude, place.longitude);
+    return { place, guide, nearby, photo, roadKm };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Place not found");
@@ -65,10 +70,17 @@ export const Route = createFileRoute("/place/$slug")({
 });
 
 function PlacePage() {
-  const { place, guide, nearby, photo } = Route.useLoaderData();
+  const { place, guide, nearby, photo, roadKm } = Route.useLoaderData();
   return (
     <AppShell>
-      <PlaceGuideView key={place.slug} place={place} guide={guide} nearby={nearby} photo={photo} />
+      <PlaceGuideView
+        key={place.slug}
+        place={place}
+        guide={guide}
+        nearby={nearby}
+        photo={photo}
+        roadKm={roadKm}
+      />
     </AppShell>
   );
 }

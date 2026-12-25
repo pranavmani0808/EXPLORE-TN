@@ -63,12 +63,15 @@ export function PlaceGuideView({
   guide,
   nearby,
   photo,
+  roadKm,
 }: {
   place: Place;
   /** Sourced long-form guide. Places without one show only what is stored about them. */
   guide: PlaceGuide | undefined;
   nearby: NearbyPlace[];
   photo: PagePhoto | undefined;
+  /** Measured road distance from Chennai, when we hold one. */
+  roadKm: number | undefined;
 }) {
   const { lang } = useLang();
   const t = useT();
@@ -108,7 +111,7 @@ export function PlaceGuideView({
               {lang === "ta" && !translated && (
                 <p className="mt-2 text-sm text-slate-600">{t("Tamil coming soon")}</p>
               )}
-              <DistanceFromChennai place={place} />
+              <DistanceFromChennai place={place} roadKm={roadKm} />
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}
@@ -200,26 +203,15 @@ const longDate = (day: string, lang: Lang) =>
     timeZone: "UTC",
   });
 
-/** Kilometres from Chennai: a straight line at once, then the road distance when the routing service answers. */
-function DistanceFromChennai({ place }: { place: Place }) {
+/** Kilometres from Chennai: the measured road distance, or a straight line when none is stored. */
+function DistanceFromChennai({ place, roadKm }: { place: Place; roadKm: number | undefined }) {
   const t = useT();
   const straight = Math.round(haversine(CHENNAI, [place.latitude, place.longitude]) / 1000);
-  const road = useQuery({
-    queryKey: ["road-distance", place.slug],
-    queryFn: async (): Promise<number> => {
-      const res = await fetch(`/api/v1/road-distance?slug=${encodeURIComponent(place.slug)}`);
-      if (!res.ok) throw new Error(`Road distance failed: ${res.status}`);
-      return (await res.json()).km;
-    },
-    staleTime: Infinity,
-    retry: false,
-    enabled: straight >= 5,
-  });
   if (straight < 5) return null;
   return (
     <p className="mt-3 text-sm font-medium text-slate-700">
-      {road.data
-        ? t("{km} km from Chennai by road", { km: road.data })
+      {roadKm
+        ? t("{km} km from Chennai by road", { km: roadKm })
         : t("{km} km from Chennai (straight line)", { km: straight })}
     </p>
   );

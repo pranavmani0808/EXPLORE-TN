@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { StateTag } from "@/components/site/state-tag";
+import { WorshipChips } from "@/components/site/worship-chips";
 import { AppShell } from "@/components/site/app-shell";
 import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -37,6 +38,7 @@ import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { foldName } from "@/lib/tn-places";
+import { findWorship, type WorshipKey } from "@/lib/worship";
 import { matchTown, withPages, type SpotWithPage } from "@/lib/town-places";
 import {
   addStopToTrip,
@@ -58,12 +60,16 @@ const TownOverview = lazy(() =>
 );
 
 export const Route = createFileRoute("/places")({
-  validateSearch: (search: Record<string, unknown>): { q?: string; interest?: InterestKey } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { q?: string; interest?: InterestKey; worship?: WorshipKey | undefined } => {
     const q = String(search.q ?? "")
       .trim()
       .slice(0, 80);
     const interest = findInterest(String(search.interest ?? ""))?.key;
-    return { ...(q && { q }), ...(interest && { interest }) };
+    const worship =
+      interest === "temples" ? findWorship(String(search.worship ?? ""))?.key : undefined;
+    return { ...(q && { q }), ...(interest && { interest }), ...(worship && { worship }) };
   },
   head: ({ match }) => {
     const q = match.search.q;
@@ -71,7 +77,7 @@ export const Route = createFileRoute("/places")({
     const title = q
       ? `Places to visit in ${titleCase(q)} — ExploreTN`
       : interest
-        ? `${interest.en} in and around Tamil Nadu — ExploreTN`
+        ? `${interest.en} in Tamil Nadu — ExploreTN`
         : "Explore places by destination — ExploreTN";
     const description = q
       ? `Waterfalls, viewpoints, lakes and more around ${titleCase(q)}, grouped by category.`
@@ -238,7 +244,7 @@ const GROUP_LABEL = new Map(PLACE_GROUPS);
 function PlacesPage() {
   const t = useT();
   const { lang } = useLang();
-  const { q, interest: interestKey } = Route.useSearch();
+  const { q, interest: interestKey, worship } = Route.useSearch();
   const interest = findInterest(interestKey);
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q ?? "");
@@ -269,12 +275,21 @@ function PlacesPage() {
       q && destination && spots
         ? groupByCategory(
             placesForDestination(spots, [q, destination.name], destination.centre),
-          ).filter((g) => !interest || (interest.cats as readonly string[]).includes(g.key))
+          ).filter(
+            (g) =>
+              (!interest || (interest.cats as readonly string[]).includes(g.key)) &&
+              (!worship || g.key === findWorship(worship)!.kind),
+          )
         : [],
-    [q, destination, spots, interest],
+    [q, destination, spots, interest, worship],
   );
   const total = groups.reduce((n, g) => n + g.places.length, 0);
 
+  const pickWorship = (key?: WorshipKey) =>
+    navigate({
+      search: (s) => ({ ...s, worship: key }),
+      resetScroll: false,
+    });
   const go = (place: string) => {
     navigate({ search: place.trim() ? { q: place.trim() } : {} });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -297,14 +312,14 @@ function PlacesPage() {
         key={featured?.name ?? "all"}
         compact={!!destination || !!interest}
         image={featured?.image}
-        eyebrow={destination ? t("Explore") : t("Explore Tamil Nadu & beyond")}
+        eyebrow={destination ? t("Explore") : t("Explore Tamil Nadu")}
         title={
           destination
             ? interest
               ? t("{interest} around {town}", { interest: interest[lang], town: destination.name })
               : t("Explore {town}", { town: destination.name })
             : interest
-              ? t("{interest} in and around Tamil Nadu", { interest: interest[lang] })
+              ? t("{interest} in Tamil Nadu", { interest: interest[lang] })
               : t("Where do you want to go?")
         }
         description={
@@ -388,6 +403,8 @@ function PlacesPage() {
               onMood={(key) =>
                 navigate({ search: key ? { interest: key } : {}, resetScroll: false })
               }
+              worship={worship}
+              onWorship={pickWorship}
             />
           </>
         ) : (
@@ -403,6 +420,9 @@ function PlacesPage() {
               >
                 {t("Show all kinds of places around {town}", { town: destination.name })}
               </Link>
+            )}
+            {interestKey === "temples" && (
+              <WorshipChips value={worship} onChange={pickWorship} className="mt-4" />
             )}
             {destination.centre && !interest && (
               <Suspense
@@ -656,10 +676,14 @@ function NearbySuggestions({
   spots,
   mood,
   onMood,
+  worship,
+  onWorship,
 }: {
   spots: SpotWithPage[];
-  mood?: InterestKey;
+  mood?: InterestKey | undefined;
   onMood: (key?: InterestKey) => void;
+  worship?: WorshipKey | undefined;
+  onWorship: (key?: WorshipKey) => void;
 }) {
   const t = useT();
   const { lang } = useLang();
@@ -669,7 +693,7 @@ function NearbySuggestions({
   });
   const [locating, setLocating] = useState(false);
   const [shown, setShown] = useState(PAGE_SIZE);
-  useEffect(() => setShown(PAGE_SIZE), [mood]);
+  useEffect(() => setShown(PAGE_SIZE), [mood, worship]);
 
   useEffect(() => {
     const stored = getStoredUserLocation();
@@ -698,11 +722,15 @@ function NearbySuggestions({
     () =>
       byQuality(
         picked
-          ? spots.filter((s) => (picked.cats as readonly string[]).includes(s.dbCategory ?? ""))
+          ? spots.filter((s) =>
+              worship
+                ? s.dbCategory === findWorship(worship)!.kind
+                : (picked.cats as readonly string[]).includes(s.dbCategory ?? ""),
+            )
           : spots,
         near.centre,
       ),
-    [spots, picked, near.centre],
+    [spots, picked, worship, near.centre],
   );
 
   const pickMood = (key: InterestKey) => {
@@ -788,6 +816,9 @@ function NearbySuggestions({
           {locating ? t("Finding you...") : t("Use my location")}
         </Button>
       </div>
+      {mood === "temples" && (
+        <WorshipChips value={worship} onChange={onWorship} className="mt-5" />
+      )}
       {places.length ? (
         <>
           <PlaceGrid

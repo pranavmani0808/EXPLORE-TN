@@ -1,4 +1,5 @@
 import { findPlace } from "./place-page";
+import { storedRoadKm } from "./road-km";
 import { CHENNAI, fetchRoadLeg } from "./road-route";
 import { checkRateLimit } from "./security/rate-limiter";
 import { getSupabaseAdminClient } from "./security/server-auth";
@@ -11,6 +12,8 @@ export async function roadKmFromChennai(slug: string, ip: string): Promise<numbe
   if (!/^[a-z0-9-]{1,120}$/.test(slug)) return undefined;
   const place = await findPlace(slug).catch(() => undefined);
   if (!place) return undefined;
+  const listed = storedRoadKm(place.slug, place.latitude, place.longitude);
+  if (listed) return listed;
   const at = { latitude: place.latitude, longitude: place.longitude };
   const key = `${slug}:${at.latitude},${at.longitude}`;
   const cached = memory.get(key);

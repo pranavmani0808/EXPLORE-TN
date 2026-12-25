@@ -27,7 +27,7 @@ export interface CataloguePlace {
   latitude: number;
   longitude: number;
   /** Raw category column. */
-  dbCategory?: string;
+  dbCategory?: string | undefined;
   /** District slug of the table the row came from. */
   district?: string;
   /** Slug of the page the card opens. */

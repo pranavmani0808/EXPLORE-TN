@@ -39,7 +39,7 @@ const SECTIONS: [string, string][] = [
 const FILTERS: [DistrictCategoryKey, string][] = [
   ["all", "All"],
   ["tourist-spots", "Sights"],
-  ["temples", "Temples"],
+  ["temples", "Worship"],
   ["hills", "Hills and views"],
   ["falls", "Waterfalls"],
   ["beaches", "Beaches"],
