@@ -31,7 +31,7 @@ export const UserSyncPayloadSchema = z.object({
     email: z.string().email("Invalid email format").optional(),
     name: z.string().min(1).max(100).optional(),
     // Accepts either an image URL or short initials rendered by the client.
-    avatar: z.string().max(400).optional(),
+    avatar: z.string().max(1000).optional(),
     city: z.string().max(100).optional(),
     location: z.string().max(100).optional(),
     bio: z.string().max(500).optional(),

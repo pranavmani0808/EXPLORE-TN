@@ -66,6 +66,7 @@ import {
 } from "@/lib/user-location-manager";
 import { toast } from "sonner";
 import { MyTripsPanel, TripAchievementsPanel } from "@/components/site/my-trips-panel";
+import { downloadMyData } from "@/lib/user-export";
 
 export interface ExplorerSettingsModalProps {
   isOpen: boolean;
@@ -99,6 +100,18 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   };
   const [activeTab, setActiveTab] = useState(defaultTab);
   const { user: clerkUser } = useUser();
+  const [exporting, setExporting] = useState(false);
+  const handleExport = async () => {
+    if (!clerkUser) return;
+    setExporting(true);
+    try {
+      await downloadMyData(clerkUser.id);
+    } catch {
+      toast.error(t("Could not download your data. Please try again or contact support."));
+    } finally {
+      setExporting(false);
+    }
+  };
   const clerk = useClerk();
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
@@ -1450,6 +1463,22 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     )}
                     <p className="mt-2 text-slate-500">{t("We can't list your other devices here yet.")}</p>
                   </div>
+
+                  {clerkUser && <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100">
+                    <h3 className="text-sm font-bold text-slate-900">{t("Your data")}</h3>
+                    <p className="text-slate-600 text-xs mt-1">
+                      {t("Download your account records and what this device has saved, as one file.")}
+                    </p>
+                    <button
+                      type="button"
+                      disabled={exporting}
+                      onClick={handleExport}
+                      className="mt-3 flex items-center gap-2 font-bold px-4 py-2 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60 text-xs transition cursor-pointer"
+                    >
+                      <Download className="size-3.5" />
+                      <span>{exporting ? t("Preparing…") : t("Download my data")}</span>
+                    </button>
+                  </div>}
 
                   {clerkUser && <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
                     <h3 className="text-sm font-bold text-rose-700">{t("Delete account")}</h3>

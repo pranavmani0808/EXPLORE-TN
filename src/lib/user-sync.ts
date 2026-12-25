@@ -4,6 +4,7 @@ import { UserProfile } from "./auth-rbac";
 export interface UserSyncResult {
   success?: boolean;
   exists?: boolean;
+  valid?: boolean;
   profileComplete?: boolean;
   error?: string;
   message?: string;

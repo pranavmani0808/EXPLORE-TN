@@ -19,6 +19,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
   const { isLoaded, isSignedIn, user: clerkUser } = useUser();
   const clerk = useClerk();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const syncedId = useRef<string | null>(null);
   const pendingAction = useRef<(() => void | Promise<void>) | null>(null);
 
   useEffect(() => {
@@ -31,13 +32,16 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isLoaded) return;
     if (!isSignedIn || !clerkUser) {
+      syncedId.current = null;
       if (getCurrentAuthUser()) clearAuthSession();
       setUser(null);
       return;
     }
     const email = (clerkUser.primaryEmailAddress?.emailAddress || "").toLowerCase();
     const existing = getCurrentAuthUser();
-    if (existing && existing.id === clerkUser.id) return;
+    if (syncedId.current === clerkUser.id) return;
+    syncedId.current = clerkUser.id;
+    const returning = existing?.id === clerkUser.id ? existing : null;
 
     const name = clerkUser.fullName || clerkUser.firstName || email.split("@")[0] || "Explorer";
     const profile: UserProfile = {
@@ -52,7 +56,14 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       districtCount: 1,
     };
     (async () => {
-      const syncResult = await syncUserWithServer(profile, true);
+      const syncResult = await syncUserWithServer({ ...profile, avatar: clerkUser.imageUrl }, true);
+      if (syncResult?.valid === false) {
+        toast.error(syncResult.message || "This account is suspended.");
+        clearAuthSession();
+        setUser(null);
+        await clerk.signOut().catch(() => null);
+        return;
+      }
       const serverRole = syncResult?.user?.role;
       if (serverRole) {
         profile.role = serverRole as UserProfile["role"];
@@ -61,9 +72,11 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
           profile.districtCount = 38;
         }
       }
-      setAuthSession(profile);
-      setUser(profile);
-      await handleAuthSuccess(profile);
+      // A failed sync must not downgrade a returning user's saved role.
+      const next = returning && !serverRole ? returning : profile;
+      setAuthSession(next);
+      setUser(next);
+      await handleAuthSuccess(next);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoaded, isSignedIn, clerkUser?.id]);
