@@ -373,7 +373,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "nature",
     tagline: "Offbeat granite hillock trails, ancient lake bunds & countryside walks around Tenneri",
     description: "Located near Wallajahbad in Kanchipuram District (~70 km from Chennai), Tenneri and surrounding rural hillocks offer peaceful countryside trekking. Features granite boulder slopes, 1,000-year-old Chola irrigation lake bunds, and rustic village vistas.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Thenneri_Sri_Srinivasa_perumal_temple_entrance.jpg/1280px-Thenneri_Sri_Srinivasa_perumal_temple_entrance.jpg#shows=Srinivasa%20Perumal%20Temple%2C%20Thenneri",
+    image: "",
     source: "Kanchipuram District Administration",
     dataVersion: 1,
     tags: ["kanchipuram", "tenneri", "rural_trails", "hill_hiking", "heritage_trails", "nature_walks", "chola_lake"],
@@ -451,7 +451,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "adventure",
     tagline: "PADI certified scuba diving & coral reef discovery in Gulf of Mannar marine biosphere",
     description: "Explore Gulf of Mannar marine national park fringing reefs, sea anemones, clownfish, and sea turtles with certified PADI dive masters at Holy Island Water Sports / Olaikuda Beach.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Rameswaram_Beach.jpg/1280px-Rameswaram_Beach.jpg#shows=Rameswaram%20Beach",
+    image: "",
     tags: ["scuba_diving", "rameswaram", "coral_reef", "gulf_of_mannar", "water_sports", "padi"],
     highlights: ["Gulf of Mannar Coral Reefs", "1-on-1 PADI Instructor Guidance", "4K Underwater GoPro Video", "Marine Biosphere Sanctuary"]
   },
@@ -471,7 +471,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "adventure",
     tagline: "Tandem paragliding soaring over the Jawadhu hill ranges and orchards at 920m altitude",
     description: "Organized by Yelagiri Adventure Sports Association (YASA) at Kottur/Raneri launching points. Experience smooth thermal flight with certified pilots overlooking verdant valleys.",
-    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/01Yelagiri_Hills.jpg/1280px-01Yelagiri_Hills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    image: "",
     tags: ["paragliding", "yelagiri", "aero_sports", "yasa", "tandem_flight", "hills"],
     highlights: ["920m Mountain Takeoff", "YASA Certified Pilots", "Tandem Flight", "GoPro Video Packages"]
   },
@@ -491,7 +491,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "offroad",
     tagline: "70 continuous hairpin bends ascending 1,300m MSL through rugged Eastern Ghats terrain",
     description: "India's premier winding mountain ghat road with 70 consecutive numbered hairpin curves and rugged estate tracks connecting Solakkadu and Semmedu across pepper and coffee estates.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Kolli_hills_hair_pin_Bending.jpg/1280px-Kolli_hills_hair_pin_Bending.jpg",
+    image: "",
     tags: ["offroad", "kolli_hills", "70_hairpin_bends", "namakkal", "4x4", "ghat_road"],
     highlights: ["70 Numbered Hairpin Bends", "Seekuparai Viewpoint", "Agaya Gangai Trailhead", "Pepper & Coffee Estates"]
   },
@@ -531,7 +531,7 @@ export const TREKKING_NATURE_PLACES: Record<string, ExplorerPlace> = {
     primaryCategory: "adventure",
     tagline: "Natural granite boulder towers & 800ft vertical rock climbs on the Troy of the East peaks",
     description: "Scale giant granite boulder problems and stone-cut fortress ascents across Rajagiri, Krishnagiri, and Chandrayandurg peaks with panoramic views of the Viluppuram plains.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Gingee_Fort_panorama.jpg/1280px-Gingee_Fort_panorama.jpg",
+    image: "",
     tags: ["rock_climbing", "gingee_fort", "bouldering", "rajagiri", "viluppuram", "heritage"],
     highlights: ["800ft Monolithic Peak", "1,200 Rock-Cut Steps", "Bouldering & Scrambling", "Hanging Chasm Bridge"]
   },

@@ -1037,7 +1037,11 @@ function PlaceGrid({
               )}
               <div className="relative z-10 mt-auto flex w-fit items-center justify-between gap-3 pt-4">
                 <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${
+                    p.latitude && p.longitude
+                      ? `${p.latitude},${p.longitude}`
+                      : encodeURIComponent(`${p.name}, ${p.district}, Tamil Nadu`)
+                  }`}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={t("Directions to {name} (opens Google Maps)", { name: p.name })}

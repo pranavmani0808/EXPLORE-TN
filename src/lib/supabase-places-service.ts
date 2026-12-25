@@ -100,6 +100,10 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     address: row.address || "",
     timings: (sourced && row.timings) || "",
     entryFee: (sourced && row.entry_fee) || undefined,
+    bestSeason: (sourced && row.best_season) || undefined,
+    bestSeasonTa: (sourced && row.best_season_ta) || undefined,
+    howToReach: (sourced && row.how_to_reach) || undefined,
+    howToReachTa: (sourced && row.how_to_reach_ta) || undefined,
     highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[:_-]/.test(t)) : [],
     dbCategory: category,
     state: stateOf(row),
@@ -107,13 +111,14 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     descriptionTa: row.description_ta || undefined,
     factsCheckedAt: row.facts_checked_at || undefined,
     factsSourceUrl: row.facts_source_url || undefined,
-    photoCredit: row.image_source_url
-      ? {
-          author: row.image_author || "",
-          license: row.image_license || "",
-          source: row.image_source_url,
-        }
-      : undefined,
+    photoCredit:
+      row.image_source_url || row.image_author || row.image_license
+        ? {
+            author: row.image_author || "",
+            license: row.image_license || "",
+            source: row.image_source_url || "",
+          }
+        : undefined,
   };
 }
 

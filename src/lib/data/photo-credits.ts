@@ -2,6 +2,7 @@
 import { DEC19_CREDITS } from "./photo-credits-dec19";
 import { DEC22_CREDITS } from "./photo-credits-dec22";
 import { DEC23_CREDITS } from "./photo-credits-dec23";
+import { DEC25_CREDITS } from "./photo-credits-dec25";
 export interface PhotoCredit { subject: string; url: string; source: string; author: string; license: string; licenseUrl: string }
 
 const BASE_CREDITS: PhotoCredit[] = [
@@ -1166,14 +1167,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
-    "subject": "Phoenix Marketcity Velachery",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Phoenix_Market_City_%2821812542780%29.jpg/1280px-Phoenix_Market_City_%2821812542780%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Phoenix_Market_City_(21812542780).jpg",
-    "author": "Ashwin Kumar from Bangalore, India",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
-  },
-  {
     "subject": "Piranmalai",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Piranmalai_%2826%29.jpg/1280px-Piranmalai_%2826%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Piranmalai_(26).jpg",
@@ -1220,14 +1213,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "author": "Karthik.Karlwin",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-    "subject": "Poondi Village & Lake",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Poondi_Reservoir.jpg/1280px-Poondi_Reservoir.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source": "https://commons.wikimedia.org/wiki/File:Poondi_Reservoir.jpg",
-    "author": "Saral Shots",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Pykara Falls",
@@ -1314,14 +1299,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Samayapuram_Mariyamman_Temple_Entrance-1.jpg/1280px-Samayapuram_Mariyamman_Temple_Entrance-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Samayapuram_Mariyamman_Temple_Entrance-1.jpg",
     "author": "TRYPPN P.Periyannan, Tiruchirappalli",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
-  },
-  {
-    "subject": "Santhome Beach",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Santhome_beach_by_LMB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "source": "https://commons.wikimedia.org/wiki/File:Santhome_beach_by_LMB.jpg",
-    "author": "LMB",
     "license": "Public domain",
     "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
   },
@@ -1438,28 +1415,12 @@ const BASE_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-    "subject": "Suruli Waterfalls",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Suruli_Falls.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "source": "https://commons.wikimedia.org/wiki/File:Suruli_Falls.jpg",
-    "author": "Mprabaharan",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Linganamakki_dam.jpg"
-  },
-  {
     "subject": "Swamimalai Peak Trek (4,338 ft)",
     "url": "https://live.staticflickr.com/3430/3191168556_87fbbbb430_b.jpg",
     "source": "https://www.flickr.com/photos/22391360@N00/3191168556",
     "author": "GoDakshin",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
-  },
-  {
-    "subject": "T. Nagar Commercial & Silk District",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Chennai_Shopping.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "source": "https://commons.wikimedia.org/wiki/File:Chennai_Shopping.jpg",
-    "author": "Remi Boissonnas",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   {
     "subject": "Tenkasi",
@@ -6206,14 +6167,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-    "subject": "Off Roading in Kolli Hills",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Kolli_hills_hair_pin_Bending.jpg/1280px-Kolli_hills_hair_pin_Bending.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Kolli_hills_hair_pin_Bending.jpg",
-    "author": "Waran R Samay",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
-  },
-  {
     "subject": "Old Courtallam Falls",
     "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/CourtallamOldFalls.jpg/1280px-CourtallamOldFalls.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:CourtallamOldFalls.jpg",
@@ -6316,22 +6269,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "author": "Sundaram Perumal",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  },
-  {
-    "subject": "Rock Climbing & Bouldering at Gingee Monoliths",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Gingee_Fort_panorama.jpg/1280px-Gingee_Fort_panorama.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Gingee_Fort_panorama.jpg",
-    "author": "PlaneMad",
-    "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
-  },
-  {
-    "subject": "Rock Climbing at Gingee Fort",
-    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Gingee_Fort_panorama.jpg/1280px-Gingee_Fort_panorama.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Gingee_Fort_panorama.jpg",
-    "author": "PlaneMad",
-    "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
   },
   {
     "subject": "Rose Garden",
@@ -6769,6 +6706,7 @@ function directUrl(folder: string, file: string): string {
 }
 
 export const PHOTO_CREDITS: PhotoCredit[] = [
+  ...DEC25_CREDITS,
   ...BASE_CREDITS,
   ...[...DEC19_CREDITS, ...DEC22_CREDITS, ...DEC23_CREDITS].map(([subject, file, author, license, folder]) => ({
     subject,

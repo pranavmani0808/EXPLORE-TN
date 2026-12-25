@@ -87,6 +87,7 @@ export function PlaceGuideView({
 }) {
   const { lang } = useLang();
   const t = useT();
+  const [imageFailed, setImageFailed] = useState(false);
   const inLang = useContent(ta);
   const guide = inLang(source);
   const name = (lang === "ta" && place.nameTa) || t(guide?.name ?? place.name);
@@ -94,9 +95,12 @@ export function PlaceGuideView({
   const translated = lang === "ta" && !guide ? place.descriptionTa : undefined;
   const kind = getKindLabel(guide?.kind === "hill" ? "hill" : (place.kind ?? place.category), lang);
   const sections: readonly (readonly [string, string])[] = guide ? HERITAGE_SECTIONS : [];
+  const located = !!(place.latitude && place.longitude);
   const destination = guide
     ? `${guide.name}, ${guide.where}, Tamil Nadu`
-    : `${place.latitude},${place.longitude}`;
+    : located
+      ? `${place.latitude},${place.longitude}`
+      : `${place.name}, ${place.district}, Tamil Nadu`;
 
   if (guide?.kind === "hill" && hill)
     return (
@@ -163,15 +167,20 @@ export function PlaceGuideView({
                 height={853}
                 loading="eager"
                 fetchPriority="high"
+                onError={() => setImageFailed(true)}
                 className="aspect-[4/3] w-full rounded-2xl bg-sky-100 object-cover sm:aspect-[3/2]"
               />
-              {photo && (
+              {photo && !imageFailed && (photo.source || photo.author || photo.license) && (
                 <figcaption className="mt-2 text-caption text-slate-600">
                   {photoShows(photo.url) && `${t(photoShows(photo.url))}. `}
                   {t("Photo")}:{" "}
-                  <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
-                    {photo.author || t("Wikimedia Commons")}
-                  </a>
+                  {photo.source ? (
+                    <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
+                      {photo.author || t("Wikimedia Commons")}
+                    </a>
+                  ) : (
+                    photo.author || t("Wikimedia Commons")
+                  )}
                   {photo.license && `, ${photo.license}`}
                 </figcaption>
               )}
@@ -199,7 +208,9 @@ export function PlaceGuideView({
 
       <div className="mx-auto max-w-6xl space-y-10 px-4 pb-16 pt-10 sm:px-6">
         {guide && guide.kind !== "hill" && <HeritageBody guide={guide} />}
-        {guide?.kind !== "hill" && <WeatherNow lat={place.latitude} lng={place.longitude} />}
+        {guide?.kind !== "hill" && located && (
+          <WeatherNow lat={place.latitude} lng={place.longitude} />
+        )}
         {history && (
           <GuideSection id="history" title={t("History")}>
             <Prose paragraphs={[history]} />
@@ -242,6 +253,7 @@ const longDate = (day: string, lang: Lang) =>
 /** Kilometres from Chennai: the measured road distance, or a straight line when none is stored. */
 function DistanceFromChennai({ place, roadKm }: { place: Place; roadKm: number | undefined }) {
   const t = useT();
+  if (!place.latitude || !place.longitude) return null;
   const straight = Math.round(haversine(CHENNAI, [place.latitude, place.longitude]) / 1000);
   if (straight < 5) return null;
   return (
@@ -282,13 +294,22 @@ function WeatherNow({ lat, lng }: { lat: number; lng: number }) {
   );
 }
 
-/** Timings and entry fee, only when they are stored with a source. */
+/** Timings, entry fee, best season and how to reach, only when stored with a source. */
 function StoredFacts({ place }: { place: Place }) {
+  const { lang } = useLang();
   const t = useT();
   const rows = [
     { label: t("Timings"), value: place.timings },
     { label: t("Entry"), value: place.entryFee },
-  ].filter((r) => r.value);
+    {
+      label: t("Best time to visit"),
+      value: (lang === "ta" && place.bestSeasonTa) || place.bestSeason,
+    },
+    {
+      label: t("How to reach"),
+      value: (lang === "ta" && place.howToReachTa) || place.howToReach,
+    },
+  ].filter((r): r is { label: string; value: string } => Boolean(r.value));
   if (!rows.length || !place.factsSourceUrl) return null;
   return (
     <GuideSection id="details" title={t("Visiting details")}>

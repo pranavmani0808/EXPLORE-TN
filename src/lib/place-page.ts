@@ -74,6 +74,10 @@ function placeFromSpot(s: DistrictSpot, district: string): Place {
 const storedFacts = (s: DistrictSpot) => ({
   timings: s.timings,
   entryFee: s.entryFee ?? "",
+  bestSeason: s.bestSeason ?? "",
+  bestSeasonTa: s.bestSeasonTa,
+  howToReach: s.howToReach,
+  howToReachTa: s.howToReachTa,
   state: s.state,
   nameTa: s.nameTa,
   descriptionTa: s.descriptionTa,
@@ -145,8 +149,10 @@ export async function findPlace(slug: string): Promise<Place | undefined> {
     const row = (await loadCatalogue().catch(() => [])).find((s) => s.id === known.slug);
     if (!row) return known;
     const { state, photoCredit, ...facts } = storedFacts(row);
-    // The credit belongs to the database's photo, so the two are used together or not at all.
-    const photo = isUsablePhoto(row.image) ? { image: row.image, photoCredit } : {};
+    // The credit belongs to the database's photo, and a cleared DB image switches to the category illustration.
+    const photo = isUsablePhoto(row.image)
+      ? { image: row.image, photoCredit }
+      : { image: "", photoCredit: undefined };
     return { ...known, ...facts, ...photo, state: known.state ?? state };
   }
   // Fails when the database is down: a place we cannot look up is not a place that does not exist.
@@ -169,6 +175,7 @@ const NEARBY_KM = 30;
 
 /** Up to six other places within 30 km in a straight line, nearest first. */
 export async function nearbyPlaces(place: Place): Promise<NearbyPlace[]> {
+  if (!place.latitude || !place.longitude) return [];
   const spots = await loadCatalogue().catch(() => [] as DistrictSpot[]);
   const self = getPlaceGuide(place.slug);
   const pool = [
@@ -234,13 +241,23 @@ export interface PagePhoto {
 
 /** The place's own photo with its credit. A photo whose source is unknown is not shown. */
 export async function photoOf(
-  place: Pick<Place, "image" | "photoCredit">, guide?: PlaceGuide): Promise<PagePhoto | undefined> {
+  place: Pick<Place, "image" | "photoCredit">,
+  guide?: PlaceGuide,
+): Promise<PagePhoto | undefined> {
   const guidePhoto = guide?.photo && PHOTOS[guide.photo];
   if (guidePhoto) return guidePhoto;
   if (!isUsablePhoto(place.image)) return undefined;
   const url = photoUrl(place.image);
-  if (place.photoCredit) return { url, ...place.photoCredit };
   const file = commonsFile(url);
+  if (place.photoCredit) {
+    return {
+      url,
+      author: place.photoCredit.author,
+      license: place.photoCredit.license,
+      source:
+        place.photoCredit.source || (file ? `https://commons.wikimedia.org/wiki/File:${file}` : ""),
+    };
+  }
   if (!file) return undefined;
   const own = Object.values(PHOTOS).find((p) => commonsFile(p.url) === file);
   if (own) return { ...own, url };
