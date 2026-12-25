@@ -158,13 +158,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const { lang } = Route.useRouteContext();
+  // Set on the server only; the browser already has the scripts Clerk added with it.
+  const nonce = useRouter().options.ssr?.nonce;
   return (
     <html lang={lang}>
       <head>
         <HeadContent />
       </head>
       <body>
-        <ClerkProvider>
+        <ClerkProvider {...(nonce && { nonce })}>
           {children}
           <Scripts />
         </ClerkProvider>

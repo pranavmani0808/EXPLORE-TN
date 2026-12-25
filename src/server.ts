@@ -819,13 +819,13 @@ function clerkFrontendApiHost(): string | null {
   }
 }
 
-function buildContentSecurityPolicy(): string {
+function buildContentSecurityPolicy(nonce: string): string {
   const isDev = process.env["NODE_ENV"] !== "production";
   const clerkHost = clerkFrontendApiHost();
   const clerkSrc = [...(clerkHost ? [`https://${clerkHost}`] : []), "https://challenges.cloudflare.com", "https://*.protect.clerk.com"];
   const scriptSrc = [
     "'self'",
-    "'unsafe-inline'",
+    `'nonce-${nonce}'`,
     ...(isDev ? ["'unsafe-eval'"] : []),
     "https://apis.google.com",
     "https://maps.googleapis.com",
@@ -844,13 +844,13 @@ function buildContentSecurityPolicy(): string {
   ].join("; ");
 }
 
-function applySecurityHeaders(res: Response): Response {
+function applySecurityHeaders(res: Response, nonce: string): Response {
   const newHeaders = new Headers(res.headers);
   newHeaders.set("X-Content-Type-Options", "nosniff");
   newHeaders.set("X-Frame-Options", "SAMEORIGIN");
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-  newHeaders.set("Content-Security-Policy", buildContentSecurityPolicy());
+  newHeaders.set("Content-Security-Policy", buildContentSecurityPolicy(nonce));
   newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()");
   newHeaders.set("X-CAIN-Security-Layer", "Active; SHA256-Chained-Audit");
 
@@ -861,19 +861,35 @@ function applySecurityHeaders(res: Response): Response {
   });
 }
 
+// Built from the parts: the server's incoming request is not always a real Request to copy.
+function withHeaders(request: Request, headers: Headers): Request {
+  const body = request.method === "GET" || request.method === "HEAD" ? null : request.body;
+  return new Request(request.url, {
+    method: request.method,
+    headers,
+    body,
+    signal: request.signal,
+    ...(body && { duplex: "half" }),
+  } as RequestInit);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const nonce = crypto.randomUUID().replace(/-/g, "");
     try {
       const moved = movedToOwnDomain(new URL(request.url));
       if (moved) return moved;
 
       const apiResponse = await handleApiRequest(request);
-      if (apiResponse) return applySecurityHeaders(apiResponse);
+      if (apiResponse) return applySecurityHeaders(apiResponse, nonce);
 
       const handler = await getServerEntry();
-      const rawResponse = await handler.fetch(request, env, ctx);
+      // Set, never appended: a nonce sent by the visitor is thrown away.
+      const headers = new Headers(request.headers);
+      headers.set("x-csp-nonce", nonce);
+      const rawResponse = await handler.fetch(withHeaders(request, headers), env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(rawResponse);
-      return applySecurityHeaders(normalized);
+      return applySecurityHeaders(normalized, nonce);
     } catch (error) {
       console.error(error);
       reportServerError(error, "server");
@@ -881,7 +897,8 @@ export default {
         new Response(renderErrorPage(error), {
           status: 500,
           headers: { "content-type": "text/html; charset=utf-8" },
-        })
+        }),
+        nonce
       );
     }
   },
