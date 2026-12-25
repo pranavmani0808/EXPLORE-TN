@@ -48,8 +48,8 @@ export function SiteFooter() {
                 <Compass className="size-5" aria-hidden />
               </span>
               <span>
-                {t("Explore")}
-                <span className="text-primary">{t("TN")}</span>
+                Explore
+                <span className="text-primary">TN</span>
               </span>
             </Link>
             <p className="mt-3 text-sm text-foreground/80">
