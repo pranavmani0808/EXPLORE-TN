@@ -377,12 +377,31 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card-depth:hover,
   .card-depth:focus-within {
-    transform: perspective(900px) translateY(-6px) rotateX(2deg) rotateY(-1.5deg);
+    transform: perspective(900px) translateY(-4px) rotateX(3deg) rotateY(-2.5deg);
   }
 }
 .card-depth:hover,
 .card-depth:focus-within {
-  box-shadow: 0 4px 8px rgb(11 27 51 / 0.08), 0 20px 36px rgb(11 27 51 / 0.16);
+  box-shadow: 0 4px 8px rgb(11 27 51 / 0.06), 0 24px 44px rgb(11 27 51 / 0.16);
+}
+
+/* Section headings and text links light up under the mouse. The underline is already there, only clear, so nothing moves. */
+.gsap-pop :is(h2, h3, a:not([class*="rounded"], :has(img))) {
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 0.2s ease-out, color 0.2s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gsap-pop :is(h2, h3, a:not([class*="rounded"], :has(img))):hover {
+    text-decoration-color: #38bdf8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-depth,
+  .gsap-pop,
+  .gsap-pop * {
+    transition: none !important;
+  }
 }
 
 /* Toast messages follow the white and light blue theme; warnings and errors keep their own colours. */

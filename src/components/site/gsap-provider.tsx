@@ -31,7 +31,6 @@ export function GsapGlobalProvider({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(raf);
   }, [pathname, mounted]);
 
-
   return (
     <div ref={containerRef} className="gsap-global-root w-full">
       {children}
@@ -50,42 +49,49 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
     () => {
       let stopFocus: (() => void) | undefined;
       try {
-        // Section Entrance Reveal (Play once, unbind scroll listener for maximum FPS)
-        const sections = gsap.utils.toArray<HTMLElement>(".gsap-section");
-        sections.forEach((sec) => {
-          gsap.from(sec, {
-            scrollTrigger: {
-              trigger: sec,
-              start: "top 90%",
-              once: true,
-            },
+        // Nothing moves for people who asked their device for less motion.
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+        // Each section fades up once as it scrolls into view, then its cards follow one by one.
+        // Only opacity and transform change, so nothing on the page shifts.
+        gsap.utils.toArray<HTMLElement>(".gsap-section, .gsap-pop").forEach((sec) => {
+          const tl = gsap.timeline({
+            scrollTrigger: { trigger: sec, start: "top 88%", once: true },
+          });
+          tl.from(sec, {
             opacity: 0,
-            y: 20,
+            y: 22,
             duration: 0.45,
             ease: "power2.out",
+            clearProps: "transform,opacity",
           });
+          const cards = [...sec.querySelectorAll<HTMLElement>("ul > li")]
+            .filter((li) => li.querySelector("img") && !li.parentElement!.closest("li"))
+            .slice(0, 12);
+          if (cards.length > 1)
+            tl.from(
+              cards,
+              {
+                opacity: 0,
+                y: 16,
+                duration: 0.35,
+                stagger: 0.07,
+                ease: "power2.out",
+                clearProps: "transform,opacity",
+              },
+              "-=0.3",
+            );
         });
 
-        // Home page sections pop up as they scroll into view: the block rises and settles,
-        // then its heading and cards follow. Skipped for reduced motion.
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: "top 85%", once: true } });
-            tl.from(sec, { opacity: 0, y: 70, scale: 0.96, duration: 0.8, ease: "power3.out" });
-            const heading = sec.querySelector("h2");
-            if (heading) tl.from(heading, { opacity: 0, y: 24, duration: 0.5, ease: "power2.out" }, "-=0.55");
-          });
-
-          // Focus mode: the section crossing the middle of the screen gets "is-focused"; styles.css
-          // blurs the others. An observer, because late photos move the page after GSAP measures it.
-          const middle = new IntersectionObserver(
-            (entries) =>
-              entries.forEach((e) => e.target.classList.toggle("is-focused", e.isIntersecting)),
-            { rootMargin: "-50% 0px -50% 0px" },
-          );
-          gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => middle.observe(sec));
-          stopFocus = () => middle.disconnect();
-        }
+        // Focus mode: the section crossing the middle of the screen gets "is-focused"; styles.css
+        // blurs the others. An observer, because late photos move the page after GSAP measures it.
+        const middle = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((e) => e.target.classList.toggle("is-focused", e.isIntersecting)),
+          { rootMargin: "-50% 0px -50% 0px" },
+        );
+        gsap.utils.toArray<HTMLElement>(".gsap-pop").forEach((sec) => middle.observe(sec));
+        stopFocus = () => middle.disconnect();
 
         // Cards Batch Reveal
         ScrollTrigger.batch(".gsap-card, .gsap-stagger-card", {
@@ -100,7 +106,7 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
                 duration: 0.4,
                 ease: "power2.out",
                 overwrite: "auto",
-              }
+              },
             );
           },
           start: "top 92%",
@@ -111,6 +117,6 @@ export function useScrollAnimations(scopeRef: React.RefObject<HTMLElement | null
       }
       return () => stopFocus?.();
     },
-    { scope: scopeRef, dependencies: [pathname] }
+    { scope: scopeRef, dependencies: [pathname] },
   );
 }

@@ -1,3 +1,4 @@
+import { FAMOUS_PLACES } from "./data/famous-places";
 import { PLACE_GROUPS, placesForDestination, type CataloguePlace } from "./destination-places";
 import { findDestination, findExactDestination, type Destination } from "./find-destination";
 import { orderStops } from "./order-stops";
@@ -81,7 +82,16 @@ export function readPlanRequest(message: string): PlanRequest {
   };
 }
 
-type PlanPlace = CataloguePlace & { timings?: string; categoryLabel?: string };
+type PlanPlace = CataloguePlace & {
+  id?: string;
+  description?: string;
+  timings?: string;
+  categoryLabel?: string;
+};
+
+/** Well-known places come first, then those with more written about them: the database has no ratings. */
+export const worthSeeing = (p: { id?: string; description?: string }) =>
+  (FAMOUS_PLACES[p.id ?? ""] ? 20 : 0) + Math.min(8, (p.description?.length ?? 0) / 25);
 
 // Written on rows whose opening hours nobody checked.
 const DEFAULT_HOURS = ["6:00 AM – 6:00 PM", "Open Daily: 6:00 AM – 6:00 PM"];
@@ -141,7 +151,8 @@ export function planDays<T extends PlanPlace>(
     const category = categoryOf(p);
     return (
       (interests.includes(category) ? 100 : category === "market" ? -20 : 0) +
-      (realHours(p) ? 2 : 0) -
+      (realHours(p) ? 2 : 0) +
+      worthSeeing(p) -
       p.distanceKm / 10 -
       (used[category] ?? 0)
     );

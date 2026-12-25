@@ -1,3 +1,4 @@
+import { worthSeeing } from "./day-plan";
 import { haversine, type NavRoute } from "./live-navigation";
 
 /** Places within `maxKm` of the road line, in the order you pass them. `alongKm` counts from the start. */
@@ -42,6 +43,7 @@ const STRETCH_KM = 50;
 const PER_STRETCH = 3;
 
 type Stop = {
+  id?: string;
   latitude: number;
   longitude: number;
   name: string;
@@ -72,7 +74,7 @@ export function stopsOnTheWay<T extends Stop>(
   const used: Record<string, number> = {};
   const score = (p: (typeof stretches)[number][number]) =>
     (p.image ? 4 : 0) +
-    Math.min(4, (p.description?.length ?? 0) / 60) -
+    worthSeeing(p) / 2 -
     2 * (used[p.dbCategory ?? ""] ?? 0) -
     p.offKm / 10;
   return stretches.flatMap((stretch) => {
