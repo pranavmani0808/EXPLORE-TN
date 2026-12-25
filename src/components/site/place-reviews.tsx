@@ -1,4 +1,5 @@
 import { useT } from "@/hooks/use-lang";
+import { ListSkeleton } from "@/components/ui/loading-states";
 import { useEffect, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Star } from "lucide-react";
@@ -58,7 +59,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
   return (
     <GuideSection id="reviews" title={t("Reviews from visitors")}>
       {reviews.isPending ? (
-        <p className="text-body text-slate-600">{t("Loading reviews")}</p>
+        <ListSkeleton label={t("Loading reviews")} rows={2} />
       ) : list.length === 0 ? (
         <p className="text-body text-slate-700">{t("No reviews yet")}</p>
       ) : (

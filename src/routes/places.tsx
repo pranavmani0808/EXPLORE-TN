@@ -1,4 +1,5 @@
 import { getDistrictBySlug } from "@/lib/data/districts";
+import { CardGridSkeleton } from "@/components/ui/loading-states";
 import {
   Suspense,
   lazy,
@@ -382,9 +383,7 @@ function PlacesPage() {
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-8">
         {catalogue.isPending || match.isLoading ? (
-          <p role="status" className="py-16 text-center text-slate-500">
-            {t("Loading places...")}
-          </p>
+          <CardGridSkeleton label={t("Loading places...")} />
         ) : catalogue.isError ? (
           <div role="alert" className="py-16 text-center text-slate-600">
             <p>{t("The places could not be loaded.")}</p>
@@ -429,9 +428,9 @@ function PlacesPage() {
             {destination.centre && !interest && (
               <Suspense
                 fallback={
-                  <p role="status" className="min-h-[60vh] pt-10 text-center text-slate-600">
-                    {t("Loading...")}
-                  </p>
+                  <div className="min-h-[60vh]">
+                    <CardGridSkeleton label={t("Loading...")} count={3} />
+                  </div>
                 }
               >
                 <TownOverview
