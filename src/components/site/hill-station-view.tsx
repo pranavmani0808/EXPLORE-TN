@@ -315,7 +315,7 @@ function MonthTable({
   const wettest = Math.max(1, ...climate.map((c) => c[2]!));
   return (
     <div className={PANEL}>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[46rem] table-fixed text-center">
           <caption className="sr-only">
             {t("Average day and night temperature and rain for each month")}
@@ -391,7 +391,9 @@ function MonthTable({
                       style={{ height: `${(100 * rain!) / wettest}%` }}
                     />
                   </span>
-                  <span className="mt-1 block text-caption text-slate-600">{rain} {t("mm")}</span>
+                  <span className="mt-1 block text-caption text-slate-600">
+                    {rain} {t("mm")}
+                  </span>
                 </td>
               ))}
             </tr>
@@ -420,7 +422,7 @@ function Reach({ guide }: { guide: HillGuide }) {
   const t = useT();
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <dl className={`${PANEL} space-y-5`}>
+      <dl className={`${PANEL} space-y-5 self-start`}>
         {guide.gettingThere.map((r) => {
           const Icon = REACH_ICON.find(([re]) => re.test(r.label))?.[1] ?? CarFront;
           return (

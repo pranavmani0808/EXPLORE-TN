@@ -472,8 +472,16 @@ function PlacesPage() {
                 <PlaceGrid
                   places={g.places}
                   fill={byDistance(
-                    nearbyFill(g.places, spots!, (p) => p.pageSlug, (p) => p.dbCategory ?? "other"),
-                    destination.centre ?? { lat: g.places[0]!.latitude, lng: g.places[0]!.longitude },
+                    nearbyFill(
+                      g.places,
+                      spots!,
+                      (p) => p.pageSlug,
+                      (p) => p.dbCategory ?? "other",
+                    ),
+                    destination.centre ?? {
+                      lat: g.places[0]!.latitude,
+                      lng: g.places[0]!.longitude,
+                    },
                   )}
                   from={destination.centre ? destination.name : undefined}
                   to={
@@ -671,7 +679,8 @@ const MOOD_PHOTOS: Record<InterestKey, string> = {
   ),
   heritage: commons("5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg", 500),
   hills: commons("3/35/Pic_from_Lamb%27s_Rock.jpg", 500),
-  falls: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Thirparappufalls.JPG/500px-Thirparappufalls.JPG",
+  falls:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Thirparappufalls.JPG/500px-Thirparappufalls.JPG",
   beaches: commons("2/24/Silver_Beach_New.jpg", 500),
   nature: commons("7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg", 500),
   food: commons("5/5f/Meal_BananaLeaf.JPG", 500),
@@ -798,20 +807,20 @@ function NearbySuggestions({
           <p className="mt-1 text-body text-slate-500">
             {picked ? (
               <>
-              <button
-                type="button"
-                onClick={() => onMood(undefined)}
-                className="font-semibold text-sky-700 hover:underline"
-              >
-                {t("Show all kinds of places")}
-              </button>
-              <Link
-                to="/category/$slug"
-                params={{ slug: findCategoryPage(picked.key)?.slug ?? "worship" }}
-                className="ml-5 font-semibold text-sky-700 hover:underline"
-              >
-                {t("See them by region")}
-              </Link>
+                <button
+                  type="button"
+                  onClick={() => onMood(undefined)}
+                  className="font-semibold text-sky-700 hover:underline"
+                >
+                  {t("Show all kinds of places")}
+                </button>
+                <Link
+                  to="/category/$slug"
+                  params={{ slug: findCategoryPage(picked.key)?.slug ?? "worship" }}
+                  className="ml-5 font-semibold text-sky-700 hover:underline"
+                >
+                  {t("See them by region")}
+                </Link>
               </>
             ) : (
               t(
@@ -831,9 +840,7 @@ function NearbySuggestions({
           {locating ? t("Finding you...") : t("Use my location")}
         </Button>
       </div>
-      {mood === "temples" && (
-        <WorshipChips value={worship} onChange={onWorship} className="mt-5" />
-      )}
+      {mood === "temples" && <WorshipChips value={worship} onChange={onWorship} className="mt-5" />}
       {places.length ? (
         <>
           <PlaceGrid

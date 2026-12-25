@@ -166,12 +166,14 @@ export function patternTa(text: string, dict: Record<string, string>): string | 
   };
   // An address: every part known, with or without the pincode.
   const address = (s: string) => {
-    const parts = s.split(", ").map((p) => {
-      const m = p.match(/^(.+?)( \d{6})?$/);
-      const ta = m && dict[m[1]!];
-      return ta && ta + (m[2] ?? "");
+    const parts = s.split(/(, | \/ | & | \(|\))/);
+    const out = parts.map((p, i) => {
+      if (i % 2 || !p) return p.replace(" & ", " / ");
+      const m = p.match(/^(.*?) ?(\d{6})?$/)!;
+      const name = m[1]! && (dict[m[1]!] ?? (/^\d+$/.test(m[1]!) ? m[1] : undefined) ?? one(m[1]!));
+      return name === undefined ? undefined : [name, m[2]].filter(Boolean).join(" ");
     });
-    return parts.length > 1 && parts.every(Boolean) ? parts.join(", ") : undefined;
+    return parts.length > 1 && !out.includes(undefined) ? out.join("") : undefined;
   };
   const fill = (r: (typeof RULES)[number], m: RegExpMatchArray) =>
     r.ta.replace(/\{(\w+)\}/g, (_, k: string) => word(m[r.names.indexOf(k) + 1] ?? ""));

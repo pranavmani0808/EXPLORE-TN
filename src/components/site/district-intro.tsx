@@ -44,7 +44,7 @@ export function DistrictIntro({
   ] as const;
   const famous = [...new Set([...facts.famousFor, ...(intro?.famousFor ?? [])])];
   const sources = [
-    { label: `Wikipedia: ${name}`, url: facts.source },
+    { label: `Wikipedia: ${name} district`, url: facts.source },
     ...(intro?.sources ?? []).filter((s) => s.url !== facts.source),
   ];
   return (

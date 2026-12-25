@@ -36,9 +36,7 @@ export const Route = createFileRoute("/place/$slug")({
       nearbyPlaces(place),
       photoOf(place, guide),
       import("@/lib/road-km"),
-      guide?.kind === "hill"
-        ? import("@/lib/hill-page").then((m) => m.hillPage(guide))
-        : undefined,
+      guide?.kind === "hill" ? import("@/lib/hill-page").then((m) => m.hillPage(guide)) : undefined,
       !guide
         ? {}
         : guide.kind === "hill"
@@ -59,7 +57,8 @@ export const Route = createFileRoute("/place/$slug")({
     const summary = guide?.summary ?? place.story;
     const where = [place.district, place.state ?? "Tamil Nadu"].filter(Boolean).join(", ");
     const description = snippet(
-      summary || `${place.name} in ${where}: photo, location on the map, directions and places nearby.`,
+      summary ||
+        `${place.name} in ${where}: photo, location on the map, directions and places nearby.`,
     );
     const name = guide?.name ?? place.name;
     return {

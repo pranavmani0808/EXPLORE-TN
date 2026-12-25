@@ -57,7 +57,7 @@ export function UxStateListeners() {
       window.removeEventListener("offline", handleOffline);
       window.removeEventListener("etn_open_onboarding", handleOpenOnboarding);
     };
-  }, []);
+  }, [t]);
 
   return (
     <>
@@ -72,7 +72,9 @@ export function UxStateListeners() {
       {isOffline && (
         <div className="fixed top-0 left-0 right-0 z-[100] bg-amber-600 text-white text-xs py-1.5 px-4 font-medium flex items-center justify-center gap-2 shadow-md font-sans">
           <WifiOff className="size-4 animate-pulse" />
-          <span>{t("Offline Mode Active — Map routes and saved trips are loaded from local cache.")}</span>
+          <span>
+            {t("Offline Mode Active — Map routes and saved trips are loaded from local cache.")}
+          </span>
         </div>
       )}
     </>

@@ -514,7 +514,8 @@ function MapPage() {
           position: "bottomright",
           zoomInTitle: t("Zoom in"),
           zoomOutTitle: t("Zoom out"),
-        }).addTo(map);
+        })
+        .addTo(map);
       overlay.current = L.layerGroup().addTo(map);
       setMapReady(true);
     })();
@@ -960,7 +961,10 @@ function MapPage() {
                         </span>
                         <span className="block text-xs text-slate-500">
                           {d.stops.length > 2
-                            ? t("{x} stop{s} · ", { x: d.stops.length - 2, s: d.stops.length > 3 ? "s" : "" })
+                            ? t("{x} stop{s} · ", {
+                                x: d.stops.length - 2,
+                                s: d.stops.length > 3 ? "s" : "",
+                              })
                             : ""}
                           {t("saved")} {new Date(d.savedAt).toLocaleDateString()}
                         </span>

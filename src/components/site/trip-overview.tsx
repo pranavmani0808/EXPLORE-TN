@@ -13,7 +13,8 @@ const HEADING = "font-display text-xl font-bold text-slate-900";
 export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | null }) {
   const t = useT();
   const { lang } = useLang();
-  const dayText = useDayText();  const { destination, days, restaurants, markets } = plan;
+  const dayText = useDayText();
+  const { destination, days, restaurants, markets } = plan;
   const stops = days.flat();
   // A state has no centre, so use the weather where the trip starts.
   const at = destination.centre ?? { lat: stops[0].latitude, lng: stops[0].longitude };
@@ -44,7 +45,9 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
     <div className="@container mb-10 space-y-8">
       {about.data && (
         <section>
-          <h3 className={HEADING}>{t("About")} {t(destination.name)}</h3>
+          <h3 className={HEADING}>
+            {t("About")} {t(destination.name)}
+          </h3>
           {about.data && (
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {t(about.data.text)}{" "}
@@ -102,7 +105,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
                       {dayText(new Date(`${w.date}T00:00`), "EEE d MMM")}
                     </p>
                     <p className="font-semibold">
-                      {w.min}{t("°C to")} {w.max}°C
+                      {w.min}
+                      {t("°C to")} {w.max}°C
                     </p>
                     <p>{t(w.sky)}</p>
                     <p className="mt-1 flex items-center gap-1 text-xs">
@@ -119,7 +123,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
             )}
             {weather.length < days.length && (
               <p className="mt-2 text-sm text-slate-600">
-                {weather.length ? t("The other days have") : t("These dates have")} {t("no forecast yet. It covers only the next 16 days.")}
+                {weather.length ? t("The other days have") : t("These dates have")}{" "}
+                {t("no forecast yet. It covers only the next 16 days.")}
               </p>
             )}
           </>
@@ -136,9 +141,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
 
 /** A place with checked hours first. */
 const best = (places: DistrictSpot[]) =>
-  [...places].sort(
-    (a, b) => Number(!!realHours(b)) - Number(!!realHours(a)),
-  )[0] as DistrictSpot | undefined;
+  [...places].sort((a, b) => Number(!!realHours(b)) - Number(!!realHours(a)))[0] as
+    DistrictSpot | undefined;
 
 function Featured({
   title,
@@ -159,7 +163,8 @@ function Featured({
       {food && hours && (
         <>
           <p className="mt-2">
-            <span className="font-semibold text-slate-900">{t("Cuisine:")}</span> {t(place.categoryLabel)}
+            <span className="font-semibold text-slate-900">{t("Cuisine:")}</span>{" "}
+            {t(place.categoryLabel)}
           </p>
           <p>
             <span className="font-semibold text-slate-900">{t("Specialty:")}</span>{" "}

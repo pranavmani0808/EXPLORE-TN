@@ -177,6 +177,7 @@ export function withPages(catalogue: DistrictSpot[]): SpotWithPage[] {
       dbCategory,
       district: p.district.toLowerCase().replace(/\s+/g, "-"),
       pageSlug: p.slug,
+      ...(p.state !== "Tamil Nadu" && { state: p.state }),
     });
   }
   return out;

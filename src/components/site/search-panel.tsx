@@ -230,7 +230,10 @@ function SearchBox({ close }: { close: () => void }) {
               </CommandPrimitive.Group>
             )}
             {pages.length > 0 && (
-              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : t("Places to visit")} className={GROUP}>
+              <CommandPrimitive.Group
+                heading={ta ? "இடங்கள்" : t("Places to visit")}
+                className={GROUP}
+              >
                 {pages.map((p) => (
                   <Result
                     key={p.id}
@@ -245,7 +248,10 @@ function SearchBox({ close }: { close: () => void }) {
               </CommandPrimitive.Group>
             )}
             {others.length > 0 && (
-              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : t("Places to visit")} className={GROUP}>
+              <CommandPrimitive.Group
+                heading={ta ? "இடங்கள்" : t("Places to visit")}
+                className={GROUP}
+              >
                 {others.map((p) => (
                   <Result key={p.id} item={p} icon={Landmark} onSelect={() => openTown(p.name)} />
                 ))}
@@ -257,10 +263,16 @@ function SearchBox({ close }: { close: () => void }) {
                   {pincode
                     ? ta
                       ? `${pincode} என்ற பின்கோடு எங்களிடம் இல்லை. ஊரின் பெயரை முயலவும்.`
-                      : t("We do not have the pincode {pincode}. Try the name of the town instead.", { pincode })
+                      : t(
+                          "We do not have the pincode {pincode}. Try the name of the town instead.",
+                          { pincode },
+                        )
                     : ta
                       ? `"${settled}" கிடைக்கவில்லை. எழுத்தைச் சரிபார்க்கவும், அல்லது அருகிலுள்ள பெரிய ஊரை முயலவும்.`
-                      : t("We could not find \"{settled}\". Check the spelling, or try the nearest bigger town.", { settled })}
+                      : t(
+                          'We could not find "{settled}". Check the spelling, or try the nearest bigger town.',
+                          { settled },
+                        )}
                 </p>
                 {popular}
               </>

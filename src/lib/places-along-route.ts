@@ -73,10 +73,7 @@ export function stopsOnTheWay<T extends Stop>(
   // Every kind gets a turn: one that is already in the list counts for less.
   const used: Record<string, number> = {};
   const score = (p: (typeof stretches)[number][number]) =>
-    (p.image ? 4 : 0) +
-    worthSeeing(p) / 2 -
-    2 * (used[p.dbCategory ?? ""] ?? 0) -
-    p.offKm / 10;
+    (p.image ? 4 : 0) + worthSeeing(p) / 2 - 2 * (used[p.dbCategory ?? ""] ?? 0) - p.offKm / 10;
   return stretches.flatMap((stretch) => {
     const onRoad = stretch.filter((p) => p.offKm <= ON_ROAD_KM);
     const picked: typeof stretch = [];

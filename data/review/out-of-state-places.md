@@ -1,10 +1,8 @@
-# Places outside Tamil Nadu to delete: 378
+# Places in the neighbouring states: 378, all kept
 
-Backup of every column: `data/backup/out-of-state-places-2026-12.csv`. Migration, not applied: `supabase/migrations/20261225_remove_out_of_state_places.sql`.
+Pranav decided on 25 December 2026 to keep them. They stay in the database and are shown on the site, marked with their state. Nothing is deleted and there is no delete migration.
 
-No reviews, traveller posts, saved trips, client trips or stored road distances belong to these places. Photos are links in the same row, so they are in the backup too.
-
-The site already hides all of them in code, so nothing is lost while this waits.
+`data/backup/out-of-state-places-2026-12.csv` is a backup of every column, made before that decision.
 
 ## Kerala (225)
 

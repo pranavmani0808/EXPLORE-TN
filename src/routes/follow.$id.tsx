@@ -96,9 +96,7 @@ function FollowPage() {
       Lref.current = L;
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.1, 78.6], 7);
       mapRef.current = map;
-      L.tileLayer(...mapTiles()).addTo(
-        map,
-      );
+      L.tileLayer(...mapTiles()).addTo(map);
       map.on("dragstart", () => setFollowing(false));
       setMapReady(true);
     })();
@@ -177,8 +175,14 @@ function FollowPage() {
                 : state === "error" && !data
                   ? t("Couldn't load the location")
                   : arrived
-                    ? t("{name} has arrived{destination}", { name, destination: data?.destination ? ` at ${data.destination}` : "" })
-                    : t("{name} is on the way{destination}", { name, destination: data?.destination ? ` to ${data.destination}` : "" })}
+                    ? t("{name} has arrived{destination}", {
+                        name,
+                        destination: data?.destination ? ` at ${data.destination}` : "",
+                      })
+                    : t("{name} is on the way{destination}", {
+                        name,
+                        destination: data?.destination ? ` to ${data.destination}` : "",
+                      })}
           </p>
           {state === "missing" && (
             <p className="text-sm opacity-90 mt-1">

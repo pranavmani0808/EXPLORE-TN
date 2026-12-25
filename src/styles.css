@@ -402,6 +402,9 @@
   .gsap-pop * {
     transition: none !important;
   }
+  .map-ping {
+    animation: none !important;
+  }
 }
 
 /* Toast messages follow the white and light blue theme; warnings and errors keep their own colours. */

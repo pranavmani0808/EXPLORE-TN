@@ -104,7 +104,9 @@ export function ProfileMenu({
           <DialogHeader>
             <DialogTitle>{t("Travel alerts")}</DialogTitle>
             <DialogDescription className="text-base">
-              {t("No alerts right now. ExploreTN does not have a live alert source yet, so check the official forecast before a hill or coast trip.")}
+              {t(
+                "No alerts right now. ExploreTN does not have a live alert source yet, so check the official forecast before a hill or coast trip.",
+              )}
             </DialogDescription>
           </DialogHeader>
           <a

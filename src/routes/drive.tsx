@@ -45,7 +45,9 @@ function DrivePage() {
         <div className="max-w-sm text-center space-y-3">
           <h1 className="text-xl font-extrabold text-slate-900">{t("No trip to navigate yet")}</h1>
           <p className="text-sm text-slate-600">
-            {t("Add a start and an end in the route planner, then press Start trip to open live navigation.")}
+            {t(
+              "Add a start and an end in the route planner, then press Start trip to open live navigation.",
+            )}
           </p>
           <Link
             to="/map"

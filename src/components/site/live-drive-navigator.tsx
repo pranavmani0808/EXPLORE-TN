@@ -1110,7 +1110,8 @@ export function LiveDriveNavigator({
             <div className="mt-2 rounded-xl bg-white/95 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
               {gps === "preview" ? (
                 <>
-                  <PlayCircle className="w-4 h-4 text-violet-600" /> {t("Preview drive. This is a simulation, not your real location.")}
+                  <PlayCircle className="w-4 h-4 text-violet-600" />{" "}
+                  {t("Preview drive. This is a simulation, not your real location.")}
                 </>
               ) : gps === "denied" || gps === "unsupported" ? (
                 <>
@@ -1131,7 +1132,8 @@ export function LiveDriveNavigator({
                 </>
               ) : (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-sky-600" /> {t("Waiting for GPS… keep this page open.")}
+                  <Loader2 className="w-4 h-4 animate-spin text-sky-600" />{" "}
+                  {t("Waiting for GPS… keep this page open.")}
                   <button
                     type="button"
                     onClick={() => {
@@ -1150,7 +1152,9 @@ export function LiveDriveNavigator({
           {farFromStart != null && !arrived && (
             <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
               <span>
-                {t("You're")} {formatMetres(farFromStart)} {t("from the start (")}{t(plan[0].name)}{t("). Driving from your location to")} {t(plan[1]?.name)}.
+                {t("You're")} {formatMetres(farFromStart)} {t("from the start (")}
+                {t(plan[0].name)}
+                {t("). Driving from your location to")} {t(plan[1]?.name)}.
               </span>
               <span className="ml-auto flex gap-1.5">
                 <button
@@ -1200,7 +1204,9 @@ export function LiveDriveNavigator({
               className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
                 amenityKind ? "bg-orange-500 text-white" : "bg-white text-orange-600"
               }`}
-              aria-label={amenityKind ? t("Hide fuel and restroom stops") : t("Fuel and restroom stops")}
+              aria-label={
+                amenityKind ? t("Hide fuel and restroom stops") : t("Fuel and restroom stops")
+              }
               aria-pressed={!!amenityKind}
               data-testid="amenities-toggle"
             >
@@ -1213,7 +1219,9 @@ export function LiveDriveNavigator({
               className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
                 share ? "bg-primary text-primary-foreground" : "bg-white text-sky-700"
               }`}
-              aria-label={share ? t("Live location sharing is on") : t("Share live location with family")}
+              aria-label={
+                share ? t("Live location sharing is on") : t("Share live location with family")
+              }
               data-testid="share-live"
             >
               {sharing ? (
@@ -1278,7 +1286,8 @@ export function LiveDriveNavigator({
             </div>
             <p className="text-xs text-slate-600 mt-1">
               {t("Anyone with this link can see where you are until you stop sharing, reach")}{" "}
-              {t(finalStop.name)}{t(", or 12 hours pass.")}
+              {t(finalStop.name)}
+              {t(", or 12 hours pass.")}
             </p>
             <div className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 border px-2 py-1.5">
               <span className="text-xs font-mono truncate flex-1" data-testid="share-link">
@@ -1378,7 +1387,9 @@ export function LiveDriveNavigator({
                         {ahead >= 50 ? ` · ${formatDuration(secs)}` : ""}
                       </p>
                       <p className="text-xs text-slate-500 truncate">
-                        {a.offRoad < 150 ? t("On the road") : t("{offRoad} off road", { offRoad: formatMetres(a.offRoad) })}
+                        {a.offRoad < 150
+                          ? t("On the road")
+                          : t("{offRoad} off road", { offRoad: formatMetres(a.offRoad) })}
                         {a.kind === "fuel" && a.hasToilets ? " · 🚻" : ""}
                         {a.open24 ? " · 24h" : ""}
                       </p>
@@ -1397,7 +1408,9 @@ export function LiveDriveNavigator({
           >
             <div className="flex items-center justify-between gap-2 mb-2">
               <p className="text-sm font-extrabold text-slate-900 truncate">
-                {arrived ? t("Things to see here") : t("Things to see in {name}", { name: finalStop.name })}
+                {arrived
+                  ? t("Things to see here")
+                  : t("Things to see in {name}", { name: finalStop.name })}
                 <span className="ml-1.5 text-xs font-semibold text-slate-500">
                   {arrived
                     ? t("· {length} nearby", { length: endAttractions.length })

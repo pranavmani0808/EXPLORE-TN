@@ -2,13 +2,7 @@ import React from "react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Link } from "@tanstack/react-router";
 import { ExploreTNEvent } from "@/lib/types/events";
-import {
-  CalendarDays,
-  MapPin,
-  Bookmark,
-  Share2,
-  ArrowRight,
-} from "lucide-react";
+import { CalendarDays, MapPin, Bookmark, Share2, ArrowRight } from "lucide-react";
 import { getSavedEventIds, saveEventToUser, removeSavedEvent } from "@/lib/events-state-manager";
 import { useLang, useT } from "@/hooks/use-lang";
 import { eventDateLabel } from "@/lib/data/events-data";
@@ -22,7 +16,7 @@ interface EventDiscoveryCardProps {
 
 export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
   event,
-  className = ""
+  className = "",
 }) => {
   const { lang } = useLang();
   const t = useT();
@@ -44,10 +38,10 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
     e.stopPropagation();
     if (isSaved) {
       removeSavedEvent(event.id);
-      toast.success(t("Removed \"{title}\" from saved events", { title: event.title }));
+      toast.success(t('Removed "{title}" from saved events', { title: event.title }));
     } else {
       saveEventToUser(event.id);
-      toast.success(t("Saved \"{title}\" to your ExploreTN bucket list! 🎫", { title: event.title }));
+      toast.success(t('Saved "{title}" to your ExploreTN bucket list! 🎫', { title: event.title }));
     }
   };
 

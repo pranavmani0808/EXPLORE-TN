@@ -7,7 +7,14 @@ const at = (id: string, latitude: number, dbCategory = "falls") => ({
   longitude: 78,
   dbCategory,
 });
-const all = [at("a", 10), at("b", 10.1), at("c", 10.2), at("d", 10.3), at("t", 10.01, "temple"), at("far", 13)];
+const all = [
+  at("a", 10),
+  at("b", 10.1),
+  at("c", 10.2),
+  at("d", 10.3),
+  at("t", 10.01, "temple"),
+  at("far", 13),
+];
 const slug = (p: { id: string }) => p.id;
 const kind = (p: { dbCategory: string }) => p.dbCategory;
 assert.deepEqual(nearbyFill([all[0]!], all, slug, kind).map(slug), ["b", "c"]);

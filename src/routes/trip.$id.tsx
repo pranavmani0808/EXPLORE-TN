@@ -88,7 +88,9 @@ function ClientTripPage() {
                 {t("This trip plan is not available")}
               </h1>
               <p className="mt-2">
-                {t("The link may be incomplete, or the plan was removed. Ask the person who sent it for a new link.")}
+                {t(
+                  "The link may be incomplete, or the plan was removed. Ask the person who sent it for a new link.",
+                )}
               </p>
               <Link
                 to="/places"
@@ -157,7 +159,8 @@ function TripStory({ trip }: { trip: ClientTrip }) {
           transition={{ delayChildren: 0.3, staggerChildren: 0.6 }}
         >
           <motion.p variants={rise} className="font-display text-3xl font-bold sm:text-5xl">
-            {t("Hi")}{trip.client_name ? ` ${trip.client_name}` : ""},
+            {t("Hi")}
+            {trip.client_name ? ` ${trip.client_name}` : ""},
           </motion.p>
           <motion.h1
             variants={rise}
@@ -262,7 +265,9 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    openLiveDrive(day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })));
+                    openLiveDrive(
+                      day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })),
+                    );
                   }}
                   className={`mt-3 rounded-full bg-sky-600 text-white hover:bg-sky-500 ${i === active ? "" : "pointer-events-none"}`}
                 >

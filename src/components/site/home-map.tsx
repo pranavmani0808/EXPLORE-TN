@@ -44,9 +44,7 @@ export function HomeMap() {
         scrollWheelZoom: false,
       });
 
-      L.control
-        .zoom({ zoomInTitle: t("Zoom in"), zoomOutTitle: t("Zoom out") })
-        .addTo(map);
+      L.control.zoom({ zoomInTitle: t("Zoom in"), zoomOutTitle: t("Zoom out") }).addTo(map);
       L.tileLayer(...mapTiles()).addTo(map);
 
       leafletMapRef.current = map;
@@ -83,7 +81,7 @@ export function HomeMap() {
         className: `custom-hero-pin-${place.slug}`,
         html: `
           <div role="button" tabindex="0" aria-label="${escapeHtml(t(place.name))} ${t("map pin")}" title="${escapeHtml(t(place.name))}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
-            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ""}
+            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;" class="map-ping"></span>' : ""}
             <div style="
               background: ${isSelected ? "#34D399" : "#0B1B33"};
               color: ${isSelected ? "#0B1B33" : "#FFFFFF"};

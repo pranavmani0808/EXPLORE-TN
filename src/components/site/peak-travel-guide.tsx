@@ -134,7 +134,9 @@ export function PeakTravelGuide() {
                   <h3 className="text-xl font-bold font-display text-slate-900">
                     {t(season.season)}
                   </h3>
-                  <p className="text-xs font-semibold text-sky-600 mt-0.5">{t(season.monthsLabel)}</p>
+                  <p className="text-xs font-semibold text-sky-600 mt-0.5">
+                    {t(season.monthsLabel)}
+                  </p>
                 </div>
 
                 {/* Recommended Spots */}

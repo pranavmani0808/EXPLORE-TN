@@ -16,7 +16,8 @@ export const Route = createFileRoute("/community")({
       { title: "Travel stories from visitors — ExploreTN" },
       {
         name: "description",
-        content: "Trip stories and photos from people who travelled in Tamil Nadu. Share yours too.",
+        content:
+          "Trip stories and photos from people who travelled in Tamil Nadu. Share yours too.",
       },
       { property: "og:title", content: "Travel stories from visitors — ExploreTN" },
       {
@@ -56,7 +57,9 @@ function CommunityPage() {
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 font-sans text-[#0B1B33] sm:px-6 sm:pt-32">
         <h1 className="text-h1 font-extrabold tracking-tight">{t("Travel stories")}</h1>
         <p className="mt-3 max-w-[60ch] text-article text-slate-700">
-          {t("Trips in Tamil Nadu, told by the people who went. Our team checks every story before it shows here.")}
+          {t(
+            "Trips in Tamil Nadu, told by the people who went. Our team checks every story before it shows here.",
+          )}
         </p>
         {!writing && (
           <button type="button" onClick={write} className={`mt-6 ${PRIMARY}`}>
@@ -95,7 +98,10 @@ function CommunityPage() {
                       {s.photo_url && (
                         <img
                           src={s.photo_url}
-                          alt={t("{subject}, photo by {name}", { subject: s.subject, name: s.author_name })}
+                          alt={t("{subject}, photo by {name}", {
+                            subject: s.subject,
+                            name: s.author_name,
+                          })}
                           loading="lazy"
                           className="mb-4 max-h-[32rem] w-full rounded-2xl object-cover"
                         />
@@ -193,7 +199,10 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
   };
 
   return (
-    <form onSubmit={send} className="max-w-xl space-y-5 rounded-2xl border border-sky-100 bg-sky-50 p-5">
+    <form
+      onSubmit={send}
+      className="max-w-xl space-y-5 rounded-2xl border border-sky-100 bg-sky-50 p-5"
+    >
       <div>
         <label htmlFor="story-place" className="text-sm font-semibold">
           {t("Which place?")}

@@ -176,7 +176,9 @@ export function Season({
                 style={{ height: `${(100 * rain!) / most}%` }}
               />
             </span>
-            <span className="mt-1 block text-caption text-slate-600">{rain} {t("mm")}</span>
+            <span className="mt-1 block text-caption text-slate-600">
+              {rain} {t("mm")}
+            </span>
           </li>
         ))}
       </ol>

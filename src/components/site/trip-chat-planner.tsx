@@ -105,7 +105,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const { isLoaded, isSignedIn } = useUser();
   const { openAuthModal } = useAuthGuard();
   const t = useT();
-  const { lang } = useLang();  /** The free plans of the day are used up; signing in lifts this. */
+  const { lang } = useLang(); /** The free plans of the day are used up; signing in lifts this. */
   const [limited, setLimited] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -141,7 +141,10 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       current,
       lang,
     });
-    return aiAnswer(text, ai ?? understandByRules(lang === "ta" ? requestInEnglish(text) : text, current));
+    return aiAnswer(
+      text,
+      ai ?? understandByRules(lang === "ta" ? requestInEnglish(text) : text, current),
+    );
   };
 
   const aiAnswer = async (text: string, ai: UnderstandResult): Promise<Answer> => {
@@ -429,7 +432,9 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                     className="mt-2 flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-sky-600 p-3 text-left hover:bg-sky-50 lg:hidden"
                   >
                     <MapIcon className="size-5 text-sky-700" aria-hidden />
-                    <span className="text-sm font-bold text-slate-900">{t("View trip details")}</span>
+                    <span className="text-sm font-bold text-slate-900">
+                      {t("View trip details")}
+                    </span>
                   </button>
                 )}
               </motion.div>
@@ -847,7 +852,8 @@ async function fetchRoad(stops: DistrictSpot[]): Promise<Road> {
 
 function TripResult({ plan }: { plan: Plan }) {
   const t = useT();
-  const dayText = useDayText();  const { destination, days } = plan;
+  const dayText = useDayText();
+  const { destination, days } = plan;
   const [view, setView] = useState<"map" | "text">("map");
   const [side, setSide] = useState<"days" | "detail">("days");
   const [start, setStart] = useState("");
@@ -980,7 +986,9 @@ function TripResult({ plan }: { plan: Plan }) {
       {createPortal(
         <div id="trip-print" className="hidden p-6 print:block">
           <style>{"@media print { body > *:not(#trip-print) { display: none !important } }"}</style>
-          <h1 className="text-2xl font-bold">{t("{destination} trip plan", { destination: destination.name })}</h1>
+          <h1 className="text-2xl font-bold">
+            {t("{destination} trip plan", { destination: destination.name })}
+          </h1>
           <p className="mb-6">
             {t("{dates}. Made with ExploreTN.", { dates: `${dates}${t(length)}` })}
           </p>
@@ -1195,7 +1203,8 @@ function Itinerary({
 }) {
   const t = useT();
   const { lang } = useLang();
-  const day = useDayText();  return (
+  const day = useDayText();
+  return (
     <div className="space-y-8">
       {days.map((stops, d) => {
         if (only !== null && only !== d) return null;
@@ -1214,12 +1223,17 @@ function Itinerary({
               )}
             </h3>
             {titles?.[d] && (
-              <p className="break-after-avoid text-sm font-semibold text-slate-800">{t(titles[d])}</p>
+              <p className="break-after-avoid text-sm font-semibold text-slate-800">
+                {t(titles[d])}
+              </p>
             )}
             {/* Drive days give their own distance and times. */}
             {road && !stops[0]?.id.startsWith("trip:") && (
               <p className="break-after-avoid text-sm text-slate-600">
-                {t("About {km} km and {minutes} of driving between stops", { km: road.km, minutes: formatDuration(road.minutes) })}
+                {t("About {km} km and {minutes} of driving between stops", {
+                  km: road.km,
+                  minutes: formatDuration(road.minutes),
+                })}
               </p>
             )}
             {!stops.length && <p className="mt-2 text-sm text-slate-600">{t("A free day.")}</p>}
@@ -1250,11 +1264,15 @@ function Itinerary({
                         />
                       )}
                       <div className="min-w-0">
-                        <h4 className="font-bold text-slate-900">{(lang === "ta" && p.nameTa) || t(p.name)}</h4>
+                        <h4 className="font-bold text-slate-900">
+                          {(lang === "ta" && p.nameTa) || t(p.name)}
+                        </h4>
                         {notes?.[p.id] && (
                           <p className="mt-1 text-sm font-medium text-sky-800">{t(notes[p.id])}</p>
                         )}
-                        <p className="mt-1 text-sm text-slate-700">{(lang === "ta" && p.descriptionTa) || t(p.description)}</p>
+                        <p className="mt-1 text-sm text-slate-700">
+                          {(lang === "ta" && p.descriptionTa) || t(p.description)}
+                        </p>
                         {hours && (
                           <p className="mt-1 text-sm text-slate-700">
                             <span className="font-semibold">{t("Hours:")}</span> {t(hours)}
