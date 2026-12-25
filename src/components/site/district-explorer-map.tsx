@@ -31,10 +31,11 @@ function computeDistrictBounds(LModule: typeof L, centerCoords: [number, number]
     }
   });
 
-  let minLat = points[0][0];
-  let maxLat = points[0][0];
-  let minLng = points[0][1];
-  let maxLng = points[0][1];
+  const seedPoint = points[0] ?? [centerCoords[0], centerCoords[1]];
+  let minLat = seedPoint[0];
+  let maxLat = seedPoint[0];
+  let minLng = seedPoint[1];
+  let maxLng = seedPoint[1];
 
   points.forEach(([lat, lng]) => {
     if (lat < minLat) minLat = lat;
@@ -201,7 +202,7 @@ export function DistrictExplorerMap({
     }
 
     const ranked = rankPlaces(filteredSpots);
-    return drawPlacePins(LModule, map, {
+    return drawPlacePins<DistrictSpot>(LModule, map, {
       groupsAt: (zoom, at) =>
         zoom >= SPLIT_ZOOM
           ? ranked.map((place) => ({ place, hidden: [] }))

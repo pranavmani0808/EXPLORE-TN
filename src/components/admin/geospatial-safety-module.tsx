@@ -87,7 +87,7 @@ export function GeospatialSafetyModule() {
     sathyamangalam: { name: "Bannari → Dhimbam 27 Hairpins", district: "Erode", distKm: 28.4, startElev: 310, endElev: 1090, hairpins: 27, networkWeakKm: 12.0, wildlifeKey: "sathyamangalam" },
   };
 
-  const activeRoute = presetRoutes[selectedRouteKey] || presetRoutes.kolli;
+  const activeRoute = presetRoutes[selectedRouteKey] ?? presetRoutes["kolli"]!;
   const elevationAnalysis = analyzeRouteElevationAndGradient(activeRoute.distKm, activeRoute.startElev, activeRoute.endElev, activeRoute.hairpins);
   const wildlifeInfo = activeRoute.wildlifeKey ? CANONICAL_WILDLIFE_CORRIDORS[activeRoute.wildlifeKey] : null;
 
@@ -167,19 +167,23 @@ export function GeospatialSafetyModule() {
 
           {/* Preset Route Selector */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-            {Object.keys(presetRoutes).map((key) => (
-              <button
-                key={key}
-                onClick={() => setSelectedRouteKey(key)}
-                className={`px-3 py-1.5 rounded-xl font-bold transition capitalize cursor-pointer ${
-                  selectedRouteKey === key
-                    ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
-                    : "bg-sky-50 border border-sky-100 text-slate-700 hover:text-slate-900"
-                }`}
-              >
-                {presetRoutes[key].name.split(" ")[0]}
-              </button>
-            ))}
+            {Object.keys(presetRoutes).map((key) => {
+              const preset = presetRoutes[key];
+              if (!preset) return null;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setSelectedRouteKey(key)}
+                  className={`px-3 py-1.5 rounded-xl font-bold transition capitalize cursor-pointer ${
+                    selectedRouteKey === key
+                      ? "bg-primary text-primary-foreground shadow-md shadow-sky-500/20"
+                      : "bg-sky-50 border border-sky-100 text-slate-700 hover:text-slate-900"
+                  }`}
+                >
+                  {preset.name.split(" ")[0]}
+                </button>
+              );
+            })}
           </div>
         </div>
 

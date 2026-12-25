@@ -9,14 +9,14 @@ const MODES: DriveMode[] = ["driving", "motorcycle", "cycling", "walking"];
 // ?stops=Name~lat~lng|Name~lat~lng (first = start, last = end).
 export const Route = createFileRoute("/drive")({
   validateSearch: (search: Record<string, unknown>) => ({
-    stops: typeof search.stops === "string" ? search.stops : undefined,
+    stops: typeof search["stops"] === "string" ? search["stops"] : undefined,
     mode:
-      typeof search.mode === "string" && (MODES as string[]).includes(search.mode)
-        ? (search.mode as DriveMode)
+      typeof search["mode"] === "string" && (MODES as string[]).includes(search["mode"])
+        ? (search["mode"] as DriveMode)
         : undefined,
     sim:
-      typeof search.sim === "string" || search.sim === 1 || search.sim === true
-        ? String(search.sim)
+      typeof search["sim"] === "string" || search["sim"] === 1 || search["sim"] === true
+        ? String(search["sim"])
         : undefined,
   }),
   head: () => ({

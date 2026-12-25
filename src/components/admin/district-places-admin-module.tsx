@@ -68,7 +68,7 @@ export function DistrictPlacesAdminModule() {
   // Set default inspect spot when district changes
   useEffect(() => {
     if (currentDistrict && currentDistrict.spots.length > 0) {
-      setInspectSpot(currentDistrict.spots[0]);
+      setInspectSpot(currentDistrict.spots[0] ?? null);
     } else {
       setInspectSpot(null);
     }
@@ -154,6 +154,7 @@ export function DistrictPlacesAdminModule() {
 
   const handleSaveSpot = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!currentDistrict) return;
     if (!formData.name) {
       toast.error("Please provide a name for this place.");
       return;
@@ -231,6 +232,7 @@ export function DistrictPlacesAdminModule() {
   };
 
   const handleDeleteSpot = async (spot: DistrictSpot) => {
+    if (!currentDistrict) return;
     if (!confirm(`Are you sure you want to delete "${spot.name}" from ${currentDistrict.name}?`)) {
       return;
     }
@@ -259,7 +261,7 @@ export function DistrictPlacesAdminModule() {
 
     if (inspectSpot?.id === spot.id) {
       const remaining = currentDistrict.spots.filter((s) => s.id !== spot.id);
-      setInspectSpot(remaining.length > 0 ? remaining[0] : null);
+      setInspectSpot(remaining[0] ?? null);
     }
   };
 
@@ -268,12 +270,14 @@ export function DistrictPlacesAdminModule() {
     try {
       await SupabaseDatabaseRepository.seedCanonicalPlacesToSupabase();
       toast.success("Refreshed the place list. Saving places to the database is done in the Admin console.");
-    } catch (err) {
+    } catch {
       toast.error("Failed to sync district tables to Supabase.");
     } finally {
       setIsSyncingSupabase(false);
     }
   };
+
+  if (!currentDistrict) return null;
 
   return (
     <div className="space-y-6 text-slate-800">

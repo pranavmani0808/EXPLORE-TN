@@ -71,8 +71,37 @@ function mapDbCategoryToSpotCategory(cat: string): DistrictSpot["category"] {
 
 const AROUND_STATES = ["Kerala", "Karnataka", "Andhra Pradesh", "Puducherry"];
 
+/** Raw database row shape across places_<district> and places_around tables. */
+interface SupabasePlaceRow {
+  id?: string;
+  slug?: string;
+  name: string;
+  category?: string | null;
+  description?: string | null;
+  address?: string | null;
+  latitude?: number | string | null;
+  longitude?: number | string | null;
+  entry_fee?: string | null;
+  timings?: string | null;
+  best_season?: string | null;
+  best_season_ta?: string | null;
+  how_to_reach?: string | null;
+  how_to_reach_ta?: string | null;
+  tags?: string[] | null;
+  image_url?: string | null;
+  state?: string | null;
+  name_ta?: string | null;
+  description_ta?: string | null;
+  facts_checked_at?: string | null;
+  facts_source_url?: string | null;
+  image_author?: string | null;
+  image_license?: string | null;
+  image_source_url?: string | null;
+  is_listed?: boolean | null;
+}
+
 /** The stored state, or the one its address ends with. Rows with neither are in a Tamil Nadu district table. */
-function stateOf(row: any): string {
+function stateOf(row: SupabasePlaceRow): string {
   const address: string = row.address ?? "";
   return row.state || AROUND_STATES.find((s) => address.includes(s)) || "Tamil Nadu";
 }
@@ -82,13 +111,13 @@ function stateOf(row: any): string {
  * The ratings, review counts, timings and "verified" flags in these tables have no source, so they are left
  * out. Timings and fees show once `facts_source_url` says where they came from.
  */
-export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
+export function mapSupabaseRowToDistrictSpot(row: SupabasePlaceRow): DistrictSpot {
   const sourced = !!row.facts_source_url;
   // Churches and mosques are not temples, whatever column they are filed under.
   const category: string | undefined =
     CATEGORY_FIX[currentSlug(row.slug ?? "")] ?? worshipKind(row) ?? row.category ?? undefined;
   return {
-    id: currentSlug(row.slug || row.id),
+    id: currentSlug(row.slug || row.id || ""),
     name: row.name,
     category: mapDbCategoryToSpotCategory(category ?? ""),
     categoryLabel: getKindLabel(category),
@@ -129,11 +158,14 @@ async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> 
     .order("name");
   if (error) throw new Error(error.message);
   return (data ?? [])
-    .filter((row) => row.is_listed !== false)
-    .map((row) => ({
-      ...mapSupabaseRowToDistrictSpot(row),
-      district: DISTRICT_FIX[row.slug] ?? AROUND_DISTRICT[row.slug] ?? districtSlug,
-    }));
+    .filter((row: SupabasePlaceRow) => row.is_listed !== false)
+    .map((row: SupabasePlaceRow) => {
+      const key = row.slug ?? "";
+      return {
+        ...mapSupabaseRowToDistrictSpot(row),
+        district: DISTRICT_FIX[key] ?? AROUND_DISTRICT[key] ?? districtSlug,
+      };
+    });
 }
 
 /** One entry per page: rows that share a slug after redirects become one, with the longer text and a photo. */

@@ -29,7 +29,7 @@ const p = (name: string, dbCategory: string, lat: number, lng: number, timings?:
   dbCategory,
   latitude: lat,
   longitude: lng,
-  timings,
+  ...(timings ? { timings } : {}),
   address: "",
   district: "x",
 });
@@ -44,12 +44,12 @@ const all = [
 ];
 const names = (days: number, interests: string[] = []) =>
   planDays(all, ooty, days, interests).map((d) => d.map((x) => x.name));
-const one = names(1)[0];
+const one = names(1)[0] ?? [];
 assert.equal(one.length, 3);
 assert(!one.includes("Cafe") && !one.includes("Lake, unchecked"));
 assert.deepEqual(names(2).flat().sort(), ["Cafe", "Falls", "Garden", "Lake", "Sanctuary"]);
 assert(names(2).every((d) => d[2] !== "Sanctuary"));
-assert(names(1, ["market"])[0].includes("Cafe"));
+assert(names(1, ["market"])[0]?.includes("Cafe"));
 assert.equal(names(7).length, 7);
 assert.deepEqual(planDays([], ooty, 2, []), [[], []]);
 

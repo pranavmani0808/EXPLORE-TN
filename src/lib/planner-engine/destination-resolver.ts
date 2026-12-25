@@ -206,22 +206,21 @@ export interface ResolvedDestinationResult {
 function levenshtein(a: string, b: string): number {
   const matrix: number[][] = [];
   for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+  const row0 = (matrix[0] ??= []);
+  for (let j = 0; j <= a.length; j++) row0[j] = j;
 
   for (let i = 1; i <= b.length; i++) {
+    const row = (matrix[i] ??= []);
+    const prev = matrix[i - 1] ?? [];
     for (let j = 1; j <= a.length; j++) {
       if (b.charAt(i - 1) === a.charAt(j - 1)) {
-        matrix[i][j] = matrix[i - 1][j - 1];
+        row[j] = prev[j - 1] ?? 0;
       } else {
-        matrix[i][j] = Math.min(
-          matrix[i - 1][j - 1] + 1,
-          matrix[i][j - 1] + 1,
-          matrix[i - 1][j] + 1
-        );
+        row[j] = Math.min((prev[j - 1] ?? 0) + 1, (row[j - 1] ?? 0) + 1, (prev[j] ?? 0) + 1);
       }
     }
   }
-  return matrix[b.length][a.length];
+  return matrix[b.length]?.[a.length] ?? 0;
 }
 
 export function resolveDestination(rawInput: string): ResolvedDestinationResult {
@@ -238,7 +237,7 @@ export function resolveDestination(rawInput: string): ResolvedDestinationResult 
 
   // 0. Extract explicit target destination from "to <dest>" patterns if full prompt was passed
   const toMatch = lower.match(/(?:to|in|around)\s+([a-z\s]+?)(?=\s+(starting|from|focused|via|with|for|\d+|$))/i);
-  if (toMatch && toMatch[1].trim()) {
+  if (toMatch?.[1]?.trim()) {
     const target = toMatch[1].trim();
     if (target.length > 2 && target !== lower) {
       if (TYPO_DICTIONARY[target]) return buildResolvedResult(TYPO_DICTIONARY[target], clean);

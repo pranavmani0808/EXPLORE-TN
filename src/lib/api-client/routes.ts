@@ -61,9 +61,11 @@ export class RouteApiRepository {
         if (json.data && json.data.geometry && json.data.geometry.coordinates) {
           const rawCoords: number[][] = json.data.geometry.coordinates;
           // Ensure coordinates are [lat, lng]
-          const formattedCoords: number[][] = rawCoords.map((c) =>
-            c[0] < 40 && c[1] > 60 ? [c[0], c[1]] : [c[1], c[0]]
-          );
+          const formattedCoords: number[][] = rawCoords.map((c) => {
+            const a = c[0] ?? 0;
+            const b = c[1] ?? 0;
+            return a < 40 && b > 60 ? [a, b] : [b, a];
+          });
           return {
             ...json.data,
             summary: {
@@ -96,7 +98,9 @@ export class RouteApiRepository {
     let seconds = 0;
     const osrmPolyline: number[][] = []; // [lat, lng] for Leaflet
     for (let i = 1; i < points.length; i++) {
-      const [from, to] = [points[i - 1], points[i]];
+      const from = points[i - 1];
+      const to = points[i];
+      if (!from || !to) continue;
       const res = await fetch(
         `https://router.project-osrm.org/route/v1/${osrmProfile}/${from.longitude},${from.latitude};${to.longitude},${to.latitude}?overview=full&geometries=geojson`
       );

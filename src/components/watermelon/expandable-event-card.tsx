@@ -9,7 +9,7 @@ interface ExpandableCardProps {
 }
 
 export default function ExpandableEventCard({
-  imageSrc = "https://assets.watermelon.sh/event.avif",
+  imageSrc = "/illustrations/temple.webp",
   title = "Neon Nights Festival",
   description = "Experience the ultimate electronic music festival with top DJs and immersive visual arts.",
   content

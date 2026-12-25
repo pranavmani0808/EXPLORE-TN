@@ -170,7 +170,7 @@ export function PlaceGuideView({
                 onError={() => setImageFailed(true)}
                 className="aspect-[4/3] w-full rounded-2xl bg-sky-100 object-cover sm:aspect-[3/2]"
               />
-              {photo && !imageFailed && (photo.source || photo.author || photo.license) && (
+              {photo && !imageFailed && (photo.source || photo.author || photo.license) ? (
                 <figcaption className="mt-2 text-caption text-slate-600">
                   {photoShows(photo.url) && `${t(photoShows(photo.url))}. `}
                   {t("Photo")}:{" "}
@@ -182,6 +182,10 @@ export function PlaceGuideView({
                     photo.author || t("Wikimedia Commons")
                   )}
                   {photo.license && `, ${photo.license}`}
+                </figcaption>
+              ) : (
+                <figcaption className="mt-2 text-caption text-slate-500">
+                  {t("Category illustration · No verified photo yet")}
                 </figcaption>
               )}
             </figure>

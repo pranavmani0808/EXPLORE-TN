@@ -7,12 +7,14 @@ const description =
 
 export const Route = createFileRoute("/planner")({
   // Links from other pages name a destination; older shared links carry a whole prompt.
-  validateSearch: (search: Record<string, unknown>): { destination?: string; prompt?: string } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { destination?: string | undefined; prompt?: string | undefined } => {
     const text = (value: unknown) =>
       String(value ?? "")
         .trim()
         .slice(0, 200) || undefined;
-    return { destination: text(search.destination), prompt: text(search.prompt) };
+    return { destination: text(search["destination"]), prompt: text(search["prompt"]) };
   },
   head: () => ({
     meta: [
@@ -31,7 +33,7 @@ function PlannerPage() {
   const ask = prompt ?? destination?.replace(/ *\(.*?\)/g, "");
   return (
     <AppShell>
-      <TripChatPlanner key={ask} ask={ask} />
+      <TripChatPlanner key={ask ?? ""} ask={ask} />
     </AppShell>
   );
 }

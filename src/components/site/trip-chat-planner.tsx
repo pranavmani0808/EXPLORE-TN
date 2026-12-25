@@ -83,7 +83,7 @@ type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
 
 const DAY_COLORS = ["#2563eb", "#0369A1", "#7c3aed", "#c2410c", "#be185d", "#0369A1"];
-const dayColor = (d: number) => DAY_COLORS[d % DAY_COLORS.length];
+const dayColor = (d: number) => DAY_COLORS[d % DAY_COLORS.length] ?? "#2563eb";
 const SLOT_ICONS = [Sunrise, CloudSun, Moon];
 /** The label and icon of a stop: its clock time on a drive, else morning, afternoon or evening. */
 function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>) {
@@ -100,7 +100,7 @@ const FIRST_IDEAS = [
 ];
 
 /** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
-export function TripChatPlanner({ ask }: { ask?: string }) {
+export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
   const queryClient = useQueryClient();
   const { isLoaded, isSignedIn } = useUser();
   const { openAuthModal } = useAuthGuard();
@@ -392,6 +392,13 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     send(input);
   };
 
+  const lastPlanIdx = (() => {
+    for (let k = messages.length - 1; k >= 0; k--) {
+      if (messages[k]?.plan) return k;
+    }
+    return -1;
+  })();
+
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -425,7 +432,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                 >
                   {t(m.text)}
                 </p>
-                {m.plan && i === messages.findLastIndex((x) => x.plan) && (
+                {m.plan && i === lastPlanIdx && (
                   <button
                     type="button"
                     onClick={() => result.current?.scrollIntoView({ block: "start" })}
@@ -1079,7 +1086,7 @@ function TripMap({
   onDay,
 }: {
   plan: Plan;
-  roads?: Road[];
+  roads?: Road[] | undefined;
   day: number | null;
   onDay: (day: number | null) => void;
 }) {
@@ -1105,7 +1112,7 @@ function TripMap({
     <div className="relative h-[45svh] min-h-72 lg:h-auto">
       <Map
         key={planId}
-        center={[all[0].latitude, all[0].longitude]}
+        center={[all[0]?.latitude ?? 11.0, all[0]?.longitude ?? 78.6]}
         zoom={11}
         fitPoints={points}
         fitMaxZoom={14}
@@ -1120,7 +1127,7 @@ function TripMap({
             stops.length > 1 && (
               <MapRoute
                 key={d}
-                coordinates={lines[d]}
+                coordinates={lines[d] ?? []}
                 color={dayColor(d)}
                 casingColor="#ffffff"
                 weight={4}
@@ -1193,10 +1200,10 @@ function Itinerary({
   times,
 }: {
   days: DistrictSpot[][];
-  notes?: Record<string, string>;
-  titles?: string[];
-  times?: Record<string, string>;
-  roads?: Road[];
+  notes?: Record<string, string> | undefined;
+  titles?: string[] | undefined;
+  times?: Record<string, string> | undefined;
+  roads?: Road[] | undefined;
   firstDay: Date | null;
   only?: number | null;
   photos?: boolean;

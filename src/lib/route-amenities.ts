@@ -11,7 +11,7 @@ export type RouteAmenity = {
   id: string;
   kind: AmenityKind;
   name: string;
-  brand?: string;
+  brand?: string | undefined;
   lat: number;
   lng: number;
   /** Metres from the route start to the point of the route nearest this place. */
@@ -19,8 +19,8 @@ export type RouteAmenity = {
   /** Metres from that point of the road to the place. */
   offRoad: number;
   /** A fuel station that says it has toilets. */
-  hasToilets?: boolean;
-  open24?: boolean;
+  hasToilets?: boolean | undefined;
+  open24?: boolean | undefined;
 };
 
 const ENDPOINTS = [
@@ -41,17 +41,19 @@ function corridorPoints(
   const pts: [number, number][] = [];
   let next = from;
   for (let i = 0; i < route.coords.length; i++) {
-    const d = route.cum[i];
-    if (d < from) continue;
+    const d = route.cum[i] ?? 0;
+    const pt = route.coords[i];
+    if (!pt || d < from) continue;
     if (d > to) break;
     if (d >= next) {
-      pts.push(route.coords[i]);
+      pts.push(pt);
       next = d + every;
     }
   }
   const lastIdx = route.cum.findIndex((d) => d > to);
   const last = route.coords[lastIdx === -1 ? route.coords.length - 1 : lastIdx];
-  if (last && (!pts.length || haversine(pts[pts.length - 1], last) > 200)) pts.push(last);
+  const lastPt = pts[pts.length - 1];
+  if (last && (!lastPt || haversine(lastPt, last) > 200)) pts.push(last);
   return pts;
 }
 
@@ -65,14 +67,14 @@ type OverpassElement = {
 };
 
 function kindOf(tags: Record<string, string>): AmenityKind | null {
-  if (tags.amenity === "fuel") return "fuel";
-  if (tags.amenity === "toilets") return "restroom";
-  if (tags.amenity === "charging_station") return "ev";
+  if (tags["amenity"] === "fuel") return "fuel";
+  if (tags["amenity"] === "toilets") return "restroom";
+  if (tags["amenity"] === "charging_station") return "ev";
   return null;
 }
 
 function labelFor(kind: AmenityKind, tags: Record<string, string>): string {
-  const name = tags["name:en"] || tags.name || tags.brand || tags.operator;
+  const name = tags["name:en"] || tags["name"] || tags["brand"] || tags["operator"];
   if (name) return name;
   return kind === "fuel" ? "Fuel station" : kind === "ev" ? "EV charging" : "Public restroom";
 }
@@ -104,7 +106,7 @@ nwr${around}["amenity"="charging_station"];
       const res = await fetch(url, {
         method: "POST",
         body: new URLSearchParams({ data: q }),
-        signal,
+        ...(signal ? { signal } : {}),
       });
       if (!res.ok) throw new Error(`Overpass ${res.status}`);
       json = await res.json();
@@ -123,21 +125,21 @@ nwr${around}["amenity"="charging_station"];
     const lat = el.lat ?? el.center?.lat;
     const lng = el.lon ?? el.center?.lon;
     if (!kind || lat == null || lng == null) continue;
-    if (tags.access === "private" || tags.access === "no") continue;
+    if (tags["access"] === "private" || tags["access"] === "no") continue;
     const s = snapToRoute(route, [lat, lng], 0);
     if (s.offRoute > CORRIDOR_METRES * 1.2) continue;
     out.push({
       id: `${el.type}/${el.id}`,
       kind,
       name: labelFor(kind, tags),
-      brand: tags.brand && tags.brand !== tags.name ? tags.brand : undefined,
+      brand: tags["brand"] && tags["brand"] !== tags["name"] ? tags["brand"] : undefined,
       lat,
       lng,
       along: s.along,
       offRoad: s.offRoute,
       hasToilets:
-        kind === "fuel" && (tags.toilets === "yes" || tags["toilets:access"] === "customers"),
-      open24: tags.opening_hours === "24/7",
+        kind === "fuel" && (tags["toilets"] === "yes" || tags["toilets:access"] === "customers"),
+      open24: tags["opening_hours"] === "24/7",
     });
   }
   return out.sort((a, b) => a.along - b.along);

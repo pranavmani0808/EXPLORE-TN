@@ -8,14 +8,17 @@ const d = (a: Pt, b: Pt) => Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos
  */
 export function orderStops<T extends Pt>(points: T[], max: number, start?: Pt | null): T[] {
   const rest = [...points];
-  if (rest.length === 0) return [];
-  let cur: Pt = start ?? rest[0];
+  const first = rest[0];
+  if (!first) return [];
+  let cur: Pt = start ?? first;
   const out: T[] = [];
   while (rest.length && out.length < max) {
     let best = 0;
-    rest.forEach((p, i) => d(p, cur) < d(rest[best], cur) && (best = i));
-    cur = rest.splice(best, 1)[0];
-    out.push(cur as T);
+    rest.forEach((p, i) => d(p, cur) < d(rest[best]!, cur) && (best = i));
+    const next = rest.splice(best, 1)[0];
+    if (!next) break;
+    cur = next;
+    out.push(next);
   }
   // 2-opt on the open path; `start` (if given) is a fixed anchor before out[0].
   const path: Pt[] = start ? [start, ...out] : out;
@@ -24,8 +27,12 @@ export function orderStops<T extends Pt>(points: T[], max: number, start?: Pt | 
     improved = false;
     for (let i = fixed; i < path.length - 1; i++) {
       for (let j = i + 1; j < path.length; j++) {
-        const before = (i > 0 ? d(path[i - 1], path[i]) : 0) + (j + 1 < path.length ? d(path[j], path[j + 1]) : 0);
-        const after = (i > 0 ? d(path[i - 1], path[j]) : 0) + (j + 1 < path.length ? d(path[i], path[j + 1]) : 0);
+        const before =
+          (i > 0 ? d(path[i - 1]!, path[i]!) : 0) +
+          (j + 1 < path.length ? d(path[j]!, path[j + 1]!) : 0);
+        const after =
+          (i > 0 ? d(path[i - 1]!, path[j]!) : 0) +
+          (j + 1 < path.length ? d(path[i]!, path[j + 1]!) : 0);
         if (after + 1e-9 < before) {
           path.splice(i, j - i + 1, ...path.slice(i, j + 1).reverse());
           improved = true;

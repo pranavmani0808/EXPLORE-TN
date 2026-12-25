@@ -112,8 +112,8 @@ function FollowPage() {
     const L = Lref.current;
     const map = mapRef.current;
     if (!mapReady || !L || !map || !data) return;
-    if (data.dest_lat != null && data.dest_lng != null && !layers.current.dest) {
-      layers.current.dest = L.marker([data.dest_lat, data.dest_lng], {
+    if (data.dest_lat != null && data.dest_lng != null && !layers.current["dest"]) {
+      layers.current["dest"] = L.marker([data.dest_lat, data.dest_lng], {
         icon: L.divIcon({
           className: "",
           iconSize: [0, 0],
@@ -127,14 +127,14 @@ function FollowPage() {
     const html = `<div style="transform:translate(-50%,-50%) rotate(${data.heading ?? 0}deg);width:44px;height:44px;display:flex;align-items:center;justify-content:center">
       <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="rgba(59,130,246,.18)"/>
       <path d="M22 6 L33 34 L22 28 L11 34 Z" fill="#2563eb" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg></div>`;
-    if (!layers.current.car) {
-      layers.current.car = L.marker(here, {
+    if (!layers.current["car"]) {
+      layers.current["car"] = L.marker(here, {
         icon: L.divIcon({ className: "", html, iconSize: [0, 0] }),
         zIndexOffset: 1000,
       }).addTo(map);
     } else {
-      layers.current.car.setLatLng(here);
-      layers.current.car.setIcon(L.divIcon({ className: "", html, iconSize: [0, 0] }));
+      layers.current["car"].setLatLng(here);
+      layers.current["car"].setIcon(L.divIcon({ className: "", html, iconSize: [0, 0] }));
     }
     if (!fittedRef.current && data.dest_lat != null && data.dest_lng != null) {
       fittedRef.current = true;

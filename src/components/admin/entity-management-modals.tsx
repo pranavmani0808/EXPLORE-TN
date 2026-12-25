@@ -417,7 +417,12 @@ export function UserManagementModal({ isOpen, onClose }: ModalProps) {
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-sky-100 font-mono">
                   {filteredUsers.map((u) => {
-                    const isSelf = currentUser && (u.id === currentUser.id || u.name === currentUser.name || u.email === currentUser.email);
+                    const isSelf = Boolean(
+                      currentUser &&
+                        (u.id === currentUser.id ||
+                          u.name === currentUser.name ||
+                          u.email === currentUser.email),
+                    );
 
                     return (
                       <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-sky-50">
@@ -528,8 +533,8 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
 
   useEffect(() => {
     if (selectedPlace) {
-      setLat(selectedPlace.coordinates[0].toString());
-      setLng(selectedPlace.coordinates[1].toString());
+      setLat(selectedPlace.latitude.toString());
+      setLng(selectedPlace.longitude.toString());
     }
   }, [selectedPlace]);
 
@@ -560,18 +565,26 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
       slug: newPlaceName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       name: newPlaceName,
       district: newPlaceDistrict,
-      category: newPlaceCategory as any,
+      category: newPlaceCategory as Place["category"],
       tagline: newPlaceTagline || "Scenic mountain destination",
-      description: `Scenic ${newPlaceCategory} destination located in ${newPlaceDistrict} district, Tamil Nadu. Provenance verified by ${currentUser?.name || "Pranav"}.`,
-      coordinates: [parsedLat, parsedLng],
-      elevation: "1,200m MSL",
-      nearestTown: newPlaceDistrict,
-      bestMonths: ["Oct", "Nov", "Dec", "Jan", "Feb"],
+      story: `Scenic ${newPlaceCategory} destination located in ${newPlaceDistrict} district, Tamil Nadu. Provenance verified by ${currentUser?.name || "Pranav"}.`,
+      difficulty: "Moderate",
+      bestSeason: "Oct – Feb",
+      roadCondition: "",
+      parking: "",
+      entryFee: "",
+      timings: "",
+      safety: "Verified post-monsoon accessibility.",
+      weather: "",
+      tips: ["Trekking", "Photography", "Sightseeing"],
+      nearbyFood: [],
+      nearbyFuel: [],
+      x: 50,
+      y: 50,
+      coords: [parsedLat, parsedLng],
+      latitude: parsedLat,
+      longitude: parsedLng,
       image: "",
-      heroImage: "",
-      activities: ["Trekking", "Photography", "Sightseeing"],
-      seasonalNotes: "Verified post-monsoon accessibility.",
-      permitRequired: false,
     };
 
     const updated = [newPlace, ...placesList];
@@ -759,7 +772,7 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
                   VERIFIED DESTINATION
                 </span>
                 <h3 className="text-xl font-extrabold mt-1">{selectedPlace.name}</h3>
-                <p className="text-xs font-mono text-slate-300">{selectedPlace.district} District • {selectedPlace.elevation}</p>
+                <p className="text-xs font-mono text-slate-300">{selectedPlace.district} District</p>
               </div>
             </div>
 
@@ -788,11 +801,11 @@ export function PlacesManagerModal({ isOpen, onClose }: ModalProps) {
               {activePlaceTab === "overview" && (
                 <div className="space-y-2 font-sans">
                   <p className="text-sm font-semibold text-slate-800 dark:text-slate-800">{selectedPlace.tagline}</p>
-                  <p className="text-xs text-slate-600">{selectedPlace.description}</p>
+                  <p className="text-xs text-slate-600">{selectedPlace.story}</p>
                   <div className="pt-2 font-mono text-xs space-y-1">
                     <p><strong>Source / Provenance:</strong> <span className="text-sky-600 font-bold">Official Tourism Board & Forest Dept</span></p>
                     <p><strong>Category:</strong> {selectedPlace.category}</p>
-                    <p><strong>Best Time:</strong> {selectedPlace.bestMonths.join(", ")}</p>
+                    <p><strong>Best Time:</strong> {selectedPlace.bestSeason || "Year-round"}</p>
                   </div>
                 </div>
               )}

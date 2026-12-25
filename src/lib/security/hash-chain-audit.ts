@@ -53,7 +53,9 @@ export function getChainedAuditLogs(): ChainedAuditLogEntry[] {
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(inMemoryChain));
-      } catch {}
+      } catch {
+        // Storage quota / privacy mode fallback
+      }
     }
   }
 
@@ -96,9 +98,9 @@ export function recordChainedAuditLog(params: {
   entityType: AuditEntityType;
   entityId: string;
   entityName: string;
-  details?: string;
-  beforeData?: Record<string, any>;
-  afterData?: Record<string, any>;
+  details?: string | undefined;
+  beforeData?: Record<string, unknown> | undefined;
+  afterData?: Record<string, unknown> | undefined;
   severity?: SecuritySeverity;
   signWithRole?: string;
 }): ChainedAuditLogEntry {
@@ -148,7 +150,9 @@ export function recordChainedAuditLog(params: {
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedChain));
-    } catch {}
+    } catch {
+      // Storage quota / privacy mode fallback
+    }
   }
 
   return fullEntry;
@@ -174,7 +178,9 @@ export function verifyAuditChain(): {
 
   for (let i = 0; i < chronological.length; i++) {
     const entry = chronological[i];
-    const expectedPrevHash = i === 0 ? GENESIS_HASH : chronological[i - 1].currentHash;
+    if (!entry) continue;
+    const prevEntry = i > 0 ? chronological[i - 1] : undefined;
+    const expectedPrevHash = i === 0 ? GENESIS_HASH : (prevEntry?.currentHash ?? GENESIS_HASH);
 
     if (entry.previousHash !== expectedPrevHash) {
       return {

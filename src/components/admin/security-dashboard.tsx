@@ -32,9 +32,6 @@ import { toast } from "sonner";
 import { getCurrentAuthUser } from "@/lib/auth-rbac";
 
 export function SecurityDashboardModule() {
-  // SSR guard: localStorage and crypto are browser-only; return null on server render
-  if (typeof window === "undefined") return null;
-
   const [status, setStatus] = useState<CainSecurityStatus | null>(null);
   const [auditLogs, setAuditLogs] = useState<ChainedAuditLogEntry[]>([]);
   const [chainValidation, setChainValidation] = useState<{
@@ -52,8 +49,11 @@ export function SecurityDashboardModule() {
   const [isVerifyingMfa, setIsVerifyingMfa] = useState(false);
 
   useEffect(() => {
-    refreshSecurityState();
+    if (typeof window !== "undefined") refreshSecurityState();
   }, []);
+
+  // SSR guard: localStorage and crypto are browser-only; return null on server render
+  if (typeof window === "undefined") return null;
 
   function refreshSecurityState() {
     const s = getCainSecurityStatus();

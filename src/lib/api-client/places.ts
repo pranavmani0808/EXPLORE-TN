@@ -144,25 +144,14 @@ export class PlaceApiRepository {
       const place = await SupabaseDatabaseRepository.getPlaceBySlug(slug);
       if (place) {
         return {
-          place: {
-            id: place.id,
-            canonicalName: place.name,
-            name: place.name,
-            slug: place.slug,
-            district: place.district,
-            state: "Tamil Nadu",
-            country: "India",
-            latitude: place.latitude,
-            longitude: place.longitude,
-            categories: [place.category.toLowerCase() as any],
-            primaryCategory: place.category.toLowerCase() as any,
-            tagline: place.tagline || "",
-            description: place.description,
-            image: place.image_url || "",
-            tags: place.tags || [],
-          },
-          nearbyPlaces: [],
-          recommendedRoutes: [],
+          tripId: `trip-${place.id}`,
+          origin: place.district,
+          destination: place.name,
+          itinerary: [],
+          gpxTrackUrl: "",
+          emergencyContacts: [],
+          weatherForecast: "",
+          traceId: `place-${place.slug}`,
         };
       }
     } catch (err) {

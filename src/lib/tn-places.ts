@@ -82,7 +82,7 @@ function namesOf(row: Row): string[] {
   return names;
 }
 
-const title = (s: string) => s[0].toUpperCase() + s.slice(1);
+const title = (s: string) => (s[0] ? s[0].toUpperCase() + s.slice(1) : "");
 
 /**
  * Best matches first; on a tie the site's own places, then cities, towns and villages.
@@ -115,7 +115,7 @@ export function suggestPlaces(
       place: {
         id: `osm-${lat},${lng}`,
         name,
-        sublabel: `${title(list!.kinds[kind])} · ${list!.districts[district]} district`,
+        sublabel: `${title(list?.kinds[kind] ?? "")} · ${list?.districts[district] ?? ""} district`,
         lat,
         lng,
       },

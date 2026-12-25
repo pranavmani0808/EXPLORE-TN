@@ -409,8 +409,8 @@ const eventsChannel = typeof window !== "undefined"
 if (eventsChannel) {
   eventsChannel
     .on("broadcast", { event: "event_sync" }, (payload) => {
-      if (payload.payload) {
-        const { customEvents, deletedIds } = payload.payload;
+      if (payload["payload"]) {
+        const { customEvents, deletedIds } = payload["payload"];
         if (Array.isArray(customEvents)) {
           localStorage.setItem("etn_custom_events", JSON.stringify(customEvents));
         }
@@ -463,7 +463,9 @@ export function getEventsList(): ExploreTNEvent[] {
 
     const combined = [...custom, ...EXPLORE_TN_EVENTS];
     return combined.filter((e) => !deletedIds.includes(e.id) && isListed(e));
-  } catch {}
+  } catch {
+    /* ignore localStorage parse error */
+  }
   return EXPLORE_TN_EVENTS;
 }
 

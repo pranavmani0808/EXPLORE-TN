@@ -1,7 +1,11 @@
 export type UserRole =
   | "guest"
   | "explorer" // Registered User (Traveler)
+  | "beta_tester" // Beta Preview Traveler
   | "scout" // Local Contributor
+  | "place_manager" // Place Catalog Manager
+  | "route_manager" // Route Network Manager
+  | "community_manager" // Community Moderator Manager
   | "moderator" // Community & Content Safety
   | "content_editor" // Editorial Management
   | "support_agent" // Helpdesk & User Queries
@@ -52,6 +56,20 @@ export interface UserProfile {
 export const PERMISSION_MATRIX: Record<UserRole, Permission[]> = {
   guest: [],
   explorer: [],
+  beta_tester: [],
+  place_manager: [
+    "manage_places",
+    "can_create_place",
+    "can_edit_place",
+    "can_verify_place",
+    "approve_crawler_data",
+  ],
+  route_manager: ["manage_routes", "can_publish_route", "can_manage_weather"],
+  community_manager: [
+    "manage_reviews",
+    "can_moderate_community",
+    "can_manage_helpdesk",
+  ],
   scout: ["can_contribute_scout"],
   moderator: ["manage_reviews", "can_moderate_community"],
   content_editor: [

@@ -1011,14 +1011,15 @@ const RAIL_GRAPH: Record<string, string[]> = {};
 for (const corridor of TN_RAIL_TRACK_CORRIDORS) {
   for (let i = 0; i < corridor.stations.length; i++) {
     const curr = corridor.stations[i];
-    if (!RAIL_GRAPH[curr]) RAIL_GRAPH[curr] = [];
+    if (!curr) continue;
+    const bucket = (RAIL_GRAPH[curr] ??= []);
     if (i > 0) {
       const prev = corridor.stations[i - 1];
-      if (!RAIL_GRAPH[curr].includes(prev)) RAIL_GRAPH[curr].push(prev);
+      if (prev && !bucket.includes(prev)) bucket.push(prev);
     }
     if (i < corridor.stations.length - 1) {
       const next = corridor.stations[i + 1];
-      if (!RAIL_GRAPH[curr].includes(next)) RAIL_GRAPH[curr].push(next);
+      if (next && !bucket.includes(next)) bucket.push(next);
     }
   }
 }
@@ -1101,6 +1102,7 @@ export function calculateRailwayTrackGeometry(
   for (let i = 0; i < trackCoords.length - 1; i++) {
     const p1 = trackCoords[i];
     const p2 = trackCoords[i + 1];
+    if (!p1 || !p2) continue;
     const dLat = (p2[0] - p1[0]) * 111;
     const dLng = (p2[1] - p1[1]) * 105;
     distKm += Math.sqrt(dLat * dLat + dLng * dLng);

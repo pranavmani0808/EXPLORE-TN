@@ -66,12 +66,12 @@ export const Route = createFileRoute("/places")({
   validateSearch: (
     search: Record<string, unknown>,
   ): { q?: string; interest?: InterestKey; worship?: WorshipKey | undefined } => {
-    const q = String(search.q ?? "")
+    const q = String(search["q"] ?? "")
       .trim()
       .slice(0, 80);
-    const interest = findInterest(String(search.interest ?? ""))?.key;
+    const interest = findInterest(String(search["interest"] ?? ""))?.key;
     const worship =
-      interest === "temples" ? findWorship(String(search.worship ?? ""))?.key : undefined;
+      interest === "temples" ? findWorship(String(search["worship"] ?? ""))?.key : undefined;
     return { ...(q && { q }), ...(interest && { interest }), ...(worship && { worship }) };
   },
   head: ({ match }) => {
@@ -416,7 +416,7 @@ function PlacesPage() {
             {interest && (
               <Link
                 to="/places"
-                search={{ q }}
+                search={q ? { q } : {}}
                 className="mt-8 inline-flex min-h-11 items-center font-semibold text-sky-700 hover:underline"
               >
                 {t("Show all kinds of places around {town}", { town: destination.name })}
@@ -525,8 +525,8 @@ function Hero({
   children,
 }: {
   compact: boolean;
-  image?: string;
-  caption?: string;
+  image?: string | undefined;
+  caption?: string | undefined;
   eyebrow: string;
   title: string;
   description: string;
@@ -538,7 +538,7 @@ function Hero({
     image && !firstFailed
       ? [{ src: image, caption: caption ?? "" }]
       : image
-        ? [HERO_SLIDES[0]]
+        ? [HERO_SLIDES[0]!]
         : HERO_SLIDES;
   // Only rotate to a photo once it has loaded, so a slow or blocked one never leaves a blank hero.
   const [ready, setReady] = useState<string[]>([]);
@@ -549,7 +549,7 @@ function Hero({
     const t = window.setInterval(() => setIndex((i) => i + 1), 6500);
     return () => window.clearInterval(t);
   }, [slides.length]);
-  const active = slides[index % slides.length];
+  const active = slides[index % Math.max(1, slides.length)];
 
   return (
     <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-8 sm:pt-28">
@@ -715,7 +715,8 @@ function NearbySuggestions({
     if (stored.coords && stored.city !== DEFAULT_USER_LOCATION.city) {
       setNear({ name: "you", centre: stored.coords });
     } else if (home.isConfigured) {
-      const found = findDestination(home.name.split(",")[0].trim());
+      const firstTownWord = (home.name.split(",")[0] ?? "").trim();
+      const found = findDestination(firstTownWord);
       if (found.centre) setNear({ name: found.name, centre: found.centre });
     }
   }, []);
@@ -736,11 +737,10 @@ function NearbySuggestions({
     () =>
       byQuality(
         picked
-          ? spots.filter((s) =>
-              worship
-                ? s.dbCategory === findWorship(worship)!.kind
-                : (picked.cats as readonly string[]).includes(s.dbCategory ?? ""),
-            )
+          ? spots.filter((s) => {
+              const w = worship ? findWorship(worship)?.kind : undefined;
+              return w ? s.dbCategory === w : (picked.cats as readonly string[]).includes(s.dbCategory ?? "");
+            })
           : spots,
         near.centre,
       ),
@@ -902,7 +902,8 @@ const stopId = (p: DistrictSpot) => `${p.district}-${p.id}`;
 function addToPlan(p: DistrictSpot, to?: { name: string; centre: Centre }) {
   if (!getActiveTrip()) {
     const home = getUserHomeLocation();
-    const origin = home.isConfigured ? findDestination(home.name.split(",")[0].trim()) : null;
+    const firstTownWord = (home.name.split(",")[0] ?? "").trim();
+    const origin = home.isConfigured ? findDestination(firstTownWord) : null;
     createNewTrip({
       originName: origin?.centre ? origin.name : "",
       originLat: origin?.centre?.lat ?? 0,
@@ -917,7 +918,7 @@ function addToPlan(p: DistrictSpot, to?: { name: string; centre: Centre }) {
     name: p.name,
     latitude: p.latitude,
     longitude: p.longitude,
-    district: p.district,
+    ...(p.district ? { district: p.district } : {}),
     category: p.category,
     addedAt: new Date().toISOString(),
   });
@@ -969,10 +970,10 @@ function PlaceGrid({
 }: {
   places: (SpotWithPage & { distanceKm: number })[];
   /** Places further out that complete a short row on wide screens. */
-  fill?: (SpotWithPage & { distanceKm: number })[];
-  from?: string;
+  fill?: (SpotWithPage & { distanceKm: number })[] | undefined;
+  from?: string | undefined;
   /** Destination for a plan started from this list. */
-  to?: { name: string; centre: Centre };
+  to?: { name: string; centre: Centre } | undefined;
 }) {
   const t = useT();
   const { lang } = useLang();

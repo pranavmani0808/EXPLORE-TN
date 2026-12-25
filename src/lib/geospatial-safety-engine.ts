@@ -203,7 +203,7 @@ export function calculateBearing(lat1: number, lon1: number, lat2: number, lon2:
     Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
     Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
 
-  let brng = toDeg(Math.atan2(y, x));
+  const brng = toDeg(Math.atan2(y, x));
   return (brng + 360) % 360;
 }
 
@@ -222,6 +222,7 @@ export function detectHairpinBendsFromGeometry(coordinates: Array<[number, numbe
     const prev = coordinates[i - 1];
     const curr = coordinates[i];
     const next = coordinates[i + 1];
+    if (!prev || !curr || !next) continue;
 
     const bearing1 = calculateBearing(prev[0], prev[1], curr[0], curr[1]);
     const bearing2 = calculateBearing(curr[0], curr[1], next[0], next[1]);

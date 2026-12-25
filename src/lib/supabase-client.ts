@@ -7,21 +7,24 @@ import { createClient } from "@supabase/supabase-js"
 const runtimeEnv: Record<string, string | undefined> =
   typeof process !== "undefined" ? process.env : {}
 export const supabaseUrl =
-  import.meta.env?.VITE_SUPABASE_URL ||
-  runtimeEnv.VITE_SUPABASE_URL ||
-  runtimeEnv.SUPABASE_URL ||
+  import.meta.env?.["VITE_SUPABASE_URL"] ||
+  runtimeEnv["VITE_SUPABASE_URL"] ||
+  runtimeEnv["SUPABASE_URL"] ||
   "https://ajxnljrhueiiuwavbrra.supabase.co"
 export const supabaseAnonKey =
-  import.meta.env?.VITE_SUPABASE_ANON_KEY ||
-  runtimeEnv.VITE_SUPABASE_ANON_KEY ||
-  runtimeEnv.SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env?.["VITE_SUPABASE_ANON_KEY"] ||
+  runtimeEnv["VITE_SUPABASE_ANON_KEY"] ||
+  runtimeEnv["SUPABASE_PUBLISHABLE_KEY"] ||
   "sb_publishable_7iBDUCQZQoCO6zg6KamalA_kdzdjk-8"
 
 /** Clerk session token of the signed-in user (null when signed out or on the server). */
 export async function getClerkSessionToken(): Promise<string | null> {
   if (typeof window === "undefined") return null;
   try {
-    return (await (window as any).Clerk?.session?.getToken()) ?? null;
+    const clerkWindow = window as unknown as {
+      Clerk?: { session?: { getToken: () => Promise<string | null> } };
+    };
+    return (await clerkWindow.Clerk?.session?.getToken()) ?? null;
   } catch {
     return null;
   }
@@ -38,7 +41,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
  * Only call this on the server (e.g., in API routes).
  */
 export function createServerSupabaseClient() {
-  const serviceKey = process.env.SUPABASE_SECRET_KEY!
+  const serviceKey = process.env["SUPABASE_SECRET_KEY"]!
   return createClient(supabaseUrl, serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   })

@@ -61,7 +61,7 @@ function SupportPage() {
     setIsSubmitting(true);
     try {
       const user = getCurrentAuthUser();
-      const userName = user?.name || ticket.email.split("@")[0];
+      const userName = user?.name || ticket.email.split("@")[0] || "Traveler";
 
       await SupabaseDatabaseRepository.createUserQuery({
         userName,
@@ -145,7 +145,7 @@ function SupportPage() {
               <Check className="size-8 text-sky-600 mx-auto" />
               <h4 className="font-bold text-slate-900">{t("Message sent")}</h4>
               <p className="text-xs text-slate-600">{t("If a reply is needed, it goes to")} {ticket.email}.</p>
-              <Button onClick={() => { setTicket({ subject: "", email: "", message: "" }); setTicketSubmitted(false); }} size="sm" variant="outline" className="border-slate-200 text-xs">
+              <Button onClick={() => { setTicket({ subject: "", email: "", message: "", location: "Tamil Nadu" }); setTicketSubmitted(false); }} size="sm" variant="outline" className="border-slate-200 text-xs">
                 {t("Write another message")}
               </Button>
             </div>
