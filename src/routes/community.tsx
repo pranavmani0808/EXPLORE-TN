@@ -1,4 +1,5 @@
 import { useT } from "@/hooks/use-lang";
+import { ListSkeleton } from "@/components/ui/loading-states";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -82,7 +83,7 @@ function CommunityPage() {
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <section aria-label={t("Stories")}>
             {stories.isPending ? (
-              <p className="text-body text-slate-600">{t("Loading stories")}</p>
+              <ListSkeleton label={t("Loading stories")} />
             ) : list.length === 0 ? (
               <div className="rounded-2xl bg-sky-50 p-6">
                 <h2 className="text-h3 font-bold">{t("No stories yet")}</h2>

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { CardGridSkeleton } from "@/components/ui/loading-states";
 import { Link } from "@tanstack/react-router";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
@@ -141,9 +142,7 @@ export default function SpotsWindow({ onClose }: { onClose: () => void }) {
                   </Button>
                 </div>
               ) : !found ? (
-                <p role="status" className="py-16 text-center">
-                  {t("Loading places...")}
-                </p>
+                <CardGridSkeleton label={t("Loading places...")} count={3} />
               ) : rows ? (
                 INTERESTS.map((i) => (
                   <SpotRow
