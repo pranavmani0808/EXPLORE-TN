@@ -68,6 +68,9 @@ export type Place = {
   factsCheckedAt?: string | undefined;
   nameTa?: string | undefined;
   descriptionTa?: string | undefined;
+  bestSeasonTa?: string | undefined;
+  howToReach?: string | undefined;
+  howToReachTa?: string | undefined;
   photoCredit?: { author: string; license: string; source: string } | undefined;
 };
 

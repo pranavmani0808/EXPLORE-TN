@@ -12,10 +12,10 @@ import {
 import { cn } from "@/lib/utils";
 
 const ICONS: [RegExp, LucideIcon][] = [
-  [/temple|spiritual|heritage|fort|palace|museum|festival/, Landmark],
-  [/fall|lake|river|dam/, Droplets],
+  [/temple|spiritual|heritage|fort|palace|museum|festival|church|mosque|dargah/, Landmark],
+  [/fall|lake|river|dam|reservoir/, Droplets],
   [/beach|coast/, Waves],
-  [/hill|mountain|trek|view|offroad|camp/, Mountain],
+  [/hill|mountain|trek|view|offroad|camp|cave/, Mountain],
   [/food|restaurant|culinary/, UtensilsCrossed],
   [/market|shop|thrift|street/, ShoppingBag],
   [/wild|park|nature|forest/, Trees],

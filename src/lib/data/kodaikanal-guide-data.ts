@@ -151,7 +151,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "The Tamara Kodai, St. Mary's Road, Kodaikanal",
     latitude: 10.2295,
     longitude: 77.4985,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Kodaikanal-Sacred_Heart_Convent-WUS04756.jpg/1280px-Kodaikanal-Sacred_Heart_Convent-WUS04756.jpg#shows=Sacred%20Heart%20Convent%2C%20Shembaganur",
+    image: "",
   },
   {
     rank: 2,
@@ -172,7 +172,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "PT Road, Near Seven Roads Junction, Kodaikanal",
     latitude: 10.2355,
     longitude: 77.4912,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Kodaikanal_International_School-Margret_Eddy_Memorial_Church-WUS04631.jpg/1280px-Kodaikanal_International_School-Margret_Eddy_Memorial_Church-WUS04631.jpg#shows=Margaret%20Eddy%20Memorial%20Church%2C%20Kodaikanal",
+    image: "",
   },
   {
     rank: 3,
@@ -193,7 +193,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Bazaar Road, Near Lake Road, Kodaikanal",
     latitude: 10.2338,
     longitude: 77.4892,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Kodaikanal_International_School-Bendy_Field-WUS04792.jpg/1280px-Kodaikanal_International_School-Bendy_Field-WUS04792.jpg#shows=Kodaikanal%20International%20School",
+    image: "",
   },
   {
     rank: 4,
@@ -214,7 +214,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Noyce Road, Near Coaker's Walk, Kodaikanal",
     latitude: 10.2312,
     longitude: 77.4948,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Kodaikanal_Wildlife_Sanctuary-Coaker's_Walk-WUS04958-Pano.jpg/1280px-Kodaikanal_Wildlife_Sanctuary-Coaker's_Walk-WUS04958-Pano.jpg#shows=Coaker%27s%20Walk",
+    image: "",
   },
   {
     rank: 5,
@@ -235,7 +235,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Hospital Road & Woodville Road, Kodaikanal",
     latitude: 10.2342,
     longitude: 77.4875,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Kodaikanal_Lake-WUS04903.jpg/1280px-Kodaikanal_Lake-WUS04903.jpg#shows=Kodaikanal%20Lake",
+    image: "",
   },
   {
     rank: 6,
@@ -256,7 +256,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Anna Salai, Kodaikanal Main Town",
     latitude: 10.2368,
     longitude: 77.4925,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Kodaikanal-Bazaar_Road-WUS04827.jpg/1280px-Kodaikanal-Bazaar_Road-WUS04827.jpg#shows=Bazaar%20Road%2C%20Kodaikanal",
+    image: "",
   },
   {
     rank: 7,
@@ -277,7 +277,7 @@ export const KODAI_FOOD_SPOTS: KodaiFoodSpot[] = [
     location: "Lake Road, Directly Opposite Kodaikanal Lake Boat Club",
     latitude: 10.2318,
     longitude: 77.4870,
-    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Lake_View_of_Kodaikanal.jpg/1280px-Lake_View_of_Kodaikanal.jpg#shows=Kodaikanal%20Lake",
+    image: "",
   }
 ];
 
