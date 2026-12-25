@@ -1,40 +1,63 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
+/** Waits this long before showing, so quick page changes do not flash the bar. */
+const SHOW_AFTER_MS = 150;
+
+/**
+ * A thin bar along the top while the next page loads. It creeps towards 90%, fills when the page is ready,
+ * then fades. Only transform and opacity change, and it stays still for people who turn motion off.
+ */
 export function RouteLoadingBar() {
   const isLoading = useRouterState({ select: (s) => s.status === "pending" || s.isLoading });
   const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const shown = useRef(false);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    let creep: ReturnType<typeof setInterval> | undefined;
     if (isLoading) {
-      setProgress(15);
-      timer = setInterval(() => {
-        setProgress((prev) => {
-          if (prev >= 90) return prev;
-          return prev + Math.random() * 15;
-        });
-      }, 100);
-    } else {
-      setProgress(100);
-      timer = setTimeout(() => {
-        setProgress(0);
-      }, 300);
+      timers.push(
+        setTimeout(() => {
+          shown.current = true;
+          setVisible(true);
+          setProgress(0.2);
+          creep = setInterval(() => setProgress((p) => (p >= 0.9 ? p : p + (0.9 - p) * 0.12)), 200);
+        }, SHOW_AFTER_MS),
+      );
+    } else if (shown.current) {
+      setProgress(1);
+      timers.push(setTimeout(() => setVisible(false), 250));
+      timers.push(
+        setTimeout(() => {
+          shown.current = false;
+          setProgress(0);
+        }, 600),
+      );
     }
-
     return () => {
-      clearInterval(timer);
-      clearTimeout(timer);
+      timers.forEach(clearTimeout);
+      if (creep) clearInterval(creep);
     };
   }, [isLoading]);
 
-  if (progress === 0) return null;
+  if (!progress) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[99999] pointer-events-none h-1 bg-zinc-950/20 overflow-hidden">
+    <div
+      role="progressbar"
+      aria-label="Loading page"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(progress * 100)}
+      className={`pointer-events-none fixed inset-x-0 top-0 z-[99999] h-[3px] transition-opacity duration-300 ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    >
       <div
-        className="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.8)] transition-all duration-300 ease-out"
-        style={{ width: `${progress}%` }}
+        className="h-full origin-left bg-gradient-to-r from-sky-500 via-sky-400 to-amber-400 shadow-[0_0_10px_rgba(14,165,233,0.6)] transition-transform duration-300 ease-out motion-reduce:transition-none"
+        style={{ transform: `scaleX(${progress})` }}
       />
     </div>
   );
