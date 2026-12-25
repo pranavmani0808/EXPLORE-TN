@@ -2,7 +2,7 @@
  * The AI side of /planner. Two steps, both answered by Gemini on the server:
  *  - understand: read the chat and say where, how many days, what they like, and what to reply.
  *  - plan: pick stops for each day, only from the real catalogue places the browser sends.
- * The browser checks every answer against its own data and falls back to the rule-based planner.
+ * The browser checks every answer against its own data and falls back to src/lib/rule-planner.ts.
  */
 import { z } from "zod";
 import { generateJson } from "./llm.server";
@@ -19,6 +19,7 @@ const text = (max: number) => z.string().trim().max(max);
 
 const UnderstandInput = z.object({
   step: z.literal("understand"),
+  lang: z.enum(["en", "ta"]).optional(),
   messages: z
     .array(z.object({ from: z.enum(["user", "planner"]), text: text(600) }))
     .min(1)
@@ -27,7 +28,7 @@ const UnderstandInput = z.object({
     .object({
       destination: text(80).optional(),
       days: z.number().int().min(1).max(MAX_AI_DAYS).optional(),
-      interests: z.array(text(20)).max(14).default([]),
+      interests: z.array(text(20)).max(16).default([]),
       wishes: text(200).optional(),
       origin: text(80).optional(),
       stops: z.array(text(80)).max(3).default([]),
@@ -38,10 +39,11 @@ const UnderstandInput = z.object({
 
 const PlanInput = z.object({
   step: z.literal("plan"),
+  lang: z.enum(["en", "ta"]).optional(),
   request: text(600),
   destination: text(80),
   days: z.number().int().min(1).max(MAX_AI_DAYS),
-  interests: z.array(text(20)).max(14).default([]),
+  interests: z.array(text(20)).max(16).default([]),
   wishes: text(200).optional(),
   /** Ids in the plan they already have, so "a different plan" can pick other places. */
   previous: z.array(text(160)).max(40).default([]),
@@ -65,6 +67,10 @@ export type PlannerAiInput = z.infer<typeof PlannerAiInput>;
 
 const SCOPE =
   "You are the trip planner of ExploreTN, a travel site for Tamil Nadu and nearby places in Kerala, Karnataka, Andhra Pradesh and Puducherry. Write short, warm, plain English. Never invent prices, fees, opening hours or phone numbers.";
+
+/** For a visitor who reads the site in Tamil. */
+const TAMIL =
+  " The visitor reads the site in Tamil, so use simple, correct Tamil in Tamil script instead of English for the text they read.";
 
 const UNDERSTAND_SCHEMA = {
   type: "OBJECT",
@@ -100,11 +106,11 @@ async function understand(input: z.infer<typeof UnderstandInput>): Promise<Under
     (m) => `${m.from === "user" ? "Traveller" : "Planner"}: ${m.text}`,
   );
   const out = await generateJson<UnderstandResult>({
-    system: `${SCOPE}
+    system: `${SCOPE}${input.lang === "ta" ? `${TAMIL} Write "reply" and "tip" in Tamil. Every other field stays in English, town names too.` : ""}
 Read the chat and fill the fields for the trip the traveller wants now.
 - destination: one town, district or attraction as it is usually written in English (for "near Madurai" write "Madurai"). If they describe a kind of trip but name no place, choose one fitting place in Tamil Nadu and say in the reply why you chose it. Keep the current destination when they do not change it. null when unknown.
 - days: 1 to ${MAX_AI_DAYS}. A weekend is 2, "3 nights" is 4. Keep the current number when they do not change it. When they name a place but no length, pick a sensible length yourself (1 for a nearby town, 2 or 3 for most trips, more for a long drive) and say in the reply that they can change it.
-- interests: only these keys, for what they asked to see: ${INTEREST_KEYS.join(", ")}. "food" or "shopping" is market. Empty when they named nothing.
+- interests: only these keys, for what they asked to see: ${INTEREST_KEYS.join(", ")}. "food" or "shopping" is market. "worship" is temple, church and mosque. Empty when they named nothing.
 - wishes: a few words on the mood or needs (for example "romantic, sunsets, quiet", "with kids, little walking", "solo", "budget 5000 rupees" or "rainy weather"), keeping earlier wishes unless they change them. Empty if none.
 - origin: the town they start from when they say so ("from Chennai" gives "Chennai"), keeping the current one unless they change it. null when not said.
 - stops: towns they want to stop at on the way, in order (for example "rest stop at Madurai" gives ["Madurai"]), at most 3, keeping the current ones unless they change them. Empty if none. Never the destination itself. Only towns at least 30 km away from the destination: a sight in or next to the destination (like Dhanushkodi for Rameswaram, or the Shore Temple for Mahabalipuram) is not a stop, put it in wishes (for example "Dhanushkodi on day 1").
@@ -195,7 +201,7 @@ const PLAN_SCHEMA = {
 
 async function plan(input: z.infer<typeof PlanInput>): Promise<PlanResult> {
   const out = await generateJson<PlanResult>({
-    system: `${SCOPE}
+    system: `${SCOPE}${input.lang === "ta" ? `${TAMIL} Write "summary", "title" and "note" in Tamil.` : ""}
 Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - Exactly ${input.days} days. Up to ${MAX_STOPS_PER_DAY} stops a day, in visiting order: morning, afternoon, evening. Fewer is fine when the list is short or the request asks for a slow trip.
 - Use each id at most once. Never add a place that is not in the list.

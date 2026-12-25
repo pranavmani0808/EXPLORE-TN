@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useState, useEffect, useMemo } from "react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -75,6 +76,7 @@ const CATEGORY_TABS = [
 ];
 
 function SavedPlacesPage() {
+  const t = useT();
   const [savedPlaces, setSavedPlaces] = useState<SavedPlaceItem[]>([]);
   const [savedRoutes, setSavedRoutes] = useState<SavedRouteItem[]>([]);
   const [savedEventIds, setSavedEventIds] = useState<string[]>([]);
@@ -123,12 +125,12 @@ function SavedPlacesPage() {
 
   const handleRemovePlace = (place: SavedPlaceItem) => {
     removeSavedPlace(place.id);
-    toast.success(`Removed "${place.name}" from saved places`);
+    toast.success(t("Removed \"{name}\" from saved places", { name: place.name }));
   };
 
   const handleRemoveRoute = (route: SavedRouteItem) => {
     removeSavedRoute(route.id);
-    toast.success(`Removed "${route.title}" from saved trips`);
+    toast.success(t("Removed \"{title}\" from saved trips", { title: route.title }));
   };
 
   const handleSharePlace = async (place: SavedPlaceItem) => {
@@ -137,7 +139,7 @@ function SavedPlacesPage() {
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedId(place.id);
-      toast.success("Place link copied to clipboard!");
+      toast.success(t("Place link copied to clipboard!"));
       setTimeout(() => setCopiedId(null), 2500);
     }
   };
@@ -195,13 +197,13 @@ function SavedPlacesPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1 text-xs font-mono font-bold text-sky-700 mb-3">
                 <Bookmark className="size-3.5 fill-sky-500 text-sky-500" />
-                <span>SAVED COLLECTIONS</span>
+                <span>{t("SAVED COLLECTIONS")}</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
-                Your Saved Places & Trails
+                {t("Your Saved Places & Trails")}
               </h1>
               <p className="mt-2 max-w-xl text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
-                Access your bookmarked Tamil Nadu destinations, hill viewpoints, temples, and custom road trip itineraries in one unified place.
+                {t("Access your bookmarked Tamil Nadu destinations, hill viewpoints, temples, and custom road trip itineraries in one unified place.")}
               </p>
             </div>
 
@@ -213,7 +215,7 @@ function SavedPlacesPage() {
                   className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs px-4 py-2.5 shadow-md shadow-sky-500/20 cursor-pointer"
                 >
                   <Compass className="size-4 mr-1.5" />
-                  Explore More Places
+                  {t("Explore More Places")}
                 </Button>
               </Link>
               <Link to="/map">
@@ -223,7 +225,7 @@ function SavedPlacesPage() {
                   className="rounded-2xl border-sky-200 bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-bold text-xs px-4 py-2.5 shadow-sm cursor-pointer"
                 >
                   <RouteIcon className="size-4 mr-1.5 text-sky-600" />
-                  Plan Route
+                  {t("Plan Route")}
                 </Button>
               </Link>
             </div>
@@ -241,7 +243,7 @@ function SavedPlacesPage() {
               }`}
             >
               <Bookmark className="size-4" />
-              <span>Saved Places</span>
+              <span>{t("Saved Places")}</span>
               <span
                 className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "places"
@@ -263,7 +265,7 @@ function SavedPlacesPage() {
               }`}
             >
               <RouteIcon className="size-4" />
-              <span>Saved Routes & Trips</span>
+              <span>{t("Saved Routes & Trips")}</span>
               <span
                 className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "routes"
@@ -285,7 +287,7 @@ function SavedPlacesPage() {
               }`}
             >
               <Calendar className="size-4" />
-              <span>Saved Events & Festivals</span>
+              <span>{t("Saved Events & Festivals")}</span>
               <span
                 className={`ml-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold ${
                   activeTab === "events"
@@ -310,7 +312,7 @@ function SavedPlacesPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search saved destinations by name, district, or category..."
+                  placeholder={t("Search saved destinations by name, district, or category...")}
                   className="w-full rounded-2xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none"
                 />
               </div>
@@ -323,7 +325,7 @@ function SavedPlacesPage() {
                     onChange={(e) => setSelectedDistrict(e.target.value)}
                     className="rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-slate-800 focus:border-sky-500 focus:outline-none cursor-pointer"
                   >
-                    <option value="all">All Districts ({availableDistricts.length})</option>
+                    <option value="all">{t("All Districts (")}{availableDistricts.length})</option>
                     {availableDistricts.map((d) => (
                       <option key={d} value={d}>
                         {d}
@@ -351,7 +353,7 @@ function SavedPlacesPage() {
                     }`}
                   >
                     <Icon className="size-3.5" />
-                    <span>{cat.label}</span>
+                    <span>{t(cat.label)}</span>
                   </button>
                 );
               })}
@@ -366,20 +368,20 @@ function SavedPlacesPage() {
                 <div className="max-w-md mx-auto">
                   <h3 className="text-base font-black text-slate-900">
                     {savedPlaces.length === 0
-                      ? "No saved places yet"
-                      : "No destinations match your filter"}
+                      ? t("No saved places yet")
+                      : t("No destinations match your filter")}
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                     {savedPlaces.length === 0
-                      ? "Bookmark your favorite hill stations, waterfalls, and temples across Tamil Nadu while exploring to curate your personal bucket list."
-                      : "Try adjusting your search terms or clearing the district filter."}
+                      ? t("Bookmark your favorite hill stations, waterfalls, and temples across Tamil Nadu while exploring to curate your personal bucket list.")
+                      : t("Try adjusting your search terms or clearing the district filter.")}
                   </p>
                 </div>
                 {savedPlaces.length === 0 ? (
                   <Link to="/places">
                     <Button className="rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs px-5 py-2.5 shadow-md shadow-sky-500/20">
                       <Compass className="size-4 mr-2" />
-                      Explore Tamil Nadu Places
+                      {t("Explore Tamil Nadu Places")}
                     </Button>
                   </Link>
                 ) : (
@@ -392,7 +394,7 @@ function SavedPlacesPage() {
                     }}
                     className="rounded-2xl text-xs font-bold border-sky-200 text-slate-700 hover:bg-sky-50 hover:text-sky-700"
                   >
-                    Reset Filters
+                    {t("Reset Filters")}
                   </Button>
                 )}
               </div>
@@ -413,7 +415,7 @@ function SavedPlacesPage() {
                       <div className="relative h-44 w-full overflow-hidden bg-slate-100">
                         <SafeImage
                           src={place.imageUrl}
-                          alt={place.name}
+                          alt={t(place.name)}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
@@ -422,10 +424,10 @@ function SavedPlacesPage() {
                         {/* Category & District Tags */}
                         <div className="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
                           <span className="rounded-full bg-sky-500/90 backdrop-blur-md px-2.5 py-1 text-xs font-mono font-black text-white uppercase shadow">
-                            {place.category || "Place"}
+                            {t(place.category) || t("Place")}
                           </span>
                           <span className="rounded-full bg-black/60 backdrop-blur-md border border-white/20 px-2.5 py-1 text-xs font-mono font-bold text-white shadow">
-                            {place.district}
+                            {t(place.district)}
                           </span>
                         </div>
 
@@ -435,7 +437,7 @@ function SavedPlacesPage() {
                             type="button"
                             onClick={() => handleSharePlace(place)}
                             className="p-2 rounded-xl bg-black/60 backdrop-blur-md text-white hover:text-sky-300 hover:bg-black/80 transition cursor-pointer"
-                            title="Share place link"
+                            title={t("Share place link")}
                           >
                             {copiedId === place.id ? (
                               <Check className="size-3.5 text-sky-400" />
@@ -447,7 +449,7 @@ function SavedPlacesPage() {
                             type="button"
                             onClick={() => handleRemovePlace(place)}
                             className="p-2 rounded-xl bg-black/60 backdrop-blur-md text-slate-300 hover:text-rose-400 hover:bg-black/80 transition cursor-pointer"
-                            title="Remove from saved"
+                            title={t("Remove from saved")}
                           >
                             <Trash2 className="size-3.5" />
                           </button>
@@ -456,7 +458,7 @@ function SavedPlacesPage() {
                         {/* Bottom Name inside image */}
                         <div className="absolute bottom-3 left-3 right-3">
                           <h3 className="text-base font-black text-white leading-tight drop-shadow-sm group-hover:text-sky-300 transition-colors">
-                            {place.name}
+                            {t(place.name)}
                           </h3>
                         </div>
                       </div>
@@ -466,7 +468,7 @@ function SavedPlacesPage() {
                         <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
                           <span className="flex items-center gap-1">
                             <MapPin className="size-3.5 text-sky-600" />
-                            {place.district}, TN
+                            {t(place.district)}{t(", TN")}
                           </span>
                         </div>
 
@@ -478,7 +480,7 @@ function SavedPlacesPage() {
                               size="sm"
                               className="w-full rounded-xl text-xs font-bold border-slate-200 hover:bg-slate-50 text-slate-700 cursor-pointer"
                             >
-                              Details
+                              {t("Details")}
                               <ExternalLink className="size-3 ml-1.5 opacity-60" />
                             </Button>
                           </Link>
@@ -492,7 +494,7 @@ function SavedPlacesPage() {
                               className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-sm cursor-pointer"
                             >
                               <Navigation className="size-3 mr-1" />
-                              Route
+                              {t("Route")}
                             </Button>
                           </Link>
                         </div>
@@ -511,7 +513,7 @@ function SavedPlacesPage() {
             {savedDrives.length > 0 && (
               <div className="space-y-3" data-testid="saved-drives">
                 <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                  <Navigation className="size-4 text-sky-600" /> Saved drives
+                  <Navigation className="size-4 text-sky-600" /> {t("Saved drives")}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {savedDrives.map((d) => (
@@ -521,7 +523,7 @@ function SavedPlacesPage() {
                     >
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-black text-slate-900 dark:text-white truncate">
-                          {d.title}
+                          {t(d.title)}
                         </p>
                         <p className="text-xs text-slate-500 truncate">
                           {d.stops.map((s) => s.name).join(" → ")}
@@ -533,16 +535,16 @@ function SavedPlacesPage() {
                         rel="noreferrer"
                         className="shrink-0 px-3 py-2 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-black"
                       >
-                        Start drive
+                        {t("Start drive")}
                       </a>
                       <button
                         type="button"
                         onClick={() => {
                           removeSavedDrive(d.id);
-                          toast.success(`Removed "${d.title}" from saved drives`);
+                          toast.success(t("Removed \"{title}\" from saved drives", { title: d.title }));
                         }}
                         className="shrink-0 p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                        aria-label={`Delete saved drive ${d.title}`}
+                        aria-label={t("Delete saved drive {title}", { title: d.title })}
                       >
                         <Trash2 className="size-4" />
                       </button>
@@ -558,17 +560,17 @@ function SavedPlacesPage() {
                 </div>
                 <div className="max-w-md mx-auto">
                   <h3 className="text-base font-black text-slate-900 dark:text-white">
-                    No saved routes or itineraries
+                    {t("No saved routes or itineraries")}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    Build custom multi-stop road trips or generate full itineraries with AI Trip Planner to save them here for offline reference.
+                    {t("Build custom multi-stop road trips or generate full itineraries with AI Trip Planner to save them here for offline reference.")}
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3">
                   <Link to="/map">
                     <Button className="rounded-2xl bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-black text-xs px-5 py-2.5">
                       <RouteIcon className="size-4 mr-2" />
-                      Plan Road Trip Route
+                      {t("Plan Road Trip Route")}
                     </Button>
                   </Link>
                   <Link to="/planner">
@@ -577,7 +579,7 @@ function SavedPlacesPage() {
                       className="rounded-2xl border-slate-200 dark:border-white/15 text-xs font-bold px-4 py-2.5"
                     >
                       <Sparkles className="size-4 mr-1.5 text-sky-500" />
-                      AI Trip Planner
+                      {t("AI Trip Planner")}
                     </Button>
                   </Link>
                 </div>
@@ -593,14 +595,14 @@ function SavedPlacesPage() {
                       <div>
                         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-400 font-mono text-xs font-bold border border-sky-500/20 mb-2">
                           <RouteIcon className="size-3" />
-                          <span>{route.status}</span>
+                          <span>{t(route.status)}</span>
                         </div>
                         <h4 className="text-base font-bold text-slate-900 dark:text-white">
-                          {route.title}
+                          {t(route.title)}
                         </h4>
                         <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1 flex items-center gap-2">
-                          <span>{route.stops} Stops</span>
-                          {route.district && <span>• {route.district}</span>}
+                          <span>{route.stops} {t("Stops")}</span>
+                          {route.district && <span>• {t(route.district)}</span>}
                           {route.date && <span>• {route.date}</span>}
                         </p>
                       </div>
@@ -609,7 +611,7 @@ function SavedPlacesPage() {
                         type="button"
                         onClick={() => handleRemoveRoute(route)}
                         className="p-2 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
-                        title="Remove route"
+                        title={t("Remove route")}
                       >
                         <Trash2 className="size-4" />
                       </button>
@@ -626,7 +628,7 @@ function SavedPlacesPage() {
                           className="w-full rounded-xl bg-primary hover:bg-primary/90 dark:bg-sky-500 dark:hover:bg-primary/90 text-primary-foreground dark:text-black font-extrabold text-xs"
                         >
                           <Navigation className="size-3 mr-1.5" />
-                          Open in Fullscreen Map
+                          {t("Open in Fullscreen Map")}
                         </Button>
                       </Link>
                     </div>
@@ -646,15 +648,15 @@ function SavedPlacesPage() {
                   <Calendar className="size-8" />
                 </div>
                 <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
-                  No saved events or festivals yet
+                  {t("No saved events or festivals yet")}
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                  Explore group trips, music concerts, temple festivals, and marathons happening across Tamil Nadu and bookmark them to your personal schedule.
+                  {t("Explore group trips, music concerts, temple festivals, and marathons happening across Tamil Nadu and bookmark them to your personal schedule.")}
                 </p>
                 <Link to="/events">
                   <Button className="rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6">
                     <Sparkles className="size-4 mr-2" />
-                    Discover Tamil Nadu Events →
+                    {t("Discover Tamil Nadu Events →")}
                   </Button>
                 </Link>
               </div>

@@ -268,9 +268,9 @@ export function ThingsToDoSection() {
                     {getKindLabel(p.category, lang)}
                   </span>
                   <h4 className="mt-0.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-sky-700">
-                    {p.name}
+                    {t(p.name)}
                   </h4>
-                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">{p.text}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-600">{t(p.text)}</p>
                 </Link>
               ))}
             </motion.div>

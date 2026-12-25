@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { reportServerError } from "./sentry.server";
 import { z } from "zod";
 import { supabaseAnonKey, supabaseUrl } from "./supabase-client";
 import { checkRateLimit, getClientIp } from "./security/rate-limiter";
@@ -61,5 +62,6 @@ export async function handleCommunityPost(request: Request): Promise<Response> {
   if (!error) return json({ status: "pending" }, 201);
   if (error.message.includes("too_many")) return json({ error: "Too many posts" }, 429);
   console.error("[community]", error.message);
+  reportServerError(error, "community");
   return json({ error: "Could not save" }, 503);
 }

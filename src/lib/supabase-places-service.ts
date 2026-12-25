@@ -3,7 +3,10 @@ import { supabase } from "./supabase-client";
 import { currentSlug } from "./place-redirects";
 import type { DistrictSpot } from "./data/districts";
 import { getKindLabel } from "./categoryLabels";
+import { CATEGORY_FIX, DISTRICT_FIX } from "./data/category-fixes";
+import { AROUND_DISTRICT } from "./data/around-districts";
 import { isUsablePhoto } from "./place-photos";
+import { worshipKind } from "./worship";
 
 /**
  * Normalizes user-facing district slug into the Supabase table name
@@ -57,7 +60,7 @@ export function getDistrictTableName(slug: string): string {
  */
 function mapDbCategoryToSpotCategory(cat: string): DistrictSpot["category"] {
   const c = (cat || "").toLowerCase();
-  if (c === "temple") return "temples";
+  if (c === "temple" || c === "church" || c === "mosque") return "temples";
   if (c === "falls") return "falls";
   if (c === "hill" || c === "viewpoint") return "hills";
   if (c === "beach") return "beaches";
@@ -81,11 +84,14 @@ function stateOf(row: any): string {
  */
 export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
   const sourced = !!row.facts_source_url;
+  // Churches and mosques are not temples, whatever column they are filed under.
+  const category: string | undefined =
+    CATEGORY_FIX[currentSlug(row.slug ?? "")] ?? worshipKind(row) ?? row.category ?? undefined;
   return {
     id: currentSlug(row.slug || row.id),
     name: row.name,
-    category: mapDbCategoryToSpotCategory(row.category),
-    categoryLabel: getKindLabel(row.category),
+    category: mapDbCategoryToSpotCategory(category ?? ""),
+    categoryLabel: getKindLabel(category),
     tagline: row.description?.slice(0, 100) || "",
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
@@ -94,33 +100,26 @@ export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
     address: row.address || "",
     timings: (sourced && row.timings) || "",
     entryFee: (sourced && row.entry_fee) || undefined,
+    bestSeason: (sourced && row.best_season) || undefined,
+    bestSeasonTa: (sourced && row.best_season_ta) || undefined,
+    howToReach: (sourced && row.how_to_reach) || undefined,
+    howToReachTa: (sourced && row.how_to_reach_ta) || undefined,
     highlights: Array.isArray(row.tags) ? row.tags.filter((t: string) => !/[:_-]/.test(t)) : [],
-    dbCategory: row.category ?? undefined,
+    dbCategory: category,
     state: stateOf(row),
     nameTa: row.name_ta || undefined,
     descriptionTa: row.description_ta || undefined,
     factsCheckedAt: row.facts_checked_at || undefined,
     factsSourceUrl: row.facts_source_url || undefined,
-    photoCredit: row.image_source_url
-      ? {
-          author: row.image_author || "",
-          license: row.image_license || "",
-          source: row.image_source_url,
-        }
-      : undefined,
+    photoCredit:
+      row.image_source_url || row.image_author || row.image_license
+        ? {
+            author: row.image_author || "",
+            license: row.image_license || "",
+            source: row.image_source_url || "",
+          }
+        : undefined,
   };
-}
-
-/**
- * Fetches all places dynamically from the Supabase district table (e.g. places_chennai, places_dindigul)
- */
-export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Promise<DistrictSpot[]> {
-  try {
-    return await loadDistrictSpots(districtSlug);
-  } catch (err) {
-    console.warn(`[SupabasePlacesService] ${districtSlug}:`, err instanceof Error ? err.message : err);
-    return [];
-  }
 }
 
 async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> {
@@ -129,11 +128,33 @@ async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> 
     .select("*")
     .order("name");
   if (error) throw new Error(error.message);
-  return (data ?? []).map((row) => ({ ...mapSupabaseRowToDistrictSpot(row), district: districtSlug }));
+  return (data ?? [])
+    .filter((row) => row.is_listed !== false)
+    .map((row) => ({
+      ...mapSupabaseRowToDistrictSpot(row),
+      district: DISTRICT_FIX[row.slug] ?? AROUND_DISTRICT[row.slug] ?? districtSlug,
+    }));
+}
+
+/** One entry per page: rows that share a slug after redirects become one, with the longer text and a photo. */
+function onePerPage(spots: DistrictSpot[]): DistrictSpot[] {
+  const byId = new Map<string, DistrictSpot>();
+  for (const spot of spots) {
+    const twin = byId.get(spot.id);
+    if (!twin) {
+      byId.set(spot.id, spot);
+      continue;
+    }
+    const [best, other] =
+      spot.description.length > twin.description.length ? [spot, twin] : [twin, spot];
+    if (!best.image) Object.assign(best, { image: other.image, photoCredit: other.photoCredit });
+    byId.set(spot.id, best);
+  }
+  return [...byId.values()];
 }
 
 /**
- * Fetches all places across all 38 districts, plus places_around (more of Tamil Nadu and the neighbouring states), from Supabase
+ * Fetches every listed place: the 38 district tables plus places_around (more of Tamil Nadu and the neighbouring states), from Supabase
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
   const districtSlugs = [
@@ -148,7 +169,26 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
   ];
 
   // One unreadable table fails the whole load: a place in it must not look like it does not exist.
-  return (await Promise.all(districtSlugs.map(loadDistrictSpots))).flat();
+  const spots = onePerPage((await Promise.all(districtSlugs.map(loadDistrictSpots))).flat());
+  const { default: tamil } = await import("./data/ta/places.json");
+  const names: Record<string, string[] | undefined> = tamil;
+  return spots.map((s) => {
+    const [nameTa, descriptionTa] = names[s.id] ?? [];
+    return { ...s, nameTa: s.nameTa ?? nameTa, descriptionTa: s.descriptionTa ?? descriptionTa };
+  });
+}
+
+export const CATALOGUE_PATH = "/api/v1/catalogue";
+
+/** The browser's copy comes ready-made from our server's cache, or from the database when that fails. */
+async function fetchCatalogue(): Promise<DistrictSpot[]> {
+  try {
+    const res = await fetch(CATALOGUE_PATH);
+    if (res.ok) return await res.json();
+  } catch {
+    // Read the database below.
+  }
+  return fetchAllDistrictSpotsFromSupabase();
 }
 
 const CATALOGUE_TTL = 10 * 60_000;
@@ -157,7 +197,8 @@ let catalogue: { at: number; spots: Promise<DistrictSpot[]> } | undefined;
 /** Every place, loaded once per 10 minutes on the server and in the browser. Fails when the database cannot be read. */
 export function loadCatalogue(): Promise<DistrictSpot[]> {
   if (!catalogue || Date.now() - catalogue.at > CATALOGUE_TTL) {
-    const spots = fetchAllDistrictSpotsFromSupabase().then((all) => {
+    const load = typeof window === "undefined" ? fetchAllDistrictSpotsFromSupabase : fetchCatalogue;
+    const spots = load().then((all) => {
       if (!all.length) throw new Error("The places catalogue did not load");
       return all;
     });
@@ -167,6 +208,16 @@ export function loadCatalogue(): Promise<DistrictSpot[]> {
     spots.catch(() => catalogue === entry && (catalogue = undefined));
   }
   return catalogue.spots;
+}
+
+/** The places of one district, or none when the database cannot be read. */
+export async function fetchDistrictSpotsFromSupabase(districtSlug: string): Promise<DistrictSpot[]> {
+  try {
+    return (await loadCatalogue()).filter((s) => s.district === districtSlug);
+  } catch (err) {
+    console.warn(`[SupabasePlacesService] ${districtSlug}:`, err instanceof Error ? err.message : err);
+    return [];
+  }
 }
 
 /** Every place, shared by the pages that search or plan across all of them. */

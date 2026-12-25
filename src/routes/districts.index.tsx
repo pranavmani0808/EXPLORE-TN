@@ -77,12 +77,12 @@ function DistrictsIndexPage() {
                 <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-sky-50">
                   <SafeImage
                     src={d.heroImage}
-                    alt={d.name}
+                    alt={t(d.name)}
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-sky-50 backdrop-blur-md border border-sky-100 px-3 py-1 text-xs font-extrabold text-sky-700">
-                    {d.region}
+                    {t(d.region)}
                   </span>
                   {!!countOf(d.slug) && (
                     <span className="absolute top-3 right-3 rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground shadow-md">
@@ -93,7 +93,7 @@ function DistrictsIndexPage() {
 
                 <div>
                   <h3 className="font-display text-lg font-bold text-foreground group-hover:text-sky-700 transition-colors">
-                    {d.name}
+                    {t(d.name)}
                   </h3>
                 </div>
               </div>

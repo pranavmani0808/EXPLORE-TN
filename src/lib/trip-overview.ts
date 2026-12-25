@@ -26,11 +26,15 @@ export const WMO: Record<number, string> = {
 export type About = { text: string; url: string } | null;
 
 /** The opening of the Wikipedia article on the destination, or null when no article is clearly about it. */
-export async function fetchAbout({ name, centre }: Destination): Promise<About> {
+export async function fetchAbout(
+  { name, centre }: Destination,
+  /** Reads the Tamil Wikipedia instead when given. */
+  tamilName?: string,
+): Promise<About> {
   // "Salem" alone is a list of towns; "Salem, Tamil Nadu" is the right one.
-  for (const title of [name, `${name}, Tamil Nadu`]) {
+  for (const title of tamilName ? [tamilName] : [name, `${name}, Tamil Nadu`]) {
     const res = await fetch(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`,
+      `https://${tamilName ? "ta" : "en"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, "_"))}`,
       { signal: AbortSignal.timeout(10_000) },
     );
     if (!res.ok) continue;

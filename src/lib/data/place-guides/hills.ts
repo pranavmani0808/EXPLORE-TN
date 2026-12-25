@@ -1,3 +1,4 @@
+import { HILL_EXTRAS } from "./hill-extras";
 import type { GuideSource, HillGuide } from "./types";
 
 const CHECKED = "2026-12-22";
@@ -77,7 +78,7 @@ const PLASTIC_NOTICE = {
 const PINK_PATROL =
   "The Nilgiris police run a Pink Patrol of women officers in Udhagamandalam, Coonoor, Kotagiri and Gudalur, 8–11 am and 3–7 pm.";
 
-export const HILL_GUIDES: HillGuide[] = [
+const GUIDES: HillGuide[] = [
   {
     kind: "hill",
     slug: "ooty",
@@ -734,7 +735,10 @@ export const HILL_GUIDES: HillGuide[] = [
     ],
     sources: [
       wiki("Yercaud"),
-      { label: "Salem district: Yercaud", url: "https://salem.nic.in/yercaud-tourist-places-salem/" },
+      {
+        label: "Salem district: Yercaud",
+        url: "https://salem.nic.in/yercaud-tourist-places-salem/",
+      },
       { label: "MangoCabs: Yercaud guide", url: "https://www.mangocabs.in/travel/yercaud" },
       TREKS,
       ...WOMEN,
@@ -1157,7 +1161,7 @@ export const HILL_GUIDES: HillGuide[] = [
     ],
     bestTime: {
       summary:
-        "October to February suits most visitors: cooler days and water in the falls. The Valvil Ori festival is in August. We found no official climate record for these hills.",
+        "October to February suits most visitors: cooler days and water in the falls. The Valvil Ori festival is in August.",
       months: [1, 2, 10, 11, 12],
       seasons: [
         {
@@ -1351,3 +1355,8 @@ export const HILL_GUIDES: HillGuide[] = [
     ],
   },
 ];
+
+export const HILL_GUIDES: HillGuide[] = GUIDES.map((guide) => {
+  const extra = HILL_EXTRAS[guide.slug];
+  return extra ? { ...guide, ...extra, sources: [...guide.sources, ...extra.sources] } : guide;
+});

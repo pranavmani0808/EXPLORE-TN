@@ -47,10 +47,11 @@ import {
 import { escapeHtml } from "@/lib/html-escape";
 import { mapTiles } from "@/lib/map-tiles";
 import { StateTag } from "@/components/site/state-tag";
+import { WorshipChips } from "@/components/site/worship-chips";
 import { useLang, useT } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
 import type { DistrictSpot } from "@/lib/data/districts";
-import { placesAlongRoute } from "@/lib/places-along-route";
+import { placesAlongRoute, stopsOnTheWay } from "@/lib/places-along-route";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { currentSlug } from "@/lib/place-redirects";
 import { withPages } from "@/lib/town-places";
@@ -70,6 +71,7 @@ import {
 import { drawPlacePins } from "@/lib/place-pins";
 import { getActiveTrip } from "@/lib/trip-store";
 import { findHome, saveHome } from "@/lib/home-spot";
+import { findWorship, type WorshipKey } from "@/lib/worship";
 import { isHome, leaveFrom, newOnTheWay } from "@/lib/way-home";
 
 // "Map" in the navbar: choose a start (your location by default), stops and an end, then start
@@ -125,9 +127,12 @@ function suggestionsFor(query: string, list: TnPlaceList | null): PlaceSuggestio
 
 const LOCATION_WAIT_MS = 5000;
 
+/** Places along the way shown before "Show more". */
+const ALONG_SHOWN = 15;
+
 /** Pin groups, the same ones the place pages use. */
 const PIN_GROUPS: { id: DistrictSpot["category"]; label: string; icon: PinIcon }[] = [
-  { id: "temples", label: "Temples", icon: "temple" },
+  { id: "temples", label: "Worship", icon: "temple" },
   { id: "falls", label: "Waterfalls", icon: "falls" },
   { id: "hills", label: "Hills", icon: "hills" },
   { id: "food-spots", label: "Food and markets", icon: "food" },
@@ -246,9 +251,9 @@ function PlaceBox({
                 <MapPin className="size-4 text-sky-600 mt-0.5 shrink-0" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-slate-900 truncate">
-                    {s.name}
+                    {t(s.name)}
                   </span>
-                  <span className="block text-xs text-slate-500 truncate">{s.sublabel}</span>
+                  <span className="block text-xs text-slate-500 truncate">{t(s.sublabel)}</span>
                 </span>
               </button>
             </li>
@@ -442,6 +447,7 @@ function MapPage() {
   // ── Places ──
   const { data: spots } = useQuery(placesCatalogue);
   const [group, setGroup] = useState<DistrictSpot["category"] | "all">("all");
+  const [worship, setWorship] = useState<WorshipKey>();
   const planning = plan.length > 0;
   // On a phone the full list of stops would cover the route, so it folds away once there is one.
   const [showStops, setShowStops] = useState(false);
@@ -449,17 +455,29 @@ function MapPage() {
   const shownSpots = useMemo(
     () =>
       (spots ?? []).filter(
-        (s) => s.latitude && s.longitude && (group === "all" || groupOf(s) === group),
+        (s) =>
+          s.latitude &&
+          s.longitude &&
+          (group === "all" || groupOf(s) === group) &&
+          (group !== "temples" || !worship || s.dbCategory === findWorship(worship)!.kind),
       ),
-    [spots, group],
+    [spots, group, worship],
   );
   const along = useMemo(() => {
     if (!route || plan.length < 2 || alreadyHome) return [];
     const near = (a: Spot, s: DistrictSpot) =>
       Math.abs(a.lat - s.latitude) < 0.005 && Math.abs(a.lng - s.longitude) < 0.005;
-    const all = placesAlongRoute(route, shownSpots).filter((s) => !plan.some((p) => near(p, s)));
-    return homeward ? newOnTheWay(all, homeward.trip, plan[0], plan[plan.length - 1]) : all;
+    const others = shownSpots.filter((s) => !plan.some((p) => near(p, s)));
+    if (!homeward) return stopsOnTheWay(route, others);
+    return newOnTheWay(
+      placesAlongRoute(route, others),
+      homeward.trip,
+      plan[0],
+      plan[plan.length - 1],
+    ).map((s) => ({ ...s, sideTrip: false }));
   }, [route, shownSpots, plan, homeward, alreadyHome]);
+  const [allAlong, setAllAlong] = useState(false);
+  useEffect(() => setAllAlong(false), [along]);
   const canAddStop = stops.length < 8;
   /** Puts the place between the stops it lies between on the road, so the drive never doubles back. */
   const addStop = (s: DistrictSpot & { alongKm: number }) => {
@@ -470,7 +488,7 @@ function MapPage() {
       return [...chosen.slice(0, before), spot, ...chosen.slice(before)];
     });
   };
-  const nameOf = (s: DistrictSpot) => (lang === "ta" && s.nameTa) || s.name;
+  const nameOf = (s: DistrictSpot) => (lang === "ta" && s.nameTa) || t(s.name);
 
   // ── Map ──
   const mapEl = useRef<HTMLDivElement>(null);
@@ -491,7 +509,13 @@ function MapPage() {
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.0, 78.6], 7);
       mapRef.current = map;
       L.tileLayer(...mapTiles()).addTo(map);
-      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control
+        .zoom({
+          position: "bottomright",
+          zoomInTitle: t("Zoom in"),
+          zoomOutTitle: t("Zoom out"),
+        })
+        .addTo(map);
       overlay.current = L.layerGroup().addTo(map);
       setMapReady(true);
     })();
@@ -933,20 +957,23 @@ function MapPage() {
                         className="flex-1 min-w-0 text-left px-2 py-1.5 rounded-xl hover:bg-sky-50"
                       >
                         <span className="block text-sm font-semibold text-slate-800 truncate">
-                          {d.title}
+                          {t(d.title)}
                         </span>
                         <span className="block text-xs text-slate-500">
                           {d.stops.length > 2
-                            ? `${d.stops.length - 2} stop${d.stops.length > 3 ? "s" : ""} · `
+                            ? t("{x} stop{s} · ", {
+                                x: d.stops.length - 2,
+                                s: d.stops.length > 3 ? "s" : "",
+                              })
                             : ""}
-                          saved {new Date(d.savedAt).toLocaleDateString()}
+                          {t("saved")} {new Date(d.savedAt).toLocaleDateString()}
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => removeSavedDrive(d.id)}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                        aria-label={`Delete saved trip ${d.title}`}
+                        aria-label={t("Delete saved trip {title}", { title: d.title })}
                       >
                         <Trash2 className="size-3.5" />
                       </button>
@@ -960,7 +987,7 @@ function MapPage() {
           <div
             role="group"
             aria-label={planning ? t("Places along the way") : t("Show on the map")}
-            className={`flex gap-1.5 overflow-x-auto pb-1 ${fold}`}
+            className={`flex gap-1.5 overflow-x-auto pb-1 pr-10 [mask-image:linear-gradient(to_right,#000_calc(100%-2.5rem),transparent)] [scrollbar-width:none] ${fold}`}
           >
             {[
               { id: "all" as const, label: "All places", icon: "other" as const },
@@ -970,7 +997,12 @@ function MapPage() {
                 key={g.id}
                 type="button"
                 aria-pressed={group === g.id}
-                onClick={() => setGroup(g.id)}
+                onClick={(e) => {
+                  setGroup(g.id);
+                  setWorship(undefined);
+                  // Brings a chip that is half behind the fade into view.
+                  e.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
+                }}
                 className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 shadow-sm hover:border-sky-600 aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white"
               >
                 <img src={pinIconUrl(g.icon)} alt="" width={24} height={24} />
@@ -978,6 +1010,10 @@ function MapPage() {
               </button>
             ))}
           </div>
+
+          {group === "temples" && (
+            <WorshipChips value={worship} onChange={setWorship} className={fold} />
+          )}
 
           {route && along.length > 0 && (
             <section
@@ -994,10 +1030,14 @@ function MapPage() {
                 {t(homeward ? "Places to see on the way home" : "Places along the way")}
               </h2>
               <p className="text-sm text-slate-600">
-                {t("Within 10 km of your road, in driving order")}
+                {t(
+                  homeward
+                    ? "Within 10 km of your road, in driving order"
+                    : "On your road, in driving order. Side trips are marked.",
+                )}
               </p>
               <ul className="mt-2 divide-y divide-slate-100">
-                {along.slice(0, 60).map((s) => (
+                {along.slice(0, homeward ? 60 : allAlong ? undefined : ALONG_SHOWN).map((s) => (
                   <li
                     key={s.id}
                     // Moving, not entering: scrolling the list under a still mouse must not move the map.
@@ -1030,6 +1070,11 @@ function MapPage() {
                         {getKindLabel(s.dbCategory ?? s.category, lang)} ·{" "}
                         {t("{km} km from start", { km: Math.round(s.alongKm) })}
                       </p>
+                      {s.sideTrip && (
+                        <p className="text-xs font-semibold text-amber-800">
+                          {t("Side trip, {km} km off the route", { km: Math.round(s.offKm) })}
+                        </p>
+                      )}
                       <StateTag state={s.state} />
                     </div>
                     <button
@@ -1044,6 +1089,15 @@ function MapPage() {
                   </li>
                 ))}
               </ul>
+              {!homeward && !allAlong && along.length > ALONG_SHOWN && (
+                <button
+                  type="button"
+                  onClick={() => setAllAlong(true)}
+                  className="mt-2 min-h-11 w-full rounded-xl border border-sky-200 text-sm font-bold text-sky-800 hover:bg-sky-50"
+                >
+                  {t("Show {n} more", { n: along.length - ALONG_SHOWN })}
+                </button>
+              )}
             </section>
           )}
         </div>

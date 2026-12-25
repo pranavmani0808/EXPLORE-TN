@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -23,9 +24,11 @@ import { GsapGlobalProvider } from "../components/site/gsap-provider";
 import { RouteLoadingBar } from "../components/site/route-loading-bar";
 import { NotFoundPage } from "../components/site/not-found-page";
 import { LangProvider, langFromCookie } from "../hooks/use-lang";
+import { SITE_URL } from "../lib/site-url";
 import { SeoStructuredData } from "../components/site/seo-structured-data";
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const t = useT();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -39,11 +42,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           <span className="text-3xl">🗺️</span>
         </div>
         <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-          Route Loading Interrupted
+          {t("Route Loading Interrupted")}
         </h1>
         <p className="text-xs text-slate-500 leading-relaxed">
-          We encountered a temporary hiccup loading this page. You can retry refreshing or return to
-          the main map.
+          {t("We encountered a temporary hiccup loading this page. You can retry refreshing or return to the main map.")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -53,13 +55,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:bg-primary/90 shadow-md shadow-sky-600/20 cursor-pointer"
           >
-            Try Again
+            {t("Try Again")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
-            Go Home
+            {t("Go Home")}
           </a>
         </div>
       </div>
@@ -75,7 +77,9 @@ const readLang = createIsomorphicFn()
   .server(() => langFromCookie(getRequestHeader("cookie")))
   .client(() => langFromCookie(document.cookie));
 
-const SITE = "https://explore-tn-ochre.vercel.app";
+/** Personal, staff and error pages. They stay out of search results. */
+const PRIVATE_PAGES =
+  /^\/(admin|ops|profile|saved|settings|onboarding|login|sign-in|sign-up|drive|follow|trip|403|500|maintenance)(\/|$)/;
 
 /**
  * The one address search engines should keep for a page. Links like /planner?destination=Ooty or
@@ -84,7 +88,7 @@ const SITE = "https://explore-tn-ochre.vercel.app";
 function canonicalUrl(match: { pathname: string; search: unknown } | undefined): string {
   const path = match?.pathname.replace(/\/+$/, "") || "/";
   const interest = path === "/places" && (match?.search as { interest?: string }).interest;
-  return SITE + path + (interest ? `?interest=${encodeURIComponent(interest)}` : "");
+  return SITE_URL + path + (interest ? `?interest=${encodeURIComponent(interest)}` : "");
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -103,11 +107,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         name: "robots",
-        content:
-          "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, ai-content",
+        content: PRIVATE_PAGES.test(matches.at(-1)?.pathname ?? "")
+          ? "noindex"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { property: "og:site_name", content: "ExploreTN" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
       { property: "og:url", content: url },
       { property: "og:title", content: "ExploreTN — Discover Tamil Nadu Trails, Temples & Ghats" },
       {
@@ -120,20 +126,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           SHARE_PHOTO,
       },
+      ...(import.meta.env.VITE_GOOGLE_SITE_VERIFICATION
+        ? [{ name: "google-site-verification", content: import.meta.env.VITE_GOOGLE_SITE_VERIFICATION }]
+        : []),
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@ExploreTN" },
-      { name: "twitter:creator", content: "@ExploreTN" },
-      { name: "twitter:title", content: "ExploreTN — Discover Tamil Nadu Trails, Temples & Ghats" },
-      {
-        name: "twitter:description",
-        content:
-          "ExploreTN helps you discover heritage temples, Western Ghats waterfalls, coastal road routes, and custom itineraries across all 38 districts.",
-      },
-      {
-        name: "twitter:image",
-        content:
-          SHARE_PHOTO,
-      },
+      // X reads the og: title, text and photo of each page when it has no twitter: ones.
     ],
     links: [
       { rel: "canonical", href: url },

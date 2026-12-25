@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HelpCircle, Search, LifeBuoy, MessageSquare, PhoneCall, ChevronRight, Check } from "lucide-react";
@@ -42,6 +43,7 @@ import { SupabaseDatabaseRepository } from "@/lib/supabase-database";
 import { getCurrentAuthUser } from "@/lib/auth-rbac";
 
 function SupportPage() {
+  const t = useT();
   const [searchQuery, setSearchQuery] = useState("");
   const [ticket, setTicket] = useState({ subject: "", email: "", message: "", location: "Tamil Nadu" });
   const [ticketSubmitted, setTicketSubmitted] = useState(false);
@@ -71,9 +73,9 @@ function SupportPage() {
       });
 
       setTicketSubmitted(true);
-      toast.success("Message sent.");
+      toast.success(t("Message sent."));
     } catch {
-      toast.error("Your message could not be sent. Please try again.");
+      toast.error(t("Your message could not be sent. Please try again."));
     } finally {
       setIsSubmitting(false);
     }
@@ -86,9 +88,9 @@ function SupportPage() {
           <div className="inline-flex p-3 rounded-2xl bg-sky-50 text-sky-600 border border-sky-200">
             <LifeBuoy className="size-8 text-sky-600" />
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900">Help Center & Traveler Support</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900">{t("Help Center & Traveler Support")}</h1>
           <p className="text-xs text-slate-500 max-w-lg mx-auto">
-            Common questions, helpline numbers and a form to write to us.
+            {t("Common questions, helpline numbers and a form to write to us.")}
           </p>
         </div>
 
@@ -99,7 +101,7 @@ function SupportPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search questions"
+            placeholder={t("Search questions")}
             className="w-full bg-white border border-slate-200 shadow-sm rounded-2xl pl-11 pr-4 py-3 text-sm text-slate-900 focus:outline-none focus:border-sky-500"
           />
         </div>
@@ -107,13 +109,13 @@ function SupportPage() {
         {/* FAQs */}
         <div className="space-y-4 mb-14">
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <HelpCircle className="size-5 text-sky-600" /> Frequently Asked Questions
+            <HelpCircle className="size-5 text-sky-600" /> {t("Frequently Asked Questions")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredFaqs.map((faq, idx) => (
               <div key={idx} className="bg-white border border-sky-100 rounded-xl p-5 space-y-2 shadow-sm">
-                <h4 className="font-semibold text-sm text-slate-900">{faq.q}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+                <h4 className="font-semibold text-sm text-slate-900">{t(faq.q)}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{t(faq.a)}</p>
               </div>
             ))}
           </div>
@@ -123,10 +125,10 @@ function SupportPage() {
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-12 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <h4 className="font-bold text-amber-900 flex items-center gap-2 text-sm">
-              <PhoneCall className="size-4 text-amber-600" /> Tamil Nadu Traveler Emergency Helplines
+              <PhoneCall className="size-4 text-amber-600" /> {t("Tamil Nadu Traveler Emergency Helplines")}
             </h4>
             <p className="text-xs text-amber-800">
-              State Tourist Helpline: <strong>1800-425-31111</strong> • Forest Department: <strong>1800 425 4409</strong> • All emergencies: <strong>112</strong>
+              {t("State Tourist Helpline:")} <strong>1800-425-31111</strong> {t("• Forest Department:")} <strong>1800 425 4409</strong> {t("• All emergencies:")} <strong>112</strong>
             </p>
           </div>
         </div>
@@ -134,61 +136,61 @@ function SupportPage() {
         {/* Support Ticket Submission Form */}
         <div className="bg-white border border-sky-100 rounded-2xl p-6 sm:p-8 shadow-sm">
           <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
-            <MessageSquare className="size-5 text-sky-600" /> Write to us
+            <MessageSquare className="size-5 text-sky-600" /> {t("Write to us")}
           </h3>
-          <p className="text-xs text-slate-500 mb-6">If a reply is needed, it goes to your email address.</p>
+          <p className="text-xs text-slate-500 mb-6">{t("If a reply is needed, it goes to your email address.")}</p>
 
           {ticketSubmitted ? (
             <div className="p-6 rounded-xl bg-sky-50 border border-sky-200 text-center space-y-3">
               <Check className="size-8 text-sky-600 mx-auto" />
-              <h4 className="font-bold text-slate-900">Message sent</h4>
-              <p className="text-xs text-slate-600">If a reply is needed, it goes to {ticket.email}.</p>
+              <h4 className="font-bold text-slate-900">{t("Message sent")}</h4>
+              <p className="text-xs text-slate-600">{t("If a reply is needed, it goes to")} {ticket.email}.</p>
               <Button onClick={() => { setTicket({ subject: "", email: "", message: "" }); setTicketSubmitted(false); }} size="sm" variant="outline" className="border-slate-200 text-xs">
-                Write another message
+                {t("Write another message")}
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmitTicket} className="space-y-4 text-xs font-sans">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Your Email</label>
+                  <label className="block text-slate-700 font-bold mb-1">{t("Your Email")}</label>
                   <input
                     type="email"
                     required
                     value={ticket.email}
                     onChange={(e) => setTicket({ ...ticket, email: e.target.value })}
-                    placeholder="you@example.com"
+                    placeholder={t("you@example.com")}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Subject</label>
+                  <label className="block text-slate-700 font-bold mb-1">{t("Subject")}</label>
                   <input
                     type="text"
                     required
                     value={ticket.subject}
                     onChange={(e) => setTicket({ ...ticket, subject: e.target.value })}
-                    placeholder="e.g. Route recalculation issue"
+                    placeholder={t("e.g. Route recalculation issue")}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:outline-none focus:border-sky-500"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">Message Details (Max 2000 chars)</label>
+                <label className="block text-slate-700 font-bold mb-1">{t("Message Details (Max 2000 chars)")}</label>
                 <textarea
                   rows={4}
                   required
                   maxLength={2000}
                   value={ticket.message}
                   onChange={(e) => setTicket({ ...ticket, message: e.target.value })}
-                  placeholder="Describe your question or issue in detail..."
+                  placeholder={t("Describe your question or issue in detail...")}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-900 focus:outline-none focus:border-sky-500"
                 />
               </div>
 
               <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs py-3 px-6 rounded-xl">
-                Send message
+                {t("Send message")}
               </Button>
             </form>
           )}

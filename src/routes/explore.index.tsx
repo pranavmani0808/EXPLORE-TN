@@ -281,7 +281,9 @@ function MapExplorerPage() {
               >
                 <option value="">{t("All districts")}</option>
                 {areasOf(inCategory ?? []).map((a) => (
-                  <option key={a}>{a}</option>
+                  <option key={a} value={a}>
+                    {t(a)}
+                  </option>
                 ))}
               </select>
             </div>

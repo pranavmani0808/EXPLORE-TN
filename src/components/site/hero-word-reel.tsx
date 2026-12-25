@@ -106,7 +106,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
             >
               <SafeImage
                 src={current.image}
-                alt={current.title}
+                alt={t(current.title)}
                 className="size-full object-cover"
               />
               {/* Cinematic Vignette Gradients */}
@@ -119,7 +119,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
           <div className="absolute top-5 left-5 sm:top-6 sm:left-6 z-20 flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-500/30 border border-sky-400/40 px-3 py-1 text-xs font-bold text-sky-200 backdrop-blur-md">
               <MapPin className="size-3 text-sky-300" />
-              {current.district}
+              {t(current.district)}
             </span>
           </div>
 
@@ -149,7 +149,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                   letterSpacing: "-0.03em",
                 }}
               >
-                {getShortTitle(current.title, current.district)}
+                {t(getShortTitle(current.title, current.district))}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -165,7 +165,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 <button
                   key={attraction.id}
                   onClick={() => goToIndex(idx)}
-                  aria-label={`Select ${attraction.title}`}
+                  aria-label={t("Select {title}", { title: attraction.title })}
                   className={`group relative size-10 sm:size-12 md:size-14 rounded-2xl sm:rounded-[20px] overflow-hidden transition-all duration-300 focus:outline-none ${
                     isActive
                       ? "ring-2 ring-white scale-110 shadow-2xl z-10"
@@ -174,7 +174,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 >
                   <SafeImage
                     src={attraction.image}
-                    alt={attraction.title}
+                    alt={t(attraction.title)}
                     className="size-full object-cover"
                     loading="lazy"
                   />
@@ -198,7 +198,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                 </span>
               </div>
               <h3 className="text-xl sm:text-3xl font-extrabold text-white font-display drop-shadow-md">
-                {current.title}
+                {t(current.title)}
               </h3>
             </div>
 

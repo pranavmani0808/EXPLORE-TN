@@ -1,3 +1,4 @@
+import { useDayText, useLang, useT } from "@/hooks/use-lang";
 import { useQuery } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import { Droplets, Navigation, Wind } from "lucide-react";
@@ -10,14 +11,17 @@ const HEADING = "font-display text-xl font-bold text-slate-900";
 
 /** About the place, counts, weather and one featured attraction and restaurant. Parts without real data are left out. */
 export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | null }) {
+  const t = useT();
+  const { lang } = useLang();
+  const dayText = useDayText();
   const { destination, days, restaurants, markets } = plan;
   const stops = days.flat();
   // A state has no centre, so use the weather where the trip starts.
   const at = destination.centre ?? { lat: stops[0].latitude, lng: stops[0].longitude };
 
   const about = useQuery({
-    queryKey: ["about-destination", destination.name],
-    queryFn: () => fetchAbout(destination),
+    queryKey: ["about-destination", destination.name, lang],
+    queryFn: () => fetchAbout(destination, lang === "ta" ? t(destination.name) : undefined),
     staleTime: Infinity,
   });
   const forecast = useQuery({
@@ -41,17 +45,19 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
     <div className="@container mb-10 space-y-8">
       {about.data && (
         <section>
-          <h3 className={HEADING}>About {destination.name}</h3>
+          <h3 className={HEADING}>
+            {t("About")} {t(destination.name)}
+          </h3>
           {about.data && (
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
-              {about.data.text}{" "}
+              {t(about.data.text)}{" "}
               <a
                 href={about.data.url}
                 target="_blank"
                 rel="noreferrer"
                 className="font-semibold text-sky-700 hover:underline"
               >
-                From Wikipedia
+                {t("From Wikipedia")}
               </a>
             </p>
           )}
@@ -59,7 +65,7 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
       )}
 
       <section>
-        <h3 className={HEADING}>Trip summary</h3>
+        <h3 className={HEADING}>{t("Trip summary")}</h3>
         <dl className="mt-3 grid grid-cols-2 gap-2 @lg:grid-cols-4">
           {counts
             .filter(([n]) => n > 0)
@@ -68,7 +74,7 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
                 key={label}
                 className="flex flex-col-reverse rounded-2xl bg-sky-50 p-3 text-center"
               >
-                <dt className="text-xs font-semibold text-slate-700">{label}</dt>
+                <dt className="text-xs font-semibold text-slate-700">{t(label)}</dt>
                 <dd className="font-display text-2xl font-black text-sky-800">{n}</dd>
               </div>
             ))}
@@ -76,16 +82,16 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
       </section>
 
       <section>
-        <h3 className={HEADING}>Weather outlook</h3>
+        <h3 className={HEADING}>{t("Weather outlook")}</h3>
         {!firstDay && (
           <p className="mt-1 text-sm text-slate-600">
-            From today. Set a start date to see the weather for your trip.
+            {t("From today. Set a start date to see the weather for your trip.")}
           </p>
         )}
         {forecast.isPending ? (
-          <p className="mt-2 text-sm text-slate-600">Loading the forecast...</p>
+          <p className="mt-2 text-sm text-slate-600">{t("Loading the forecast...")}</p>
         ) : !weather ? (
-          <p className="mt-2 text-sm text-slate-600">The forecast could not be loaded.</p>
+          <p className="mt-2 text-sm text-slate-600">{t("The forecast could not be loaded.")}</p>
         ) : (
           <>
             {weather.length > 0 && (
@@ -96,19 +102,20 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
                     className="rounded-2xl border border-slate-200 p-3 text-sm text-slate-700"
                   >
                     <p className="font-bold text-slate-900">
-                      {format(new Date(`${w.date}T00:00`), "EEE d MMM")}
+                      {dayText(new Date(`${w.date}T00:00`), "EEE d MMM")}
                     </p>
                     <p className="font-semibold">
-                      {w.min}°C to {w.max}°C
+                      {w.min}
+                      {t("°C to")} {w.max}°C
                     </p>
-                    <p>{w.sky}</p>
+                    <p>{t(w.sky)}</p>
                     <p className="mt-1 flex items-center gap-1 text-xs">
                       <Droplets className="size-3.5 text-sky-600" aria-hidden />
-                      <span className="sr-only">Humidity</span> {w.humidity}%
+                      <span className="sr-only">{t("Humidity")}</span> {w.humidity}%
                     </p>
                     <p className="flex items-center gap-1 text-xs">
                       <Wind className="size-3.5 text-sky-600" aria-hidden />
-                      <span className="sr-only">Wind</span> {w.wind} km/h
+                      <span className="sr-only">{t("Wind")}</span> {w.wind} km/h
                     </p>
                   </li>
                 ))}
@@ -116,8 +123,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
             )}
             {weather.length < days.length && (
               <p className="mt-2 text-sm text-slate-600">
-                {weather.length ? "The other days have" : "These dates have"} no forecast yet. It
-                covers only the next 16 days.
+                {weather.length ? t("The other days have") : t("These dates have")}{" "}
+                {t("no forecast yet. It covers only the next 16 days.")}
               </p>
             )}
           </>
@@ -125,8 +132,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
       </section>
 
       <div className="grid gap-3 @lg:grid-cols-2">
-        {attraction && <Featured title="Featured attraction" place={attraction} />}
-        {restaurant && <Featured title="Featured restaurant" place={restaurant} food />}
+        {attraction && <Featured title={t("Featured attraction")} place={attraction} />}
+        {restaurant && <Featured title={t("Featured restaurant")} place={restaurant} food />}
       </div>
     </div>
   );
@@ -134,9 +141,8 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
 
 /** A place with checked hours first. */
 const best = (places: DistrictSpot[]) =>
-  [...places].sort(
-    (a, b) => Number(!!realHours(b)) - Number(!!realHours(a)),
-  )[0] as DistrictSpot | undefined;
+  [...places].sort((a, b) => Number(!!realHours(b)) - Number(!!realHours(a)))[0] as
+    DistrictSpot | undefined;
 
 function Featured({
   title,
@@ -147,36 +153,38 @@ function Featured({
   place: DistrictSpot;
   food?: boolean;
 }) {
+  const t = useT();
   const hours = realHours(place);
   return (
     <section className="break-inside-avoid rounded-2xl border border-slate-200 p-4 text-sm text-slate-700">
       <h3 className="font-bold text-sky-800">{title}</h3>
-      <p className="mt-1 font-display text-lg font-bold text-slate-900">{place.name}</p>
-      <p className="mt-1">{place.description}</p>
+      <p className="mt-1 font-display text-lg font-bold text-slate-900">{t(place.name)}</p>
+      <p className="mt-1">{t(place.description)}</p>
       {food && hours && (
         <>
           <p className="mt-2">
-            <span className="font-semibold text-slate-900">Cuisine:</span> {place.categoryLabel}
+            <span className="font-semibold text-slate-900">{t("Cuisine:")}</span>{" "}
+            {t(place.categoryLabel)}
           </p>
           <p>
-            <span className="font-semibold text-slate-900">Specialty:</span>{" "}
+            <span className="font-semibold text-slate-900">{t("Specialty:")}</span>{" "}
             {place.highlights.join(", ")}
           </p>
         </>
       )}
       {hours && (
         <p className="mt-1">
-          <span className="font-semibold text-slate-900">Hours:</span> {hours}
+          <span className="font-semibold text-slate-900">{t("Hours:")}</span> {hours}
         </p>
       )}
       <a
         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.address}`)}`}
         target="_blank"
         rel="noreferrer"
-        aria-label={`View ${place.name} on Maps`}
+        aria-label={t("View {name} on Maps", { name: place.name })}
         className="mt-2 flex w-fit items-center gap-1.5 font-semibold text-sky-700 hover:underline print:hidden"
       >
-        <Navigation className="size-4" aria-hidden /> View on Maps
+        <Navigation className="size-4" aria-hidden /> {t("View on Maps")}
       </a>
     </section>
   );

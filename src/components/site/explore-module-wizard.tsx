@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import { Compass, Check, ArrowRight, ArrowLeft, Shield, Sparkles, LogOut } from "lucide-react";
@@ -44,6 +45,7 @@ export function ExploreModuleWizard({
   backLabel = "Back to home",
   children,
 }: ExploreModuleWizardProps) {
+  const t = useT();
   const currentStep = steps[currentStepIndex] || steps[0];
   const progressPercent = Math.round(((currentStepIndex + 1) / steps.length) * 100);
   const isLastStep = currentStepIndex === steps.length - 1;
@@ -74,7 +76,7 @@ export function ExploreModuleWizard({
               className="flex items-center gap-1.5 text-slate-600 hover:text-red-700 transition-colors border-l border-sky-100 pl-4"
             >
               <LogOut className="size-3.5" />
-              <span>Exit Wizard</span>
+              <span>{t("Exit Wizard")}</span>
             </Link>
           </div>
         </div>
@@ -112,15 +114,15 @@ export function ExploreModuleWizard({
               {/* Progress Header */}
               <div className="space-y-2 pb-5 border-b border-sky-100">
                 <span className="text-xs uppercase tracking-widest font-extrabold text-slate-600">
-                  Application Progress
+                  {t("Application Progress")}
                 </span>
                 <h2 className="text-lg font-bold text-slate-900 tracking-tight">
                   {moduleCategory}
                 </h2>
                 
                 <div className="pt-2 flex items-center justify-between text-xs font-medium">
-                  <span className="text-slate-700">Step {currentStepIndex + 1} of {steps.length}</span>
-                  <span className="text-sky-700 font-bold font-mono">{progressPercent}% complete</span>
+                  <span className="text-slate-700">{t("Step")} {currentStepIndex + 1} {t("of")} {steps.length}</span>
+                  <span className="text-sky-700 font-bold font-mono">{progressPercent}{t("% complete")}</span>
                 </div>
 
                 {/* Progress Bar */}
@@ -174,14 +176,14 @@ export function ExploreModuleWizard({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
                           <p className={cn("text-xs font-bold truncate", isActive ? "text-sky-700" : "text-slate-800")}>
-                            {step.title}
+                            {t(step.title)}
                           </p>
                           {isCompleted && !isActive && (
                             <Check className="size-3.5 text-sky-700 shrink-0 ml-1" />
                           )}
                         </div>
                         <p className="text-xs text-slate-600 truncate mt-0.5">
-                          {step.subtitle}
+                          {t(step.subtitle)}
                         </p>
                       </div>
                     </button>
@@ -192,7 +194,7 @@ export function ExploreModuleWizard({
               {/* Bottom Trust Badge */}
               <div className="mt-6 pt-4 border-t border-sky-100 flex items-center gap-2 text-xs text-slate-600">
                 <Shield className="size-4 text-sky-700 shrink-0" />
-                <span>Your data is encrypted end-to-end</span>
+                <span>{t("Your data is encrypted end-to-end")}</span>
               </div>
             </div>
           </aside>
@@ -208,10 +210,10 @@ export function ExploreModuleWizard({
                 </div>
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight font-display">
-                    {currentStep.title}
+                    {t(currentStep.title)}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600">
-                    {currentStep.subtitle}
+                    {t(currentStep.subtitle)}
                   </p>
                 </div>
               </div>
@@ -231,7 +233,7 @@ export function ExploreModuleWizard({
                   className="border-sky-100 bg-white text-slate-700 hover:bg-sky-50 hover:text-slate-900 rounded-xl text-xs px-5"
                 >
                   <ArrowLeft className="mr-1.5 size-4" />
-                  Previous
+                  {t("Previous")}
                 </Button>
 
                 {isLastStep ? (
@@ -241,7 +243,7 @@ export function ExploreModuleWizard({
                     disabled={isNextDisabled}
                     className="bg-gradient-to-r from-sky-600 to-sky-700 text-white font-bold hover:brightness-110 rounded-xl text-xs px-6 shadow-lg shadow-sky-500/20"
                   >
-                    <span>Complete Registration</span>
+                    <span>{t("Complete Registration")}</span>
                     <Sparkles className="ml-2 size-4" />
                   </Button>
                 ) : (
@@ -251,7 +253,7 @@ export function ExploreModuleWizard({
                     disabled={isNextDisabled}
                     className="bg-primary text-primary-foreground font-bold hover:bg-primary/90 rounded-xl text-xs px-6 shadow-lg shadow-sky-500/20"
                   >
-                    <span>Next Step</span>
+                    <span>{t("Next Step")}</span>
                     <ArrowRight className="ml-1.5 size-4" />
                   </Button>
                 )}

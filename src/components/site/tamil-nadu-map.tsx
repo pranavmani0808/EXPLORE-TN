@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useState } from "react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { Link } from "@tanstack/react-router";
@@ -22,6 +23,7 @@ export function TamilNaduMap({
   className?: string;
   compact?: boolean;
 }) {
+  const t = useT();
   const [hovered, setHovered] = useState<Place | null>(null);
   const visible = places.filter(
     (p) => !activeCategories?.length || activeCategories.includes(p.category),
@@ -29,7 +31,7 @@ export function TamilNaduMap({
 
   return (
     <div className={cn("relative aspect-[3/4] w-full select-none", className)}>
-      <svg viewBox="0 0 200 380" className="size-full overflow-visible" role="img" aria-label="Map of Tamil Nadu">
+      <svg viewBox="0 0 200 380" className="size-full overflow-visible" role="img" aria-label={t("Map of Tamil Nadu")}>
         <defs>
           <linearGradient id="tn-fill" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="var(--ocean)" stopOpacity="0.45" />
@@ -75,7 +77,7 @@ export function TamilNaduMap({
               to="/place/$slug"
               params={{ slug: p.slug }}
               className="relative grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-primary-foreground ring-2 ring-background transition-transform hover:scale-125 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-ring"
-              aria-label={p.name}
+              aria-label={t(p.name)}
             >
               <span className="absolute inset-0 animate-marker-pulse rounded-full bg-primary/60" aria-hidden />
               <MapPin className="relative size-4" aria-hidden />
@@ -96,8 +98,8 @@ export function TamilNaduMap({
         >
           <SafeImage src={hovered.image} alt="" className="h-24 w-full object-cover" loading="lazy" />
           <div className="p-3">
-            <p className="font-display text-sm font-semibold">{hovered.name}</p>
-            <p className="text-xs text-muted-foreground">{hovered.district}</p>
+            <p className="font-display text-sm font-semibold">{t(hovered.name)}</p>
+            <p className="text-xs text-muted-foreground">{t(hovered.district)}</p>
           </div>
         </motion.div>
       )}

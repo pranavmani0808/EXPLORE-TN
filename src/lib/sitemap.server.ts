@@ -1,13 +1,14 @@
 import { places } from "@/data/places";
+import { CATEGORY_PAGES } from "@/lib/category-pages";
+import { CITY_GUIDES } from "@/lib/data/city-guides";
 import { getAllDistrictsDetailed } from "@/lib/data/districts";
 import { EXPLORE_TN_EVENTS } from "@/lib/data/events-data";
 import { PLACE_GUIDES } from "@/lib/data/place-guides";
 import { TRAILS } from "@/lib/data/trails";
 import { INTERESTS } from "@/lib/interests";
 import { districtForSlug, pageSlug } from "@/lib/place-page";
+import { SITE_URL } from "@/lib/site-url";
 import { loadCatalogue } from "@/lib/supabase-places-service";
-
-const SITE = "https://explore-tn-ochre.vercel.app";
 
 const PAGES = [
   "/",
@@ -31,6 +32,8 @@ export async function sitemapXml(): Promise<{ xml: string; complete: boolean }> 
   const paths = new Set([
     ...PAGES,
     ...INTERESTS.map((i) => `/places?interest=${i.key}`),
+    ...CATEGORY_PAGES.map((c) => `/category/${c.slug}`),
+    ...CITY_GUIDES.map((c) => `/city/${c.slug}`),
     ...getAllDistrictsDetailed().map((d) => `/districts/${d.slug}`),
     ...TRAILS.map((t) => `/trails/${t.slug}`),
     ...EXPLORE_TN_EVENTS.map((e) => `/events/${e.slug}`),
@@ -39,7 +42,7 @@ export async function sitemapXml(): Promise<{ xml: string; complete: boolean }> 
       .filter((s) => !districtForSlug(s))
       .map((s) => `/place/${encodeURIComponent(s)}`),
   ]);
-  const urls = [...paths].map((p) => `  <url><loc>${escapeXml(SITE + p)}</loc></url>`).join("\n");
+  const urls = [...paths].map((p) => `  <url><loc>${escapeXml(SITE_URL + p)}</loc></url>`).join("\n");
   return {
     xml: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
     complete: !!stored,

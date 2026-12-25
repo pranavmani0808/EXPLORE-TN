@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -47,6 +48,7 @@ type ClientTrip = {
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 function ClientTripPage() {
+  const t = useT();
   const { id } = Route.useParams();
   const trip = useQuery({
     queryKey: ["client-trip", id],
@@ -67,33 +69,34 @@ function ClientTripPage() {
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-28 sm:px-6 sm:pt-36">
           {trip.isPending ? (
             <p role="status" className="py-16 text-center text-slate-500">
-              Loading your trip...
+              {t("Loading your trip...")}
             </p>
           ) : trip.isError ? (
             <div role="alert" className="py-16 text-center text-slate-600">
-              <p>Your trip could not be loaded.</p>
+              <p>{t("Your trip could not be loaded.")}</p>
               <Button
                 variant="outline"
                 className="mt-4 rounded-full"
                 onClick={() => trip.refetch()}
               >
-                Try again
+                {t("Try again")}
               </Button>
             </div>
           ) : (
             <div className="py-16 text-center text-slate-600">
               <h1 className="font-display text-2xl font-bold text-slate-900">
-                This trip plan is not available
+                {t("This trip plan is not available")}
               </h1>
               <p className="mt-2">
-                The link may be incomplete, or the plan was removed. Ask the person who sent it for
-                a new link.
+                {t(
+                  "The link may be incomplete, or the plan was removed. Ask the person who sent it for a new link.",
+                )}
               </p>
               <Link
                 to="/places"
                 className="mt-4 inline-block font-semibold text-sky-700 hover:underline"
               >
-                Explore places
+                {t("Explore places")}
               </Link>
             </div>
           )}
@@ -109,6 +112,7 @@ const rise = {
 };
 
 function TripStory({ trip }: { trip: ClientTrip }) {
+  const t = useT();
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState<TripPlace | null>(null);
   const days = useRef<(HTMLElement | null)[]>([]);
@@ -155,13 +159,14 @@ function TripStory({ trip }: { trip: ClientTrip }) {
           transition={{ delayChildren: 0.3, staggerChildren: 0.6 }}
         >
           <motion.p variants={rise} className="font-display text-3xl font-bold sm:text-5xl">
-            Hi{trip.client_name ? ` ${trip.client_name}` : ""},
+            {t("Hi")}
+            {trip.client_name ? ` ${trip.client_name}` : ""},
           </motion.p>
           <motion.h1
             variants={rise}
             className="mt-4 text-balance font-display text-4xl font-black tracking-tight sm:text-7xl"
           >
-            Here is your <span className="text-sky-300">{place}</span> trip map
+            {t("Here is your")} <span className="text-sky-300">{place}</span> {t("trip map")}
           </motion.h1>
           <svg viewBox="0 0 400 70" className="mx-auto mt-6 w-64 sm:w-96" aria-hidden>
             <motion.path
@@ -188,15 +193,15 @@ function TripStory({ trip }: { trip: ClientTrip }) {
             />
           </svg>
           <motion.p variants={rise} className="mt-6 font-semibold text-slate-200">
-            {trip.days.length} {trip.days.length === 1 ? "day" : "days"}, {places.length}{" "}
-            {places.length === 1 ? "place" : "places"}
+            {trip.days.length} {trip.days.length === 1 ? t("day") : t("days")}, {places.length}{" "}
+            {places.length === 1 ? t("place") : t("places")}
           </motion.p>
           {trip.note && (
             <motion.p
               variants={rise}
               className="mx-auto mt-3 max-w-2xl whitespace-pre-line text-slate-200"
             >
-              {trip.note}
+              {t(trip.note)}
             </motion.p>
           )}
           <motion.div variants={rise} className="mt-8">
@@ -204,7 +209,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
               onClick={() => goTo(0)}
               className="h-12 rounded-full bg-white px-6 font-bold text-slate-900 hover:bg-sky-100"
             >
-              Start with day 1 <ChevronDown className="size-4" aria-hidden />
+              {t("Start with day 1")} <ChevronDown className="size-4" aria-hidden />
             </Button>
           </motion.div>
         </motion.div>
@@ -218,7 +223,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
             hovered={hovered}
             onHover={setHovered}
           />
-          <nav aria-label="Days" className="mt-2 flex gap-2 overflow-x-auto">
+          <nav aria-label={t("Days")} className="mt-2 flex gap-2 overflow-x-auto">
             {trip.days.map((_, i) => (
               <button
                 key={i}
@@ -231,7 +236,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                     : "bg-slate-100 text-slate-700 hover:bg-sky-100"
                 }`}
               >
-                Day {i + 1}
+                {t("Day")} {i + 1}
               </button>
             ))}
           </nav>
@@ -252,19 +257,21 @@ function TripStory({ trip }: { trip: ClientTrip }) {
               }`}
             >
               <h2 id={`day-${i + 1}`} className="font-display text-3xl font-black text-slate-900">
-                Day {i + 1}
+                {t("Day")} {i + 1}
               </h2>
-              {!day.places.length && <p className="mt-3 text-slate-600">A free day.</p>}
+              {!day.places.length && <p className="mt-3 text-slate-600">{t("A free day.")}</p>}
               {day.places.length >= 2 && (
                 <Button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    openLiveDrive(day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })));
+                    openLiveDrive(
+                      day.places.map((p) => ({ name: p.name, lat: p.latitude, lng: p.longitude })),
+                    );
                   }}
                   className={`mt-3 rounded-full bg-sky-600 text-white hover:bg-sky-500 ${i === active ? "" : "pointer-events-none"}`}
                 >
-                  <Navigation className="size-4" aria-hidden /> Start day {i + 1} trip
+                  <Navigation className="size-4" aria-hidden /> {t("Start day")} {i + 1} {t("trip")}
                 </Button>
               )}
               <ol className="group/day mt-5 space-y-5">
@@ -288,25 +295,25 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                     <div className="relative h-44 shrink-0 overflow-hidden sm:h-auto sm:w-52">
                       <SafeImage
                         src={p.image_url}
-                        alt={p.name}
+                        alt={t(p.name)}
                         className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transform-none"
                       />
                       {p.time && (
                         <p className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full bg-slate-950/55 px-3 py-1 text-sm font-semibold text-white backdrop-blur-md">
                           <Clock className="size-4 shrink-0" aria-hidden />
-                          <span className="sr-only">Visit time</span> {p.time}
+                          <span className="sr-only">{t("Visit time")}</span> {p.time}
                         </p>
                       )}
                     </div>
                     <div className="min-w-0 p-4">
                       <h3 className="text-lg font-bold text-slate-900">
-                        {n + 1}. {p.name}
+                        {n + 1}. {t(p.name)}
                       </h3>
                       {p.description && (
-                        <p className="mt-2 text-sm text-slate-600">{p.description}</p>
+                        <p className="mt-2 text-sm text-slate-600">{t(p.description)}</p>
                       )}
                       {!!p.highlights?.length && (
-                        <ul aria-label="Highlights" className="mt-3 flex flex-wrap gap-1.5">
+                        <ul aria-label={t("Highlights")} className="mt-3 flex flex-wrap gap-1.5">
                           {p.highlights.map((h) => (
                             <li
                               key={h}
@@ -339,10 +346,10 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                         href={`https://www.google.com/maps/dir/?api=1&destination=${p.latitude},${p.longitude}`}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`Directions to ${p.name}`}
+                        aria-label={t("Directions to {name}", { name: p.name })}
                         className={`mt-3 flex w-fit items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline ${i === active ? "" : "pointer-events-none"}`}
                       >
-                        <Navigation className="size-4" aria-hidden /> Directions
+                        <Navigation className="size-4" aria-hidden /> {t("Directions")}
                       </a>
                     </div>
                   </motion.li>
@@ -366,6 +373,7 @@ function DayMap({
   hovered: TripPlace | null;
   onHover: (place: TripPlace | null) => void;
 }) {
+  const t = useT();
   const points = useMemo(
     () => places.map((p): [number, number] => [p.latitude, p.longitude]),
     [places],
@@ -373,7 +381,7 @@ function DayMap({
   if (!points.length)
     return (
       <div className="flex h-40 items-center justify-center gap-2 rounded-2xl bg-slate-100 text-sm text-slate-600 lg:h-[22rem]">
-        <MapPin className="size-4" aria-hidden /> No stops this day
+        <MapPin className="size-4" aria-hidden /> {t("No stops this day")}
       </div>
     );
   const shown = hovered ? places.indexOf(hovered) : -1;
@@ -422,7 +430,7 @@ function DayMap({
       })}
       {shown >= 0 && (
         <p className="pointer-events-none absolute inset-x-2 top-2 z-40 truncate rounded-xl bg-white/95 px-3 py-1.5 text-sm font-bold text-slate-900 shadow-md">
-          {shown + 1}. {places[shown].name}
+          {shown + 1}. {t(places[shown].name)}
         </p>
       )}
     </Map>

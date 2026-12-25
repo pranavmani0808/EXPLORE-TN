@@ -1,6 +1,6 @@
 /** The kinds of place a visitor can browse by: /places?interest=<key>. `cats` are places_<district>.category values. */
 export const INTERESTS = [
-  { key: "temples", en: "Temples", ta: "கோயில்கள்", cats: ["temple"] },
+  { key: "temples", en: "Worship", ta: "வழிபாட்டுத் தலங்கள்", cats: ["temple", "church", "mosque"] },
   {
     key: "heritage",
     en: "Heritage and forts",
@@ -26,6 +26,9 @@ export const findInterest = (key?: string) => INTERESTS.find((i) => i.key === ke
 /** Category ids the old /explore pages and links used. */
 const OLD_CATEGORIES: Record<string, InterestKey> = {
   temple: "temples",
+  worship: "temples",
+  churches: "temples",
+  mosques: "temples",
   "heritage-temples": "temples",
   hill: "hills",
   "hill-escapes": "hills",

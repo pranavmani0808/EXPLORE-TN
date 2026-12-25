@@ -39,11 +39,12 @@ export function HomeMap() {
       const map = L.map(mapContainerRef.current, {
         center: [11.1085, 78.3379],
         zoom: 7.5,
-        zoomControl: true,
+        zoomControl: false,
         // Page preview: the mouse wheel scrolls the page; zoom with the +/- buttons or pinch.
         scrollWheelZoom: false,
       });
 
+      L.control.zoom({ zoomInTitle: t("Zoom in"), zoomOutTitle: t("Zoom out") }).addTo(map);
       L.tileLayer(...mapTiles()).addTo(map);
 
       leafletMapRef.current = map;
@@ -79,8 +80,8 @@ export function HomeMap() {
       const customIcon = L.divIcon({
         className: `custom-hero-pin-${place.slug}`,
         html: `
-          <div role="button" tabindex="0" aria-label="${escapeHtml(place.name)} map pin" title="${escapeHtml(place.name)}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
-            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;"></span>' : ""}
+          <div role="button" tabindex="0" aria-label="${escapeHtml(t(place.name))} ${t("map pin")}" title="${escapeHtml(t(place.name))}" style="position: relative; min-width: 24px; min-height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 4px;">
+            ${isSelected ? '<span style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(14,165,233,0.35); animation: ping 1.5s infinite;" class="map-ping"></span>' : ""}
             <div style="
               background: ${isSelected ? "#34D399" : "#0B1B33"};
               color: ${isSelected ? "#0B1B33" : "#FFFFFF"};
@@ -95,7 +96,7 @@ export function HomeMap() {
               transition: all 0.2s ease;
             ">
               <span style="width: 6px; height: 6px; border-radius: 50%; background: ${isSelected ? "#FFFFFF" : "#0670B8"};"></span>
-              <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">${escapeHtml(place.name)}</span>
+              <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;">${escapeHtml(t(place.name))}</span>
             </div>
           </div>
         `,
@@ -108,7 +109,7 @@ export function HomeMap() {
         zIndexOffset: isSelected ? 1000 : 100,
       }).addTo(map);
 
-      marker.bindTooltip(place.name, {
+      marker.bindTooltip(t(place.name), {
         permanent: isSelected,
         direction: "auto",
         offset: [0, -12],
@@ -126,7 +127,7 @@ export function HomeMap() {
 
   useEffect(() => {
     renderMarkers();
-  }, [filteredPlaces, selectedPlace]);
+  }, [filteredPlaces, selectedPlace, t]);
 
   return (
     <div className="relative w-full overflow-hidden rounded-4xl border border-slate-800 bg-slate-950 p-4 sm:p-6 shadow-2xl">
@@ -134,7 +135,7 @@ export function HomeMap() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-20 relative">
         <div className="flex items-center gap-2">
           <span className="grid size-8 place-items-center rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-400 font-black text-xs shadow-md">
-            TN
+            {t("TN")}
           </span>
           <div>
             <h3 className="font-display text-base font-extrabold text-white tracking-tight leading-none">
@@ -158,7 +159,7 @@ export function HomeMap() {
                     : "bg-slate-900 text-slate-200 hover:bg-slate-800 hover:text-white border border-slate-700"
                 }`}
               >
-                {cat === "all" ? t("All") : getCategoryLabel(cat)}
+                {cat === "all" ? t("All") : t(getCategoryLabel(cat))}
               </button>
             );
           })}
@@ -183,12 +184,12 @@ export function HomeMap() {
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded-full uppercase">
-                      {getCategoryLabel(selectedPlace.category)}
+                      {t(getCategoryLabel(selectedPlace.category))}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-white mt-1">{selectedPlace.name}</h4>
+                  <h4 className="text-sm font-bold text-white mt-1">{t(selectedPlace.name)}</h4>
                   <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-emerald-400" /> {selectedPlace.district}
+                    <MapPin className="w-3 h-3 text-emerald-400" /> {t(selectedPlace.district)}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link

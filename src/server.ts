@@ -2,11 +2,14 @@ import { clerkClient } from "@clerk/tanstack-react-start/server";
 import { roadKmFromChennai } from "./lib/road-distance.server";
 import { SITE_COUNTS_PATH } from "./lib/site-counts";
 import { loadSiteCounts } from "./lib/site-counts.server";
+import { movedToOwnDomain, siteFile } from "./lib/site-files.server";
+import { CATALOGUE_PATH, loadCatalogue } from "./lib/supabase-places-service";
 import { sitemapXml } from "./lib/sitemap.server";
 import { runDataQualityTestSuite, auditEntityQuality } from "./lib/data-quality";
 import { CANONICAL_PLACES } from "./lib/data/canonical-places";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { reportServerError } from "./lib/sentry.server";
 import { resolvePlace } from "./lib/data/canonical-places";
 import { SupabaseDatabaseRepository } from "./lib/supabase-database";
 import { generateItineraryTimeline, getDestinationProfile } from "./lib/planner-timeline";
@@ -186,82 +189,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     try {
       supabaseAdmin = getSupabaseAdminClient();
     } catch (configErr) {
+      reportServerError(configErr, "user:sync");
       return new Response(
         JSON.stringify({ error: "Supabase service key is not configured on server" }),
         { status: 500, headers: { "Content-Type": "application/json" } }
       );
-    }
-
-    // GET stays intentionally unauthenticated: the sign-in modal checks an
-    // email before a session exists. Rate limiting above blunts enumeration.
-    if (method === "GET") {
-      try {
-        const email = url.searchParams.get("email")?.trim().toLowerCase();
-        if (!email || !email.includes("@")) {
-          return new Response(
-            JSON.stringify({ valid: false, message: "Valid email parameter required" }),
-            { status: 400, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        // Check if user exists in public.users
-        const { data: userRecord } = await supabaseAdmin
-          .from("users")
-          .select("id, email, status, role")
-          .eq("email", email)
-          .maybeSingle();
-
-        // Also verify in auth.users (the service key is configured at this point)
-        let authUser = null;
-        try {
-          const { data: authList } = await supabaseAdmin.auth.admin.listUsers();
-          authUser = authList?.users?.find((u) => u.email?.toLowerCase() === email) || null;
-        } catch (authErr) {
-          console.warn("[User Sync API] auth list check warning:", authErr);
-        }
-
-        const emailFound = Boolean(userRecord || authUser);
-
-        if (!emailFound) {
-          return new Response(
-            JSON.stringify({
-              exists: false,
-              emailFound: false,
-              valid: false,
-              message: "Email ID not registered. Create an account to explore Tamil Nadu.",
-            }),
-            { status: 404, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        if (userRecord?.status === "suspended" || userRecord?.status === "blocked") {
-          return new Response(
-            JSON.stringify({
-              exists: true,
-              emailFound: true,
-              valid: false,
-              message: "User account has been deactivated or suspended.",
-            }),
-            { status: 403, headers: { "Content-Type": "application/json" } }
-          );
-        }
-
-        return new Response(
-          JSON.stringify({
-            valid: true,
-            exists: true,
-            emailFound: true,
-            role: userRecord?.role || "explorer",
-            status: userRecord?.status || "active",
-          }),
-          { status: 200, headers: { "Content-Type": "application/json" } }
-        );
-      } catch (err: any) {
-        return new Response(
-          JSON.stringify({ valid: false, error: "Verification failed" }),
-          { status: 500, headers: { "Content-Type": "application/json" } }
-        );
-      }
     }
 
     if (method === "POST") {
@@ -386,12 +318,18 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       } catch (err: any) {
+        reportServerError(err, "user:sync");
         return new Response(
           JSON.stringify({ error: err?.message || "Internal server error" }),
           { status: 500, headers: { "Content-Type": "application/json" } }
         );
       }
     }
+
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405,
+      headers: { "Content-Type": "application/json", Allow: "POST" },
+    });
   }
 
   // 1b. Places API Endpoints for Real-Time Reflection of Admin Created Spots
@@ -453,6 +391,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     } catch (err: any) {
       console.error("[places:create]", err instanceof Error ? err.message : err);
+      reportServerError(err, "places:create");
       return new Response(
         JSON.stringify({ error: { message: "Failed to create place" } }),
         { status: 500, headers: { "Content-Type": "application/json" } }
@@ -462,7 +401,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
   // 1b. Real place and guide counts for the home page and menus
   if (path === SITE_COUNTS_PATH && method === "GET") {
-    const counts = await loadSiteCounts().catch(() => null);
+    const counts = await loadSiteCounts().catch((err) => {
+      reportServerError(err, "site-counts");
+      return null;
+    });
     return new Response(JSON.stringify(counts ?? { error: "Counts are not available" }), {
       status: counts ? 200 : 503,
       headers: {
@@ -470,6 +412,26 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         "Cache-Control": counts ? "public, s-maxage=3600" : "no-store",
       },
     });
+  }
+
+  // 1b-2. The whole places list, kept at Vercel's edge so visitors do not each read 39 database tables
+  if (path === CATALOGUE_PATH && method === "GET") {
+    const spots = await loadCatalogue().catch((err) => {
+      reportServerError(err, "catalogue");
+      return null;
+    });
+    return new Response(JSON.stringify(spots ?? { error: "Places are not available" }), {
+      status: spots ? 200 : 503,
+      headers: {
+        "Content-Type": "application/json",
+        "Cache-Control": spots ? "public, s-maxage=600, stale-while-revalidate=86400" : "no-store",
+      },
+    });
+  }
+
+  if (method === "GET" || method === "HEAD") {
+    const file = siteFile(path);
+    if (file) return file;
   }
 
   if (path === "/sitemap.xml" && method === "GET") {
@@ -529,7 +491,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       });
     const plannerUser = await verifySignedIn(request);
     const guestIp = plannerUser ? undefined : getClientIp(request);
-    if (!aiConfigured()) return json({ error: "AI planner is not configured" }, 503);
+    if (!aiConfigured()) {
+      console.warn("[planner-ai] No NVIDIA_API_KEY or GEMINI_API_KEY: plans are rule-based");
+      return json({ error: "AI planner is not configured" }, 503);
+    }
     const rateLimit = await checkRateLimit(`planner-ai:${plannerUser ?? guestIp}`, {
       limit: 20,
       windowMs: 60000,
@@ -564,7 +529,8 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       }
       return json({ data: read }, 200);
     } catch (err) {
-      console.error("[planner-ai]", err instanceof Error ? err.message : err);
+      console.error(`[planner-ai] ${parsed.data.step} failed:`, err instanceof Error ? err.message : err);
+      reportServerError(err, "planner-ai");
       // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
       const known = err instanceof AiUnavailableError;
       return json(
@@ -725,6 +691,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     } catch (err: any) {
       console.error("[planner-chat]", err instanceof Error ? err.message : err);
+      reportServerError(err, "planner-chat");
       return new Response(
         JSON.stringify({
           error: {
@@ -749,6 +716,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       const { error } = await supabase.from("users").update({ status: "deleted" }).eq("id", userId)
       if (error) {
         console.error("[user:delete]", error.message)
+        reportServerError(error, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
       await supabase.from("user_profiles").delete().eq("user_id", userId)
@@ -758,6 +726,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         await clerkClient().users.deleteUser(userId)
       } catch (err) {
         console.error("[user:delete] Clerk", err instanceof Error ? err.message : err)
+        reportServerError(err, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete sign-in" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
 
@@ -779,6 +748,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
   const err = consumeLastCapturedError();
   console.error(err ?? new Error(`h3 swallowed SSR error: ${body}`));
+  reportServerError(err ?? new Error("h3 swallowed SSR error"), "page");
   return new Response(renderErrorPage(err || body), {
     status: 500,
     headers: { "content-type": "text/html; charset=utf-8" },
@@ -853,6 +823,9 @@ function applySecurityHeaders(res: Response): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const moved = movedToOwnDomain(new URL(request.url));
+      if (moved) return moved;
+
       const apiResponse = await handleApiRequest(request);
       if (apiResponse) return applySecurityHeaders(apiResponse);
 
@@ -862,6 +835,7 @@ export default {
       return applySecurityHeaders(normalized);
     } catch (error) {
       console.error(error);
+      reportServerError(error, "server");
       return applySecurityHeaders(
         new Response(renderErrorPage(error), {
           status: 500,

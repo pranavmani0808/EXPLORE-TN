@@ -59,7 +59,7 @@ export function AtAGlance({
             value && (
               <div key={label} className="rounded-2xl border border-sky-100 bg-sky-50/70 p-4">
                 <dt className="text-sm text-slate-600">{t(label)}</dt>
-                <dd className="mt-1 text-lg font-bold">{value}</dd>
+                <dd className="mt-1 text-lg font-bold">{t(value)}</dd>
               </div>
             ),
         )}
@@ -67,7 +67,7 @@ export function AtAGlance({
       <p className="mt-3 text-caption text-slate-600">
         {t("Source:")}{" "}
         <a href={facts.source} target="_blank" rel="noreferrer" className={LINK}>
-          Wikipedia
+          {t("Wikipedia")}
         </a>
         {facts.areaMeasured && `. ${t("Area measured on the OpenStreetMap boundary.")}`}
       </p>
@@ -176,7 +176,9 @@ export function Season({
                 style={{ height: `${(100 * rain!) / most}%` }}
               />
             </span>
-            <span className="mt-1 block text-caption text-slate-600">{rain} mm</span>
+            <span className="mt-1 block text-caption text-slate-600">
+              {rain} {t("mm")}
+            </span>
           </li>
         ))}
       </ol>
@@ -188,7 +190,7 @@ export function Season({
         <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className={LINK}>
           Open-Meteo
         </a>{" "}
-        (CC BY 4.0)
+        {t("(CC BY 4.0)")}
       </p>
     </>
   );
@@ -212,17 +214,17 @@ export function Festivals({ slug, facts }: { slug: string; facts: DistrictFacts 
           <When>{eventDateLabel(e, lang)}</When>
           <h3 className="mt-2 text-body font-bold">
             <Link to="/events/$slug" params={{ slug: e.slug }} className={LINK}>
-              {e.title}
+              {t(e.title)}
             </Link>
           </h3>
-          <p className="mt-1 text-sm text-slate-600">{e.shortDescription}</p>
+          <p className="mt-1 text-sm text-slate-600">{t(e.shortDescription)}</p>
         </li>
       ))}
       {facts.festivals.map((f) => (
         <li key={f.name} className={`${CARD} card-depth`}>
           <When>{f.when}</When>
-          <h3 className="mt-2 text-body font-bold">{f.name}</h3>
-          <p className="mt-1 text-sm text-slate-600">{f.text}</p>
+          <h3 className="mt-2 text-body font-bold">{t(f.name)}</h3>
+          <p className="mt-1 text-sm text-slate-600">{t(f.text)}</p>
           <a
             href={f.source}
             target="_blank"

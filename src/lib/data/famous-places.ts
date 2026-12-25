@@ -7,11 +7,11 @@ import type { PinIcon } from "@/lib/map-pins";
  */
 export const FAMOUS_PLACES: Record<string, PinIcon> = {
   // Madurai, Thanjavur, Chennai, The Nilgiris, Ramanathapuram, Kanniyakumari
-  "arulmigu-meenakshi-sundareswarar-temple": "temple",
+  "meenakshi-amman-temple": "temple",
   "brihadeeswarar-temple-thanjavur-big-temple": "temple",
   "marina-beach": "beaches",
   "doddabetta-peak": "hills",
-  "ramanathaswamy-temple-22-theerthams": "temple",
+  "rameswaram-ramanathaswamy-temple": "temple",
   "vivekananda-rock-memorial-133ft-thiruvalluvar-statue": "heritage",
   // Chengalpattu, Dindigul, Tiruchirappalli, Tiruvannamalai, Kancheepuram, Cuddalore
   "mahabalipuram-shore-temple": "temple",
@@ -19,22 +19,22 @@ export const FAMOUS_PLACES: Record<string, PinIcon> = {
   "srirangam-ranganathaswamy-temple": "temple",
   "annamalaiyar-temple-217ft-rajagopuram": "temple",
   "ekambareswarar-temple": "temple",
-  "chidambaram-thillai-nataraja-temple": "temple",
+  "chidambaram-nataraja-temple": "temple",
   // Dharmapuri, Tenkasi, Viluppuram, Salem, Vellore, Nagapattinam, Coimbatore
   "hogenakkal-waterfalls-coracle-rides": "falls",
-  "courtallam-main-falls-five-falls": "falls",
-  "gingee-fort-rajagiri-krishnagiri-citadel": "heritage",
+  "courtallam-main-falls": "falls",
+  "gingee-fort-complex": "heritage",
   yercaud: "hills",
-  "vellore-fort-jalakanteswarar-temple": "heritage",
-  "velankanni-basilica-of-our-lady-of-good-health": "church",
+  "vellore-fort-complex": "heritage",
+  "velankanni-basilica": "church",
   "adiyogi-shiva-statue-isha-yoga-center": "temple",
   // Thoothukudi, Tirunelveli, Sivaganga, Virudhunagar, Theni, Ariyalur, Namakkal, Pudukkottai
-  "subramaniya-swamy-temple-tiruchendur": "temple",
+  "tiruchendur-murugan-temple": "temple",
   "nellaiappar-kanthimathi-temple": "temple",
   "karaikudi-chettinad-palace-heritage-mansions": "heritage",
-  "srivilliputhur-andal-temple-vatapatrasayee-temple": "temple",
+  "srivilliputhur-andal-temple": "temple",
   "suruli-waterfalls": "falls",
-  "gangaikonda-cholapuram-temple": "temple",
+  "gangaikonda-cholapuram": "temple",
   "namakkal-monolithic-anjaneyar-temple-rock-fort": "temple",
   "sittannavasal-cave-frescoes-thirumayam-fort": "heritage",
   // Tirupathur, Tiruvallur, Tiruvarur, Mayiladuthurai, Erode, Tiruppur, Karur

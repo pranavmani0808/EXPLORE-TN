@@ -463,7 +463,8 @@ export const PHOTOS: Record<string, GuidePhoto> = {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg/1280px-Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
     author: "S. PRAVEEN KUMAR",
     license: "CC BY-SA 4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Akash_Ganga_Falls_in_Kolli-Malai,_Naamakkal,_TamilNadu_01.jpg",
   },
   Vaitheeswarankovil5: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Vaitheeswarankovil5.JPG/1280px-Vaitheeswarankovil5.JPG",

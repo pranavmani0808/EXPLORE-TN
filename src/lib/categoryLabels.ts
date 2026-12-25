@@ -90,6 +90,8 @@ const KIND: Record<string, [en: string, ta: string]> = {
   spiritual: ["Temple", "கோவில்"],
   "heritage-temples": ["Temple", "கோவில்"],
   heritage: ["Historical place", "வரலாற்று இடம்"],
+  church: ["Church", "தேவாலயம்"],
+  mosque: ["Mosque", "பள்ளிவாசல்"],
   fort: ["Fort", "கோட்டை"],
   museum: ["Museum", "அருங்காட்சியகம்"],
   museums: ["Museum", "அருங்காட்சியகம்"],

@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useState, useEffect } from "react";
 import { SafeImage } from "@/components/ui/safe-image";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -68,6 +69,7 @@ const TN_38_DISTRICTS = [
 ];
 
 function ProfilePage() {
+  const t = useT();
   const { openAuthModal } = useAuthGuard();
   const { user: clerkUser } = useUser();
   const clerk = useClerk();
@@ -121,7 +123,7 @@ function ProfilePage() {
         setNewPassword("");
         setConfirmPassword("");
         setPasswordStatusMsg({ type: "success", text: "Password updated successfully!" });
-        toast.success("Account password updated successfully!");
+        toast.success(t("Account password updated successfully!"));
       }
     } catch (err: any) {
       setIsUpdatingPassword(false);
@@ -179,16 +181,16 @@ function ProfilePage() {
             <div className="inline-flex size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black mb-4 shadow-lg shadow-sky-500/20">
               <Compass className="size-8 text-white" />
             </div>
-            <h2 className="text-2xl font-black text-slate-900">Sign in to view your Explorer Passport</h2>
+            <h2 className="text-2xl font-black text-slate-900">{t("Sign in to view your Explorer Passport")}</h2>
             <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-              Track places visited across 38 districts, save custom routes, build itineraries, and sync your contributions.
+              {t("Track places visited across 38 districts, save custom routes, build itineraries, and sync your contributions.")}
             </p>
             <div className="mt-6 flex items-center justify-center gap-3">
               <Button
                 onClick={() => openAuthModal("Sign in to view your Explorer Passport.")}
                 className="bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs rounded-2xl px-6 py-2.5 shadow-lg shadow-sky-500/20 cursor-pointer"
               >
-                Sign In to ExploreTN
+                {t("Sign In to ExploreTN")}
               </Button>
             </div>
           </div>
@@ -247,19 +249,19 @@ function ProfilePage() {
           <div className="min-w-52 flex-1 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-3 py-1 bg-sky-50 text-sky-700 font-mono text-xs font-bold rounded-full border border-sky-200 flex items-center gap-1">
-                <Shield className="size-3 text-sky-600" /> Platform Role: {user.role.replace("_", " ").toUpperCase()}
+                <Shield className="size-3 text-sky-600" /> {t("Platform Role:")} {user.role.replace("_", " ").toUpperCase()}
               </span>
 
               <span className="px-3 py-1 bg-amber-50 text-amber-700 font-mono text-xs font-bold rounded-full border border-amber-200">
-                🏕️ Explorer Rank: {rankTitle}
+                {t("🏕️ Explorer Rank:")} {rankTitle}
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Welcome to ExploreTN, {user.name}!
+              {t("Welcome to ExploreTN,")} {user.name}!
             </h1>
             <p className="text-xs text-slate-500 font-mono">
-              {placesVisited === 0 ? "Let's start your first adventure across Tamil Nadu." : `${districtsExploredCount} Districts Unlocked • ${xpEarned} XP Earned`}
+              {placesVisited === 0 ? t("Let's start your first adventure across Tamil Nadu.") : t("{districtsExploredCount} Districts Unlocked • {xpEarned} XP Earned", { districtsExploredCount, xpEarned })}
             </p>
 
             <div className="mt-3 max-w-md">
@@ -276,17 +278,17 @@ function ProfilePage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <Shield className="size-4 text-sky-600" />
-                    <span className="font-extrabold text-sm text-slate-900">Admin Privileges Active</span>
+                    <span className="font-extrabold text-sm text-slate-900">{t("Admin Privileges Active")}</span>
                   </div>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    You have full operational authorization to the Explore TN Control Center & Crawler Ingestion Pipeline.
+                    {t("You have full operational authorization to the Explore TN Control Center & Crawler Ingestion Pipeline.")}
                   </p>
                 </div>
                 <Link
                   to="/admin"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs shadow-md shadow-sky-500/20 shrink-0 transition"
                 >
-                  <LayoutDashboard className="size-4" /> Open Admin Dashboard →
+                  <LayoutDashboard className="size-4" /> {t("Open Admin Dashboard →")}
                 </Link>
               </div>
             )}
@@ -295,7 +297,7 @@ function ProfilePage() {
           <div className="flex items-center gap-2 shrink-0">
             <Link to="/places">
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-2xl shadow-lg shadow-sky-500/20 cursor-pointer">
-                <Compass className="size-4 mr-1.5" /> Explore Places →
+                <Compass className="size-4 mr-1.5" /> {t("Explore Places →")}
               </Button>
             </Link>
           </div>
@@ -312,11 +314,11 @@ function ProfilePage() {
             >
               <div>
                 <p className="flex items-center gap-2 text-xs font-mono uppercase tracking-wide text-slate-500">
-                  <s.icon className="size-4 text-sky-600" aria-hidden /> {s.label}
+                  <s.icon className="size-4 text-sky-600" aria-hidden /> {t(s.label)}
                 </p>
                 <p className="mt-3 font-bold text-4xl text-slate-900 tracking-tight">{s.value}</p>
               </div>
-              <p className="mt-3 text-xs text-sky-700 font-mono font-semibold">{s.subtext}</p>
+              <p className="mt-3 text-xs text-sky-700 font-mono font-semibold">{t(s.subtext)}</p>
             </motion.div>
           ))}
         </div>
@@ -328,14 +330,14 @@ function ProfilePage() {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm font-bold flex items-center gap-2 text-slate-900">
-                  <MapPin className="size-4 text-sky-600" /> Exploration Map
+                  <MapPin className="size-4 text-sky-600" /> {t("Exploration Map")}
                 </p>
-                <span className="text-xs font-mono text-slate-500">{placesVisited} Pins Logged</span>
+                <span className="text-xs font-mono text-slate-500">{placesVisited} {t("Pins Logged")}</span>
               </div>
 
               {placesVisited === 0 && (
                 <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-mono text-slate-600 text-center mb-3">
-                  No places explored yet. Click "I've Been Here" on destination pages to log visits.
+                  {t("No places explored yet. Click \"I've Been Here\" on destination pages to log visits.")}
                 </div>
               )}
 
@@ -344,7 +346,7 @@ function ProfilePage() {
 
             <Link to="/places" className="w-full">
               <Button variant="outline" size="sm" className="w-full border-sky-200 bg-slate-50 text-slate-800 hover:bg-sky-50 hover:text-sky-700 text-xs font-bold rounded-2xl">
-                <Search className="size-3.5 mr-1.5 text-sky-600" /> Find Nearby Places
+                <Search className="size-3.5 mr-1.5 text-sky-600" /> {t("Find Nearby Places")}
               </Button>
             </Link>
           </div>
@@ -354,7 +356,7 @@ function ProfilePage() {
             <div className="rounded-4xl p-6 border border-sky-100 bg-white text-slate-900 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold flex items-center gap-2 text-slate-900">
-                  <Award className="size-4 text-amber-500" /> Explorer Passport (38 Districts)
+                  <Award className="size-4 text-amber-500" /> {t("Explorer Passport (38 Districts)")}
                 </p>
                 <span className="text-xs font-mono text-sky-700 font-bold">{districtsExploredCount} / 38 Districts Unlocked</span>
               </div>
@@ -388,14 +390,14 @@ function ProfilePage() {
             <div className="rounded-4xl p-6 border border-sky-100 bg-white text-slate-900 shadow-sm space-y-4">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold flex items-center gap-2 text-slate-900">
-                  <Bookmark className="size-4 text-sky-600" /> Saved Destinations
+                  <Bookmark className="size-4 text-sky-600" /> {t("Saved Destinations")}
                 </p>
                 {savedPlaces.length > 0 && (
                   <Link
                     to="/saved"
                     className="text-xs font-mono font-bold text-sky-600 hover:underline flex items-center gap-1"
                   >
-                    <span>View All ({savedPlaces.length})</span>
+                    <span>{t("View All (")}{savedPlaces.length})</span>
                     <ArrowRight className="size-3" />
                   </Link>
                 )}
@@ -407,12 +409,12 @@ function ProfilePage() {
                     <Bookmark className="size-6" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">No saved destinations yet.</h4>
-                    <p className="text-xs text-slate-500 font-mono mt-0.5">Bookmark places while exploring Tamil Nadu.</p>
+                    <h4 className="text-sm font-bold text-slate-900">{t("No saved destinations yet.")}</h4>
+                    <p className="text-xs text-slate-500 font-mono mt-0.5">{t("Bookmark places while exploring Tamil Nadu.")}</p>
                   </div>
                   <Link to="/places">
                     <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs rounded-xl mt-1">
-                      Explore Destinations →
+                      {t("Explore Destinations →")}
                     </Button>
                   </Link>
                 </div>
@@ -430,7 +432,7 @@ function ProfilePage() {
                             {place.imageUrl ? (
                               <SafeImage
                                 src={place.imageUrl}
-                                alt={place.name}
+                                alt={t(place.name)}
                                 className="size-11 rounded-xl object-cover shrink-0"
                               />
                             ) : (
@@ -444,10 +446,10 @@ function ProfilePage() {
                                 params={{ slug }}
                                 className="text-xs font-bold text-slate-900 dark:text-white truncate block hover:text-sky-500 transition"
                               >
-                                {place.name}
+                                {t(place.name)}
                               </Link>
                               <p className="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">
-                                {place.category} • {place.district}
+                                {t(place.category)} • {t(place.district)}
                               </p>
                             </div>
                           </div>
@@ -456,7 +458,7 @@ function ProfilePage() {
                             <Link
                               to="/map"
                               search={{ destination: place.name }}
-                              title="Plan Route"
+                              title={t("Plan Route")}
                               className="p-1.5 rounded-lg text-slate-400 hover:text-sky-500 hover:bg-sky-500/10 transition"
                             >
                               <Navigation className="size-3.5" />
@@ -465,9 +467,9 @@ function ProfilePage() {
                               type="button"
                               onClick={() => {
                                 removeSavedPlace(place.id);
-                                toast.success(`Removed ${place.name} from saved`);
+                                toast.success(t("Removed {name} from saved", { name: place.name }));
                               }}
-                              title="Remove"
+                              title={t("Remove")}
                               className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
                             >
                               <Trash2 className="size-3.5" />
@@ -485,7 +487,7 @@ function ProfilePage() {
                         size="sm"
                         className="w-full rounded-xl text-xs font-bold border-slate-200 dark:border-white/15"
                       >
-                        Manage All Saved Places in Saved Page ({savedPlaces.length}) →
+                        {t("Manage All Saved Places in Saved Page (")}{savedPlaces.length}) →
                       </Button>
                     </Link>
                   </div>
@@ -498,14 +500,14 @@ function ProfilePage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-bold flex items-center gap-2 text-slate-900">
-                    <Lock className="size-4 text-sky-600" /> Explorer Controls & Password Security
+                    <Lock className="size-4 text-sky-600" /> {t("Explorer Controls & Password Security")}
                   </p>
                   <p className="text-xs text-slate-500 font-mono mt-0.5">
-                    Update your password using current credentials or request a recovery link.
+                    {t("Update your password using current credentials or request a recovery link.")}
                   </p>
                 </div>
                 <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 font-bold border border-sky-200">
-                  Auth Vault
+                  {t("Auth Vault")}
                 </span>
               </div>
 
@@ -520,7 +522,7 @@ function ProfilePage() {
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
-                  <Key className="size-3.5" /> Change Password
+                  <Key className="size-3.5" /> {t("Change Password")}
                 </button>
                 <button
                   type="button"
@@ -531,7 +533,7 @@ function ProfilePage() {
                       : "text-slate-500 hover:text-slate-900"
                   }`}
                 >
-                  <RefreshCw className="size-3.5" /> Forgot Password
+                  <RefreshCw className="size-3.5" /> {t("Forgot Password")}
                 </button>
               </div>
 
@@ -540,7 +542,7 @@ function ProfilePage() {
                 <form onSubmit={handleUpdatePasswordWithOld} className="space-y-3.5">
                   <div>
                     <label className="text-xs font-mono uppercase font-bold text-slate-600">
-                      Current (Old) Password
+                      {t("Current (Old) Password")}
                     </label>
                     <div className="relative mt-1">
                       <Lock className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
@@ -558,7 +560,7 @@ function ProfilePage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="text-xs font-mono uppercase font-bold text-slate-600">
-                        New Password
+                        {t("New Password")}
                       </label>
                       <div className="relative mt-1">
                         <Key className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
@@ -567,7 +569,7 @@ function ProfilePage() {
                           required
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
-                          placeholder="Min 6 characters"
+                          placeholder={t("Min 6 characters")}
                           className="w-full h-10 pl-10 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                         />
                       </div>
@@ -575,7 +577,7 @@ function ProfilePage() {
 
                     <div>
                       <label className="text-xs font-mono uppercase font-bold text-slate-600">
-                        Confirm New Password
+                        {t("Confirm New Password")}
                       </label>
                       <div className="relative mt-1">
                         <Key className="absolute left-3.5 top-2.5 size-4 text-slate-400" />
@@ -584,7 +586,7 @@ function ProfilePage() {
                           required
                           value={confirmPassword}
                           onChange={(e) => setConfirmPassword(e.target.value)}
-                          placeholder="Repeat new password"
+                          placeholder={t("Repeat new password")}
                           className="w-full h-10 pl-10 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500"
                         />
                       </div>
@@ -604,7 +606,7 @@ function ProfilePage() {
                       ) : (
                         <AlertCircle className="size-4 shrink-0 text-rose-500" />
                       )}
-                      <span>{passwordStatusMsg.text}</span>
+                      <span>{t(passwordStatusMsg.text)}</span>
                     </div>
                   )}
 
@@ -613,7 +615,7 @@ function ProfilePage() {
                     disabled={isUpdatingPassword}
                     className="w-full h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-black text-xs rounded-2xl shadow-md cursor-pointer"
                   >
-                    {isUpdatingPassword ? "Verifying & Updating..." : "Update Password Using Old Password"}
+                    {isUpdatingPassword ? t("Verifying & Updating...") : t("Update Password Using Old Password")}
                   </Button>
                 </form>
               )}
@@ -623,10 +625,10 @@ function ProfilePage() {
                 <div className="space-y-4">
                   <div className="p-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl space-y-2">
                     <p className="text-xs text-slate-600 dark:text-slate-300 font-mono">
-                      Logged in account email: <strong className="text-sky-600 dark:text-sky-400">{currentUser.email}</strong>
+                      {t("Logged in account email:")} <strong className="text-sky-600 dark:text-sky-400">{currentUser.email}</strong>
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                      If you have forgotten your password or want to reset it without entering your old password, click below. A secure one-time password reset link will be dispatched to your email.
+                      {t("If you have forgotten your password or want to reset it without entering your old password, click below. A secure one-time password reset link will be dispatched to your email.")}
                     </p>
                   </div>
 
@@ -644,7 +646,7 @@ function ProfilePage() {
                     className="w-full h-11 bg-amber-500 hover:bg-amber-600 text-black font-black text-xs rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2"
                   >
                     <Key className="size-4" />
-                    <span>{isSendingResetEmail ? "Sending Reset Link..." : "Send Password Reset Link to Email"}</span>
+                    <span>{isSendingResetEmail ? t("Sending Reset Link...") : t("Send Password Reset Link to Email")}</span>
                   </Button>
                 </div>
               )}

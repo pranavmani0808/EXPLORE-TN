@@ -33,13 +33,14 @@ import { DISTRICT_DETAILS } from "@/lib/data/districts";
 import { getTrail, type RoadTrail } from "@/lib/data/trails";
 import { encodeStops } from "@/lib/live-navigation";
 import { findInterest, type InterestKey } from "@/lib/interests";
+import { FAQS } from "@/lib/faqs";
+import { ldJson } from "@/lib/structured-data";
 import { useSiteCounts } from "@/lib/site-counts";
 import { getDistrictTableName, placesCatalogue } from "@/lib/supabase-places-service";
 
-const TITLE = "ExploreTN — Places to visit in Tamil Nadu, town by town";
+const TITLE = "Explore TN: Places to Visit in Tamil Nadu, Town by Town | ExploreTN";
 const DESCRIPTION =
   "Type a town and see the areas worth visiting there: temples, waterfalls, hills and beaches across Tamil Nadu. Free to use, no packages, no booking charges.";
-const URL = "https://explore-tn-ochre.vercel.app/";
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { town?: string } => {
@@ -60,12 +61,14 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: TITLE },
-      { name: "twitter:description", content: DESCRIPTION },
-    ],
-    links: [
-      { rel: "alternate", type: "application/rss+xml", href: "/feed.xml" },
+      ldJson({
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      }),
     ],
   }),
   component: Index,
@@ -310,7 +313,7 @@ function Hero() {
             />
             <datalist id="hero-towns">
               {DISTRICT_DETAILS.map((d) => (
-                <option key={d.slug} value={d.hq} />
+                <option key={d.slug} value={t(d.hq)} />
               ))}
             </datalist>
             <button
@@ -431,12 +434,12 @@ function Featured() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-900/20" />
             <span className="relative self-start rounded-full border border-white/20 bg-slate-950/70 px-3 py-1 text-xs font-bold">
-              {t(f.kind)} · {f.area}
+              {t(f.kind)} · {t(f.area)}
             </span>
             <span className="relative flex items-end justify-between gap-4 pt-6">
               <span>
                 <span className="block font-display text-xl font-bold drop-shadow-md sm:text-2xl">
-                  {f.name}
+                  {t(f.name)}
                 </span>
                 <span className="mt-1.5 block max-w-xl text-sm text-slate-200">{t(f.text)}</span>
               </span>

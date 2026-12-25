@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React, { useEffect, useRef } from "react";
 
 export interface PlaceCoordinates {
@@ -33,6 +34,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
   onBoundsChange,
   className,
 }) => {
+  const t = useT();
   const mapRef = useRef<HTMLDivElement>(null);
   const googleMapRef = useRef<any>(null);
   const markersRef = useRef<{ [id: string]: any }>({});
@@ -170,7 +172,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
           />
 
           <div className="absolute top-4 left-4 text-xs text-sky-700 uppercase tracking-widest font-mono select-none pointer-events-none z-10 bg-white px-3 py-1 rounded-full border border-sky-500/20 backdrop-blur-md">
-            Vector Spatial Canvas • WGS 84 • Tamil Nadu [11.1085° N, 78.3379° E]
+            {t("Vector Spatial Canvas • WGS 84 • Tamil Nadu [11.1085° N, 78.3379° E]")}
           </div>
 
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
@@ -207,7 +209,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
                       }`}
                     >
                       <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                      {place.name}
+                      {t(place.name)}
                     </div>
 
                     <div className="w-0.5 h-3 bg-sky-500/60" />

@@ -106,7 +106,7 @@ export function ExpandableTrailCard({ trail }: { trail: RoadTrail }) {
                 key={tag}
                 className="px-2 py-0.5 rounded-md bg-sky-50 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 text-xs font-semibold border border-sky-100 dark:border-sky-800/40"
               >
-                {tag}
+                {t(tag)}
               </span>
             ))}
           </div>

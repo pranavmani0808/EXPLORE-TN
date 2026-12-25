@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/hooks/use-lang";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MoreHorizontal, Copy } from "lucide-react";
@@ -28,6 +29,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
   onCardClick,
   onActionClick,
 }) => {
+  const t = useT();
   const [activeId, setActiveId] = useState<string | null>(cards[0]?.id || null);
 
   const activeCard = cards.find((c) => c.id === activeId) || cards[0];
@@ -50,7 +52,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <motion.img
                     src={activeCard.image}
-                    alt={activeCard.title}
+                    alt={t(activeCard.title)}
                     className="size-full object-cover transition-transform duration-700 scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-900/30" />
@@ -82,7 +84,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                       }}
                       className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-extrabold text-slate-900 backdrop-blur-md hover:bg-sky-50 hover:text-sky-700 transition shadow-sm"
                     >
-                      <span>Explore Hub</span>
+                      <span>{t("Explore Hub")}</span>
                       <MoreHorizontal className="size-3.5" />
                     </a>
                   )}
@@ -92,14 +94,14 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
               {/* Bottom Row: Title, Tagline and Quick Details */}
               <div className="relative z-10 mt-8 space-y-2">
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300">
-                  <span>Tamil Nadu Travel Hub</span>
+                  <span>{t("Tamil Nadu Travel Hub")}</span>
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-white leading-tight drop-shadow-sm">
-                  {activeCard.title}
+                  {t(activeCard.title)}
                 </h3>
                 {activeCard.tagline && (
                   <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed max-w-lg line-clamp-2">
-                    {activeCard.tagline}
+                    {t(activeCard.tagline)}
                   </p>
                 )}
               </div>
@@ -128,7 +130,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                 <div className="absolute inset-0 z-0 overflow-hidden">
                   <img
                     src={card.image}
-                    alt={card.title}
+                    alt={t(card.title)}
                     className="size-full object-cover opacity-20 group-hover:opacity-30 group-hover:scale-105 transition-all duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent" />
@@ -152,10 +154,10 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
               {/* Title & Hub info */}
               <div className="relative z-10 mt-1">
                 <h4 className="text-sm font-bold text-slate-900 group-hover:text-sky-600 transition-colors leading-tight">
-                  {card.title}
+                  {t(card.title)}
                 </h4>
                 <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
-                  Tap to view activities
+                  {t("Tap to view activities")}
                 </p>
               </div>
             </motion.div>

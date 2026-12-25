@@ -2,7 +2,10 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { PlaceGuideView } from "@/components/site/place-guide-view";
+import { taFor } from "@/lib/localize";
 import { currentSlug } from "@/lib/place-redirects";
+import { placeText } from "@/lib/place-text";
+import { breadcrumbs, placeLd, snippet } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/place/$slug")({
   loader: async ({ params }) => {
@@ -23,12 +26,25 @@ export const Route = createFileRoute("/place/$slug")({
     }
     const named = getPlaceGuide(slug);
     if (named && named.slug !== slug) throw move(named.slug);
-    const place = await findPlace(slug);
-    if (!place) throw notFound();
+    const found = await findPlace(slug);
+    if (!found) throw notFound();
+    const text = named ? undefined : await placeText(found.slug);
+    const place = text ? { ...found, story: text.en[0]! } : found;
     if (place.slug !== params.slug && !named) throw move(place.slug);
     const guide = named ?? getPlaceGuide(place.slug);
-    const [nearby, photo] = await Promise.all([nearbyPlaces(place), photoOf(place, guide)]);
-    return { place, guide, nearby, photo };
+    const [nearby, photo, { storedRoadKm }, hill, ta] = await Promise.all([
+      nearbyPlaces(place),
+      photoOf(place, guide),
+      import("@/lib/road-km"),
+      guide?.kind === "hill" ? import("@/lib/hill-page").then((m) => m.hillPage(guide)) : undefined,
+      !guide
+        ? {}
+        : guide.kind === "hill"
+          ? import("@/lib/data/ta/hills").then((m) => taFor(guide, m.HILLS_TA))
+          : import("@/lib/data/ta/place-guides").then((m) => taFor(guide, m.PLACE_GUIDE_TA)),
+    ]);
+    const roadKm = storedRoadKm(place.slug, place.latitude, place.longitude);
+    return { place, guide, text: guide ? undefined : text, nearby, photo, roadKm, hill, ta };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Place not found");
@@ -38,7 +54,13 @@ export const Route = createFileRoute("/place/$slug")({
       : guide.kind === "hill"
         ? `${guide.name} travel guide: best time, weather, safety, places`
         : `${guide.name}: history, timings, what it is famous for`;
-    const description = guide?.summary ?? place.story;
+    const summary = guide?.summary ?? place.story;
+    const where = [place.district, place.state ?? "Tamil Nadu"].filter(Boolean).join(", ");
+    const description = snippet(
+      summary ||
+        `${place.name} in ${where}: photo, location on the map, directions and places nearby.`,
+    );
+    const name = guide?.name ?? place.name;
     return {
       meta: [
         { title: `${title} — ExploreTN` },
@@ -46,6 +68,11 @@ export const Route = createFileRoute("/place/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         ...(photo ? [{ property: "og:image", content: photo.url }] : []),
+        placeLd(place, { name, description: summary || description, image: photo?.url }),
+        breadcrumbs([
+          ["Places", "/places"],
+          [name, `/place/${encodeURIComponent(place.slug)}`],
+        ]),
       ],
     };
   },
@@ -54,10 +81,20 @@ export const Route = createFileRoute("/place/$slug")({
 });
 
 function PlacePage() {
-  const { place, guide, nearby, photo } = Route.useLoaderData();
+  const { place, guide, text, nearby, photo, roadKm, hill, ta } = Route.useLoaderData();
   return (
     <AppShell>
-      <PlaceGuideView key={place.slug} place={place} guide={guide} nearby={nearby} photo={photo} />
+      <PlaceGuideView
+        key={place.slug}
+        place={place}
+        guide={guide}
+        text={text}
+        nearby={nearby}
+        photo={photo}
+        roadKm={roadKm}
+        hill={hill}
+        ta={ta}
+      />
     </AppShell>
   );
 }

@@ -109,7 +109,7 @@ const ROAD: RoadTrail[] = [
       { slug: "marina-beach" },
       { slug: "mahabalipuram-shore-temple" },
       { slug: "pichavaram-mangrove-forest-boating" },
-      { slug: "velankanni-basilica-of-our-lady-of-good-health" },
+      { slug: "velankanni-basilica" },
       { slug: "dhanushkodi" },
     ],
   },

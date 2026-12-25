@@ -11,7 +11,9 @@ export const PLACE_GROUPS: [category: string, label: string][] = [
   ["beach", "Beaches"],
   ["adventure", "Adventure"],
   ["cave", "Caves"],
-  ["temple", "Temples & worship"],
+  ["temple", "Temples"],
+  ["church", "Churches"],
+  ["mosque", "Mosques"],
   ["fort", "Forts"],
   ["heritage", "Heritage"],
   ["museum", "Museums"],
@@ -25,7 +27,7 @@ export interface CataloguePlace {
   latitude: number;
   longitude: number;
   /** Raw category column. */
-  dbCategory?: string;
+  dbCategory?: string | undefined;
   /** District slug of the table the row came from. */
   district?: string;
   /** Slug of the page the card opens. */

@@ -2,6 +2,7 @@ import { CANONICAL_PLACES } from "./data/canonical-places";
 import { DISTRICT_DETAILS } from "./data/districts";
 import type { Centre } from "./destination-places";
 import { findNearbyTown } from "./nearby-towns";
+import { englishNames } from "./ta-dict";
 import { resolveDestination } from "./planner-engine/destination-resolver";
 
 export type Destination = {
@@ -39,9 +40,13 @@ export function findExactDestination(q: string): Destination | null {
 }
 
 /** Name and centre for what the user typed; centre is null for a place we have no coordinates for. */
-export function findDestination(q: string): Destination {
-  const exact = findExactDestination(q);
-  if (exact) return exact;
+export function findDestination(typed: string): Destination {
+  const names = [...englishNames(typed.trim()), typed];
+  for (const name of names) {
+    const exact = findExactDestination(name);
+    if (exact) return exact;
+  }
+  const q = names[0]!;
   // Typos and Tamil names. The resolver returns Kodaikanal's coordinates for a name it knows but cannot locate.
   const d = resolveDestination(q).destination;
   if (!d) return { name: titleCase(q), centre: null };

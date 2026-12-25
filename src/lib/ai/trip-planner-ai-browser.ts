@@ -15,6 +15,15 @@ export type { PlanResult, UnderstandResult };
 // Once the server says the AI is off (no key), stop asking for this page load.
 let disabled = false;
 
+// After a timeout or an error the rest of the plan is made by our own rules: the days of a plan cannot be asked for
+// when reading the message failed, and nobody should wait for a second timeout.
+const PAUSE_MS = 2 * 60_000;
+let pausedUntil = 0;
+const pause = () => {
+  pausedUntil = Date.now() + PAUSE_MS;
+  return null;
+};
+
 /** A visitor without an account has used the free plans of the day. */
 export class GuestLimitError extends Error {
   constructor() {
@@ -23,7 +32,7 @@ export class GuestLimitError extends Error {
 }
 
 async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
-  if (disabled) return null;
+  if (disabled || Date.now() < pausedUntil) return null;
   let res: Response;
   try {
     const token: string | null =
@@ -38,11 +47,11 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
         ...(ticket && { "X-Plan-Ticket": ticket }),
       },
       body: JSON.stringify(body),
-      // The server stops trying models after 45 seconds.
-      signal: AbortSignal.timeout(75_000),
+      // The server gives a model 25 seconds; past this the rule-based plan is quicker.
+      signal: AbortSignal.timeout(35_000),
     });
   } catch {
-    return null;
+    return pause();
   }
   if (res.status === 429) {
     const { reason } = await res.json().catch(() => ({}) as { reason?: string });
@@ -60,7 +69,7 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
       ).error?.includes("configured")
     )
       disabled = true;
-    if (!res.ok) return null;
+    if (!res.ok) return pause();
     return ((await res.json()) as { data?: T }).data ?? null;
   } catch {
     return null;
@@ -78,9 +87,11 @@ export const understandTrip = (input: {
     stops?: string[];
     places?: string[];
   };
+  lang?: "en" | "ta";
 }) =>
   call<UnderstandResult>({
     step: "understand",
+    lang: input.lang,
     messages: input.messages.slice(-12).map((m) => ({ ...m, text: m.text.slice(0, 600) })),
     current: {
       ...input.current,
@@ -110,6 +121,7 @@ export async function planTripWithAi(input: {
   previous?: string[];
   candidates: Candidate[];
   ticket?: string | undefined;
+  lang?: "en" | "ta";
 }): Promise<{
   days: Candidate[][];
   notes: Record<string, string>;
@@ -120,6 +132,7 @@ export async function planTripWithAi(input: {
   const out = await call<PlanResult>(
     {
       step: "plan",
+      lang: input.lang,
       request: input.request.slice(0, 600),
       destination: input.destination,
       days: input.days,

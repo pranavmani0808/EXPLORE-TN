@@ -1,3 +1,5 @@
+import { useT } from "@/hooks/use-lang";
+import { ListSkeleton } from "@/components/ui/loading-states";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -15,7 +17,8 @@ export const Route = createFileRoute("/community")({
       { title: "Travel stories from visitors — ExploreTN" },
       {
         name: "description",
-        content: "Trip stories and photos from people who travelled in Tamil Nadu. Share yours too.",
+        content:
+          "Trip stories and photos from people who travelled in Tamil Nadu. Share yours too.",
       },
       { property: "og:title", content: "Travel stories from visitors — ExploreTN" },
       {
@@ -33,6 +36,7 @@ const INPUT = `mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-
 const PICKS = places.filter((p) => hasRealPhoto(p.image)).slice(0, 4);
 
 function CommunityPage() {
+  const t = useT();
   const { requireAuth } = useAuthGuard();
   const [writing, setWriting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -52,18 +56,19 @@ function CommunityPage() {
   return (
     <AppShell>
       <div className="mx-auto max-w-6xl px-4 pb-24 pt-28 font-sans text-[#0B1B33] sm:px-6 sm:pt-32">
-        <h1 className="text-h1 font-extrabold tracking-tight">Travel stories</h1>
+        <h1 className="text-h1 font-extrabold tracking-tight">{t("Travel stories")}</h1>
         <p className="mt-3 max-w-[60ch] text-article text-slate-700">
-          Trips in Tamil Nadu, told by the people who went. Our team checks every story before it
-          shows here.
+          {t(
+            "Trips in Tamil Nadu, told by the people who went. Our team checks every story before it shows here.",
+          )}
         </p>
         {!writing && (
           <button type="button" onClick={write} className={`mt-6 ${PRIMARY}`}>
-            Share your story
+            {t("Share your story")}
           </button>
         )}
         <p role="status" className="mt-3 text-body font-medium text-[#0670B8]">
-          {sent && "Thank you. Your story shows here after our team checks it."}
+          {sent && t("Thank you. Your story shows here after our team checks it.")}
         </p>
         {writing && (
           <StoryForm
@@ -76,14 +81,14 @@ function CommunityPage() {
         )}
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-          <section aria-label="Stories">
+          <section aria-label={t("Stories")}>
             {stories.isPending ? (
-              <p className="text-body text-slate-600">Loading stories</p>
+              <ListSkeleton label={t("Loading stories")} />
             ) : list.length === 0 ? (
               <div className="rounded-2xl bg-sky-50 p-6">
-                <h2 className="text-h3 font-bold">No stories yet</h2>
+                <h2 className="text-h3 font-bold">{t("No stories yet")}</h2>
                 <p className="mt-1 text-body text-slate-700">
-                  Been somewhere good? Yours can be the first.
+                  {t("Been somewhere good? Yours can be the first.")}
                 </p>
               </div>
             ) : (
@@ -94,7 +99,10 @@ function CommunityPage() {
                       {s.photo_url && (
                         <img
                           src={s.photo_url}
-                          alt={`${s.subject}, photo by ${s.author_name}`}
+                          alt={t("{subject}, photo by {name}", {
+                            subject: s.subject,
+                            name: s.author_name,
+                          })}
                           loading="lazy"
                           className="mb-4 max-h-[32rem] w-full rounded-2xl object-cover"
                         />
@@ -115,7 +123,7 @@ function CommunityPage() {
 
           <aside aria-labelledby="picks-title">
             <h2 id="picks-title" className="text-h3 font-bold">
-              Places to write about
+              {t("Places to write about")}
             </h2>
             <ul className="mt-3 grid grid-cols-2 gap-3">
               {PICKS.map((p) => (
@@ -131,7 +139,7 @@ function CommunityPage() {
                       loading="lazy"
                       className="h-24 w-full rounded-xl object-cover"
                     />
-                    <span className="mt-1 block text-sm font-semibold">{p.name}</span>
+                    <span className="mt-1 block text-sm font-semibold">{t(p.name)}</span>
                   </Link>
                 </li>
               ))}
@@ -144,6 +152,7 @@ function CommunityPage() {
 }
 
 function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => void }) {
+  const t = useT();
   const { user } = useAuthGuard();
   const firstField = useRef<HTMLInputElement>(null);
   const [place, setPlace] = useState("");
@@ -191,10 +200,13 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
   };
 
   return (
-    <form onSubmit={send} className="max-w-xl space-y-5 rounded-2xl border border-sky-100 bg-sky-50 p-5">
+    <form
+      onSubmit={send}
+      className="max-w-xl space-y-5 rounded-2xl border border-sky-100 bg-sky-50 p-5"
+    >
       <div>
         <label htmlFor="story-place" className="text-sm font-semibold">
-          Which place?
+          {t("Which place?")}
         </label>
         <input
           ref={firstField}
@@ -214,7 +226,7 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
       </div>
       <div>
         <label htmlFor="story-text" className="text-sm font-semibold">
-          How was it?
+          {t("How was it?")}
         </label>
         <textarea
           id="story-text"
@@ -223,13 +235,13 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
           maxLength={2000}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="What you saw, how you got there, what others should know"
+          placeholder={t("What you saw, how you got there, what others should know")}
           className={INPUT}
         />
       </div>
       <div>
         <label htmlFor="story-photo" className="text-sm font-semibold">
-          Photo you took (optional)
+          {t("Photo you took (optional)")}
         </label>
         <input
           id="story-photo"
@@ -239,7 +251,7 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
           className={`mt-1 block w-full text-sm file:mr-3 file:min-h-11 file:rounded-xl file:border-0 file:bg-white file:px-4 file:font-semibold file:text-[#0670B8] ${FOCUS}`}
         />
         {photo && (
-          <img src={photo} alt="Your photo" className="mt-3 h-40 rounded-xl object-cover" />
+          <img src={photo} alt={t("Your photo")} className="mt-3 h-40 rounded-xl object-cover" />
         )}
       </div>
       {error && (
@@ -249,14 +261,14 @@ function StoryForm({ onClose, onSent }: { onClose: () => void; onSent: () => voi
       )}
       <div className="flex gap-3">
         <button type="submit" disabled={busy || !place.trim() || !text.trim()} className={PRIMARY}>
-          {busy ? "Please wait" : "Send story"}
+          {busy ? t("Please wait") : t("Send story")}
         </button>
         <button
           type="button"
           onClick={onClose}
           className={`min-h-11 rounded-xl px-4 text-button font-semibold text-[#0670B8] hover:bg-white ${FOCUS}`}
         >
-          Cancel
+          {t("Cancel")}
         </button>
       </div>
     </form>

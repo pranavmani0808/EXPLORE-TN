@@ -82,7 +82,7 @@ export function ExploreTripPanel({
                   {i + 1}
                 </span>
               </MarkerContent>
-              <MarkerTooltip>{s.name}</MarkerTooltip>
+              <MarkerTooltip>{t(s.name)}</MarkerTooltip>
             </MapMarker>
           ))}
         </Map>
@@ -105,8 +105,8 @@ export function ExploreTripPanel({
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-slate-900">{s.name}</p>
-                  <p className="text-xs text-slate-600">{s.area}</p>
+                  <p className="truncate text-sm font-bold text-slate-900">{t(s.name)}</p>
+                  <p className="text-xs text-slate-600">{t(s.area)}</p>
                 </div>
                 {i > 0 && (
                   <button
