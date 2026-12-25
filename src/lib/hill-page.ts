@@ -1,19 +1,9 @@
 import { TOWN_ABOUT } from "@/lib/data/town-about";
 import type { HillCategory, HillGuide, HillSpot } from "@/lib/data/place-guides/types";
 import { haversineKm } from "@/lib/geo-radius";
+import type { SeeGroup } from "@/lib/page-groups";
 import { loadTiles, type Tile } from "@/lib/place-tiles";
 import { foldName } from "@/lib/tn-places";
-
-/** Groups of the "what to see" cards. */
-export const SEE_GROUPS = [
-  ["viewpoints", "View points"],
-  ["lakes", "Lakes"],
-  ["waterfalls", "Falls"],
-  ["gardens", "Gardens"],
-  ["more", "More to see"],
-] as const;
-
-export type SeeGroup = (typeof SEE_GROUPS)[number][0];
 
 export interface SeeCard {
   group: SeeGroup;

@@ -47,14 +47,7 @@ const COAST: Region[] = [
   ["ECR", ["kancheepuram", "chengalpattu", "viluppuram"]],
   [
     "Cuddalore and the delta coast",
-    [
-      "cuddalore",
-      "mayiladuthurai",
-      "nagapattinam",
-      "tiruvarur",
-      "thanjavur",
-      "pudukkottai",
-    ],
+    ["cuddalore", "mayiladuthurai", "nagapattinam", "tiruvarur", "thanjavur", "pudukkottai"],
   ],
   ["South coast", ["ramanathapuram", "thoothukudi", "tirunelveli", "kanniyakumari"]],
 ];

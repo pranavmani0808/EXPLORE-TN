@@ -1,4 +1,6 @@
 import { places } from "@/data/places";
+import { CATEGORY_PAGES } from "@/lib/category-pages";
+import { CITY_GUIDES } from "@/lib/data/city-guides";
 import { getAllDistrictsDetailed } from "@/lib/data/districts";
 import { EXPLORE_TN_EVENTS } from "@/lib/data/events-data";
 import { PLACE_GUIDES } from "@/lib/data/place-guides";
@@ -30,6 +32,8 @@ export async function sitemapXml(): Promise<{ xml: string; complete: boolean }> 
   const paths = new Set([
     ...PAGES,
     ...INTERESTS.map((i) => `/places?interest=${i.key}`),
+    ...CATEGORY_PAGES.map((c) => `/category/${c.slug}`),
+    ...CITY_GUIDES.map((c) => `/city/${c.slug}`),
     ...getAllDistrictsDetailed().map((d) => `/districts/${d.slug}`),
     ...TRAILS.map((t) => `/trails/${t.slug}`),
     ...EXPLORE_TN_EVENTS.map((e) => `/events/${e.slug}`),

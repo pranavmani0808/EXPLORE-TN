@@ -16,7 +16,13 @@ export async function categoryTiles(page: CategoryPage): Promise<Tile[]> {
       nameTa: stored?.nameTa,
       image: (g.photo && PHOTOS[g.photo]?.url) || stored?.image || "",
       kind: "hill",
-      district: districtSlugOf(g.where.split(",").at(-1)!.trim().replace(/ district$/i, "")),
+      district: districtSlugOf(
+        g.where
+          .split(",")
+          .at(-1)!
+          .trim()
+          .replace(/ district$/i, ""),
+      ),
       lat: g.lat,
       lng: g.lng,
     };

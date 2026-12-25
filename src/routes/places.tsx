@@ -37,6 +37,7 @@ import {
 import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { findCategoryPage } from "@/lib/category-pages";
 import { fillClass, nearbyFill } from "@/lib/row-fill";
 import { foldName } from "@/lib/tn-places";
 import { findWorship, type WorshipKey } from "@/lib/worship";
@@ -796,6 +797,7 @@ function NearbySuggestions({
           </h2>
           <p className="mt-1 text-body text-slate-500">
             {picked ? (
+              <>
               <button
                 type="button"
                 onClick={() => onMood(undefined)}
@@ -803,6 +805,14 @@ function NearbySuggestions({
               >
                 {t("Show all kinds of places")}
               </button>
+              <Link
+                to="/category/$slug"
+                params={{ slug: findCategoryPage(picked.key)?.slug ?? "worship" }}
+                className="ml-5 font-semibold text-sky-700 hover:underline"
+              >
+                {t("See them by region")}
+              </Link>
+              </>
             ) : (
               t(
                 "Nearby places first. Those with a photo and a full description come before the rest.",

@@ -15,7 +15,11 @@ for (const s of spots) {
   t[kind === "church" ? "churches" : "mosques"].push(currentSlug(s.id));
   byTable.set(table(s), t);
 }
-const quote = (l: string[]) => l.sort().map((x) => `'${x}'`).join(", ");
+const quote = (l: string[]) =>
+  l
+    .sort()
+    .map((x) => `'${x}'`)
+    .join(", ");
 for (const [t, sets] of [...byTable].sort())
   for (const key of ["churches", "mosques"] as const)
     if (sets[key].length && findWorship(key))

@@ -6,7 +6,8 @@ import { loadSpots } from "./load-places";
 const spots = await loadSpots();
 for (const { kind, en } of WORSHIP) {
   const list = spots.filter(
-    (s) => worshipKind({ name: s.name, category: s.dbCategory, description: s.description }) === kind,
+    (s) =>
+      worshipKind({ name: s.name, category: s.dbCategory, description: s.description }) === kind,
   );
   console.log(`\n## ${en} (${list.length})\n`);
   if (kind === "temple") console.log("All other places filed as a temple. Shown as before.");

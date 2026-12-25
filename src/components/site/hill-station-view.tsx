@@ -17,7 +17,8 @@ import { PlaceTile } from "@/components/site/place-tile";
 import { useLang, useT } from "@/hooks/use-lang";
 import { PHOTOS } from "@/lib/data/place-guides/photos";
 import type { HillGuide, HillSpot } from "@/lib/data/place-guides/types";
-import { SEE_GROUPS, type HillPage, type SeeCard, type SeeGroup } from "@/lib/hill-page";
+import type { HillPage, SeeCard } from "@/lib/hill-page";
+import { SEE_GROUPS, type SeeGroup } from "@/lib/page-groups";
 import type { PagePhoto } from "@/lib/place-page";
 
 const PANEL = "rounded-3xl border border-sky-100 bg-white p-5 shadow-sm sm:p-6";

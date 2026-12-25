@@ -68,9 +68,7 @@ function CategoryRoute() {
         tiles={tiles}
         district={district}
         worship={slug === "worship" ? worship : undefined}
-        onDistrict={(d) =>
-          navigate({ search: (s) => ({ ...s, district: d }), resetScroll: false })
-        }
+        onDistrict={(d) => navigate({ search: (s) => ({ ...s, district: d }), resetScroll: false })}
         onWorship={(w) => navigate({ search: (s) => ({ ...s, worship: w }), resetScroll: false })}
       />
     </AppShell>

@@ -23,7 +23,9 @@ export function PlaceTile({
 }) {
   const { lang } = useLang();
   return (
-    <li className={cn("card-depth min-w-0 rounded-3xl border border-sky-100 bg-white p-3", className)}>
+    <li
+      className={cn("card-depth min-w-0 rounded-3xl border border-sky-100 bg-white p-3", className)}
+    >
       <Link
         to="/place/$slug"
         params={{ slug: tile.slug }}

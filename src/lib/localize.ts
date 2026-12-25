@@ -24,5 +24,5 @@ export function taFor(value: unknown, dict: TaTexts, out: TaTexts = {}): TaTexts
 /** Turns content into the language of the menu. */
 export function useContent(ta: TaTexts) {
   const { lang } = useLang();
-  return <T,>(value: T): T => (lang === "ta" ? localize(value, ta) : value);
+  return <T>(value: T): T => (lang === "ta" ? localize(value, ta) : value);
 }

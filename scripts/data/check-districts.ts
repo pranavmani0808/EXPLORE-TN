@@ -26,7 +26,9 @@ const rows = (await loadSpots())
   .filter((s) => s.at !== s.stored)
   .map((s) => ({ ...s, km: toBorder(s.latitude, s.longitude, s.stored) }))
   .sort((a, b) => b.km - a.km);
-console.log("| Place | Stored district | Pin is in | Km outside | Pin |\n| --- | --- | --- | --- | --- |");
+console.log(
+  "| Place | Stored district | Pin is in | Km outside | Pin |\n| --- | --- | --- | --- | --- |",
+);
 for (const s of rows)
   console.log(
     `| ${s.name} (${s.id}) | ${s.stored} | ${s.at ?? "the sea or the coast line"} | ${s.km.toFixed(1)} | ${s.latitude}, ${s.longitude} |`,

@@ -37,8 +37,7 @@ export function CategoryView({
   const ofKind = useMemo(() => tiles.filter((p) => !kind || p.kind === kind), [tiles, kind]);
   const districts = useMemo(() => {
     const count = new Map<string, number>();
-    for (const p of ofKind)
-      if (p.district) count.set(p.district, (count.get(p.district) ?? 0) + 1);
+    for (const p of ofKind) if (p.district) count.set(p.district, (count.get(p.district) ?? 0) + 1);
     // A shared link can name a district with none of these places.
     if (district && !count.has(district)) count.set(district, 0);
     return [...count]
@@ -46,7 +45,11 @@ export function CategoryView({
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [ofKind, district]);
   const groups = useMemo(
-    () => groupByRegion(page, ofKind.filter((p) => !district || p.district === district)),
+    () =>
+      groupByRegion(
+        page,
+        ofKind.filter((p) => !district || p.district === district),
+      ),
     [page, ofKind, district],
   );
   const total = groups.reduce((n, g) => n + g.tiles.length, 0);
@@ -139,7 +142,11 @@ export function CategoryView({
           ))}
           {!total && (
             <div className="mt-8 rounded-3xl border border-sky-100 bg-sky-50 p-8 text-body">
-              <p>{t("We have no places of this kind in {district} yet.", { district: t(districtName(district ?? "")) })}</p>
+              <p>
+                {t("We have no places of this kind in {district} yet.", {
+                  district: t(districtName(district ?? "")),
+                })}
+              </p>
               <button
                 type="button"
                 onClick={() => onDistrict(undefined)}

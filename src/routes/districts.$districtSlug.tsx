@@ -41,17 +41,17 @@ export const Route = createFileRoute("/districts/$districtSlug")({
       { photoOf },
       all,
     ] = await Promise.all([
-        import("@/lib/data/place-guides"),
-        import("@/lib/data/district-facts"),
-        import("@/lib/data/district-intros"),
-        import("@/lib/data/ta/districts"),
-        import("@/lib/data/ta/hills"),
-        import("@/lib/data/ta/place-guides"),
-        import("@/lib/data/district-outlines.json"),
-        import("@/lib/place-page"),
-        // The page still works without the database.
-        loadCatalogue().catch(() => []),
-      ]);
+      import("@/lib/data/place-guides"),
+      import("@/lib/data/district-facts"),
+      import("@/lib/data/district-intros"),
+      import("@/lib/data/ta/districts"),
+      import("@/lib/data/ta/hills"),
+      import("@/lib/data/ta/place-guides"),
+      import("@/lib/data/district-outlines.json"),
+      import("@/lib/place-page"),
+      // The page still works without the database.
+      loadCatalogue().catch(() => []),
+    ]);
     const spots = all.filter((s) => s.district === district.slug);
     // The nearest places of the same kind in other districts, for kinds with fewer than three here.
     const fill = [...new Set(spots.map((s) => s.category))].flatMap((kind) =>

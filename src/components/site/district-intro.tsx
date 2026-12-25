@@ -1,6 +1,16 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Bus, CalendarCheck, Crown, MapPinned, Plane, Sparkles, TrainFront } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Bus,
+  CalendarCheck,
+  Crown,
+  MapPinned,
+  Plane,
+  Sparkles,
+  TrainFront,
+} from "lucide-react";
 import { FOCUS, LINK } from "@/components/site/guide-parts";
 import { useLang, useT } from "@/hooks/use-lang";
 import type { DistrictFacts } from "@/lib/data/district-facts";
@@ -32,6 +42,7 @@ export function DistrictIntro({
     [Plane, "By air", intro?.reach?.air],
     [Bus, "By road", intro?.reach?.road],
   ] as const;
+  const famous = [...new Set([...facts.famousFor, ...(intro?.famousFor ?? [])])];
   const sources = [
     { label: `Wikipedia: ${name}`, url: facts.source },
     ...(intro?.sources ?? []).filter((s) => s.url !== facts.source),
@@ -54,7 +65,7 @@ export function DistrictIntro({
       </Part>
       <Part icon={<Sparkles />} title="Famous for" className={`${CARD} lg:col-span-2`}>
         <ul className="divide-y divide-sky-100">
-          {facts.famousFor.map((f) => (
+          {famous.map((f) => (
             <li key={f} className="py-2.5 text-body font-semibold first:pt-0">
               {f}
             </li>

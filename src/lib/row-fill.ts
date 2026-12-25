@@ -28,9 +28,7 @@ export function nearbyFill<T extends Spot>(
     .filter((p) => kindOf(p) === kindOf(first) && p.latitude && p.longitude)
     .map((p) => ({
       ...p,
-      fillKm: Math.round(
-        haversineKm(first.latitude, first.longitude, p.latitude, p.longitude),
-      ),
+      fillKm: Math.round(haversineKm(first.latitude, first.longitude, p.latitude, p.longitude)),
     }))
     .filter((p) => p.fillKm <= FAR_KM)
     .sort((a, b) => a.fillKm - b.fillKm);

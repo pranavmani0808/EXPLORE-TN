@@ -37,6 +37,8 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as TheniRouteImport } from './routes/theni'
 import { Route as TripPlannerRouteImport } from './routes/trip-planner'
 import { Route as WesternGhatsRouteImport } from './routes/western-ghats'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as CitySlugRouteImport } from './routes/city.$slug'
 import { Route as DistrictsIndexRouteImport } from './routes/districts.index'
 import { Route as DistrictsDistrictSlugRouteImport } from './routes/districts.$districtSlug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
@@ -198,6 +200,16 @@ const WesternGhatsRoute = WesternGhatsRouteImport.update({
   path: '/western-ghats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CitySlugRoute = CitySlugRouteImport.update({
+  id: '/city/$slug',
+  path: '/city/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DistrictsIndexRoute = DistrictsIndexRouteImport.update({
   id: '/districts/',
   path: '/districts/',
@@ -329,6 +341,8 @@ export interface FileRoutesByFullPath {
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
   '/western-ghats': typeof WesternGhatsRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/city/$slug': typeof CitySlugRoute
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
@@ -379,6 +393,8 @@ export interface FileRoutesByTo {
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
   '/western-ghats': typeof WesternGhatsRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/city/$slug': typeof CitySlugRoute
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
@@ -430,6 +446,8 @@ export interface FileRoutesById {
   '/theni': typeof TheniRoute
   '/trip-planner': typeof TripPlannerRoute
   '/western-ghats': typeof WesternGhatsRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/city/$slug': typeof CitySlugRoute
   '/districts/$districtSlug': typeof DistrictsDistrictSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/explore/$category': typeof ExploreCategoryRoute
@@ -482,6 +500,8 @@ export interface FileRouteTypes {
     | '/theni'
     | '/trip-planner'
     | '/western-ghats'
+    | '/category/$slug'
+    | '/city/$slug'
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
@@ -532,6 +552,8 @@ export interface FileRouteTypes {
     | '/theni'
     | '/trip-planner'
     | '/western-ghats'
+    | '/category/$slug'
+    | '/city/$slug'
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
@@ -582,6 +604,8 @@ export interface FileRouteTypes {
     | '/theni'
     | '/trip-planner'
     | '/western-ghats'
+    | '/category/$slug'
+    | '/city/$slug'
     | '/districts/$districtSlug'
     | '/events/$slug'
     | '/explore/$category'
@@ -633,6 +657,8 @@ export interface RootRouteChildren {
   TheniRoute: typeof TheniRoute
   TripPlannerRoute: typeof TripPlannerRoute
   WesternGhatsRoute: typeof WesternGhatsRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  CitySlugRoute: typeof CitySlugRoute
   DistrictsDistrictSlugRoute: typeof DistrictsDistrictSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
   ExploreCategoryRoute: typeof ExploreCategoryRoute
@@ -853,6 +879,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WesternGhatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/city/$slug': {
+      id: '/city/$slug'
+      path: '/city/$slug'
+      fullPath: '/city/$slug'
+      preLoaderRoute: typeof CitySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/districts/': {
       id: '/districts/'
       path: '/districts'
@@ -1025,6 +1065,8 @@ const rootRouteChildren: RootRouteChildren = {
   TheniRoute: TheniRoute,
   TripPlannerRoute: TripPlannerRoute,
   WesternGhatsRoute: WesternGhatsRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  CitySlugRoute: CitySlugRoute,
   DistrictsDistrictSlugRoute: DistrictsDistrictSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
   ExploreCategoryRoute: ExploreCategoryRoute,
