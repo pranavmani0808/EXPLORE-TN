@@ -4,7 +4,7 @@ import { MapPin, ArrowUpRight } from "lucide-react";
 import type { Place } from "@/data/places";
 import { cn } from "@/lib/utils";
 import { StateTag } from "@/components/site/state-tag";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
 import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -20,6 +20,7 @@ export function PlaceCard({
   onAddToTrip?: (slug: string) => void;
   isAdded?: boolean;
 }) {
+  const t = useT();
   const { lang } = useLang();
   const categoryLabel = getKindLabel(place.kind ?? place.category, lang);
 
@@ -36,29 +37,29 @@ export function PlaceCard({
           <SafeImage
             src={place.image}
             category={place.category}
-            alt={place.name}
+            alt={t(place.name)}
             loading="lazy"
             className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent" />
           <PhotoNote image={place.image} className="bottom-auto top-3" />
           <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-medium">
-            {categoryLabel}
+            {t(categoryLabel)}
           </span>
         </div>
         <div className="relative -mt-10 space-y-1.5 p-5">
           <h3 className="font-display text-lg font-semibold leading-tight text-slate-900 group-hover:text-sky-600 transition-colors">
-            {place.name}
+            {t(place.name)}
           </h3>
           <p className="flex items-center gap-1 text-xs text-slate-500">
             <MapPin className="size-3 shrink-0 text-sky-500" aria-hidden />
-            <span>{place.district}</span>
+            <span>{t(place.district)}</span>
           </p>
           <StateTag state={place.state} />
-          <p className="line-clamp-2 pt-0.5 text-xs text-slate-500 leading-relaxed">{place.tagline}</p>
+          <p className="line-clamp-2 pt-0.5 text-xs text-slate-500 leading-relaxed">{t(place.tagline)}</p>
           <div className="flex items-center justify-end pt-2">
             <span className="inline-flex items-center gap-1 text-xs font-bold text-sky-600 group-hover:text-sky-700 transition-colors">
-              Explore{" "}
+              {t("Explore")}{" "}
               <ArrowUpRight
                 className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden

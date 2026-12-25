@@ -13,6 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
 import { StateTag } from "@/components/site/state-tag";
+import { WorshipChips } from "@/components/site/worship-chips";
 import { AppShell } from "@/components/site/app-shell";
 import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
@@ -36,7 +37,10 @@ import {
 import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { findCategoryPage } from "@/lib/category-pages";
+import { fillClass, nearbyFill } from "@/lib/row-fill";
 import { foldName } from "@/lib/tn-places";
+import { findWorship, type WorshipKey } from "@/lib/worship";
 import { matchTown, withPages, type SpotWithPage } from "@/lib/town-places";
 import {
   addStopToTrip,
@@ -58,12 +62,16 @@ const TownOverview = lazy(() =>
 );
 
 export const Route = createFileRoute("/places")({
-  validateSearch: (search: Record<string, unknown>): { q?: string; interest?: InterestKey } => {
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { q?: string; interest?: InterestKey; worship?: WorshipKey | undefined } => {
     const q = String(search.q ?? "")
       .trim()
       .slice(0, 80);
     const interest = findInterest(String(search.interest ?? ""))?.key;
-    return { ...(q && { q }), ...(interest && { interest }) };
+    const worship =
+      interest === "temples" ? findWorship(String(search.worship ?? ""))?.key : undefined;
+    return { ...(q && { q }), ...(interest && { interest }), ...(worship && { worship }) };
   },
   head: ({ match }) => {
     const q = match.search.q;
@@ -238,7 +246,7 @@ const GROUP_LABEL = new Map(PLACE_GROUPS);
 function PlacesPage() {
   const t = useT();
   const { lang } = useLang();
-  const { q, interest: interestKey } = Route.useSearch();
+  const { q, interest: interestKey, worship } = Route.useSearch();
   const interest = findInterest(interestKey);
   const navigate = Route.useNavigate();
   const [text, setText] = useState(q ?? "");
@@ -269,12 +277,21 @@ function PlacesPage() {
       q && destination && spots
         ? groupByCategory(
             placesForDestination(spots, [q, destination.name], destination.centre),
-          ).filter((g) => !interest || (interest.cats as readonly string[]).includes(g.key))
+          ).filter(
+            (g) =>
+              (!interest || (interest.cats as readonly string[]).includes(g.key)) &&
+              (!worship || g.key === findWorship(worship)!.kind),
+          )
         : [],
-    [q, destination, spots, interest],
+    [q, destination, spots, interest, worship],
   );
   const total = groups.reduce((n, g) => n + g.places.length, 0);
 
+  const pickWorship = (key?: WorshipKey) =>
+    navigate({
+      search: (s) => ({ ...s, worship: key }),
+      resetScroll: false,
+    });
   const go = (place: string) => {
     navigate({ search: place.trim() ? { q: place.trim() } : {} });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -297,7 +314,7 @@ function PlacesPage() {
         key={featured?.name ?? "all"}
         compact={!!destination || !!interest}
         image={featured?.image}
-        eyebrow={destination ? t("Explore") : t("Explore Tamil Nadu & beyond")}
+        eyebrow={destination ? t("Explore") : t("Explore Tamil Nadu")}
         title={
           destination
             ? interest
@@ -357,7 +374,7 @@ function PlacesPage() {
               onClick={() => go(d.name)}
               className="rounded-full border border-white/40 bg-white/15 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
             >
-              {d.name}
+              {t(d.name)}
             </button>
           ))}
         </div>
@@ -388,6 +405,8 @@ function PlacesPage() {
               onMood={(key) =>
                 navigate({ search: key ? { interest: key } : {}, resetScroll: false })
               }
+              worship={worship}
+              onWorship={pickWorship}
             />
           </>
         ) : (
@@ -403,6 +422,9 @@ function PlacesPage() {
               >
                 {t("Show all kinds of places around {town}", { town: destination.name })}
               </Link>
+            )}
+            {interestKey === "temples" && (
+              <WorshipChips value={worship} onChange={pickWorship} className="mt-4" />
             )}
             {destination.centre && !interest && (
               <Suspense
@@ -449,6 +471,18 @@ function PlacesPage() {
                 </h3>
                 <PlaceGrid
                   places={g.places}
+                  fill={byDistance(
+                    nearbyFill(
+                      g.places,
+                      spots!,
+                      (p) => p.pageSlug,
+                      (p) => p.dbCategory ?? "other",
+                    ),
+                    destination.centre ?? {
+                      lat: g.places[0]!.latitude,
+                      lng: g.places[0]!.longitude,
+                    },
+                  )}
                   from={destination.centre ? destination.name : undefined}
                   to={
                     destination.centre
@@ -472,7 +506,7 @@ function PlacesPage() {
               </section>
             )}
 
-            {!total && <Destinations onPick={go} title="Or try one of these" />}
+            {!total && <Destinations onPick={go} title={t("Or try one of these")} />}
           </>
         )}
       </div>
@@ -563,7 +597,7 @@ function Hero({
             to="/legal/photo-credits"
             className="absolute bottom-4 right-6 hidden items-center gap-1 text-caption text-white/85 hover:underline lg:flex"
           >
-            <MapPin className="size-3.5" aria-hidden /> {active.caption} · {t("Photo credits")}
+            <MapPin className="size-3.5" aria-hidden /> {t(active.caption)} · {t("Photo credits")}
           </Link>
         )}
         {slides.length > 1 && (
@@ -645,7 +679,8 @@ const MOOD_PHOTOS: Record<InterestKey, string> = {
   ),
   heritage: commons("5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg", 500),
   hills: commons("3/35/Pic_from_Lamb%27s_Rock.jpg", 500),
-  falls: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Thirparappufalls.JPG/500px-Thirparappufalls.JPG",
+  falls:
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Thirparappufalls.JPG/500px-Thirparappufalls.JPG",
   beaches: commons("2/24/Silver_Beach_New.jpg", 500),
   nature: commons("7/76/Elephant_Female_and_Calf_Mudumalai_Mar21_DSC01384.jpg", 500),
   food: commons("5/5f/Meal_BananaLeaf.JPG", 500),
@@ -656,10 +691,14 @@ function NearbySuggestions({
   spots,
   mood,
   onMood,
+  worship,
+  onWorship,
 }: {
   spots: SpotWithPage[];
-  mood?: InterestKey;
+  mood?: InterestKey | undefined;
   onMood: (key?: InterestKey) => void;
+  worship?: WorshipKey | undefined;
+  onWorship: (key?: WorshipKey) => void;
 }) {
   const t = useT();
   const { lang } = useLang();
@@ -669,7 +708,7 @@ function NearbySuggestions({
   });
   const [locating, setLocating] = useState(false);
   const [shown, setShown] = useState(PAGE_SIZE);
-  useEffect(() => setShown(PAGE_SIZE), [mood]);
+  useEffect(() => setShown(PAGE_SIZE), [mood, worship]);
 
   useEffect(() => {
     const stored = getStoredUserLocation();
@@ -698,11 +737,15 @@ function NearbySuggestions({
     () =>
       byQuality(
         picked
-          ? spots.filter((s) => (picked.cats as readonly string[]).includes(s.dbCategory ?? ""))
+          ? spots.filter((s) =>
+              worship
+                ? s.dbCategory === findWorship(worship)!.kind
+                : (picked.cats as readonly string[]).includes(s.dbCategory ?? ""),
+            )
           : spots,
         near.centre,
       ),
-    [spots, picked, near.centre],
+    [spots, picked, worship, near.centre],
   );
 
   const pickMood = (key: InterestKey) => {
@@ -763,13 +806,22 @@ function NearbySuggestions({
           </h2>
           <p className="mt-1 text-body text-slate-500">
             {picked ? (
-              <button
-                type="button"
-                onClick={() => onMood(undefined)}
-                className="font-semibold text-sky-700 hover:underline"
-              >
-                {t("Show all kinds of places")}
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => onMood(undefined)}
+                  className="font-semibold text-sky-700 hover:underline"
+                >
+                  {t("Show all kinds of places")}
+                </button>
+                <Link
+                  to="/category/$slug"
+                  params={{ slug: findCategoryPage(picked.key)?.slug ?? "worship" }}
+                  className="ml-5 font-semibold text-sky-700 hover:underline"
+                >
+                  {t("See them by region")}
+                </Link>
+              </>
             ) : (
               t(
                 "Nearby places first. Those with a photo and a full description come before the rest.",
@@ -788,6 +840,7 @@ function NearbySuggestions({
           {locating ? t("Finding you...") : t("Use my location")}
         </Button>
       </div>
+      {mood === "temples" && <WorshipChips value={worship} onChange={onWorship} className="mt-5" />}
       {places.length ? (
         <>
           <PlaceGrid
@@ -911,10 +964,13 @@ function PlanBar() {
 
 function PlaceGrid({
   places,
+  fill = [],
   from,
   to,
 }: {
   places: (SpotWithPage & { distanceKm: number })[];
+  /** Places further out that complete a short row on wide screens. */
+  fill?: (SpotWithPage & { distanceKm: number })[];
   from?: string;
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre };
@@ -924,12 +980,13 @@ function PlaceGrid({
   const planned = new Set(usePlan()?.stops.map((s) => s.id));
   return (
     <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {places.map((p) => {
+      {[...places, ...fill].map((p, i) => {
+        const extra = i >= places.length;
         const label = GROUP_LABEL.get(p.dbCategory ?? "") ?? p.categoryLabel;
         return (
           <li
             key={`${p.district}-${p.id}`}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className={`group relative ${extra ? fillClass(i) : "flex"} flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
               <SafeImage
@@ -949,6 +1006,11 @@ function PlaceGrid({
                   {t(label)}
                 </span>
               )}
+              {extra && (
+                <span className="absolute right-3 top-3 rounded-full bg-sky-800 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  {t("Nearby")}
+                </span>
+              )}
               {from && (
                 <span className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-slate-950/55 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
                   <MapPin className="size-3.5" aria-hidden />
@@ -964,13 +1026,13 @@ function PlaceGrid({
                   // The link covers the whole card.
                   className="after:absolute after:inset-0 after:rounded-3xl hover:text-primary"
                 >
-                  {(lang === "ta" && p.nameTa) || p.name}
+                  {(lang === "ta" && p.nameTa) || t(p.name)}
                 </Link>
               </h4>
               <StateTag state={p.state} className="mt-2" />
               {p.description && (
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">
-                  {(lang === "ta" && p.descriptionTa) || p.description}
+                  {(lang === "ta" && p.descriptionTa) || t(p.description)}
                 </p>
               )}
               <div className="relative z-10 mt-auto flex w-fit items-center justify-between gap-3 pt-4">

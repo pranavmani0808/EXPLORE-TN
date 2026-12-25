@@ -1,5 +1,13 @@
-import { createContext, useCallback, useContext, useSyncExternalStore, type ReactNode } from "react";
-import { TA } from "@/lib/i18n-ta";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import { format } from "date-fns";
+import { ta } from "date-fns/locale/ta";
+import { loadTamil, taText } from "@/lib/ta-dict";
 
 export type Lang = "en" | "ta";
 
@@ -29,8 +37,9 @@ export function useLang() {
     () => langFromCookie(document.cookie),
     () => serverLang,
   );
-  const toggleLang = () => {
+  const toggleLang = async () => {
     const next = lang === "en" ? "ta" : "en";
+    if (next === "ta") await loadTamil().catch(() => {});
     document.cookie = `${KEY}=${next}; path=/; max-age=31536000; samesite=lax`;
     document.documentElement.lang = next;
     window.dispatchEvent(new Event(CHANGED));
@@ -45,10 +54,26 @@ export function useLang() {
 export function useT() {
   const { lang } = useLang();
   return useCallback(
-    (en: string, vars?: Record<string, string | number>) => {
-      const text = (lang === "ta" && TA[en]) || en;
-      return vars ? text.replace(/\{(\w+)\}/g, (m, k: string) => String(vars[k] ?? m)) : text;
+    <T extends string | null | undefined>(
+      en: T,
+      vars?: Record<string, string | number | null | undefined>,
+    ): T extends string ? string : T => {
+      const text = (typeof en === "string" && lang === "ta" && taText(en)) || en;
+      // Names put into a sentence are translated too.
+      const word = (v: unknown) => (typeof v === "string" && lang === "ta" && taText(v)) || v;
+      return (
+        vars && text
+          ? text.replace(/\{(\w+)\}/g, (m, k: string) => String(word(vars[k]) ?? m))
+          : text
+      ) as T extends string ? string : T;
     },
     [lang],
   );
+}
+
+/** Writes a date with a date-fns pattern, with Tamil day and month names in Tamil mode. */
+export function useDayText() {
+  const { lang } = useLang();
+  return (date: Date, pattern: string) =>
+    lang === "ta" ? format(date, pattern, { locale: ta }) : format(date, pattern);
 }

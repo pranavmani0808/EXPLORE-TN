@@ -8,6 +8,7 @@ import {
   PlanTrip,
   Season,
 } from "@/components/site/district-about";
+import { DistrictIntro } from "@/components/site/district-intro";
 import { DistrictExplorerMap } from "@/components/site/district-explorer-map";
 import { FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
 import { StateTag } from "@/components/site/state-tag";
@@ -15,16 +16,20 @@ import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useLang, useT } from "@/hooks/use-lang";
 import type { DistrictFacts } from "@/lib/data/district-facts";
+import type { DistrictIntro as Intro } from "@/lib/data/district-intros";
 import {
+  getDistrictBySlug,
   shortDistrictName,
   type DistrictCategoryKey,
   type DistrictData,
   type DistrictSpot,
 } from "@/lib/data/districts";
 import type { DistrictGuide } from "@/lib/data/place-guides";
+import { useContent, type TaTexts } from "@/lib/localize";
 import type { PagePhoto } from "@/lib/place-page";
 import { hasRealPhoto, samePlace } from "@/lib/place-photos";
 import { currentSlug } from "@/lib/place-redirects";
+import { fillClass } from "@/lib/row-fill";
 
 const SECTIONS: [string, string][] = [
   ["about", "About"],
@@ -39,7 +44,7 @@ const SECTIONS: [string, string][] = [
 const FILTERS: [DistrictCategoryKey, string][] = [
   ["all", "All"],
   ["tourist-spots", "Sights"],
-  ["temples", "Temples"],
+  ["temples", "Worship"],
   ["hills", "Hills and views"],
   ["falls", "Waterfalls"],
   ["beaches", "Beaches"],
@@ -64,21 +69,34 @@ function mergeSpots(all: DistrictSpot[]): DistrictSpot[] {
 
 export function DistrictView({
   district,
-  guides,
-  facts,
+  fill,
   outline,
   photo,
   scrollTo,
+  city,
+  ta,
+  ...content
 }: {
   district: DistrictData;
+  /** Places of other districts that complete a short row. */
+  fill: (DistrictSpot & { fillKm: number })[];
   guides: DistrictGuide[];
   facts: DistrictFacts;
+  intro: Intro | undefined;
+  /** Slug of the city guide of this district's main city. */
+  city: string | undefined;
+  /** Tamil for the guides, facts and intro. */
+  ta: TaTexts;
   outline: [number, number][][];
   photo?: PagePhoto | undefined;
   /** From old links such as ?tab=map. */
   scrollTo?: string | undefined;
 }) {
   const t = useT();
+  const inLang = useContent(ta);
+  const guides = inLang(content.guides);
+  const facts = inLang(content.facts);
+  const intro = inLang(content.intro);
   // The route loads the spots from the database.
   const spots = useMemo(() => mergeSpots(district.spots), [district.spots]);
   const [onMap, setOnMap] = useState<string | null>(null);
@@ -113,22 +131,11 @@ export function DistrictView({
         <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-28 sm:px-6 sm:pb-12">
           <p className="flex items-center gap-2 text-sm text-white/90">
             <MapPin className="size-4 shrink-0" aria-hidden />
-            {district.region}
+            {t(district.region)}
           </p>
           <h1 className="mt-2 text-balance font-display text-h1 font-extrabold tracking-tight">
             {t(name)}
           </h1>
-          <h2 className="mt-4 text-sm font-semibold text-white/90">{t("Famous for")}</h2>
-          <ul className="mt-2 flex flex-wrap gap-2">
-            {facts.famousFor.map((f) => (
-              <li
-                key={f}
-                className="rounded-full border border-white/30 bg-slate-950/50 px-3 py-1 text-sm font-semibold"
-              >
-                {f}
-              </li>
-            ))}
-          </ul>
           {photo && (
             <a
               href={photo.source}
@@ -137,7 +144,7 @@ export function DistrictView({
               className="mt-5 inline-block text-caption text-white/85 hover:underline"
             >
               {t("Photo")}:{" "}
-              {[photo.author, photo.license].filter(Boolean).join(", ") || "Wikimedia Commons"}
+              {[photo.author, photo.license].filter(Boolean).join(", ") || t("Wikimedia Commons")}
             </a>
           )}
         </div>
@@ -162,12 +169,12 @@ export function DistrictView({
       </nav>
 
       <div id="district-panel" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <DistrictSection id="about" title={t("History")}>
-          <p className="max-w-[70ch] text-body text-slate-700">{facts.history}</p>
+        <DistrictSection id="about" title={t("About {district}", { district: t(name) })}>
+          <DistrictIntro name={name} facts={facts} intro={intro} city={city} />
         </DistrictSection>
 
         <DistrictSection id="places" title={t("Places")}>
-          <Places name={name} guides={guides} spots={spots} onMap={showOnMap} />
+          <Places name={name} guides={guides} spots={spots} fill={fill} onMap={showOnMap} />
         </DistrictSection>
 
         <DistrictSection id="glance" title={t("At a glance")}>
@@ -206,11 +213,13 @@ function Places({
   name,
   guides,
   spots,
+  fill,
   onMap,
 }: {
   name: string;
   guides: DistrictGuide[];
   spots: DistrictSpot[];
+  fill: (DistrictSpot & { fillKm: number })[];
   onMap: (spot: DistrictSpot) => void;
 }) {
   const t = useT();
@@ -246,9 +255,9 @@ function Places({
                   )}
                   <span className="min-w-0">
                     <span className="block text-body font-semibold text-[#0670B8] group-hover:underline">
-                      {g.name}
+                      {t(g.name)}
                     </span>
-                    <span className="line-clamp-2 text-sm text-slate-600">{g.summary}</span>
+                    <span className="line-clamp-2 text-sm text-slate-600">{t(g.summary)}</span>
                   </span>
                 </Link>
               </li>
@@ -261,7 +270,7 @@ function Places({
         {filters.length > 2 && (
           <div
             role="group"
-            aria-label="Kind of place"
+            aria-label={t("Kind of place")}
             className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
           >
             {filters.map(([key, label]) => (
@@ -288,6 +297,19 @@ function Places({
           {shown.slice(0, count).map((s) => (
             <SpotCard key={s.id} spot={s} district={name} onMap={onMap} />
           ))}
+          {filter !== "all" &&
+            shown.length < 3 &&
+            fill
+              .filter((s) => s.category === filter)
+              .slice(0, 3 - shown.length)
+              .map((s, i) => (
+                <SpotCard
+                  key={s.id}
+                  spot={s}
+                  district={shortDistrictName(getDistrictBySlug(s.district ?? "")?.name ?? "")}
+                  className={fillClass(shown.length + i)}
+                />
+              ))}
         </ul>
         {shown.length > count && (
           <button
@@ -308,15 +330,20 @@ function SpotCard({
   spot,
   district,
   onMap,
+  className = "",
 }: {
   spot: DistrictSpot;
   district: string;
-  onMap: (spot: DistrictSpot) => void;
+  /** Missing on a card from a neighbouring district: this page's map does not show it. */
+  onMap?: (spot: DistrictSpot) => void;
+  className?: string;
 }) {
   const t = useT();
   const { lang } = useLang();
   return (
-    <li className="card-depth rounded-3xl border border-sky-100 bg-white p-3">
+    <li
+      className={`card-depth flex-col rounded-3xl border border-sky-100 bg-white p-3 ${className}`}
+    >
       <div className="relative">
         <SafeImage
           src={spot.image}
@@ -327,28 +354,37 @@ function SpotCard({
           className="aspect-[3/2] w-full rounded-2xl bg-sky-100 object-cover"
         />
         <PhotoNote image={spot.image} />
+        {!onMap && (
+          <span className="absolute left-2 top-2 rounded-full bg-sky-800 px-3 py-1 text-xs font-bold text-white">
+            {t("Nearby: {district}", { district: t(district) })}
+          </span>
+        )}
       </div>
       <h3 className="mt-3 text-body font-bold">
         <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
-          {(lang === "ta" && spot.nameTa) || spot.name}
+          {(lang === "ta" && spot.nameTa) || t(spot.name)}
         </Link>
         <StateTag state={spot.state} />
       </h3>
-      <p className="mt-1 line-clamp-2 text-sm text-slate-600">{spot.tagline}</p>
+      <p className="mt-1 line-clamp-2 text-sm text-slate-600">
+        {(lang === "ta" && spot.descriptionTa) || t(spot.tagline)}
+      </p>
       <div className="flex gap-5">
-        <button
-          type="button"
-          onClick={() => onMap(spot)}
-          aria-label={`Show ${spot.name} on the map`}
-          className={`min-h-11 text-sm font-semibold ${LINK}`}
-        >
-          {t("On the map")}
-        </button>
+        {onMap && (
+          <button
+            type="button"
+            onClick={() => onMap(spot)}
+            aria-label={t("Show {name} on the map", { name: spot.name })}
+            className={`min-h-11 text-sm font-semibold ${LINK}`}
+          >
+            {t("On the map")}
+          </button>
+        )}
         <a
           href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${spot.name}, ${district}, Tamil Nadu`)}`}
           target="_blank"
           rel="noreferrer"
-          aria-label={`Directions to ${spot.name}`}
+          aria-label={t("Directions to {name} (opens Google Maps)", { name: spot.name })}
           className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
         >
           {t("Directions")}
@@ -371,14 +407,14 @@ function GuideFood({ name, guides }: { name: string; guides: DistrictGuide[] }) 
       <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((f) => (
           <div key={f.name}>
-            <dt className="text-body font-semibold">{f.name}</dt>
-            <dd className="mt-1 text-sm text-slate-700">{f.text}</dd>
+            <dt className="text-body font-semibold">{t(f.name)}</dt>
+            <dd className="mt-1 text-sm text-slate-700">{t(f.text)}</dd>
             <dd>
               <a
                 href={mapsSearch(`${f.name}, ${name}, Tamil Nadu`)}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Find ${f.name} on Google Maps`}
+                aria-label={t("Find {name} on Google Maps", { name: f.name })}
                 className={`inline-flex min-h-11 items-center text-sm font-semibold ${LINK}`}
               >
                 {t("Find it")}

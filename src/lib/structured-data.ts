@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import type { Place } from "@/data/places";
 import type { ExploreTNEvent } from "@/lib/types/events";
 import { SITE_URL } from "@/lib/site-url";
@@ -9,9 +10,9 @@ import { SITE_URL } from "@/lib/site-url";
 
 const abs = (path: string) => (/^https?:/.test(path) ? path : SITE_URL + path);
 
-export const ldJson = (data: Record<string, unknown>) => ({
-  "script:ld+json": { "@context": "https://schema.org", ...data },
-});
+// The router turns this entry into a script tag, but its types only know meta tags.
+export const ldJson = (data: Record<string, unknown>) =>
+  ({ "script:ld+json": { "@context": "https://schema.org", ...data } }) as ComponentProps<"meta">;
 
 /** Cuts a text for a search result at a whole word. */
 export function snippet(text: string, max = 158): string {

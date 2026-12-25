@@ -41,7 +41,7 @@ import {
   type UnderstandResult,
 } from "@/lib/ai/trip-planner-ai-browser";
 import { GUEST_PLANS_PER_DAY } from "@/lib/ai/trip-planner-ai.shared";
-import { useT } from "@/hooks/use-lang";
+import { useDayText, useLang, useT } from "@/hooks/use-lang";
 import {
   getUserSavedTrips,
   saveGuestTripDraft,
@@ -52,7 +52,9 @@ import { useAuthGuard } from "@/lib/auth-guard-context";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { haversineKm } from "@/lib/geo-radius";
+import { planByRules, understandByRules } from "@/lib/rule-planner";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { requestInEnglish } from "@/lib/tamil-request";
 import { formatDuration } from "@/lib/trip-store";
 
 export type Plan = {
@@ -90,8 +92,6 @@ function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>
   const i = Math.min(SLOTS.length - 1, stops.slice(0, n).filter((p) => !times?.[p.id]).length);
   return { label: SLOTS[i]!, Icon: SLOT_ICONS[i]! };
 }
-const AI_DOWN =
-  "The AI planner is not answering right now. Please send your message again in a minute.";
 const FIRST_IDEAS = [
   "3 days in Ooty",
   "2 days in Thanjavur",
@@ -105,7 +105,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
   const { isLoaded, isSignedIn } = useUser();
   const { openAuthModal } = useAuthGuard();
   const t = useT();
-  /** The free plans of the day are used up; signing in lifts this. */
+  const { lang } = useLang(); /** The free plans of the day are used up; signing in lifts this. */
   const [limited, setLimited] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -125,21 +125,26 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy]);
 
-  /** Every request goes to the AI. When it does not answer, the person is asked to try again. */
+  /** Every request goes to the AI. When it does not answer, our own rules read the message instead. */
   const answer = async (text: string): Promise<Answer> => {
+    const current = {
+      destination: wanted.destination?.name,
+      days: wanted.days,
+      interests: wanted.interests,
+      wishes: wanted.wishes,
+      origin: wanted.origin?.name,
+      stops: wanted.stops?.map((s) => s.name) ?? [],
+      places: wanted.places?.map((s) => s.name) ?? [],
+    };
     const ai = await understandTrip({
       messages: [...messages.map(({ from, text }) => ({ from, text })), { from: "user", text }],
-      current: {
-        destination: wanted.destination?.name,
-        days: wanted.days,
-        interests: wanted.interests,
-        wishes: wanted.wishes,
-        origin: wanted.origin?.name,
-        stops: wanted.stops?.map((s) => s.name) ?? [],
-        places: wanted.places?.map((s) => s.name) ?? [],
-      },
+      current,
+      lang,
     });
-    return ai ? aiAnswer(text, ai) : { say: AI_DOWN, ideas: [text] };
+    return aiAnswer(
+      text,
+      ai ?? understandByRules(lang === "ta" ? requestInEnglish(text) : text, current),
+    );
   };
 
   const aiAnswer = async (text: string, ai: UnderstandResult): Promise<Answer> => {
@@ -261,33 +266,39 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         Math.floor(placeDays / towns.length) +
         (i >= towns.length - (placeDays % towns.length) ? 1 : 0),
     );
-    const planTown = (town: Destination, days: number) => {
-      const ask = () =>
-        planTripWithAi({
-          ticket,
-          request,
-          destination: town.name,
+    const planTown = async (town: Destination, days: number) => {
+      const spots = catalogue.filter((p) => towns.length < 2 || nearestTown(p) === town);
+      // The plan on screen, when it is for the same place, so "a different plan" can change it.
+      const previous =
+        plan?.destination.name === tripName
+          ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
+          : [];
+      const made = await planTripWithAi({
+        ticket,
+        lang,
+        request,
+        destination: town.name,
+        days,
+        interests: next.interests,
+        wishes: next.wishes,
+        previous,
+        candidates: aiCandidates(tripStops(spots, town), next.interests),
+      });
+      return (
+        made ??
+        planByRules({
+          catalogue: spots,
+          destination: town,
           days,
           interests: next.interests,
-          wishes: next.wishes,
-          // The plan on screen, when it is for the same place, so "a different plan" can change it.
-          previous:
-            plan?.destination.name === tripName
-              ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
-              : [],
-          candidates: aiCandidates(
-            tripStops(catalogue, town).filter((p) => towns.length < 2 || nearestTown(p) === town),
-            next.interests,
-          ),
-        });
-      // One more try before giving up: the model is sometimes busy for a moment.
-      return ask().then((made) => made ?? ask());
+          previous,
+        })
+      );
     };
     const parts = await Promise.all(towns.map((t, i) => planTown(t, share[i]!)));
-    if (parts.some((p) => !p)) return { say: AI_DOWN, ideas: [request] };
     const made = joinTowns(
       towns,
-      parts.map((p) => p!),
+      parts,
       await (towns.length > 1 ? driveLegs(towns) : Promise.resolve([])),
     );
     const drive = trip
@@ -412,7 +423,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                     m.from === "user" ? "bg-sky-700 text-white" : "bg-slate-100 text-slate-800"
                   }`}
                 >
-                  {m.text}
+                  {t(m.text)}
                 </p>
                 {m.plan && i === messages.findLastIndex((x) => x.plan) && (
                   <button
@@ -421,7 +432,9 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                     className="mt-2 flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-sky-600 p-3 text-left hover:bg-sky-50 lg:hidden"
                   >
                     <MapIcon className="size-5 text-sky-700" aria-hidden />
-                    <span className="text-sm font-bold text-slate-900">{t("View trip details")}</span>
+                    <span className="text-sm font-bold text-slate-900">
+                      {t("View trip details")}
+                    </span>
                   </button>
                 )}
               </motion.div>
@@ -453,7 +466,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
                   onClick={() => send(s)}
                   className="cursor-pointer rounded-full border border-sky-200 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-50"
                 >
-                  {s}
+                  {t(s)}
                 </button>
               ))}
             </div>
@@ -839,6 +852,7 @@ async function fetchRoad(stops: DistrictSpot[]): Promise<Road> {
 
 function TripResult({ plan }: { plan: Plan }) {
   const t = useT();
+  const dayText = useDayText();
   const { destination, days } = plan;
   const [view, setView] = useState<"map" | "text">("map");
   const [side, setSide] = useState<"days" | "detail">("days");
@@ -855,7 +869,7 @@ function TripResult({ plan }: { plan: Plan }) {
   });
   const firstDay = start ? new Date(`${start}T00:00`) : null;
   const dates = firstDay
-    ? `${format(firstDay, "d MMM yyyy")} to ${format(addDays(firstDay, days.length - 1), "d MMM yyyy")}, `
+    ? `${dayText(firstDay, "d MMM yyyy")} ${t("to")} ${dayText(addDays(firstDay, days.length - 1), "d MMM yyyy")}, `
     : "";
   const length = `${days.length} ${days.length === 1 ? "day" : "days"}`;
   const itinerary = {
@@ -871,10 +885,10 @@ function TripResult({ plan }: { plan: Plan }) {
     <div className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:h-[calc(100svh-8rem)]">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
         <div>
-          <h2 className="font-display text-3xl font-black text-slate-900">{destination.name}</h2>
+          <h2 className="font-display text-3xl font-black text-slate-900">{t(destination.name)}</h2>
           <p role="status" className="text-sm text-slate-600">
             {dates}
-            {length}
+            {t(length)}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -901,7 +915,7 @@ function TripResult({ plan }: { plan: Plan }) {
                 onClick={() => setView(key)}
                 className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${view === key ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
               >
-                <Icon className="size-4" aria-hidden /> {label}
+                <Icon className="size-4" aria-hidden /> {t(label)}
               </button>
             ))}
           </div>
@@ -938,7 +952,7 @@ function TripResult({ plan }: { plan: Plan }) {
                   onClick={() => setSide(key)}
                   className={`cursor-pointer border-b-2 py-3 text-sm font-bold ${side === key ? "border-sky-700 bg-sky-50 text-slate-900" : "border-transparent text-slate-600 hover:bg-slate-50"}`}
                 >
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
@@ -946,7 +960,7 @@ function TripResult({ plan }: { plan: Plan }) {
               key={side}
               tabIndex={0}
               role="region"
-              aria-label={side === "days" ? "Daily itinerary" : "Trip details"}
+              aria-label={side === "days" ? t("Daily itinerary") : t("Trip details")}
               className="min-h-0 flex-1 overflow-y-auto p-5"
             >
               {side === "days" ? (
@@ -972,9 +986,11 @@ function TripResult({ plan }: { plan: Plan }) {
       {createPortal(
         <div id="trip-print" className="hidden p-6 print:block">
           <style>{"@media print { body > *:not(#trip-print) { display: none !important } }"}</style>
-          <h1 className="text-2xl font-bold">{t("{destination} trip plan", { destination: destination.name })}</h1>
+          <h1 className="text-2xl font-bold">
+            {t("{destination} trip plan", { destination: destination.name })}
+          </h1>
           <p className="mb-6">
-            {t("{dates}. Made with ExploreTN.", { dates: `${dates}${length}` })}
+            {t("{dates}. Made with ExploreTN.", { dates: `${dates}${t(length)}` })}
           </p>
           <TripOverview plan={plan} firstDay={firstDay} />
           <Itinerary {...itinerary} />
@@ -1128,10 +1144,10 @@ function TripMap({
                   className="flex items-center gap-1 whitespace-nowrap rounded-full border-2 bg-white px-2 py-1 text-xs font-bold shadow-md transition-transform hover:scale-110 motion-reduce:transform-none"
                 >
                   <Icon className="size-3.5" aria-hidden />
-                  {day === null ? `Day ${d + 1}` : label}
+                  {day === null ? t("Day {x}", { x: d + 1 }) : label}
                 </span>
                 <MarkerTooltip>
-                  {p.name}, {label.toLowerCase()}
+                  {t(p.name)}, {label.toLowerCase()}
                 </MarkerTooltip>
               </MapMarker>
             );
@@ -1158,7 +1174,7 @@ function TripMap({
                 aria-hidden
               />
             )}
-            {d === null ? "All" : `Day ${d + 1}`}
+            {d === null ? t("All") : t("Day {x}", { x: d + 1 })}
           </button>
         ))}
       </nav>
@@ -1186,6 +1202,8 @@ function Itinerary({
   photos?: boolean;
 }) {
   const t = useT();
+  const { lang } = useLang();
+  const day = useDayText();
   return (
     <div className="space-y-8">
       {days.map((stops, d) => {
@@ -1200,17 +1218,22 @@ function Itinerary({
               {t("Day {d} at a glance", { d: d + 1 })}
               {firstDay && (
                 <span className="ml-2 text-sm font-semibold text-slate-600">
-                  {format(addDays(firstDay, d), "EEE, d MMM")}
+                  {day(addDays(firstDay, d), "EEE, d MMM")}
                 </span>
               )}
             </h3>
             {titles?.[d] && (
-              <p className="break-after-avoid text-sm font-semibold text-slate-800">{titles[d]}</p>
+              <p className="break-after-avoid text-sm font-semibold text-slate-800">
+                {t(titles[d])}
+              </p>
             )}
             {/* Drive days give their own distance and times. */}
             {road && !stops[0]?.id.startsWith("trip:") && (
               <p className="break-after-avoid text-sm text-slate-600">
-                {t("About {km} km and {minutes} of driving between stops", { km: road.km, minutes: formatDuration(road.minutes) })}
+                {t("About {km} km and {minutes} of driving between stops", {
+                  km: road.km,
+                  minutes: formatDuration(road.minutes),
+                })}
               </p>
             )}
             {!stops.length && <p className="mt-2 text-sm text-slate-600">{t("A free day.")}</p>}
@@ -1229,31 +1252,35 @@ function Itinerary({
                       className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide"
                       style={{ color: dayColor(d) }}
                     >
-                      <Icon className="size-4" aria-hidden /> {label}
+                      <Icon className="size-4" aria-hidden /> {t(label)}
                     </p>
                     <div className={photos ? "mt-1 gap-5 sm:flex" : "mt-1"}>
                       {/* The catalogue's Unsplash pictures are stock photos of other places. */}
                       {photos && p.image && (
                         <SafeImage
                           src={p.image}
-                          alt={p.name}
+                          alt={t(p.name)}
                           className="mb-3 h-40 w-full shrink-0 rounded-2xl object-cover sm:w-60"
                         />
                       )}
                       <div className="min-w-0">
-                        <h4 className="font-bold text-slate-900">{p.name}</h4>
+                        <h4 className="font-bold text-slate-900">
+                          {(lang === "ta" && p.nameTa) || t(p.name)}
+                        </h4>
                         {notes?.[p.id] && (
-                          <p className="mt-1 text-sm font-medium text-sky-800">{notes[p.id]}</p>
+                          <p className="mt-1 text-sm font-medium text-sky-800">{t(notes[p.id])}</p>
                         )}
-                        <p className="mt-1 text-sm text-slate-700">{p.description}</p>
+                        <p className="mt-1 text-sm text-slate-700">
+                          {(lang === "ta" && p.descriptionTa) || t(p.description)}
+                        </p>
                         {hours && (
                           <p className="mt-1 text-sm text-slate-700">
-                            <span className="font-semibold">{t("Hours:")}</span> {hours}
+                            <span className="font-semibold">{t("Hours:")}</span> {t(hours)}
                           </p>
                         )}
                         {p.address && (
                           <p className="mt-1 flex gap-1 text-sm text-slate-600">
-                            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {p.address}
+                            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden /> {t(p.address)}
                           </p>
                         )}
                         <a

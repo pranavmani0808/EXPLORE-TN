@@ -40,9 +40,9 @@ function PhotoCreditsPage() {
           <li key={c.url + c.subject} className="flex items-center gap-4 p-3 text-xs">
             <img src={c.url} alt="" loading="lazy" className="size-14 shrink-0 rounded-lg object-cover" />
             <div className="min-w-0">
-              <p className="font-semibold text-slate-900">{c.subject}</p>
+              <p className="font-semibold text-slate-900">{t(c.subject)}</p>
               <p className="text-slate-600">
-                Photo by {c.author} ·{" "}
+                {t("Photo by")} {c.author} ·{" "}
                 {c.licenseUrl ? (
                   <a href={c.licenseUrl} target="_blank" rel="noreferrer" className="text-sky-600 underline">
                     {c.license}
@@ -52,7 +52,7 @@ function PhotoCreditsPage() {
                 )}{" "}
                 ·{" "}
                 <a href={c.source} target="_blank" rel="noreferrer" className="text-sky-600 underline">
-                  Source
+                  {t("Source")}
                 </a>
               </p>
             </div>

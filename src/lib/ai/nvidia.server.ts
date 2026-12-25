@@ -6,7 +6,8 @@
 import { AiUnavailableError } from "./ai-error.server";
 
 const DEFAULT_MODEL = "thinkingmachines/inkling-2-mini";
-const TIMEOUT_MS = 40_000;
+// Longer than this and the traveller is better off with the rule-based plan.
+const TIMEOUT_MS = 25_000;
 
 export const nvidiaConfigured = () => Boolean(process.env["NVIDIA_API_KEY"]);
 
@@ -142,7 +143,7 @@ ${JSON.stringify(shapeOf(opts.schema as Schema))}`;
     if (!res.ok) {
       const detail = (await res.text().catch(() => "")).slice(0, 300);
       throw new AiUnavailableError(
-        `NVIDIA answered ${res.status}: ${detail}`,
+        `NVIDIA (${model}) answered ${res.status}: ${detail}`,
         `nvidia_${res.status}`,
       );
     }

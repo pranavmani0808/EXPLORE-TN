@@ -16,7 +16,7 @@ export interface DistrictSpot {
   highlights: string[];
   mustTry?: string[]; // for food spots & thrift markets
   regionGroup?: string;
-  dbCategory?: string; // raw places_<district>.category
+  dbCategory?: string | undefined; // raw places_<district>.category
   district?: string; // slug of the table the row came from
   entryFee?: string | undefined;
   state?: string | undefined; // missing means Tamil Nadu

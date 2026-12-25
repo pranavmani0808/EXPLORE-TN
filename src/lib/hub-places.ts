@@ -10,7 +10,7 @@ import { getDistrictTableName } from "./supabase-places-service";
 
 /** Groups shown as filter chips, in display order. */
 export const HUB_KINDS = [
-  ["temples", "Temples & worship"],
+  ["temples", "Places of worship"],
   ["heritage", "Heritage & museums"],
   ["water", "Waterfalls & lakes"],
   ["hills", "Hills & views"],
@@ -24,6 +24,8 @@ export type HubKind = (typeof HUB_KINDS)[number][0];
 const KIND_OF: Record<string, HubKind> = {
   temple: "temples",
   temples: "temples",
+  church: "temples",
+  mosque: "temples",
   heritage: "heritage",
   fort: "heritage",
   museum: "heritage",

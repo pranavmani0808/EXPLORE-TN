@@ -17,6 +17,8 @@ export const pinIconUrl = (icon: PinIcon) => `/map-icons/${icon}.webp`;
 
 const BY_CATEGORY: Record<string, PinIcon> = {
   temple: "temple",
+  church: "church",
+  mosque: "mosque",
   heritage: "heritage",
   fort: "heritage",
   museum: "heritage",
@@ -31,7 +33,13 @@ const BY_CATEGORY: Record<string, PinIcon> = {
   market: "food",
 };
 
-type PinPlace = { id: string; name: string; dbCategory?: string; image?: string; state?: string };
+type PinPlace = {
+  id: string;
+  name: string;
+  dbCategory?: string | undefined;
+  image?: string;
+  state?: string;
+};
 
 export function pinIcon(place: PinPlace): PinIcon {
   const famous = FAMOUS_PLACES[place.id];

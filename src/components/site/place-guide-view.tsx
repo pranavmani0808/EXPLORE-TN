@@ -19,7 +19,7 @@ import {
   PointList,
   RowList,
 } from "@/components/site/guide-parts";
-import { HillGuideSections, HILL_SECTIONS } from "@/components/site/hill-guide-sections";
+import { HillStationView } from "@/components/site/hill-station-view";
 import { PlaceReviews } from "@/components/site/place-reviews";
 import { StateTag } from "@/components/site/state-tag";
 import { PhotoNote } from "@/components/ui/photo-note";
@@ -36,9 +36,12 @@ import type {
   PlaceGuide,
 } from "@/lib/data/place-guides/types";
 import { getUserVisits, recordPlaceVisit } from "@/lib/explorer-activity";
+import type { HillPage } from "@/lib/hill-page";
 import { haversine } from "@/lib/live-navigation";
+import { useContent, type TaTexts } from "@/lib/localize";
 import { fetchConditions } from "@/lib/place-conditions";
 import type { NearbyPlace, PagePhoto } from "@/lib/place-page";
+import type { PlaceText } from "@/lib/place-text";
 import { CHENNAI } from "@/lib/road-route";
 
 const HERITAGE_SECTIONS = [
@@ -60,29 +63,56 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 
 export function PlaceGuideView({
   place,
-  guide,
+  guide: source,
+  text,
   nearby,
   photo,
+  roadKm,
+  hill,
+  ta,
 }: {
   place: Place;
   /** Sourced long-form guide. Places without one show only what is stored about them. */
   guide: PlaceGuide | undefined;
+  /** Sourced overview and history of a place without a guide. */
+  text: PlaceText | undefined;
   nearby: NearbyPlace[];
   photo: PagePhoto | undefined;
+  /** Measured road distance from Chennai, when we hold one. */
+  roadKm: number | undefined;
+  /** Hill stations only: their sights and climate. */
+  hill: HillPage | undefined;
+  /** Tamil for the guide. */
+  ta: TaTexts;
 }) {
   const { lang } = useLang();
   const t = useT();
-  const name = (lang === "ta" && place.nameTa) || (guide?.name ?? place.name);
-  const translated = lang === "ta" ? place.descriptionTa : undefined;
+  const inLang = useContent(ta);
+  const guide = inLang(source);
+  const name = (lang === "ta" && place.nameTa) || t(guide?.name ?? place.name);
+  const [overview, history] = text?.[lang === "ta" ? "ta" : "en"] ?? [];
+  const translated = lang === "ta" && !guide ? place.descriptionTa : undefined;
   const kind = getKindLabel(guide?.kind === "hill" ? "hill" : (place.kind ?? place.category), lang);
-  const sections: readonly (readonly [string, string])[] = !guide
-    ? []
-    : guide.kind === "hill"
-      ? HILL_SECTIONS
-      : HERITAGE_SECTIONS;
+  const sections: readonly (readonly [string, string])[] = guide ? HERITAGE_SECTIONS : [];
   const destination = guide
     ? `${guide.name}, ${guide.where}, Tamil Nadu`
     : `${place.latitude},${place.longitude}`;
+
+  if (guide?.kind === "hill" && hill)
+    return (
+      <HillStationView
+        guide={guide}
+        page={inLang(hill)}
+        photo={photo}
+        name={name}
+        distance={<DistanceFromChennai place={place} roadKm={roadKm} />}
+      >
+        <NearbyPlaces nearby={nearby} />
+        <PlaceReviews slug={place.slug} name={name} />
+        <BeenHere place={place} name={name} />
+        <Sources guide={guide} />
+      </HillStationView>
+    );
 
   return (
     <article className="bg-white font-sans text-[#0B1B33]">
@@ -98,17 +128,14 @@ export function PlaceGuideView({
             <div>
               <p className="flex items-start gap-2 text-sm text-slate-600">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-[#0670B8]" aria-hidden />
-                <span>{[kind, guide?.where ?? place.district].filter(Boolean).join(" · ")}</span>
+                <span>{[kind, t(guide?.where ?? place.district)].filter(Boolean).join(" · ")}</span>
               </p>
               <StateTag state={place.state} className="mt-2" />
               <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
               <p className="mt-4 max-w-[60ch] text-article text-slate-700">
-                {translated ?? guide?.summary ?? place.story}
+                {overview ?? translated ?? t(guide?.summary) ?? place.story}
               </p>
-              {lang === "ta" && !translated && (
-                <p className="mt-2 text-sm text-slate-600">{t("Tamil coming soon")}</p>
-              )}
-              <DistanceFromChennai place={place} />
+              <DistanceFromChennai place={place} roadKm={roadKm} />
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}
@@ -131,7 +158,7 @@ export function PlaceGuideView({
               <SafeImage
                 src={photo?.url}
                 category={place.kind ?? place.category}
-                alt={photoShows(photo?.url) ?? name}
+                alt={t(photoShows(photo?.url)) ?? name}
                 width={1280}
                 height={853}
                 loading="eager"
@@ -140,10 +167,10 @@ export function PlaceGuideView({
               />
               {photo && (
                 <figcaption className="mt-2 text-caption text-slate-600">
-                  {photoShows(photo.url) && `${photoShows(photo.url)}. `}
+                  {photoShows(photo.url) && `${t(photoShows(photo.url))}. `}
                   {t("Photo")}:{" "}
                   <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
-                    {photo.author || "Wikimedia Commons"}
+                    {photo.author || t("Wikimedia Commons")}
                   </a>
                   {photo.license && `, ${photo.license}`}
                 </figcaption>
@@ -171,13 +198,25 @@ export function PlaceGuideView({
       )}
 
       <div className="mx-auto max-w-6xl space-y-10 px-4 pb-16 pt-10 sm:px-6">
-        {guide?.kind === "hill" && <HillGuideSections guide={guide} />}
         {guide && guide.kind !== "hill" && <HeritageBody guide={guide} />}
         {guide?.kind !== "hill" && <WeatherNow lat={place.latitude} lng={place.longitude} />}
+        {history && (
+          <GuideSection id="history" title={t("History")}>
+            <Prose paragraphs={[history]} />
+          </GuideSection>
+        )}
         {!guide && <StoredFacts place={place} />}
         <NearbyPlaces nearby={nearby} />
-        <PlaceReviews slug={place.slug} name={guide?.name ?? place.name} />
-        <BeenHere place={place} name={guide?.name ?? place.name} />
+        <PlaceReviews slug={place.slug} name={name} />
+        <BeenHere place={place} name={name} />
+        {text && (
+          <p className="text-sm text-slate-600">
+            {t("Source")}:{" "}
+            <a href={text.source} target="_blank" rel="noreferrer" className={LINK}>
+              {t("Wikipedia")}
+            </a>
+          </p>
+        )}
         {guide ? (
           <Sources guide={guide} />
         ) : (
@@ -200,26 +239,15 @@ const longDate = (day: string, lang: Lang) =>
     timeZone: "UTC",
   });
 
-/** Kilometres from Chennai: a straight line at once, then the road distance when the routing service answers. */
-function DistanceFromChennai({ place }: { place: Place }) {
+/** Kilometres from Chennai: the measured road distance, or a straight line when none is stored. */
+function DistanceFromChennai({ place, roadKm }: { place: Place; roadKm: number | undefined }) {
   const t = useT();
   const straight = Math.round(haversine(CHENNAI, [place.latitude, place.longitude]) / 1000);
-  const road = useQuery({
-    queryKey: ["road-distance", place.slug],
-    queryFn: async (): Promise<number> => {
-      const res = await fetch(`/api/v1/road-distance?slug=${encodeURIComponent(place.slug)}`);
-      if (!res.ok) throw new Error(`Road distance failed: ${res.status}`);
-      return (await res.json()).km;
-    },
-    staleTime: Infinity,
-    retry: false,
-    enabled: straight >= 5,
-  });
   if (straight < 5) return null;
   return (
     <p className="mt-3 text-sm font-medium text-slate-700">
-      {road.data
-        ? t("{km} km from Chennai by road", { km: road.data })
+      {roadKm
+        ? t("{km} km from Chennai by road", { km: roadKm })
         : t("{km} km from Chennai (straight line)", { km: straight })}
     </p>
   );
@@ -364,7 +392,7 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
                 <PhotoNote image={p.image} />
               </span>
               <span className="mt-2 block text-body font-semibold group-hover:text-[#0670B8]">
-                {(lang === "ta" && p.nameTa) || p.name}
+                {(lang === "ta" && p.nameTa) || t(p.name)}
               </span>
               <span className="block text-sm text-slate-600">
                 {getKindLabel(p.kind, lang)} ·{" "}
@@ -439,7 +467,7 @@ function Sources({ guide }: { guide: PlaceGuide }) {
               rel="noreferrer"
               className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${LINK}`}
             >
-              {s.label} <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+              {t(s.label)} <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
             </a>
           </li>
         ))}

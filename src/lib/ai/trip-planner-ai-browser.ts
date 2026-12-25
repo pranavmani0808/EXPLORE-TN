@@ -38,8 +38,8 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
         ...(ticket && { "X-Plan-Ticket": ticket }),
       },
       body: JSON.stringify(body),
-      // The server stops trying models after 45 seconds.
-      signal: AbortSignal.timeout(75_000),
+      // The server gives a model 25 seconds; past this the rule-based plan is quicker.
+      signal: AbortSignal.timeout(35_000),
     });
   } catch {
     return null;
@@ -78,9 +78,11 @@ export const understandTrip = (input: {
     stops?: string[];
     places?: string[];
   };
+  lang?: "en" | "ta";
 }) =>
   call<UnderstandResult>({
     step: "understand",
+    lang: input.lang,
     messages: input.messages.slice(-12).map((m) => ({ ...m, text: m.text.slice(0, 600) })),
     current: {
       ...input.current,
@@ -110,6 +112,7 @@ export async function planTripWithAi(input: {
   previous?: string[];
   candidates: Candidate[];
   ticket?: string | undefined;
+  lang?: "en" | "ta";
 }): Promise<{
   days: Candidate[][];
   notes: Record<string, string>;
@@ -120,6 +123,7 @@ export async function planTripWithAi(input: {
   const out = await call<PlanResult>(
     {
       step: "plan",
+      lang: input.lang,
       request: input.request.slice(0, 600),
       destination: input.destination,
       days: input.days,

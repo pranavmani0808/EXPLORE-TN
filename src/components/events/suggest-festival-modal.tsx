@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React, { useState } from "react";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { sendCommunityPost } from "@/lib/community";
@@ -13,6 +14,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
   isOpen,
   onClose
 }) => {
+  const t = useT();
   const [festivalName, setFestivalName] = useState("");
   const [district, setDistrict] = useState("");
   const [location, setLocation] = useState("");
@@ -28,7 +30,7 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!festivalName.trim() || !description.trim()) {
-      toast.error("Please provide the festival name and description.");
+      toast.error(t("Please provide the festival name and description."));
       return;
     }
 
@@ -76,39 +78,39 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
         {isSubmitted ? (
           <div className="text-center py-8 space-y-4">
             <CheckCircle2 className="size-14 text-sky-700 mx-auto" />
-            <h3 className="font-display font-bold text-xl text-slate-900">Thank you</h3>
+            <h3 className="font-display font-bold text-xl text-slate-900">{t("Thank you")}</h3>
             <p className="text-xs text-slate-700 max-w-sm mx-auto leading-relaxed">
-              Our team will check your suggestion before adding it to the calendar.
+              {t("Our team will check your suggestion before adding it to the calendar.")}
             </p>
             <button
               type="button"
               onClick={onClose}
               className="mt-4 px-5 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition"
             >
-              Close
+              {t("Close")}
             </button>
           </div>
         ) : (
           <>
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 text-xs font-bold uppercase tracking-wider mb-1.5 border border-sky-500/30">
-                <Sparkles className="size-3" /> Community Curation
+                <Sparkles className="size-3" /> {t("Community Curation")}
               </div>
               <h3 className="font-display font-bold text-xl text-slate-900">
-                Suggest a Local Festival / Celebration
+                {t("Suggest a Local Festival / Celebration")}
               </h3>
               <p className="text-xs text-slate-600 mt-1">
-                Know a sacred village festival, chariot celebration, or regional cultural fair? Help fellow travelers discover it.
+                {t("Know a sacred village festival, chariot celebration, or regional cultural fair? Help fellow travelers discover it.")}
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-slate-700 font-semibold mb-1">Festival / Event Name *</label>
+                <label className="block text-slate-700 font-semibold mb-1">{t("Festival / Event Name *")}</label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Kulasekharapatnam Dussehra Carnival"
+                  placeholder={t("e.g. Kulasekharapatnam Dussehra Carnival")}
                   value={festivalName}
                   onChange={(e) => setFestivalName(e.target.value)}
                   className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
@@ -117,20 +119,20 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-700 font-semibold mb-1">District</label>
+                  <label className="block text-slate-700 font-semibold mb-1">{t("District")}</label>
                   <input
                     type="text"
-                    placeholder="e.g. Thoothukudi"
+                    placeholder={t("e.g. Thoothukudi")}
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
                     className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-700 font-semibold mb-1">Typical Month</label>
+                  <label className="block text-slate-700 font-semibold mb-1">{t("Typical Month")}</label>
                   <input
                     type="text"
-                    placeholder="e.g. October (Purattasi)"
+                    placeholder={t("e.g. October (Purattasi)")}
                     value={typicalMonth}
                     onChange={(e) => setTypicalMonth(e.target.value)}
                     className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
@@ -139,10 +141,10 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-700 font-semibold mb-1">Town / Specific Venue</label>
+                <label className="block text-slate-700 font-semibold mb-1">{t("Town / Specific Venue")}</label>
                 <input
                   type="text"
-                  placeholder="e.g. Mutharamman Temple, Kulasekharapatnam"
+                  placeholder={t("e.g. Mutharamman Temple, Kulasekharapatnam")}
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
@@ -150,12 +152,12 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-slate-700 font-semibold mb-1">Description & Traditions *</label>
+                <label className="block text-slate-700 font-semibold mb-1">{t("Description & Traditions *")}</label>
                 <textarea
                   rows={3}
                   maxLength={1500}
                   required
-                  placeholder="Describe the major rituals, dress codes, music, or best spots to witness it..."
+                  placeholder={t("Describe the major rituals, dress codes, music, or best spots to witness it...")}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full p-2.5 rounded-xl bg-sky-50 border border-sky-100 text-slate-900 placeholder-zinc-500 focus:border-sky-400 focus:outline-none"
@@ -174,14 +176,14 @@ export const SuggestFestivalModal: React.FC<SuggestFestivalModalProps> = ({
                   onClick={onClose}
                   className="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-50 text-slate-700 font-semibold text-xs"
                 >
-                  Cancel
+                  {t("Cancel")}
                 </button>
                 <button
                   type="submit"
                   disabled={sending}
                   className="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs flex items-center gap-1.5 shadow-md shadow-sky-400/20"
                 >
-                  <Send className="size-3.5" /> {sending ? "Sending" : "Send suggestion"}
+                  <Send className="size-3.5" /> {sending ? t("Sending") : t("Send suggestion")}
                 </button>
               </div>
             </form>

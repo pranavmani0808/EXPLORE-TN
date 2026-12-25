@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import type * as Leaflet from "leaflet";
 import { SafeImage } from "@/components/ui/safe-image";
 import type { Map as LeafletMap } from "leaflet";
@@ -162,6 +163,7 @@ export function LiveDriveNavigator({
   mode: DriveMode;
   simulate?: boolean;
 }) {
+  const t = useT();
   // Stops can be added during the drive ("Add stop" on a suggested place), so the plan is state.
   const [plan, setPlan] = useState<DriveStop[]>(initialPlan);
   const planRef = useRef(plan);
@@ -1038,7 +1040,7 @@ export function LiveDriveNavigator({
       className="fixed inset-0 bg-sky-50 text-slate-900 overflow-hidden select-none"
       data-testid="live-drive"
     >
-      <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Navigation map" />
+      <div ref={mapEl} className="absolute inset-0 z-0" aria-label={t("Navigation map")} />
 
       {/* ── Turn banner ─────────────────────────────── */}
       <div className="absolute top-0 inset-x-0 z-[500] p-3 pointer-events-none">
@@ -1047,15 +1049,15 @@ export function LiveDriveNavigator({
             <div className="rounded-2xl bg-primary text-primary-foreground shadow-2xl p-4 flex items-center gap-3">
               <CheckCircle2 className="w-10 h-10 shrink-0" />
               <div>
-                <p className="text-xl font-extrabold leading-tight">You have arrived</p>
-                <p className="text-sm opacity-90">{finalStop.name}</p>
+                <p className="text-xl font-extrabold leading-tight">{t("You have arrived")}</p>
+                <p className="text-sm opacity-90">{t(finalStop.name)}</p>
                 {headHomeHref && (
                   <a
                     href={headHomeHref}
                     data-testid="drive-head-home"
                     className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-sky-800 hover:bg-sky-50"
                   >
-                    <House className="w-4 h-4" aria-hidden /> Head back home
+                    <House className="w-4 h-4" aria-hidden /> {t("Head back home")}
                   </a>
                 )}
               </div>
@@ -1079,13 +1081,13 @@ export function LiveDriveNavigator({
                     className="text-lg font-semibold leading-snug mt-1 line-clamp-2"
                     data-testid="turn-text"
                   >
-                    {guide.text}
+                    {t(guide.text)}
                   </p>
                 </div>
               </div>
               {guide.thenStep && (
                 <div className="bg-[#075985] px-4 py-1.5 text-sm font-semibold flex items-center gap-2">
-                  Then <ManeuverIcon step={guide.thenStep} className="w-4 h-4" />
+                  {t("Then")} <ManeuverIcon step={guide.thenStep} className="w-4 h-4" />
                   <span className="truncate opacity-90">{guide.thenText}</span>
                 </div>
               )}
@@ -1097,7 +1099,7 @@ export function LiveDriveNavigator({
               ) : (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin text-sky-600" />
-                  <p className="text-sm font-semibold">Finding the best road route…</p>
+                  <p className="text-sm font-semibold">{t("Finding the best road route…")}</p>
                 </>
               )}
             </div>
@@ -1108,15 +1110,15 @@ export function LiveDriveNavigator({
             <div className="mt-2 rounded-xl bg-white/95 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
               {gps === "preview" ? (
                 <>
-                  <PlayCircle className="w-4 h-4 text-violet-600" /> Preview drive. This is a
-                  simulation, not your real location.
+                  <PlayCircle className="w-4 h-4 text-violet-600" />{" "}
+                  {t("Preview drive. This is a simulation, not your real location.")}
                 </>
               ) : gps === "denied" || gps === "unsupported" ? (
                 <>
                   <MapPin className="w-4 h-4 text-rose-600" />
                   {gps === "denied"
-                    ? "Location is blocked. Allow location for this site to track your drive."
-                    : "This browser can't share your location."}
+                    ? t("Location is blocked. Allow location for this site to track your drive.")
+                    : t("This browser can't share your location.")}
                   <button
                     type="button"
                     onClick={() => {
@@ -1125,13 +1127,13 @@ export function LiveDriveNavigator({
                     }}
                     className="ml-auto px-2 py-1 rounded-lg bg-violet-600 text-white"
                   >
-                    Preview drive
+                    {t("Preview drive")}
                   </button>
                 </>
               ) : (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-sky-600" /> Waiting for GPS… keep
-                  this page open.
+                  <Loader2 className="w-4 h-4 animate-spin text-sky-600" />{" "}
+                  {t("Waiting for GPS… keep this page open.")}
                   <button
                     type="button"
                     onClick={() => {
@@ -1140,7 +1142,7 @@ export function LiveDriveNavigator({
                     }}
                     className="ml-auto px-2 py-1 rounded-lg bg-slate-100 text-slate-700"
                   >
-                    Preview drive
+                    {t("Preview drive")}
                   </button>
                 </>
               )}
@@ -1150,8 +1152,9 @@ export function LiveDriveNavigator({
           {farFromStart != null && !arrived && (
             <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
               <span>
-                You're {formatMetres(farFromStart)} from the start ({plan[0].name}). Driving from
-                your location to {plan[1]?.name}.
+                {t("You're")} {formatMetres(farFromStart)} {t("from the start (")}
+                {t(plan[0].name)}
+                {t("). Driving from your location to")} {t(plan[1]?.name)}.
               </span>
               <span className="ml-auto flex gap-1.5">
                 <button
@@ -1159,14 +1162,14 @@ export function LiveDriveNavigator({
                   onClick={goToStartFirst}
                   className="px-2 py-1 rounded-lg bg-amber-500 text-white"
                 >
-                  Go to start first
+                  {t("Go to start first")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFarFromStart(null)}
                   className="px-2 py-1 rounded-lg bg-white border"
                 >
-                  OK
+                  {t("OK")}
                 </button>
               </span>
             </div>
@@ -1190,7 +1193,7 @@ export function LiveDriveNavigator({
                 onClick={recenter}
                 className="pointer-events-auto px-4 h-12 rounded-full bg-white shadow-xl flex items-center gap-2 font-bold text-sm text-sky-700"
               >
-                <LocateFixed className="w-5 h-5" /> Re-centre
+                <LocateFixed className="w-5 h-5" /> {t("Re-centre")}
               </button>
             )}
           </div>
@@ -1201,7 +1204,9 @@ export function LiveDriveNavigator({
               className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
                 amenityKind ? "bg-orange-500 text-white" : "bg-white text-orange-600"
               }`}
-              aria-label={amenityKind ? "Hide fuel and restroom stops" : "Fuel and restroom stops"}
+              aria-label={
+                amenityKind ? t("Hide fuel and restroom stops") : t("Fuel and restroom stops")
+              }
               aria-pressed={!!amenityKind}
               data-testid="amenities-toggle"
             >
@@ -1214,7 +1219,9 @@ export function LiveDriveNavigator({
               className={`w-12 h-12 rounded-full shadow-xl flex items-center justify-center ${
                 share ? "bg-primary text-primary-foreground" : "bg-white text-sky-700"
               }`}
-              aria-label={share ? "Live location sharing is on" : "Share live location with family"}
+              aria-label={
+                share ? t("Live location sharing is on") : t("Share live location with family")
+              }
               data-testid="share-live"
             >
               {sharing ? (
@@ -1229,7 +1236,7 @@ export function LiveDriveNavigator({
               type="button"
               onClick={() => setVoiceOn((v) => !v)}
               className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
-              aria-label={voiceOn ? "Mute voice guidance" : "Turn on voice guidance"}
+              aria-label={voiceOn ? t("Mute voice guidance") : t("Turn on voice guidance")}
             >
               {voiceOn ? (
                 <Volume2 className="w-5 h-5" />
@@ -1241,7 +1248,7 @@ export function LiveDriveNavigator({
               type="button"
               onClick={() => setSatellite((v) => !v)}
               className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
-              aria-label="Switch map view"
+              aria-label={t("Switch map view")}
             >
               <Layers className="w-5 h-5" />
             </button>
@@ -1249,7 +1256,7 @@ export function LiveDriveNavigator({
               type="button"
               onClick={overview}
               className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center"
-              aria-label="Show the whole route"
+              aria-label={t("Show the whole route")}
             >
               <Navigation className="w-5 h-5 rotate-45" />
             </button>
@@ -1266,20 +1273,21 @@ export function LiveDriveNavigator({
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
                   <span className="relative inline-flex rounded-full w-2.5 h-2.5 bg-sky-600" />
                 </span>
-                Sharing your live location
+                {t("Sharing your live location")}
               </p>
               <button
                 type="button"
                 onClick={() => setSharePanel(false)}
                 className="p-1 rounded-lg text-slate-500 hover:bg-slate-100"
-                aria-label="Hide sharing panel"
+                aria-label={t("Hide sharing panel")}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <p className="text-xs text-slate-600 mt-1">
-              Anyone with this link can see where you are until you stop sharing, reach{" "}
-              {finalStop.name}, or 12 hours pass.
+              {t("Anyone with this link can see where you are until you stop sharing, reach")}{" "}
+              {t(finalStop.name)}
+              {t(", or 12 hours pass.")}
             </p>
             <div className="mt-2 flex items-center gap-2 rounded-xl bg-slate-50 border px-2 py-1.5">
               <span className="text-xs font-mono truncate flex-1" data-testid="share-link">
@@ -1289,7 +1297,7 @@ export function LiveDriveNavigator({
                 type="button"
                 onClick={() => offerLink(shareLink)}
                 className="shrink-0 p-1.5 rounded-lg bg-white border text-slate-700"
-                aria-label="Copy or send the link"
+                aria-label={t("Copy or send the link")}
               >
                 <Copy className="w-4 h-4" />
               </button>
@@ -1301,7 +1309,7 @@ export function LiveDriveNavigator({
                 rel="noreferrer"
                 className="flex-1 text-center px-3 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-bold"
               >
-                Send on WhatsApp
+                {t("Send on WhatsApp")}
               </a>
               <button
                 type="button"
@@ -1309,7 +1317,7 @@ export function LiveDriveNavigator({
                 className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold"
                 data-testid="stop-sharing"
               >
-                Stop sharing
+                {t("Stop sharing")}
               </button>
             </div>
           </div>
@@ -1332,28 +1340,28 @@ export function LiveDriveNavigator({
                       : "bg-white text-slate-700 border-slate-200"
                   }`}
                 >
-                  <k.icon className="w-3.5 h-3.5" /> {k.label}
+                  <k.icon className="w-3.5 h-3.5" /> {t(k.label)}
                 </button>
               ))}
               <button
                 type="button"
                 onClick={() => setAmenityKind(null)}
                 className="ml-auto p-1 rounded-lg text-slate-500 hover:bg-slate-100"
-                aria-label="Hide fuel and restroom stops"
+                aria-label={t("Hide fuel and restroom stops")}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             {amenityLoading && !amenitiesAhead.length ? (
               <p className="text-xs text-slate-500 flex items-center gap-2 py-2">
-                <Loader2 className="w-4 h-4 animate-spin" /> Looking along your route…
+                <Loader2 className="w-4 h-4 animate-spin" /> {t("Looking along your route…")}
               </p>
             ) : amenityError ? (
               <p className="text-xs text-rose-700 py-2">{amenityError}</p>
             ) : !amenitiesAhead.length ? (
               <p className="text-xs text-slate-500 py-2">
-                None found within 1.5 km of the road in the next{" "}
-                {Math.round(AMENITY_LOOKAHEAD / 1000)} km.
+                {t("None found within 1.5 km of the road in the next")}{" "}
+                {Math.round(AMENITY_LOOKAHEAD / 1000)} {t("km.")}
               </p>
             ) : (
               <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -1373,13 +1381,15 @@ export function LiveDriveNavigator({
                       }`}
                       data-testid="amenity-card"
                     >
-                      <p className="text-xs font-bold text-slate-900 truncate">{a.name}</p>
+                      <p className="text-xs font-bold text-slate-900 truncate">{t(a.name)}</p>
                       <p className="text-xs font-semibold text-sky-700 tabular-nums">
                         {formatMetres(ahead).replace("Now", "Here")}
                         {ahead >= 50 ? ` · ${formatDuration(secs)}` : ""}
                       </p>
                       <p className="text-xs text-slate-500 truncate">
-                        {a.offRoad < 150 ? "On the road" : `${formatMetres(a.offRoad)} off road`}
+                        {a.offRoad < 150
+                          ? t("On the road")
+                          : t("{offRoad} off road", { offRoad: formatMetres(a.offRoad) })}
                         {a.kind === "fuel" && a.hasToilets ? " · 🚻" : ""}
                         {a.open24 ? " · 24h" : ""}
                       </p>
@@ -1388,7 +1398,7 @@ export function LiveDriveNavigator({
                 })}
               </div>
             )}
-            <p className="mt-1 text-xs text-slate-400">Data © OpenStreetMap contributors</p>
+            <p className="mt-1 text-xs text-slate-400">{t("Data © OpenStreetMap contributors")}</p>
           </div>
         )}
         {showAttractions && !amenityKind && (
@@ -1398,18 +1408,20 @@ export function LiveDriveNavigator({
           >
             <div className="flex items-center justify-between gap-2 mb-2">
               <p className="text-sm font-extrabold text-slate-900 truncate">
-                {arrived ? "Things to see here" : `Things to see in ${finalStop.name}`}
+                {arrived
+                  ? t("Things to see here")
+                  : t("Things to see in {name}", { name: finalStop.name })}
                 <span className="ml-1.5 text-xs font-semibold text-slate-500">
                   {arrived
-                    ? `· ${endAttractions.length} nearby`
-                    : `· ${Math.round(kmToEnd ?? 0)} km to go`}
+                    ? t("· {length} nearby", { length: endAttractions.length })
+                    : t("· {x} km to go", { x: Math.round(kmToEnd ?? 0) })}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={() => setAttractionsClosed(true)}
                 className="p-1 rounded-lg text-slate-500 hover:bg-slate-100"
-                aria-label="Hide places to see"
+                aria-label={t("Hide places to see")}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1420,7 +1432,7 @@ export function LiveDriveNavigator({
                   type="button"
                   key={p.id}
                   onClick={() => locatePlace(p)}
-                  aria-label={`Show ${p.name} on the map`}
+                  aria-label={t("Show {name} on the map", { name: p.name })}
                   className={`shrink-0 w-36 text-left rounded-xl border overflow-hidden bg-white transition ${
                     focusedPlaceId === p.id
                       ? "border-violet-500 ring-2 ring-violet-400"
@@ -1442,7 +1454,7 @@ export function LiveDriveNavigator({
                     )}
                   </div>
                   <div className="px-2 py-1.5">
-                    <p className="text-xs font-bold text-slate-900 truncate">{p.name}</p>
+                    <p className="text-xs font-bold text-slate-900 truncate">{t(p.name)}</p>
                     <p className="text-xs text-slate-500 truncate">
                       <span className="capitalize">{p.primaryCategory.replace(/-/g, " ")}</span> ·{" "}
                       {p.distanceKm} km
@@ -1468,7 +1480,7 @@ export function LiveDriveNavigator({
               type="button"
               onClick={exitTrip}
               className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 text-rose-700 flex items-center justify-center shrink-0"
-              aria-label="End trip"
+              aria-label={t("End trip")}
             >
               <X className="w-6 h-6" />
             </button>
@@ -1482,15 +1494,15 @@ export function LiveDriveNavigator({
                     {formatDuration(guide.remainingSecs)}
                   </p>
                   <p className="text-sm text-slate-600 font-semibold tabular-nums">
-                    {formatMetres(guide.remaining).replace("Now", "0 m")} · arrive{" "}
+                    {formatMetres(guide.remaining).replace("Now", "0 m")} {t("· arrive")}{" "}
                     {clockIn(guide.remainingSecs)}
                   </p>
                 </>
               ) : arrived ? (
-                <p className="text-lg font-extrabold text-sky-700">Trip complete</p>
+                <p className="text-lg font-extrabold text-sky-700">{t("Trip complete")}</p>
               ) : (
                 <p className="text-sm text-slate-500 font-semibold">
-                  {routing ? "Calculating…" : "Getting ready"}
+                  {routing ? t("Calculating…") : t("Getting ready")}
                 </p>
               )}
             </div>
@@ -1502,7 +1514,7 @@ export function LiveDriveNavigator({
                   ? "bg-sky-50 border-sky-200 text-sky-700"
                   : "bg-slate-50 border-slate-200 text-slate-700"
               }`}
-              aria-label={savedId ? "Remove from saved trips" : "Save this trip"}
+              aria-label={savedId ? t("Remove from saved trips") : t("Save this trip")}
               aria-pressed={!!savedId}
               data-testid="save-trip"
             >
@@ -1531,9 +1543,9 @@ export function LiveDriveNavigator({
                 >
                   <p className="font-bold truncate flex items-center gap-1">
                     {reached && <CheckCircle2 className="w-3 h-3 text-sky-600 shrink-0" />}
-                    {i === 0 ? "Start" : i === plan.length - 1 ? "End" : `Stop ${i}`}
+                    {i === 0 ? t("Start") : i === plan.length - 1 ? t("End") : t("Stop {i}", { i })}
                   </p>
-                  <p className="truncate">{s.name}</p>
+                  <p className="truncate">{t(s.name)}</p>
                   {isNext && guide && (
                     <p className="text-sky-700 font-semibold tabular-nums">
                       {formatMetres(guide.toTarget).replace("Now", "here")} ·{" "}

@@ -972,7 +972,12 @@ export const TEMPLE_GUIDES: HeritageGuide[] = [
   {
     kind: "temple",
     slug: "brihadisvara-temple",
-    aliases: ["brihadeeswarar-temple", "big-temple", "thanjavur-big-temple", "brihadeeswara-temple"],
+    aliases: [
+      "brihadeeswarar-temple",
+      "big-temple",
+      "thanjavur-big-temple",
+      "brihadeeswara-temple",
+    ],
     name: "Brihadeeswarar Temple (Big Temple)",
     where: "Thanjavur",
     lat: 10.7828,

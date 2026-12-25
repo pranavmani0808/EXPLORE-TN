@@ -1,4 +1,5 @@
 import { ExploreTNEvent, FestivalCalendarMonth } from "../types/events";
+import { taText } from "../ta-dict";
 
 // Yearly public festivals only. Temple festivals follow the Tamil calendar, so they have no date here:
 // a blank startDate shows as "Dates vary each year". Staff events come from the cloud registry (syncEventsFromCloud).
@@ -131,8 +132,8 @@ export const EXPLORE_TN_EVENTS: ExploreTNEvent[] = [
     id: "evt-madurai-chithirai",
     slug: "madurai-chithirai-festival",
     title: "Madurai Chithirai Festival (சித்திரை திருவிழா)",
-    shortDescription: "The world-famous month-long celestial festival uniting the Meenakshi Sundareswarar Thirukalyanam and Lord Kallazhagar's grand Vaigai river entry.",
-    fullDescription: "The Chithirai Festival of Madurai is Tamil Nadu's grandest cultural and spiritual spectacle, drawing over a million pilgrims and international travelers. Spanning the Tamil month of Chithirai, it commemorates two historic traditions: the divine coronation & wedding of Goddess Meenakshi in the heart of the ancient temple city, and Lord Kallazhagar riding a golden stallion into the sacred Vaigai river. The city transforms into an electric sea of vibrant silk umbrellas, traditional tharai-thappattai drumbeats, free community buttermilk pandals, and ancient Sangam festivities.",
+    shortDescription: "The world-famous festival, about two weeks in Chithirai (April–May), uniting the Meenakshi Sundareswarar Thirukalyanam and Lord Kallazhagar's grand Vaigai river entry.",
+    fullDescription: "The Chithirai Festival of Madurai is Tamil Nadu's grandest cultural and spiritual spectacle, drawing over a million pilgrims and international travelers. Held over about two weeks in Chithirai (April–May), it commemorates two historic traditions: the divine coronation & wedding of Goddess Meenakshi in the heart of the ancient temple city, and Lord Kallazhagar riding a golden stallion into the sacred Vaigai river. The city transforms into an electric sea of vibrant silk umbrellas, traditional tharai-thappattai drumbeats, free community buttermilk pandals, and ancient Sangam festivities.",
     category: "festivals",
     categoryLabel: "Tamil Nadu Festival",
     categoryIcon: "🪔",
@@ -507,7 +508,7 @@ export function eventDateLabel(e: ExploreTNEvent, lang: "en" | "ta" = "en"): str
   if (isYearly(e)) {
     const month = e.festival?.typicalMonth ?? e.seasonal?.seasonLabel;
     const varies = lang === "ta" ? "தேதி ஆண்டுதோறும் மாறும்" : "Dates vary each year";
-    return month ? `${varies} · ${month}` : varies;
+    return month ? `${varies} · ${lang === "ta" ? (taText(month) ?? month) : month}` : varies;
   }
   const start = formatWhen(e.startDate, lang);
   return e.endDate && e.endDate !== e.startDate

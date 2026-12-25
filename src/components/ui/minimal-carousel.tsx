@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/hooks/use-lang";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { MoreHorizontal, Copy } from "lucide-react";
@@ -39,6 +40,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
   gridClassName,
   cardClassName,
 }) => {
+  const t = useT();
   const [internalActiveId, setInternalActiveId] = useState<string | null>(null);
   const activeId = controlledActiveId !== undefined ? controlledActiveId : internalActiveId;
 
@@ -96,14 +98,14 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                                  text-xs sm:text-base whitespace-nowrap
                                  hover:bg-white/20 transition-colors"
                     >
-                      Copy <span className="hidden xs:inline">Address</span> <Copy size={16} />
+                      {t("Copy")} <span className="hidden xs:inline">{t("Address")}</span> <Copy size={16} />
                     </motion.button>
                   </div>
 
                   <div className="flex items-end justify-between mt-4">
                     <div className="overflow-hidden mr-2">
                       <h3 className="text-xl sm:text-2xl font-semibold opacity-90 leading-tight truncate">
-                        {activeCard.title}
+                        {t(activeCard.title)}
                       </h3>
                       <p className="text-lg sm:text-xl font-semibold tracking-tight opacity-60 truncate">
                         {activeCard.value}
@@ -120,7 +122,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                                  text-sm sm:text-base font-bold backdrop-blur-md 
                                  hover:bg-white/40 transition-colors shrink-0"
                     >
-                      Edit
+                      {t("Edit")}
                     </button>
                   </div>
                 </motion.div>
@@ -178,7 +180,7 @@ export const MinimalCarousel: React.FC<MinimalCarouselProps> = ({
                     <div className="mt-1 overflow-hidden">
                       <h4 className={`${activeId && !hideExpandedCard ? "text-xs sm:text-xs" : "text-sm sm:text-base"} 
                                      font-medium opacity-90 truncate leading-tight`}>
-                        {card.title}
+                        {t(card.title)}
                       </h4>
                       <p className={`${activeId && !hideExpandedCard ? "text-xs sm:text-xs" : "text-sm sm:text-base"} 
                                      font-semibold text-white/90 truncate`}>

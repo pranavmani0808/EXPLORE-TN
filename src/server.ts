@@ -491,7 +491,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       });
     const plannerUser = await verifySignedIn(request);
     const guestIp = plannerUser ? undefined : getClientIp(request);
-    if (!aiConfigured()) return json({ error: "AI planner is not configured" }, 503);
+    if (!aiConfigured()) {
+      console.warn("[planner-ai] No NVIDIA_API_KEY or GEMINI_API_KEY: plans are rule-based");
+      return json({ error: "AI planner is not configured" }, 503);
+    }
     const rateLimit = await checkRateLimit(`planner-ai:${plannerUser ?? guestIp}`, {
       limit: 20,
       windowMs: 60000,
@@ -526,7 +529,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       }
       return json({ data: read }, 200);
     } catch (err) {
-      console.error("[planner-ai]", err instanceof Error ? err.message : err);
+      console.error(`[planner-ai] ${parsed.data.step} failed:`, err instanceof Error ? err.message : err);
       reportServerError(err, "planner-ai");
       // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
       const known = err instanceof AiUnavailableError;

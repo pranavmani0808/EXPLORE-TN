@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type * as Leaflet from "leaflet";
 import type { Map as LeafletMap } from "leaflet";
@@ -36,6 +37,7 @@ function ago(iso: string | null, now: number): string {
 }
 
 function FollowPage() {
+  const t = useT();
   const { id } = Route.useParams();
   const [data, setData] = useState<LiveShareView | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "missing" | "error">("loading");
@@ -94,9 +96,7 @@ function FollowPage() {
       Lref.current = L;
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.1, 78.6], 7);
       mapRef.current = map;
-      L.tileLayer(...mapTiles()).addTo(
-        map,
-      );
+      L.tileLayer(...mapTiles()).addTo(map);
       map.on("dragstart", () => setFollowing(false));
       setMapReady(true);
     })();
@@ -154,7 +154,7 @@ function FollowPage() {
 
   return (
     <div className="fixed inset-0 bg-slate-100 text-slate-900" data-testid="follow-page">
-      <div ref={mapEl} className="absolute inset-0 z-0" aria-label="Live location map" />
+      <div ref={mapEl} className="absolute inset-0 z-0" aria-label={t("Live location map")} />
 
       <div className="absolute top-0 inset-x-0 z-[500] p-3 pointer-events-none">
         <div className="max-w-xl mx-auto pointer-events-auto rounded-2xl bg-[#0670B8] text-white shadow-2xl p-4">
@@ -165,22 +165,28 @@ function FollowPage() {
                 <span className="relative inline-flex rounded-full w-2 h-2 bg-sky-300" />
               </span>
             )}
-            {ended ? "Sharing ended" : "Live location"}
+            {ended ? t("Sharing ended") : t("Live location")}
           </p>
           <p className="text-lg font-extrabold leading-snug mt-0.5" data-testid="follow-title">
             {state === "loading"
-              ? "Loading…"
+              ? t("Loading…")
               : state === "missing"
-                ? "This link isn't active"
+                ? t("This link isn't active")
                 : state === "error" && !data
-                  ? "Couldn't load the location"
+                  ? t("Couldn't load the location")
                   : arrived
-                    ? `${name} has arrived${data?.destination ? ` at ${data.destination}` : ""}`
-                    : `${name} is on the way${data?.destination ? ` to ${data.destination}` : ""}`}
+                    ? t("{name} has arrived{destination}", {
+                        name,
+                        destination: data?.destination ? ` at ${data.destination}` : "",
+                      })
+                    : t("{name} is on the way{destination}", {
+                        name,
+                        destination: data?.destination ? ` to ${data.destination}` : "",
+                      })}
           </p>
           {state === "missing" && (
             <p className="text-sm opacity-90 mt-1">
-              The link may be mistyped, or the trip ended more than a day ago.
+              {t("The link may be mistyped, or the trip ended more than a day ago.")}
             </p>
           )}
         </div>
@@ -195,27 +201,27 @@ function FollowPage() {
                 onClick={() => setFollowing(true)}
                 className="pointer-events-auto px-4 h-11 rounded-full bg-white shadow-xl flex items-center gap-2 font-bold text-sm text-sky-700"
               >
-                <LocateFixed className="w-5 h-5" /> Follow {name.split(" ")[0]}
+                <LocateFixed className="w-5 h-5" /> {t("Follow")} {name.split(" ")[0]}
               </button>
             </div>
           )}
           <div className="pointer-events-auto max-w-xl mx-auto bg-white rounded-t-3xl shadow-[0_-8px_30px_rgba(0,0,0,.25)] px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {!hasFix ? (
               <p className="text-sm font-semibold text-slate-600 flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin" /> Waiting for the first location…
+                <Loader2 className="w-4 h-4 animate-spin" /> {t("Waiting for the first location…")}
               </p>
             ) : (
               <div className="grid grid-cols-3 gap-2 text-center">
                 <div>
                   <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
-                    <Clock className="w-3 h-3" /> Arrives
+                    <Clock className="w-3 h-3" /> {t("Arrives")}
                   </p>
                   <p
                     className="text-lg font-extrabold text-sky-700 tabular-nums"
                     data-testid="follow-eta"
                   >
                     {arrived
-                      ? "Arrived"
+                      ? t("Arrived")
                       : data.eta_at
                         ? new Date(data.eta_at).toLocaleTimeString([], {
                             hour: "numeric",
@@ -225,13 +231,13 @@ function FollowPage() {
                   </p>
                   {!arrived && data.eta_at && (
                     <p className="text-xs text-slate-500">
-                      in {formatDuration((new Date(data.eta_at).getTime() - now) / 1000)}
+                      {t("in")} {formatDuration((new Date(data.eta_at).getTime() - now) / 1000)}
                     </p>
                   )}
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
-                    <Flag className="w-3 h-3" /> Distance left
+                    <Flag className="w-3 h-3" /> {t("Distance left")}
                   </p>
                   <p className="text-lg font-extrabold tabular-nums">
                     {data.remaining_m != null
@@ -241,7 +247,7 @@ function FollowPage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-slate-500 flex items-center justify-center gap-1">
-                    <Navigation className="w-3 h-3" /> Speed
+                    <Navigation className="w-3 h-3" /> {t("Speed")}
                   </p>
                   <p className="text-lg font-extrabold tabular-nums">
                     {speedKmh != null && !ended ? `${speedKmh} km/h` : "—"}
@@ -251,8 +257,8 @@ function FollowPage() {
             )}
             <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
               <span className={stale && !ended ? "text-amber-700 font-semibold" : ""}>
-                {data.updated_at ? `Updated ${ago(data.updated_at, now)}` : ""}
-                {stale && !ended ? " · their phone may have lost signal" : ""}
+                {data.updated_at ? t("Updated {now}", { now: ago(data.updated_at, now) }) : ""}
+                {stale && !ended ? t(" · their phone may have lost signal") : ""}
               </span>
               {hasFix && (
                 <a
@@ -261,16 +267,16 @@ function FollowPage() {
                   rel="noreferrer"
                   className="font-bold text-sky-700 flex items-center gap-1"
                 >
-                  <MapPin className="w-3 h-3" /> Google Maps
+                  <MapPin className="w-3 h-3" /> {t("Google Maps")}
                 </a>
               )}
             </div>
             <p className="mt-2 text-xs text-slate-400 text-center">
-              Shared from{" "}
+              {t("Shared from")}{" "}
               <Link to="/" className="underline">
                 ExploreTN
               </Link>{" "}
-              live navigation
+              {t("live navigation")}
             </p>
           </div>
         </div>
