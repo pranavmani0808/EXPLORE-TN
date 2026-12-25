@@ -25,7 +25,7 @@ export function renderErrorPage(error?: any): string {
       <h1>This page didn't load</h1>
       <p>Something went wrong on our end. You can try refreshing or head back home.</p>
       <div class="actions">
-        <button class="primary" onclick="location.reload()">Try again</button>
+        <a class="primary" href="">Try again</a>
         <a class="secondary" href="/">Go home</a>
       </div>
       ${errDetails ? `<details open><summary style="cursor:pointer;color:#666;font-size:0.8rem">Diagnostic Details</summary><pre>${errDetails.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre></details>` : ""}
