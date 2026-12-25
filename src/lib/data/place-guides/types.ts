@@ -63,6 +63,8 @@ export type HillCategory =
 
 export interface HillSpot {
   name: string;
+  /** The spot's own page, when its name there is different. */
+  slug?: string;
   text: string;
   timings?: string;
   fee?: string;
@@ -93,6 +95,13 @@ export interface HillGuide extends GuideBase {
   };
   air: string;
   gettingThere: GuideRow[];
+  /** The hill roads up. Hairpin counts come from the source named beside them. */
+  ghats?: { road: string; bends?: number; text: string; source: string }[];
+  /** Areas and kinds of stay, never single hotels. */
+  stay?: GuidePoint[];
+  /** January to December: [average day high °C, night low °C, rain mm], Open-Meteo 2016 to 2025. */
+  climate?: number[][];
+  climateHeightM?: number;
   spots: Partial<Record<HillCategory, HillSpot[]>>;
   tips: string[];
 }

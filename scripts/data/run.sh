@@ -5,4 +5,4 @@ name=$1
 shift
 out=$(mktemp -d)/$name.mjs
 npx -y esbuild "scripts/data/$name.ts" --bundle --platform=node --format=esm --loader:.jpg=empty \
-  --alias:@=./src --define:import.meta.env={} --log-level=error --outfile="$out" && node "$out" "$@"
+  --alias:@=./src --define:import.meta.env={} --log-level=error --outfile="$out" && NODE_USE_ENV_PROXY=1 node "$out" "$@"

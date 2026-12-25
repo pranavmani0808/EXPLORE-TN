@@ -11,11 +11,11 @@ Printed by `scripts/data/run.sh find-duplicates`: 84 pairs under 150 m apart, or
 | N4 Beach (Tondiarpet Pier) | N4 Beach |
 | Sowcarpet Wholesale & Street Food Bazaar | Sowcarpet |
 
-## Waiting for your yes: 39 more pairs that are the same place
+## Done on your yes of 25 December 2026: 39 more pairs that are the same place
 
 The page that stays gets the better description and photo of the two. The old address redirects to it.
 
-| Would redirect | Page that stays |
+| Redirects | Page that stays |
 | --- | --- |
 | Breezy Beach (Valmiki Nagar) (`breezy-beach-valmiki-nagar`) | Breezy Beach (`breezy-beach`) |
 | Dolphin's Nose Viewpoint (`dolphin-s-nose-viewpoint`) | Dolphin's Nose (`dolphins-nose`) |

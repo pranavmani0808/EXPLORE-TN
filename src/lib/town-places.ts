@@ -113,6 +113,12 @@ const DB_CATEGORY: Record<string, string> = {
   rivers: "lake",
   "food-spots": "market",
   "thrift-streets": "market",
+  shopping: "market",
+  food: "market",
+  dams: "lake",
+  museums: "museum",
+  adventure: "adventure",
+  offroad: "adventure",
 };
 const SPOT_CATEGORY: Record<string, DistrictSpot["category"]> = {
   falls: "falls",

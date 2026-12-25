@@ -2,6 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { PlaceGuideView } from "@/components/site/place-guide-view";
+import { taFor } from "@/lib/localize";
 import { currentSlug } from "@/lib/place-redirects";
 import { breadcrumbs, placeLd, snippet } from "@/lib/structured-data";
 
@@ -28,13 +29,21 @@ export const Route = createFileRoute("/place/$slug")({
     if (!place) throw notFound();
     if (place.slug !== params.slug && !named) throw move(place.slug);
     const guide = named ?? getPlaceGuide(place.slug);
-    const [nearby, photo, { storedRoadKm }] = await Promise.all([
+    const [nearby, photo, { storedRoadKm }, hill, ta] = await Promise.all([
       nearbyPlaces(place),
       photoOf(place, guide),
       import("@/lib/road-km"),
+      guide?.kind === "hill"
+        ? import("@/lib/hill-page").then((m) => m.hillPage(guide))
+        : undefined,
+      !guide
+        ? {}
+        : guide.kind === "hill"
+          ? import("@/lib/data/ta/hills").then((m) => taFor(guide, m.HILLS_TA))
+          : import("@/lib/data/ta/place-guides").then((m) => taFor(guide, m.PLACE_GUIDE_TA)),
     ]);
     const roadKm = storedRoadKm(place.slug, place.latitude, place.longitude);
-    return { place, guide, nearby, photo, roadKm };
+    return { place, guide, nearby, photo, roadKm, hill, ta };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Place not found");
@@ -70,7 +79,7 @@ export const Route = createFileRoute("/place/$slug")({
 });
 
 function PlacePage() {
-  const { place, guide, nearby, photo, roadKm } = Route.useLoaderData();
+  const { place, guide, nearby, photo, roadKm, hill, ta } = Route.useLoaderData();
   return (
     <AppShell>
       <PlaceGuideView
@@ -80,6 +89,8 @@ function PlacePage() {
         nearby={nearby}
         photo={photo}
         roadKm={roadKm}
+        hill={hill}
+        ta={ta}
       />
     </AppShell>
   );

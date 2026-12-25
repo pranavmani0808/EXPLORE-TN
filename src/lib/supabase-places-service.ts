@@ -3,6 +3,7 @@ import { supabase } from "./supabase-client";
 import { currentSlug } from "./place-redirects";
 import type { DistrictSpot } from "./data/districts";
 import { getKindLabel } from "./categoryLabels";
+import { CATEGORY_FIX, DISTRICT_FIX } from "./data/category-fixes";
 import { AROUND_DISTRICT } from "./data/around-districts";
 import { isUsablePhoto } from "./place-photos";
 import { worshipKind } from "./worship";
@@ -84,7 +85,8 @@ function stateOf(row: any): string {
 export function mapSupabaseRowToDistrictSpot(row: any): DistrictSpot {
   const sourced = !!row.facts_source_url;
   // Churches and mosques are not temples, whatever column they are filed under.
-  const category: string | undefined = worshipKind(row) ?? row.category ?? undefined;
+  const category: string | undefined =
+    CATEGORY_FIX[currentSlug(row.slug ?? "")] ?? worshipKind(row) ?? row.category ?? undefined;
   return {
     id: currentSlug(row.slug || row.id),
     name: row.name,
@@ -122,10 +124,10 @@ async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> 
     .order("name");
   if (error) throw new Error(error.message);
   return (data ?? [])
-    .filter((row) => row.is_listed !== false && stateOf(row) === "Tamil Nadu")
+    .filter((row) => row.is_listed !== false)
     .map((row) => ({
       ...mapSupabaseRowToDistrictSpot(row),
-      district: AROUND_DISTRICT[row.slug] ?? districtSlug,
+      district: DISTRICT_FIX[row.slug] ?? AROUND_DISTRICT[row.slug] ?? districtSlug,
     }));
 }
 
@@ -147,7 +149,7 @@ function onePerPage(spots: DistrictSpot[]): DistrictSpot[] {
 }
 
 /**
- * Fetches every listed Tamil Nadu place: the 38 district tables plus places_around, from Supabase
+ * Fetches every listed place: the 38 district tables plus places_around (more of Tamil Nadu and the neighbouring states), from Supabase
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
   const districtSlugs = [

@@ -1,14 +1,14 @@
-# Places of worship: 90 churches and 17 mosques change
+# Places of worship: 107 churches and 25 mosques change
 
 Printed by `scripts/data/run.sh list-worship`. The site already shows these labels and icons; the database change is in `supabase/migrations/20261225_listed_worship_duplicates.sql` (not applied).
 
 Two kinds do not fit the three groups and stay under Temples for now: Gurudwara Guru Nanak Dham (Ramanathapuram) and the Jain temples. These entries filed as temples are not places of worship: Valli Chunai Falls, Agaya Gangai Waterfalls, Ayyanar Falls, Pilavakkal Dam, and the Karur, Thanjavur, Tiruchirappalli, Tirunelveli, Vellore and Sivakasi Corporation rows.
 
-## Temples (572)
+## Temples (626)
 
 All other places filed as a temple. Shown as before.
 
-## Churches (90)
+## Churches (107)
 
 - Adaikkala Madha Shrine, Elakurichi (adaikkala-madha-shrine-elakurichi, ariyalur): was "Historical place"
 - St Joseph's Cathedral, Chengalpattu (st-josephs-cathedral-chengalpattu, chengalpattu): was "Historical place"
@@ -97,11 +97,28 @@ All other places filed as a temple. Shown as before.
 - St. Joseph Shrine, Panagudi (st-joseph-shrine-panagudi, tirunelveli): was "Historical place"
 - Assumption Cathedral, Vellore (assumption-cathedral-vellore, vellore): was "Historical place"
 - Armenian Church, Chennai (armenian-church-chennai, around): was "Temple"
+- Basilica of the Sacred Heart of Jesus (basilica-of-the-sacred-heart-of-jesus, around): was "Temple"
+- Immaculate Conception Cathedral, Pondicherry (immaculate-conception-cathedral-pondicherry, around): was "Temple"
+- Our Lady of Dolours Basilica (our-lady-of-dolours-basilica, around): was "Temple"
+- Our Lady of Lourdes Metropolitan Cathedral (our-lady-of-lourdes-metropolitan-cathedral, around): was "Temple"
 - San Thome Basilica (san-thome-basilica, around): was "Temple"
+- Santa Cruz Basilica (santa-cruz-basilica, around): was "Temple"
+- St. Andrew's Basilica, Arthunkal (st-andrew-s-basilica-arthunkal, around): was "Temple"
+- St. Francis Church (st-francis-church, around): was "Temple"
+- St. Francis Xavier's Cathedral, Bengaluru (st-francis-xavier-s-cathedral-bengaluru, around): was "Temple"
 - St. George's Cathedral (st-george-s-cathedral, around): was "Temple"
+- St. George's Catholic Forane Church (st-george-s-catholic-forane-church, around): was "Temple"
+- St. Lawrence Shrine (st-lawrence-shrine, around): was "Temple"
+- St. Mary, Queen of Peace Basilica (st-mary-queen-of-peace-basilica, around): was "Temple"
+- St. Mary's Basilica, Bangalore (st-mary-s-basilica-bangalore, around): was "Temple"
+- St. Mary's Cathedral, Pattom, Trivandrum (st-mary-s-cathedral-pattom-trivandrum, around): was "Temple"
 - St. Mary's Church, Chennai (st-mary-s-church-chennai, around): was "Temple"
+- St. Mary's Syro-Malabar Catholic Cathedral Basilica (st-mary-s-syro-malabar-catholic-cathedral-basilica, around): was "Temple"
+- St. Philomena's Cathedral (st-philomena-s-cathedral, around): was "Temple"
+- St. Thomas Cathedral, Pala (st-thomas-cathedral-pala, around): was "Temple"
+- Vallarpadam Church (vallarpadam-church, around): was "Temple"
 
-## Mosques (17)
+## Mosques (25)
 
 - Butt Road Jumma Masjid (butt-road-jumma-masjid, chengalpattu): was "Temple"
 - Masjid-e-Anwari (masjid-e-anwari, chengalpattu): was "Temple"
@@ -114,9 +131,17 @@ All other places filed as a temple. Shown as before.
 - Khutba Periya Palli, Kayalpattinam (khutba-periya-palli-kayalpattinam, thoothukudi): was "Temple"
 - Athar Jamad Masjid (athar-jamad-masjid, around): was "Temple"
 - Begumpur Mosque, Dindigul (begumpur-mosque-dindigul, around): was "Temple"
+- Cheraman Juma Masjid (cheraman-juma-masjid, around): was "Temple"
 - Jumma Masjid of Kilakarai (jumma-masjid-of-kilakarai, around): was "Temple"
 - Kazimar Big Mosque (kazimar-big-mosque, around): was "Temple"
+- Malik Dinar Mosque (malik-dinar-mosque, around): was "Temple"
+- Masjid Zeenath Baksh (masjid-zeenath-baksh, around): was "Temple"
+- Masjid-i-Ala (masjid-i-ala, around): was "Temple"
+- Mishkal Mosque (mishkal-mosque, around): was "Temple"
+- Muchundi Mosque (muchundi-mosque, around): was "Temple"
 - Muhyuddin Andavar Mosque (muhyuddin-andavar-mosque, around): was "Temple"
 - Nagore Dargah (nagore-dargah, around): was "Temple"
+- Palayam Juma Masjid (palayam-juma-masjid, around): was "Temple"
+- Thazhathangady Juma Masjid (thazhathangady-juma-masjid, around): was "Temple"
 - Thousand Lights Mosque (thousand-lights-mosque, around): was "Temple"
 - Triplicane Big Mosque (triplicane-big-mosque, around): was "Temple"

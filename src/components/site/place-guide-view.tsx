@@ -19,7 +19,7 @@ import {
   PointList,
   RowList,
 } from "@/components/site/guide-parts";
-import { HillGuideSections, HILL_SECTIONS } from "@/components/site/hill-guide-sections";
+import { HillStationView } from "@/components/site/hill-station-view";
 import { PlaceReviews } from "@/components/site/place-reviews";
 import { StateTag } from "@/components/site/state-tag";
 import { PhotoNote } from "@/components/ui/photo-note";
@@ -36,7 +36,9 @@ import type {
   PlaceGuide,
 } from "@/lib/data/place-guides/types";
 import { getUserVisits, recordPlaceVisit } from "@/lib/explorer-activity";
+import type { HillPage } from "@/lib/hill-page";
 import { haversine } from "@/lib/live-navigation";
+import { useContent, type TaTexts } from "@/lib/localize";
 import { fetchConditions } from "@/lib/place-conditions";
 import type { NearbyPlace, PagePhoto } from "@/lib/place-page";
 import { CHENNAI } from "@/lib/road-route";
@@ -60,10 +62,12 @@ function Prose({ paragraphs }: { paragraphs: string[] }) {
 
 export function PlaceGuideView({
   place,
-  guide,
+  guide: source,
   nearby,
   photo,
   roadKm,
+  hill,
+  ta,
 }: {
   place: Place;
   /** Sourced long-form guide. Places without one show only what is stored about them. */
@@ -72,20 +76,38 @@ export function PlaceGuideView({
   photo: PagePhoto | undefined;
   /** Measured road distance from Chennai, when we hold one. */
   roadKm: number | undefined;
+  /** Hill stations only: their sights and climate. */
+  hill: HillPage | undefined;
+  /** Tamil for the guide. */
+  ta: TaTexts;
 }) {
   const { lang } = useLang();
   const t = useT();
+  const inLang = useContent(ta);
+  const guide = inLang(source);
   const name = (lang === "ta" && place.nameTa) || (guide?.name ?? place.name);
   const translated = lang === "ta" ? place.descriptionTa : undefined;
   const kind = getKindLabel(guide?.kind === "hill" ? "hill" : (place.kind ?? place.category), lang);
-  const sections: readonly (readonly [string, string])[] = !guide
-    ? []
-    : guide.kind === "hill"
-      ? HILL_SECTIONS
-      : HERITAGE_SECTIONS;
+  const sections: readonly (readonly [string, string])[] = guide ? HERITAGE_SECTIONS : [];
   const destination = guide
     ? `${guide.name}, ${guide.where}, Tamil Nadu`
     : `${place.latitude},${place.longitude}`;
+
+  if (guide?.kind === "hill" && hill)
+    return (
+      <HillStationView
+        guide={guide}
+        page={inLang(hill)}
+        photo={photo}
+        name={name}
+        distance={<DistanceFromChennai place={place} roadKm={roadKm} />}
+      >
+        <NearbyPlaces nearby={nearby} />
+        <PlaceReviews slug={place.slug} name={name} />
+        <BeenHere place={place} name={name} />
+        <Sources guide={guide} />
+      </HillStationView>
+    );
 
   return (
     <article className="bg-white font-sans text-[#0B1B33]">
@@ -174,7 +196,6 @@ export function PlaceGuideView({
       )}
 
       <div className="mx-auto max-w-6xl space-y-10 px-4 pb-16 pt-10 sm:px-6">
-        {guide?.kind === "hill" && <HillGuideSections guide={guide} />}
         {guide && guide.kind !== "hill" && <HeritageBody guide={guide} />}
         {guide?.kind !== "hill" && <WeatherNow lat={place.latitude} lng={place.longitude} />}
         {!guide && <StoredFacts place={place} />}

@@ -2,7 +2,7 @@
 
 Printed by `scripts/data/run.sh check-districts`. The district boundaries are simplified, so a pin less than about 1.5 km outside is usually on the border or the coast and is right as it is. Ooty is under The Nilgiris.
 
-These 8 look wrong. Nothing is changed until you say yes:
+These 8 were wrong. They were moved on your yes of 25 December 2026:
 
 | Place | Now | Move to |
 | --- | --- | --- |

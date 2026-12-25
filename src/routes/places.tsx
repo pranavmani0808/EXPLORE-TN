@@ -37,6 +37,7 @@ import {
 import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS, findInterest, type InterestKey } from "@/lib/interests";
 import { placesCatalogue } from "@/lib/supabase-places-service";
+import { fillClass, nearbyFill } from "@/lib/row-fill";
 import { foldName } from "@/lib/tn-places";
 import { findWorship, type WorshipKey } from "@/lib/worship";
 import { matchTown, withPages, type SpotWithPage } from "@/lib/town-places";
@@ -77,7 +78,7 @@ export const Route = createFileRoute("/places")({
     const title = q
       ? `Places to visit in ${titleCase(q)} — ExploreTN`
       : interest
-        ? `${interest.en} in Tamil Nadu — ExploreTN`
+        ? `${interest.en} in and around Tamil Nadu — ExploreTN`
         : "Explore places by destination — ExploreTN";
     const description = q
       ? `Waterfalls, viewpoints, lakes and more around ${titleCase(q)}, grouped by category.`
@@ -319,7 +320,7 @@ function PlacesPage() {
               ? t("{interest} around {town}", { interest: interest[lang], town: destination.name })
               : t("Explore {town}", { town: destination.name })
             : interest
-              ? t("{interest} in Tamil Nadu", { interest: interest[lang] })
+              ? t("{interest} in and around Tamil Nadu", { interest: interest[lang] })
               : t("Where do you want to go?")
         }
         description={
@@ -469,6 +470,10 @@ function PlacesPage() {
                 </h3>
                 <PlaceGrid
                   places={g.places}
+                  fill={byDistance(
+                    nearbyFill(g.places, spots!, (p) => p.pageSlug, (p) => p.dbCategory ?? "other"),
+                    destination.centre ?? { lat: g.places[0]!.latitude, lng: g.places[0]!.longitude },
+                  )}
                   from={destination.centre ? destination.name : undefined}
                   to={
                     destination.centre
@@ -942,10 +947,13 @@ function PlanBar() {
 
 function PlaceGrid({
   places,
+  fill = [],
   from,
   to,
 }: {
   places: (SpotWithPage & { distanceKm: number })[];
+  /** Places further out that complete a short row on wide screens. */
+  fill?: (SpotWithPage & { distanceKm: number })[];
   from?: string;
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre };
@@ -955,12 +963,13 @@ function PlaceGrid({
   const planned = new Set(usePlan()?.stops.map((s) => s.id));
   return (
     <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {places.map((p) => {
+      {[...places, ...fill].map((p, i) => {
+        const extra = i >= places.length;
         const label = GROUP_LABEL.get(p.dbCategory ?? "") ?? p.categoryLabel;
         return (
           <li
             key={`${p.district}-${p.id}`}
-            className="group relative flex flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className={`group relative ${extra ? fillClass(i) : "flex"} flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
           >
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
               <SafeImage
@@ -978,6 +987,11 @@ function PlaceGrid({
               {label && label !== "More places" && (
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-slate-800 shadow-sm backdrop-blur">
                   {t(label)}
+                </span>
+              )}
+              {extra && (
+                <span className="absolute right-3 top-3 rounded-full bg-sky-800 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                  {t("Nearby")}
                 </span>
               )}
               {from && (

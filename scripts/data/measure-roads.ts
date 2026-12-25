@@ -10,7 +10,13 @@ import { loadRows } from "./load-places";
 
 const FILE = "src/lib/data/road-km.json";
 const known: Record<string, [number, number, number]> = JSON.parse(readFileSync(FILE, "utf8"));
-const places = new Map((await loadRows()).reverse().map((r) => [currentSlug(r.slug), r]));
+// The page of a place uses the pin in the code first, then the guide's, then the database's.
+const rank = { database: 0, guide: 1, code: 2 };
+const places = new Map(
+  (await loadRows())
+    .sort((a, b) => rank[a.from] - rank[b.from])
+    .map((r) => [currentSlug(r.slug), r]),
+);
 const todo = [...places].filter(
   ([slug, p]) => p.lat && !(known[slug]?.[1] === p.lat && known[slug]?.[2] === p.lng),
 );

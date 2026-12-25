@@ -3,7 +3,7 @@ import { getKindLabel } from "@/lib/categoryLabels";
 import { WORSHIP, worshipKind } from "@/lib/worship";
 import { loadSpots } from "./load-places";
 
-const spots = (await loadSpots()).filter((s) => (s.state ?? "Tamil Nadu") === "Tamil Nadu");
+const spots = await loadSpots();
 for (const { kind, en } of WORSHIP) {
   const list = spots.filter(
     (s) => worshipKind({ name: s.name, category: s.dbCategory, description: s.description }) === kind,

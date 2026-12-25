@@ -151,7 +151,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       if (!read && !found.centre) {
         setWanted({ ...wanted, days: ai.days ?? wanted.days, destination: undefined });
         return {
-          say: `I do not know "${ai.destination}" yet. I can plan trips inside Tamil Nadu.`,
+          say: `I do not know "${ai.destination}" yet. I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
           ideas: FIRST_IDEAS,
         };
       }

@@ -26,7 +26,7 @@ export async function loadSpots(file = process.argv[2]): Promise<DistrictSpot[]>
 }
 
 export async function loadRows(file?: string): Promise<Row[]> {
-  const spots = (await loadSpots(file)).filter((s) => (s.state ?? "Tamil Nadu") === "Tamil Nadu");
+  const spots = await loadSpots(file);
   return [
     ...spots.map((s) => ({
       from: "database" as const,
