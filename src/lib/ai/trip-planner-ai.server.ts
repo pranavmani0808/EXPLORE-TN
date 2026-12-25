@@ -2,7 +2,7 @@
  * The AI side of /planner. Two steps, both answered by Gemini on the server:
  *  - understand: read the chat and say where, how many days, what they like, and what to reply.
  *  - plan: pick stops for each day, only from the real catalogue places the browser sends.
- * The browser checks every answer against its own data and falls back to the rule-based planner.
+ * The browser checks every answer against its own data and falls back to src/lib/rule-planner.ts.
  */
 import { z } from "zod";
 import { generateJson } from "./llm.server";
@@ -27,7 +27,7 @@ const UnderstandInput = z.object({
     .object({
       destination: text(80).optional(),
       days: z.number().int().min(1).max(MAX_AI_DAYS).optional(),
-      interests: z.array(text(20)).max(14).default([]),
+      interests: z.array(text(20)).max(16).default([]),
       wishes: text(200).optional(),
       origin: text(80).optional(),
       stops: z.array(text(80)).max(3).default([]),
@@ -41,7 +41,7 @@ const PlanInput = z.object({
   request: text(600),
   destination: text(80),
   days: z.number().int().min(1).max(MAX_AI_DAYS),
-  interests: z.array(text(20)).max(14).default([]),
+  interests: z.array(text(20)).max(16).default([]),
   wishes: text(200).optional(),
   /** Ids in the plan they already have, so "a different plan" can pick other places. */
   previous: z.array(text(160)).max(40).default([]),
@@ -64,7 +64,7 @@ export const PlannerAiInput = z.discriminatedUnion("step", [UnderstandInput, Pla
 export type PlannerAiInput = z.infer<typeof PlannerAiInput>;
 
 const SCOPE =
-  "You are the trip planner of ExploreTN, a travel site for Tamil Nadu and nearby places in Kerala, Karnataka, Andhra Pradesh and Puducherry. Write short, warm, plain English. Never invent prices, fees, opening hours or phone numbers.";
+  "You are the trip planner of ExploreTN, a travel site for places inside Tamil Nadu only. Plan sightseeing in Tamil Nadu only; a trip may start in another state. Write short, warm, plain English. Never invent prices, fees, opening hours or phone numbers.";
 
 const UNDERSTAND_SCHEMA = {
   type: "OBJECT",
@@ -112,6 +112,7 @@ Read the chat and fill the fields for the trip the traveller wants now.
 - origin: never a sight in or next to the destination.
 - days: the whole trip as they said it, travel days included ("a 5 day trip from Chennai" is 5). The planner puts the drive there on day 1 and the drive home on the last evening.
 - If the start and the destination are the same town, set destination to null, action "ask", and say in the reply that the start and the destination are the same and ask where they want to go.
+- If the destination is outside Tamil Nadu (for example Kochi, Mysuru or Puducherry), set destination to null, action "ask", and say that this site covers Tamil Nadu only for now.
 - If the destination is not a real place (for example "XYZ123"), set destination to null, action "ask", and ask for a real town or attraction.
 - action: "plan" when the destination is known and the last message asks for a trip or a change to it (including "a different plan"); "ask" only when the destination is still missing; "chat" for a question that does not change the trip. A message that names a destination and a length (such as "Chennai to Ooty, 4 days, how far is it?") is "plan", even with a question in it.
 - reply: one to three sentences. For "ask", ask for what is missing. For "chat", answer briefly if it is about travel in South India, otherwise say you can only help plan trips here. For "plan", say what you are planning. Never state road distances or driving times yourself: the plan works them out from the map, so say the plan will show the distance and drive time.

@@ -10,6 +10,8 @@ export const INTEREST_KEYS = [
   "adventure",
   "cave",
   "temple",
+  "church",
+  "mosque",
   "fort",
   "heritage",
   "museum",

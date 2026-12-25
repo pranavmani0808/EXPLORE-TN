@@ -52,6 +52,7 @@ import { useAuthGuard } from "@/lib/auth-guard-context";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
 import { findDestination, type Destination } from "@/lib/find-destination";
 import { haversineKm } from "@/lib/geo-radius";
+import { planByRules, understandByRules } from "@/lib/rule-planner";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { formatDuration } from "@/lib/trip-store";
 
@@ -90,8 +91,6 @@ function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>
   const i = Math.min(SLOTS.length - 1, stops.slice(0, n).filter((p) => !times?.[p.id]).length);
   return { label: SLOTS[i]!, Icon: SLOT_ICONS[i]! };
 }
-const AI_DOWN =
-  "The AI planner is not answering right now. Please send your message again in a minute.";
 const FIRST_IDEAS = [
   "3 days in Ooty",
   "2 days in Thanjavur",
@@ -125,21 +124,22 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [messages, busy]);
 
-  /** Every request goes to the AI. When it does not answer, the person is asked to try again. */
+  /** Every request goes to the AI. When it does not answer, our own rules read the message instead. */
   const answer = async (text: string): Promise<Answer> => {
+    const current = {
+      destination: wanted.destination?.name,
+      days: wanted.days,
+      interests: wanted.interests,
+      wishes: wanted.wishes,
+      origin: wanted.origin?.name,
+      stops: wanted.stops?.map((s) => s.name) ?? [],
+      places: wanted.places?.map((s) => s.name) ?? [],
+    };
     const ai = await understandTrip({
       messages: [...messages.map(({ from, text }) => ({ from, text })), { from: "user", text }],
-      current: {
-        destination: wanted.destination?.name,
-        days: wanted.days,
-        interests: wanted.interests,
-        wishes: wanted.wishes,
-        origin: wanted.origin?.name,
-        stops: wanted.stops?.map((s) => s.name) ?? [],
-        places: wanted.places?.map((s) => s.name) ?? [],
-      },
+      current,
     });
-    return ai ? aiAnswer(text, ai) : { say: AI_DOWN, ideas: [text] };
+    return aiAnswer(text, ai ?? understandByRules(text, current));
   };
 
   const aiAnswer = async (text: string, ai: UnderstandResult): Promise<Answer> => {
@@ -151,7 +151,7 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
       if (!read && !found.centre) {
         setWanted({ ...wanted, days: ai.days ?? wanted.days, destination: undefined });
         return {
-          say: `I do not know "${ai.destination}" yet. I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
+          say: `I do not know "${ai.destination}" yet. I can plan trips inside Tamil Nadu.`,
           ideas: FIRST_IDEAS,
         };
       }
@@ -261,33 +261,38 @@ export function TripChatPlanner({ ask }: { ask?: string }) {
         Math.floor(placeDays / towns.length) +
         (i >= towns.length - (placeDays % towns.length) ? 1 : 0),
     );
-    const planTown = (town: Destination, days: number) => {
-      const ask = () =>
-        planTripWithAi({
-          ticket,
-          request,
-          destination: town.name,
+    const planTown = async (town: Destination, days: number) => {
+      const spots = catalogue.filter((p) => towns.length < 2 || nearestTown(p) === town);
+      // The plan on screen, when it is for the same place, so "a different plan" can change it.
+      const previous =
+        plan?.destination.name === tripName
+          ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
+          : [];
+      const made = await planTripWithAi({
+        ticket,
+        request,
+        destination: town.name,
+        days,
+        interests: next.interests,
+        wishes: next.wishes,
+        previous,
+        candidates: aiCandidates(tripStops(spots, town), next.interests),
+      });
+      return (
+        made ??
+        planByRules({
+          catalogue: spots,
+          destination: town,
           days,
           interests: next.interests,
-          wishes: next.wishes,
-          // The plan on screen, when it is for the same place, so "a different plan" can change it.
-          previous:
-            plan?.destination.name === tripName
-              ? plan.days.flat().flatMap((p) => (p.id.startsWith("trip:") ? [] : [p.id]))
-              : [],
-          candidates: aiCandidates(
-            tripStops(catalogue, town).filter((p) => towns.length < 2 || nearestTown(p) === town),
-            next.interests,
-          ),
-        });
-      // One more try before giving up: the model is sometimes busy for a moment.
-      return ask().then((made) => made ?? ask());
+          previous,
+        })
+      );
     };
     const parts = await Promise.all(towns.map((t, i) => planTown(t, share[i]!)));
-    if (parts.some((p) => !p)) return { say: AI_DOWN, ideas: [request] };
     const made = joinTowns(
       towns,
-      parts.map((p) => p!),
+      parts,
       await (towns.length > 1 ? driveLegs(towns) : Promise.resolve([])),
     );
     const drive = trip

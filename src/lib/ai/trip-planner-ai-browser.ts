@@ -38,8 +38,8 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
         ...(ticket && { "X-Plan-Ticket": ticket }),
       },
       body: JSON.stringify(body),
-      // The server stops trying models after 45 seconds.
-      signal: AbortSignal.timeout(75_000),
+      // The server gives a model 25 seconds; past this the rule-based plan is quicker.
+      signal: AbortSignal.timeout(35_000),
     });
   } catch {
     return null;
