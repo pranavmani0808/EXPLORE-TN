@@ -203,7 +203,7 @@ export function DistrictExplorerMap({
         zoom >= SPLIT_ZOOM
           ? ranked.map((place) => ({ place, hidden: [] }))
           : groupPins(ranked, at, pinSize(zoom) * 1.2),
-      label: (s, more) => (more ? `${s.name}, ${t("{n} more places here", { n: more })}` : s.name),
+      label: (s, more) => (more ? `${t(s.name)}, ${t("{n} more places here", { n: more })}` : t(s.name)),
       onPick: (spot) => {
         onSelectSpot(spot);
         setIsPopupDismissed(false);
@@ -255,22 +255,22 @@ export function DistrictExplorerMap({
           <div className="flex items-start justify-between gap-2">
             <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 text-xs uppercase tracking-wider font-bold">
               <img src={pinIconUrl(pinIcon(activeSpot))} alt="" width={20} height={20} className="mr-1" />
-              {activeSpot.categoryLabel}
+              {t(activeSpot.categoryLabel)}
             </Badge>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsPopupDismissed(true)}
                 className="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer"
-                title="Dismiss overlay"
+                title={t("Dismiss overlay")}
               >
                 <X className="size-3.5" />
               </button>
             </div>
           </div>
 
-          <h4 className="mt-1.5 font-display text-sm font-bold text-slate-900 line-clamp-1">{activeSpot.name}</h4>
-          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2 leading-tight">{activeSpot.tagline}</p>
+          <h4 className="mt-1.5 font-display text-sm font-bold text-slate-900 line-clamp-1">{t(activeSpot.name)}</h4>
+          <p className="mt-0.5 text-xs text-slate-600 line-clamp-2 leading-tight">{t(activeSpot.tagline)}</p>
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 pt-1.5 border-t border-slate-100">
             <span className="flex items-center gap-1">

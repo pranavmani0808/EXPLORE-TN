@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LiveDriveNavigator } from "@/components/site/live-drive-navigator";
 import { decodeStops, type DriveMode } from "@/lib/live-navigation";
@@ -34,6 +35,7 @@ export const Route = createFileRoute("/drive")({
 });
 
 function DrivePage() {
+  const t = useT();
   const { stops, mode, sim } = Route.useSearch();
   const plan = decodeStops(stops);
 
@@ -41,16 +43,15 @@ function DrivePage() {
     return (
       <div className="min-h-screen flex items-center justify-center p-6 bg-slate-50">
         <div className="max-w-sm text-center space-y-3">
-          <h1 className="text-xl font-extrabold text-slate-900">No trip to navigate yet</h1>
+          <h1 className="text-xl font-extrabold text-slate-900">{t("No trip to navigate yet")}</h1>
           <p className="text-sm text-slate-600">
-            Add a start and an end in the route planner, then press Start trip to open live
-            navigation.
+            {t("Add a start and an end in the route planner, then press Start trip to open live navigation.")}
           </p>
           <Link
             to="/map"
             className="inline-block px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm"
           >
-            Open the route planner
+            {t("Open the route planner")}
           </Link>
         </div>
       </div>

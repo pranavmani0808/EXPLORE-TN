@@ -49,7 +49,7 @@ export function DistrictIntro({
   ];
   return (
     <div className="grid gap-5 lg:grid-cols-6">
-      <Part icon={<Crown />} title="History" className={`${CARD} bg-sky-50/70 lg:col-span-4`}>
+      <Part icon={<Crown />} title={t("History")} className={`${CARD} bg-sky-50/70 lg:col-span-4`}>
         <p className="max-w-[70ch] text-article text-slate-700">{facts.history}</p>
         {intro?.rulers && (
           <>
@@ -63,7 +63,7 @@ export function DistrictIntro({
           </p>
         )}
       </Part>
-      <Part icon={<Sparkles />} title="Famous for" className={`${CARD} lg:col-span-2`}>
+      <Part icon={<Sparkles />} title={t("Famous for")} className={`${CARD} lg:col-span-2`}>
         <ul className="divide-y divide-sky-100">
           {famous.map((f) => (
             <li key={f} className="py-2.5 text-body font-semibold first:pt-0">
@@ -73,7 +73,7 @@ export function DistrictIntro({
         </ul>
       </Part>
       {intro?.towns && (
-        <Part icon={<MapPinned />} title="Main towns" className={`${CARD} lg:col-span-2`}>
+        <Part icon={<MapPinned />} title={t("Main towns")} className={`${CARD} lg:col-span-2`}>
           <ul className="flex flex-wrap gap-2">
             {intro.towns.map((town) => (
               <li key={town} className="rounded-full bg-sky-50 px-3 py-1.5 text-sm font-semibold">
@@ -84,7 +84,7 @@ export function DistrictIntro({
         </Part>
       )}
       {good.length > 0 && (
-        <Part icon={<CalendarCheck />} title="Best season" className={`${CARD} lg:col-span-2`}>
+        <Part icon={<CalendarCheck />} title={t("Best season")} className={`${CARD} lg:col-span-2`}>
           <p className="text-body font-semibold">{good.map(month).join(", ")}</p>
           <p className="mt-1 text-sm text-slate-600">
             {t("These months are dry with days below 33°C.")}{" "}
@@ -97,7 +97,7 @@ export function DistrictIntro({
       {intro?.reach && (
         <Part
           icon={<Bus />}
-          title="How to reach"
+          title={t("How to reach")}
           className={`${CARD} ${intro.towns && good.length ? "lg:col-span-2" : "lg:col-span-4"}`}
         >
           <dl className="space-y-3">
@@ -134,7 +134,7 @@ export function DistrictIntro({
             rel="noreferrer"
             className={`inline-flex min-h-11 items-center gap-1 text-caption ${LINK}`}
           >
-            {s.label} <ArrowUpRight className="size-3" aria-hidden />
+            {t(s.label)} <ArrowUpRight className="size-3" aria-hidden />
           </a>
         ))}
       </div>

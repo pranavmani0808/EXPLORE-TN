@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import type { ReactNode } from "react";
 import type { GuidePoint, GuideRow } from "@/lib/data/place-guides/types";
 
@@ -36,11 +37,12 @@ export function GuideSection({
 }
 
 export function RowList({ rows }: { rows: GuideRow[] }) {
+  const t = useT();
   return (
     <dl className="divide-y divide-sky-100">
       {rows.map((r) => (
         <div key={r.label} className="py-3 first:pt-0 last:pb-0">
-          <dt className="text-sm text-slate-600">{r.label}</dt>
+          <dt className="text-sm text-slate-600">{t(r.label)}</dt>
           <dd className="mt-0.5 text-body font-semibold text-[#0B1B33]">{r.value}</dd>
         </div>
       ))}
@@ -49,12 +51,13 @@ export function RowList({ rows }: { rows: GuideRow[] }) {
 }
 
 export function PointList({ points }: { points: GuidePoint[] }) {
+  const t = useT();
   return (
     <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
       {points.map((p) => (
         <div key={p.title}>
-          <dt className="text-body font-semibold text-[#0B1B33]">{p.title}</dt>
-          <dd className="mt-1 text-body text-slate-700">{p.text}</dd>
+          <dt className="text-body font-semibold text-[#0B1B33]">{t(p.title)}</dt>
+          <dd className="mt-1 text-body text-slate-700">{t(p.text)}</dd>
         </div>
       ))}
     </dl>

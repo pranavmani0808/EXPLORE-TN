@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -116,6 +117,7 @@ export function ExplorerOnboardingModal({
   onClose,
   onComplete,
 }: ExplorerOnboardingModalProps) {
+  const t = useT();
   const [step, setStep] = useState(1);
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
@@ -241,7 +243,7 @@ export function ExplorerOnboardingModal({
       });
     }
 
-    toast.success("Welcome to ExploreTN! Your explorer profile & preferences have been configured.", {
+    toast.success(t("Welcome to ExploreTN! Your explorer profile & preferences have been configured."), {
       icon: <CheckCircle2 className="size-4 text-sky-400" />,
     });
 
@@ -267,19 +269,19 @@ export function ExplorerOnboardingModal({
               </span>
               <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>Welcome to ExploreTN</span>
+                  <span>{t("Welcome to ExploreTN")}</span>
                   <span className="px-2 py-0.5 text-xs font-mono font-bold bg-sky-100 text-sky-700 rounded-full border border-sky-200">
-                    Step {step} of 4
+                    {t("Step")} {step} {t("of 4")}
                   </span>
                 </h2>
-                <p className="text-xs text-slate-500">Set up your explorer profile & travel preferences</p>
+                <p className="text-xs text-slate-500">{t("Set up your explorer profile & travel preferences")}</p>
               </div>
             </div>
 
             <button
               onClick={onClose}
               className="grid size-8 place-items-center rounded-full bg-slate-100 text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition"
-              title="Close setup modal"
+              title={t("Close setup modal")}
             >
               <X className="size-4" />
             </button>
@@ -311,20 +313,20 @@ export function ExplorerOnboardingModal({
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <User className="size-4 text-sky-600" />
-                  <span>Step 1: Your Home Town & How You Travel</span>
+                  <span>{t("Step 1: Your Home Town & How You Travel")}</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  We plan routes from your home town using the way you like to travel.
+                  {t("We plan routes from your home town using the way you like to travel.")}
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Home Town</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">{t("Home Town")}</label>
                 <input
                   type="text"
                   value={homeLocation}
                   onChange={(e) => setHomeLocation(e.target.value)}
-                  placeholder="e.g. Chennai, Coimbatore, Madurai..."
+                  placeholder={t("e.g. Chennai, Coimbatore, Madurai...")}
                   className="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 focus:bg-white"
                 />
               </div>
@@ -332,21 +334,21 @@ export function ExplorerOnboardingModal({
               {/* Preferred Transport Mode */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-2">
-                  How do you usually travel? (pick one or more)
+                  {t("How do you usually travel? (pick one or more)")}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {[
                     { mode: "Car", icon: Car, label: "Car / SUV" },
                     { mode: "Bike", icon: Bike, label: "Motorbike" },
                     { mode: "Public transport", icon: Bus, label: "Bus / Train" },
-                  ].map((t) => {
-                    const Icon = t.icon;
-                    const selected = transportMode.includes(t.mode);
+                  ].map((way) => {
+                    const Icon = way.icon;
+                    const selected = transportMode.includes(way.mode);
                     return (
                       <button
-                        key={t.mode}
+                        key={way.mode}
                         type="button"
-                        onClick={() => toggleTransport(t.mode)}
+                        onClick={() => toggleTransport(way.mode)}
                         className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-bold transition ${
                           selected
                             ? "bg-sky-100 border-sky-500 text-sky-700"
@@ -354,7 +356,7 @@ export function ExplorerOnboardingModal({
                         }`}
                       >
                         <Icon className="size-4" />
-                        <span>{t.label}</span>
+                        <span>{t(way.label)}</span>
                       </button>
                     );
                   })}
@@ -375,16 +377,16 @@ export function ExplorerOnboardingModal({
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <Compass className="size-4 text-sky-600" />
-                  <span>Step 2: Travel Style & Pace</span>
+                  <span>{t("Step 2: Travel Style & Pace")}</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  How do you like to explore Tamil Nadu's ghat roads, heritage sites, and trails?
+                  {t("How do you like to explore Tamil Nadu's ghat roads, heritage sites, and trails?")}
                 </p>
               </div>
 
               {/* Travel Style Selector */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">Overall Travel Style</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Overall Travel Style")}</label>
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { style: "Relaxed", desc: "Leisurely pace, frequent rest stops, luxury resorts" },
@@ -402,7 +404,7 @@ export function ExplorerOnboardingModal({
                       }`}
                     >
                       <span className="text-xs font-extrabold text-sky-600 mb-1">{item.style}</span>
-                      <span className="text-xs text-slate-500 leading-relaxed">{item.desc}</span>
+                      <span className="text-xs text-slate-500 leading-relaxed">{t(item.desc)}</span>
                     </button>
                   ))}
                 </div>
@@ -410,7 +412,7 @@ export function ExplorerOnboardingModal({
 
               {/* Trip Pace */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">Trip Pace Preference</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Trip Pace Preference")}</label>
                 <div className="grid grid-cols-3 gap-2.5">
                   {(["Slow", "Moderate", "Fast"] as const).map((pace) => (
                     <button
@@ -423,7 +425,7 @@ export function ExplorerOnboardingModal({
                           : "bg-slate-50 border-slate-200 text-slate-600 hover:border-sky-300 hover:bg-white"
                       }`}
                     >
-                      {pace} Pace
+                      {pace} {t("Pace")}
                     </button>
                   ))}
                 </div>
@@ -442,10 +444,10 @@ export function ExplorerOnboardingModal({
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <Heart className="size-4 text-sky-600" />
-                  <span>Step 3: Favorite Categories & Interest Themes</span>
+                  <span>{t("Step 3: Favorite Categories & Interest Themes")}</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Select the types of destinations you enjoy visiting across Tamil Nadu's 38 districts.
+                  {t("Select the types of destinations you enjoy visiting across Tamil Nadu's 38 districts.")}
                 </p>
               </div>
 
@@ -464,7 +466,7 @@ export function ExplorerOnboardingModal({
                       }`}
                     >
                       <span className="text-base">{item.icon}</span>
-                      <span className="truncate">{item.label}</span>
+                      <span className="truncate">{t(item.label)}</span>
                     </button>
                   );
                 })}
@@ -483,19 +485,19 @@ export function ExplorerOnboardingModal({
               <div className="border-b border-slate-100 pb-3">
                 <h3 className="text-sm font-bold text-sky-700 flex items-center gap-2">
                   <Compass className="size-4 text-sky-600" />
-                  <span>Step 4: Route Preferences & Safety Alerts</span>
+                  <span>{t("Step 4: Route Preferences & Safety Alerts")}</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-1">
-                  Configure default routing rules, avoiding ghat hazards, and safety push warnings.
+                  {t("Configure default routing rules, avoiding ghat hazards, and safety push warnings.")}
                 </p>
               </div>
 
               {/* Default Trip Duration */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-semibold text-slate-700">Default Trip Duration</label>
+                  <label className="text-xs font-semibold text-slate-700">{t("Default Trip Duration")}</label>
                   <span className="text-xs font-mono font-bold text-sky-600">
-                    {defaultTripDuration} {defaultTripDuration === 1 ? "Day" : "Days"}
+                    {defaultTripDuration} {defaultTripDuration === 1 ? t("Day") : t("Days")}
                   </span>
                 </div>
                 <input
@@ -510,7 +512,7 @@ export function ExplorerOnboardingModal({
 
               {/* Avoid Parameters */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">Avoid Parameters</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Avoid Parameters")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["Toll roads", "Difficult ghat roads", "Unpaved roads", "Highways"].map((opt) => (
                     <button
@@ -523,7 +525,7 @@ export function ExplorerOnboardingModal({
                           : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white"
                       }`}
                     >
-                      {avoidOptions.includes(opt) ? "✓ Avoid " : "+ Avoid "} {opt}
+                      {avoidOptions.includes(opt) ? t("✓ Avoid ") : t("+ Avoid ")} {t(opt)}
                     </button>
                   ))}
                 </div>
@@ -531,7 +533,7 @@ export function ExplorerOnboardingModal({
 
               {/* Prefer Parameters */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">Prefer Parameters</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Prefer Parameters")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["Scenic routes", "Viewpoints", "Food stops", "Less crowded places"].map((opt) => (
                     <button
@@ -544,7 +546,7 @@ export function ExplorerOnboardingModal({
                           : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white"
                       }`}
                     >
-                      {preferOptions.includes(opt) ? "✓ Prefer " : "+ Prefer "} {opt}
+                      {preferOptions.includes(opt) ? t("✓ Prefer ") : t("+ Prefer ")} {t(opt)}
                     </button>
                   ))}
                 </div>
@@ -555,8 +557,8 @@ export function ExplorerOnboardingModal({
                 <div className="flex items-center gap-3">
                   <Shield className="size-5 text-sky-600 shrink-0" />
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">Ghat Road Safety Alerts</h4>
-                    <p className="text-xs text-slate-500">Hairpin bend, landslide & weather push alerts</p>
+                    <h4 className="text-xs font-bold text-slate-900">{t("Ghat Road Safety Alerts")}</h4>
+                    <p className="text-xs text-slate-500">{t("Hairpin bend, landslide & weather push alerts")}</p>
                   </div>
                 </div>
                 <input
@@ -579,7 +581,7 @@ export function ExplorerOnboardingModal({
               className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 rounded-xl transition shadow-sm"
             >
               <ChevronLeft className="size-4" />
-              <span>Previous</span>
+              <span>{t("Previous")}</span>
             </button>
           ) : (
             <button
@@ -587,7 +589,7 @@ export function ExplorerOnboardingModal({
               onClick={onClose}
               className="px-4 py-2 text-xs font-semibold text-slate-500 hover:text-slate-700 transition"
             >
-              Skip Setup
+              {t("Skip Setup")}
             </button>
           )}
 
@@ -597,7 +599,7 @@ export function ExplorerOnboardingModal({
               onClick={() => setStep((s) => s + 1)}
               className="flex items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition shadow-md shadow-sky-500/20"
             >
-              <span>Next Step</span>
+              <span>{t("Next Step")}</span>
               <ChevronRight className="size-4" />
             </button>
           ) : (
@@ -607,7 +609,7 @@ export function ExplorerOnboardingModal({
               className="flex items-center gap-2 px-6 py-2.5 text-xs font-black text-primary-foreground bg-primary hover:bg-primary/90 rounded-xl transition shadow-lg shadow-sky-500/30"
             >
               <Check className="size-4" />
-              <span>Save & Complete Setup</span>
+              <span>{t("Save & Complete Setup")}</span>
             </button>
           )}
         </div>

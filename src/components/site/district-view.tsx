@@ -144,7 +144,7 @@ export function DistrictView({
               className="mt-5 inline-block text-caption text-white/85 hover:underline"
             >
               {t("Photo")}:{" "}
-              {[photo.author, photo.license].filter(Boolean).join(", ") || "Wikimedia Commons"}
+              {[photo.author, photo.license].filter(Boolean).join(", ") || t("Wikimedia Commons")}
             </a>
           )}
         </div>
@@ -255,9 +255,9 @@ function Places({
                   )}
                   <span className="min-w-0">
                     <span className="block text-body font-semibold text-[#0670B8] group-hover:underline">
-                      {g.name}
+                      {t(g.name)}
                     </span>
-                    <span className="line-clamp-2 text-sm text-slate-600">{g.summary}</span>
+                    <span className="line-clamp-2 text-sm text-slate-600">{t(g.summary)}</span>
                   </span>
                 </Link>
               </li>
@@ -362,12 +362,12 @@ function SpotCard({
       </div>
       <h3 className="mt-3 text-body font-bold">
         <Link to="/place/$slug" params={{ slug: currentSlug(spot.id) }} className={LINK}>
-          {(lang === "ta" && spot.nameTa) || spot.name}
+          {(lang === "ta" && spot.nameTa) || t(spot.name)}
         </Link>
         <StateTag state={spot.state} />
       </h3>
       <p className="mt-1 line-clamp-2 text-sm text-slate-600">
-        {(lang === "ta" && spot.descriptionTa) || spot.tagline}
+        {(lang === "ta" && spot.descriptionTa) || t(spot.tagline)}
       </p>
       <div className="flex gap-5">
         {onMap && (
@@ -407,8 +407,8 @@ function GuideFood({ name, guides }: { name: string; guides: DistrictGuide[] }) 
       <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((f) => (
           <div key={f.name}>
-            <dt className="text-body font-semibold">{f.name}</dt>
-            <dd className="mt-1 text-sm text-slate-700">{f.text}</dd>
+            <dt className="text-body font-semibold">{t(f.name)}</dt>
+            <dd className="mt-1 text-sm text-slate-700">{t(f.text)}</dd>
             <dd>
               <a
                 href={mapsSearch(`${f.name}, ${name}, Tamil Nadu`)}

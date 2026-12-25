@@ -65,7 +65,7 @@ export function NetworkCheck({ town }: { town: string }) {
               rel="noreferrer"
               className={`inline-flex min-h-11 items-center gap-1 text-body font-semibold ${LINK}`}
             >
-              {name} <ArrowUpRight className="size-4" aria-hidden />
+              {t(name)} <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </li>
         ))}

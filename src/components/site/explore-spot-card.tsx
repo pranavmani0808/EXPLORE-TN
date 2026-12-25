@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import { StateTag } from "@/components/site/state-tag";
 import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
 import type { ExploreSpot } from "@/lib/explore-spots";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ export function ExploreSpotCard({
   active?: boolean;
   children: ReactNode;
 }) {
+  const t = useT();
   const { lang } = useLang();
   return (
     <article
@@ -43,14 +44,14 @@ export function ExploreSpotCard({
           )}
         </span>
         <span className="mt-3 flex items-center gap-1 text-xs font-semibold text-sky-700">
-          <MapPin className="size-3.5 shrink-0" aria-hidden /> {spot.area}
+          <MapPin className="size-3.5 shrink-0" aria-hidden /> {t(spot.area)}
         </span>
         <h3 className="mt-1 line-clamp-2 font-display text-base font-bold text-slate-900 group-hover:text-sky-700">
-          {(lang === "ta" && spot.nameTa) || spot.name}
+          {(lang === "ta" && spot.nameTa) || t(spot.name)}
         </h3>
       </Link>
       <StateTag state={spot.state} className="mt-1.5" />
-      <p className="mb-3 mt-1 line-clamp-2 text-sm text-slate-600">{spot.text}</p>
+      <p className="mb-3 mt-1 line-clamp-2 text-sm text-slate-600">{t(spot.text)}</p>
       <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
         {children}
       </div>

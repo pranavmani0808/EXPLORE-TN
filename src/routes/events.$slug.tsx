@@ -65,11 +65,11 @@ function EventDetailPage() {
     if (isSaved) {
       removeSavedEvent(event.id);
       setIsSaved(false);
-      toast.success(`Removed from saved experiences`);
+      toast.success(t("Removed from saved experiences"));
     } else {
       saveEventToUser(event.id);
       setIsSaved(true);
-      toast.success(`Saved "${event.title}" to your ExploreTN bucket list!`);
+      toast.success(t("Saved \"{title}\" to your ExploreTN bucket list!", { title: event.title }));
     }
   };
 
@@ -77,7 +77,7 @@ function EventDetailPage() {
     const url = window.location.href;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(url);
-      toast.success("Event link copied to clipboard!");
+      toast.success(t("Event link copied to clipboard!"));
     }
   };
 
@@ -88,7 +88,7 @@ function EventDetailPage() {
         <section className="relative w-full h-[360px] sm:h-[460px] overflow-hidden bg-zinc-950">
           <SafeImage
             src={event.coverImage}
-            alt={event.title}
+            alt={t(event.title)}
             className="w-full h-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-zinc-950/60 to-transparent" />
@@ -119,7 +119,7 @@ function EventDetailPage() {
                     ? "bg-primary text-primary-foreground border-sky-400 shadow-md shadow-sky-500/30"
                     : "bg-zinc-950/80 text-zinc-300 border-zinc-700 hover:text-white"
                 }`}
-                title={isSaved ? "Saved" : "Save to bucket list"}
+                title={isSaved ? t("Saved") : t("Save to bucket list")}
               >
                 <Bookmark className={`size-4 ${isSaved ? "fill-current" : ""}`} />
               </button>
@@ -131,16 +131,16 @@ function EventDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-500/40 text-xs font-bold uppercase tracking-wider backdrop-blur-md">
                 <span>{event.categoryIcon}</span>
-                <span>{event.categoryLabel}</span>
+                <span>{t(event.categoryLabel)}</span>
               </span>
 
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-zinc-900/80 text-zinc-300 border border-zinc-700 text-xs font-mono backdrop-blur-md">
-                {event.priceDisplay}
+                {t(event.priceDisplay)}
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight drop-shadow-lg">
-              {event.title}
+              {t(event.title)}
             </h1>
 
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300 font-medium">
@@ -173,20 +173,20 @@ function EventDetailPage() {
             <section className="space-y-4 rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm">
               <h2 className="font-display font-bold text-xl text-slate-900">{t("About this event")}</h2>
               <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
-                {event.fullDescription}
+                {t(event.fullDescription)}
               </p>
               {event.source && (
                 <p className="text-sm text-slate-600">
-                  Dates from{" "}
+                  {t("Dates from")}{" "}
                   <a
                     href={event.source.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-semibold text-sky-700 underline underline-offset-4"
                   >
-                    {event.source.label}
+                    {t(event.source.label)}
                   </a>
-                  , checked on {event.source.checked}.
+                  {t(", checked on")} {event.source.checked}.
                 </p>
               )}
             </section>
@@ -338,10 +338,10 @@ function EventDetailPage() {
                 </span>
                 <div className="flex items-baseline justify-between mt-1">
                   <span className="text-2xl font-black text-slate-900 font-mono">
-                    {event.priceDisplay}
+                    {t(event.priceDisplay)}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {event.isFree ? "" : "per person"}
+                    {event.isFree ? "" : t("per person")}
                   </span>
                 </div>
               </div>

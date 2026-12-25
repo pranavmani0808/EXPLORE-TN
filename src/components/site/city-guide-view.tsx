@@ -42,9 +42,9 @@ export function CityGuideView({
               <Building2 className="size-4" aria-hidden /> {t("City guide")}
             </p>
             <h1 className="mt-2 font-display text-h1 font-extrabold tracking-tight">
-              {guide.name}
+              {t(guide.name)}
             </h1>
-            <p className="mt-4 max-w-[55ch] text-article text-white/90">{guide.summary}</p>
+            <p className="mt-4 max-w-[55ch] text-article text-white/90">{t(guide.summary)}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {CITY_GUIDES.filter((c) => c.slug !== guide.slug).map((c) => (
                 <li key={c.slug}>
@@ -77,7 +77,7 @@ export function CityGuideView({
                   rel="noreferrer"
                   className="hover:underline"
                 >
-                  {page.photo.author || "Wikimedia Commons"}
+                  {page.photo.author || t("Wikimedia Commons")}
                 </a>
                 {page.photo.license && `, ${page.photo.license}`}
               </figcaption>
@@ -148,7 +148,7 @@ export function CityGuideView({
               rel="noreferrer"
               className={`inline-flex min-h-11 items-center gap-1 ${LINK}`}
             >
-              {s.label} <ArrowUpRight className="size-3" aria-hidden />
+              {t(s.label)} <ArrowUpRight className="size-3" aria-hidden />
             </a>
           ))}
         </p>
@@ -171,18 +171,18 @@ function Area({ n, area, tiles }: { n: number; area: CityArea | undefined; tiles
           {String(n).padStart(2, "0")}
         </p>
         <h2 id={id} className="mt-1 text-balance font-display text-h2 font-bold">
-          {area?.name ?? t("Elsewhere in the city")}
+          {t(area?.name) ?? t("Elsewhere in the city")}
         </h2>
         {area && (
           <>
-            <p className="mt-3 text-body text-slate-700">{area.text}</p>
+            <p className="mt-3 text-body text-slate-700">{t(area.text)}</p>
             <a
               href={area.source}
               target="_blank"
               rel="noreferrer"
               className={`inline-flex min-h-11 items-center gap-1 text-caption ${LINK}`}
             >
-              {t("Source:")} Wikipedia <ArrowUpRight className="size-3" aria-hidden />
+              {t("Source:")} {t("Wikipedia")} <ArrowUpRight className="size-3" aria-hidden />
             </a>
           </>
         )}

@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -27,6 +28,7 @@ import { SITE_URL } from "../lib/site-url";
 import { SeoStructuredData } from "../components/site/seo-structured-data";
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+  const t = useT();
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -40,11 +42,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           <span className="text-3xl">🗺️</span>
         </div>
         <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">
-          Route Loading Interrupted
+          {t("Route Loading Interrupted")}
         </h1>
         <p className="text-xs text-slate-500 leading-relaxed">
-          We encountered a temporary hiccup loading this page. You can retry refreshing or return to
-          the main map.
+          {t("We encountered a temporary hiccup loading this page. You can retry refreshing or return to the main map.")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
@@ -54,13 +55,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:bg-primary/90 shadow-md shadow-sky-600/20 cursor-pointer"
           >
-            Try Again
+            {t("Try Again")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
-            Go Home
+            {t("Go Home")}
           </a>
         </div>
       </div>

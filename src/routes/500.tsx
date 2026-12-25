@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ServerCrash, RefreshCw } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/500")({
 });
 
 function ServerError500Page() {
+  const t = useT();
   return (
     <AppShell>
       <div className="flex min-h-[80vh] items-center justify-center px-4 font-sans text-center">
@@ -23,20 +25,20 @@ function ServerError500Page() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-mono text-amber-700 uppercase tracking-widest">HTTP 500 Internal Server Error</span>
-            <h1 className="text-3xl font-black text-slate-900">Something Went Wrong</h1>
+            <span className="text-xs font-mono text-amber-700 uppercase tracking-widest">{t("HTTP 500 Internal Server Error")}</span>
+            <h1 className="text-3xl font-black text-slate-900">{t("Something Went Wrong")}</h1>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Our servers encountered an unexpected issue while processing map tiles or OSRM route curves. Our engineering team has been notified.
+              {t("Our servers encountered an unexpected issue while processing map tiles or OSRM route curves. Our engineering team has been notified.")}
             </p>
           </div>
 
           <div className="flex gap-2 pt-2">
             <Button onClick={() => window.location.reload()} className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2">
-              <RefreshCw className="size-4" /> Reload Page
+              <RefreshCw className="size-4" /> {t("Reload Page")}
             </Button>
             <Link to="/" className="flex-1">
               <Button variant="outline" className="w-full border-sky-100 text-slate-700 text-xs py-3 rounded-xl">
-                Go Home
+                {t("Go Home")}
               </Button>
             </Link>
           </div>

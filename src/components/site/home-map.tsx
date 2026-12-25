@@ -134,7 +134,7 @@ export function HomeMap() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 z-20 relative">
         <div className="flex items-center gap-2">
           <span className="grid size-8 place-items-center rounded-xl bg-slate-900 border border-emerald-500/50 text-emerald-400 font-black text-xs shadow-md">
-            TN
+            {t("TN")}
           </span>
           <div>
             <h3 className="font-display text-base font-extrabold text-white tracking-tight leading-none">
@@ -186,9 +186,9 @@ export function HomeMap() {
                       {getCategoryLabel(selectedPlace.category)}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-white mt-1">{selectedPlace.name}</h4>
+                  <h4 className="text-sm font-bold text-white mt-1">{t(selectedPlace.name)}</h4>
                   <p className="text-xs text-slate-300 flex items-center gap-1 mt-0.5">
-                    <MapPin className="w-3 h-3 text-emerald-400" /> {selectedPlace.district}
+                    <MapPin className="w-3 h-3 text-emerald-400" /> {t(selectedPlace.district)}
                   </p>
                   <div className="mt-2.5 flex items-center gap-2">
                     <Link

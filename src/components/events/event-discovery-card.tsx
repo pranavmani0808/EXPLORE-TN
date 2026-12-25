@@ -44,10 +44,10 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
     e.stopPropagation();
     if (isSaved) {
       removeSavedEvent(event.id);
-      toast.success(`Removed "${event.title}" from saved events`);
+      toast.success(t("Removed \"{title}\" from saved events", { title: event.title }));
     } else {
       saveEventToUser(event.id);
-      toast.success(`Saved "${event.title}" to your ExploreTN bucket list! 🎫`);
+      toast.success(t("Saved \"{title}\" to your ExploreTN bucket list! 🎫", { title: event.title }));
     }
   };
 
@@ -57,7 +57,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
     const url = `${window.location.origin}/events/${event.slug}`;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(url);
-      toast.success("Event link copied to clipboard!");
+      toast.success(t("Event link copied to clipboard!"));
     }
   };
 
@@ -73,7 +73,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           <SafeImage
             src={event.coverImage}
             category={event.category}
-            alt={event.title}
+            alt={t(event.title)}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
@@ -114,7 +114,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           {/* Bottom Overlay Badges */}
           <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 text-xs">
             <span className="font-mono text-xs font-bold text-white bg-slate-950/80 border border-white/20 px-2.5 py-1 rounded-lg backdrop-blur-md">
-              {event.priceDisplay}
+              {t(event.priceDisplay)}
             </span>
           </div>
         </div>
@@ -125,7 +125,7 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
           <div>
             <div className="flex items-center gap-1.5 mb-1 text-xs text-slate-500">
               <MapPin className="size-3.5 text-sky-600 shrink-0" />
-              <span className="font-semibold text-slate-800">{event.locationName}</span>
+              <span className="font-semibold text-slate-800">{t(event.locationName)}</span>
               {event.district && (
                 <>
                   <span>•</span>
@@ -137,13 +137,13 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
             </div>
 
             <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-sky-600 transition-colors line-clamp-1">
-              {event.title}
+              {t(event.title)}
             </h3>
           </div>
 
           {/* Short description */}
           <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
-            {event.shortDescription}
+            {t(event.shortDescription)}
           </p>
 
           {/* Route or timing info */}

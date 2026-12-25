@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldAlert, ArrowLeft, Lock } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/403")({
 });
 
 function Forbidden403Page() {
+  const t = useT();
   return (
     <AppShell>
       <div className="flex min-h-[80vh] items-center justify-center px-4 font-sans text-center">
@@ -23,17 +25,17 @@ function Forbidden403Page() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-mono text-rose-700 uppercase tracking-widest">HTTP 403 Forbidden</span>
-            <h1 className="text-3xl font-black text-slate-900">Access Restricted</h1>
+            <span className="text-xs font-mono text-rose-700 uppercase tracking-widest">{t("HTTP 403 Forbidden")}</span>
+            <h1 className="text-3xl font-black text-slate-900">{t("Access Restricted")}</h1>
             <p className="text-xs text-slate-600 leading-relaxed">
-              You don't have authorization to view this admin management console or system resource. Super Admin privileges are required.
+              {t("You don't have authorization to view this admin management console or system resource. Super Admin privileges are required.")}
             </p>
           </div>
 
           <div className="pt-2">
             <Link to="/">
               <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2">
-                <ArrowLeft className="size-4" /> Return to ExploreTN Home
+                <ArrowLeft className="size-4" /> {t("Return to ExploreTN Home")}
               </Button>
             </Link>
           </div>

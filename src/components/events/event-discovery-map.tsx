@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { eventDateLabel } from "@/lib/data/events-data";
 import React, { useEffect, useRef } from "react";
 import { ExploreTNEvent } from "@/lib/types/events";
@@ -19,6 +20,7 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
   onSelectEvent,
   className = ""
 }) => {
+  const t = useT();
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const leafletMapRef = useRef<any>(null);
   const markersLayerRef = useRef<any>(null);
@@ -126,7 +128,7 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
           max-width: 240px;
         ">
           <div style="font-size: 10px; font-weight: 700; color: #0369A1; margin-bottom: 4px; text-transform: uppercase;">
-            ${event.categoryLabel}
+            ${t(event.categoryLabel)}
           </div>
           <div style="font-weight: 800; font-size: 13px; line-height: 1.3; margin-bottom: 6px; color: #0b1b33;">
             ${escapeHtml(event.title)}
@@ -175,7 +177,7 @@ export const EventDiscoveryMap: React.FC<EventDiscoveryMapProps> = ({
         <div className="bg-sky-50 backdrop-blur-md border border-sky-100 px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5">
           <span className="size-2.5 rounded-full bg-sky-400 animate-pulse" />
           <span className="text-xs font-bold text-slate-900 font-display">
-            {events.length} Tamil Nadu Events Plotted on GIS Map
+            {events.length} {t("Tamil Nadu Events Plotted on GIS Map")}
           </span>
         </div>
       </div>

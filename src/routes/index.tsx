@@ -434,12 +434,12 @@ function Featured() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-900/20" />
             <span className="relative self-start rounded-full border border-white/20 bg-slate-950/70 px-3 py-1 text-xs font-bold">
-              {t(f.kind)} · {f.area}
+              {t(f.kind)} · {t(f.area)}
             </span>
             <span className="relative flex items-end justify-between gap-4 pt-6">
               <span>
                 <span className="block font-display text-xl font-bold drop-shadow-md sm:text-2xl">
-                  {f.name}
+                  {t(f.name)}
                 </span>
                 <span className="mt-1.5 block max-w-xl text-sm text-slate-200">{t(f.text)}</span>
               </span>

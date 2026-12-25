@@ -374,7 +374,7 @@ function PlacesPage() {
               onClick={() => go(d.name)}
               className="rounded-full border border-white/40 bg-white/15 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
             >
-              {d.name}
+              {t(d.name)}
             </button>
           ))}
         </div>
@@ -498,7 +498,7 @@ function PlacesPage() {
               </section>
             )}
 
-            {!total && <Destinations onPick={go} title="Or try one of these" />}
+            {!total && <Destinations onPick={go} title={t("Or try one of these")} />}
           </>
         )}
       </div>
@@ -1019,13 +1019,13 @@ function PlaceGrid({
                   // The link covers the whole card.
                   className="after:absolute after:inset-0 after:rounded-3xl hover:text-primary"
                 >
-                  {(lang === "ta" && p.nameTa) || p.name}
+                  {(lang === "ta" && p.nameTa) || t(p.name)}
                 </Link>
               </h4>
               <StateTag state={p.state} className="mt-2" />
               {p.description && (
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">
-                  {(lang === "ta" && p.descriptionTa) || p.description}
+                  {(lang === "ta" && p.descriptionTa) || t(p.description)}
                 </p>
               )}
               <div className="relative z-10 mt-auto flex w-fit items-center justify-between gap-3 pt-4">

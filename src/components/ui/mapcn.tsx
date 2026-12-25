@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React, {
   createContext,
   useContext,
@@ -428,6 +429,7 @@ export interface MarkerPopupProps {
 }
 
 export function MarkerPopup({ children, title, className }: MarkerPopupProps) {
+  const t = useT();
   const { isSelected } = useMarker();
   const { setSelectedMarkerId } = useMap();
 
@@ -448,7 +450,7 @@ export function MarkerPopup({ children, title, className }: MarkerPopupProps) {
         <button
           onClick={() => setSelectedMarkerId(null)}
           className="absolute right-2.5 top-2.5 rounded-full p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-          aria-label="Close popup"
+          aria-label={t("Close popup")}
         >
           <X className="size-3.5" />
         </button>
@@ -508,6 +510,7 @@ export function MapPopup({
   children,
   className,
 }: MapPopupProps) {
+  const t = useT();
   const { center, zoom, leafletMap } = useMap();
   let leftPct = 50 + (longitude - center[1]) * 15 * Math.pow(2, zoom - 7);
   let topPct = 50 - (latitude - center[0]) * 25 * Math.pow(2, zoom - 7);
@@ -541,7 +544,7 @@ export function MapPopup({
           type="button"
           onClick={onClose}
           className="absolute right-2.5 top-2.5 rounded-full p-1 text-slate-400 hover:bg-white/10 hover:text-white transition cursor-pointer"
-          aria-label="Close popup"
+          aria-label={t("Close popup")}
         >
           <X className="size-3.5" />
         </button>
@@ -565,6 +568,7 @@ const MAP_STYLE_LABEL: Record<MapStyle, string> = {
 };
 
 export function MapControls({ position = "top-right", className }: MapControlsProps) {
+  const t = useT();
   const { setZoom, style, setStyle, resetView } = useMap();
 
   const positionClasses = {
@@ -580,7 +584,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
         <button
           onClick={() => setZoom((z) => Math.min(z + 1, 18))}
           className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
-          aria-label="Zoom in"
+          aria-label={t("Zoom in")}
         >
           <Plus className="size-4" />
         </button>
@@ -588,7 +592,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
         <button
           onClick={() => setZoom((z) => Math.max(z - 1, 4))}
           className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
-          aria-label="Zoom out"
+          aria-label={t("Zoom out")}
         >
           <Minus className="size-4" />
         </button>
@@ -596,7 +600,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
         <button
           onClick={resetView}
           className="grid h-9 w-9 place-items-center hover:bg-sky-50 hover:text-sky-700 transition-colors"
-          aria-label="Reset map view"
+          aria-label={t("Reset map view")}
         >
           <RotateCcw className="size-3.5" />
         </button>

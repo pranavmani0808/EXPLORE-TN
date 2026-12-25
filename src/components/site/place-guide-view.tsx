@@ -133,7 +133,7 @@ export function PlaceGuideView({
               <StateTag state={place.state} className="mt-2" />
               <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
               <p className="mt-4 max-w-[60ch] text-article text-slate-700">
-                {overview ?? translated ?? guide?.summary ?? place.story}
+                {overview ?? translated ?? t(guide?.summary) ?? place.story}
               </p>
               <DistanceFromChennai place={place} roadKm={roadKm} />
               <div className="mt-6 flex flex-wrap gap-3">
@@ -170,7 +170,7 @@ export function PlaceGuideView({
                   {photoShows(photo.url) && `${photoShows(photo.url)}. `}
                   {t("Photo")}:{" "}
                   <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
-                    {photo.author || "Wikimedia Commons"}
+                    {photo.author || t("Wikimedia Commons")}
                   </a>
                   {photo.license && `, ${photo.license}`}
                 </figcaption>
@@ -392,7 +392,7 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
                 <PhotoNote image={p.image} />
               </span>
               <span className="mt-2 block text-body font-semibold group-hover:text-[#0670B8]">
-                {(lang === "ta" && p.nameTa) || p.name}
+                {(lang === "ta" && p.nameTa) || t(p.name)}
               </span>
               <span className="block text-sm text-slate-600">
                 {getKindLabel(p.kind, lang)} ·{" "}
@@ -467,7 +467,7 @@ function Sources({ guide }: { guide: PlaceGuide }) {
               rel="noreferrer"
               className={`inline-flex min-h-11 items-center gap-1.5 text-sm ${LINK}`}
             >
-              {s.label} <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
+              {t(s.label)} <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
             </a>
           </li>
         ))}

@@ -251,9 +251,9 @@ function PlaceBox({
                 <MapPin className="size-4 text-sky-600 mt-0.5 shrink-0" />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-slate-900 truncate">
-                    {s.name}
+                    {t(s.name)}
                   </span>
-                  <span className="block text-xs text-slate-500 truncate">{s.sublabel}</span>
+                  <span className="block text-xs text-slate-500 truncate">{t(s.sublabel)}</span>
                 </span>
               </button>
             </li>
@@ -951,20 +951,20 @@ function MapPage() {
                         className="flex-1 min-w-0 text-left px-2 py-1.5 rounded-xl hover:bg-sky-50"
                       >
                         <span className="block text-sm font-semibold text-slate-800 truncate">
-                          {d.title}
+                          {t(d.title)}
                         </span>
                         <span className="block text-xs text-slate-500">
                           {d.stops.length > 2
-                            ? `${d.stops.length - 2} stop${d.stops.length > 3 ? "s" : ""} · `
+                            ? t("{x} stop{s} · ", { x: d.stops.length - 2, s: d.stops.length > 3 ? "s" : "" })
                             : ""}
-                          saved {new Date(d.savedAt).toLocaleDateString()}
+                          {t("saved")} {new Date(d.savedAt).toLocaleDateString()}
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => removeSavedDrive(d.id)}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
-                        aria-label={`Delete saved trip ${d.title}`}
+                        aria-label={t("Delete saved trip {title}", { title: d.title })}
                       >
                         <Trash2 className="size-3.5" />
                       </button>

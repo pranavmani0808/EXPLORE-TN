@@ -82,7 +82,7 @@ export function HillStationView({
               <h1 className="mt-2 text-balance font-display text-h1 font-extrabold tracking-tight">
                 {name}
               </h1>
-              <p className="mt-4 max-w-[55ch] text-article text-white/90">{guide.summary}</p>
+              <p className="mt-4 max-w-[55ch] text-article text-white/90">{t(guide.summary)}</p>
               <div className="[&_p]:text-white/90">{distance}</div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
@@ -116,7 +116,7 @@ export function HillStationView({
           <p className="mt-2 text-caption text-slate-600">
             {t("Photo")}:{" "}
             <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
-              {photo.author || "Wikimedia Commons"}
+              {photo.author || t("Wikimedia Commons")}
             </a>
             {photo.license && `, ${photo.license}`}
           </p>
@@ -139,7 +139,7 @@ export function HillStationView({
       </nav>
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 pb-16 pt-10 sm:px-6">
-        <Block id="overview" title="Overview and history">
+        <Block id="overview" title={t("Overview and history")}>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
             <div className="max-w-[68ch] space-y-4 text-article text-slate-700">
               {guide.history.map((p) => (
@@ -149,7 +149,7 @@ export function HillStationView({
             <dl className="grid grid-cols-2 gap-3 self-start">
               {others.map((f) => (
                 <div key={f.label} className="rounded-2xl bg-sky-50 p-4">
-                  <dt className="text-sm text-slate-600">{f.label}</dt>
+                  <dt className="text-sm text-slate-600">{t(f.label)}</dt>
                   <dd className="mt-1 text-body font-bold">{f.value}</dd>
                 </div>
               ))}
@@ -158,7 +158,7 @@ export function HillStationView({
         </Block>
 
         {page.climate && (
-          <Block id="weather" title="Weather month by month">
+          <Block id="weather" title={t("Weather month by month")}>
             <MonthTable
               climate={page.climate}
               best={guide.bestTime.months}
@@ -181,41 +181,41 @@ export function HillStationView({
           )}
         </section>
 
-        <Block id="reach" title="How to reach">
+        <Block id="reach" title={t("How to reach")}>
           <Reach guide={guide} />
         </Block>
 
-        <Block id="see" title="View points, lakes, falls and gardens">
+        <Block id="see" title={t("View points, lakes, falls and gardens")}>
           <See cards={page.cards} town={guide.name} />
         </Block>
 
         <Extras guide={guide} />
 
-        <Block id="season" title="Best season">
-          <p className="max-w-[68ch] text-article text-slate-700">{guide.bestTime.summary}</p>
+        <Block id="season" title={t("Best season")}>
+          <p className="max-w-[68ch] text-article text-slate-700">{t(guide.bestTime.summary)}</p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {guide.bestTime.seasons.map((s) => (
               <div key={s.title} className={PANEL}>
                 <dt className="flex items-start gap-2 text-body font-bold">
                   <CalendarCheck className="mt-0.5 size-5 shrink-0 text-[#0670B8]" aria-hidden />
-                  {s.title}
+                  {t(s.title)}
                 </dt>
-                <dd className="mt-2 text-sm text-slate-700">{s.text}</dd>
+                <dd className="mt-2 text-sm text-slate-700">{t(s.text)}</dd>
               </div>
             ))}
           </dl>
         </Block>
 
         {guide.stay && (
-          <Block id="stay" title="Where to stay">
+          <Block id="stay" title={t("Where to stay")}>
             <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {guide.stay.map((s) => (
                 <div key={s.title} className={PANEL}>
                   <dt className="flex items-start gap-2 text-body font-bold">
                     <BedDouble className="mt-0.5 size-5 shrink-0 text-[#0670B8]" aria-hidden />
-                    {s.title}
+                    {t(s.title)}
                   </dt>
-                  <dd className="mt-2 text-sm text-slate-700">{s.text}</dd>
+                  <dd className="mt-2 text-sm text-slate-700">{t(s.text)}</dd>
                 </div>
               ))}
             </dl>
@@ -233,13 +233,13 @@ export function HillStationView({
           </Block>
         )}
 
-        <Block id="safety" title="Tips and safety">
+        <Block id="safety" title={t("Tips and safety")}>
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
             <div className="space-y-7">
-              <Tips title="Tips for your visit" items={guide.tips} />
-              <Tips title="Women's safety" items={guide.safety.local} />
+              <Tips title={t("Tips for your visit")} items={guide.tips} />
+              <Tips title={t("Women's safety")} items={guide.safety.local} />
               <Tips
-                title="General advice"
+                title={t("General advice")}
                 note="Common-sense tips, not from an official source."
                 items={guide.safety.advice}
               />
@@ -253,7 +253,7 @@ export function HillStationView({
                       href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}
                       className={`flex min-h-12 items-center justify-between gap-4 rounded-lg text-body hover:bg-sky-50 ${FOCUS}`}
                     >
-                      <span className="text-slate-700">{c.label}</span>
+                      <span className="text-slate-700">{t(c.label)}</span>
                       <span className="flex shrink-0 items-center gap-2 font-semibold text-[#0670B8]">
                         <Phone className="size-4" aria-hidden /> {c.phone}
                       </span>
@@ -391,7 +391,7 @@ function MonthTable({
                       style={{ height: `${(100 * rain!) / wettest}%` }}
                     />
                   </span>
-                  <span className="mt-1 block text-caption text-slate-600">{rain} mm</span>
+                  <span className="mt-1 block text-caption text-slate-600">{rain} {t("mm")}</span>
                 </td>
               ))}
             </tr>
@@ -405,7 +405,7 @@ function MonthTable({
         <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className={LINK}>
           Open-Meteo
         </a>{" "}
-        (CC BY 4.0)
+        {t("(CC BY 4.0)")}
       </p>
     </div>
   );
@@ -432,7 +432,7 @@ function Reach({ guide }: { guide: HillGuide }) {
                 <Icon className="size-5" />
               </span>
               <div>
-                <dt className="text-sm text-slate-600">{r.label}</dt>
+                <dt className="text-sm text-slate-600">{t(r.label)}</dt>
                 <dd className="mt-0.5 text-body font-semibold">{r.value}</dd>
               </div>
             </div>
@@ -458,7 +458,7 @@ function Reach({ guide }: { guide: HillGuide }) {
                   )}
                   <div>
                     <p className="text-body font-bold">{g.road}</p>
-                    <p className="mt-0.5 text-sm text-slate-700">{g.text}</p>
+                    <p className="mt-0.5 text-sm text-slate-700">{t(g.text)}</p>
                     <a
                       href={g.source}
                       target="_blank"
@@ -582,8 +582,8 @@ function SpotCard({ spot, town }: { spot: HillSpot; town: string }) {
           className="mb-3 aspect-[3/2] w-full rounded-2xl bg-sky-100 object-cover"
         />
       )}
-      <h4 className="text-body font-bold">{spot.name}</h4>
-      <p className="mt-1 text-sm text-slate-700">{spot.text}</p>
+      <h4 className="text-body font-bold">{t(spot.name)}</h4>
+      <p className="mt-1 text-sm text-slate-700">{t(spot.text)}</p>
       <a
         href={mapsSearch(`${spot.name}, ${town}, Tamil Nadu`)}
         target="_blank"
@@ -621,7 +621,7 @@ function Extras({ guide }: { guide: HillGuide }) {
                 rel="noreferrer"
                 className={LINK}
               >
-                Trek Tamil Nadu
+                {t("Trek Tamil Nadu")}
               </a>
             </p>
           )}
@@ -629,10 +629,10 @@ function Extras({ guide }: { guide: HillGuide }) {
             {guide.spots[key]!.map((s) => (
               <div key={s.name}>
                 <dt className="text-body font-semibold">
-                  {s.name}
+                  {t(s.name)}
                   {s.fee && <span className="text-sm font-normal text-slate-600"> · {s.fee}</span>}
                 </dt>
-                <dd className="text-sm text-slate-700">{s.text}</dd>
+                <dd className="text-sm text-slate-700">{t(s.text)}</dd>
               </div>
             ))}
           </dl>

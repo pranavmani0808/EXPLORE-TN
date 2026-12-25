@@ -44,15 +44,15 @@ export function ExpandingSpots({
             {active ? (
               <div className="absolute bottom-0 left-0 w-72 p-5 text-white sm:w-[26rem]">
                 <p className="flex items-center gap-1 text-sm">
-                  <MapPin className="size-4 shrink-0" aria-hidden /> {s.area}
+                  <MapPin className="size-4 shrink-0" aria-hidden /> {t(s.area)}
                 </p>
-                <h4 className="mt-1 line-clamp-2 text-lg font-bold">{name}</h4>
-                <p className="mt-1 line-clamp-2 text-sm text-white/90">{s.text}</p>
+                <h4 className="mt-1 line-clamp-2 text-lg font-bold">{t(name)}</h4>
+                <p className="mt-1 line-clamp-2 text-sm text-white/90">{t(s.text)}</p>
                 <div className="mt-3 flex gap-2">
                   <Link
                     to="/place/$slug"
                     params={{ slug: s.slug }}
-                    aria-label={`${t("View place")}: ${name}`}
+                    aria-label={`${t("View place")}: ${t(name)}`}
                     className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-bold text-slate-900 hover:bg-sky-100"
                   >
                     {t("View place")}
@@ -71,14 +71,14 @@ export function ExpandingSpots({
               <button
                 type="button"
                 onClick={() => setOpen(i)}
-                aria-label={name}
+                aria-label={t(name)}
                 className="absolute inset-0 flex cursor-pointer items-end justify-center pb-5"
               >
                 <span
                   aria-hidden
                   className="max-h-64 truncate text-sm font-bold text-white [writing-mode:vertical-rl]"
                 >
-                  {name}
+                  {t(name)}
                 </span>
               </button>
             )}

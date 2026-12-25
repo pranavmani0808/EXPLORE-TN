@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { FOCUS } from "@/components/site/guide-parts";
 import { PhotoNote } from "@/components/ui/photo-note";
 import { SafeImage } from "@/components/ui/safe-image";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { getKindLabel } from "@/lib/categoryLabels";
 import type { Tile } from "@/lib/place-tiles";
 import { cn } from "@/lib/utils";
@@ -21,6 +21,7 @@ export function PlaceTile({
   text?: string | undefined;
   className?: string;
 }) {
+  const t = useT();
   const { lang } = useLang();
   return (
     <li
@@ -44,7 +45,7 @@ export function PlaceTile({
           <PhotoNote image={tile.image} />
         </span>
         <span className="mt-3 block text-body font-bold text-[#0670B8] group-hover:underline">
-          {(lang === "ta" && tile.nameTa) || tile.name}
+          {(lang === "ta" && tile.nameTa) || t(tile.name)}
         </span>
         <span className="mt-0.5 block text-sm text-slate-600">
           {note ?? getKindLabel(tile.kind, lang)}

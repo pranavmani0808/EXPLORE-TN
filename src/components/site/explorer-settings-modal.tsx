@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -73,6 +74,7 @@ export interface ExplorerSettingsModalProps {
 }
 
 export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" }: ExplorerSettingsModalProps) {
+  const t = useT();
   const { logout } = useAuthGuard();
   const [deletingAccount, setDeletingAccount] = useState(false);
 
@@ -91,7 +93,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       onClose();
       window.location.href = "/";
     } catch {
-      toast.error("Could not delete your account. Please try again or contact support.");
+      toast.error(t("Could not delete your account. Please try again or contact support."));
       setDeletingAccount(false);
     }
   };
@@ -244,7 +246,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
         setNewPassword("");
         setConfirmPassword("");
         setPasswordStatusMsg({ type: "success", text: "Password updated successfully!" });
-        toast.success("Account password updated successfully!");
+        toast.success(t("Account password updated successfully!"));
       }
     } catch (err: any) {
       setIsUpdatingPassword(false);
@@ -356,13 +358,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
           unsafeMetadata: { ...clerkUser.unsafeMetadata, username, phone, age, height_cm: heightCm, weight_kg: weightKg, blood_group: bloodGroup, address_line: addressLine, address_city: addressCity, pincode },
         });
       } catch (err: any) {
-        toast.error(`Couldn't update your account: ${err?.errors?.[0]?.longMessage || err?.message}`);
+        toast.error(t("Couldn't update your account: {message}", { message: err?.errors?.[0]?.longMessage || err?.message }));
         return;
       }
       // Clerk verifies a new email with a code, which its account window handles.
       if (emailChanged) {
         setEmail(currentUser.email);
-        toast.info("To change your email, add and verify it in the account window that just opened.");
+        toast.info(t("To change your email, add and verify it in the account window that just opened."));
         clerk.openUserProfile();
       }
       updateProfileUser({ name });
@@ -380,7 +382,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
         false
       ).catch((err) => console.warn("[ExplorerSettingsModal] Profile sync error:", err));
     }
-    toast.success("Explorer profile & settings updated successfully!");
+    toast.success(t("Explorer profile & settings updated successfully!"));
   };
 
   const toggleTransport = (mode: string) => {
@@ -478,8 +480,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <Sliders className="size-5" />
                 </span>
                 <div>
-                  <h3 className="font-extrabold text-sm text-slate-900 leading-tight">Settings</h3>
-                  <p className="text-xs font-mono text-sky-600">Explorer Controls</p>
+                  <h3 className="font-extrabold text-sm text-slate-900 leading-tight">{t("Settings")}</h3>
+                  <p className="text-xs font-mono text-sky-600">{t("Explorer Controls")}</p>
                 </div>
               </div>
 
@@ -487,7 +489,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 {sidebarGroups.map((group) => (
                   <div key={group.title} className="space-y-1">
                     <div className="px-2 text-xs font-extrabold font-mono uppercase tracking-wider text-slate-500">
-                      {group.title}
+                      {t(group.title)}
                     </div>
                     {group.items.map((item) => {
                       const Icon = item.icon;
@@ -504,7 +506,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         >
                           <div className="flex items-center gap-2.5">
                             <Icon className="size-4" />
-                            <span>{item.label}</span>
+                            <span>{t(item.label)}</span>
                           </div>
                         </button>
                       );
@@ -521,8 +523,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
                 </span>
                 <div className="truncate max-w-[110px]">
-                  <p className="font-bold text-slate-900 truncate">{name || currentUser?.name || "Guest Explorer"}</p>
-                  <p className="text-xs text-slate-500 truncate">{email || currentUser?.email || "Not signed in"}</p>
+                  <p className="font-bold text-slate-900 truncate">{name || t(currentUser?.name) || t("Guest Explorer")}</p>
+                  <p className="text-xs text-slate-500 truncate">{email || currentUser?.email || t("Not signed in")}</p>
                 </div>
               </div>
               <button
@@ -533,7 +535,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   onClose();
                   window.location.href = "/";
                 }}
-                title="Log Out"
+                title={t("Log Out")}
                 className="text-slate-500 hover:text-rose-400 transition"
               >
                 <LogOut className="size-4" />
@@ -579,8 +581,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 hover:bg-sky-500 hover:text-black transition text-xs font-bold"
                 >
                   <Sparkles className="size-3.5" />
-                  <span className="hidden sm:inline">Interactive Setup Wizard</span>
-                  <span className="sm:hidden">Wizard</span>
+                  <span className="hidden sm:inline">{t("Interactive Setup Wizard")}</span>
+                  <span className="sm:hidden">{t("Wizard")}</span>
                 </button>
                 <button
                   onClick={onClose}
@@ -610,23 +612,23 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="text-xl font-black text-slate-900">{name || currentUser?.name || "Guest Explorer"}</h3>
+                            <h3 className="text-xl font-black text-slate-900">{name || t(currentUser?.name) || t("Guest Explorer")}</h3>
                             <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs font-mono font-bold">
-                              Tamil Nadu Explorer
+                              {t("Tamil Nadu Explorer")}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500 mt-0.5">@{username || "guest"} • {homeLocation || "Tamil Nadu"}</p>
+                          <p className="text-xs text-slate-500 mt-0.5">@{username || t("guest")} • {homeLocation || t("Tamil Nadu")}</p>
                           <p className="text-xs text-slate-500 mt-1 italic">"{bio}"</p>
                         </div>
                       </div>
 
                       <div className="text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
-                        <div className="text-xs font-mono text-slate-500">EXPLORER LEVEL</div>
+                        <div className="text-xs font-mono text-slate-500">{t("EXPLORER LEVEL")}</div>
                         <div className="text-xl font-black text-amber-700 font-mono">
-                          Level {stats.level} {stats.rankTitle}
+                          {t("Level")} {stats.level} {stats.rankTitle}
                         </div>
                         <div className="text-xs text-sky-600 font-mono font-bold">
-                          {stats.xpEarned} XP Earned
+                          {stats.xpEarned} {t("XP Earned")}
                         </div>
                       </div>
                     </div>
@@ -635,19 +637,19 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 font-mono">
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-sky-600">{stats.districtsExplored}</div>
-                        <div className="text-xs text-slate-500 uppercase">Districts Explored</div>
+                        <div className="text-xs text-slate-500 uppercase">{t("Districts Explored")}</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-amber-700">{stats.hillStations}</div>
-                        <div className="text-xs text-slate-500 uppercase">Hill Stations</div>
+                        <div className="text-xs text-slate-500 uppercase">{t("Hill Stations")}</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-sky-700">{stats.waterfalls}</div>
-                        <div className="text-xs text-slate-500 uppercase">Waterfalls</div>
+                        <div className="text-xs text-slate-500 uppercase">{t("Waterfalls")}</div>
                       </div>
                       <div className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-center">
                         <div className="text-xl font-black text-purple-700">{stats.placesVisited}</div>
-                        <div className="text-xs text-slate-500 uppercase">Places Visited</div>
+                        <div className="text-xs text-slate-500 uppercase">{t("Places Visited")}</div>
                       </div>
                     </div>
 
@@ -656,7 +658,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       <div className="flex items-center justify-between mb-2.5">
                         <div className="flex items-center gap-2">
                           <Bookmark className="size-3.5 text-sky-600" />
-                          <span className="text-xs font-bold text-slate-900">Saved Destinations</span>
+                          <span className="text-xs font-bold text-slate-900">{t("Saved Destinations")}</span>
                           <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-600 text-xs font-mono font-bold">
                             {savedPlaces.length}
                           </span>
@@ -665,14 +667,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           href="/saved"
                           className="text-xs font-mono text-sky-600 hover:text-sky-600 font-bold flex items-center gap-1"
                         >
-                          <span>Open Saved Page</span>
+                          <span>{t("Open Saved Page")}</span>
                           <ChevronRight className="size-3" />
                         </a>
                       </div>
 
                       {savedPlaces.length === 0 ? (
                         <div className="p-3.5 rounded-2xl bg-slate-50/60 border border-slate-200 text-center">
-                          <p className="text-xs text-slate-500">No saved destinations yet. Bookmark places while exploring.</p>
+                          <p className="text-xs text-slate-500">{t("No saved destinations yet. Bookmark places while exploring.")}</p>
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -688,20 +690,20 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                     href={`/place/${slug}`}
                                     className="text-xs font-bold text-slate-700 hover:text-sky-600 truncate block"
                                   >
-                                    {place.name}
+                                    {t(place.name)}
                                   </a>
                                   <p className="text-xs text-slate-500 truncate font-mono">
-                                    {place.category} • {place.district}
+                                    {t(place.category)} • {t(place.district)}
                                   </p>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => {
                                     removeSavedPlace(place.id);
-                                    toast.success(`Removed ${place.name} from saved`);
+                                    toast.success(t("Removed {name} from saved", { name: place.name }));
                                   }}
                                   className="p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
-                                  title="Remove"
+                                  title={t("Remove")}
                                 >
                                   <Trash2 className="size-3" />
                                 </button>
@@ -717,7 +719,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <form onSubmit={handleSaveProfile} className="space-y-4 text-xs">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Full Name *</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Full Name *")}</label>
                         <input
                           type="text"
                           required
@@ -727,7 +729,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Username</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Username")}</label>
                         <input
                           type="text"
                           value={username}
@@ -739,7 +741,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Email Address</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Email Address")}</label>
                         <input
                           type="email"
                           value={email}
@@ -748,7 +750,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Phone Number</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Phone Number")}</label>
                         <input
                           type="text"
                           value={phone}
@@ -760,7 +762,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Home Location</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Home Location")}</label>
                         <input
                           type="text"
                           value={homeLocation}
@@ -769,7 +771,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Emergency Contact</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Emergency Contact")}</label>
                         <input
                           type="text"
                           value={emergencyContact}
@@ -779,24 +781,24 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                     </div>
 
-                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">Health details (shared only in emergencies)</p>
+                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">{t("Health details (shared only in emergencies)")}</p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Age</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Age")}</label>
                         <input type="number" min={1} max={120} value={age} onChange={(e) => setAge(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Height (cm)</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Height (cm)")}</label>
                         <input type="number" min={50} max={250} value={heightCm} onChange={(e) => setHeightCm(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Weight (kg)</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Weight (kg)")}</label>
                         <input type="number" min={10} max={300} value={weightKg} onChange={(e) => setWeightKg(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">Blood Group</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("Blood Group")}</label>
                         <select value={bloodGroup} onChange={(e) => setBloodGroup(e.target.value)} className="h-[46px] appearance-none w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none">
-                          <option value="">Select</option>
+                          <option value="">{t("Select")}</option>
                           {["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"].map((g) => (
                             <option key={g}>{g}</option>
                           ))}
@@ -804,24 +806,24 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                     </div>
 
-                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">Address</p>
+                    <p className="pt-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700">{t("Address")}</p>
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Street Address</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Street Address")}</label>
                       <input type="text" value={addressLine} onChange={(e) => setAddressLine(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">City / Town</label>
+                        <label className="block text-slate-500 mb-1 font-bold">{t("City / Town")}</label>
                         <input type="text" value={addressCity} onChange={(e) => setAddressCity(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                       <div>
-                        <label className="block text-slate-500 mb-1 font-bold">PIN Code</label>
-                        <input type="text" inputMode="numeric" pattern="[0-9]{6}" title="6-digit PIN code" value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
+                        <label className="block text-slate-500 mb-1 font-bold">{t("PIN Code")}</label>
+                        <input type="text" inputMode="numeric" pattern="[0-9]{6}" title={t("6-digit PIN code")} value={pincode} onChange={(e) => setPincode(e.target.value)} className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 focus:border-sky-500 focus:outline-none" />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Bio</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Bio")}</label>
                       <textarea
                         rows={3}
                         value={bio}
@@ -846,11 +848,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         className="bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-sky-400 font-bold px-5 flex items-center justify-center gap-2 cursor-pointer transition shadow-sm"
                       >
                         <Key className="size-4 text-sky-600" />
-                        <span>Change Password</span>
+                        <span>{t("Change Password")}</span>
                       </Button>
 
                       <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 shadow-md shadow-sky-500/20 cursor-pointer">
-                        Save Profile Changes
+                        {t("Save Profile Changes")}
                       </Button>
                     </div>
                   </form>
@@ -860,14 +862,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
                       <div>
                         <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                          <Lock className="size-4 text-sky-600" /> Account Security & Password Settings
+                          <Lock className="size-4 text-sky-600" /> {t("Account Security & Password Settings")}
                         </h4>
                         <p className="text-slate-500 text-xs mt-0.5 font-mono">
-                          Change your password with your old password or request a reset link.
+                          {t("Change your password with your old password or request a reset link.")}
                         </p>
                       </div>
                       <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-600 border border-sky-500/20 font-bold">
-                        Secure Vault
+                        {t("Secure Vault")}
                       </span>
                     </div>
 
@@ -882,7 +884,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             : "text-slate-500 hover:text-slate-900"
                         }`}
                       >
-                        <Key className="size-3.5" /> Change Password
+                        <Key className="size-3.5" /> {t("Change Password")}
                       </button>
                       <button
                         type="button"
@@ -893,7 +895,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             : "text-slate-500 hover:text-slate-900"
                         }`}
                       >
-                        <RefreshCw className="size-3.5" /> Forgot Password
+                        <RefreshCw className="size-3.5" /> {t("Forgot Password")}
                       </button>
                     </div>
 
@@ -901,7 +903,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     {activePasswordTab === "change" && (
                       <form onSubmit={handleUpdatePasswordWithOld} className="space-y-3 pt-1">
                         <div>
-                          <label className="block text-slate-500 mb-1 font-bold">Current (Old) Password</label>
+                          <label className="block text-slate-500 mb-1 font-bold">{t("Current (Old) Password")}</label>
                           <div className="relative">
                             <Lock className="absolute left-3.5 top-3 size-4 text-slate-500" />
                             <input
@@ -917,7 +919,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-slate-500 mb-1 font-bold">New Password</label>
+                            <label className="block text-slate-500 mb-1 font-bold">{t("New Password")}</label>
                             <div className="relative">
                               <Key className="absolute left-3.5 top-3 size-4 text-slate-500" />
                               <input
@@ -925,14 +927,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                 required
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder="Min 6 characters"
+                                placeholder={t("Min 6 characters")}
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 py-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                               />
                             </div>
                           </div>
 
                           <div>
-                            <label className="block text-slate-500 mb-1 font-bold">Confirm New Password</label>
+                            <label className="block text-slate-500 mb-1 font-bold">{t("Confirm New Password")}</label>
                             <div className="relative">
                               <Key className="absolute left-3.5 top-3 size-4 text-slate-500" />
                               <input
@@ -940,7 +942,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                 required
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                placeholder="Repeat new password"
+                                placeholder={t("Repeat new password")}
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 py-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                               />
                             </div>
@@ -960,7 +962,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             ) : (
                               <AlertCircle className="size-4 shrink-0 text-rose-700" />
                             )}
-                            <span>{passwordStatusMsg.text}</span>
+                            <span>{t(passwordStatusMsg.text)}</span>
                           </div>
                         )}
 
@@ -969,7 +971,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           disabled={isUpdatingPassword}
                           className="w-full h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl cursor-pointer"
                         >
-                          {isUpdatingPassword ? "Verifying & Updating..." : "Update Password Using Old Password"}
+                          {isUpdatingPassword ? t("Verifying & Updating...") : t("Update Password Using Old Password")}
                         </Button>
                       </form>
                     )}
@@ -979,10 +981,10 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       <div className="space-y-3 pt-1">
                         <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
                           <p className="text-xs text-slate-600 font-mono">
-                            Registered Email: <strong className="text-sky-600">{email || currentUser?.email}</strong>
+                            {t("Registered Email:")} <strong className="text-sky-600">{email || currentUser?.email}</strong>
                           </p>
                           <p className="text-xs text-slate-500">
-                            Forgot your password? Click below to send a secure recovery link directly to your email inbox.
+                            {t("Forgot your password? Click below to send a secure recovery link directly to your email inbox.")}
                           </p>
                         </div>
 
@@ -1000,7 +1002,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           className="w-full h-10 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs rounded-xl cursor-pointer flex items-center justify-center gap-2"
                         >
                           <Key className="size-4" />
-                          <span>{isSendingResetEmail ? "Sending Reset Link..." : "Send Password Reset Link to Email"}</span>
+                          <span>{isSendingResetEmail ? t("Sending Reset Link...") : t("Send Password Reset Link to Email")}</span>
                         </Button>
                       </div>
                     )}
@@ -1012,8 +1014,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "preferences" && (
                 <div className="space-y-6 max-w-3xl text-xs">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 mb-1">Travel Style</h3>
-                    <p className="text-slate-500 mb-3">Controls how the trip planner plans your daily pace and itinerary complexity.</p>
+                    <h3 className="text-base font-bold text-slate-900 mb-1">{t("Travel Style")}</h3>
+                    <p className="text-slate-500 mb-3">{t("Controls how the trip planner plans your daily pace and itinerary complexity.")}</p>
                     <div className="grid grid-cols-3 gap-3">
                       {(["Relaxed", "Balanced", "Adventure"] as const).map((style) => (
                         <button
@@ -1033,7 +1035,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 mb-1">Preferred Transport</h3>
+                    <h3 className="text-base font-bold text-slate-900 mb-1">{t("Preferred Transport")}</h3>
                     <div className="flex flex-wrap gap-2 mt-2">
                       {["Car", "Bike", "Public transport", "Walking"].map((t) => {
                         const checked = transportMode.includes(t);
@@ -1056,7 +1058,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   </div>
 
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 mb-1">Interest Themes (11 Categories)</h3>
+                    <h3 className="text-base font-bold text-slate-900 mb-1">{t("Interest Themes (11 Categories)")}</h3>
                     <div className="flex flex-wrap gap-2 mt-2">
                       {[
                         "Beaches",
@@ -1097,11 +1099,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <div className="space-y-6 max-w-3xl">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900">My Collections & Favorites</h3>
-                      <p className="text-xs text-slate-500">Places and attractions you have bookmarked across Tamil Nadu</p>
+                      <h3 className="text-base font-bold text-slate-900">{t("My Collections & Favorites")}</h3>
+                      <p className="text-xs text-slate-500">{t("Places and attractions you have bookmarked across Tamil Nadu")}</p>
                     </div>
                     <span className="px-3 py-1 rounded-full bg-sky-500/20 text-sky-600 text-xs font-mono font-bold">
-                      {savedPlaces.length} Saved
+                      {savedPlaces.length} {t("Saved")}
                     </span>
                   </div>
 
@@ -1111,9 +1113,9 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         <Bookmark className="size-7" />
                       </div>
                       <div className="max-w-md mx-auto">
-                        <h4 className="text-sm font-bold text-slate-900">No saved places or collections yet</h4>
+                        <h4 className="text-sm font-bold text-slate-900">{t("No saved places or collections yet")}</h4>
                         <p className="text-xs text-slate-500 mt-1">
-                          Click the bookmark icon on any destination, hill station, or waterfall across ExploreTN to save it here!
+                          {t("Click the bookmark icon on any destination, hill station, or waterfall across ExploreTN to save it here!")}
                         </p>
                       </div>
                       <div>
@@ -1123,7 +1125,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition"
                         >
                           <Compass className="size-4" />
-                          <span>Explore Places & Destinations →</span>
+                          <span>{t("Explore Places & Destinations →")}</span>
                         </a>
                       </div>
                     </div>
@@ -1144,20 +1146,20 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                     onClick={onClose}
                                     className="font-bold text-slate-900 text-sm hover:text-sky-600 truncate block transition"
                                   >
-                                    {place.name}
+                                    {t(place.name)}
                                   </a>
                                   <p className="text-xs text-slate-500 mt-0.5 font-mono">
-                                    {place.category} • {place.district}
+                                    {t(place.category)} • {t(place.district)}
                                   </p>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => {
                                     removeSavedPlace(place.id);
-                                    toast.success(`Removed ${place.name} from saved collections`);
+                                    toast.success(t("Removed {name} from saved collections", { name: place.name }));
                                   }}
                                   className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer shrink-0"
-                                  title="Remove from saved"
+                                  title={t("Remove from saved")}
                                 >
                                   <Trash2 className="size-4" />
                                 </button>
@@ -1169,14 +1171,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                   onClick={onClose}
                                   className="flex-1 py-1.5 text-center rounded-xl bg-sky-50 hover:bg-sky-100 text-slate-700 font-bold transition"
                                 >
-                                  View Place
+                                  {t("View Place")}
                                 </a>
                                 <a
                                   href={`/map?destination=${encodeURIComponent(place.name)}`}
                                   onClick={onClose}
                                   className="flex-1 py-1.5 text-center rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 font-bold border border-sky-500/20 transition"
                                 >
-                                  Plan Route
+                                  {t("Plan Route")}
                                 </a>
                               </div>
                             </div>
@@ -1191,7 +1193,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground hover:bg-primary/90 transition"
                         >
                           <Bookmark className="size-4" />
-                          <span>Open Full Saved Places & Collections Page ({savedPlaces.length}) →</span>
+                          <span>{t("Open Full Saved Places & Collections Page (")}{savedPlaces.length}) →</span>
                         </a>
                       </div>
                     </div>
@@ -1204,36 +1206,36 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Default Trip Duration</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Default Trip Duration")}</label>
                       <select
                         value={defaultDuration}
                         onChange={(e) => setDefaultDuration(Number(e.target.value))}
                         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 font-mono"
                       >
-                        <option value={1}>1 Day</option>
-                        <option value={2}>2 Days</option>
-                        <option value={3}>3 Days (Recommended)</option>
-                        <option value={5}>5 Days</option>
-                        <option value={7}>7 Days</option>
+                        <option value={1}>{t("1 Day")}</option>
+                        <option value={2}>{t("2 Days")}</option>
+                        <option value={3}>{t("3 Days (Recommended)")}</option>
+                        <option value={5}>{t("5 Days")}</option>
+                        <option value={7}>{t("7 Days")}</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Default Travel Mode</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Default Travel Mode")}</label>
                       <select
                         value={defaultMode}
                         onChange={(e) => setDefaultMode(e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900 font-mono"
                       >
-                        <option value="Car">Car / SUV</option>
-                        <option value="Bike">Motorcycle</option>
-                        <option value="Bus">Public Bus</option>
+                        <option value="Car">{t("Car / SUV")}</option>
+                        <option value="Bike">{t("Motorcycle")}</option>
+                        <option value="Bus">{t("Public Bus")}</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 mb-2">Avoid Parameters</h4>
+                    <h4 className="font-bold text-slate-900 mb-2">{t("Avoid Parameters")}</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {["Toll roads", "Unpaved roads", "Difficult ghat roads", "Highways"].map((opt) => {
                         const checked = aiAvoidOptions.includes(opt);
@@ -1246,7 +1248,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               checked ? "border-amber-500 bg-amber-500/10 text-amber-700" : "border-slate-200 bg-slate-100 text-slate-500"
                             }`}
                           >
-                            {checked ? "☑" : "☐"} Avoid {opt}
+                            {checked ? "☑" : "☐"} {t("Avoid")} {t(opt)}
                           </button>
                         );
                       })}
@@ -1254,7 +1256,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 mb-2">Prefer Parameters</h4>
+                    <h4 className="font-bold text-slate-900 mb-2">{t("Prefer Parameters")}</h4>
                     <div className="grid grid-cols-2 gap-2">
                       {["Scenic routes", "Tourist attractions", "Food stops", "Viewpoints", "Less crowded places"].map((opt) => {
                         const checked = aiPreferOptions.includes(opt);
@@ -1267,7 +1269,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               checked ? "border-sky-500 bg-sky-500/10 text-sky-600" : "border-slate-200 bg-slate-100 text-slate-500"
                             }`}
                           >
-                            {checked ? "☑" : "☐"} Prefer {opt}
+                            {checked ? "☑" : "☐"} {t("Prefer")} {t(opt)}
                           </button>
                         );
                       })}
@@ -1284,7 +1286,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "map_prefs" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 mb-2">Default Map View</h3>
+                    <h3 className="text-base font-bold text-slate-900 mb-2">{t("Default Map View")}</h3>
                     <div className="grid grid-cols-3 gap-3">
                       {(["Standard", "Satellite", "Terrain"] as const).map((style) => (
                         <button
@@ -1306,7 +1308,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {/* TAB 8: SAFETY ALERTS */}
               {activeTab === "safety_alerts" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
-                  <h3 className="text-base font-bold text-slate-900">Safety Alert Subscriptions</h3>
+                  <h3 className="text-base font-bold text-slate-900">{t("Safety Alert Subscriptions")}</h3>
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       "Ghat road warnings",
@@ -1338,17 +1340,17 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "location_privacy" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Device Location & Privacy Settings</h3>
+                    <h3 className="text-base font-bold text-slate-900">{t("Device Location & Privacy Settings")}</h3>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Configure your starting origin, live GPS detection, and location sharing preferences for routes and weather alerts.
+                      {t("Configure your starting origin, live GPS detection, and location sharing preferences for routes and weather alerts.")}
                     </p>
                   </div>
 
                   {/* Location Access Toggle */}
                   <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center">
                     <div>
-                      <p className="font-bold text-slate-900">Allow Device Location Access</p>
-                      <p className="text-slate-500 text-xs">Used for nearby places, start origin routing, and ghat safety warnings.</p>
+                      <p className="font-bold text-slate-900">{t("Allow Device Location Access")}</p>
+                      <p className="text-slate-500 text-xs">{t("Used for nearby places, start origin routing, and ghat safety warnings.")}</p>
                     </div>
                     <button
                       type="button"
@@ -1356,7 +1358,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         const newEnabled = !userLoc.enabled;
                         saveStoredUserLocation({ enabled: newEnabled });
                         setUserLoc((prev) => ({ ...prev, enabled: newEnabled }));
-                        toast.success(`Device Location Access ${newEnabled ? "Enabled" : "Disabled"}`);
+                        toast.success(t("Device Location Access {Disabled}", { Disabled: newEnabled ? "Enabled" : "Disabled" }));
                       }}
                       className={`px-4 py-1.5 rounded-full font-bold transition text-xs cursor-pointer ${
                         userLoc.enabled
@@ -1364,7 +1366,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           : "bg-sky-50 text-slate-500 border border-slate-300"
                       }`}
                     >
-                      {userLoc.enabled ? "✓ Enabled" : "Disabled"}
+                      {userLoc.enabled ? t("✓ Enabled") : t("Disabled")}
                     </button>
                   </div>
 
@@ -1372,8 +1374,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <p className="font-bold text-slate-900">Current Base Location</p>
-                        <p className="text-slate-500 text-xs">Used as the default starting origin for district routes and AI trip planning.</p>
+                        <p className="font-bold text-slate-900">{t("Current Base Location")}</p>
+                        <p className="text-slate-500 text-xs">{t("Used as the default starting origin for district routes and AI trip planning.")}</p>
                       </div>
                       <button
                         type="button"
@@ -1384,9 +1386,9 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                             const res = await detectBrowserGPSLocation();
                             setUserLoc(getStoredUserLocation());
                             setBaseCityInput(res.city);
-                            toast.success(`Live GPS Detected: ${res.city}`);
+                            toast.success(t("Live GPS Detected: {city}", { city: res.city }));
                           } catch (err: any) {
-                            toast.error(err?.message || "Failed to detect live GPS location.");
+                            toast.error(t(err?.message) || t("Failed to detect live GPS location."));
                           } finally {
                             setIsDetectingGps(false);
                           }
@@ -1394,7 +1396,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground font-bold hover:bg-primary/90 transition text-xs cursor-pointer shrink-0"
                       >
                         <MapPin className="size-3.5" />
-                        <span>{isDetectingGps ? "Detecting Live GPS..." : "Detect Live GPS Location"}</span>
+                        <span>{isDetectingGps ? t("Detecting Live GPS...") : t("Detect Live GPS Location")}</span>
                       </button>
                     </div>
 
@@ -1403,7 +1405,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         type="text"
                         value={baseCityInput}
                         onChange={(e) => setBaseCityInput(e.target.value)}
-                        placeholder="e.g. Madurai, Tamil Nadu or Chennai, Tamil Nadu"
+                        placeholder={t("e.g. Madurai, Tamil Nadu or Chennai, Tamil Nadu")}
                         className="flex-1 rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-900 focus:border-sky-500 focus:outline-none"
                       />
                       <button
@@ -1411,17 +1413,17 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         onClick={() => {
                           saveStoredUserLocation({ city: baseCityInput, enabled: true });
                           setUserLoc(getStoredUserLocation());
-                          toast.success(`Base location updated to ${baseCityInput}`);
+                          toast.success(t("Base location updated to {baseCityInput}", { baseCityInput }));
                         }}
                         className="px-4 py-3 rounded-xl bg-sky-50 text-sky-600 border border-sky-500/30 font-bold hover:bg-sky-100 transition"
                       >
-                        Save Base City
+                        {t("Save Base City")}
                       </button>
                     </div>
 
                     {userLoc.coords && (
                       <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono text-slate-500">
-                        <span>LATITUDE / LONGITUDE</span>
+                        <span>{t("LATITUDE / LONGITUDE")}</span>
                         <span className="text-sky-600 font-bold">
                           {userLoc.coords.lat.toFixed(4)}° N, {userLoc.coords.lng.toFixed(4)}° E
                         </span>
@@ -1435,7 +1437,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "security" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">This device</h3>
+                    <h3 className="text-base font-bold text-slate-900">{t("This device")}</h3>
                     {currentDevice && (
                       <p className="mt-2 flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-100 p-4 font-bold text-slate-900">
                         {currentDevice.deviceType === "desktop" ? (
@@ -1446,13 +1448,13 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                         {currentDevice.deviceName} ({currentDevice.browser})
                       </p>
                     )}
-                    <p className="mt-2 text-slate-500">We can't list your other devices here yet.</p>
+                    <p className="mt-2 text-slate-500">{t("We can't list your other devices here yet.")}</p>
                   </div>
 
                   {clerkUser && <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
-                    <h3 className="text-sm font-bold text-rose-700">Delete account</h3>
+                    <h3 className="text-sm font-bold text-rose-700">{t("Delete account")}</h3>
                     <p className="text-slate-600 text-xs mt-1">
-                      Permanently deletes your ExploreTN sign-in and profile. This cannot be undone.
+                      {t("Permanently deletes your ExploreTN sign-in and profile. This cannot be undone.")}
                     </p>
                     <button
                       type="button"
@@ -1460,7 +1462,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       onClick={handleDeleteAccount}
                       className="mt-3 text-white font-bold px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-xs transition cursor-pointer"
                     >
-                      {deletingAccount ? "Deleting…" : "Delete my account"}
+                      {deletingAccount ? t("Deleting…") : t("Delete my account")}
                     </button>
                   </div>}
                 </div>
@@ -1469,15 +1471,15 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {/* TAB 11: NOTIFICATIONS */}
               {activeTab === "notifications" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
-                  <h3 className="text-base font-bold text-slate-900">Granular Notification Channels</h3>
+                  <h3 className="text-base font-bold text-slate-900">{t("Granular Notification Channels")}</h3>
                   <div className="flex gap-4">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={channels.push} onChange={(e) => setChannels({ ...channels, push: e.target.checked })} />
-                      Push Notifications
+                      {t("Push Notifications")}
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={channels.email} onChange={(e) => setChannels({ ...channels, email: e.target.checked })} />
-                      Email Bulletins
+                      {t("Email Bulletins")}
                     </label>
                   </div>
                 </div>
@@ -1488,26 +1490,26 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Display Language</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Display Language")}</label>
                       <select
                         value={language}
                         onChange={(e) => setLanguage(e.target.value)}
                         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900"
                       >
-                        <option value="English">English</option>
-                        <option value="Tamil">தமிழ் (Tamil)</option>
+                        <option value="English">{t("English")}</option>
+                        <option value="Tamil">{t("தமிழ் (Tamil)")}</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block text-slate-500 mb-1 font-bold">Distance Units</label>
+                      <label className="block text-slate-500 mb-1 font-bold">{t("Distance Units")}</label>
                       <select
                         value={unitDistance}
                         onChange={(e) => setUnitDistance(e.target.value as any)}
                         className="w-full rounded-xl border border-slate-200 bg-white p-3 text-slate-900"
                       >
-                        <option value="Kilometers">Kilometers (km)</option>
-                        <option value="Miles">Miles (mi)</option>
+                        <option value="Kilometers">{t("Kilometers (km)")}</option>
+                        <option value="Miles">{t("Miles (mi)")}</option>
                       </select>
                     </div>
                   </div>
@@ -1518,9 +1520,9 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "connected_accounts" && (
                 <div className="space-y-6 max-w-3xl text-xs font-sans">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">Social & External Accounts</h3>
+                    <h3 className="text-base font-bold text-slate-900">{t("Social & External Accounts")}</h3>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Connect your Apple account to enable 1-click login and cross-device sync.
+                      {t("Connect your Apple account to enable 1-click login and cross-device sync.")}
                     </p>
                   </div>
 
@@ -1538,17 +1540,17 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <div className="flex items-center gap-3">
                             <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-slate-900 font-bold">G</span>
                             <div>
-                              <p className="font-bold text-slate-900">Google Account</p>
+                              <p className="font-bold text-slate-900">{t("Google Account")}</p>
                               <p className="text-slate-500 text-xs">
                                 {isGoogleConnected && currentUser?.email
-                                  ? `Linked to ${currentUser.email}`
-                                  : "Not connected"}
+                                  ? t("Linked to {email}", { email: currentUser.email })
+                                  : t("Not connected")}
                               </p>
                             </div>
                           </div>
                           {isGoogleConnected ? (
                             <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs">
-                              ✓ Connected
+                              {t("✓ Connected")}
                             </span>
                           ) : (
                             <button
@@ -1556,7 +1558,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                               onClick={() => clerk.openUserProfile()}
                               className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-900 font-bold text-xs hover:bg-white hover:text-black transition cursor-pointer"
                             >
-                              Connect Google
+                              {t("Connect Google")}
                             </button>
                           )}
                         </div>
@@ -1572,27 +1574,27 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           <div className="flex items-center gap-3">
                             <span className="grid size-9 place-items-center rounded-xl bg-white/10 text-slate-900 font-bold"></span>
                             <div>
-                              <p className="font-bold text-slate-900">Apple ID</p>
+                              <p className="font-bold text-slate-900">{t("Apple ID")}</p>
                               <p className="text-slate-500 text-xs">
                                 {isAppleConnected && currentUser?.email
-                                  ? `Linked to ${currentUser.email}`
-                                  : "Not connected"}
+                                  ? t("Linked to {email}", { email: currentUser.email })
+                                  : t("Not connected")}
                               </p>
                             </div>
                           </div>
                           {isAppleConnected ? (
                             <span className="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 font-bold text-xs">
-                              ✓ Connected
+                              {t("✓ Connected")}
                             </span>
                           ) : (
                             <button
                               type="button"
                               onClick={() => {
-                                toast.info("Apple Sign-In is coming soon in an upcoming update.");
+                                toast.info(t("Apple Sign-In is coming soon in an upcoming update."));
                               }}
                               className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-500 font-medium text-xs hover:text-slate-900 transition cursor-pointer"
                             >
-                              Not Connected
+                              {t("Not Connected")}
                             </button>
                           )}
                         </div>
@@ -1606,7 +1608,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               {activeTab === "help" && (
                 <div className="p-8 text-center border border-slate-200 rounded-3xl bg-slate-100/60 text-xs space-y-3">
                   <HelpCircle className="size-8 text-sky-600 mx-auto" />
-                  <p className="font-bold text-slate-900">Need assistance with your ExploreTN trip?</p>
+                  <p className="font-bold text-slate-900">{t("Need assistance with your ExploreTN trip?")}</p>
                   <Button
                     onClick={() => {
                       onClose();
@@ -1614,7 +1616,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     }}
                     className="bg-primary text-primary-foreground font-bold"
                   >
-                    Contact Travel Helpdesk
+                    {t("Contact Travel Helpdesk")}
                   </Button>
                 </div>
               )}

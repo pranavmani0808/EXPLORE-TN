@@ -171,7 +171,7 @@ function SourceLink({ href }: { href: string }) {
       rel="noreferrer"
       className={`inline-flex min-h-11 items-center gap-1 font-semibold ${LINK}`}
     >
-      {t("Source:")} Wikipedia <ArrowUpRight className="size-4" aria-hidden />
+      {t("Source:")} {t("Wikipedia")} <ArrowUpRight className="size-4" aria-hidden />
     </a>
   );
 }

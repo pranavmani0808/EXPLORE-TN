@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Command as CommandPrimitive } from "cmdk";
 import { Building2, Landmark, MapPin, Search, X } from "lucide-react";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { INTERESTS } from "@/lib/interests";
 import { findPincode, readPincode } from "@/lib/pincodes";
 import { placesCatalogue } from "@/lib/supabase-places-service";
@@ -68,6 +68,7 @@ export function SearchPanel({
 }
 
 function SearchBox({ close }: { close: () => void }) {
+  const t = useT();
   const navigate = useNavigate();
   const { lang } = useLang();
   const ta = lang === "ta";
@@ -142,7 +143,7 @@ function SearchBox({ close }: { close: () => void }) {
   };
 
   const popular = (
-    <CommandPrimitive.Group heading={ta ? "பிரபலமான ஊர்கள்" : "Popular towns"} className={GROUP}>
+    <CommandPrimitive.Group heading={ta ? "பிரபலமான ஊர்கள்" : t("Popular towns")} className={GROUP}>
       {QUICK_PICKS.map((p) => (
         <CommandPrimitive.Item
           key={p.town}
@@ -151,7 +152,7 @@ function SearchBox({ close }: { close: () => void }) {
           className={ITEM}
         >
           <MapPin className="size-5 shrink-0 text-primary" aria-hidden />
-          {ta ? p.ta : p.town}
+          {ta ? p.ta : t(p.town)}
         </CommandPrimitive.Item>
       ))}
     </CommandPrimitive.Group>
@@ -162,12 +163,12 @@ function SearchBox({ close }: { close: () => void }) {
       shouldFilter={false}
       value={marked}
       onValueChange={setMarked}
-      label={ta ? "தேடல்" : "Search"}
+      label={ta ? "தேடல்" : t("Search")}
       loop
       lang={lang}
     >
       <DialogPrimitive.Title className="sr-only">
-        {ta ? "ஊர் அல்லது இடத்தைத் தேடுக" : "Search for a town or place"}
+        {ta ? "ஊர் அல்லது இடத்தைத் தேடுக" : t("Search for a town or place")}
       </DialogPrimitive.Title>
       <div className="flex items-center gap-2 border-b border-border py-2 pl-4 pr-2">
         <Search className="size-5 shrink-0 text-primary" aria-hidden />
@@ -176,11 +177,11 @@ function SearchBox({ close }: { close: () => void }) {
           value={text}
           onValueChange={setText}
           maxLength={80}
-          placeholder={ta ? "ஊர், இடம் அல்லது பின்கோடு" : "Type a town, place or pincode"}
+          placeholder={ta ? "ஊர், இடம் அல்லது பின்கோடு" : t("Type a town, place or pincode")}
           className="h-12 min-w-0 flex-1 bg-transparent px-1 text-base text-foreground outline-none placeholder:text-muted-foreground"
         />
         <DialogPrimitive.Close
-          aria-label={ta ? "தேடலை மூடு" : "Close search"}
+          aria-label={ta ? "தேடலை மூடு" : t("Close search")}
           className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-foreground hover:bg-secondary"
         >
           <X className="size-5" aria-hidden />
@@ -192,7 +193,7 @@ function SearchBox({ close }: { close: () => void }) {
           <>
             {popular}
             <CommandPrimitive.Group
-              heading={ta ? "விருப்பம் வாரியாக" : "By interest"}
+              heading={ta ? "விருப்பம் வாரியாக" : t("By interest")}
               className={`${GROUP} [&_[cmdk-group-items]]:grid [&_[cmdk-group-items]]:sm:grid-cols-2`}
             >
               {INTERESTS.map((i) => (
@@ -212,12 +213,12 @@ function SearchBox({ close }: { close: () => void }) {
           </>
         ) : searching && !pages.length && !towns.length ? (
           <p role="status" className="px-3 py-6 text-base text-muted-foreground">
-            {ta ? "தேடுகிறோம்..." : "Searching..."}
+            {ta ? "தேடுகிறோம்..." : t("Searching...")}
           </p>
         ) : (
           <>
             {towns.length > 0 && (
-              <CommandPrimitive.Group heading={ta ? "ஊர்கள்" : "Towns"} className={GROUP}>
+              <CommandPrimitive.Group heading={ta ? "ஊர்கள்" : t("Towns")} className={GROUP}>
                 {towns.map((t) => (
                   <Result
                     key={t.id}
@@ -229,7 +230,7 @@ function SearchBox({ close }: { close: () => void }) {
               </CommandPrimitive.Group>
             )}
             {pages.length > 0 && (
-              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : "Places to visit"} className={GROUP}>
+              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : t("Places to visit")} className={GROUP}>
                 {pages.map((p) => (
                   <Result
                     key={p.id}
@@ -244,7 +245,7 @@ function SearchBox({ close }: { close: () => void }) {
               </CommandPrimitive.Group>
             )}
             {others.length > 0 && (
-              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : "Places to visit"} className={GROUP}>
+              <CommandPrimitive.Group heading={ta ? "இடங்கள்" : t("Places to visit")} className={GROUP}>
                 {others.map((p) => (
                   <Result key={p.id} item={p} icon={Landmark} onSelect={() => openTown(p.name)} />
                 ))}
@@ -256,10 +257,10 @@ function SearchBox({ close }: { close: () => void }) {
                   {pincode
                     ? ta
                       ? `${pincode} என்ற பின்கோடு எங்களிடம் இல்லை. ஊரின் பெயரை முயலவும்.`
-                      : `We do not have the pincode ${pincode}. Try the name of the town instead.`
+                      : t("We do not have the pincode {pincode}. Try the name of the town instead.", { pincode })
                     : ta
                       ? `"${settled}" கிடைக்கவில்லை. எழுத்தைச் சரிபார்க்கவும், அல்லது அருகிலுள்ள பெரிய ஊரை முயலவும்.`
-                      : `We could not find "${settled}". Check the spelling, or try the nearest bigger town.`}
+                      : t("We could not find \"{settled}\". Check the spelling, or try the nearest bigger town.", { settled })}
                 </p>
                 {popular}
               </>
@@ -280,13 +281,14 @@ function Result({
   icon: typeof MapPin;
   onSelect: () => void;
 }) {
+  const t = useT();
   return (
     <CommandPrimitive.Item value={item.id} onSelect={onSelect} className={ITEM}>
       <Icon className="size-5 shrink-0 text-primary" aria-hidden />
       <span className="min-w-0">
-        <span className="block font-semibold">{item.name}</span>
+        <span className="block font-semibold">{t(item.name)}</span>
         {item.sublabel && (
-          <span className="block text-sm text-muted-foreground">{item.sublabel}</span>
+          <span className="block text-sm text-muted-foreground">{t(item.sublabel)}</span>
         )}
       </span>
     </CommandPrimitive.Item>

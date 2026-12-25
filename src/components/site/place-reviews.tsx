@@ -1,3 +1,4 @@
+import { useT } from "@/hooks/use-lang";
 import { useEffect, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Star } from "lucide-react";
@@ -7,6 +8,7 @@ import { fetchCommunityPosts, postDate, sendCommunityPost } from "@/lib/communit
 
 /** Reviews written by signed-in visitors and approved in Admin. Nothing is made up when there are none. */
 export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
+  const t = useT();
   const { requireAuth, user } = useAuthGuard();
   const reviews = useQuery({
     queryKey: ["reviews", slug],
@@ -54,11 +56,11 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
 
   const list = reviews.data ?? [];
   return (
-    <GuideSection id="reviews" title="Reviews from visitors">
+    <GuideSection id="reviews" title={t("Reviews from visitors")}>
       {reviews.isPending ? (
-        <p className="text-body text-slate-600">Loading reviews</p>
+        <p className="text-body text-slate-600">{t("Loading reviews")}</p>
       ) : list.length === 0 ? (
-        <p className="text-body text-slate-700">No reviews yet</p>
+        <p className="text-body text-slate-700">{t("No reviews yet")}</p>
       ) : (
         <ul className="max-w-2xl divide-y divide-sky-100">
           {list.map((r) => (
@@ -68,7 +70,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
                 {r.rating && (
                   <span
                     role="img"
-                    aria-label={`${r.rating} out of 5 stars`}
+                    aria-label={t("{rating} out of 5 stars", { rating: r.rating })}
                     className="flex text-amber-500"
                   >
                     {Array.from({ length: r.rating }, (_, i) => (
@@ -89,7 +91,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
       {open ? (
         <form onSubmit={send} className="mt-5 max-w-xl space-y-4">
           <fieldset>
-            <legend className="text-sm font-medium">Your rating</legend>
+            <legend className="text-sm font-medium">{t("Your rating")}</legend>
             <div className="mt-1 flex">
               {[1, 2, 3, 4, 5].map((n) => (
                 <label
@@ -103,7 +105,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
                     checked={rating === n}
                     onChange={() => setRating(n)}
                     className="sr-only"
-                    aria-label={n === 1 ? "1 star" : `${n} stars`}
+                    aria-label={n === 1 ? t("1 star") : t("{n} stars", { n })}
                   />
                   <Star
                     className={`size-7 ${n <= rating ? "fill-amber-400 text-amber-500" : "text-slate-400"}`}
@@ -115,7 +117,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
           </fieldset>
           <div>
             <label htmlFor="review-text" className="text-sm font-medium">
-              Your review
+              {t("Your review")}
             </label>
             <textarea
               id="review-text"
@@ -124,7 +126,7 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
               maxLength={2000}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="Road, parking, crowd or timings on the day you went"
+              placeholder={t("Road, parking, crowd or timings on the day you went")}
               className={`mt-1 w-full rounded-xl border border-slate-300 bg-white p-3 text-body placeholder:text-slate-500 ${FOCUS}`}
             />
           </div>
@@ -134,14 +136,14 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
               disabled={sending || !text.trim()}
               className={`inline-flex min-h-11 items-center rounded-xl bg-[#0670B8] px-5 text-button font-semibold text-white transition-colors enabled:hover:bg-[#055A94] disabled:bg-slate-200 disabled:text-slate-600 ${FOCUS}`}
             >
-              {sending ? "Sending" : "Send review"}
+              {sending ? t("Sending") : t("Send review")}
             </button>
             <button
               type="button"
               onClick={() => setOpen(false)}
               className={`min-h-11 rounded-xl px-4 text-button font-semibold text-[#0670B8] hover:bg-sky-50 ${FOCUS}`}
             >
-              Cancel
+              {t("Cancel")}
             </button>
           </div>
         </form>
@@ -156,14 +158,14 @@ export function PlaceReviews({ slug, name }: { slug: string; name: string }) {
           }
           className={`mt-5 inline-flex min-h-11 items-center rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] transition-colors hover:bg-sky-50 ${FOCUS}`}
         >
-          Write a review
+          {t("Write a review")}
         </button>
       )}
       <p
         role="status"
         className={`mt-3 text-sm ${message && !message.ok ? "text-rose-700" : "text-slate-700"}`}
       >
-        {message?.text}
+        {t(message?.text)}
       </p>
     </GuideSection>
   );

@@ -119,10 +119,10 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
                       </span>
                       <span className="min-w-0">
                         <span className="block font-bold text-slate-900">{nameOf(s)}</span>
-                        <span className="block text-xs text-slate-600">{s.district}</span>
+                        <span className="block text-xs text-slate-600">{t(s.district)}</span>
                         {s.tagline && (
                           <span className="mt-0.5 line-clamp-1 text-sm text-slate-700">
-                            {s.tagline}
+                            {t(s.tagline)}
                           </span>
                         )}
                       </span>
@@ -191,7 +191,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
               <div className="flex-1 space-y-1.5 p-5">
                 <p className="text-sm font-semibold text-sky-800">
                   {i + 1}
-                  {s.label && ` · ${s.label}`}
+                  {s.label && ` · ${t(s.label)}`}
                 </p>
                 <h3 className="text-lg font-bold leading-snug">
                   {s.slug ? (
@@ -209,10 +209,10 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
                 <StateTag state={s.state} />
                 {s.district && (
                   <p className="flex items-center gap-1.5 text-sm text-slate-600">
-                    <MapPin className="size-4" aria-hidden /> {s.district}
+                    <MapPin className="size-4" aria-hidden /> {t(s.district)}
                   </p>
                 )}
-                {s.tagline && <p className="line-clamp-2 text-sm text-slate-700">{s.tagline}</p>}
+                {s.tagline && <p className="line-clamp-2 text-sm text-slate-700">{t(s.tagline)}</p>}
               </div>
             </li>
           ))}

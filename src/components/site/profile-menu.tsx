@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useLang } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import { isAdminUser } from "@/lib/auth-rbac";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 
@@ -29,6 +29,7 @@ export function ProfileMenu({
   children: ReactNode;
   side?: "top" | "bottom";
 }) {
+  const t = useT();
   const { user, openAuthModal, logout } = useAuthGuard();
   const { lang } = useLang();
   const [alertsOpen, setAlertsOpen] = useState(false);
@@ -62,24 +63,24 @@ export function ProfileMenu({
           <DropdownMenuItem asChild className={ITEM}>
             <Link to="/saved">
               <Bookmark className="text-primary" aria-hidden />
-              {ta ? "சேமித்த இடங்கள்" : "Saved places"}
+              {ta ? "சேமித்த இடங்கள்" : t("Saved places")}
             </Link>
           </DropdownMenuItem>
           <DropdownMenuItem className={ITEM} onSelect={() => setAlertsOpen(true)}>
             <Bell className="text-primary" aria-hidden />
-            {ta ? "பயண எச்சரிக்கைகள்" : "Travel alerts"}
+            {ta ? "பயண எச்சரிக்கைகள்" : t("Travel alerts")}
           </DropdownMenuItem>
           <DropdownMenuItem asChild className={ITEM}>
             <Link to="/settings">
               <Settings className="text-primary" aria-hidden />
-              {ta ? "அமைப்புகள்" : "Settings"}
+              {ta ? "அமைப்புகள்" : t("Settings")}
             </Link>
           </DropdownMenuItem>
           {isAdminUser(user) && (
             <DropdownMenuItem asChild className={ITEM}>
               <Link to="/admin">
                 <LayoutDashboard className="text-primary" aria-hidden />
-                Admin
+                {t("Admin")}
               </Link>
             </DropdownMenuItem>
           )}
@@ -87,12 +88,12 @@ export function ProfileMenu({
           {user ? (
             <DropdownMenuItem className={ITEM} onSelect={handleLogOut}>
               <LogOut className="text-muted-foreground" aria-hidden />
-              {ta ? "வெளியேறு" : "Log out"}
+              {ta ? "வெளியேறு" : t("Log out")}
             </DropdownMenuItem>
           ) : (
             <DropdownMenuItem className={ITEM} onSelect={() => openAuthModal()}>
               <LogIn className="text-muted-foreground" aria-hidden />
-              {ta ? "உள்நுழை" : "Sign in"}
+              {ta ? "உள்நுழை" : t("Sign in")}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
@@ -101,10 +102,9 @@ export function ProfileMenu({
       <Dialog open={alertsOpen} onOpenChange={setAlertsOpen}>
         <DialogContent className="max-w-[calc(100%-2rem)] rounded-2xl sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Travel alerts</DialogTitle>
+            <DialogTitle>{t("Travel alerts")}</DialogTitle>
             <DialogDescription className="text-base">
-              No alerts right now. ExploreTN does not have a live alert source yet, so check the
-              official forecast before a hill or coast trip.
+              {t("No alerts right now. ExploreTN does not have a live alert source yet, so check the official forecast before a hill or coast trip.")}
             </DialogDescription>
           </DialogHeader>
           <a
@@ -113,7 +113,7 @@ export function ProfileMenu({
             rel="noreferrer"
             className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
           >
-            India Meteorological Department (opens in a new tab)
+            {t("India Meteorological Department (opens in a new tab)")}
           </a>
         </DialogContent>
       </Dialog>
