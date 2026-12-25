@@ -7,6 +7,7 @@
  */
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { clerkClient } from "@clerk/tanstack-react-start/server";
+import { isBlocked } from "./account-rows";
 
 let adminClient: SupabaseClient | null = null;
 
@@ -57,8 +58,10 @@ export async function verifySession(request: Request): Promise<VerifiedSession |
     const userId = state.toAuth()?.userId;
     if (!state.isAuthenticated || !userId) return null;
     const user = await client.users.getUser(userId);
-    const email = user.primaryEmailAddress?.emailAddress?.toLowerCase();
-    if (!email) return null;
+    // Accounts are matched to older rows by email, so only a verified address counts.
+    const primary = user.primaryEmailAddress;
+    if (primary?.verification?.status !== "verified") return null;
+    const email = primary.emailAddress.toLowerCase();
     return { userId, email };
   } catch {
     return null;
@@ -81,15 +84,18 @@ export async function verifySignedIn(request: Request): Promise<string | null> {
 /**
  * Resolve the platform role for a user from public.users.
  * Matches on the Clerk user id first, then falls back to email for legacy rows
- * that were created with synthetic ids.
+ * that were created with other ids. A suspended account has no role.
  */
 export async function getUserRole(userId: string, email?: string): Promise<string | null> {
   try {
     const admin = getSupabaseAdminClient();
-    const query = admin.from("users").select("role, status").eq("id", userId);
-    if (email) query.or(`email.eq.${email}`);
-    const { data } = await query.maybeSingle();
-    return data?.role ?? null;
+    const columns = "role, status, suspended_until";
+    let { data } = await admin.from("users").select(columns).eq("id", userId).maybeSingle();
+    if (!data && email) {
+      ({ data } = await admin.from("users").select(columns).eq("email", email).maybeSingle());
+    }
+    if (!data || isBlocked(data) || data.status === "deleted") return null;
+    return data.role ?? null;
   } catch {
     return null;
   }

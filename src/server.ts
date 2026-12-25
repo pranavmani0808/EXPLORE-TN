@@ -32,6 +32,8 @@ import { countGuestPlan, guestTicket, spendGuestTicket } from "./lib/ai/guest-pl
 import { handleCommunityPost } from "./lib/community.server";
 import { COMMUNITY_PATH } from "./lib/community";
 import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
+import { isBlocked } from "./lib/security/account-rows";
+import { buildUserExport } from "./lib/user-export.server";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
@@ -215,13 +217,15 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         const email = verified.email;
         const name = user.name || email.split("@")[0] || "Explorer User";
 
-        const { data: existingUser } = await supabaseAdmin
+        const { data: existingUser, error: lookupError } = await supabaseAdmin
           .from("users")
-          .select("id, email, name, role, status")
+          .select("id, email, name, avatar_url, role, status, suspended_until")
           .eq("email", email)
           .maybeSingle();
+        // Going on without the row would rewrite its role to "explorer".
+        if (lookupError) throw new Error(lookupError.message);
 
-        if (existingUser && (existingUser.status === "suspended" || existingUser.status === "blocked")) {
+        if (existingUser && isBlocked(existingUser)) {
           return new Response(
             JSON.stringify({
               exists: true,
@@ -243,10 +247,17 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           );
         }
 
-        // The caller already holds a verified Supabase session, so their auth
-        // user exists. Keep the existing row id (legacy rows use synthetic ids)
-        // to avoid primary-key changes on referenced rows.
-        const targetId = existingUser?.id || verified.userId;
+        // Row level security matches rows on the Clerk user id, so move an older row
+        // to it. The database refuses while other rows still point at the old id
+        // (until the ON UPDATE CASCADE migration is applied); then keep the old id.
+        let targetId: string = existingUser?.id || verified.userId;
+        if (targetId !== verified.userId) {
+          const { error: rekeyError } = await supabaseAdmin
+            .from("users")
+            .update({ id: verified.userId })
+            .eq("id", targetId);
+          if (!rekeyError) targetId = verified.userId;
+        }
 
         const { data: savedUser, error: userError } = await supabaseAdmin
           .from("users")
@@ -254,8 +265,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
             {
               id: targetId,
               email: email,
-              name: name,
-              avatar_url: user.avatar || "",
+              name: user.name || existingUser?.name || name,
+              avatar_url: user.avatar?.startsWith("https://")
+                ? user.avatar
+                : existingUser?.avatar_url || "",
               role: role,
               status: "active",
               updated_at: new Date().toISOString(),
@@ -266,8 +279,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           .single();
 
         if (userError) {
+          console.error("[user:sync]", userError.message);
+          reportServerError(userError, "user:sync");
           return new Response(
-            JSON.stringify({ error: userError.message }),
+            JSON.stringify({ error: "Could not save your profile" }),
             { status: 500, headers: { "Content-Type": "application/json" } }
           );
         }
@@ -284,7 +299,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
                 preferred_language: "en",
                 updated_at: new Date().toISOString(),
               },
-              { onConflict: "user_id" }
+              { onConflict: "user_id", ignoreDuplicates: true }
             );
         } catch (profileErr) {
           console.warn("[User Sync API] profile upsert warning:", profileErr);
@@ -302,7 +317,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
                 last_active_at: new Date().toISOString(),
                 updated_at: new Date().toISOString(),
               },
-              { onConflict: "user_id" }
+              { onConflict: "user_id", ignoreDuplicates: true }
             );
         } catch (statsErr) {
           console.warn("[User Sync API] stats upsert warning:", statsErr);
@@ -320,7 +335,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       } catch (err: any) {
         reportServerError(err, "user:sync");
         return new Response(
-          JSON.stringify({ error: err?.message || "Internal server error" }),
+          JSON.stringify({ error: "Internal server error" }),
           { status: 500, headers: { "Content-Type": "application/json" } }
         );
       }
@@ -705,7 +720,29 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   }
 
   
-    // 1e. Account deletion: a signed-in user deletes their own account.
+    // 1e. Data export: a signed-in user downloads their own records.
+    if (path === "/api/v1/user/export" && method === "GET") {
+      const headers = { "Content-Type": "application/json", "Cache-Control": "private, no-store" }
+      const session = await verifySession(request)
+      if (!session) return unauthorized()
+      const limit = await checkRateLimit(`user-export:${session.userId}`, { limit: 5, windowMs: 60000 })
+      if (!limit.allowed) {
+        return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), {
+          status: 429,
+          headers: { ...headers, "Retry-After": String(limit.retryAfterSeconds) },
+        })
+      }
+      try {
+        const data = await buildUserExport(getSupabaseAdminClient(), session.userId, session.email)
+        return new Response(JSON.stringify(data), { status: 200, headers })
+      } catch (err) {
+        console.error("[user:export]", err instanceof Error ? err.message : err)
+        reportServerError(err, "user:export")
+        return new Response(JSON.stringify({ error: "Could not export your data" }), { status: 500, headers })
+      }
+    }
+
+    // 1f. Account deletion: a signed-in user deletes their own account.
     // The identity comes from the verified Clerk session, never the request.
     if (path === "/api/v1/user/delete" && method === "DELETE") {
       const session = await verifySession(request)
@@ -713,14 +750,18 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
 
       const userId = session.userId
       const supabase = getSupabaseAdminClient()
-      const { error } = await supabase.from("users").update({ status: "deleted" }).eq("id", userId)
+      const { data: rows, error: findError } = await supabase.from("users").select("id").eq("email", session.email)
+      const ids = [...new Set([userId, ...(rows ?? []).map((row) => String(row.id))])]
+      const { error } = findError
+        ? { error: findError }
+        : await supabase.from("users").update({ status: "deleted" }).in("id", ids)
       if (error) {
         console.error("[user:delete]", error.message)
         reportServerError(error, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
-      await supabase.from("user_profiles").delete().eq("user_id", userId)
-      await supabase.from("user_stats").delete().eq("user_id", userId)
+      await supabase.from("user_profiles").delete().in("user_id", ids)
+      await supabase.from("user_stats").delete().in("user_id", ids)
 
       try {
         await clerkClient().users.deleteUser(userId)
