@@ -49,14 +49,14 @@ export interface ChainedAuditLogEntry {
   entityId: string;
   entityName: string;
   timestamp: string;
-  details?: string;
-  beforeData?: Record<string, any>;
-  afterData?: Record<string, any>;
+  details?: string | undefined;
+  beforeData?: Record<string, unknown> | undefined;
+  afterData?: Record<string, unknown> | undefined;
   traceId: string;
   // CAIN Non-Repudiation & Integrity fields
   previousHash: string;
   currentHash: string;
-  signature?: CryptographicSignature;
+  signature?: CryptographicSignature | undefined;
   severity: SecuritySeverity;
 }
 
@@ -67,7 +67,7 @@ export interface RecordVersionEntry {
   versionNumber: number;
   dataHash: string;
   previousHash: string;
-  data: Record<string, any>;
+  data: Record<string, unknown>;
   updatedBy: string;
   timestamp: string;
   classification: DataClassification;

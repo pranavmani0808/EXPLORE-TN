@@ -60,7 +60,15 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-const sessionsMemory = new Map<string, any>();
+interface PlannerSession {
+  conversationId: string;
+  origin: string;
+  destination: string;
+  interests: string[];
+  discoveryPhase: string;
+}
+
+const sessionsMemory = new Map<string, PlannerSession>();
 
 async function handleApiRequest(request: Request): Promise<Response | null> {
   const url = new URL(request.url);
@@ -114,9 +122,13 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           JSON.stringify({ status: "success", data: check }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         return new Response(
-          JSON.stringify({ error: { message: err?.message || "Integrity verification failed" } }),
+          JSON.stringify({
+            error: {
+              message: err instanceof Error ? err.message : "Integrity verification failed",
+            },
+          }),
           { status: 400, headers: { "Content-Type": "application/json" } }
         );
       }
@@ -130,9 +142,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           JSON.stringify({ status: "success", data: mfaConfig }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         return new Response(
-          JSON.stringify({ error: { message: err?.message || "MFA setup failed" } }),
+          JSON.stringify({
+            error: { message: err instanceof Error ? err.message : "MFA setup failed" },
+          }),
           { status: 400, headers: { "Content-Type": "application/json" } }
         );
       }
@@ -148,9 +162,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           JSON.stringify({ status: result.success ? "success" : "error", data: result }),
           { status: result.success ? 200 : 400, headers: { "Content-Type": "application/json" } }
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         return new Response(
-          JSON.stringify({ error: { message: err?.message || "MFA verification failed" } }),
+          JSON.stringify({
+            error: { message: err instanceof Error ? err.message : "MFA verification failed" },
+          }),
           { status: 400, headers: { "Content-Type": "application/json" } }
         );
       }
@@ -332,7 +348,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
-      } catch (err: any) {
+      } catch (err: unknown) {
         reportServerError(err, "user:sync");
         return new Response(
           JSON.stringify({ error: "Internal server error" }),
@@ -404,7 +420,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         JSON.stringify({ error: { message: "Places are added in the Admin console." } }),
         { status: 501, headers: { "Content-Type": "application/json" } }
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("[places:create]", err instanceof Error ? err.message : err);
       reportServerError(err, "places:create");
       return new Response(
@@ -704,7 +720,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("[planner-chat]", err instanceof Error ? err.message : err);
       reportServerError(err, "planner-chat");
       return new Response(

@@ -57,8 +57,8 @@ export async function checkRateLimit(
   options: RateLimitOptions = { limit: 60, windowMs: 60000 }
 ): Promise<RateLimitResult> {
   // Optional Upstash KV integration if configured in environment
-  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
-  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const upstashUrl = process.env["UPSTASH_REDIS_REST_URL"];
+  const upstashToken = process.env["UPSTASH_REDIS_REST_TOKEN"];
 
   if (upstashUrl && upstashToken) {
     try {

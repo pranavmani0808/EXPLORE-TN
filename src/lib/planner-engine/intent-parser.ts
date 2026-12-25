@@ -10,7 +10,7 @@ export function parseTripIntent(userPrompt: string): StructuredTripRequest {
   let originExplicitlySet = false;
 
   const originMatch = lower.match(/(?:starting\s+from|from)\s+([a-z\s]+?)(?=\s+(to|focused|via|with|for|in|on|\d+|$))/i);
-  if (originMatch) {
+  if (originMatch?.[1]) {
     const rawOrigin = originMatch[1].trim();
     if (rawOrigin.includes("chennai")) { originName = "Chennai"; originExplicitlySet = true; }
     else if (rawOrigin.includes("madurai")) { originName = "Madurai"; originExplicitlySet = true; }
@@ -58,7 +58,7 @@ export function parseTripIntent(userPrompt: string): StructuredTripRequest {
   } else {
     // Try explicit "to [destination]" pattern first on cleanedText
     const toMatch = cleanedText.match(/(?:to|in|around)\s+([a-zA-Z\s]+?)(?=\s+(starting|from|focused|via|with|for|\d+|$))/i);
-    if (toMatch && toMatch[1].trim()) {
+    if (toMatch?.[1]?.trim()) {
       const candidateStr = toMatch[1].trim();
       if (candidateStr.length > 2 && candidateStr.toLowerCase() !== originName.toLowerCase()) {
         destCandidates.push(candidateStr);
@@ -91,17 +91,13 @@ export function parseTripIntent(userPrompt: string): StructuredTripRequest {
 
   // Default origin to destination city if no explicit "from [city]" was specified
   if (!originExplicitlySet) {
-    if (destCandidates.length > 0) {
-      originName = destCandidates[0];
-    } else {
-      originName = "Chennai";
-    }
+    originName = destCandidates[0] ?? "Chennai";
   }
 
   // 3. Extract Duration (Days)
   let days = 1;
   const dayMatch = lower.match(/(\d+)\s*days?/i) || lower.match(/(one|two|three|four|five|six|seven|eight|nine|ten|15|10|5|4|3|2|1)\s*days?/i);
-  if (dayMatch) {
+  if (dayMatch?.[1]) {
     const rawVal = dayMatch[1].toLowerCase();
     if (!isNaN(parseInt(rawVal, 10))) {
       days = parseInt(rawVal, 10);
@@ -172,8 +168,9 @@ export function parseTripIntent(userPrompt: string): StructuredTripRequest {
   }
 
   const groupMatch = lower.match(/(\d+)\s*travelers?|group of (\d+)/i);
-  if (groupMatch) {
-    groupSize = parseInt(groupMatch[1] || groupMatch[2], 10);
+  const groupNum = groupMatch?.[1] || groupMatch?.[2];
+  if (groupNum) {
+    groupSize = parseInt(groupNum, 10);
     adults = groupSize;
   }
 

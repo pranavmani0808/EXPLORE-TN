@@ -85,7 +85,6 @@ import { DistrictPlacesAdminModule } from "@/components/admin/district-places-ad
 import { CategoriesManagementModule } from "@/components/admin/categories-management-module";
 import { UserManagementModal } from "@/components/admin/entity-management-modals";
 import { getLiveDashboardMetrics, DashboardMetrics } from "@/lib/dashboard-telemetry";
-import { TAMIL_NADU_DISTRICTS } from "@/lib/data/tamil-nadu-districts";
 import { getAnalyticsEvents } from "@/lib/explorer-activity";
 
 export const Route = createFileRoute("/admin")({
@@ -195,8 +194,8 @@ function AdminOperationsCenter() {
   });
   const [mapEngineKey, setMapEngineKey] = useState(() => {
     return (
-      (typeof import.meta !== "undefined" && import.meta.env?.VITE_MAPBOX_TOKEN) ||
-      (typeof process !== "undefined" && process.env?.VITE_MAPBOX_TOKEN) ||
+      (typeof import.meta !== "undefined" && import.meta.env?.["VITE_MAPBOX_TOKEN"]) ||
+      (typeof process !== "undefined" && process.env?.["VITE_MAPBOX_TOKEN"]) ||
       ""
     );
   });
@@ -1161,7 +1160,7 @@ function AdminOperationsCenter() {
                   {users.map((u) => (
                     <div key={u.id} className="py-3 flex items-center justify-between text-xs">
                       <div>
-                        <span className="font-bold text-foreground">{u.userName}</span>
+                        <span className="font-bold text-foreground">{u.name}</span>
                         <span className="text-muted-foreground ml-2">({u.email})</span>
                       </div>
                       <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">{u.role}</span>

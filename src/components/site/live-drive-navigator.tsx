@@ -82,17 +82,17 @@ import {
 type Attraction = {
   id: string;
   /** Only places with their own page on the site have a slug. */
-  slug?: string;
+  slug?: string | undefined;
   name: string;
   latitude: number;
   longitude: number;
   primaryCategory: string;
   distanceKm: number;
-  photo?: string;
+  photo?: string | undefined;
   /** Plan index to insert this place at when added as a stop (default: just before the end). */
-  insertAt?: number;
+  insertAt?: number | undefined;
   /** Text under the name in the map popup, in place of the category. */
-  detail?: string;
+  detail?: string | undefined;
 };
 
 const AMENITY_KINDS: { id: AmenityKind; label: string; icon: typeof Fuel; color: string }[] = [
@@ -118,7 +118,7 @@ const OFF_ROUTE_METRES = 60;
 const ARRIVE_METRES = 45;
 const NEAR_START_METRES = 3000;
 
-function ManeuverIcon({ step, className }: { step?: NavStep; className?: string }) {
+function ManeuverIcon({ step, className }: { step?: NavStep | undefined; className?: string }) {
   if (!step) return <ArrowUp className={className} />;
   if (step.type === "arrive") return <Flag className={className} />;
   if (step.type === "roundabout" || step.type === "rotary")
@@ -145,14 +145,30 @@ function pointAt(route: NavRoute, along: number): { p: [number, number]; idx: nu
   let hi = cum.length - 1;
   while (lo < hi - 1) {
     const mid = (lo + hi) >> 1;
-    if (cum[mid] <= along) lo = mid;
+    if ((cum[mid] ?? 0) <= along) lo = mid;
     else hi = mid;
   }
-  const seg = Math.max(1e-6, cum[hi] - cum[lo]);
-  const t = Math.max(0, Math.min(1, (along - cum[lo]) / seg));
-  const [a, b] = [coords[lo], coords[hi]];
+  const cumLo = cum[lo] ?? 0;
+  const cumHi = cum[hi] ?? cumLo;
+  const seg = Math.max(1e-6, cumHi - cumLo);
+  const t = Math.max(0, Math.min(1, (along - cumLo) / seg));
+  const a = coords[lo] ?? [0, 0];
+  const b = coords[hi] ?? a;
   return { p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], idx: lo };
 }
+
+type DriveLayers = {
+  road?: Leaflet.TileLayer | undefined;
+  sat?: Leaflet.TileLayer | undefined;
+  stops?: Leaflet.LayerGroup | undefined;
+  amenities?: Leaflet.LayerGroup | undefined;
+  passed?: Leaflet.Polyline | undefined;
+  casing?: Leaflet.Polyline | undefined;
+  line?: Leaflet.Polyline | undefined;
+  acc?: Leaflet.Circle | undefined;
+  me?: Leaflet.Marker | undefined;
+  focus?: Leaflet.Marker | undefined;
+};
 
 export function LiveDriveNavigator({
   plan: initialPlan,
@@ -172,8 +188,7 @@ export function LiveDriveNavigator({
   const mapRef = useRef<LeafletMap | null>(null);
   const Lref = useRef<typeof Leaflet | null>(null);
   // Leaflet layers kept between renders (tile layers, route lines, markers).
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const layers = useRef<Record<string, any>>({});
+  const layers = useRef<DriveLayers>({});
   const [mapReady, setMapReady] = useState(false);
 
   const [route, setRoute] = useState<NavRoute | null>(null);
@@ -267,7 +282,8 @@ export function LiveDriveNavigator({
 
   // First route: from the planned start, so the trip shows while GPS warms up.
   useEffect(() => {
-    if (plan.length >= 2) buildRoute([plan[0].lat, plan[0].lng], 1);
+    const first = plan[0];
+    if (first && plan.length >= 2) buildRoute([first.lat, first.lng], 1);
     return () => abortRef.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -284,13 +300,16 @@ export function LiveDriveNavigator({
       lastFixRef.current = f;
       setFix(f);
       const here: [number, number] = [f.lat, f.lng];
+      const startStop = plan[0];
+      const lastStop = plan[plan.length - 1];
 
       if (firstFixRef.current) {
         firstFixRef.current = false;
-        const dStart = haversine(here, [plan[0].lat, plan[0].lng]);
+        const dStart = startStop ? haversine(here, [startStop.lat, startStop.lng]) : 0;
         if (dStart > NEAR_START_METRES) setFarFromStart(dStart);
         const r = routeRef.current;
-        if (!r || haversine(r.coords[0], here) > 150) {
+        const routeStart = r?.coords[0];
+        if (!r || !routeStart || haversine(routeStart, here) > 150) {
           buildRoute(here, 1);
           return;
         }
@@ -319,16 +338,15 @@ export function LiveDriveNavigator({
       // Arrived at a stop?
       const legIdx = r.legEnds.findIndex((end) => s.along < end - ARRIVE_METRES);
       const leg = legIdx === -1 ? r.legEnds.length - 1 : legIdx;
-      const finalStop = plan[plan.length - 1];
       const onLastLeg = baseRef.current + leg === plan.length - 1;
       if (
         legIdx === -1 ||
-        (onLastLeg && haversine(here, [finalStop.lat, finalStop.lng]) < ARRIVE_METRES)
+        (onLastLeg && lastStop && haversine(here, [lastStop.lat, lastStop.lng]) < ARRIVE_METRES)
       ) {
         setArrived(true);
         if (!spokenRef.current.has("arrived")) {
           spokenRef.current.add("arrived");
-          speak(`You have arrived at ${finalStop.name}`);
+          speak(`You have arrived at ${lastStop?.name ?? "your destination"}`);
         }
         return;
       }
@@ -395,7 +413,7 @@ export function LiveDriveNavigator({
       onFix({
         lat: p[0],
         lng: p[1],
-        heading: haversine(a, b) > 0.5 ? bearing(a, b) : null,
+        heading: a && b && haversine(a, b) > 0.5 ? bearing(a, b) : null,
         speed: 27.8,
         accuracy: 8,
         at: Date.now(),
@@ -431,6 +449,7 @@ export function LiveDriveNavigator({
     if (!route || !route.steps.length) return null;
     const i = currentStepIndex(route, along);
     const next = route.steps[i + 1] ?? route.steps[i];
+    if (!next) return null;
     const after = route.steps[i + 2];
     const toNext = Math.max(0, (route.steps[i + 1]?.startAlong ?? route.totalDistance) - along);
     const legIdx = Math.max(
@@ -441,8 +460,9 @@ export function LiveDriveNavigator({
     const targetName = next.type === "arrive" ? plan[routeBase + next.leg]?.name : undefined;
     const remaining = Math.max(0, route.totalDistance - along);
     const remainingSecs = secondsBetween(route, along, route.totalDistance);
-    const toTarget = Math.max(0, route.legEnds[legIdx] - along);
-    const toTargetSecs = secondsBetween(route, along, route.legEnds[legIdx]);
+    const legEnd = route.legEnds[legIdx] ?? route.totalDistance;
+    const toTarget = Math.max(0, legEnd - along);
+    const toTargetSecs = secondsBetween(route, along, legEnd);
     const thenStep = after && after.startAlong - (next.startAlong ?? 0) < 300 ? after : undefined;
     return {
       stepIdx: i,
@@ -508,6 +528,7 @@ export function LiveDriveNavigator({
     const map = mapRef.current;
     if (!mapReady || !map) return;
     const { road, sat } = layers.current;
+    if (!road || !sat) return;
     if (satellite) {
       map.removeLayer(road);
       sat.addTo(map);
@@ -554,6 +575,7 @@ export function LiveDriveNavigator({
     if (!mapReady || !L || !map || !route) return;
     const idx = snap ? snap.idx : 0;
     const p = snap ? snap.point : route.coords[0];
+    if (!p) return;
     const done = [...route.coords.slice(0, idx + 1), p];
     const ahead = [p, ...route.coords.slice(idx + 1)];
     if (!layers.current.casing) {
@@ -569,9 +591,9 @@ export function LiveDriveNavigator({
         map,
       );
     } else {
-      layers.current.passed.setLatLngs(done);
+      layers.current.passed?.setLatLngs(done);
       layers.current.casing.setLatLngs(ahead);
-      layers.current.line.setLatLngs(ahead);
+      layers.current.line?.setLatLngs(ahead);
     }
   }, [mapReady, route, snap]);
 
@@ -610,7 +632,7 @@ export function LiveDriveNavigator({
     } else {
       layers.current.me.setLatLng(onRoad);
       layers.current.me.setIcon(L.divIcon({ className: "", html, iconSize: [0, 0] }));
-      layers.current.acc.setLatLng(onRoad).setRadius(fix.accuracy);
+      layers.current.acc?.setLatLng(onRoad).setRadius(fix.accuracy);
     }
     if (following) {
       const speedKmh = (fix.speed ?? 0) * 3.6;
@@ -658,7 +680,10 @@ export function LiveDriveNavigator({
       const legIdx = r.legEnds.findIndex((end) => snap.along < end - ARRIVE_METRES);
       base = baseRef.current + (legIdx === -1 ? r.legEnds.length - 1 : legIdx);
     }
-    const from: [number, number] = fix ? [fix.lat, fix.lng] : [cur[0].lat, cur[0].lng];
+    const curStart = cur[0];
+    const from: [number, number] = fix
+      ? [fix.lat, fix.lng]
+      : [curStart?.lat ?? stop.lat, curStart?.lng ?? stop.lng];
     buildRoute(from, fix ? base : 1, next);
     flash(`Added ${stop.name} as a stop`);
     speak(`Added ${stop.name} as a stop. Re-routing.`);
@@ -691,7 +716,7 @@ export function LiveDriveNavigator({
     row.style.cssText = "display:flex;align-items:center;gap:10px";
     const add = document.createElement("button");
     add.type = "button";
-    add.dataset.testid = "popup-add-stop";
+    add.dataset["testid"] = "popup-add-stop";
     const added = isInPlan(p.latitude, p.longitude);
     add.textContent = added ? "✓ In your trip" : "+ Add stop";
     add.disabled = added;
@@ -722,7 +747,9 @@ export function LiveDriveNavigator({
     setFocusedPlaceId(p.id);
     const token = ++flyTokenRef.current;
     const place: [number, number] = [p.latitude, p.longitude];
-    const from: [number, number] = fix ? [fix.lat, fix.lng] : [finalStop.lat, finalStop.lng];
+    const from: [number, number] = fix
+      ? [fix.lat, fix.lng]
+      : [finalStop?.lat ?? p.latitude, finalStop?.lng ?? p.longitude];
     // Keep the place clear of the turn banner at the top and the cards and trip panel at the bottom.
     const pad = {
       paddingTopLeft: [40, 190] as [number, number],
@@ -773,9 +800,10 @@ export function LiveDriveNavigator({
     setTimeout(() => window.location.assign("/map"), 150);
   };
   // Trip done: plan the way home on the map, unless this drive ended there.
+  const finalStop = plan[plan.length - 1] ?? plan[0]!;
   const home = arrived ? savedHome() : null;
   const headHomeHref =
-    home && isHome(plan[plan.length - 1], home)
+    home && isHome(finalStop, home)
       ? null
       : `/map?home=true&stops=${encodeURIComponent(encodeStops(plan))}${mode === "cycling" ? "" : `&mode=${mode}`}`;
   const goToStartFirst = () => {
@@ -784,7 +812,6 @@ export function LiveDriveNavigator({
   };
 
   const speedKmh = fix?.speed != null && fix.speed >= 0 ? Math.round(fix.speed * 3.6) : null;
-  const finalStop = plan[plan.length - 1];
 
   // Things to see at the destination: shown once it is 10 to 50 km away, and again on arrival.
   // Real place photos from the Supabase catalogue, in place of "Photo coming soon".
@@ -1153,8 +1180,8 @@ export function LiveDriveNavigator({
             <div className="mt-2 rounded-xl bg-amber-50 border border-amber-200 shadow-lg px-3 py-2 text-xs font-semibold flex items-center gap-2 flex-wrap">
               <span>
                 {t("You're")} {formatMetres(farFromStart)} {t("from the start (")}
-                {t(plan[0].name)}
-                {t("). Driving from your location to")} {t(plan[1]?.name)}.
+                {t(plan[0]?.name ?? "")}
+                {t("). Driving from your location to")} {t(plan[1]?.name ?? "")}.
               </span>
               <span className="ml-auto flex gap-1.5">
                 <button

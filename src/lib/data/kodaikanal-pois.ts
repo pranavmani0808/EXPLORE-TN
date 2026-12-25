@@ -46,7 +46,7 @@ export interface KodaiPoiRecord {
   crowdLevel: "Quiet / Low" | "Moderate" | "High Crowd" | "Peak Festival";
   weather: string;
   visibility: "Crystal Clear" | "Misty Cloud" | "Dense Fog" | "Good";
-  roadCondition: "Good Asphalt" | "Narrow Hill Road" | "Unpaved Track" | "Ghat Hairpin Curve";
+  roadCondition: "Good Asphalt" | "Narrow Hill Road" | "Unpaved Track" | "Ghat Hairpin Curve" | string;
   
   // Parking & Facilities
   parking: {
@@ -65,7 +65,8 @@ export interface KodaiPoiRecord {
     teaCoffeeShops?: { available: boolean | "Limited"; details?: string };
     shops?: { available: boolean | "Limited"; details?: string };
     firstAid: { available: boolean | "Limited"; details?: string };
-    medicalFacility: { available: boolean | "Nearby"; details?: string };
+    medicalFacility: { available: boolean | "Limited" | "Nearby"; details?: string };
+    nearbyRestaurants?: { available: boolean | "Limited"; details?: string };
     photographyArea?: { available: boolean; details?: string };
     boating?: { available: boolean; details?: string };
     guides?: { available: boolean; details?: string };
@@ -75,6 +76,8 @@ export interface KodaiPoiRecord {
 
   // Specific Category Specs
   categorySpecs?: {
+    elevationProfile?: string;
+    agriculturalSpecialty?: string;
     // Waterfall
     waterFlowCondition?: "High Monsoon Cascade" | "Moderate Safe Flow" | "Low Stream" | "Dry Season";
     bathingAllowed?: boolean;
@@ -401,7 +404,7 @@ const INITIAL_KODAI_POIS: KodaiPoiRecord[] = [
     bestTimeToVisit: "07:00 AM – 10:30 AM before clouds cover valley",
     estimatedVisitDuration: "2–3 Hours (includes 1.2km walk)",
     popularity: 9,
-    crowdLevel: "Medium",
+    crowdLevel: "Moderate",
     weather: "16°C · Mountain Gusts",
     visibility: "Crystal Clear",
     roadCondition: "Narrow Hill Road",
@@ -2178,7 +2181,9 @@ export function getAllKodaiPois(): KodaiPoiRecord[] {
       const parsed: KodaiPoiRecord[] = JSON.parse(raw);
       if (parsed && parsed.length > 0) return parsed;
     }
-  } catch {}
+  } catch {
+    /* ignore localStorage parse error */
+  }
   return INITIAL_KODAI_POIS;
 }
 
@@ -2187,7 +2192,9 @@ export function saveAllKodaiPois(pois: KodaiPoiRecord[]): void {
   try {
     localStorage.setItem(KODAI_POIS_STORAGE_KEY, JSON.stringify(pois));
     window.dispatchEvent(new CustomEvent("etn_kodai_pois_updated", { detail: pois }));
-  } catch {}
+  } catch {
+    /* ignore localStorage parse error */
+  }
 }
 
 export function getKodaiPoiBySlug(slug: string): KodaiPoiRecord | undefined {
@@ -2215,8 +2222,9 @@ export function addKodaiPoi(poi: KodaiPoiRecord): KodaiPoiRecord {
 export function updateKodaiPoi(poiId: string, updated: Partial<KodaiPoiRecord>): KodaiPoiRecord | undefined {
   const pois = getAllKodaiPois();
   const index = pois.findIndex((p) => p.id === poiId || p.slug === poiId);
-  if (index !== -1) {
-    pois[index] = { ...pois[index], ...updated };
+  const current = index !== -1 ? pois[index] : undefined;
+  if (current) {
+    pois[index] = { ...current, ...updated };
     saveAllKodaiPois(pois);
     return pois[index];
   }

@@ -9,6 +9,13 @@ export type PlaceCategory =
   | "beaches"
   | "heritage"
   | "food"
+  | "food-spots"
+  | "culture"
+  | "nature"
+  | "hidden"
+  | "sports"
+  | "entertainment"
+  | "waterbodies"
   | "adventure"
   | "trekking"
   | "offroad"
@@ -19,6 +26,7 @@ export type PlaceCategory =
   | "coastal"
   | "shopping"
   | "street-shopping"
+  | "thrift-streets"
   | "fashion-textiles";
 
 import { CanonicalEntityType, SourceType, VerificationStatus } from "../data-quality";
@@ -2044,7 +2052,7 @@ export function getPlacesWithinArea(areaQuery: string): ExplorerPlace[] {
 }
 
 export interface CategorizedSearchResult {
-  entityType: "CITY" | "DISTRICT" | "DESTINATION_AREA" | "POI";
+  entityType: "CITY" | "DISTRICT" | "REGION" | "DESTINATION_AREA" | "POI";
   id: string;
   name: string;
   sublabel: string;
@@ -2181,6 +2189,8 @@ export function resolvePlaceById(placeId: string): ExplorerPlace {
   throw new DestinationResolutionError(placeId);
 }
 
+const fallbackPlace = (key: string): ExplorerPlace | null => KNOWN_DESTINATIONS[key] ?? null;
+
 export function resolvePlace(query: string): ExplorerPlace | null {
   if (!query || !query.trim()) return null;
   const rawQ = query.toLowerCase().trim();
@@ -2189,12 +2199,12 @@ export function resolvePlace(query: string): ExplorerPlace | null {
   // 1. Fuzzy & Typo matches for Virudhunagar / Virudhunagr / Srivilliputhur / Sivakasi
   if (normQ.includes("virudhu") || normQ.includes("virudunagar") || normQ.includes("virdhunagar") || normQ.includes("srivilliputhur") || normQ.includes("sivakasi")) {
     if (normQ.includes("srivilliputhur") || normQ.includes("andal")) {
-      return KNOWN_DESTINATIONS["srivilliputhur-andal-temple"];
+      return fallbackPlace("srivilliputhur-andal-temple");
     }
     if (normQ.includes("sivakasi")) {
-      return KNOWN_DESTINATIONS["sivakasi"];
+      return fallbackPlace("sivakasi");
     }
-    return KNOWN_DESTINATIONS["virudhunagar"];
+    return fallbackPlace("virudhunagar");
   }
 
   // 2. Direct match in KNOWN_DESTINATIONS dictionary
@@ -2212,7 +2222,7 @@ export function resolvePlace(query: string): ExplorerPlace | null {
 
   // 3. Keyword-based destination coordinate resolution for well-known regions
   if (rawQ.includes("ooty") || rawQ.includes("udagamandalam") || rawQ.includes("nilgiris") || rawQ.includes("coonoor")) {
-    return KNOWN_DESTINATIONS["ooty"];
+    return fallbackPlace("ooty");
   }
   if (rawQ.includes("kanyakumari") || rawQ.includes("kanniyakumari") || rawQ.includes("nagercoil")) {
     return KNOWN_DESTINATIONS["nagercoil-city"] || {
@@ -2234,22 +2244,22 @@ export function resolvePlace(query: string): ExplorerPlace | null {
     };
   }
   if (rawQ.includes("poondi")) {
-    return KNOWN_DESTINATIONS["poondi"];
+    return fallbackPlace("poondi");
   }
   if (rawQ.includes("dolphin")) {
-    return KNOWN_DESTINATIONS["dolphins-nose"];
+    return fallbackPlace("dolphins-nose");
   }
   if (rawQ.includes("guna")) {
-    return KNOWN_DESTINATIONS["guna-caves"];
+    return fallbackPlace("guna-caves");
   }
   if (rawQ.includes("pillar")) {
-    return KNOWN_DESTINATIONS["pillar-rocks"];
+    return fallbackPlace("pillar-rocks");
   }
   if (rawQ.includes("poombara")) {
-    return KNOWN_DESTINATIONS["poombarai-village"];
+    return fallbackPlace("poombarai-village");
   }
   if (rawQ.includes("kodai") && !rawQ.includes("lake") && !rawQ.includes("road")) {
-    return KNOWN_DESTINATIONS["kodaikanal"];
+    return fallbackPlace("kodaikanal");
   }
 
   return null;

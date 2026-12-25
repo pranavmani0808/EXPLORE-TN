@@ -219,7 +219,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
         <div className="sticky top-20 z-10 self-start rounded-3xl bg-white/95 p-2 shadow-lg lg:top-28 lg:order-2">
           <DayMap
             key={active}
-            places={trip.days[active].places}
+            places={trip.days[active]?.places ?? []}
             hovered={hovered}
             onHover={setHovered}
           />
@@ -428,7 +428,7 @@ function DayMap({
           </MapMarker>
         );
       })}
-      {shown >= 0 && (
+      {shown >= 0 && places[shown] && (
         <p className="pointer-events-none absolute inset-x-2 top-2 z-40 truncate rounded-xl bg-white/95 px-3 py-1.5 text-sm font-bold text-slate-900 shadow-md">
           {shown + 1}. {t(places[shown].name)}
         </p>

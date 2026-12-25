@@ -287,7 +287,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
     setName(stored.name || u?.name || "");
     setEmail(stored.email || u?.email || "");
-    setUsername(stored.username || (u?.email ? u.email.split("@")[0] : ""));
+    setUsername(stored.username || (u?.email ? (u.email.split("@")[0] ?? "") : ""));
     setPhone(stored.phone || "");
     setBio(stored.bio || "");
     setHomeLocation(stored.homeLocation || "");
@@ -363,17 +363,31 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     if (currentUser) {
       // Personal details live in the Clerk user's metadata.
       const emailChanged = !!email && email !== currentUser.email;
+      const [firstName, ...rest] = name.trim().split(/\s+/);
+      const userNameValue = name.trim();
       try {
-        const [firstName, ...rest] = name.trim().split(/\s+/);
         await clerkUser?.update({
-          firstName: firstName || undefined,
-          lastName: rest.join(" ") || undefined,
-          unsafeMetadata: { ...clerkUser.unsafeMetadata, username, phone, age, height_cm: heightCm, weight_kg: weightKg, blood_group: bloodGroup, address_line: addressLine, address_city: addressCity, pincode },
+          ...(firstName ? { firstName } : {}),
+          ...(rest.length ? { lastName: rest.join(" ") } : {}),
+          unsafeMetadata: {
+            ...clerkUser.unsafeMetadata,
+            username,
+            phone,
+            age,
+            height_cm: heightCm,
+            weight_kg: weightKg,
+            blood_group: bloodGroup,
+            address_line: addressLine,
+            address_city: addressCity,
+            pincode,
+          },
         });
-      } catch (err: any) {
-        toast.error(t("Couldn't update your account: {message}", { message: err?.errors?.[0]?.longMessage || err?.message }));
+      } catch (err: unknown) {
+        const clerkErr = err as { errors?: { longMessage?: string }[]; message?: string };
+        toast.error(t("Couldn't update your account: {message}", { message: clerkErr?.errors?.[0]?.longMessage || clerkErr?.message || String(err) }));
         return;
       }
+      void userNameValue;
       // Clerk verifies a new email with a code, which its account window handles.
       if (emailChanged) {
         setEmail(currentUser.email);
@@ -533,7 +547,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
             <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between px-2 text-xs">
               <div className="flex items-center gap-2">
                 <span className="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground font-bold font-mono text-xs">
-                  {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
+                  {(name[0] || currentUser?.name[0] || "G").toUpperCase()}
                 </span>
                 <div className="truncate max-w-[110px]">
                   <p className="font-bold text-slate-900 truncate">{name || t(currentUser?.name) || t("Guest Explorer")}</p>
@@ -564,14 +578,15 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 {/* Skiper96 Expandable Tabs Navigation Component */}
                 <Skiper96
                   tabs={sidebarGroups.map((g) => ({
-                    id: g.items[0].id,
+                    id: g.items[0]!.id,
                     title: t(g.title),
-                    icon: g.items[0].icon,
+                    icon: g.items[0]!.icon,
                   }))}
                   selected={sidebarGroups.findIndex((g) => g.items.some((i) => i.id === activeTab))}
                   onChange={(idx) => {
-                    if (idx !== null && sidebarGroups[idx]) {
-                      setActiveTab(sidebarGroups[idx].items[0].id);
+                    const group = idx !== null ? sidebarGroups[idx] : undefined;
+                    if (group?.items[0]) {
+                      setActiveTab(group.items[0].id);
                     }
                   }}
                   className="bg-slate-50/90 border-slate-200/80 shadow-xs"
@@ -617,7 +632,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       <div className="flex items-center gap-4">
                         <div className="relative">
                           <span className="grid size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black text-2xl shadow-lg shadow-sky-500/20 font-mono">
-                            {name ? name[0].toUpperCase() : (currentUser ? currentUser.name[0].toUpperCase() : "G")}
+                            {(name[0] || currentUser?.name[0] || "G").toUpperCase()}
                           </span>
                           <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-amber-400 text-slate-900 font-bold text-xs">
                             ★

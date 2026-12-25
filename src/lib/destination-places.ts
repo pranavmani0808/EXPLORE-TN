@@ -91,9 +91,8 @@ export function placesForDestination<T extends CataloguePlace>(
   const matches = (p: T) => hit(p.name) || wanted.includes(norm(p.district ?? ""));
   if (!centre) {
     const found = places.filter((p) => matches(p) || hit(p.address));
-    return found.length
-      ? byDistance(found, { lat: found[0].latitude, lng: found[0].longitude })
-      : [];
+    const first = found[0];
+    return first ? byDistance(found, { lat: first.latitude, lng: first.longitude }) : [];
   }
   return byDistance(places, centre).filter(
     (p) => p.distanceKm <= 25 || matches(p) || (p.distanceKm <= 60 && hit(p.address)),

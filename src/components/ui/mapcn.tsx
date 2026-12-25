@@ -79,18 +79,18 @@ export function useMarker() {
 
 // 1. Root <Map> Component
 export interface MapProps {
-  center?: [number, number];
-  zoom?: number;
-  style?: MapStyle;
-  className?: string;
+  center?: [number, number] | undefined;
+  zoom?: number | undefined;
+  style?: MapStyle | undefined;
+  className?: string | undefined;
   children?: ReactNode;
-  interactive?: boolean;
+  interactive?: boolean | undefined;
   /** Points ([lat, lng]) the map zooms to fit on load and on reset, e.g. a route's stops. */
-  fitPoints?: Array<[number, number]>;
+  fitPoints?: Array<[number, number]> | undefined;
   /** Closest zoom when fitting; raise it for stops inside one town. */
-  fitMaxZoom?: number;
+  fitMaxZoom?: number | undefined;
   /** Change this number to re-fit the view to fitPoints. */
-  fitKey?: number;
+  fitKey?: number | undefined;
 }
 
 const tilesFor = (style: MapStyle) =>
@@ -523,7 +523,9 @@ export function MapPopup({
         leftPct = (point.x / container.clientWidth) * 100;
         topPct = (point.y / container.clientHeight) * 100;
       }
-    } catch {}
+    } catch {
+      /* ignore projection error when map unmounts */
+    }
   }
 
   if (leftPct < -10 || leftPct > 110 || topPct < -10 || topPct > 110) {
@@ -699,16 +701,19 @@ export function MapRoute({
         try {
           if (casingRef.current) leafletMap.removeLayer(casingRef.current);
           if (polylineRef.current) leafletMap.removeLayer(polylineRef.current);
-        } catch {}
+        } catch {
+          /* ignore layer cleanup error */
+        }
       }
     };
   }, [leafletMap, coordinates, color, casingColor, weight, casingWeight, animated, opacity]);
+
+  const { center, zoom } = useMap();
 
   // If Leaflet map is mounted, do not render duplicate SVG fallback overlay
   if (leafletMap) return null;
 
   // Fallback SVG polyline if Leaflet map is initializing
-  const { center, zoom } = useMap();
   const scale = Math.pow(2, zoom - 7);
 
   if (!coordinates || coordinates.length < 2) return null;
@@ -836,8 +841,11 @@ export function MapClusterLayer({ data, radius = 40, className }: MapClusterLaye
     );
   }
 
+  const first = data[0];
+  if (!first) return null;
+
   return (
-    <MapMarker latitude={data[0].latitude} longitude={data[0].longitude}>
+    <MapMarker latitude={first.latitude} longitude={first.longitude}>
       <MarkerContent>
         <div className="flex size-7 items-center justify-center rounded-full bg-primary font-display text-xs font-bold text-primary-foreground shadow-lg ring-4 ring-sky-500/30">
           {data.length}

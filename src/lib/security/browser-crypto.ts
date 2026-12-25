@@ -11,16 +11,16 @@ function sha256Pure(ascii: string): string {
 
   const mathPow = Math.pow;
   const maxWord = mathPow(2, 32);
-  let lengthProperty = "length";
+  const lengthProperty = "length";
   let i = 0;
   let j = 0;
 
   const result: number[] = [];
   const words: number[] = [];
-  let asciiBitLength = ascii[lengthProperty] * 8;
+  const asciiBitLength = ascii[lengthProperty] * 8;
 
   // Initial hash value: first 32 bits of the fractional parts of the square roots of the first 8 primes
-  let hash = [
+  const hash = [
     0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
     0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
   ];
@@ -63,38 +63,45 @@ function sha256Pure(ascii: string): string {
   while ((utf8.length % 64) !== 56) utf8.push(0);
 
   for (i = 0; i < utf8.length; i += 4) {
-    words.push((utf8[i] << 24) | (utf8[i + 1] << 16) | (utf8[i + 2] << 8) | utf8[i + 3]);
+    words.push(
+      ((utf8[i] ?? 0) << 24) |
+        ((utf8[i + 1] ?? 0) << 16) |
+        ((utf8[i + 2] ?? 0) << 8) |
+        (utf8[i + 3] ?? 0),
+    );
   }
 
   words.push(Math.floor(compositeBitLength / maxWord));
   words.push(compositeBitLength >>> 0);
 
   // Process 512-bit chunks
-  const w = new Array(64);
+  const w: number[] = new Array(64).fill(0);
   for (i = 0; i < words.length; i += 16) {
-    const a = hash[0];
-    const b = hash[1];
-    const c = hash[2];
-    const d = hash[3];
-    const e = hash[4];
-    const f = hash[5];
-    const g = hash[6];
-    const h = hash[7];
+    const a = hash[0] ?? 0;
+    const b = hash[1] ?? 0;
+    const c = hash[2] ?? 0;
+    const d = hash[3] ?? 0;
+    const e = hash[4] ?? 0;
+    const f = hash[5] ?? 0;
+    const g = hash[6] ?? 0;
+    const h = hash[7] ?? 0;
 
     let tA = a, tB = b, tC = c, tD = d, tE = e, tF = f, tG = g, tH = h;
 
     for (j = 0; j < 64; j++) {
       if (j < 16) {
-        w[j] = words[i + j];
+        w[j] = words[i + j] ?? 0;
       } else {
-        const gamma0 = rightRotate(w[j - 15], 7) ^ rightRotate(w[j - 15], 18) ^ (w[j - 15] >>> 3);
-        const gamma1 = rightRotate(w[j - 2], 17) ^ rightRotate(w[j - 2], 19) ^ (w[j - 2] >>> 10);
-        w[j] = (w[j - 16] + gamma0 + w[j - 7] + gamma1) | 0;
+        const w15 = w[j - 15] ?? 0;
+        const w2 = w[j - 2] ?? 0;
+        const gamma0 = rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3);
+        const gamma1 = rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10);
+        w[j] = ((w[j - 16] ?? 0) + gamma0 + (w[j - 7] ?? 0) + gamma1) | 0;
       }
 
       const s1 = rightRotate(tE, 6) ^ rightRotate(tE, 11) ^ rightRotate(tE, 25);
       const ch = (tE & tF) ^ (~tE & tG);
-      const temp1 = (tH + s1 + ch + k[j] + w[j]) | 0;
+      const temp1 = (tH + s1 + ch + (k[j] ?? 0) + (w[j] ?? 0)) | 0;
       const s0 = rightRotate(tA, 2) ^ rightRotate(tA, 13) ^ rightRotate(tA, 22);
       const maj = (tA & tB) ^ (tA & tC) ^ (tB & tC);
       const temp2 = (s0 + maj) | 0;
@@ -109,19 +116,20 @@ function sha256Pure(ascii: string): string {
       tA = (temp1 + temp2) | 0;
     }
 
-    hash[0] = (hash[0] + tA) | 0;
-    hash[1] = (hash[1] + tB) | 0;
-    hash[2] = (hash[2] + tC) | 0;
-    hash[3] = (hash[3] + tD) | 0;
-    hash[4] = (hash[4] + tE) | 0;
-    hash[5] = (hash[5] + tF) | 0;
-    hash[6] = (hash[6] + tG) | 0;
-    hash[7] = (hash[7] + tH) | 0;
+    hash[0] = (a + tA) | 0;
+    hash[1] = (b + tB) | 0;
+    hash[2] = (c + tC) | 0;
+    hash[3] = (d + tD) | 0;
+    hash[4] = (e + tE) | 0;
+    hash[5] = (f + tF) | 0;
+    hash[6] = (g + tG) | 0;
+    hash[7] = (h + tH) | 0;
   }
 
   for (i = 0; i < 8; i++) {
+    const hi = hash[i] ?? 0;
     for (j = 3; j >= 0; j--) {
-      result.push((hash[i] >> (8 * j)) & 255);
+      result.push((hi >> (8 * j)) & 255);
     }
   }
 
@@ -153,12 +161,13 @@ export function computeHmacSha256(key: string, message: string): string {
     keyBytes.push(0);
   }
 
-  const oKeyPad = new Array(blockSize);
-  const iKeyPad = new Array(blockSize);
+  const oKeyPad: string[] = new Array(blockSize).fill("");
+  const iKeyPad: string[] = new Array(blockSize).fill("");
 
   for (let i = 0; i < blockSize; i++) {
-    oKeyPad[i] = String.fromCharCode(keyBytes[i] ^ 0x5c);
-    iKeyPad[i] = String.fromCharCode(keyBytes[i] ^ 0x36);
+    const kb = keyBytes[i] ?? 0;
+    oKeyPad[i] = String.fromCharCode(kb ^ 0x5c);
+    iKeyPad[i] = String.fromCharCode(kb ^ 0x36);
   }
 
   const inner = sha256Pure(iKeyPad.join("") + message);

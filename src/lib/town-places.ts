@@ -57,7 +57,7 @@ export async function matchTown(typed: string): Promise<TownMatch> {
   // Short names and typos ("Trichy"). The resolver also guesses wildly ("Paris" gives Karur), so the
   // guess has to start with the same letter.
   const guess = findDestination(typed);
-  if (guess.centre && guess.name[0].toLowerCase() === typed[0].toLowerCase())
+  if (guess.centre && guess.name[0]?.toLowerCase() === typed[0]?.toLowerCase())
     return { town: { name: guess.name, centre: guess.centre } };
   return { town: null, suggestions: [...new Set(near.map((p) => titleCase(p.name)))].slice(0, 4) };
 }

@@ -32,16 +32,19 @@ function sameTrip(
   return (
     a.mode === b.mode &&
     a.stops.length === b.stops.length &&
-    a.stops.every(
-      (s, i) => Math.abs(s.lat - b.stops[i].lat) < 1e-4 && Math.abs(s.lng - b.stops[i].lng) < 1e-4,
-    )
+    a.stops.every((s, i) => {
+      const other = b.stops[i];
+      return !!other && Math.abs(s.lat - other.lat) < 1e-4 && Math.abs(s.lng - other.lng) < 1e-4;
+    })
   );
 }
 
 export function tripTitle(stops: DriveStop[]): string {
-  if (stops.length < 2) return "My trip";
+  const first = stops[0];
+  const last = stops[stops.length - 1];
+  if (!first || !last || stops.length < 2) return "My trip";
   const via = stops.length > 2 ? ` via ${stops.length - 2} stop${stops.length > 3 ? "s" : ""}` : "";
-  return `${stops[0].name} to ${stops[stops.length - 1].name}${via}`;
+  return `${first.name} to ${last.name}${via}`;
 }
 
 export function getSavedDrives(): SavedDrive[] {

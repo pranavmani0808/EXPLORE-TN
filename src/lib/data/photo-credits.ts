@@ -1415,14 +1415,6 @@ const BASE_CREDITS: PhotoCredit[] = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   {
-    "subject": "Swamimalai Peak Trek (4,338 ft)",
-    "url": "https://live.staticflickr.com/3430/3191168556_87fbbbb430_b.jpg",
-    "source": "https://www.flickr.com/photos/22391360@N00/3191168556",
-    "author": "GoDakshin",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
-  },
-  {
     "subject": "Tenkasi",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg/1280px-Kasi_Viswanathar_temple%2C_Tenkasi_2014_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "source": "https://commons.wikimedia.org/wiki/File:Kasi_Viswanathar_temple,_Tenkasi_2014_(13).jpg",
@@ -6690,7 +6682,7 @@ const BASE_CREDITS: PhotoCredit[] = [
 
 function licenseUrl(license: string): string {
   const m = license.match(/^CC (BY(?:-SA)?) (\d\.\d)$/);
-  if (m) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}`;
+  if (m?.[1] && m[2]) return `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}`;
   if (license === "CC0") return "https://creativecommons.org/publicdomain/zero/1.0";
   return "";
 }

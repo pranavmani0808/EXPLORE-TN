@@ -1,5 +1,5 @@
 export type TransportMode = "car" | "bike" | "bus" | "train" | "flight" | "mixed";
-export type TravelStyle = "relaxed" | "balanced" | "packed" | "budget" | "scenic" | "family" | "adventure";
+export type TravelStyle = "relaxed" | "balanced" | "packed" | "budget" | "luxury" | "scenic" | "family" | "adventure";
 
 export interface StructuredLocation {
   name: string;
@@ -33,15 +33,15 @@ export interface StructuredTripRequest {
   transport: {
     mode: TransportMode;
     preferences: string[];
-    maxDrivingHoursPerDay?: number;
-    avoidHighways?: boolean;
-    avoidNightDriving?: boolean;
+    maxDrivingHoursPerDay?: number | undefined;
+    avoidHighways?: boolean | undefined;
+    avoidNightDriving?: boolean | undefined;
   };
   budget: {
-    amount?: number;
+    amount?: number | undefined;
     currency: string;
     strict: boolean;
-    tier?: "budget" | "standard" | "premium" | "luxury" | "free";
+    tier?: "budget" | "standard" | "premium" | "luxury" | "free" | undefined;
   };
   interests: string[];
   travelStyle: TravelStyle;

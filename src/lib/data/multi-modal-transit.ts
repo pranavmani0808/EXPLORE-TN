@@ -20,19 +20,21 @@ export interface MultiModalOption {
   id: string;
   mode: TransitModeType;
   title: string;
-  badge?: "BEST" | "CHEAPEST" | "FASTEST" | "SCENIC";
+  badge?: "BEST" | "CHEAPEST" | "FASTEST" | "SCENIC" | undefined;
   totalDurationText: string;
   totalDurationMinutes: number;
   totalCostEstimate: string;
   distanceKm: number;
-  co2Savings?: string;
+  co2Savings?: string | undefined;
   summary: string;
   steps: TransitStep[];
-  routePolyline?: Array<[number, number]>;
-  flightArc?: {
-    from: [number, number];
-    to: [number, number];
-  };
+  routePolyline?: Array<[number, number]> | undefined;
+  flightArc?:
+    | {
+        from: [number, number];
+        to: [number, number];
+      }
+    | undefined;
   originAirport?: { code: string; name: string; lat: number; lng: number; city: string };
   destAirport?: { code: string; name: string; lat: number; lng: number; city: string };
 }
@@ -111,7 +113,7 @@ const TN_BUS_HUBS: Record<string, { name: string; lat: number; lng: number }> = 
 };
 
 function findNearestAirport(lat: number, lng: number) {
-  let nearest = TN_AIRPORTS.chennai;
+  let nearest = TN_AIRPORTS["chennai"]!;
   let minDist = Infinity;
   for (const ap of Object.values(TN_AIRPORTS)) {
     const d = haversineKm(lat, lng, ap.lat, ap.lng);
@@ -124,7 +126,7 @@ function findNearestAirport(lat: number, lng: number) {
 }
 
 function findNearestStation(lat: number, lng: number) {
-  let nearest = TN_STATIONS.chennai;
+  let nearest = TN_STATIONS["chennaiCentral"]!;
   let minDist = Infinity;
   for (const st of Object.values(TN_STATIONS)) {
     const d = haversineKm(lat, lng, st.lat, st.lng);
@@ -396,18 +398,26 @@ type JourneyPoint = { name: string; lat: number; lng: number };
  * A mode that isn't offered on every leg (e.g. flight) is left out.
  */
 export function getMultiStopJourney(points: JourneyPoint[]): MultiModalJourneyResult | null {
-  if (points.length < 2) return null;
-  const legs = points.slice(1).map((p, i) => generateMultiModalJourney(points[i], p));
-  if (legs.length === 1) return legs[0];
+  const firstPoint = points[0];
+  const lastPoint = points[points.length - 1];
+  if (points.length < 2 || !firstPoint || !lastPoint) return null;
+  const legs = points.slice(1).map((p, i) => generateMultiModalJourney(points[i] ?? firstPoint, p));
+  const leg0 = legs[0];
+  if (!leg0) return null;
+  if (legs.length === 1) return leg0;
 
-  const costRange = (s: string) => (s.match(/[\d,]+/g) || ["0"]).map((n) => Number(n.replace(/,/g, "")));
-  const options = legs[0].options.flatMap((first) => {
+  const costRange = (s: string) =>
+    (s.match(/[\d,]+/g) || ["0"]).map((n) => Number(n.replace(/,/g, "")));
+  const options: MultiModalOption[] = leg0.options.flatMap((first) => {
     const perLeg = legs.map((l) => l.options.find((o) => o.id === first.id));
     if (perLeg.some((o) => !o)) return [];
     const opts = perLeg as MultiModalOption[];
     const mins = opts.reduce((a, o) => a + o.totalDurationMinutes, 0);
-    const lo = opts.reduce((a, o) => a + costRange(o.totalCostEstimate)[0], 0);
-    const hi = opts.reduce((a, o) => a + (costRange(o.totalCostEstimate)[1] ?? costRange(o.totalCostEstimate)[0]), 0);
+    const lo = opts.reduce((a, o) => a + (costRange(o.totalCostEstimate)[0] ?? 0), 0);
+    const hi = opts.reduce(
+      (a, o) => a + (costRange(o.totalCostEstimate)[1] ?? costRange(o.totalCostEstimate)[0] ?? 0),
+      0,
+    );
     return [
       {
         ...first,
@@ -424,8 +434,8 @@ export function getMultiStopJourney(points: JourneyPoint[]): MultiModalJourneyRe
   });
 
   return {
-    origin: points[0],
-    destination: points[points.length - 1],
+    origin: firstPoint,
+    destination: lastPoint,
     options,
     corridorPlaces: legs.flatMap((l) => l.corridorPlaces),
   };

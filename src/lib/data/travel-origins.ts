@@ -113,7 +113,7 @@ function buildAllSupportedOrigins(): Record<string, TravelOriginCity> {
         state: "Tamil Nadu",
         latitude: d.centerCoords[0],
         longitude: d.centerCoords[1],
-        tagline: d.tagline || `Gateway to ${cleanName} & Surrounding Tamil Nadu Trails`,
+        tagline: `${d.region} · Gateway to ${cleanName} & Surrounding Tamil Nadu Trails`,
         popularRegions: [d.name]
       };
     }
@@ -172,7 +172,8 @@ export function getPlacesForOrigin(
   originId: string,
   placesList: ExplorerPlace[] = CANONICAL_PLACES
 ): ExplorerPlace[] {
-  const origin = SUPPORTED_ORIGINS[originId] || SUPPORTED_ORIGINS.coimbatore;
+  const origin = SUPPORTED_ORIGINS[originId] ?? SUPPORTED_ORIGINS["coimbatore"];
+  if (!origin) return [];
   
   return placesList
     .filter((place) => {

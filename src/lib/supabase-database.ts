@@ -7,13 +7,16 @@ export interface SupabasePlaceRecord {
   id: string;
   slug: string;
   name: string;
-  tamil_name?: string;
-  tagline?: string;
-  tamil_tagline?: string;
+  canonical_name?: string | undefined;
+  tamil_name?: string | undefined;
+  tagline?: string | undefined;
+  tamil_tagline?: string | undefined;
   district: string;
-  taluk?: string;
+  state?: string | undefined;
+  taluk?: string | undefined;
   category: 'Temple' | 'Heritage' | 'Food Spot' | 'Thrift Street' | 'Waterfall' | 'Hill Station' | 'Beach' | 'Wildlife' | 'Culture' | 'Craft' | string;
-  subcategories?: string[];
+  primary_category?: string | undefined;
+  subcategories?: string[] | undefined;
   description: string;
   tamil_description?: string;
   latitude: number;
@@ -84,8 +87,8 @@ export interface SupabaseAuditLogRecord {
   user_email: string;
   action: string;
   resource: string;
-  details?: string;
-  ip_address?: string;
+  details?: string | undefined;
+  ip_address?: string | undefined;
   created_at: string;
 }
 
@@ -308,7 +311,11 @@ export class SupabaseDatabaseRepository {
   /**
    * Fetch all published & public places directly from Supabase Primary Database Memory
    */
-  static async getPublicPlaces(filters?: { district?: string; category?: string; search?: string }): Promise<SupabasePlaceRecord[]> {
+  static async getPublicPlaces(filters?: {
+    district?: string | undefined;
+    category?: string | undefined;
+    search?: string | undefined;
+  }): Promise<SupabasePlaceRecord[]> {
     try {
       if (!isSeededInMemory) {
         await SupabaseDatabaseRepository.seedCanonicalPlacesToSupabase();
@@ -723,7 +730,11 @@ export class SupabaseDatabaseRepository {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("etn_user_queries");
       if (stored) {
-        try { return JSON.parse(stored); } catch {}
+        try {
+          return JSON.parse(stored);
+        } catch {
+          /* ignore invalid local cache */
+        }
       }
     }
     return [];
@@ -815,7 +826,11 @@ export class SupabaseDatabaseRepository {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("etn_place_suggestions");
       if (stored) {
-        try { return JSON.parse(stored); } catch {}
+        try {
+          return JSON.parse(stored);
+        } catch {
+          /* ignore invalid local cache */
+        }
       }
     }
     return [];

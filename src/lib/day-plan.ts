@@ -30,12 +30,12 @@ const FILLER =
   /\b(i|we|me|my|a|an|the|want|need|like|love|would|please|can|you|plan|make|create|show|give|trip|tour|travel|visit|visiting|go|going|to|in|at|for|and|or|with|of|near|around|only|more|some|days?|nights?|weekend|next|this|hi|hello|ok|okay|yes|places?|itinerary|is|it|change|add|lots?|family|friends|couple|stations?|\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b/g;
 
 export type PlanRequest = {
-  destination?: Destination;
-  days?: number;
+  destination?: Destination | undefined;
+  days?: number | undefined;
   /** Category keys of PLACE_GROUPS. */
   interests: string[];
   /** What is left when nothing above explains it: probably a place name we do not know. */
-  unknown?: string;
+  unknown?: string | undefined;
 };
 
 /** Reads a destination, number of days and interests from one chat message. */
@@ -115,7 +115,7 @@ export function foodAndMarkets<T extends PlanPlace>(catalogue: T[], destination:
 /** True when the last time in the opening hours is before 5 PM, too early for an evening visit. */
 function closesEarly(p: PlanPlace) {
   const last = [...(realHours(p) ?? "").matchAll(/(\d{1,2})(?::\d{2})? ?([AP])M/gi)].at(-1);
-  if (!last) return false;
+  if (!last?.[1] || !last[2]) return false;
   return (Number(last[1]) % 12) + (last[2].toUpperCase() === "P" ? 12 : 0) < 17;
 }
 
@@ -176,7 +176,11 @@ export function planDays<T extends PlanPlace>(
     );
     const evening = stops[SLOTS.length - 1];
     const swap = evening && closesEarly(evening) ? stops.findIndex((p) => !closesEarly(p)) : -1;
-    if (swap >= 0) [stops[swap], stops[SLOTS.length - 1]] = [evening, stops[swap]];
+    const other = swap >= 0 ? stops[swap] : undefined;
+    if (evening && other) {
+      stops[swap] = evening;
+      stops[SLOTS.length - 1] = other;
+    }
     return stops;
   });
 }

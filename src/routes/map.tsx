@@ -170,11 +170,11 @@ function PlaceBox({
   placeholder: string;
   dot: string;
   onPick: (s: Spot) => void;
-  onClear?: () => void;
-  autoFocus?: boolean;
+  onClear?: (() => void) | undefined;
+  autoFocus?: boolean | undefined;
   /** Moves the cursor here when it turns true, unless the visitor is typing somewhere else. */
-  focusNow?: boolean;
-  testId?: string;
+  focusNow?: boolean | undefined;
+  testId?: string | undefined;
 }) {
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
@@ -425,14 +425,15 @@ function MapPage() {
 
   // Route preview
   useEffect(() => {
-    if (plan.length < 2) {
+    const startPoint = plan[0];
+    if (!startPoint || plan.length < 2) {
       setRoute(null);
       return;
     }
     const ctrl = new AbortController();
     setRouting(true);
     setRouteError(null);
-    fetchNavRoute([plan[0].lat, plan[0].lng], plan.slice(1), mode, ctrl.signal)
+    fetchNavRoute([startPoint.lat, startPoint.lng], plan.slice(1), mode, ctrl.signal)
       .then((r) => setRoute(r))
       .catch((e: Error) => {
         if (e.name !== "AbortError") {
@@ -464,7 +465,9 @@ function MapPage() {
     [spots, group, worship],
   );
   const along = useMemo(() => {
-    if (!route || plan.length < 2 || alreadyHome) return [];
+    const firstStop = plan[0];
+    const lastStop = plan[plan.length - 1];
+    if (!route || !firstStop || !lastStop || plan.length < 2 || alreadyHome) return [];
     const near = (a: Spot, s: DistrictSpot) =>
       Math.abs(a.lat - s.latitude) < 0.005 && Math.abs(a.lng - s.longitude) < 0.005;
     const others = shownSpots.filter((s) => !plan.some((p) => near(p, s)));
@@ -472,8 +475,8 @@ function MapPage() {
     return newOnTheWay(
       placesAlongRoute(route, others),
       homeward.trip,
-      plan[0],
-      plan[plan.length - 1],
+      firstStop,
+      lastStop,
     ).map((s) => ({ ...s, sideTrip: false }));
   }, [route, shownSpots, plan, homeward, alreadyHome]);
   const [allAlong, setAllAlong] = useState(false);
@@ -532,7 +535,7 @@ function MapPage() {
     // A trip shows only its own stops and road. The way home also shows what there is to see on it.
     if (!mapReady || !L || !map || (planning && !homeward)) return;
     const ranked = rankPlaces(planning ? along : shownSpots);
-    return drawPlacePins(L, map, {
+    return drawPlacePins<DistrictSpot>(L, map, {
       groupsAt: (zoom, at) =>
         planning
           ? groupPins(ranked, at, zoom >= SPLIT_ZOOM ? 0 : pinSize(zoom) * 1.2)
@@ -675,7 +678,7 @@ function MapPage() {
     if (plan.length < 2) return;
     navigate({
       to: "/drive",
-      search: { stops: encodeStops(plan), mode },
+      search: { stops: encodeStops(plan), mode, sim: undefined },
     });
   };
 

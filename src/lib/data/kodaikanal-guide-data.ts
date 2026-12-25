@@ -64,7 +64,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "🌸 Peak Summer",
     badgeColor: "bg-pink-500/20 text-pink-300 border-pink-500/40",
     icon: "🌸",
-    image: "/images/photo-coming-soon.svg",
+    image: "",
     description: "Pleasant mountain weather, vibrant blooming Bryant Park flower beds, sunny days ideal for trekking, cycling around Kodaikanal Lake, and family outdoor sightseeing.",
     activities: [
       "Annual Summer Festival & Flower Show at Bryant Park",
@@ -85,7 +85,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "🌧️ Lush Monsoon",
     badgeColor: "bg-blue-500/20 text-blue-300 border-blue-500/40",
     icon: "🌧️",
-    image: "/images/photo-coming-soon.svg",
+    image: "",
     description: "Verdant green slopes, rolling thick cloud banks drifting through pine canopies, roaring cascades at Silver Cascade and Kumbakkarai, fewer crowds, and romantic solitude.",
     activities: [
       "Sipping hot artisan chocolate while watching rain clouds drift over pine forests",
@@ -106,7 +106,7 @@ export const KODAI_SEASON_GUIDES: KodaiSeasonGuide[] = [
     badge: "❄️ Cool & Peaceful",
     badgeColor: "bg-sky-500/20 text-sky-300 border-sky-500/40",
     icon: "❄️",
-    image: "/images/photo-coming-soon.svg",
+    image: "",
     description: "Crisp cool mornings, peaceful crowd-free streets, crystal-clear blue horizons across Cumbum Valley from Dolphin's Nose, and chilly fireside nights.",
     activities: [
       "Clear sunrise viewing from Dolphin's Nose and Coaker's Walk",

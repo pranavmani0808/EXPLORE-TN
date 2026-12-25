@@ -38,7 +38,12 @@ function PhotoCreditsPage() {
       <ul className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
         {credits.map((c) => (
           <li key={c.url + c.subject} className="flex items-center gap-4 p-3 text-xs">
-            <img src={c.url} alt="" loading="lazy" className="size-14 shrink-0 rounded-lg object-cover" />
+            <img
+              src={photoUrl(c.url)}
+              alt=""
+              loading="lazy"
+              className="size-14 shrink-0 rounded-lg bg-slate-100 object-cover"
+            />
             <div className="min-w-0">
               <p className="font-semibold text-slate-900">{t(c.subject)}</p>
               <p className="text-slate-600">

@@ -75,7 +75,6 @@ const defaultUpdates: TeamUpdate[] = [
     author: {
       name: "Leo Hayashi",
       initials: "LH",
-      avatar: "https://assets.watermelon.sh/wm_alex.png",
     },
     project: "Nebula UI",
     message: "PR #241 — Refactor token pipeline ready for review",
@@ -105,7 +104,6 @@ const defaultUpdates: TeamUpdate[] = [
     author: {
       name: "Maya Osei",
       initials: "MO",
-      avatar: "https://assets.watermelon.sh/wm_emma.png",
     },
     project: "Nebula UI",
     message: "Invited Priya Sharma to the Design Tokens workspace",
@@ -120,7 +118,6 @@ const defaultUpdates: TeamUpdate[] = [
     author: {
       name: "James Okafor",
       initials: "JO",
-      avatar: "https://assets.watermelon.sh/wm_ben.png",
     },
     project: "API Gateway",
     message: "Updated the authentication flow runbook",
@@ -135,7 +132,6 @@ const defaultUpdates: TeamUpdate[] = [
     author: {
       name: "Priya Sharma",
       initials: "PS",
-      avatar: "https://assets.watermelon.sh/wm_mia.png",
     },
     project: "Infrastructure",
     message: "PR #198 — Kubernetes node pool migration merged",

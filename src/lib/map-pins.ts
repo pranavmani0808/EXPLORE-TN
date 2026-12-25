@@ -33,12 +33,12 @@ const BY_CATEGORY: Record<string, PinIcon> = {
   market: "food",
 };
 
-type PinPlace = {
+export type PinPlace = {
   id: string;
   name: string;
   dbCategory?: string | undefined;
-  image?: string;
-  state?: string;
+  image?: string | undefined;
+  state?: string | undefined;
 };
 
 export function pinIcon(place: PinPlace): PinIcon {

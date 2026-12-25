@@ -287,13 +287,13 @@ function distanceToSegmentKm(pLat: number, pLng: number, aLat: number, aLng: num
 }
 
 // Parse "06:00 AM" or "14:30" to total minutes from midnight
-function parseTimeToMinutes(timeStr: str): number {
+function parseTimeToMinutes(timeStr: string): number {
   try {
     const isPm = timeStr.toUpperCase().includes("PM");
     const isAm = timeStr.toUpperCase().includes("AM");
     const clean = timeStr.replace(/(AM|PM)/gi, "").trim();
     const parts = clean.split(":");
-    let hrs = parseInt(parts[0], 10);
+    let hrs = parseInt(parts[0] || "6", 10);
     const mins = parseInt(parts[1] || "0", 10);
 
     if (isPm && hrs < 12) hrs += 12;
@@ -394,7 +394,15 @@ export class RouteStopRecommendationEngine {
       for (let i = 0; i < routePolyline.length - 1; i++) {
         const segA = routePolyline[i];
         const segB = routePolyline[i + 1];
-        const detour = distanceToSegmentKm(cand.latitude, cand.longitude, segA[0], segA[1], segB[0], segB[1]);
+        if (!segA || !segB) continue;
+        const detour = distanceToSegmentKm(
+          cand.latitude,
+          cand.longitude,
+          segA[0] ?? 0,
+          segA[1] ?? 0,
+          segB[0] ?? 0,
+          segB[1] ?? 0,
+        );
         if (detour < minDetour) {
           minDetour = detour;
           closestSegIdx = i;

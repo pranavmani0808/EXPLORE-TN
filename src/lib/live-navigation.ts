@@ -13,10 +13,10 @@ export type NavStep = {
   distance: number; // metres, OSRM
   duration: number; // seconds, OSRM
   type: string;
-  modifier?: string;
-  exit?: number;
+  modifier?: string | undefined;
+  exit?: number | undefined;
   name: string;
-  ref?: string;
+  ref?: string | undefined;
   /** Which leg (0 = towards the first target) the step belongs to. */
   leg: number;
 };
@@ -74,9 +74,11 @@ export async function fetchNavRoute(
   ];
 
   for (let leg = 0; leg < points.length - 1; leg++) {
-    const [a, b] = [points[leg], points[leg + 1]];
+    const a = points[leg];
+    const b = points[leg + 1];
+    if (!a || !b) continue;
     const url = `https://router.project-osrm.org/route/v1/${PROFILE[mode]}/${a[1]},${a[0]};${b[1]},${b[0]}?overview=false&steps=true&geometries=geojson`;
-    const res = await fetch(url, { signal });
+    const res = await fetch(url, signal ? { signal } : undefined);
     if (!res.ok)
       throw new Error("The routing service did not answer. Check your connection and try again.");
     const route = (await res.json()).routes?.[0];
@@ -86,14 +88,12 @@ export async function fetchNavRoute(
 
     for (const s of route.legs[0].steps as OsrmStep[]) {
       const stepCoords: [number, number][] = (s.geometry?.coordinates ?? []).map(
-        ([lng, lat]: number[]) => [lat, lng],
+        (pair: number[]) => [pair[1] ?? 0, pair[0] ?? 0] as [number, number],
       );
       // Steps share their joining point; keep one copy of it.
-      if (
-        coords.length &&
-        stepCoords.length &&
-        haversine(coords[coords.length - 1], stepCoords[0]) < 0.5
-      ) {
+      const prevCoord = coords[coords.length - 1];
+      const nextCoord = stepCoords[0];
+      if (prevCoord && nextCoord && haversine(prevCoord, nextCoord) < 0.5) {
         stepCoords.shift();
       }
       steps.push({
@@ -114,7 +114,11 @@ export async function fetchNavRoute(
   }
 
   const cum: number[] = new Array(coords.length).fill(0);
-  for (let i = 1; i < coords.length; i++) cum[i] = cum[i - 1] + haversine(coords[i - 1], coords[i]);
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1];
+    const curr = coords[i];
+    cum[i] = (cum[i - 1] ?? 0) + (prev && curr ? haversine(prev, curr) : 0);
+  }
   for (const s of steps) s.startAlong = cum[Math.min(s.startIdx, cum.length - 1)] ?? 0;
   const legEndAlong = legEnds.map((idx) => cum[Math.max(0, idx)] ?? 0);
 
@@ -155,6 +159,7 @@ export function snapToRoute(route: NavRoute, p: [number, number], hintIdx = 0): 
     for (let i = Math.max(0, from); i < Math.min(n - 1, to); i++) {
       const a = route.coords[i];
       const b = route.coords[i + 1];
+      if (!a || !b) continue;
       // Flat projection is accurate enough over one road segment.
       const ax = (a[1] - p[1]) * cosLat,
         ay = a[0] - p[0];
@@ -167,9 +172,11 @@ export function snapToRoute(route: NavRoute, p: [number, number], hintIdx = 0): 
       const q: [number, number] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       const d = haversine(q, p);
       if (d < best.offRoute) {
+        const cumI = route.cum[i] ?? 0;
+        const cumNext = route.cum[i + 1] ?? cumI;
         best = {
           idx: i,
-          along: route.cum[i] + (route.cum[i + 1] - route.cum[i]) * t,
+          along: cumI + (cumNext - cumI) * t,
           offRoute: d,
           point: q,
         };
@@ -186,7 +193,8 @@ export function snapToRoute(route: NavRoute, p: [number, number], hintIdx = 0): 
 /** Index of the step the driver is on: the last step whose maneuver is behind them. */
 export function currentStepIndex(route: NavRoute, along: number): number {
   let i = 0;
-  while (i + 1 < route.steps.length && route.steps[i + 1].startAlong <= along + 1) i++;
+  while (i + 1 < route.steps.length && (route.steps[i + 1]?.startAlong ?? Infinity) <= along + 1)
+    i++;
   return i;
 }
 
@@ -195,7 +203,11 @@ export function secondsBetween(route: NavRoute, along: number, toAlong: number):
   let secs = 0;
   for (let i = 0; i < route.steps.length; i++) {
     const s = route.steps[i];
-    const end = i + 1 < route.steps.length ? route.steps[i + 1].startAlong : route.totalDistance;
+    if (!s) continue;
+    const end =
+      i + 1 < route.steps.length
+        ? (route.steps[i + 1]?.startAlong ?? route.totalDistance)
+        : route.totalDistance;
     const len = Math.max(1, end - s.startAlong);
     const from = Math.max(s.startAlong, along);
     const to = Math.min(end, toAlong);

@@ -42,7 +42,7 @@ export type Place = {
   image: string;
   tagline: string;
   story: string;
-  difficulty: "Easy" | "Moderate" | "Hard";
+  difficulty: "Easy" | "Moderate" | "Hard" | string;
   bestSeason: string;
   roadCondition: string;
   parking: string;

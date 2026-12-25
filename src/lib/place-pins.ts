@@ -1,24 +1,22 @@
 import type L from "leaflet";
-import type { DistrictSpot } from "@/lib/data/districts";
 import { escapeHtml } from "@/lib/html-escape";
-import { pinIcon, pinIconUrl, pinSize, type PinGroup } from "@/lib/map-pins";
+import { pinIcon, pinIconUrl, pinSize, type PinGroup, type PinPlace } from "@/lib/map-pins";
+
+type GeoPinPlace = PinPlace & { latitude: number; longitude: number };
 
 /** Draws 3D place icons and redraws them as the map moves. Returns a function that removes them. */
-export function drawPlacePins(
+export function drawPlacePins<T extends GeoPinPlace>(
   leaflet: typeof L,
   map: L.Map,
   options: {
-    groupsAt: (
-      zoom: number,
-      at: (s: DistrictSpot) => { x: number; y: number },
-    ) => PinGroup<DistrictSpot>[];
-    label: (spot: DistrictSpot, hidden: number) => string;
-    onPick: (spot: DistrictSpot) => void;
+    groupsAt: (zoom: number, at: (s: T) => { x: number; y: number }) => PinGroup<T>[];
+    label: (spot: T, hidden: number) => string;
+    onPick: (spot: T) => void;
   },
 ) {
   const layer = leaflet.layerGroup().addTo(map);
   let zoom = -1;
-  let groups: PinGroup<DistrictSpot>[] = [];
+  let groups: PinGroup<T>[] = [];
   const draw = () => {
     if (map.getZoom() !== zoom) {
       zoom = map.getZoom();

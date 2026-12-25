@@ -14,7 +14,7 @@ export interface DistrictSpot {
   address: string;
   timings: string;
   highlights: string[];
-  mustTry?: string[]; // for food spots & thrift markets
+  mustTry?: string[] | undefined; // for food spots & thrift markets
   regionGroup?: string;
   dbCategory?: string | undefined; // raw places_<district>.category
   district?: string; // slug of the table the row came from
@@ -2939,10 +2939,11 @@ export function updateDistrictSpot(districtSlug: string, spotId: string, updates
   if (!district) return false;
 
   const idx = district.spots.findIndex((s) => s.id === spotId);
-  if (idx < 0) return false;
+  const current = district.spots[idx];
+  if (idx < 0 || !current) return false;
 
   district.spots[idx] = {
-    ...district.spots[idx],
+    ...current,
     ...updates,
   };
   return true;
