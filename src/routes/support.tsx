@@ -114,8 +114,8 @@ function SupportPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredFaqs.map((faq, idx) => (
               <div key={idx} className="bg-white border border-sky-100 rounded-xl p-5 space-y-2 shadow-sm">
-                <h4 className="font-semibold text-sm text-slate-900">{faq.q}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed">{faq.a}</p>
+                <h4 className="font-semibold text-sm text-slate-900">{t(faq.q)}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{t(faq.a)}</p>
               </div>
             ))}
           </div>

@@ -10,7 +10,7 @@ export function NotFoundPage({ title = "Page not found" }: { title?: string }) {
     <AppShell>
       <div className="mx-auto max-w-xl px-4 pb-24 pt-36 text-center">
         <p className="text-sm font-semibold text-slate-600">404</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">{title}</h1>
+        <h1 className="mt-1 text-3xl font-bold text-slate-900">{t(title)}</h1>
         <p className="mt-3 text-slate-600">
           {t(
             "We don't have a page here. It may be spelled differently, or we haven't added it yet.",

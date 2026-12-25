@@ -2,11 +2,10 @@
 const PATTERNS: [string, string][] = [
   ["Wikipedia: {x}", "விக்கிப்பீடியா: {x}"],
   ["{x} ({km} km away)", "{x} ({km} கி.மீ. தொலைவில்)"],
+  ["{x} district, Tamil Nadu", "{x} மாவட்டம், தமிழ்நாடு"],
   ["{x} District", "{x} மாவட்டம்"],
   ["{x} district", "{x} மாவட்டம்"],
   // Times and lengths
-  ["{x} AM", "காலை {x}"],
-  ["{x} PM", "மாலை {x}"],
   ["{h}h {m}min", "{h} மணி {m} நிமிடம்"],
   ["{h}h", "{h} மணி நேரம்"],
   ["{h} hr {m} min", "{h} மணி {m} நிமிடம்"],
@@ -115,53 +114,91 @@ const PATTERNS: [string, string][] = [
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const NUMBER = new Set(["n", "km", "h", "m"]);
+const source = (en: string) =>
+  en
+    .split(/(\{\w+\})/)
+    .map((part) =>
+      /^\{\w+\}$/.test(part)
+        ? NUMBER.has(part.slice(1, -1))
+          ? "([\\d,.]+)"
+          : "(.+?)"
+        : escape(part),
+    )
+    .join("");
+
 const RULES = PATTERNS.map(([en, ta]) => ({
   names: [...en.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!),
-  // A pattern matches a sentence at the start of the text; the rest is read after it.
-  start: new RegExp(
-    `^${en
-      .split(/\{\w+\}/)
-      .map(escape)
-      .join("(.+?)")}(?=\\.?\\s|$)`,
-  ),
-  whole: new RegExp(
-    `^${en
-      .split(/\{\w+\}/)
-      .map(escape)
-      .join("(.+?)")}$`,
-  ),
+  // A pattern can match a sentence at the start of the text; the rest is read after it.
+  start: new RegExp(`^${source(en)}(?=${/[.?!]$/.test(en) ? "" : "\\."}(?:\\s|$)|$)`),
+  whole: new RegExp(`^${source(en)}$`),
   ta,
 }));
 
+/** "5:30 PM" as Tamil says it, with the part of the day first. */
+function clockTa(text: string) {
+  const m = text.match(/^(\d+):(\d\d) (AM|PM)$/);
+  if (!m) return undefined;
+  const h = (Number(m[1]) % 12) + (m[3] === "PM" ? 12 : 0);
+  const part =
+    h < 4
+      ? "நள்ளிரவு"
+      : h < 6
+        ? "அதிகாலை"
+        : h < 12
+          ? "காலை"
+          : h < 16
+            ? "பிற்பகல்"
+            : h < 19
+              ? "மாலை"
+              : "இரவு";
+  return `${part} ${m[1]}:${m[2]}`;
+}
+
 /** Tamil for `text`, or undefined when a part of it is not known. */
 export function patternTa(text: string, dict: Record<string, string>): string | undefined {
-  const word = (s: string): string => dict[s] ?? list(s) ?? one(s) ?? s;
+  const word = (s: string): string => dict[s] ?? clockTa(s) ?? list(s) ?? one(s) ?? s;
   const list = (s: string) => {
     const parts = s.split(/ & | and | or /);
     return parts.length > 1 && parts.every((p) => dict[p])
       ? parts.map((p) => dict[p]).join(", ")
       : undefined;
   };
+  // An address: every part known, with or without the pincode.
+  const address = (s: string) => {
+    const parts = s.split(", ").map((p) => {
+      const m = p.match(/^(.+?)( \d{6})?$/);
+      const ta = m && dict[m[1]!];
+      return ta && ta + (m[2] ?? "");
+    });
+    return parts.length > 1 && parts.every(Boolean) ? parts.join(", ") : undefined;
+  };
   const fill = (r: (typeof RULES)[number], m: RegExpMatchArray) =>
     r.ta.replace(/\{(\w+)\}/g, (_, k: string) => word(m[r.names.indexOf(k) + 1] ?? ""));
   function one(s: string): string | undefined {
     for (const r of RULES) {
       const m = s.match(r.whole);
-      if (m && !m.slice(1).some((x) => /[.!?] [A-Z]/.test(x))) return fill(r, m);
+      if (m && !m.slice(1).some((x) => /(?<!\b(?:Dr|St))[.!?] [A-Z]/.test(x))) return fill(r, m);
     }
     return undefined;
   }
   if (text.length > 1500) return undefined;
-  const known = dict[text] ?? one(text);
+  const known = dict[text] ?? clockTa(text) ?? address(text) ?? one(text);
   if (known) return known;
   // Several sentences: each has to be known, or the text stays as it is.
   const out: string[] = [];
   let rest = text;
   while (rest) {
-    let next: { ta: string; length: number } | undefined;
+    // The shortest sentence that fits, and of those the rule with the most words of its own.
+    let next: { ta: string; length: number; chars: number; free: number } | undefined;
     for (const r of RULES) {
       const m = rest.match(r.start);
-      if (m && (!next || m[0].length < next.length)) next = { ta: fill(r, m), length: m[0].length };
+      if (!m) continue;
+      const length = m[0].length;
+      const free = m.slice(1).join("").length;
+      const chars = m[0].replace(/\.$/, "").length;
+      if (!next || chars < next.chars || (chars === next.chars && free < next.free))
+        next = { ta: fill(r, m), length, chars, free };
     }
     if (!next) return undefined;
     out.push(next.ta);

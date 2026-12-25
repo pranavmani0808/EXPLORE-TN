@@ -114,7 +114,7 @@ export function PeakTravelGuide() {
                 currentMonth >= season.startMonth && currentMonth <= season.endMonth;
             }
 
-            const badgeText = isCurrentSeason ? t("Season now") : season.monthsLabel;
+            const badgeText = isCurrentSeason ? t("Season now") : t(season.monthsLabel);
 
             return (
               <div

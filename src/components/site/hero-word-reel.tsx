@@ -149,7 +149,7 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
                   letterSpacing: "-0.03em",
                 }}
               >
-                {getShortTitle(current.title, current.district)}
+                {t(getShortTitle(current.title, current.district))}
               </motion.p>
             </AnimatePresence>
           </div>

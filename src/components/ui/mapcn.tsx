@@ -618,7 +618,7 @@ export function MapControls({ position = "top-right", className }: MapControlsPr
                 : "text-slate-600 hover:text-slate-900",
             )}
           >
-            {MAP_STYLE_LABEL[s]}
+            {t(MAP_STYLE_LABEL[s])}
           </button>
         ))}
       </div>

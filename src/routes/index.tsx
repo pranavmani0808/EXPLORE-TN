@@ -313,7 +313,7 @@ function Hero() {
             />
             <datalist id="hero-towns">
               {DISTRICT_DETAILS.map((d) => (
-                <option key={d.slug} value={d.hq} />
+                <option key={d.slug} value={t(d.hq)} />
               ))}
             </datalist>
             <button

@@ -488,7 +488,7 @@ function MapPage() {
       return [...chosen.slice(0, before), spot, ...chosen.slice(before)];
     });
   };
-  const nameOf = (s: DistrictSpot) => (lang === "ta" && s.nameTa) || s.name;
+  const nameOf = (s: DistrictSpot) => (lang === "ta" && s.nameTa) || t(s.name);
 
   // ── Map ──
   const mapEl = useRef<HTMLDivElement>(null);
@@ -509,7 +509,12 @@ function MapPage() {
       const map = L.map(mapEl.current, { zoomControl: false }).setView([11.0, 78.6], 7);
       mapRef.current = map;
       L.tileLayer(...mapTiles()).addTo(map);
-      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.control
+        .zoom({
+          position: "bottomright",
+          zoomInTitle: t("Zoom in"),
+          zoomOutTitle: t("Zoom out"),
+        }).addTo(map);
       overlay.current = L.layerGroup().addTo(map);
       setMapReady(true);
     })();

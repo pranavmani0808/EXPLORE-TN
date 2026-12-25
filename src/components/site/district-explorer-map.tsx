@@ -102,10 +102,13 @@ export function DistrictExplorerMap({
           maxZoom: 18,
           maxBounds: bounds,
           maxBoundsViscosity: 0.8,
-          zoomControl: true,
+          zoomControl: false,
           scrollWheelZoom: false,
         });
 
+        LModule.control
+          .zoom({ zoomInTitle: t("Zoom in"), zoomOutTitle: t("Zoom out") })
+          .addTo(map);
         const tileLayer = LModule.tileLayer(...mapTiles()).addTo(map);
 
         tileLayerRef.current = tileLayer;

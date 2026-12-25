@@ -59,7 +59,7 @@ export function AtAGlance({
             value && (
               <div key={label} className="rounded-2xl border border-sky-100 bg-sky-50/70 p-4">
                 <dt className="text-sm text-slate-600">{t(label)}</dt>
-                <dd className="mt-1 text-lg font-bold">{value}</dd>
+                <dd className="mt-1 text-lg font-bold">{t(value)}</dd>
               </div>
             ),
         )}

@@ -552,7 +552,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <Skiper96
                   tabs={sidebarGroups.map((g) => ({
                     id: g.items[0].id,
-                    title: g.title,
+                    title: t(g.title),
                     icon: g.items[0].icon,
                   }))}
                   selected={sidebarGroups.findIndex((g) => g.items.some((i) => i.id === activeTab))}
@@ -568,7 +568,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                 <span className="hidden lg:inline text-xs font-semibold text-slate-500">/</span>
 
                 <h2 className="hidden md:block text-sm font-bold text-slate-900 capitalize">
-                  {activeTab.replace(/_/g, " ")}
+                  {t(activeTab.replace(/_/g, " "))}
                 </h2>
               </div>
 
@@ -625,7 +625,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       <div className="text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
                         <div className="text-xs font-mono text-slate-500">{t("EXPLORER LEVEL")}</div>
                         <div className="text-xl font-black text-amber-700 font-mono">
-                          {t("Level")} {stats.level} {stats.rankTitle}
+                          {t("Level")} {stats.level} {t(stats.rankTitle)}
                         </div>
                         <div className="text-xs text-sky-600 font-mono font-bold">
                           {stats.xpEarned} {t("XP Earned")}

@@ -1,4 +1,5 @@
 import { ExploreTNEvent, FestivalCalendarMonth } from "../types/events";
+import { taText } from "../ta-dict";
 
 // Yearly public festivals only. Temple festivals follow the Tamil calendar, so they have no date here:
 // a blank startDate shows as "Dates vary each year". Staff events come from the cloud registry (syncEventsFromCloud).
@@ -507,7 +508,7 @@ export function eventDateLabel(e: ExploreTNEvent, lang: "en" | "ta" = "en"): str
   if (isYearly(e)) {
     const month = e.festival?.typicalMonth ?? e.seasonal?.seasonLabel;
     const varies = lang === "ta" ? "தேதி ஆண்டுதோறும் மாறும்" : "Dates vary each year";
-    return month ? `${varies} · ${month}` : varies;
+    return month ? `${varies} · ${lang === "ta" ? (taText(month) ?? month) : month}` : varies;
   }
   const start = formatWhen(e.startDate, lang);
   return e.endDate && e.endDate !== e.startDate

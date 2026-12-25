@@ -20,7 +20,7 @@ export function ExpandingSpots({
   return (
     <ul ref={ref} className="flex gap-2 overflow-x-auto pb-3 sm:gap-3">
       {spots.map((s, i) => {
-        const name = (lang === "ta" && s.nameTa) || s.name;
+        const name = (lang === "ta" && s.nameTa) || t(s.name);
         const active = i === open;
         return (
           <li

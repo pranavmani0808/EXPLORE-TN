@@ -146,7 +146,7 @@ function EventDetailPage() {
             <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-zinc-300 font-medium">
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4 text-sky-300" />
-                {eventPlace(event)}
+                {t(eventPlace(event))}
               </span>
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-4 text-sky-300" />
@@ -186,7 +186,7 @@ function EventDetailPage() {
                   >
                     {t(event.source.label)}
                   </a>
-                  {t(", checked on")} {event.source.checked}.
+                  {t(", checked on")} {t(event.source.checked)}.
                 </p>
               )}
             </section>
@@ -208,7 +208,7 @@ function EventDetailPage() {
                     {t("History")}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {event.festival.history}
+                    {t(event.festival.history)}
                   </p>
                 </div>
 
@@ -223,7 +223,7 @@ function EventDetailPage() {
                         className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2"
                       >
                         <Sparkles className="size-3.5 text-amber-600 shrink-0" />
-                        <span>{act}</span>
+                        <span>{t(act)}</span>
                       </div>
                     ))}
                   </div>
@@ -237,7 +237,7 @@ function EventDetailPage() {
                     {event.festival.bestPlacesToExperience.map((spot, idx) => (
                       <li key={idx} className="flex items-center gap-2">
                         <span>📍</span>
-                        <span>{spot}</span>
+                        <span>{t(spot)}</span>
                       </li>
                     ))}
                   </ul>
@@ -251,7 +251,7 @@ function EventDetailPage() {
                     {event.festival.travelTips.map((tip, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="text-sky-600 font-bold shrink-0">✓</span>
-                        <span>{tip}</span>
+                        <span>{t(tip)}</span>
                       </li>
                     ))}
                   </ul>
@@ -280,7 +280,7 @@ function EventDetailPage() {
                       {event.seasonal.festiveStreetsAndChurches.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span>✨</span>
-                          <span>{item}</span>
+                          <span>{t(item)}</span>
                         </li>
                       ))}
                     </ul>
@@ -294,7 +294,7 @@ function EventDetailPage() {
                       {event.seasonal.localFoodHighlights.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
                           <span>🍰</span>
-                          <span>{item}</span>
+                          <span>{t(item)}</span>
                         </li>
                       ))}
                     </ul>

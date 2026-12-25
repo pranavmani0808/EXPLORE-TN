@@ -1,4 +1,4 @@
-import { useT } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
 import React, { useState } from "react";
 import { FESTIVAL_CALENDAR_MONTHS } from "@/lib/data/events-data";
 import { Link } from "@tanstack/react-router";
@@ -6,10 +6,13 @@ import { CalendarDays, Sparkles, ChevronRight, Compass } from "lucide-react";
 
 export const FestivalCalendarSection: React.FC = () => {
   const t = useT();
+  const { lang } = useLang();
   const currentMonthIdx = new Date().getMonth() + 1; // 1-12
   const [selectedMonth, setSelectedMonth] = useState<number>(currentMonthIdx);
 
-  const activeMonthData = FESTIVAL_CALENDAR_MONTHS.find((m) => m.monthIndex === selectedMonth) || FESTIVAL_CALENDAR_MONTHS[0];
+  const activeMonthData =
+    FESTIVAL_CALENDAR_MONTHS.find((m) => m.monthIndex === selectedMonth) ||
+    FESTIVAL_CALENDAR_MONTHS[0];
 
   return (
     <div className="rounded-3xl border border-sky-500/30 bg-gradient-to-br from-white via-sky-50 to-sky-50 p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
@@ -27,13 +30,13 @@ export const FestivalCalendarSection: React.FC = () => {
             {t("Tamil Nadu Festival Calendar")}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-            {t("Discover annual cultural celebrations, temple chariot festivals, music seasons, and harvest rituals by Tamil month and season.")}
+            {t(
+              "Discover annual cultural celebrations, temple chariot festivals, music seasons, and harvest rituals by Tamil month and season.",
+            )}
           </p>
         </div>
 
-        <div className="text-right shrink-0">
-          
-        </div>
+        <div className="text-right shrink-0"></div>
       </div>
 
       {/* Horizontal Month Chips */}
@@ -54,8 +57,10 @@ export const FestivalCalendarSection: React.FC = () => {
               }`}
             >
               <span className="tracking-tight">{t(m.monthName)}</span>
-              <span className={`text-xs font-mono opacity-80 ${isSelected ? "text-zinc-900" : "text-sky-700"}`}>
-                {m.tamilMonth.split(" ")[0]}
+              <span
+                className={`text-xs font-mono opacity-80 ${isSelected ? "text-zinc-900" : "text-sky-700"}`}
+              >
+                {lang === "ta" ? m.tamilMonth.match(/\((.+)\)/)?.[1] : m.tamilMonth.split(" ")[0]}
               </span>
               {isCurrent && !isSelected && (
                 <span className="size-1.5 rounded-full bg-sky-400 mt-1" />
@@ -69,7 +74,9 @@ export const FestivalCalendarSection: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-5 sm:p-6 rounded-2xl bg-sky-50 border border-sky-100 backdrop-blur-sm">
         <div className="space-y-2 md:col-span-1 border-b md:border-b-0 md:border-r border-sky-100 pb-4 md:pb-0 md:pr-4">
           <div className="text-sky-700 font-mono text-xs font-bold uppercase tracking-wider">
-            {activeMonthData.tamilMonth}
+            {lang === "ta"
+              ? activeMonthData?.tamilMonth.match(/\((.+)\)/)?.[1]
+              : activeMonthData.tamilMonth}
           </div>
           <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-900">
             {t(activeMonthData.monthName)} {t("Celebrations")}
@@ -95,7 +102,7 @@ export const FestivalCalendarSection: React.FC = () => {
               >
                 <div className="space-y-0.5">
                   <span className="text-xs font-bold text-slate-900 group-hover:text-sky-700 transition-colors">
-                    {fest}
+                    {t(fest)}
                   </span>
                   <p className="text-xs text-slate-600">{t("Tamil Nadu Cultural Experience")}</p>
                 </div>
@@ -105,7 +112,9 @@ export const FestivalCalendarSection: React.FC = () => {
           </div>
 
           <div className="pt-2 text-xs text-slate-600 font-mono">
-            {t("* Note: Exact dates for annual temple festivals vary each year based on the traditional Tamil Panchangam and lunar alignment.")}
+            {t(
+              "* Note: Exact dates for annual temple festivals vary each year based on the traditional Tamil Panchangam and lunar alignment.",
+            )}
           </div>
         </div>
       </div>

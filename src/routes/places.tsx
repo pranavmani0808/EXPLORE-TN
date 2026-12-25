@@ -589,7 +589,7 @@ function Hero({
             to="/legal/photo-credits"
             className="absolute bottom-4 right-6 hidden items-center gap-1 text-caption text-white/85 hover:underline lg:flex"
           >
-            <MapPin className="size-3.5" aria-hidden /> {active.caption} · {t("Photo credits")}
+            <MapPin className="size-3.5" aria-hidden /> {t(active.caption)} · {t("Photo credits")}
           </Link>
         )}
         {slides.length > 1 && (

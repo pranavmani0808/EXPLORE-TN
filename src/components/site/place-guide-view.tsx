@@ -89,7 +89,7 @@ export function PlaceGuideView({
   const t = useT();
   const inLang = useContent(ta);
   const guide = inLang(source);
-  const name = (lang === "ta" && place.nameTa) || (guide?.name ?? place.name);
+  const name = (lang === "ta" && place.nameTa) || t(guide?.name ?? place.name);
   const [overview, history] = text?.[lang === "ta" ? "ta" : "en"] ?? [];
   const translated = lang === "ta" && !guide ? place.descriptionTa : undefined;
   const kind = getKindLabel(guide?.kind === "hill" ? "hill" : (place.kind ?? place.category), lang);
@@ -128,7 +128,7 @@ export function PlaceGuideView({
             <div>
               <p className="flex items-start gap-2 text-sm text-slate-600">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-[#0670B8]" aria-hidden />
-                <span>{[kind, guide?.where ?? place.district].filter(Boolean).join(" · ")}</span>
+                <span>{[kind, t(guide?.where ?? place.district)].filter(Boolean).join(" · ")}</span>
               </p>
               <StateTag state={place.state} className="mt-2" />
               <h1 className="mt-2 text-balance text-h1 font-extrabold tracking-tight">{name}</h1>
@@ -158,7 +158,7 @@ export function PlaceGuideView({
               <SafeImage
                 src={photo?.url}
                 category={place.kind ?? place.category}
-                alt={photoShows(photo?.url) ?? name}
+                alt={t(photoShows(photo?.url)) ?? name}
                 width={1280}
                 height={853}
                 loading="eager"
@@ -167,7 +167,7 @@ export function PlaceGuideView({
               />
               {photo && (
                 <figcaption className="mt-2 text-caption text-slate-600">
-                  {photoShows(photo.url) && `${photoShows(photo.url)}. `}
+                  {photoShows(photo.url) && `${t(photoShows(photo.url))}. `}
                   {t("Photo")}:{" "}
                   <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
                     {photo.author || t("Wikimedia Commons")}
@@ -207,8 +207,8 @@ export function PlaceGuideView({
         )}
         {!guide && <StoredFacts place={place} />}
         <NearbyPlaces nearby={nearby} />
-        <PlaceReviews slug={place.slug} name={guide?.name ?? place.name} />
-        <BeenHere place={place} name={guide?.name ?? place.name} />
+        <PlaceReviews slug={place.slug} name={name} />
+        <BeenHere place={place} name={name} />
         {text && (
           <p className="text-sm text-slate-600">
             {t("Source")}:{" "}

@@ -101,7 +101,7 @@ export const HILL_EXTRAS: Record<
       {
         road: "From Salem",
         text: "The usual road up. Salem Junction is 34.5 km from Yercaud. Our source gives about 21 bends.",
-        source: "https://en.wikipedia.org/wiki/Yercaud",
+        source: "https://www.mangocabs.in/travel/yercaud",
         bends: 21,
       },
     ],

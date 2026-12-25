@@ -11,6 +11,14 @@ export function taText(text: string): string | undefined {
   return seen.get(text);
 }
 
+/** The English names for a Tamil one typed by the reader, shortest first. */
+export const englishNames = (text: string) =>
+  /[\u0B80-\u0BFF]/.test(text)
+    ? Object.keys(TA)
+        .filter((en) => TA[en] === text)
+        .sort((a, b) => a.length - b.length)
+    : [];
+
 let loading: Promise<void> | undefined;
 
 export const loadTamil = () =>

@@ -47,7 +47,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
     enabled: road && points.length > 0,
     staleTime: Infinity,
   });
-  const nameOf = (s: TrailViewStop) => (lang === "ta" && s.nameTa) || s.name;
+  const nameOf = (s: TrailViewStop) => (lang === "ta" && s.nameTa) || t(s.name);
   const chennai = { name: "Chennai", lat: CHENNAI[0], lng: CHENNAI[1] };
   const line = road ? route.data?.coords : points;
 
@@ -231,7 +231,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
               return s
                 ? [
                     <li key={slug}>
-                      {label}: {nameOf(s)}
+                      {t(label)}: {nameOf(s)}
                     </li>,
                   ]
                 : [];
