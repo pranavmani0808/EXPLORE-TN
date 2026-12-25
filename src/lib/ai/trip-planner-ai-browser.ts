@@ -15,6 +15,15 @@ export type { PlanResult, UnderstandResult };
 // Once the server says the AI is off (no key), stop asking for this page load.
 let disabled = false;
 
+// After a timeout or an error the rest of the plan is made by our own rules: the days of a plan cannot be asked for
+// when reading the message failed, and nobody should wait for a second timeout.
+const PAUSE_MS = 2 * 60_000;
+let pausedUntil = 0;
+const pause = () => {
+  pausedUntil = Date.now() + PAUSE_MS;
+  return null;
+};
+
 /** A visitor without an account has used the free plans of the day. */
 export class GuestLimitError extends Error {
   constructor() {
@@ -23,7 +32,7 @@ export class GuestLimitError extends Error {
 }
 
 async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
-  if (disabled) return null;
+  if (disabled || Date.now() < pausedUntil) return null;
   let res: Response;
   try {
     const token: string | null =
@@ -42,7 +51,7 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
       signal: AbortSignal.timeout(35_000),
     });
   } catch {
-    return null;
+    return pause();
   }
   if (res.status === 429) {
     const { reason } = await res.json().catch(() => ({}) as { reason?: string });
@@ -60,7 +69,7 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
       ).error?.includes("configured")
     )
       disabled = true;
-    if (!res.ok) return null;
+    if (!res.ok) return pause();
     return ((await res.json()) as { data?: T }).data ?? null;
   } catch {
     return null;
