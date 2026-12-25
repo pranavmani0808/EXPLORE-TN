@@ -17,6 +17,8 @@ export const pinIconUrl = (icon: PinIcon) => `/map-icons/${icon}.webp`;
 
 const BY_CATEGORY: Record<string, PinIcon> = {
   temple: "temple",
+  church: "church",
+  mosque: "mosque",
   heritage: "heritage",
   fort: "heritage",
   museum: "heritage",

@@ -1357,6 +1357,10 @@ export const KNOWN_DESTINATIONS: Record<string, ExplorerPlace> = {
   ...TN_MASTER_PLACES
 };
 
+// The site covers Tamil Nadu only for now. Entries of other states stay in the files above for later.
+for (const [key, place] of Object.entries(KNOWN_DESTINATIONS))
+  if (place.state !== "Tamil Nadu") delete KNOWN_DESTINATIONS[key];
+
 export const CANONICAL_PLACES: ExplorerPlace[] = Array.from(
   new Map(Object.values(KNOWN_DESTINATIONS).map((p) => [p.id || p.slug, p])).values()
 );
