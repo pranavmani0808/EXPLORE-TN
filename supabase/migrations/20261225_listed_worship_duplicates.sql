@@ -1,4 +1,4 @@
--- NOT APPLIED. Run it after the site that knows the new slugs is live: the live site before that would lose pages.
+-- Run it once. It changes everything or nothing.
 -- 1. is_listed on every places table: false hides a row without deleting it.
 -- 2. Duplicates confirmed on 25 December 2026 (data/review/duplicates.md). In each pair one entry is written in the
 --    code and the other is the database row, so the row takes the slug of the page that stays; the old slug redirects
@@ -6,11 +6,11 @@
 --    Tiruchirappalli Fort is the one pair with two rows: the second is hidden.
 -- 3. The 8 places stored in the wrong district (data/review/districts.md) move to the right table.
 -- 4. sub_category for places of worship: temples, churches or mosques. List: data/review/worship.md
-begin;
-
 do $$
 declare
   t text;
+  -- Towns, hills, falls and markets filed under temple keep the sub_category they have.
+  not_temples text[] := string_to_array('pandrimalai palani-view poombarai-terraced-village dhimbam sriperumbudur karur kolli-hills agaya-gangai-falls mahabalipuram mahabalipuram-beach mylapore-shopping mylapore toda-village-tribal-settlement piranmalai tenkasi thanjavur tiruchirappalli tirunelveli vellore pilavakkal-dam-foot-hills-falls ayyanar-falls-rajapalayam-hills sivakasi virudhunagar rakachi-amman-falls valli-chunai-falls pulicat-lake-bird-sanctuary-veeraraghavaswamy-temple', ' ');
 begin
   for t in
     select c.table_name from information_schema.columns c
@@ -19,7 +19,7 @@ begin
        and c.table_name !~ '_(backup|load)_'
   loop
     execute format('alter table public.%I add column if not exists is_listed boolean not null default true', t);
-    execute format('update public.%I set sub_category = ''temples'' where category = ''temple''', t);
+    execute format('update public.%I set sub_category = ''temples'' where category = ''temple'' and slug <> all ($1)', t) using not_temples;
   end loop;
 end $$;
 
@@ -127,5 +127,3 @@ update public.places_thoothukudi set category = 'temple', sub_category = 'mosque
 update public.places_tiruchirappalli set category = 'temple', sub_category = 'churches' where slug in ('our-lady-of-lourdes-church-tiruchirapalli', 'st-mary-s-cathedral-tiruchirappalli');
 update public.places_tirunelveli set category = 'temple', sub_category = 'churches' where slug in ('clarinda-church-palayamkottai', 'our-lady-of-snows', 'saint-paul-church-mela-ilandaikulam', 'st-joseph-shrine-panagudi');
 update public.places_vellore set category = 'temple', sub_category = 'churches' where slug in ('assumption-cathedral-vellore');
-
-commit;
