@@ -117,7 +117,7 @@ function OnboardingPage() {
   return (
     <ExploreModuleWizard
       moduleCategory="EXPLORER REGISTRATION MODULE"
-      moduleTitle="Create Your Candidate Profile"
+      moduleTitle="Tell us what you like"
       moduleSubtitle="Use the progress menu on the left to track your trail onboarding setup"
       steps={WIZARD_STEPS}
       currentStepIndex={currentStepIndex}

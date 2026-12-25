@@ -55,6 +55,7 @@ import { Route as LegalRefundsRouteImport } from './routes/legal.refunds'
 import { Route as LegalSecurityRouteImport } from './routes/legal.security'
 import { Route as LegalTermsRouteImport } from './routes/legal.terms'
 import { Route as PlaceSlugRouteImport } from './routes/place.$slug'
+import { Route as SettingsSecurityRouteImport } from './routes/settings_.security'
 import { Route as SignInSplatRouteImport } from './routes/sign-in.$'
 import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
 import { Route as TrailsSlugRouteImport } from './routes/trails.$slug'
@@ -291,6 +292,11 @@ const PlaceSlugRoute = PlaceSlugRouteImport.update({
   path: '/place/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SettingsSecurityRoute = SettingsSecurityRouteImport.update({
+  id: '/settings_/security',
+  path: '/settings/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignInSplatRoute = SignInSplatRouteImport.update({
   id: '/sign-in/$',
   path: '/sign-in/$',
@@ -356,6 +362,7 @@ export interface FileRoutesByFullPath {
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/settings/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -408,6 +415,7 @@ export interface FileRoutesByTo {
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/settings/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -461,6 +469,7 @@ export interface FileRoutesById {
   '/legal/security': typeof LegalSecurityRoute
   '/legal/terms': typeof LegalTermsRoute
   '/place/$slug': typeof PlaceSlugRoute
+  '/settings_/security': typeof SettingsSecurityRoute
   '/sign-in/$': typeof SignInSplatRoute
   '/sign-up/$': typeof SignUpSplatRoute
   '/trails/$slug': typeof TrailsSlugRoute
@@ -515,6 +524,7 @@ export interface FileRouteTypes {
     | '/legal/security'
     | '/legal/terms'
     | '/place/$slug'
+    | '/settings/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -567,6 +577,7 @@ export interface FileRouteTypes {
     | '/legal/security'
     | '/legal/terms'
     | '/place/$slug'
+    | '/settings/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -619,6 +630,7 @@ export interface FileRouteTypes {
     | '/legal/security'
     | '/legal/terms'
     | '/place/$slug'
+    | '/settings_/security'
     | '/sign-in/$'
     | '/sign-up/$'
     | '/trails/$slug'
@@ -672,6 +684,7 @@ export interface RootRouteChildren {
   LegalSecurityRoute: typeof LegalSecurityRoute
   LegalTermsRoute: typeof LegalTermsRoute
   PlaceSlugRoute: typeof PlaceSlugRoute
+  SettingsSecurityRoute: typeof SettingsSecurityRoute
   SignInSplatRoute: typeof SignInSplatRoute
   SignUpSplatRoute: typeof SignUpSplatRoute
   TrailsSlugRoute: typeof TrailsSlugRoute
@@ -1005,6 +1018,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/settings_/security': {
+      id: '/settings_/security'
+      path: '/settings/security'
+      fullPath: '/settings/security'
+      preLoaderRoute: typeof SettingsSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sign-in/$': {
       id: '/sign-in/$'
       path: '/sign-in/$'
@@ -1080,6 +1100,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalSecurityRoute: LegalSecurityRoute,
   LegalTermsRoute: LegalTermsRoute,
   PlaceSlugRoute: PlaceSlugRoute,
+  SettingsSecurityRoute: SettingsSecurityRoute,
   SignInSplatRoute: SignInSplatRoute,
   SignUpSplatRoute: SignUpSplatRoute,
   TrailsSlugRoute: TrailsSlugRoute,

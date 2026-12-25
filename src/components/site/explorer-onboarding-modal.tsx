@@ -512,7 +512,7 @@ export function ExplorerOnboardingModal({
 
               {/* Avoid Parameters */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Avoid Parameters")}</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Things to avoid")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["Toll roads", "Difficult ghat roads", "Unpaved roads", "Highways"].map((opt) => (
                     <button
@@ -533,7 +533,7 @@ export function ExplorerOnboardingModal({
 
               {/* Prefer Parameters */}
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Prefer Parameters")}</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-2">{t("Things you prefer")}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {["Scenic routes", "Viewpoints", "Food stops", "Less crowded places"].map((opt) => (
                     <button

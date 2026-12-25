@@ -1,4 +1,4 @@
-import { useT } from "@/hooks/use-lang";
+import { useDayText, useT } from "@/hooks/use-lang";
 import { useEffect, useState } from "react";
 import { Trash2, CheckCircle2, CalendarDays, Route as RouteIcon, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ import {
   type TripStatus,
   type TravelMode,
 } from "@/lib/user-saved-trips";
+import { parseISO } from "date-fns";
 import { computeTripAchievements, tripKm } from "@/lib/trip-achievements";
 
 function useUserTrips() {
@@ -40,6 +41,8 @@ const TABS: Array<{ id: TripStatus; label: string; empty: string }> = [
 
 function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
   const t = useT();
+  const dayText = useDayText();
+  const day = (iso: string) => dayText(parseISO(iso), "d MMM yyyy");
   const status = tripStatus(trip);
   const [date, setDate] = useState(trip.startDate ?? "");
   const [completing, setCompleting] = useState(false);
@@ -49,7 +52,7 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
   const schedule = () => {
     if (!date) return toast.error(t("Pick a start date first."));
     updateUserTrip(userId, trip.id, { status: "upcoming", startDate: date });
-    toast.success(t("{title} scheduled for {date}", { title: trip.title, date }));
+    toast.success(t("{title} scheduled for {date}", { title: trip.title, date: day(date) }));
   };
   const complete = () => {
     const distance = Number(km);
@@ -68,10 +71,10 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
             {trip.origin} → {trip.destination} • {t(trip.days === 1 ? "1 day" : "{n} days", { n: trip.days })} • {(trip.stops || []).length} {t("stops")}
             {tripKm(trip) ? t(" • {trip} km", { trip: Math.round(tripKm(trip)) }) : ""}
           </p>
-          {status === "upcoming" && trip.startDate && <p className="text-sky-700 font-semibold mt-0.5">{t("Starts")} {trip.startDate}</p>}
+          {status === "upcoming" && trip.startDate && <p className="text-sky-700 font-semibold mt-0.5">{t("Starts")} {day(trip.startDate)}</p>}
           {status === "completed" && (
             <p className="text-sky-700 font-semibold mt-0.5">
-              {t("Completed")} {trip.completedAt?.slice(0, 10)} • {trip.travelMode ?? "—"}
+              {t("Completed")} {trip.completedAt && day(trip.completedAt)} • {trip.travelMode ?? "—"}
             </p>
           )}
         </div>
