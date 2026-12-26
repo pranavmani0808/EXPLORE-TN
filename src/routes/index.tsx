@@ -44,7 +44,7 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { town?: string } => {
-    const town = String(search.town ?? "")
+    const town = String(search["town"] ?? "")
       .trim()
       .slice(0, 80);
     return town ? { town } : {};

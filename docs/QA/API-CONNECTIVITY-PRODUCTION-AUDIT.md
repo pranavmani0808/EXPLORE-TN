@@ -94,7 +94,7 @@ curl -s -X POST http://localhost:8000/api/v1/planner/chat \
       "weather": "Weather Provider",
       "cost": "Deterministic Cost Engine",
       "webEvidence": "OpenSERP",
-      "narrative": "Gemini"
+      "narrative": "NVIDIA"
     },
     "traceId": "tr-1786948636777-6e09e3"
   },
@@ -117,7 +117,7 @@ curl -s -X POST http://localhost:8000/api/v1/planner/chat \
 - ✅ **Weather provider used:** Verified weather telemetry (`18–28°C`, `Partly Cloudy`).
 - ✅ **No hardcoded assistant response:** Demo fallback strings completely eliminated.
 - ✅ **Errors not silently swallowed:** Error alert banner displays `[TraceID: tr-xxxx]`.
-- ✅ **No backend secrets reach browser:** `OPENSERP_API_KEY`, `GEMINI_API_KEY`, `SUPABASE_JWT_SECRET` isolated on FastAPI backend.
+- ✅ **No backend secrets reach browser:** `OPENSERP_API_KEY`, `NVIDIA_API_KEY`, `SUPABASE_JWT_SECRET` isolated on server/backend.
 - ✅ **Production build passes:** `npm run build` succeeded (0 errors).
 - ✅ **Backend tests pass:** `71 passed in 0.49s`.
 

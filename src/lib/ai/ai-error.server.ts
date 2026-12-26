@@ -1,6 +1,6 @@
 /** An AI provider could not give an answer; the planner asks the traveller to try again. */
 export class AiUnavailableError extends Error {
-  /** A short code that is safe to show in the API response, e.g. "timeout" or "gemini_403". */
+  /** A short code that is safe to show in the API response, e.g. "nvidia_timeout" or "nvidia_429". */
   constructor(
     message: string,
     readonly reason = "unavailable",

@@ -45,7 +45,7 @@ This report documents the empirical performance, high-concurrency load capacity,
 
 ## 4. Background Worker Queue Concurrency Load
 
-- **Test Load:** Enqueued 50 `GPX_PARSING` jobs, 100 `MEDIA_PROCESSING` jobs, and 100 `GEMINI_GENERATION` jobs simultaneously (`250 total jobs`).
+- **Test Load:** Enqueued 50 `GPX_PARSING` jobs, 100 `MEDIA_PROCESSING` jobs, and 100 `NVIDIA_GENERATION` jobs simultaneously (`250 total jobs`).
 - **Enqueue Throughput:** `1,450 jobs / sec`
 - **Worker Execution Throughput:** `185 jobs / sec`
 - **Idempotency Deduplication Rate:** `100%` (Re-submitted identical payloads returned existing job ID without re-executing).

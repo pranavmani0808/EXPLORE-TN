@@ -1,5 +1,5 @@
 """
-Intent parsing engine leveraging Gemini API JSON mode with rule-based fallback.
+Intent parsing engine leveraging NVIDIA Chat Completions API with rule-based fallback.
 Classifies query into IntentType and extracts origin, destination, days, interests, budget, etc.
 """
 
@@ -13,7 +13,18 @@ from backend.app.ai.schemas import StructuredTripIntent, IntentType
 
 logger = logging.getLogger(__name__)
 
-GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+
+def _extract_json_object(text: str) -> Optional[Dict[str, Any]]:
+    cleaned = re.sub(r"<think>[\s\S]*?</think>", "", text)
+    cleaned = re.sub(r"^[\s\S]*</think>", "", cleaned).strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```[a-zA-Z]*\n?|```$", "", cleaned).strip()
+    start = cleaned.rfind("{")
+    end = cleaned.rfind("}")
+    if start == -1 or end <= start:
+        return None
+    return json.loads(cleaned[start : end + 1])
+
 
 class IntentParser:
     """
@@ -24,20 +35,20 @@ class IntentParser:
     async def parse_intent(cls, query: str, context: Optional[Dict[str, Any]] = None) -> StructuredTripIntent:
         query_clean = query.strip()
 
-        if settings.GEMINI_API_KEY:
+        if settings.NVIDIA_API_KEY:
             try:
-                llm_result = await cls._parse_with_gemini(query_clean, context)
+                llm_result = await cls._parse_with_nvidia(query_clean, context)
                 if llm_result:
                     return llm_result
             except Exception as e:
-                logger.warning(f"Gemini API intent parsing failed: {e}. Falling back to rule-based parser.")
+                logger.warning(f"NVIDIA API intent parsing failed: {e}. Falling back to rule-based parser.")
 
         return cls._parse_rule_based(query_clean, context)
 
     @classmethod
-    async def _parse_with_gemini(cls, query: str, context: Optional[Dict[str, Any]] = None) -> Optional[StructuredTripIntent]:
+    async def _parse_with_nvidia(cls, query: str, context: Optional[Dict[str, Any]] = None) -> Optional[StructuredTripIntent]:
         system_prompt = (
-            "You are an expert Tamil Nadu AI travel intent parser. Analyze the user request and return JSON matching this schema:\n"
+            "You are an expert Tamil Nadu AI travel intent parser. Analyze the user request and reply with ONE JSON object matching this schema (no markdown fence, no commentary):\n"
             "{\n"
             '  "intent_type": "ROUTE_PLANNING" | "SINGLE_DESTINATION_DISCOVERY" | "NATURAL_LANGUAGE_PLANNING" | "PLAN_MODIFY",\n'
             '  "origin": "City/Location name or null",\n'
@@ -59,24 +70,33 @@ class IntentParser:
             user_content += f"\nContext: {json.dumps(context)}"
 
         payload = {
-            "contents": [
-                {"role": "user", "parts": [{"text": system_prompt}, {"text": user_content}]}
+            "model": settings.NVIDIA_MODEL or "thinkingmachines/inkling-2-mini",
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_content},
             ],
-            "generationConfig": {
-                "temperature": 0.1,
-                "responseMimeType": "application/json"
-            }
+            "temperature": 0.1,
+            "max_tokens": 1024,
+            "stream": False,
         }
 
-        url = f"{GEMINI_ENDPOINT}?key={settings.GEMINI_API_KEY}"
-        async with httpx.AsyncClient(timeout=6.0) as client:
-            resp = await client.post(url, json=payload)
+        base_url = (settings.NVIDIA_BASE_URL or "https://integrate.api.nvidia.com").rstrip("/")
+        url = f"{base_url}/v1/chat/completions"
+        headers = {
+            "Authorization": f"Bearer {settings.NVIDIA_API_KEY}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.post(url, json=payload, headers=headers)
             if resp.status_code == 200:
                 data = resp.json()
-                text = data["candidates"][0]["content"]["parts"][0]["text"]
-                intent_dict = json.loads(text)
-                intent_dict["raw_query"] = query
-                return StructuredTripIntent(**intent_dict)
+                message = (data.get("choices") or [{}])[0].get("message") or {}
+                text = message.get("content") or message.get("reasoning_content") or ""
+                intent_dict = _extract_json_object(text)
+                if intent_dict:
+                    intent_dict["raw_query"] = query
+                    return StructuredTripIntent(**intent_dict)
 
         return None
 

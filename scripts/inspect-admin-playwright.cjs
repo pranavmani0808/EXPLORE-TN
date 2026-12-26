@@ -1,8 +1,9 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
-const ARTIFACTS_DIR = '/Users/pranav/.gemini/antigravity/brain/8a582986-cc5e-4c99-8777-6c290f898b68';
+const ARTIFACTS_DIR = process.env.ARTIFACTS_DIR || path.join(os.tmpdir(), 'exploretn-artifacts');
 
 async function run() {
   console.log('Launching Playwright Chromium...');

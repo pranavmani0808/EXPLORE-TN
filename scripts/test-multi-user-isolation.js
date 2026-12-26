@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import fs from "fs";
+import os from "os";
 import path from "path";
 
 async function runMultiUserIsolationTest() {
@@ -10,7 +11,7 @@ async function runMultiUserIsolationTest() {
   const page = await context.newPage();
 
   const baseUrl = process.env.TEST_BASE_URL || "http://localhost:3000";
-  const artifactDir = "/Users/pranav/.gemini/antigravity/brain/8a582986-cc5e-4c99-8777-6c290f898b68";
+  const artifactDir = process.env.ARTIFACTS_DIR || path.join(os.tmpdir(), "exploretn-artifacts");
 
   // --- STEP 1: USER A (User Alpha) ---
   console.log("\n👤 [1/4] Simulating User A (user_a@exploretn.com)...");

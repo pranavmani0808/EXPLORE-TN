@@ -31,7 +31,7 @@ class APIException(HTTPException):
             return "RATE_LIMIT_ERROR"
         if status_code == 503 and "DATABASE" in code:
             return "DATABASE_ERROR"
-        if status_code == 504 and ("GATEWAY" in code or "GEMINI" in code):
+        if status_code == 504 and ("GATEWAY" in code or "NVIDIA" in code):
             return "AI_PROVIDER_ERROR"
         if status_code == 504:
             return "EXTERNAL_API_ERROR"

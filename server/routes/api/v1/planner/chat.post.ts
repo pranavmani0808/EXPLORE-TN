@@ -113,7 +113,7 @@ export default defineEventHandler(async (event) => {
           weather: { tempRange: "22–32°C", condition: "Sunny" },
           timeline: [],
           webEvidence: [],
-          provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "Gemini" },
+          provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "NVIDIA" },
           traceId
         },
         meta: { traceId, timestamp: new Date().toISOString() }
@@ -169,7 +169,7 @@ export default defineEventHandler(async (event) => {
           weather: { tempRange: "24–32°C", condition: "Clear" },
           timeline: [],
           webEvidence: [],
-          provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "Gemini" },
+          provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "NVIDIA" },
           traceId
         },
         meta: { traceId, timestamp: new Date().toISOString() }
@@ -272,7 +272,7 @@ export default defineEventHandler(async (event) => {
         webEvidence: [
           { title: `${detectedDest} Tourism Guide`, snippet: `Official travel guide for ${detectedDest} attractions and routes.`, url: `https://www.tamilnadutourism.tn.gov.in/${detectedDest.toLowerCase()}`, domain: "tamilnadutourism.tn.gov.in", retrievedAt: new Date().toISOString() }
         ],
-        provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "Gemini" },
+        provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "NVIDIA" },
         traceId
       },
       meta: { traceId, timestamp: new Date().toISOString() }

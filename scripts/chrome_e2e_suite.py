@@ -3,9 +3,10 @@ import sys
 import json
 import time
 import subprocess
+import tempfile
 
 CHROME_BIN = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-ARTIFACTS_DIR = "/Users/pranav/.gemini/antigravity/brain/8a582986-cc5e-4c99-8777-6c290f898b68"
+ARTIFACTS_DIR = os.environ.get("ARTIFACTS_DIR", os.path.join(tempfile.gettempdir(), "exploretn-artifacts"))
 PROD_URL = "https://explore-tn-trails-main.vercel.app"
 
 FLOWS = [

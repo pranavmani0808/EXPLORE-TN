@@ -245,7 +245,7 @@ class PlannerService:
                 "webEvidence": [],
                 "decisionFacts": {"requestedDestination": structured_intent.destination, "resolvedDestination": None, "destinationMatch": False},
                 "validation": {"destinationMatch": False, "durationFeasible": True, "budgetFeasible": True, "warnings": [f"Requested destination '{structured_intent.destination}' unresolved."]},
-                "provenance": {"destination": "PostgreSQL/PostGIS", "route": "Routing Engine (OSRM)", "cost": "Deterministic Cost Engine", "webEvidence": "OpenSERP", "narrative": "Gemini"},
+                "provenance": {"destination": "PostgreSQL/PostGIS", "route": "Routing Engine (OSRM)", "cost": "Deterministic Cost Engine", "webEvidence": "OpenSERP", "narrative": "NVIDIA"},
                 "traceId": trace_id
             }
 
@@ -522,7 +522,7 @@ class PlannerService:
                 "weather": "Weather Provider",
                 "cost": "Deterministic Cost Engine",
                 "webEvidence": "OpenSERP",
-                "narrative": "Gemini"
+                "narrative": "NVIDIA"
             },
             "traceId": trace_id
         }

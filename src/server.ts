@@ -517,7 +517,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
   // 1y. Stories, reviews, festival suggestions and event interest, saved for checking in Admin.
   if (path === COMMUNITY_PATH && method === "POST") return handleCommunityPost(request);
 
-  // 1z. AI trip planner for /planner: Gemini on the server, the key never reaches the browser.
+  // 1z. AI trip planner for /planner: NVIDIA on the server, the key never reaches the browser.
   // Guests get a few plans a day, signed-in travellers more; 503 when no AI key is set.
   if (path === PLANNER_AI_PATH && method === "POST") {
     const json = (body: unknown, status: number, extra: Record<string, string> = {}) =>
@@ -528,7 +528,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     const plannerUser = await verifySignedIn(request);
     const guestIp = plannerUser ? undefined : getClientIp(request);
     if (!aiConfigured()) {
-      console.warn("[planner-ai] No NVIDIA_API_KEY or GEMINI_API_KEY: plans are rule-based");
+      console.warn("[planner-ai] No NVIDIA_API_KEY: plans are rule-based");
       return json({ error: "AI planner is not configured" }, 503);
     }
     const rateLimit = await checkRateLimit(`planner-ai:${plannerUser ?? guestIp}`, {
@@ -567,7 +567,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     } catch (err) {
       console.error(`[planner-ai] ${parsed.data.step} failed:`, err instanceof Error ? err.message : err);
       reportServerError(err, "planner-ai");
-      // The reason is a short code (timeout, gemini_403...) so a failure can be told apart without the logs.
+      // The reason is a short code (nvidia_timeout, nvidia_429...) so a failure can be told apart without the logs.
       const known = err instanceof AiUnavailableError;
       return json(
         {
@@ -650,7 +650,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
               weather: { tempRange: "22–32°C", condition: "Sunny" },
               timeline: [],
               webEvidence: [],
-              provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "Gemini" },
+              provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "NVIDIA" },
               traceId
             },
             meta: { traceId, timestamp: new Date().toISOString() }
@@ -718,7 +718,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
             webEvidence: [
               { title: `${detectedDest} Tourism Guide`, snippet: `Official travel guide for ${detectedDest} attractions and routes.`, url: `https://www.tamilnadutourism.tn.gov.in/${detectedDest.toLowerCase()}`, domain: "tamilnadutourism.tn.gov.in", retrievedAt: new Date().toISOString() }
             ],
-            provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "Gemini" },
+            provenance: { destination: "PostgreSQL/PostGIS", route: "OSRM", elevation: "GPX Engine", weather: "Weather API", cost: "Cost Engine", webEvidence: "OpenSERP", narrative: "NVIDIA" },
             traceId
           },
           meta: { traceId, timestamp: new Date().toISOString() }

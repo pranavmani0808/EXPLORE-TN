@@ -25,7 +25,7 @@
 
 This report documents the architectural audit and total production overhaul of **ExplorerTN Trip Copilot**.
 
-> **Defect Eradication Mandate:** The previous hardcoded mock submission handler (`"Good call — I've folded that into..."`) has been completely removed. Every user turn in Trip Copilot is now handled by the real backend API (`POST /api/v1/planner/chat`), combining PostgreSQL/PostGIS published destination queries, real Haversine route distances, deterministic fuel math, real weather gateways, and Gemini AI natural language understanding.
+> **Defect Eradication Mandate:** The previous hardcoded mock submission handler (`"Good call — I've folded that into..."`) has been completely removed. Every user turn in Trip Copilot is now handled by the real backend API (`POST /api/v1/planner/chat`), combining PostgreSQL/PostGIS published destination queries, real Haversine route distances, deterministic fuel math, real weather gateways, and NVIDIA AI natural language understanding.
 
 ---
 
@@ -44,7 +44,7 @@ PlannerService (State Session Store & Intent Parser)
 ├── Haversine Routing Engine (Distance & Travel Time)
 ├── Deterministic Cost Engine (Fuel Math: 32km/L @ ₹100/L)
 ├── Weather Provider Gateway (Open-Meteo Gateway)
-└── Gemini AI Engine (Narrative & Explanation)
+└── NVIDIA AI Engine (Narrative & Explanation)
    ↓
 Structured Response DTO + Provenance Metadata + Trace ID
    ↓
@@ -104,7 +104,7 @@ Every response payload embeds explicit data provenance metadata:
       "route": "haversine routing engine",
       "weather": "weather provider gateway",
       "cost": "deterministic cost engine",
-      "narrative": "Gemini AI / ExplorerTN Rules Engine"
+      "narrative": "NVIDIA AI / ExplorerTN Rules Engine"
     },
     "traceId": "tr-1786967090-b9c1d2"
   },

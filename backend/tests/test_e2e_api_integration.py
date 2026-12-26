@@ -50,7 +50,7 @@ def test_e2e_routes_gpx_job_flow():
 # 5. 🤖 AI Planner Expedition Job Flow E2E Chain
 def test_e2e_ai_planner_job_flow():
     user = UserContext(id="usr-exp-1", name="Kannan", email="kannan@gmail.com", role="explorer")
-    job = job_service.create_job("GEMINI_GENERATION", {"origin": "Chennai", "destination": "Kolli Hills"}, user, "tr-e2e-ai-1")
+    job = job_service.create_job("NVIDIA_GENERATION", {"origin": "Chennai", "destination": "Kolli Hills"}, user, "tr-e2e-ai-1")
     completed_job = job_service.execute_worker_job(job["jobId"])
     
     assert completed_job["status"] == "COMPLETED"

@@ -111,7 +111,7 @@ export async function getLiveDashboardMetrics(): Promise<{
       details: "RLS Policies Active",
     },
     {
-      name: "Gemini 1.5 Pro AI",
+      name: "NVIDIA AI Planner",
       status: "Healthy",
       latency: "310ms",
       health: "99.8%",

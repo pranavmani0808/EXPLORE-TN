@@ -28,7 +28,7 @@ This report documents the architectural audit and deployment of **OpenSERP** as 
 
 > **Security Mandate:** `OPENSERP_API_KEY` is strictly isolated inside backend configuration files (`backend/app/core/config.py` & `.env`). The key is never transmitted to the browser, client-side JS, or API responses.
 >
-> **Source of Truth Rule:** ExplorerTN PostgreSQL/PostGIS database remains the sole source of truth for places, routes, user profiles, and platform state. OpenSERP results are passed to Gemini AI strictly as **external web evidence** for real-time condition enrichment (highway clearance, forest entry permits, weather alerts).
+> **Source of Truth Rule:** ExplorerTN PostgreSQL/PostGIS database remains the sole source of truth for places, routes, user profiles, and platform state. OpenSERP results are passed to NVIDIA AI strictly as **external web evidence** for real-time condition enrichment (highway clearance, forest entry permits, weather alerts).
 
 ---
 
@@ -48,7 +48,7 @@ PlannerService
           ├── Domain Extraction & Source Deduplication
           └── Structured SourceDTO Array Formatting
    ↓
-Gemini AI Engine (Grounded with OpenSERP Web Evidence + DB Records)
+NVIDIA AI Engine (Grounded with OpenSERP Web Evidence + DB Records)
    ↓
 Response Envelope (Data + webEvidence + Provenance Metadata + Trace ID)
 ```
@@ -82,7 +82,7 @@ Every response payload exposes clean, deduplicated web evidence sources:
     "route": "haversine routing engine",
     "weather": "weather provider gateway",
     "cost": "deterministic cost engine",
-    "narrative": "Gemini AI / ExplorerTN Rules Engine",
+    "narrative": "NVIDIA AI / ExplorerTN Rules Engine",
     "webEvidence": "OpenSERP Web Grounding Engine"
   }
 }

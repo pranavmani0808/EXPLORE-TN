@@ -16,7 +16,7 @@ export class AIApiRepository {
         return { text: data.text, tokenCount: data.tokens || 420, traceId };
       }
     } catch (err) {
-      console.warn("[AIApiRepository] Gemini API offline:", err);
+      console.warn("[AIApiRepository] NVIDIA AI API offline:", err);
     }
 
     throw new Error("The AI guide writer is not available right now.");
@@ -36,7 +36,7 @@ export class AIApiRepository {
         return { itinerary: data.itinerary, tokens: data.tokens || 540, traceId };
       }
     } catch (err) {
-      console.warn("[AIApiRepository] Gemini Trip Planner backend offline:", err);
+      console.warn("[AIApiRepository] NVIDIA Trip Planner backend offline:", err);
     }
 
     throw new Error("The AI trip planner is not available right now.");

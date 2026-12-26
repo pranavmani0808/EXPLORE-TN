@@ -1,5 +1,5 @@
 /**
- * The AI side of /planner. Two steps, both answered by Gemini on the server:
+ * The AI side of /planner. Two steps, both answered by the NVIDIA-hosted model on the server:
  *  - understand: read the chat and say where, how many days, what they like, and what to reply.
  *  - plan: pick stops for each day, only from the real catalogue places the browser sends.
  * The browser checks every answer against its own data and falls back to src/lib/rule-planner.ts.

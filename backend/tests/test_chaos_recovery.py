@@ -60,7 +60,7 @@ def test_scenario_c_worker_crash_and_recovery():
 def test_scenario_d_external_provider_timeout():
     chaos_engine.set_external_timeout(True)
     with pytest.raises(GatewayTimeoutException) as exc_info:
-        chaos_engine.check_external_provider_health("Gemini AI")
+        chaos_engine.check_external_provider_health("NVIDIA AI")
     
     assert exc_info.value.status_code == 504
     assert exc_info.value.code == "GATEWAY_TIMEOUT"

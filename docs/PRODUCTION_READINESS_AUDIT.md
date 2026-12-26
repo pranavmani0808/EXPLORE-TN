@@ -25,7 +25,7 @@
 
 - [x] **Admin endpoint hardening:** Gated `GET /api/v1/places/audit/data-quality` behind `requireAdmin(request)` in `src/server.ts`; `/docs`, `/redoc`, and `/openapi.json` disabled when `ENVIRONMENT=production` in `backend/app/main.py`.
 - [x] **Backend test suite:** `OPENSERP_API_KEY=ci-placeholder python3 -m pytest backend/tests -q` passed **`189/189`** tests with `0` warnings.
-- [!] **External serverless dependencies:** Vercel `explore-tn` still lacks optional `UPSTASH_REDIS_REST_URL`/`TOKEN` (distributed rate limiting falls back to per-isolate memory) and `GEMINI_API_KEY` (backup if NVIDIA API times out).
+- [!] **External serverless dependencies:** Vercel `explore-tn` still lacks optional `UPSTASH_REDIS_REST_URL`/`TOKEN` (distributed rate limiting falls back to per-isolate memory); AI narrative planning uses `NVIDIA_API_KEY` with automatic fallback to the rule-based planner.
 
 ## 4. Database Audit (`ajxnljrhueiiuwavbrra`)
 
@@ -39,4 +39,4 @@
 - [x] **Vercel Web Analytics enabled:** Turned on `webAnalytics` for project `explore-tn` (`prj_jN4kkHCouDlfpaRmOCPA2qzRSWsJ`) via Vercel API and wired lazy `@vercel/analytics` `inject()` for production hostnames in `src/routes/__root.tsx`.
 - [!] **Production Vercel Environment Variables Required (Owner Dashboard):**
   - Switch `VITE_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` from Clerk dev instance to `pk_live_` / `sk_live_`.
-  - Optionally configure `VITE_SITE_URL`, `VITE_CONTACT_EMAIL`, `EXPLORETN_ADMIN_SIGNING_KEY`, `EXPLORETN_SECURITY_SECRET`, `GEMINI_API_KEY`, and `UPSTASH_REDIS_REST_*`.
+  - Optionally configure `VITE_SITE_URL`, `VITE_CONTACT_EMAIL`, `EXPLORETN_ADMIN_SIGNING_KEY`, `EXPLORETN_SECURITY_SECRET`, `NVIDIA_API_KEY`, `NVIDIA_MODEL`, and `UPSTASH_REDIS_REST_*`.

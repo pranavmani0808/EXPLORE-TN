@@ -47,7 +47,7 @@ PlannerService
    ├── Deterministic Cost Engine (Fuel Math: (RoadDistance / 32) * 100 + Food + Tickets + Parking)
    ├── Weather Provider Gateway (Open-Meteo Gateway)
    ├── OpenSERP Web Grounding Engine (External Evidence)
-   └── Gemini AI Engine (Narrative Explanation & Guidance)
+   └── NVIDIA AI Engine (Narrative Explanation & Guidance)
    ↓
 Expanded Response DTO + Route Geometry + Provenance Metadata + Trace ID
 ```
@@ -81,7 +81,7 @@ Expanded Response DTO + Route Geometry + Provenance Metadata + Trace ID
 13. ✅ **Calculates fuel deterministically:** Fuel math `(520 / 32) * 100` = `₹1,625`.
 14. ✅ **Calculates total estimated cost:** Total `fuel + food (₹300) + tickets (₹100) + parking (₹50)` = `₹2,075`.
 15. ✅ **Checks budget:** Audits `withinBudget: true` / `false`.
-16. ✅ **Generates grounded Gemini explanation:** Natural language summary.
+16. ✅ **Generates grounded NVIDIA AI explanation:** Natural language summary.
 17. ✅ **Updates itinerary:** Reactivity binds timeline stops in `planner.tsx`.
 18. ✅ **Updates map:** Renders GeoJSON `LineString` geometry on map.
 19. ✅ **Preserves conversation state:** Multi-turn session store retains constraints.

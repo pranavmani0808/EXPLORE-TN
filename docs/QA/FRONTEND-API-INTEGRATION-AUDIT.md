@@ -56,7 +56,7 @@ UI State
 | **2** | 🗺️ **Explore Spatial** | `GET /api/v1/places` | Viewport bounds ➔ PostGIS spatial query ➔ Real Point nodes | `chrome_e2e_2_spatial_explore.png` | **PASS** |
 | **3** | 📍 **Place Detail** | `GET /api/v1/places/{id}` | Slug ➔ BFF ➔ Weather/Reviews/Nearby DTO ➔ Render | `chrome_e2e_3_place_detail.png` | **PASS** |
 | **4** | 🛣️ **Routes GPX** | `POST /api/v1/jobs` (`GPX_PARSING`) | Route select ➔ Worker queue ➔ GPX LineString ➔ Elevation profile | `chrome_e2e_4_routes.png` | **PASS** |
-| **5** | 🤖 **AI Planner** | `POST /api/v1/jobs` (`GEMINI_GENERATION`) | Expedition request ➔ Redis worker ➔ Gemini DTO ➔ Itinerary | `chrome_e2e_5_ai_planner.png` | **PASS** |
+| **5** | 🤖 **AI Planner** | `POST /api/v1/jobs` (`NVIDIA_GENERATION`) | Expedition request ➔ Redis worker ➔ NVIDIA DTO ➔ Itinerary | `chrome_e2e_5_ai_planner.png` | **PASS** |
 | **6** | 👤 **Profile Auth** | JWT Authentication | UserContext ➔ Auth Header ➔ Real Profile DTO ➔ Activity feed | `chrome_e2e_6_profile.png` | **PASS** |
 | **7** | 🛡️ **Admin Operations** | `POST /places/{id}/verify`, `GET /admin/telemetry` | RBAC check ➔ Self-approval guard ➔ State transition ➔ Audit log | `chrome_e2e_7_admin_ops.png` | **PASS** |
 | **8** | 📸 **Media Upload** | `POST /api/v1/jobs` (`MEDIA_PROCESSING`) | Image ➔ MIME validation ➔ Storage write ➔ DB reference | `chrome_e2e_8_media_upload.png` | **PASS** |
