@@ -102,7 +102,7 @@ interface SupabasePlaceRow {
   is_listed?: boolean | null;
 }
 
-/** The stored state, or the one its address ends with. Rows with neither are in a Tamil Nadu district table. */
+/** The stored state, or the one its address ends with. Rows with neither are in Tamil Nadu. */
 function stateOf(row: SupabasePlaceRow): string {
   const address: string = row.address ?? "";
   return row.state || AROUND_STATES.find((s) => address.includes(s)) || "Tamil Nadu";
@@ -110,7 +110,7 @@ function stateOf(row: SupabasePlaceRow): string {
 
 /**
  * Converts a database row from public.places into a frontend DistrictSpot.
- * The ratings, review counts, timings and "verified" flags in these tables have no source, so they are left
+ * The ratings, review counts, timings and "verified" flags in this table have no source, so they are left
  * out. Timings and fees show once `facts_source_url` says where they came from.
  */
 export function mapSupabaseRowToDistrictSpot(row: SupabasePlaceRow): DistrictSpot {
