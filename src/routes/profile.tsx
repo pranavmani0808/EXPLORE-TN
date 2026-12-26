@@ -162,14 +162,14 @@ function ProfilePage() {
     const handleSavedPlacesUpdate = () => {
       setSavedPlaces(getSavedPlaces());
     };
-    window.addEventListener("etn_saved_places_updated", handleSavedPlacesUpdate);
+    window.addEventListener("etn-saved-places-updated", handleSavedPlacesUpdate);
 
     const unsubscribe = subscribeToAuthChanges((updatedUser) => {
       setCurrentUser(updatedUser);
       setSavedPlaces(getSavedPlaces());
     });
     return () => {
-      window.removeEventListener("etn_saved_places_updated", handleSavedPlacesUpdate);
+      window.removeEventListener("etn-saved-places-updated", handleSavedPlacesUpdate);
       unsubscribe();
     };
   }, []);

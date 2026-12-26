@@ -66,7 +66,7 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   if (current.some((p) => p.id === item.id || (item.slug && p.slug === item.slug))) return;
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent("etn_saved_places_updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
 }
 
 export function isPlaceSaved(idOrSlug: string): boolean {
@@ -100,7 +100,7 @@ export function removeSavedPlace(id: string) {
   const current = getSavedPlaces();
   const updated = current.filter((p) => p.id !== id);
   localStorage.setItem(key, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent("etn_saved_places_updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
 }
 
 export function getSavedRoutes(): SavedRouteItem[] {

@@ -113,13 +113,13 @@ function SavedPlacesPage() {
       setSavedEventIds(getSavedEventIds());
     };
 
-    window.addEventListener("etn_saved_places_updated", handlePlacesUpdate);
+    window.addEventListener("etn-saved-places-updated", handlePlacesUpdate);
     window.addEventListener("etn_saved_routes_updated", handleRoutesUpdate);
     window.addEventListener("etn_saved_events_updated", handleEventsUpdate);
     window.addEventListener("etn_auth_updated", loadData);
 
     return () => {
-      window.removeEventListener("etn_saved_places_updated", handlePlacesUpdate);
+      window.removeEventListener("etn-saved-places-updated", handlePlacesUpdate);
       window.removeEventListener("etn_saved_routes_updated", handleRoutesUpdate);
       window.removeEventListener("etn_saved_events_updated", handleEventsUpdate);
       window.removeEventListener("etn_auth_updated", loadData);

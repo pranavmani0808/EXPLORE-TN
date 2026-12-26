@@ -6,7 +6,7 @@ import { Compass, MapPin, Search, ArrowRight } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
 import { useQuery } from "@tanstack/react-query";
 import { getAllDistrictsList } from "@/lib/data/districts";
-import { getDistrictTableName, placesCatalogue } from "@/lib/supabase-places-service";
+import { normalizeDistrictSlug, placesCatalogue } from "@/lib/supabase-places-service";
 
 export const Route = createFileRoute("/districts/")({
   head: () => ({
@@ -27,7 +27,7 @@ function DistrictsIndexPage() {
   const allDistricts = getAllDistrictsList();
   const { data: places } = useQuery(placesCatalogue);
   const countOf = (slug: string) =>
-    places?.filter((p) => p.district && getDistrictTableName(p.district) === getDistrictTableName(slug)).length;
+    places?.filter((p) => p.district && normalizeDistrictSlug(p.district) === normalizeDistrictSlug(slug)).length;
 
   const filtered = allDistricts.filter(
     (d) =>

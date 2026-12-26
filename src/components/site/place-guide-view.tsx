@@ -111,10 +111,10 @@ export function PlaceGuideView({
   useEffect(() => {
     const syncSaved = () => setSaved(isPlaceSaved(place.slug));
     syncSaved();
-    window.addEventListener("etn_saved_places_updated", syncSaved);
+    window.addEventListener("etn-saved-places-updated", syncSaved);
     window.addEventListener("etn_auth_updated", syncSaved);
     return () => {
-      window.removeEventListener("etn_saved_places_updated", syncSaved);
+      window.removeEventListener("etn-saved-places-updated", syncSaved);
       window.removeEventListener("etn_auth_updated", syncSaved);
     };
   }, [place.slug, user?.id]);

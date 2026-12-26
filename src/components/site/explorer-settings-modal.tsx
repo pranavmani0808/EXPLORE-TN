@@ -325,11 +325,11 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       setStats(getExplorerGamificationStats());
     };
 
-    window.addEventListener("etn_saved_places_updated", handlePlacesUpdate);
+    window.addEventListener("etn-saved-places-updated", handlePlacesUpdate);
     window.addEventListener("etn_saved_routes_updated", handleRoutesUpdate);
 
     return () => {
-      window.removeEventListener("etn_saved_places_updated", handlePlacesUpdate);
+      window.removeEventListener("etn-saved-places-updated", handlePlacesUpdate);
       window.removeEventListener("etn_saved_routes_updated", handleRoutesUpdate);
     };
   }, [isOpen]);
