@@ -16,17 +16,8 @@ const url = env["VITE_SUPABASE_URL"];
 const key = env["VITE_SUPABASE_PUBLISHABLE_KEY"] || env["VITE_SUPABASE_ANON_KEY"];
 if (!url || !key) throw new Error("Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in .env");
 
-const service = readFileSync(
-  new URL("../src/lib/supabase-places-service.ts", import.meta.url),
-  "utf8",
-);
-const tables = [
-  ...new Set([...service.matchAll(/return "(places_\w+)"/g)].map((m) => m[1]!)),
-  "places_around",
-];
-
 type Row = {
-  table: string;
+  district: string | null;
   slug: string;
   name: string;
   description: string | null;
@@ -34,14 +25,17 @@ type Row = {
   longitude: number | null;
   image_url: string | null;
 };
+const PAGE = 1000; // the most rows one request returns
 const rows: Row[] = [];
-for (const table of tables) {
+for (let offset = 0; ; offset += PAGE) {
   const res = await fetch(
-    `${url}/rest/v1/${table}?select=slug,name,description,latitude,longitude,image_url&limit=1000`,
+    `${url}/rest/v1/places?select=district,slug,name,description,latitude,longitude,image_url&order=id&limit=${PAGE}&offset=${offset}`,
     { headers: { apikey: key, Authorization: `Bearer ${key}` } },
   );
-  if (!res.ok) throw new Error(`${table}: ${res.status} ${await res.text()}`);
-  for (const row of (await res.json()) as Omit<Row, "table">[]) rows.push({ table, ...row });
+  if (!res.ok) throw new Error(`places: ${res.status} ${await res.text()}`);
+  const page = (await res.json()) as Row[];
+  rows.push(...page);
+  if (page.length < PAGE) break;
 }
 
 // Districts, their other spellings, and towns whose name must not be a place's slug.
@@ -49,10 +43,7 @@ const TOWNS =
   "ooty kodaikanal yercaud valparai coonoor kotagiri rameswaram kanyakumari kumbakonam chidambaram mahabalipuram velankanni palani courtallam hosur karaikudi pollachi mettupalayam trichy tuticorin tanjore pondicherry munnar nilgiris the-nilgiris".split(
     " ",
   );
-const cityNames = new Set([
-  ...tables.map((t) => t.replace("places_", "")).filter((t) => t !== "around"),
-  ...TOWNS,
-]);
+const cityNames = new Set([...rows.flatMap((r) => r.district ?? []), ...TOWNS]);
 
 const groupBy = (keyOf: (r: Row) => string) => {
   const groups = new Map<string, Row[]>();
@@ -73,14 +64,14 @@ const cell = (v: unknown) => {
 const print = (...cells: unknown[]) => console.log(cells.map(cell).join(","));
 const totals: Record<string, number> = {};
 
-print("issue", "table", "slug", "name", "latitude", "longitude", "detail");
+print("issue", "district", "slug", "name", "latitude", "longitude", "detail");
 for (const r of rows) {
   const report = (issue: string, detail = "") => {
     totals[issue] = (totals[issue] ?? 0) + 1;
-    print(issue, r.table, r.slug, r.name, r.latitude, r.longitude, detail);
+    print(issue, r.district, r.slug, r.name, r.latitude, r.longitude, detail);
   };
   const others = (group: Row[] | undefined) =>
-    (group ?? []).filter((o) => o !== r).map((o) => `${o.name} (${o.table})`);
+    (group ?? []).filter((o) => o !== r).map((o) => `${o.name} (${o.district ?? "no district"})`);
   const text = r.description?.trim() ?? "";
   if (!r.latitude || !r.longitude) report("missing_coordinates");
   else if (others(byPoint.get(at(r))).length)
@@ -93,4 +84,4 @@ for (const r of rows) {
   if (!text) report("missing_description");
   else if (text.length < 60) report("short_description", `${text.length} characters: ${text}`);
 }
-console.error(`${rows.length} places in ${tables.length} tables`, totals);
+console.error(`${rows.length} places`, totals);

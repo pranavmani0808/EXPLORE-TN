@@ -1,4 +1,4 @@
-/** The kinds of place a visitor can browse by: /places?interest=<key>. `cats` are places_<district>.category values. */
+/** The kinds of place a visitor can browse by: /places?interest=<key>. `cats` are public.places.category values. */
 export const INTERESTS = [
   { key: "temples", en: "Worship", ta: "வழிபாட்டுத் தலங்கள்", cats: ["temple", "church", "mosque"] },
   {

@@ -1,13 +1,30 @@
 -- Phase A (Step 7): Drop all 38 legacy places_<district> tables, places_around, and backup/staging tables
--- once public.places verification counts match and explicit approval is given.
--- DO NOT APPLY until counts are verified and approved.
+-- now that every row is verified in public.places.
+-- Applied to the live database on 2026-12-26 with Pranav's approval.
 begin;
 
 do $$
+declare
+  t text;
+  unmerged bigint;
 begin
   if (select count(*) from public.places) < 1500 then
     raise exception 'Refusing to drop legacy tables: public.places has fewer than 1500 rows';
   end if;
+  -- Every row must be in public.places, and none may be newer than its copy there.
+  -- The tables left out below hold backups and load lists, not places.
+  for t in
+    select tablename from pg_tables
+     where schemaname = 'public' and tablename like 'places\_%'
+       and tablename !~ '_(backup|load)_[0-9]+'
+  loop
+    execute format(
+      'select count(*) from public.%I o left join public.places p on p.slug = o.slug
+        where p.id is null or o.updated_at > p.updated_at', t) into unmerged;
+    if unmerged > 0 then
+      raise exception 'Refusing to drop legacy tables: % has % rows missing from or newer than public.places', t, unmerged;
+    end if;
+  end loop;
 end $$;
 
 drop table if exists public.places_around;
