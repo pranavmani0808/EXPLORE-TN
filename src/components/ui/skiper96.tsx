@@ -82,6 +82,8 @@ export function ExpandableTabs({
             key={item.id || item.title || idx}
             layout
             type="button"
+            aria-label={item.title}
+            aria-pressed={isSelected}
             onClick={() => handleSelect(idx)}
             className={cn(
               "relative flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 border cursor-pointer shrink-0 select-none",

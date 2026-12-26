@@ -8,7 +8,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
     await page.waitForTimeout(500);
 
     // Title verification
-    await expect(page).toHaveTitle(/Madurai District/i);
+    await expect(page).toHaveTitle(/Places to visit in Madurai/i);
 
     // Verify main header
     const heading = page.locator("h1");
@@ -42,7 +42,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   test("5. The district page has history, facts, map, season and festivals", async ({ page }) => {
     await page.goto("/districts/madurai", { waitUntil: "networkidle" });
     for (const name of [
-      "History",
+      "About Madurai",
       "Places",
       "At a glance",
       "Madurai district map",
@@ -51,6 +51,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
       "Festivals",
     ])
       await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "History", exact: true })).toBeVisible();
     await expect(page.getByText("3,710 sq km")).toBeVisible();
     await expect(page.locator("#festivals")).toContainText("Chithirai");
     await expect(page.locator("#map .leaflet-overlay-pane path")).toHaveCount(2);
@@ -63,7 +64,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Destinations" }).first().click();
     const dialog = page.getByRole("dialog");
-    const row = dialog.getByRole("region", { name: "Temples" });
+    const row = dialog.getByRole("region", { name: "Worship" });
     const second = row.getByRole("listitem").nth(1);
     const closed = (await second.boundingBox())!.width;
     await second.hover();

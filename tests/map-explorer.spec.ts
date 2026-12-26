@@ -43,7 +43,7 @@ test("Destinations opens the full-screen window with every place", async ({ page
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Destinations" }).click();
   const dialog = page.getByRole("dialog", { name: /Explore places and famous spots/ });
-  await expect(dialog.getByRole("region", { name: "Temples" })).toBeVisible({ timeout: 20000 });
+  await expect(dialog.getByRole("region", { name: "Worship" })).toBeVisible({ timeout: 20000 });
   await dialog.getByLabel("Place or district").fill("Ekambareswarar");
   await dialog
     .getByRole("link", { name: /^Plan a route to Ekambareswarar/ })

@@ -36,6 +36,7 @@ import { getCurrentAuthUser, subscribeToAuthChanges, UserProfile, isAdminUser } 
 import { getUserVisits, getCommunityContributions, PlaceVisit } from "@/lib/explorer-activity";
 import {
   getSavedPlaces,
+  placeHrefSlug,
   removeSavedPlace,
   SavedPlaceItem,
 } from "@/lib/explorer-gamification";
@@ -181,7 +182,7 @@ function ProfilePage() {
             <div className="inline-flex size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black mb-4 shadow-lg shadow-sky-500/20">
               <Compass className="size-8 text-white" />
             </div>
-            <h2 className="text-2xl font-black text-slate-900">{t("Sign in to view your Explorer Passport")}</h2>
+            <h1 className="text-2xl font-black text-slate-900">{t("Sign in to view your Explorer Passport")}</h1>
             <p className="mt-2 text-xs text-slate-500 leading-relaxed">
               {t("Track places visited across 38 districts, save custom routes, build itineraries, and sync your contributions.")}
             </p>
@@ -422,7 +423,7 @@ function ProfilePage() {
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {savedPlaces.slice(0, 4).map((place) => {
-                      const slug = place.id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                      const slug = placeHrefSlug(place);
                       return (
                         <div
                           key={place.id}

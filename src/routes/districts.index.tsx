@@ -93,9 +93,9 @@ function DistrictsIndexPage() {
                 </div>
 
                 <div>
-                  <h3 className="font-display text-lg font-bold text-foreground group-hover:text-sky-700 transition-colors">
+                  <h2 className="font-display text-lg font-bold text-foreground group-hover:text-sky-700 transition-colors">
                     {t(d.name)}
-                  </h3>
+                  </h2>
                 </div>
               </div>
 

@@ -3,6 +3,8 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   BedDouble,
+  Bookmark,
+  BookmarkCheck,
   CalendarCheck,
   CarFront,
   Mountain,
@@ -41,6 +43,8 @@ export function HillStationView({
   photo,
   name,
   distance,
+  saved = false,
+  onToggleSave,
   children,
 }: {
   guide: HillGuide;
@@ -48,6 +52,8 @@ export function HillStationView({
   photo: PagePhoto | undefined;
   name: string;
   distance: ReactNode;
+  saved?: boolean;
+  onToggleSave?: () => void;
   children: ReactNode;
 }) {
   const t = useT();
@@ -100,6 +106,25 @@ export function HillStationView({
                 >
                   {t("Plan a trip here")}
                 </Link>
+                {onToggleSave && (
+                  <button
+                    type="button"
+                    onClick={onToggleSave}
+                    aria-pressed={saved}
+                    className={`${BUTTON} ${
+                      saved
+                        ? "bg-sky-100 text-[#0670B8] ring-2 ring-sky-300"
+                        : "bg-white/95 text-[#0670B8] hover:bg-sky-100"
+                    }`}
+                  >
+                    {saved ? (
+                      <BookmarkCheck className="size-4" aria-hidden />
+                    ) : (
+                      <Bookmark className="size-4" aria-hidden />
+                    )}
+                    {saved ? t("Saved") : t("Save")}
+                  </button>
+                )}
               </div>
             </div>
             {height && (

@@ -1,11 +1,16 @@
 export interface SavedPlaceItem {
   id: string;
+  slug?: string;
   name: string;
   category: string;
   district: string;
   imageUrl?: string;
   rating?: number;
   savedAt: string;
+}
+
+export function placeHrefSlug(place: Pick<SavedPlaceItem, "id" | "slug">): string {
+  return place.slug || place.id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
 export interface SavedRouteItem {
@@ -58,10 +63,35 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   if (typeof window === "undefined") return;
   const key = getUserStorageKey("etn_saved_places");
   const current = getSavedPlaces();
-  if (current.some((p) => p.id === item.id)) return;
+  if (current.some((p) => p.id === item.id || (item.slug && p.slug === item.slug))) return;
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
   window.dispatchEvent(new CustomEvent("etn_saved_places_updated", { detail: updated }));
+}
+
+export function isPlaceSaved(idOrSlug: string): boolean {
+  const target = idOrSlug.trim().toLowerCase();
+  if (!target) return false;
+  return getSavedPlaces().some(
+    (p) => p.id.toLowerCase() === target || (p.slug && p.slug.toLowerCase() === target)
+  );
+}
+
+export function toggleSavedPlace(item: SavedPlaceItem): boolean {
+  const target = (item.slug || item.id).trim().toLowerCase();
+  const current = getSavedPlaces();
+  const match = current.find(
+    (p) =>
+      p.id === item.id ||
+      p.id.toLowerCase() === target ||
+      (p.slug && p.slug.toLowerCase() === target)
+  );
+  if (match) {
+    removeSavedPlace(match.id);
+    return false;
+  }
+  savePlaceToCollection(item);
+  return true;
 }
 
 export function removeSavedPlace(id: string) {

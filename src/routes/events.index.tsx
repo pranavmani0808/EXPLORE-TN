@@ -374,9 +374,9 @@ function EventsPage() {
               {filteredEvents.length === 0 ? (
                 <div className="py-20 text-center space-y-4 bg-white rounded-3xl border border-sky-100 p-8">
                   <AlertTriangle className="size-12 text-amber-400 mx-auto opacity-75" />
-                  <h3 className="font-display font-bold text-lg text-slate-900">
+                  <h2 className="font-display font-bold text-lg text-slate-900">
                     {t("No events or festivals found")}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-slate-600 max-w-md mx-auto">
                     {t("We couldn't find any events matching your current filters. Try searching another district or resetting filters.")}
                   </p>

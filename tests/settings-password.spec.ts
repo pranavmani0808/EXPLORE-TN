@@ -34,13 +34,13 @@ test.describe("Account Settings — Password Management Tests", () => {
     // Test custom validation by filling old password, but short new password
     const oldPasswordInput = page.locator("input[placeholder='••••••••••••']").first();
     await oldPasswordInput.fill("oldpass123");
-    const newPasswordInput = page.locator("input[placeholder='Min 6 characters']");
+    const newPasswordInput = page.locator("input[placeholder='Min 8 characters']");
     await newPasswordInput.fill("123");
     const confirmPasswordInput = page.locator("input[placeholder='Repeat new password']");
     await confirmPasswordInput.fill("123");
 
     await updateBtn.click();
-    await expect(page.getByText(/New password must be at least 6 characters long/i)).toBeVisible();
+    await expect(page.getByText(/New password must be at least 8 characters long/i)).toBeVisible();
   });
 
   test("verifies Forgot Password option in Profile & Identity", async ({ page }) => {

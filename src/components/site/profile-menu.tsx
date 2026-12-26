@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, Bookmark, LayoutDashboard, LogIn, LogOut, Settings } from "lucide-react";
+import { Bell, Bookmark, Compass, LayoutDashboard, LogIn, LogOut, Settings } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -58,6 +58,12 @@ export function ProfileMenu({
                 {user.name}
               </p>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild className={ITEM}>
+                <Link to="/profile">
+                  <Compass className="text-primary" aria-hidden />
+                  {ta ? "சுயவிவரம்" : t("Explorer Profile")}
+                </Link>
+              </DropdownMenuItem>
             </>
           )}
           <DropdownMenuItem asChild className={ITEM}>

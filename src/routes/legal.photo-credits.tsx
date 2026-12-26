@@ -26,8 +26,15 @@ function PhotoCreditsPage() {
       : [],
   );
   // The database comes first. The list in the code still covers photos of places that are not in it.
-  const inDatabase = new Set(stored.map((c) => fileOf(c.source)));
-  const credits = [...stored, ...PHOTO_CREDITS.filter((c) => !inDatabase.has(fileOf(c.source)))];
+  const inDatabase = new Set(stored.map((c) => fileOf(c.source).toLowerCase()));
+  const rawCredits = [...stored, ...PHOTO_CREDITS.filter((c) => !inDatabase.has(fileOf(c.source).toLowerCase()))];
+  const seenCredits = new Set<string>();
+  const credits = rawCredits.filter((c) => {
+    const k = `${photoUrl(c.url)}::${c.subject}`;
+    if (seenCredits.has(k)) return false;
+    seenCredits.add(k);
+    return true;
+  });
 
   return (
     <main className="mx-auto max-w-5xl px-4 pt-32 pb-20">
@@ -37,7 +44,7 @@ function PhotoCreditsPage() {
       </p>
       <ul className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
         {credits.map((c) => (
-          <li key={c.url + c.subject} className="flex items-center gap-4 p-3 text-xs">
+          <li key={`${photoUrl(c.url)}::${c.subject}`} className="flex items-center gap-4 p-3 text-xs">
             <img
               src={photoUrl(c.url)}
               alt=""

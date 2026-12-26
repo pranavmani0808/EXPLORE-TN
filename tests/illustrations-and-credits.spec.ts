@@ -8,10 +8,13 @@ test.describe("Category illustrations, added places, and Commons photo credits",
     });
     const img = page.locator('figure img[src="/illustrations/temple.webp"]');
     await expect(img).toBeVisible();
-    const ok = await img.evaluate(
-      (el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0,
-    );
-    expect(ok).toBe(true);
+    await expect
+      .poll(() =>
+        img.evaluate(
+          (el) => el instanceof HTMLImageElement && el.complete && el.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
   });
 
   test("newly added place from public.places shows Commons photo credit and how-to-reach", async ({
