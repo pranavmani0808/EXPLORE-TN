@@ -992,10 +992,10 @@ function PlaceGrid({
         )
       );
     refresh();
-    window.addEventListener("etn_saved_places_updated", refresh);
+    window.addEventListener("etn-saved-places-updated", refresh);
     window.addEventListener("etn_auth_updated", refresh);
     return () => {
-      window.removeEventListener("etn_saved_places_updated", refresh);
+      window.removeEventListener("etn-saved-places-updated", refresh);
       window.removeEventListener("etn_auth_updated", refresh);
     };
   }, []);

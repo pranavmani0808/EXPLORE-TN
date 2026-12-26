@@ -1,6 +1,7 @@
 # Environment & Secret Keys
 .env
 .env*.local
+backups/
 
 # Logs
 logs

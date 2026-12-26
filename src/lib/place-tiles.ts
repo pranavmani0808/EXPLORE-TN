@@ -1,6 +1,6 @@
 import { worthSeeing } from "@/lib/day-plan";
 import { DISTRICT_DETAILS } from "@/lib/data/districts";
-import { getDistrictTableName, loadCatalogue } from "@/lib/supabase-places-service";
+import { normalizeDistrictSlug, loadCatalogue } from "@/lib/supabase-places-service";
 import { hasRealPhoto } from "@/lib/place-photos";
 import { withPages } from "@/lib/town-places";
 import { AREA_ROWS } from "@/lib/data/category-fixes";
@@ -20,14 +20,14 @@ export interface Tile {
   lng: number;
 }
 
-const DISTRICT_BY_TABLE = new Map(
-  DISTRICT_DETAILS.map((d) => [getDistrictTableName(d.slug), d.slug]),
+const DISTRICT_BY_SLUG = new Map(
+  DISTRICT_DETAILS.map((d) => [normalizeDistrictSlug(d.slug), d.slug]),
 );
 
 /** "villupuram", "Thiruvarur" and "chennai & chengalpattu" to the slug of the district page. */
 export const districtSlugOf = (district = ""): string => {
   const d = district.toLowerCase().replace(/^thiru/, "tiru");
-  return DISTRICT_BY_TABLE.get(getDistrictTableName(d)) ?? d;
+  return DISTRICT_BY_SLUG.get(normalizeDistrictSlug(d)) ?? d;
 };
 
 /** Every place with a page, once each, those with a photo first and then the best known. Whole towns and districts are left out. */

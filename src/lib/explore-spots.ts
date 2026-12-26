@@ -4,7 +4,7 @@ import { DISTRICT_DETAILS } from "./data/districts";
 import { titleCase } from "./find-destination";
 import { findInterest } from "./interests";
 import { hasRealPhoto } from "./place-photos";
-import { getDistrictTableName, placesCatalogue } from "./supabase-places-service";
+import { normalizeDistrictSlug, placesCatalogue } from "./supabase-places-service";
 import { withPages } from "./town-places";
 
 /** A place as the Map Explorer and the full-screen places window show it. */
@@ -22,8 +22,8 @@ export interface ExploreSpot {
   category: string;
 }
 
-const DISTRICT_BY_TABLE = new Map(
-  DISTRICT_DETAILS.map((d) => [getDistrictTableName(d.slug), d.name]),
+const DISTRICT_BY_SLUG = new Map(
+  DISTRICT_DETAILS.map((d) => [normalizeDistrictSlug(d.slug), d.name]),
 );
 
 /** Every place with a page, once each, those with a photo first. Undefined while loading. */
@@ -44,7 +44,7 @@ export function useExploreSpots(enabled = true) {
         latitude: s.latitude,
         longitude: s.longitude,
         area:
-          DISTRICT_BY_TABLE.get(getDistrictTableName(district)) ??
+          DISTRICT_BY_SLUG.get(normalizeDistrictSlug(district)) ??
           (district === "around" ? (s.state ?? "Tamil Nadu") : titleCase(district)),
         state: s.state,
         category: s.dbCategory ?? "",

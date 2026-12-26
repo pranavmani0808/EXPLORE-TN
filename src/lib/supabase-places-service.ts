@@ -9,50 +9,50 @@ import { isUsablePhoto } from "./place-photos";
 import { worshipKind } from "./worship";
 
 /**
- * Normalizes user-facing district slug into the Supabase table name
- * Example: 'the-nilgiris' -> 'places_nilgiris', 'chennai' -> 'places_chennai'
+ * Normalizes user-facing district slugs or names into the canonical public.places district key.
+ * Example: 'the-nilgiris' -> 'nilgiris', 'kanchipuram' -> 'kancheepuram', 'trichy' -> 'tiruchirappalli'
  */
-export function getDistrictTableName(slug: string): string {
+export function normalizeDistrictSlug(slug: string): string {
   const s = (slug || "").toLowerCase().trim();
-  if (s.includes("chennai")) return "places_chennai";
-  if (s.includes("coimbatore")) return "places_coimbatore";
-  if (s.includes("dindigul") || s.includes("kodai")) return "places_dindigul";
-  if (s.includes("nilgiri") || s.includes("ooty")) return "places_nilgiris";
-  if (s.includes("kancheepuram") || s.includes("kanchipuram")) return "places_kancheepuram";
-  if (s.includes("chengalpattu")) return "places_chengalpattu";
-  if (s.includes("kanniyakumari") || s.includes("kanyakumari")) return "places_kanniyakumari";
-  if (s.includes("tiruchirappalli") || s.includes("trichy")) return "places_tiruchirappalli";
-  if (s.includes("tirunelveli")) return "places_tirunelveli";
-  if (s.includes("tiruvannamalai")) return "places_tiruvannamalai";
-  if (s.includes("thanjavur")) return "places_thanjavur";
-  if (s.includes("madurai")) return "places_madurai";
-  if (s.includes("salem")) return "places_salem";
-  if (s.includes("erode")) return "places_erode";
-  if (s.includes("tenkasi")) return "places_tenkasi";
-  if (s.includes("theni")) return "places_theni";
-  if (s.includes("thoothukudi") || s.includes("tuticorin")) return "places_thoothukudi";
-  if (s.includes("tiruppur") || s.includes("tirupur")) return "places_tiruppur";
-  if (s.includes("tirupathur") || s.includes("tirupattur") || s.includes("yelagiri")) return "places_tirupattur";
-  if (s.includes("tiruvallur")) return "places_tiruvallur";
-  if (s.includes("tiruvarur")) return "places_tiruvarur";
-  if (s.includes("vellore")) return "places_vellore";
-  if (s.includes("viluppuram") || s.includes("villupuram") || s.includes("auroville") || s.includes("gingee")) return "places_viluppuram";
-  if (s.includes("virudhunagar")) return "places_virudhunagar";
-  if (s.includes("ariyalur")) return "places_ariyalur";
-  if (s.includes("cuddalore")) return "places_cuddalore";
-  if (s.includes("dharmapuri")) return "places_dharmapuri";
-  if (s.includes("kallakurichi")) return "places_kallakurichi";
-  if (s.includes("karur")) return "places_karur";
-  if (s.includes("krishnagiri")) return "places_krishnagiri";
-  if (s.includes("mayiladuthurai")) return "places_mayiladuthurai";
-  if (s.includes("nagapattinam")) return "places_nagapattinam";
-  if (s.includes("namakkal")) return "places_namakkal";
-  if (s.includes("perambalur")) return "places_perambalur";
-  if (s.includes("pudukkottai")) return "places_pudukkottai";
-  if (s.includes("ramanathapuram") || s.includes("rameswaram")) return "places_ramanathapuram";
-  if (s.includes("ranipet")) return "places_ranipet";
-  if (s.includes("sivaganga") || s.includes("chettinad")) return "places_sivaganga";
-  return `places_${s.replace(/[^a-z0-9]/g, "")}`;
+  if (s.includes("chennai")) return "chennai";
+  if (s.includes("coimbatore")) return "coimbatore";
+  if (s.includes("dindigul") || s.includes("kodai")) return "dindigul";
+  if (s.includes("nilgiri") || s.includes("ooty")) return "nilgiris";
+  if (s.includes("kancheepuram") || s.includes("kanchipuram")) return "kancheepuram";
+  if (s.includes("chengalpattu")) return "chengalpattu";
+  if (s.includes("kanniyakumari") || s.includes("kanyakumari")) return "kanniyakumari";
+  if (s.includes("tiruchirappalli") || s.includes("trichy")) return "tiruchirappalli";
+  if (s.includes("tirunelveli")) return "tirunelveli";
+  if (s.includes("tiruvannamalai")) return "tiruvannamalai";
+  if (s.includes("thanjavur")) return "thanjavur";
+  if (s.includes("madurai")) return "madurai";
+  if (s.includes("salem")) return "salem";
+  if (s.includes("erode")) return "erode";
+  if (s.includes("tenkasi")) return "tenkasi";
+  if (s.includes("theni")) return "theni";
+  if (s.includes("thoothukudi") || s.includes("tuticorin")) return "thoothukudi";
+  if (s.includes("tiruppur") || s.includes("tirupur")) return "tiruppur";
+  if (s.includes("tirupathur") || s.includes("tirupattur") || s.includes("yelagiri")) return "tirupattur";
+  if (s.includes("tiruvallur")) return "tiruvallur";
+  if (s.includes("tiruvarur")) return "tiruvarur";
+  if (s.includes("vellore")) return "vellore";
+  if (s.includes("viluppuram") || s.includes("villupuram") || s.includes("auroville") || s.includes("gingee")) return "viluppuram";
+  if (s.includes("virudhunagar")) return "virudhunagar";
+  if (s.includes("ariyalur")) return "ariyalur";
+  if (s.includes("cuddalore")) return "cuddalore";
+  if (s.includes("dharmapuri")) return "dharmapuri";
+  if (s.includes("kallakurichi")) return "kallakurichi";
+  if (s.includes("karur")) return "karur";
+  if (s.includes("krishnagiri")) return "krishnagiri";
+  if (s.includes("mayiladuthurai")) return "mayiladuthurai";
+  if (s.includes("nagapattinam")) return "nagapattinam";
+  if (s.includes("namakkal")) return "namakkal";
+  if (s.includes("perambalur")) return "perambalur";
+  if (s.includes("pudukkottai")) return "pudukkottai";
+  if (s.includes("ramanathapuram") || s.includes("rameswaram")) return "ramanathapuram";
+  if (s.includes("ranipet")) return "ranipet";
+  if (s.includes("sivaganga") || s.includes("chettinad")) return "sivaganga";
+  return s.replace(/[^a-z0-9]/g, "");
 }
 
 /**
@@ -71,7 +71,7 @@ function mapDbCategoryToSpotCategory(cat: string): DistrictSpot["category"] {
 
 const AROUND_STATES = ["Kerala", "Karnataka", "Andhra Pradesh", "Puducherry"];
 
-/** Raw database row shape across places_<district> and places_around tables. */
+/** Raw database row shape in the unified public.places table. */
 interface SupabasePlaceRow {
   id?: string;
   slug?: string;
@@ -109,7 +109,7 @@ function stateOf(row: SupabasePlaceRow): string {
 }
 
 /**
- * Converts a database row from places_<district> into a frontend DistrictSpot.
+ * Converts a database row from public.places into a frontend DistrictSpot.
  * The ratings, review counts, timings and "verified" flags in these tables have no source, so they are left
  * out. Timings and fees show once `facts_source_url` says where they came from.
  */
@@ -151,23 +151,6 @@ export function mapSupabaseRowToDistrictSpot(row: SupabasePlaceRow): DistrictSpo
           }
         : undefined,
   };
-}
-
-async function loadDistrictSpots(districtSlug: string): Promise<DistrictSpot[]> {
-  const { data, error } = await supabase
-    .from(getDistrictTableName(districtSlug))
-    .select("*")
-    .order("name");
-  if (error) throw new Error(error.message);
-  return (data ?? [])
-    .filter((row: SupabasePlaceRow) => row.is_listed !== false)
-    .map((row: SupabasePlaceRow) => {
-      const key = row.slug ?? "";
-      return {
-        ...mapSupabaseRowToDistrictSpot(row),
-        district: DISTRICT_FIX[key] ?? AROUND_DISTRICT[key] ?? districtSlug,
-      };
-    });
 }
 
 /** One entry per page: rows that share a slug after redirects become one, with the longer text and a photo. */
@@ -216,32 +199,10 @@ async function fetchAllFromUnifiedPlaces(): Promise<DistrictSpot[]> {
 }
 
 /**
- * Fetches every listed place: prefers the unified public.places table (with fallback to the
- * 39 legacy places_* tables if an environment has not applied 20261228_places_table yet).
+ * Fetches every listed place from the unified public.places table.
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
-  const districtSlugs = [
-    "ariyalur", "chengalpattu", "chennai", "coimbatore", "cuddalore",
-    "dharmapuri", "dindigul", "erode", "kallakurichi", "kancheepuram",
-    "kanniyakumari", "karur", "krishnagiri", "madurai", "mayiladuthurai",
-    "nagapattinam", "namakkal", "the-nilgiris", "perambalur", "pudukkottai",
-    "ramanathapuram", "ranipet", "salem", "sivaganga", "tenkasi",
-    "thanjavur", "theni", "thoothukudi", "tiruchirappalli", "tirunelveli",
-    "tirupathur", "tiruppur", "tiruvallur", "tiruvannamalai", "tiruvarur",
-    "vellore", "viluppuram", "virudhunagar", "around"
-  ];
-
-  let rawSpots: DistrictSpot[];
-  try {
-    rawSpots = await fetchAllFromUnifiedPlaces();
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (!/relation .*places.* does not exist|Could not find the table 'public\.places'/i.test(msg)) {
-      throw err;
-    }
-    // One unreadable table fails the whole load: a place in it must not look like it does not exist.
-    rawSpots = (await Promise.all(districtSlugs.map(loadDistrictSpots))).flat();
-  }
+  const rawSpots = await fetchAllFromUnifiedPlaces();
 
   const spots = onePerPage(rawSpots);
   const { default: tamil } = await import("./data/ta/places.json");

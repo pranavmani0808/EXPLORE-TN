@@ -6,7 +6,7 @@ import {
   type TravelOriginCity,
 } from "./data/travel-origins";
 import { buildPhotoIndex, hasRealPhoto, photoFor, photoUrl } from "./place-photos";
-import { getDistrictTableName } from "./supabase-places-service";
+import { normalizeDistrictSlug } from "./supabase-places-service";
 
 /** Groups shown as filter chips, in display order. */
 export const HUB_KINDS = [
@@ -121,7 +121,7 @@ export function driveTime(minutes: number): string {
 
 // One key for the different spellings of a district (Kanchipuram, Kancheepuram).
 const districtKey = (name: string) =>
-  getDistrictTableName(name.replace(/ district/i, "").replace(/^thiru/i, "tiru"));
+  normalizeDistrictSlug(name.replace(/ district/i, "").replace(/^thiru/i, "tiru"));
 
 const isPrimary = (origin: TravelOriginCity) => origin.id in PRIMARY_HUB_ORIGINS;
 
@@ -243,7 +243,7 @@ export function hubPlaces(origin: TravelOriginCity, spots: DistrictSpot[] | unde
     });
   }
   for (const s of spots ?? []) {
-    // Rows of places_around keep their district in the address: "Vadipatti, Madurai, Tamil Nadu".
+    // Cross-border / ungrouped rows keep their district in the address: "Vadipatti, Madurai, Tamil Nadu".
     const parts = s.address.split(",").map((x) => x.trim());
     const state = parts[parts.length - 1] ?? "";
     const around = s.district === "around";

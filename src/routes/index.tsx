@@ -36,7 +36,7 @@ import { findInterest, type InterestKey } from "@/lib/interests";
 import { FAQS } from "@/lib/faqs";
 import { ldJson } from "@/lib/structured-data";
 import { useSiteCounts } from "@/lib/site-counts";
-import { getDistrictTableName, placesCatalogue } from "@/lib/supabase-places-service";
+import { normalizeDistrictSlug, placesCatalogue } from "@/lib/supabase-places-service";
 
 const TITLE = "Explore TN: Places to Visit in Tamil Nadu, Town by Town | ExploreTN";
 const DESCRIPTION =
@@ -44,7 +44,7 @@ const DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { town?: string } => {
-    const town = String(search.town ?? "")
+    const town = String(search["town"] ?? "")
       .trim()
       .slice(0, 80);
     return town ? { town } : {};
@@ -465,7 +465,7 @@ function Districts() {
   const { data: places } = useQuery(placesCatalogue);
   const countOf = (slug: string) =>
     places?.filter(
-      (p) => p.district && getDistrictTableName(p.district) === getDistrictTableName(slug),
+      (p) => p.district && normalizeDistrictSlug(p.district) === normalizeDistrictSlug(slug),
     ).length;
   return (
     <section className={SECTION}>
