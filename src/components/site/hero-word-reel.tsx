@@ -54,6 +54,8 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
     }
   };
 
+  if (!current) return null;
+
   // Clean short display title for the giant cutout word effect
   const getShortTitle = (title: string, district: string) => {
     // If title has temple, hills, falls, take prominent word
@@ -125,13 +127,25 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
 
           {/* Top Right Explore CTA Button */}
           <div className="absolute top-5 right-5 sm:top-6 sm:right-6 z-20">
-            <Link
-              to={current.trail ? `/trails/${current.trail}` : `/place/${current.slug}`}
-              className="inline-flex items-center gap-2 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-950 border border-white/40 px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-xl group"
-            >
-              <span>{t("View place")}</span>
-              <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
+            {current.trail ? (
+              <Link
+                to="/trails/$slug"
+                params={{ slug: current.trail }}
+                className="inline-flex items-center gap-2 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-950 border border-white/40 px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-xl group"
+              >
+                <span>{t("View place")}</span>
+                <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            ) : current.slug ? (
+              <Link
+                to="/place/$slug"
+                params={{ slug: current.slug }}
+                className="inline-flex items-center gap-2 rounded-full bg-white/20 hover:bg-white text-white hover:text-slate-950 border border-white/40 px-4 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold backdrop-blur-md transition-all duration-300 shadow-xl group"
+              >
+                <span>{t("View place")}</span>
+                <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            ) : null}
           </div>
 
           {/* GIANT CENTER TYPOGRAPHY EFFECT ("Harbour" style in user image) */}

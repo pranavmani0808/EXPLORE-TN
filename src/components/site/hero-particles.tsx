@@ -79,19 +79,24 @@ export function HeroParticles({ className = "" }: { className?: string }) {
       window.addEventListener("pointermove", onPointer, { passive: true });
 
       let visible = true;
-      const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+      const io = new IntersectionObserver(([entry]) => {
+        if (entry) visible = entry.isIntersecting;
+      });
       io.observe(host);
 
       const clock = new THREE.Clock();
       renderer.setAnimationLoop(() => {
         if (!visible || document.hidden) return;
         const dt = Math.min(clock.getDelta(), 0.05);
-        const pos = geometry.attributes.position.array as Float32Array;
+        const posAttr = geometry.attributes["position"];
+        if (!posAttr) return;
+        const pos = posAttr.array as Float32Array;
         for (let i = 0; i < COUNT; i++) {
-          pos[i * 3 + 1] += speeds[i] * dt;
-          if (pos[i * 3 + 1] > 20) pos[i * 3 + 1] = -20;
+          const idx = i * 3 + 1;
+          const next = (pos[idx] ?? 0) + (speeds[i] ?? 0) * dt;
+          pos[idx] = next > 20 ? -20 : next;
         }
-        geometry.attributes.position.needsUpdate = true;
+        posAttr.needsUpdate = true;
         // Gentle parallax toward the pointer.
         points.rotation.y += (pointerX * 0.25 - points.rotation.y) * 0.03;
         points.rotation.x += (pointerY * 0.15 - points.rotation.x) * 0.03;

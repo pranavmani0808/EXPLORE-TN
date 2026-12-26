@@ -1,4 +1,4 @@
-import { ExplorerPlace } from "./canonical-places";
+import { ExplorerPlace } from "../data/canonical-places";
 
 export type EventCategory =
   | "trips"

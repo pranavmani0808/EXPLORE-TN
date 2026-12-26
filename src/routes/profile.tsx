@@ -432,6 +432,7 @@ function ProfilePage() {
                             {place.imageUrl ? (
                               <SafeImage
                                 src={place.imageUrl}
+                                category={place.category}
                                 alt={t(place.name)}
                                 className="size-11 rounded-xl object-cover shrink-0"
                               />

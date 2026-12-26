@@ -284,7 +284,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Doddabetta-Peak.jpg",
     "author": "Baswameenakshi",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "ECR (East Coast Road)",
@@ -364,7 +364,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Thillai_Nataraja_Temple_(Chidambaram_Nataraja_Temple).jpg",
     "author": "Anonymous0006",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Explore Dindigul & Kodaikanal — Princess of Hill Stations & Seeraga Samba Biryani",
@@ -372,7 +372,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Vattakanal_(Kodaikanal)_2025_-_Monsoon_Evening.jpg",
     "author": "Amitbalani",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Explore Kallakurichi — Kalvarayan Hill Ranges & Megam Waterfalls",
@@ -556,7 +556,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Waterfalls_Near_Bangalore_Hogenakkal_Waterfalls_(48186333306).jpg",
     "author": "Abhiman Singh",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Jambukeswarar Temple",
@@ -668,7 +668,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kodaikanal_lake.jpg",
     "author": "Unknown",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Kodaikanal Mist & Shola Photography Walk",
@@ -724,7 +724,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kookal_Lake.jpg",
     "author": "Darakshanehaluddin",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Koonthankulam Bird Sanctuary",
@@ -876,7 +876,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Mannavanur_Lake_in_2024-11-09.jpg",
     "author": "SridharRG",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Mannavanur Sheep & Rabbit Farm (CSWRI)",
@@ -972,7 +972,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Muttom_Fishing_Village.JPG",
     "author": "Infocaster at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Mylapore",
@@ -1260,7 +1260,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Rameswaram_Morning.jpg",
     "author": "Prasanth C7",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Ranganathan Street",
@@ -1452,7 +1452,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Fort_Dansborg.JPG",
     "author": "Esben Agersnap",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Theni",
@@ -1492,7 +1492,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:8th_century_Thirupparankundram_cave_temple,_Madurai_district,_Tamil_Nadu_India_-_5.jpg",
     "author": "Ms Sarah Welch",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Thiruvalluvar 133-ft Stone Statue",
@@ -1564,7 +1564,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Tiruvannamalai_Montage.jpg",
     "author": "my own creation",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Topslip",
@@ -1620,7 +1620,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Keeriparai_-_Vattaparai_falls.JPG",
     "author": "Infocaster at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Vedanthangal Bird Sanctuary",
@@ -1996,7 +1996,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Poovar_Kerala.jpg",
     "author": "Midhun Subhash",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Promenade Beach",
@@ -2348,7 +2348,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Waterfall_,Kumily,Kerala_11-9-2024.jpg",
     "author": "Antonio Sinoy",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Vazhachal Falls",
@@ -2444,7 +2444,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Fort_St.David.jpg",
     "author": "Jothiram1641",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Fort St. George",
@@ -2836,7 +2836,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Agasthiyamalai_range_and_Tirunelveli_rainshadow.jpg",
     "author": "w:user:PlaneMad",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Ambukuthi mala",
@@ -2844,7 +2844,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Ambukuthi_mala.jpg",
     "author": "No machine-readable author provided. BostonMA~commonswiki assumed (based on copyright claims).",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Anginda peak",
@@ -2884,7 +2884,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Chamundi_Hills_Mysore.jpg",
     "author": "Amarrg at en.wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Chandragiri Hill",
@@ -2916,7 +2916,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:View2.JPG",
     "author": "Own work by VinceyB(talk)",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Jawadu Hills",
@@ -3052,7 +3052,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Shola_tadiandamol.jpg",
     "author": "L. Shyamal",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Vagamon",
@@ -3188,7 +3188,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Idamalayar_Dam.jpg",
     "author": "Captain",
     "license": "GFDL",
-    "licenseUrl": "http://www.gnu.org/copyleft/fdl.html"
+    "licenseUrl": "https://www.gnu.org/copyleft/fdl.html"
   },
   {
     "subject": "Idukki Dam",
@@ -3284,7 +3284,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kerala_Backwaters.png",
     "author": "Unknown",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Kodiveri Dam",
@@ -3340,7 +3340,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kerala_Kuttanad1.jpg",
     "author": "Sourav Niyogi",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Lingambudhi Lake",
@@ -3348,7 +3348,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Lingambudhi_Lake_when_filled.jpeg",
     "author": "Psgs123xyz (talk) (Uploads).",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Linganamakki Dam",
@@ -3508,7 +3508,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Pechiparai_Dam,_with_a_scenic_view_of_the_Western_Ghats.JPG",
     "author": "Infocaster at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Peechi Dam",
@@ -3548,7 +3548,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kuttiady_dam1.JPG",
     "author": "Robykurian",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Ponmudi Dam",
@@ -3700,7 +3700,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Tippagondanahalli-dam.jpg",
     "author": "Sanjaykattimani at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Thirumoorthy Dam",
@@ -3820,7 +3820,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Gandhi_museum,_Madurai.jpg",
     "author": "Info-farmer",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Gass Forest Museum",
@@ -4092,7 +4092,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Seemanthi_Bai_Government_Museum_Bejai_Mangaluru_-_2.jpg",
     "author": "BHARATHESHA ALASANDEMAJALU",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Swami Vivekananda Planetarium",
@@ -4324,7 +4324,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Semmozhi_poonga.jpg",
     "author": "Balajijagadesh",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Thiruvananthapuram Zoo",
@@ -4372,7 +4372,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Thiruvattar_Adhi_Kesava_Temple.JPG",
     "author": "Infocaster at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Airavatesvara Temple",
@@ -4436,7 +4436,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Aarattupuzha_shree_dharma_sastha_temple.JPG",
     "author": "Aruna at Malayalam Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Armenian Church, Chennai",
@@ -4556,7 +4556,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Dharmaraya_Swamy_Temple_Bangalore_edit1.jpg",
     "author": "Muhammad Mahdi Karim",
     "license": "GFDL 1.2",
-    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+    "licenseUrl": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
   },
   {
     "subject": "Dharmasthala Temple",
@@ -4596,7 +4596,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Gokarnatheshwara_Temple_7042008.jpg",
     "author": "Premkudva",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Guruvayur Temple",
@@ -4604,7 +4604,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%95%E0%B4%BF%E0%B4%B4%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%86-%E0%B4%A8%E0%B4%9F%E0%B4%AA%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B5%BD,%E0%B4%97%E0%B5%81%E0%B4%B0%E0%B5%81%E0%B4%B5%E0%B4%BE%E0%B4%AF%E0%B5%81%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82.JPG",
     "author": "Original uploaded by Aruna.",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Halasuru Someshwara Temple, Bangalore",
@@ -4652,7 +4652,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Janardhana_swamy_temple.jpg",
     "author": "Dev",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Jumma Masjid of Kilakarai",
@@ -4700,7 +4700,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:009242022_Kaviyur_Mahadeva_Temple_Kerala_108.jpg",
     "author": "Ms Sarah Welch",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Kazimar Big Mosque",
@@ -4740,7 +4740,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Kollur_Mookambika_Temple_20080123.JPG",
     "author": "Premkudva",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Kottankulangara Devi Temple, Chavara",
@@ -4876,7 +4876,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:TPL_Mosque.JPG",
     "author": "Jamy Alam, Idris Kamal",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Nageshvara Temple",
@@ -4988,7 +4988,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Shabarimala.JPG",
     "author": "AnjanaMenon at Malayalam Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "San Thome Basilica",
@@ -5116,7 +5116,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:St._Marys_Cathedral_Trivandrum_gesamt_2_(retuschiert).jpg",
     "author": "Photograph: Kumbalam Derivative work MagentaGreen",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "St. Mary's Church, Chennai",
@@ -5204,7 +5204,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:0092122_Thiruvanchikulam_Mahadeva_temple,_Chera_dynasty,_Kodungallur_Kerala_061.jpg",
     "author": "Ms Sarah Welch",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Thousand Lights Mosque",
@@ -5268,7 +5268,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%B5%E0%B4%9F%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%82%E0%B4%A8%E0%B4%BE%E0%B4%A5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82-%E0%B4%A4%E0%B5%86%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%87%E0%B4%97%E0%B5%8B%E0%B4%AA%E0%B5%81%E0%B4%B0%E0%B4%82.jpg",
     "author": "Challiyan at Malayalam Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Vaikom Temple",
@@ -5292,7 +5292,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Vallarpadom_Church.jpg",
     "author": "Captain",
     "license": "GFDL",
-    "licenseUrl": "http://www.gnu.org/copyleft/fdl.html"
+    "licenseUrl": "https://www.gnu.org/copyleft/fdl.html"
   },
   {
     "subject": "Varadharaja Perumal Temple",
@@ -5412,7 +5412,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Large_Chital_herd_at_Bandipur_National_Park.jpg",
     "author": "Dineshkannambadi at English Wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Bannerghatta National Park",
@@ -5420,7 +5420,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:White_tiger_bangalore.jpg",
     "author": "Muhammad Mahdi Karim",
     "license": "GFDL 1.2",
-    "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+    "licenseUrl": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
   },
   {
     "subject": "Bhadra Wildlife Sanctuary",
@@ -5460,7 +5460,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Cauvery_North_Wildlife_Sanctuary.jpg",
     "author": "Arularasan. G",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Cauvery Wildlife Sanctuary",
@@ -5484,7 +5484,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Gavi_Eco_tourism_center_kochupamba.jpg",
     "author": "Prasanth C7",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Grass Hills National Park",
@@ -5668,7 +5668,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:PCWBStowershadow.JPG",
     "author": "Marcus334",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Pushpagiri Wildlife Sanctuary",
@@ -5756,7 +5756,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:Vaduvoor_Birds_Sanctuary_(32866136858).jpg",
     "author": "deadrat in",
     "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   {
     "subject": "Vallanadu Wildlife Sanctuary",
@@ -5764,7 +5764,7 @@ const BASE_CREDITS: PhotoCredit[] = [
     "source": "https://commons.wikimedia.org/wiki/File:BlackbuckAntelope2.jpg",
     "author": "Rei at en.wikipedia",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   {
     "subject": "Vellode Birds Sanctuary",

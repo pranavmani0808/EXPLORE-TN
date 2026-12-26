@@ -1470,6 +1470,7 @@ export function LiveDriveNavigator({
                     {p.photo ? (
                       <SafeImage
                         src={p.photo}
+                        category={p.primaryCategory}
                         alt=""
                         loading="lazy"
                         className="w-full h-full object-cover"

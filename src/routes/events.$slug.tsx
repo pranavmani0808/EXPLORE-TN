@@ -88,6 +88,7 @@ function EventDetailPage() {
         <section className="relative w-full h-[360px] sm:h-[460px] overflow-hidden bg-zinc-950">
           <SafeImage
             src={event.coverImage}
+            category={event.category}
             alt={t(event.title)}
             className="w-full h-full object-cover object-center"
           />

@@ -96,8 +96,8 @@ const presetVariants: Record<PresetType, Variants> = {
 };
 
 const addDefaultVariants = (variants: Variants) => ({
-  hidden: { ...defaultItemVariants.hidden, ...variants.hidden },
-  visible: { ...defaultItemVariants.visible, ...variants.visible },
+  hidden: { ...defaultItemVariants["hidden"], ...variants["hidden"] },
+  visible: { ...defaultItemVariants["visible"], ...variants["visible"] },
 });
 
 function AnimatedGroup({
@@ -116,11 +116,11 @@ function AnimatedGroup({
   const itemVariants = variants?.item || selectedVariants.item;
 
   const MotionComponent = React.useMemo(
-    () => motion.create(as as keyof JSX.IntrinsicElements),
+    () => motion.create(as as React.ComponentType<Record<string, unknown>>),
     [as]
   );
   const MotionChild = React.useMemo(
-    () => motion.create(asChild as keyof JSX.IntrinsicElements),
+    () => motion.create(asChild as React.ComponentType<Record<string, unknown>>),
     [asChild]
   );
 

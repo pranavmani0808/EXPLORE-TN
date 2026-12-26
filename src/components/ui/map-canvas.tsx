@@ -184,7 +184,7 @@ export const MapCanvas: React.FC<MapCanvasProps> = ({
                 { x: 90, y: 120 },
                 { x: -180, y: 130 },
               ];
-              const pos = offsets[index % offsets.length];
+              const pos = offsets[index % offsets.length] ?? { x: 0, y: 0 };
 
               return (
                 <div

@@ -87,6 +87,8 @@ interface SupabasePlaceRow {
   best_season_ta?: string | null;
   how_to_reach?: string | null;
   how_to_reach_ta?: string | null;
+  district?: string | null;
+  source_table?: string | null;
   tags?: string[] | null;
   image_url?: string | null;
   state?: string | null;
@@ -185,8 +187,37 @@ function onePerPage(spots: DistrictSpot[]): DistrictSpot[] {
   return [...byId.values()];
 }
 
+const UNIFIED_PAGE_SIZE = 1000;
+
+function mapUnifiedPlaceRow(row: SupabasePlaceRow): DistrictSpot {
+  const key = row.slug ?? "";
+  const baseDistrict = row.district === "nilgiris" ? "the-nilgiris" : row.district || "around";
+  return {
+    ...mapSupabaseRowToDistrictSpot(row),
+    district: DISTRICT_FIX[key] ?? AROUND_DISTRICT[key] ?? baseDistrict,
+  };
+}
+
+async function fetchAllFromUnifiedPlaces(): Promise<DistrictSpot[]> {
+  const rows: SupabasePlaceRow[] = [];
+  for (let from = 0; ; from += UNIFIED_PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("places")
+      .select("*")
+      .order("id")
+      .range(from, from + UNIFIED_PAGE_SIZE - 1);
+    if (error) throw new Error(error.message);
+    const batch = (data ?? []) as SupabasePlaceRow[];
+    rows.push(...batch);
+    if (batch.length < UNIFIED_PAGE_SIZE) break;
+  }
+  rows.sort((a, b) => a.name.localeCompare(b.name));
+  return rows.filter((row) => row.is_listed !== false).map(mapUnifiedPlaceRow);
+}
+
 /**
- * Fetches every listed place: the 38 district tables plus places_around (more of Tamil Nadu and the neighbouring states), from Supabase
+ * Fetches every listed place: prefers the unified public.places table (with fallback to the
+ * 39 legacy places_* tables if an environment has not applied 20261228_places_table yet).
  */
 export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[]> {
   const districtSlugs = [
@@ -200,8 +231,19 @@ export async function fetchAllDistrictSpotsFromSupabase(): Promise<DistrictSpot[
     "vellore", "viluppuram", "virudhunagar", "around"
   ];
 
-  // One unreadable table fails the whole load: a place in it must not look like it does not exist.
-  const spots = onePerPage((await Promise.all(districtSlugs.map(loadDistrictSpots))).flat());
+  let rawSpots: DistrictSpot[];
+  try {
+    rawSpots = await fetchAllFromUnifiedPlaces();
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (!/relation .*places.* does not exist|Could not find the table 'public\.places'/i.test(msg)) {
+      throw err;
+    }
+    // One unreadable table fails the whole load: a place in it must not look like it does not exist.
+    rawSpots = (await Promise.all(districtSlugs.map(loadDistrictSpots))).flat();
+  }
+
+  const spots = onePerPage(rawSpots);
   const { default: tamil } = await import("./data/ta/places.json");
   const names: Record<string, string[] | undefined> = tamil;
   return spots.map((s) => {

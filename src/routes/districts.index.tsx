@@ -77,6 +77,7 @@ function DistrictsIndexPage() {
                 <div className="relative h-44 w-full overflow-hidden rounded-2xl bg-sky-50">
                   <SafeImage
                     src={d.heroImage}
+                    category="heritage"
                     alt={t(d.name)}
                     className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"

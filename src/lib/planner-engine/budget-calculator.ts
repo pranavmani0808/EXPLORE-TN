@@ -56,7 +56,7 @@ export function calculateTripBudget(
   const totalEstimated = Math.max(0, transportCost + stayCost + foodCost + activitiesCost + parkingTollsCost);
 
   // Budget Verification
-  let budgetAmount = budget.amount;
+  const budgetAmount = budget.amount;
   let withinBudget = true;
   let budgetDiff = 0;
 
@@ -80,7 +80,7 @@ export function calculateTripBudget(
     activitiesCost,
     parkingTollsCost,
     totalEstimated,
-    budgetAmount,
+    ...(budgetAmount !== undefined ? { budgetAmount } : {}),
     withinBudget,
     budgetDifference: budgetDiff,
     assumptions

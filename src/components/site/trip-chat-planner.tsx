@@ -1266,6 +1266,7 @@ function Itinerary({
                       {photos && p.image && (
                         <SafeImage
                           src={p.image}
+                          category={p.dbCategory ?? p.category}
                           alt={t(p.name)}
                           className="mb-3 h-40 w-full shrink-0 rounded-2xl object-cover sm:w-60"
                         />

@@ -47,6 +47,7 @@ export function ExploreModuleWizard({
 }: ExploreModuleWizardProps) {
   const t = useT();
   const currentStep = steps[currentStepIndex] || steps[0];
+  if (!currentStep) return null;
   const progressPercent = Math.round(((currentStepIndex + 1) / steps.length) * 100);
   const isLastStep = currentStepIndex === steps.length - 1;
 

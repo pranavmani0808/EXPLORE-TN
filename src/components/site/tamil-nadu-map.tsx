@@ -96,7 +96,7 @@ export function TamilNaduMap({
             top: `calc(${hovered.y}% + 20px)`,
           }}
         >
-          <SafeImage src={hovered.image} alt="" className="h-24 w-full object-cover" loading="lazy" />
+          <SafeImage src={hovered.image} category={hovered.category} alt="" className="h-24 w-full object-cover" loading="lazy" />
           <div className="p-3">
             <p className="font-display text-sm font-semibold">{t(hovered.name)}</p>
             <p className="text-xs text-muted-foreground">{t(hovered.district)}</p>

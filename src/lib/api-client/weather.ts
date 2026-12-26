@@ -15,18 +15,11 @@ export class WeatherApiRepository {
     }
 
     return {
-      district: districtName,
-      temperatureC: 24,
-      condition: "Partly Cloudy",
-      humidityPct: 78,
-      windSpeedKmh: 14,
-      precipitationMm: 0.0,
-      forecast: [
-        { day: "Today", tempMaxC: 26, tempMinC: 18, condition: "Partly Cloudy" },
-        { day: "Tomorrow", tempMaxC: 25, tempMinC: 17, condition: "Light Mist" },
-        { day: "Day 3", tempMaxC: 27, tempMinC: 19, condition: "Sunny Shola" },
-      ],
-      retrievedAt: new Date().toISOString(),
+      temp: "24°C",
+      rain: "0.0 mm",
+      fog: "Light mist",
+      status: "Partly Cloudy",
+      microclimate: `${districtName}: 78% humidity, 14 km/h wind`,
     };
   }
 }

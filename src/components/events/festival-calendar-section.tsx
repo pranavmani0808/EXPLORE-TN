@@ -14,6 +14,8 @@ export const FestivalCalendarSection: React.FC = () => {
     FESTIVAL_CALENDAR_MONTHS.find((m) => m.monthIndex === selectedMonth) ||
     FESTIVAL_CALENDAR_MONTHS[0];
 
+  if (!activeMonthData) return null;
+
   return (
     <div className="rounded-3xl border border-sky-500/30 bg-gradient-to-br from-white via-sky-50 to-sky-50 p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden">
       {/* Decorative ambient glow */}

@@ -49,7 +49,7 @@ export function calculateRouteLeg(
     distanceKm,
     durationMinutes,
     ghatSectionDetected: isHill,
-    hairpinBendsInfo,
-    advisory
+    ...(hairpinBendsInfo !== undefined ? { hairpinBendsInfo } : {}),
+    ...(advisory !== undefined ? { advisory } : {}),
   };
 }

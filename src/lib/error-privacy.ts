@@ -38,7 +38,7 @@ const CLEANED_FIELDS = ["request", "breadcrumbs", "contexts", "transaction", "me
 export function cleanEvent<T extends object>(event: T): T {
   const copy = { ...event } as Record<string, any>;
   for (const field of CLEANED_FIELDS) if (copy[field] !== undefined) copy[field] = clean(copy[field]);
-  copy.exception?.values?.forEach((item: { value?: string }) => {
+  (copy as { exception?: { values?: Array<{ value?: string }> } }).exception?.values?.forEach((item) => {
     if (item.value) item.value = cleanText(item.value);
   });
   return copy as T;

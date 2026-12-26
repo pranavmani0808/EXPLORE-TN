@@ -19,7 +19,9 @@ function getLocationStorageKey(): string {
     if (user && user.id) {
       return `etn_user_current_location_${user.id}`;
     }
-  } catch {}
+  } catch {
+    /* ignore */
+  }
   return "etn_user_current_location_guest";
 }
 
@@ -72,7 +74,7 @@ export function getUserHomeLocation(): { name: string; isConfigured: boolean } {
     // 4. Check stored GPS user location
     const storedLoc = getStoredUserLocation();
     if (storedLoc && storedLoc.city && storedLoc.city !== "Chennai, Tamil Nadu" && storedLoc.city !== "Detected Live Location") {
-      const cleanCity = storedLoc.city.split(",")[0].trim();
+      const cleanCity = (storedLoc.city.split(",")[0] ?? "").trim();
       if (cleanCity) return { name: cleanCity, isConfigured: true };
     }
   } catch (err) {

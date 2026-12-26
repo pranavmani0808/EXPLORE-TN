@@ -282,8 +282,8 @@ export function Navigation5() {
                 <SheetTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="icon-lg"
-                    className="rounded-full text-neutral-700 dark:text-neutral-300"
+                    size="icon"
+                    className="size-10 rounded-full text-neutral-700 dark:text-neutral-300"
                   >
                     <Menu className="size-5" />
                   </Button>

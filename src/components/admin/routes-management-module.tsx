@@ -137,7 +137,7 @@ const initialGISRoutes: GISRoute[] = [
 
 export function RoutesManagementModule() {
   const [routesList, setRoutesList] = useState<GISRoute[]>(initialGISRoutes);
-  const [selectedRoute, setSelectedRoute] = useState<GISRoute>(initialGISRoutes[0]);
+  const [selectedRoute, setSelectedRoute] = useState<GISRoute>(initialGISRoutes[0]!);
   const [hoveredElevationPoint, setHoveredElevationPoint] = useState<{ distanceKm: number; altitudeMeters: number } | null>(null);
   const [activeTab, setActiveTab] = useState<"waypoints" | "hairpins" | "hazards">("waypoints");
   const [securityWarning, setSecurityWarning] = useState<string | null>(null);
@@ -380,12 +380,13 @@ export function RoutesManagementModule() {
   };
 
   const handleAddWaypoint = () => {
+    const lastWp = selectedRoute.waypoints[selectedRoute.waypoints.length - 1];
     const newWp: Waypoint = {
       id: `wp-${Date.now()}`,
       name: `New Waypoint ${selectedRoute.waypoints.length + 1}`,
       type: "viewpoint",
-      lat: selectedRoute.waypoints[selectedRoute.waypoints.length - 1].lat - 0.05,
-      lng: selectedRoute.waypoints[selectedRoute.waypoints.length - 1].lng - 0.05,
+      lat: (lastWp?.lat ?? 11.3) - 0.05,
+      lng: (lastWp?.lng ?? 78.3) - 0.05,
       elevation: 1450,
       stopTime: "03:00 PM",
       notes: "Scenic photography stop added via GIS Editor",

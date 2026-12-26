@@ -415,6 +415,7 @@ function SavedPlacesPage() {
                       <div className="relative h-44 w-full overflow-hidden bg-slate-100">
                         <SafeImage
                           src={place.imageUrl}
+                          category={place.category}
                           alt={t(place.name)}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"

@@ -29,6 +29,7 @@ export const Route = createFileRoute("/trip/$id")({
 type TripPlace = {
   name: string;
   description?: string;
+  category?: string | undefined;
   latitude: number;
   longitude: number;
   image_url?: string;
@@ -118,7 +119,8 @@ function TripStory({ trip }: { trip: ClientTrip }) {
   const days = useRef<(HTMLElement | null)[]>([]);
   const place = tripPlace(trip.title);
   const places = trip.days.flatMap((d) => d.places);
-  const cover = places.find((p) => p.image_url)?.image_url;
+  const coverSpot = places.find((p) => p.image_url);
+  const cover = coverSpot?.image_url;
 
   // The day crossing a line just below the middle of the screen is in focus.
   useEffect(() => {
@@ -148,7 +150,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
             animate={{ scale: 1 }}
             transition={{ duration: 6, ease: "easeOut" }}
           >
-            <SafeImage src={cover} alt="" loading="eager" className="size-full object-cover" />
+            <SafeImage src={cover} category={coverSpot?.category} alt="" loading="eager" className="size-full object-cover" />
           </motion.div>
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/55 to-slate-950/85" />
@@ -295,6 +297,7 @@ function TripStory({ trip }: { trip: ClientTrip }) {
                     <div className="relative h-44 shrink-0 overflow-hidden sm:h-auto sm:w-52">
                       <SafeImage
                         src={p.image_url}
+                        category={p.category}
                         alt={t(p.name)}
                         className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transform-none"
                       />

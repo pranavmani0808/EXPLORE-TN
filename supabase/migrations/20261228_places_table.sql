@@ -21,7 +21,7 @@ revoke insert, update, delete, truncate on public.places from anon, authenticate
 do $$
 declare
   t text;
-  cols constant text := 'id, name, slug, category, sub_category, description, address, latitude, longitude, rating, review_count, entry_fee, timings, best_season, tags, image_url, is_verified, is_featured, created_at, updated_at, state, name_ta, description_ta, facts_checked_at, facts_source_url, image_author, image_license, image_source_url';
+  cols constant text := 'id, name, slug, category, sub_category, description, address, latitude, longitude, rating, review_count, entry_fee, timings, best_season, best_season_ta, how_to_reach, how_to_reach_ta, tags, image_url, is_verified, is_featured, created_at, updated_at, state, name_ta, description_ta, facts_checked_at, facts_source_url, image_author, image_license, image_source_url';
   updates text;
 begin
   select string_agg(format('%I = excluded.%I', col, col), ', ') into updates

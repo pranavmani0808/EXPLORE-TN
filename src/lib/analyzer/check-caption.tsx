@@ -17,7 +17,7 @@ export function useAltCheck() {
       // If you have an analytics function you can call here
       // exampleAnalytics('missing_alt', { count: images.length })
     }
-    const unsubscribe = router.subscribe(() => {
+    const unsubscribe = router.subscribe("onResolved", () => {
       const imgs = document.querySelectorAll('img:not([alt])')
       if (imgs.length > 0) {
         console.warn(`✓ ${imgs.length} image(s) without alt text on ${window.location.pathname}`)

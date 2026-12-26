@@ -17,7 +17,10 @@ export function TripOverview({ plan, firstDay }: { plan: Plan; firstDay: Date | 
   const { destination, days, restaurants, markets } = plan;
   const stops = days.flat();
   // A state has no centre, so use the weather where the trip starts.
-  const at = destination.centre ?? { lat: stops[0].latitude, lng: stops[0].longitude };
+  const at = destination.centre ?? {
+    lat: stops[0]?.latitude ?? 11.1271,
+    lng: stops[0]?.longitude ?? 78.6569,
+  };
 
   const about = useQuery({
     queryKey: ["about-destination", destination.name, lang],
