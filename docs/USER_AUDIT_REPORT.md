@@ -5,7 +5,7 @@
 
 ## Executive Summary
 
-All critical and high-severity user journey, RBAC, privacy, attribution, and automated regression issues found during the 2026-12-26 audit have been resolved and re-verified (`137/137` Playwright tests across `20` files, `17/17` unit `.check.ts` suites, `189/189` Python backend tests, `0` npm production vulnerabilities, and `npm run build` succeeding cleanly). Remaining items are external dashboard/credential configurations (Clerk `pk_live_` keys, Upstash Redis, Gemini fallback key, and manual coordinates for 6 rural spots not listed in Wikipedia/OSM).
+All critical and high-severity user journey, RBAC, privacy, attribution, and automated regression issues found during the 2026-12-26 audit have been resolved and re-verified (`137/137` Playwright tests across `20` files, `17/17` unit `.check.ts` suites, `189/189` Python backend tests, `0` npm production vulnerabilities, and `npm run build` succeeding cleanly). Remaining items are external dashboard/credential configurations (Clerk `pk_live_` keys, Upstash Redis, NVIDIA API key, and manual coordinates for 6 rural spots not listed in Wikipedia/OSM).
 
 ## Fixed Findings Summary
 

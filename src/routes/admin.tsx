@@ -181,7 +181,9 @@ function AdminOperationsCenter() {
 
   // AI & System Configuration States
   const [aiModelEngine, setAiModelEngine] = useState(() => {
-    return typeof window !== "undefined" ? localStorage.getItem("etn_ai_model") || "Google Gemini 1.5 Pro (Recommended)" : "Google Gemini 1.5 Pro (Recommended)";
+    const allowed = new Set(["NVIDIA Inkling-2-Mini (Recommended)", "ExploreTN Rule-Based Engine (Fallback)"]);
+    const saved = typeof window !== "undefined" ? localStorage.getItem("etn_ai_model") : null;
+    return saved && allowed.has(saved) ? saved : "NVIDIA Inkling-2-Mini (Recommended)";
   });
   const [aiSystemPrompt, setAiSystemPrompt] = useState(() => {
     return typeof window !== "undefined" ? localStorage.getItem("etn_ai_prompt") || "You are an expert Tamil Nadu Travel Intelligence Architect. Generate optimal travel routes adhering to real driving distances, district limits, and canonical opening hours." : "You are an expert Tamil Nadu Travel Intelligence Architect. Generate optimal travel routes adhering to real driving distances, district limits, and canonical opening hours.";
@@ -1082,8 +1084,8 @@ function AdminOperationsCenter() {
                       onChange={(e) => setAiModelEngine(e.target.value)}
                       className="w-full rounded-xl border border-border bg-background p-2 text-foreground font-mono"
                     >
-                      <option>Google Gemini 1.5 Pro (Recommended)</option>
-                      <option>Google Gemini 1.5 Flash (Fast)</option>
+                      <option>NVIDIA Inkling-2-Mini (Recommended)</option>
+                      <option>ExploreTN Rule-Based Engine (Fallback)</option>
                       <option>Claude 3.5 Sonnet</option>
                       <option>OpenAI GPT-4o</option>
                     </select>

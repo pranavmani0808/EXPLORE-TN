@@ -77,10 +77,10 @@ def test_job_idempotency_engine():
     user = UserContext(id="usr-sa-1", name="Pranav", email="pranav@exploretn.com", role="super_admin")
     
     payload = {"origin": "Chennai", "destination": "Kolli Hills"}
-    idempotency_key = "idemp-gemini-unique-key-100"
+    idempotency_key = "idemp-nvidia-unique-key-100"
 
-    job1 = job_service.create_job("GEMINI_GENERATION", payload, user, "tr-idemp-1", idempotency_key=idempotency_key)
-    job2 = job_service.create_job("GEMINI_GENERATION", payload, user, "tr-idemp-2", idempotency_key=idempotency_key)
+    job1 = job_service.create_job("NVIDIA_GENERATION", payload, user, "tr-idemp-1", idempotency_key=idempotency_key)
+    job2 = job_service.create_job("NVIDIA_GENERATION", payload, user, "tr-idemp-2", idempotency_key=idempotency_key)
 
     # Re-queueing with identical key returns existing job record
     assert job1["jobId"] == job2["jobId"]
@@ -102,7 +102,7 @@ def test_job_status_api_rbac_protection():
     user_admin = UserContext(id="usr-sa-1", name="Pranav", email="pranav@exploretn.com", role="super_admin")
     user_explorer = UserContext(id="usr-exp-9", name="Kannan", email="kannan@gmail.com", role="explorer")
 
-    job = job_service.create_job("GEMINI_GENERATION", {"query": "Ooty"}, user_admin, "tr-rbac-1")
+    job = job_service.create_job("NVIDIA_GENERATION", {"query": "Ooty"}, user_admin, "tr-rbac-1")
 
     # Explorer trying to access Admin job raises PermissionDeniedException
     with pytest.raises(PermissionDeniedException):

@@ -29,7 +29,7 @@ All **23 out of 23 automated end-to-end tests passed cleanly in 32.4 seconds**.
 | **8** | **Routes & Road Trips (GIS Route Editor)** | 18 curated trails, elevation profiling, GPX export/import | Verified (2.0s) | ✅ PASS |
 | **9** | **Activities & Adventures** | Adventure catalog, modal creation of researched outdoor sports | Verified (2.1s) | ✅ PASS |
 | **10**| **Events & Cultural Festivals** | Cultural events creation, temple celebrations scheduling | Verified (2.1s) | ✅ PASS |
-| **11**| **AI Intelligence Configuration & Prompts** | GenAI model switching (Gemini 1.5 Pro, Flash, Claude, GPT-4o) | Verified (1.9s) | ✅ PASS |
+| **11**| **AI Intelligence Configuration & Prompts** | GenAI model switching (NVIDIA Inkling-2-Mini, Rule-Based Fallback) | Verified (1.9s) | ✅ PASS |
 | **12**| **Data Quality Center** | Content health monitor, 38-district coverage rate, missing media | Verified (1.9s) | ✅ PASS |
 | **13**| **Users & RBAC Permission Matrix** | 360° user modal, role promotion/demotion, delete safeguards | Verified (1.9s) | ✅ PASS |
 | **14**| **User Queries & Support Helpdesk** | Real-time support ticketing, AI suggested answers, resolution | Verified (1.9s) | ✅ PASS |

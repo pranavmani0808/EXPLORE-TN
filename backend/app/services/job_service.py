@@ -105,7 +105,7 @@ class JobService:
                     "status": "OPTIMIZED"
                 }
 
-            elif job["jobType"] == "GEMINI_GENERATION":
+            elif job["jobType"] == "NVIDIA_GENERATION":
                 origin = job["payload"].get("origin", "Chennai")
                 destination = job["payload"].get("destination", "Kolli Hills")
                 job["result"] = {

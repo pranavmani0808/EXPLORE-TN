@@ -79,9 +79,9 @@ export function AIOperationsModule() {
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
         <div className="flex items-center gap-3">
           <span className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-full flex items-center gap-1.5">
-            <Sparkles className="size-4" /> GEMINI AI EXPEDITION CONTROL ROOM
+            <Sparkles className="size-4" /> NVIDIA AI EXPEDITION CONTROL ROOM
           </span>
-          <span className="text-xs font-mono text-sky-700 font-bold">Model Version: Gemini 1.5 Pro</span>
+          <span className="text-xs font-mono text-sky-700 font-bold">Model Version: NVIDIA Inkling-2-Mini</span>
         </div>
 
         <Button
@@ -122,7 +122,7 @@ export function AIOperationsModule() {
 
         <div className="bg-white border border-sky-100 rounded-3xl p-5 shadow-2xl text-slate-900">
           <p className="text-xs text-slate-600 font-bold uppercase">ACTIVE ENGINE</p>
-          <p className="text-xl font-black text-slate-900 mt-1 truncate">Gemini 1.5 Pro</p>
+          <p className="text-xl font-black text-slate-900 mt-1 truncate">NVIDIA Inkling-2-Mini</p>
           <p className="text-xs text-sky-700 mt-1">Nitro SSR Route</p>
         </div>
       </div>

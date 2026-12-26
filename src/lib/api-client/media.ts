@@ -34,7 +34,7 @@ export class MediaApiRepository {
         lng: 77.4892,
         locationName: "Tamil Nadu",
       },
-      aiTags: ["Gemini Vision Tagged", "Ghat Elevation", "Water Basin"],
+      aiTags: ["Vision Tagged", "Ghat Elevation", "Water Basin"],
     };
   }
 }

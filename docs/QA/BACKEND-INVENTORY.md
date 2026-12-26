@@ -65,5 +65,5 @@
 ## 5. External Services & Infrastructure Status
 
 - **Supabase Auth & RLS:** Active RLS policies on `users`, `places`, `routes`, `audit_logs`
-- **Google Gemini API:** Structured JSON schema validation engine (`backend/app/services/places_service.py`)
+- **NVIDIA API (OpenAI-compatible):** Structured JSON planner reasoning (`src/lib/ai/nvidia.server.ts`, `backend/app/ai/intent_parser.py`)
 - **Redis Cache & Background Workers:** Available for high-frequency cache layer expansion

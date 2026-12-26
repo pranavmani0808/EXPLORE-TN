@@ -13,7 +13,7 @@
 
 ## 1. Executive Summary
 
-This report documents the asynchronous background job processing infrastructure for ExplorerTN, decoupling heavy computational operations—such as GPX trackpoint parsing, EXIF GPS image extraction, WebP optimization, and Gemini AI expedition generation—from the synchronous HTTP request loop.
+This report documents the asynchronous background job processing infrastructure for ExplorerTN, decoupling heavy computational operations—such as GPX trackpoint parsing, EXIF GPS image extraction, WebP optimization, and NVIDIA AI expedition generation—from the synchronous HTTP request loop.
 
 ---
 
@@ -69,7 +69,7 @@ This report documents the asynchronous background job processing infrastructure 
 | :--- | :--- | :--- | :---: |
 | **`gpx_worker`** | GPX Mountain Trail Parsing | Parses trackpoints, 3D Haversine distance, elevation gain, hairpin curves (>120° heading change), PostGIS `LineString` WKT. | **PASS** |
 | **`media_worker`** | Image Optimization & EXIF | MIME validation, EXIF GPS header extraction, WebP optimization. | **PASS** |
-| **`ai_worker`** | Gemini Expedition Planning | Asynchronous structured JSON itinerary generation with schema validation bounds. | **PASS** |
+| **`ai_worker`** | NVIDIA Expedition Planning | Asynchronous structured JSON itinerary generation with schema validation bounds. | **PASS** |
 
 ---
 

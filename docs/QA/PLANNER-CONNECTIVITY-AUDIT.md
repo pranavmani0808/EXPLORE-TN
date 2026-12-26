@@ -32,7 +32,7 @@ Browser Client (Google Chrome)
           - PostgreSQL / PostGIS Spatial Queries
           - OSRM Real Road Routing & ETA Engine
           - OpenSERP Web Evidence Engine
-          - Gemini AI Narrative Pipeline
+          - NVIDIA AI Narrative Pipeline
 ```
 
 ---
@@ -84,7 +84,7 @@ To enable production Chrome clients on `https://explore-tn-trails-main.vercel.ap
 - ✅ **Mock fallback strings eradicated:** All static mock strings removed.
 - ✅ **Local FastAPI endpoints verified:** `/healthz`, `/readyz`, and `POST /api/v1/planner/chat` return HTTP 200 OK.
 - ✅ **Local multi-turn session state verified:** Retains `conversationId`, updates `durationDays` (1 ➔ 2) and `budget` (6000.0).
-- ✅ **Secrets protected:** `GEMINI_API_KEY`, `OPENSERP_API_KEY`, `DATABASE_URL` strictly isolated on FastAPI backend.
+- ✅ **Secrets protected:** `NVIDIA_API_KEY`, `OPENSERP_API_KEY`, `DATABASE_URL` strictly isolated on server/backend.
 - ✅ **Pytest backend suite passed:** `71 passed in 0.49s`.
 - ✅ **Frontend build passed:** `npm run build` succeeded in `196ms`.
 

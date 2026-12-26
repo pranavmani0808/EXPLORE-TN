@@ -19,7 +19,9 @@ class Settings(BaseSettings):
     # AI API Configuration
     AI_API_KEY: str = ""
     OPENROUTER_API_KEY: str = ""
-    GEMINI_API_KEY: str = ""
+    NVIDIA_API_KEY: str = ""
+    NVIDIA_MODEL: str = "thinkingmachines/inkling-2-mini"
+    NVIDIA_BASE_URL: str = "https://integrate.api.nvidia.com"
 
     # OpenSERP Server-Side Web-Grounding Configuration
     OPENSERP_API_KEY: str = ""

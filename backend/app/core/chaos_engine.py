@@ -11,7 +11,7 @@ class DatabaseUnavailableException(APIException):
         )
 
 class GatewayTimeoutException(APIException):
-    def __init__(self, provider: str = "Gemini AI"):
+    def __init__(self, provider: str = "NVIDIA AI"):
         super().__init__(
             status_code=504,
             code="GATEWAY_TIMEOUT",
@@ -34,7 +34,7 @@ class ChaosEngineService:
         if self._db_offline:
             raise DatabaseUnavailableException()
 
-    def check_external_provider_health(self, provider: str = "Gemini AI"):
+    def check_external_provider_health(self, provider: str = "NVIDIA AI"):
         if self._external_timeout:
             raise GatewayTimeoutException(provider)
 

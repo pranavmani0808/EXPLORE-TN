@@ -742,7 +742,7 @@ export function PlacesManagementModule() {
                     disabled={isGeneratingAI}
                     className="px-3 py-1 bg-sky-500/20 text-sky-700 border border-sky-500/30 text-xs font-mono font-bold rounded-xl flex items-center gap-1 hover:bg-sky-500/30 transition"
                   >
-                    <Sparkles className="size-3" /> {isGeneratingAI ? "Generating Gemini AI Guide..." : "Generate with Gemini AI"}
+                    <Sparkles className="size-3" /> {isGeneratingAI ? "Generating AI Guide..." : "Generate with NVIDIA AI"}
                   </button>
                 </div>
                 <textarea

@@ -60,7 +60,7 @@ Every HTTP request, database query, Redis operation, background job, and externa
 | **`POSTGIS_ERROR`** | `500` | Spatial geometry or WKT calculation failure | Invalid LineString geometry |
 | **`REDIS_ERROR`** | `500` / `503` | Cache connection timeout or queue disconnection | Redis service offline |
 | **`EXTERNAL_API_ERROR`**| `502` / `504` | Third-party HTTP gateway failure | Weather API timeout |
-| **`AI_PROVIDER_ERROR`** | `504` | Gemini AI model quota or response timeout | Gemini generation > 10s |
+| **`AI_PROVIDER_ERROR`** | `504` | NVIDIA AI model quota or response timeout | NVIDIA generation > 10s |
 | **`STORAGE_ERROR`** | `500` | Object storage payload write failure | Supabase storage bucket offline |
 | **`RATE_LIMIT_ERROR`** | `429` | Throttling quota breach | > 120 req/min global limit |
 | **`INTERNAL_ERROR`** | `500` | Unhandled backend exception | Internal runtime error |

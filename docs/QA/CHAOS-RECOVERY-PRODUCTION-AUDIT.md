@@ -29,7 +29,7 @@ This report documents the official Chaos Engineering and Fault Injection audit f
 | **Scenario A** | PostgreSQL Database Pool | Intentionally dropped DB connection pool. | Returns HTTP `503 SERVICE_UNAVAILABLE` envelope (`DATABASE_UNAVAILABLE`). | `< 1.2 ms` | **PASS** |
 | **Scenario B** | Redis Cache & Job Queue | Intentionally disconnected Redis service. | `GET /readyz` returns `"redis": "unhealthy"`, caching falls back to memory, zero API crash. | `< 0.8 ms` | **PASS** |
 | **Scenario C** | Background Worker Process | Killed worker process mid-execution. | Job transitions safely to `FAILED`, crash metadata recorded in Dead Letter Queue without DB corruption. | Instant | **PASS** |
-| **Scenario D** | Gemini AI / Weather API | Provider response timed out after 10,000ms. | Returns HTTP `504 GATEWAY_TIMEOUT` envelope (`GATEWAY_TIMEOUT`). | Instant | **PASS** |
+| **Scenario D** | NVIDIA AI / Weather API | Provider response timed out after 10,000ms. | Returns HTTP `504 GATEWAY_TIMEOUT` envelope (`GATEWAY_TIMEOUT`). | Instant | **PASS** |
 | **Scenario E** | Auth / JWT Security | Submitted tampered/malformed JWT token. | Returns HTTP `401 UNAUTHORIZED` envelope (`UNAUTHORIZED`). | Instant | **PASS** |
 | **Scenario F** | Rate Limiting Engine | Submitted high-frequency request burst. | Returns HTTP `429 RATE_LIMIT_EXCEEDED` envelope with `Retry-After` header. | Instant | **PASS** |
 

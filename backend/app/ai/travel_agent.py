@@ -1,6 +1,6 @@
 """
 Master AI Travel Agent Orchestrator for ExploreTN.
-Coordinates Gemini intent parsing, PostGIS spatial queries, routing engines,
+Coordinates NVIDIA AI intent parsing, PostGIS spatial queries, routing engines,
 deterministic ranking, itinerary construction, and dynamic plan modifications.
 """
 
