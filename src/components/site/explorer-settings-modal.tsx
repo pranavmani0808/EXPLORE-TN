@@ -47,6 +47,7 @@ import { getStoredPreferences, saveStoredPreferences } from "@/components/site/e
 import { useClerk, useUser } from "@clerk/tanstack-react-start";
 import {
   getSavedPlaces,
+  placeHrefSlug,
   removeSavedPlace,
   getSavedRoutes,
   removeSavedRoute,
@@ -76,7 +77,7 @@ export interface ExplorerSettingsModalProps {
 
 export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" }: ExplorerSettingsModalProps) {
   const t = useT();
-  const { logout } = useAuthGuard();
+  const { logout, openAuthModal } = useAuthGuard();
   const [deletingAccount, setDeletingAccount] = useState(false);
 
   const handleDeleteAccount = async () => {
@@ -507,7 +508,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <Sliders className="size-5" />
                 </span>
                 <div>
-                  <h3 className="font-extrabold text-sm text-slate-900 leading-tight">{t("Settings")}</h3>
+                  <h1 className="font-extrabold text-sm text-slate-900 leading-tight">{t("Settings")}</h1>
                   <p className="text-xs font-mono text-sky-600">{t("Explorer Controls")}</p>
                 </div>
               </div>
@@ -613,6 +614,8 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                   <span className="sm:hidden">{t("Wizard")}</span>
                 </button>
                 <button
+                  type="button"
+                  aria-label={t("Close settings")}
                   onClick={onClose}
                   className="grid size-8 place-items-center rounded-full bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 transition cursor-pointer"
                 >
@@ -707,7 +710,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {savedPlaces.slice(0, 4).map((place) => {
-                            const slug = place.id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                            const slug = placeHrefSlug(place);
                             return (
                               <div
                                 key={place.id}
@@ -743,7 +746,9 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     </div>
                   </div>
 
-                  {/* FORM EDIT DETAILS */}
+                  {/* FORM EDIT DETAILS & PASSWORD SECURITY (Signed-in Explorers only) */}
+                  {currentUser ? (
+                    <>
                   <form onSubmit={handleSaveProfile} className="space-y-4 text-xs">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
@@ -928,7 +933,20 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     </div>
 
                     {/* SECTION A: CHANGE PASSWORD WITH OLD PASSWORD */}
-                    {activePasswordTab === "change" && (
+                    {activePasswordTab === "change" && clerkUser && !clerkUser.passwordEnabled ? (
+                      <div className="space-y-3 pt-1">
+                        <p className="text-xs text-slate-600">
+                          {t("You signed in with an external account. Use your account window to set or manage a password.")}
+                        </p>
+                        <Button
+                          type="button"
+                          onClick={() => clerk.openUserProfile()}
+                          className="h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl cursor-pointer"
+                        >
+                          {t("Open Account Security")}
+                        </Button>
+                      </div>
+                    ) : activePasswordTab === "change" && (
                       <form onSubmit={handleUpdatePasswordWithOld} className="space-y-3 pt-1">
                         <div>
                           <label className="block text-slate-500 mb-1 font-bold">{t("Current (Old) Password")}</label>
@@ -955,7 +973,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                                 required
                                 value={newPassword}
                                 onChange={(e) => setNewPassword(e.target.value)}
-                                placeholder={t("Min 6 characters")}
+                                placeholder={t("Min 8 characters")}
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 py-2.5 text-slate-900 focus:border-sky-500 focus:outline-none"
                               />
                             </div>
@@ -1035,6 +1053,23 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                       </div>
                     )}
                   </div>
+                    </>
+                  ) : (
+                    <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-6 text-center space-y-3 text-xs">
+                      <Lock className="size-7 text-sky-600 mx-auto" />
+                      <h3 className="text-sm font-bold text-slate-900">{t("Sign in to manage your Explorer profile & password")}</h3>
+                      <p className="text-slate-600 max-w-md mx-auto">
+                        {t("Your saved destinations, travel preferences, and device settings work right away. Sign in to sync your profile or manage credentials.")}
+                      </p>
+                      <Button
+                        type="button"
+                        onClick={() => openAuthModal("Sign in to edit your profile and account security.")}
+                        className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-5 cursor-pointer"
+                      >
+                        {t("Sign In to ExploreTN")}
+                      </Button>
+                    </div>
+                  )}
                 </div>
               )}
 

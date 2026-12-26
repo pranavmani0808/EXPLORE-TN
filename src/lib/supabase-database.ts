@@ -2,6 +2,48 @@ import { supabase } from "./supabase-client";
 import { CANONICAL_PLACES } from "./data/canonical-places";
 import { DEFAULT_ARUPADAI_VEEDU_TEMPLES, DEFAULT_PANCHA_BHOOTA_TEMPLES } from "@/data/places";
 import { TAMIL_NADU_DISTRICTS } from "./data/districts";
+import { AROUND_DISTRICT } from "./data/around-districts";
+import { DISTRICT_FIX } from "./data/category-fixes";
+import { isUsablePhoto, photoUrl } from "./place-photos";
+
+function formatUnifiedDistrict(slug: string, dbDistrict: unknown): string {
+  const fixed = DISTRICT_FIX[slug] ?? AROUND_DISTRICT[slug];
+  const raw = fixed ?? (typeof dbDistrict === "string" && dbDistrict.trim() ? dbDistrict.trim() : "Tamil Nadu");
+  if (raw === "nilgiris" || raw === "the-nilgiris") return "The Nilgiris";
+  return raw.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function mapUnifiedRowToPlaceRecord(row: Record<string, unknown>): SupabasePlaceRecord {
+  const slug = String(row["slug"] ?? row["id"] ?? "");
+  const rawImg = typeof row["image_url"] === "string" ? row["image_url"] : "";
+  const description = typeof row["description"] === "string" ? row["description"] : "";
+  return {
+    id: String(row["id"] ?? slug),
+    slug,
+    name: String(row["name"] ?? slug),
+    district: formatUnifiedDistrict(slug, row["district"]),
+    category: typeof row["category"] === "string" ? row["category"] : "Heritage",
+    description,
+    latitude: Number(row["latitude"]) || 0,
+    longitude: Number(row["longitude"]) || 0,
+    image_url: isUsablePhoto(rawImg) ? photoUrl(rawImg) : "",
+    is_featured: Boolean(row["is_featured"]),
+    is_verified: Boolean(row["is_verified"]),
+    visibility: "public",
+    status: "published",
+    ...(typeof row["state"] === "string" && row["state"] ? { state: row["state"] } : {}),
+    ...(typeof row["name_ta"] === "string" && row["name_ta"] ? { tamil_name: row["name_ta"] } : {}),
+    ...(typeof row["description_ta"] === "string" && row["description_ta"] ? { tamil_description: row["description_ta"] } : {}),
+    ...(description ? { tagline: description.slice(0, 140) } : {}),
+    ...(typeof row["address"] === "string" && row["address"] ? { address: row["address"] } : {}),
+    ...(typeof row["timings"] === "string" && row["timings"] ? { opening_hours: row["timings"] } : {}),
+    ...(typeof row["best_season"] === "string" && row["best_season"] ? { best_time_to_visit: row["best_season"] } : {}),
+    ...(typeof row["entry_fee"] === "string" && row["entry_fee"] ? { entry_fee_info: row["entry_fee"] } : {}),
+    ...(Array.isArray(row["tags"]) ? { tags: row["tags"].map(String) } : {}),
+    ...(typeof row["created_at"] === "string" ? { created_at: row["created_at"] } : {}),
+    ...(typeof row["updated_at"] === "string" ? { updated_at: row["updated_at"] } : {}),
+  };
+}
 
 export interface SupabasePlaceRecord {
   id: string;
@@ -150,14 +192,14 @@ function isMatchCategory(p: any, targetCat?: string): boolean {
 }
 
 /**
- * The live Supabase project has no `places`, `routes` or `hotels` tables.
- * Places come from the site's built-in catalogue (memory cache below), and
- * staff edit places in the separate Admin console. Querying the missing
- * tables only produced failed requests (and a browser-side upsert of the
- * whole catalogue on every page load), so these calls are switched off.
- * Set to true once a `places` table exists with public-read RLS.
+ * `public.places` holds the unified read-only catalogue (created by 20261228_places_table.sql).
+ * Browser/server writes still belong to staff service-role endpoints (`createPlace`/`updatePlace`
+ * remain local-memory only here, and `routes`/`hotels` tables do not exist yet).
  */
-const PLACES_TABLE_ENABLED = false;
+const PLACES_READ_ENABLED = true;
+const PLACES_WRITE_ENABLED = false;
+const LEGACY_ROUTES_HOTELS_ENABLED = false;
+const PLACES_PAGE_SIZE = 1000;
 
 export class SupabaseDatabaseRepository {
   /**
@@ -165,7 +207,7 @@ export class SupabaseDatabaseRepository {
    */
   static async checkConnection(): Promise<{ connected: boolean; projectRef: string; message: string }> {
     try {
-      const { error } = await supabase.from('places_around').select('id', { head: true, count: 'exact' });
+      const { error } = await supabase.from('places').select('id', { head: true, count: 'exact' });
       if (error && error.code !== 'PGRST116') {
         return {
           connected: true,
@@ -322,16 +364,25 @@ export class SupabaseDatabaseRepository {
       }
 
       let dbRecords: SupabasePlaceRecord[] = [];
-      if (PLACES_TABLE_ENABLED) {
-        const { data, error } = await supabase
-          .from('places')
-          .select('*')
-          .eq('status', 'published')
-          .eq('visibility', 'public')
-          .order('name');
-
-        if (!error && data && data.length > 0) {
-          dbRecords = data as SupabasePlaceRecord[];
+      if (PLACES_READ_ENABLED) {
+        const rawRows: Record<string, unknown>[] = [];
+        let queryFailed = false;
+        for (let from = 0; ; from += PLACES_PAGE_SIZE) {
+          const { data, error } = await supabase
+            .from('places')
+            .select('*')
+            .order('id')
+            .range(from, from + PLACES_PAGE_SIZE - 1);
+          if (error) {
+            queryFailed = true;
+            break;
+          }
+          const batch = (data ?? []) as Record<string, unknown>[];
+          rawRows.push(...batch);
+          if (batch.length < PLACES_PAGE_SIZE) break;
+        }
+        if (!queryFailed && rawRows.length > 0) {
+          dbRecords = rawRows.map(mapUnifiedRowToPlaceRecord);
         }
       }
 
@@ -383,7 +434,7 @@ export class SupabaseDatabaseRepository {
       if (cached) return cached;
 
       // 2. Database query
-      if (PLACES_TABLE_ENABLED) {
+      if (PLACES_READ_ENABLED) {
         const { data, error } = await supabase
           .from('places')
           .select('*')
@@ -391,8 +442,9 @@ export class SupabaseDatabaseRepository {
           .maybeSingle();
 
         if (!error && data) {
-          memoryPlacesCache = [data as SupabasePlaceRecord, ...memoryPlacesCache.filter(p => p.slug !== slug)];
-          return data as SupabasePlaceRecord;
+          const record = mapUnifiedRowToPlaceRecord(data as Record<string, unknown>);
+          memoryPlacesCache = [record, ...memoryPlacesCache.filter(p => p.slug !== slug)];
+          return record;
         }
       }
 
@@ -442,7 +494,7 @@ export class SupabaseDatabaseRepository {
       memoryPlacesCache = [placeRecord, ...memoryPlacesCache.filter(p => p.slug !== slug)];
 
       // 2. Persist to Supabase Database table
-      if (!PLACES_TABLE_ENABLED) return placeRecord;
+      if (!PLACES_WRITE_ENABLED) return placeRecord;
       const { data, error } = await supabase.from('places').upsert([placeRecord], { onConflict: 'slug' }).select().single();
       if (error) {
         console.warn("[Supabase DB] Primary insert notice:", error.message);
@@ -520,7 +572,7 @@ export class SupabaseDatabaseRepository {
    */
   static async updatePlace(id: string, updates: Partial<SupabasePlaceRecord>): Promise<boolean> {
     try {
-      const { error } = PLACES_TABLE_ENABLED
+      const { error } = PLACES_WRITE_ENABLED
         ? await supabase.from('places').update(updates).eq('id', id)
         : { error: null };
       if (error) {
@@ -538,7 +590,7 @@ export class SupabaseDatabaseRepository {
    */
   static async deletePlace(id: string): Promise<boolean> {
     try {
-      const { error } = PLACES_TABLE_ENABLED
+      const { error } = PLACES_WRITE_ENABLED
         ? await supabase.from('places').delete().eq('id', id)
         : { error: null };
       if (error) {
@@ -598,7 +650,7 @@ export class SupabaseDatabaseRepository {
   // --- ROUTES MODULE ---
   static async getRoutes(district?: string): Promise<SupabaseRouteRecord[]> {
     try {
-      if (!PLACES_TABLE_ENABLED) return [];
+      if (!LEGACY_ROUTES_HOTELS_ENABLED) return [];
       let query = supabase.from('routes').select('*');
       if (district && district !== 'all') {
         query = query.eq('district', district);
@@ -616,7 +668,7 @@ export class SupabaseDatabaseRepository {
   // --- HOTELS MODULE ---
   static async getHotels(district?: string): Promise<SupabaseHotelRecord[]> {
     try {
-      if (!PLACES_TABLE_ENABLED) return [];
+      if (!LEGACY_ROUTES_HOTELS_ENABLED) return [];
       let query = supabase.from('hotels').select('*');
       if (district && district !== 'all') {
         query = query.eq('district', district);

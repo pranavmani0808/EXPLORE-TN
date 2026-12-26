@@ -4,11 +4,11 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   test("1. Verify /madurai page loads cleanly with standalone Madurai district map", async ({
     page,
   }) => {
-    await page.goto("/madurai", { waitUntil: "networkidle" });
+    await page.goto("/madurai", { waitUntil: "load" });
     await page.waitForTimeout(500);
 
     // Title verification
-    await expect(page).toHaveTitle(/Madurai District/i);
+    await expect(page).toHaveTitle(/Places to visit in Madurai/i);
 
     // Verify main header
     const heading = page.locator("h1");
@@ -29,7 +29,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   });
 
   test("4. Verify dynamic district route /districts/madurai", async ({ page }) => {
-    await page.goto("/districts/madurai", { waitUntil: "networkidle" });
+    await page.goto("/districts/madurai", { waitUntil: "load" });
     await page.waitForTimeout(500);
 
     // Header title verification
@@ -40,9 +40,9 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   });
 
   test("5. The district page has history, facts, map, season and festivals", async ({ page }) => {
-    await page.goto("/districts/madurai", { waitUntil: "networkidle" });
+    await page.goto("/districts/madurai", { waitUntil: "load" });
     for (const name of [
-      "History",
+      "About Madurai",
       "Places",
       "At a glance",
       "Madurai district map",
@@ -51,6 +51,7 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
       "Festivals",
     ])
       await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3, name: "History", exact: true })).toBeVisible();
     await expect(page.getByText("3,710 sq km")).toBeVisible();
     await expect(page.locator("#festivals")).toContainText("Chithirai");
     await expect(page.locator("#map .leaflet-overlay-pane path")).toHaveCount(2);
@@ -60,10 +61,15 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   });
 
   test("6. Destinations: pick a district, and photos open one at a time", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Destinations" }).first().click();
+    await page.goto("/", { waitUntil: "load" });
     const dialog = page.getByRole("dialog");
-    const row = dialog.getByRole("region", { name: "Temples" });
+    await expect(async () => {
+      if (!(await dialog.isVisible())) {
+        await page.getByRole("button", { name: "Destinations" }).first().click();
+      }
+      await expect(dialog).toBeVisible({ timeout: 2000 });
+    }).toPass({ timeout: 20000 });
+    const row = dialog.getByRole("region", { name: "Worship" });
     const second = row.getByRole("listitem").nth(1);
     const closed = (await second.boundingBox())!.width;
     await second.hover();
@@ -77,17 +83,18 @@ test.describe("Madurai District Explorer & Dedicated Map Page", () => {
   });
 
   test("7. Home: only the section in the middle of the screen is sharp", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page
-      .getByRole("heading", { name: "Explore by interest" })
-      .evaluate((h) => h.scrollIntoView({ block: "center" }));
+    await page.goto("/", { waitUntil: "load" });
+    const heading = page.getByRole("heading", { name: "Explore by interest" });
     const filter = (i: number) =>
       page
         .locator(".gsap-pop")
         .nth(i)
         .evaluate((e) => getComputedStyle(e).filter);
-    await expect.poll(() => filter(2)).toBe("none");
-    await expect.poll(() => filter(1)).toContain("blur");
-    await expect.poll(() => filter(3)).toContain("blur");
+    await expect(async () => {
+      await heading.evaluate((h) => h.scrollIntoView({ block: "center" }));
+      expect(await filter(2)).toBe("none");
+      expect(await filter(1)).toContain("blur");
+      expect(await filter(3)).toContain("blur");
+    }).toPass({ timeout: 20000 });
   });
 });

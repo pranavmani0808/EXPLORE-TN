@@ -3,7 +3,10 @@ import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Compass, Sparkles, Check, ArrowRight, MapPin, Heart, Shield, Camera, User, FileText } from "lucide-react";
 import { ExploreModuleWizard, WizardStep } from "@/components/site/explore-module-wizard";
+import { saveStoredPreferences } from "@/components/site/explorer-onboarding-modal";
 import { Button } from "@/components/ui/button";
+import { useAuthGuard } from "@/lib/auth-guard-context";
+import { syncUserWithServer } from "@/lib/user-sync";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/onboarding")({
@@ -40,6 +43,7 @@ const DISTRICT_SELECTIONS = [
 function OnboardingPage() {
   const t = useT();
   const navigate = useNavigate();
+  const { user } = useAuthGuard();
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   
   // Form State
@@ -64,47 +68,40 @@ function OnboardingPage() {
   };
 
   const handleFinishOnboarding = async () => {
-    const onboardingData = {
-      explorerHandle,
-      baseCity,
-      vehicleType,
-      selectedStyles,
-      selectedDistricts,
-      budgetTier,
-      completedAt: new Date().toISOString(),
+    const styleMap: Record<string, "Relaxed" | "Balanced" | "Adventure"> = {
+      adventure: "Adventure",
+      coastal: "Relaxed",
     };
 
     try {
-      if (typeof window !== "undefined") {
-        localStorage.setItem("explorertn_user_onboarding", JSON.stringify(onboardingData));
-        const authUserRaw = localStorage.getItem("etn_auth_user");
-        if (authUserRaw) {
-          const authUser = JSON.parse(authUserRaw);
-          authUser.city = baseCity;
-          authUser.vehicleType = vehicleType;
-          localStorage.setItem("etn_auth_user", JSON.stringify(authUser));
+      saveStoredPreferences({
+        name: explorerHandle,
+        homeLocation: baseCity,
+        travelStyle: styleMap[selectedStyles[0] ?? ""] ?? "Balanced",
+        transportMode: [vehicleType === "bike" ? "Bike" : vehicleType === "bus" ? "Public transport" : "Car"],
+        defaultMode: vehicleType === "bike" ? "Bike" : "Car",
+        interests: selectedStyles,
+        safetyAlertsEnabled: agreedToSafety,
+        onboardingCompleted: true,
+      });
 
-          // Sync to Supabase user_profiles
-          fetch("/api/v1/user/sync", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              user: {
-                id: authUser.id,
-                email: authUser.email,
-                name: explorerHandle || authUser.name,
-                role: authUser.role || "explorer",
-                city: baseCity,
-                location: baseCity,
-                vehicleType,
-                interests: selectedStyles,
-                targetDistricts: selectedDistricts,
-                budgetTier,
-                profileComplete: true,
-              },
-              isSignUp: false,
-            }),
-          }).catch((err) => console.warn("Onboarding Supabase sync error:", err));
+      if (typeof window !== "undefined") {
+        localStorage.setItem("etn_onboarding_completed", "true");
+        if (user) {
+          await syncUserWithServer(
+            {
+              ...user,
+              name: explorerHandle || user.name,
+              city: baseCity,
+              location: baseCity,
+              vehicleType,
+              interests: selectedStyles,
+              targetDistricts: selectedDistricts,
+              budgetTier,
+              profileComplete: true,
+            } as Parameters<typeof syncUserWithServer>[0],
+            false
+          ).catch((err) => console.warn("Onboarding Supabase sync error:", err));
         }
       }
     } catch (err) {

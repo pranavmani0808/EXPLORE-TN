@@ -10,7 +10,7 @@ import { escapeHtml } from "@/lib/html-escape";
 
 export function HomeMap() {
   const t = useT();
-  const [selectedPlace, setSelectedPlace] = useState<Place | null>(places[0]);
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(places[0] ?? null);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const leafletMapRef = useRef<any>(null);

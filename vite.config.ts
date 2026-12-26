@@ -1,5 +1,5 @@
 // ExploreTN Vite TanStack Configuration
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig, type LovableViteTanstackOptions } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   tanstackStart: {
@@ -7,7 +7,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  nitro: {
+  nitro: ({
     preset: "vercel",
     inlineDynamicImports: true,
     // Deployment is configured here, not in vercel.json: the Nitro "vercel" preset
@@ -23,7 +23,7 @@ export default defineConfig({
         },
       },
     },
-  },
+  }) as NonNullable<LovableViteTanstackOptions["nitro"]>,
   vite: {
     define: {
       // Lets an error report say which deployment it came from.

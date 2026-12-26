@@ -50,13 +50,19 @@ function TripRow({ trip, userId }: { trip: SavedTripPlan; userId: string }) {
   const [km, setKm] = useState(String(Math.round(tripKm(trip)) || ""));
 
   const schedule = () => {
-    if (!date) return toast.error(t("Pick a start date first."));
+    if (!date) {
+      toast.error(t("Pick a start date first."));
+      return;
+    }
     updateUserTrip(userId, trip.id, { status: "upcoming", startDate: date });
     toast.success(t("{title} scheduled for {date}", { title: trip.title, date: day(date) }));
   };
   const complete = () => {
     const distance = Number(km);
-    if (!Number.isFinite(distance) || distance < 0) return toast.error(t("Enter the distance you travelled in km."));
+    if (!Number.isFinite(distance) || distance < 0) {
+      toast.error(t("Enter the distance you travelled in km."));
+      return;
+    }
     updateUserTrip(userId, trip.id, { status: "completed", travelMode: mode, actualDistanceKm: distance, completedAt: new Date().toISOString() });
     setCompleting(false);
     toast.success(t("Trip completed: {distance} km by {mode}. Check your achievements!", { distance, mode }));

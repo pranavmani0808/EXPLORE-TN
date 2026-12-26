@@ -10,7 +10,7 @@ test.describe("ExploreTN Animation & Scroll Performance Audit", () => {
 
   for (const route of routesToTest) {
     test(`Measure scroll FPS & animation smoothness on ${route.name}`, async ({ page }) => {
-      await page.goto(route.path, { waitUntil: "networkidle" });
+      await page.goto(route.path, { waitUntil: "load" });
       await page.waitForTimeout(1000);
 
       // Inject FPS & Frame Duration Performance Tracker

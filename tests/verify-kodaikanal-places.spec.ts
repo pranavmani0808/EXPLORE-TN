@@ -10,7 +10,7 @@ test.describe("Kodaikanal Page & Places Verification", () => {
 
   test("1. Kodaikanal (Dindigul) page displays all requested places: Poondi, Dolphin Nose, Poombarai, Kodai Lake, Pillar Rocks, Guna Caves", async ({ page }) => {
     await page.goto("/districts/dindigul");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     // Verify main district headings
     await expect(page.locator("h1")).toContainText(/Dindigul/i);
@@ -27,12 +27,12 @@ test.describe("Kodaikanal Page & Places Verification", () => {
     await expect(bodyText).toContainText("Guna Caves (Devil's Kitchen)");
 
     // Capture screenshot for visual inspection
-    await page.screenshot({ path: "tests/kodaikanal-places-verified.png", fullPage: false });
+    await page.screenshot({ path: "test-results/kodaikanal-places-verified.png", fullPage: false });
   });
 
   test("2. Individual place details page for Poondi loads with location, description", async ({ page }) => {
     await page.goto("/place/poondi");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     const heading = page.locator("h1");
     await expect(heading).toBeVisible();
@@ -44,7 +44,7 @@ test.describe("Kodaikanal Page & Places Verification", () => {
 
   test("3. Individual place details page for Guna Caves loads with location, description", async ({ page }) => {
     await page.goto("/place/guna-caves");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     const heading = page.locator("h1");
     await expect(heading).toBeVisible();
@@ -55,7 +55,7 @@ test.describe("Kodaikanal Page & Places Verification", () => {
 
   test("4. Individual place details page for Dolphin's Nose loads with location, description", async ({ page }) => {
     await page.goto("/place/dolphins-nose");
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
 
     const heading = page.locator("h1");
     await expect(heading).toBeVisible();

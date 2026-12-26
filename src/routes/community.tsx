@@ -135,6 +135,7 @@ function CommunityPage() {
                   >
                     <SafeImage
                       src={p.image}
+                      category={p.category}
                       alt=""
                       loading="lazy"
                       className="h-24 w-full rounded-xl object-cover"

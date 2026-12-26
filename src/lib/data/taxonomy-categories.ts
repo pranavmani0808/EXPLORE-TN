@@ -66,7 +66,9 @@ export function addCustomCategory(cat: Omit<CustomCategory, "id"> & { id?: strin
       const list: CustomCategory[] = raw ? JSON.parse(raw) : [];
       const updated = [newCat, ...list.filter((c) => c.id !== slug)];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch (err) {
+      console.warn("Failed to save custom category", err);
+    }
   }
   return newCat;
 }
@@ -81,7 +83,9 @@ export function deleteCustomCategory(id: string): boolean {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
         return true;
       }
-    } catch {}
+    } catch (err) {
+      console.warn("Failed to delete custom category", err);
+    }
   }
   return false;
 }

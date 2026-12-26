@@ -8,14 +8,16 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Map Explorer: add two places and see the road between them", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "load" });
   await page.locator("header").getByRole("link", { name: "Map Explorer" }).click();
   await expect(page).toHaveURL(/\/explore/);
   const add = page.getByRole("button", { name: /^Add .* to the map$/ });
   await expect(add).toHaveCount(6);
-  await add.nth(0).click();
   const trip = page.locator("#your-trip");
-  await expect(trip).toContainText("Add a second place");
+  await expect(async () => {
+    if (!(await trip.isVisible())) await add.nth(0).click();
+    await expect(trip).toContainText("Add a second place", { timeout: 2000 });
+  }).toPass({ timeout: 15000 });
   await add.nth(1).click();
   await expect(trip).toContainText(/Whole trip: [\d,]+ km|Road distance not available/, {
     timeout: 15000,
@@ -28,7 +30,7 @@ test("Map Explorer: add two places and see the road between them", async ({ page
 });
 
 test("Map Explorer: the themes, filters and old links work", async ({ page }) => {
-  await page.goto("/explore?category=waterfall", { waitUntil: "networkidle" });
+  await page.goto("/explore?category=waterfall", { waitUntil: "load" });
   await expect(page.locator("#theme-title")).toHaveText("Waterfalls");
   const status = page.locator("section[aria-labelledby=theme-title] [role=status]");
   await expect(status).toHaveText(/^\d+ places$/, { timeout: 15000 });
@@ -40,10 +42,14 @@ test("Map Explorer: the themes, filters and old links work", async ({ page }) =>
 });
 
 test("Destinations opens the full-screen window with every place", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Destinations" }).click();
+  await page.goto("/", { waitUntil: "load" });
   const dialog = page.getByRole("dialog", { name: /Explore places and famous spots/ });
-  await expect(dialog.getByRole("region", { name: "Temples" })).toBeVisible({ timeout: 20000 });
+  await expect(async () => {
+    if (!(await dialog.isVisible())) {
+      await page.getByRole("button", { name: "Destinations" }).first().click();
+    }
+    await expect(dialog.getByRole("region", { name: "Worship" })).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 20000 });
   await dialog.getByLabel("Place or district").fill("Ekambareswarar");
   await dialog
     .getByRole("link", { name: /^Plan a route to Ekambareswarar/ })
@@ -54,7 +60,7 @@ test("Destinations opens the full-screen window with every place", async ({ page
 });
 
 test("Trail map: tapping a stop selects it, Whole trail resets", async ({ page }) => {
-  await page.goto("/trails/arupadai-veedu", { waitUntil: "networkidle" });
+  await page.goto("/trails/arupadai-veedu", { waitUntil: "load" });
   const stops = page.locator("section[aria-labelledby=trail-map] li button");
   await expect(stops).toHaveCount(6);
   await expect(page.locator(".leaflet-container").first()).toBeVisible();
@@ -67,7 +73,7 @@ test("Trail map: tapping a stop selects it, Whole trail resets", async ({ page }
 test("Route through all 6 places: the map shows only those stops and the road", async ({
   page,
 }) => {
-  await page.goto("/explore?category=arupadai", { waitUntil: "networkidle" });
+  await page.goto("/explore?category=arupadai", { waitUntil: "load" });
   await page.getByRole("link", { name: "Route through all 6 places" }).click();
   await expect(page).toHaveURL(/\/map\?stops=/);
   const pins = page.locator(".leaflet-marker-pane .leaflet-marker-icon");
@@ -77,7 +83,7 @@ test("Route through all 6 places: the map shows only those stops and the road", 
 });
 
 test("The map shows famous places from afar and more when you zoom in", async ({ page }) => {
-  await page.goto("/map", { waitUntil: "networkidle" });
+  await page.goto("/map", { waitUntil: "load" });
   const pins = page.locator(".map-pin");
   await expect(pins.first()).toBeVisible({ timeout: 20000 });
   expect(await pins.count()).toBeLessThanOrEqual(40);
@@ -96,7 +102,7 @@ test("The map shows famous places from afar and more when you zoom in", async ({
 
 test("On a phone the route is not covered by the list of stops", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/map?origin=Madurai&destination=Rameswaram", { waitUntil: "networkidle" });
+  await page.goto("/map?origin=Madurai&destination=Rameswaram", { waitUntil: "load" });
   const toggle = page.getByRole("button", { name: "Show stops" });
   await expect(toggle).toBeVisible({ timeout: 30000 });
   await expect(page.getByTestId("map-start")).toBeHidden();

@@ -11,7 +11,7 @@ test.describe('Explore TN Website Tests', () => {
     });
 
     await page.goto(baseURL, { waitUntil: 'load' });
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
   });
 
   // TC_HP_001: Page Load and Initial Display
@@ -67,7 +67,7 @@ test.describe('Explore TN Website Tests', () => {
   // TC_NAV_003: Return to home page by clicking website logo
   test('TC_NAV_003: should return to home page when clicking brand logo', async ({ page }) => {
     await page.goto(`${baseURL}/places`, { waitUntil: 'load' });
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
     await expect(page).toHaveURL(/.*\/places/);
 
     const logo = page.locator('header a[href="/"]').first();
@@ -123,7 +123,7 @@ test.describe('Explore TN Website Tests', () => {
   test('TC_RESP_001: should collapse navigation and reveal mobile menu on mobile viewports', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 }); // iPhone 12
     await page.goto(baseURL, { waitUntil: 'load' });
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // On mobile viewports, verify either the mobile bottom bar or header menu button
     const mobileBottomBar = page.locator('nav[aria-label="Mobile Bottom Bar"]').first();
@@ -144,7 +144,7 @@ test.describe('Explore TN Website Tests', () => {
   test('TC_RESP_002: should adapt content layout cleanly on mobile screen width', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 }); // iPhone SE
     await page.goto(baseURL, { waitUntil: 'load' });
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // Hero title should still be visible and readable
     const h1 = page.locator('h1').first();

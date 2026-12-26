@@ -4,4 +4,4 @@
  */
 export const DEFAULT_SITE_URL = "https://explore-tn-ochre.vercel.app";
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, "");
+export const SITE_URL = (import.meta.env["VITE_SITE_URL"] || DEFAULT_SITE_URL).replace(/\/+$/, "");

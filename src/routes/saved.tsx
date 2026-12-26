@@ -29,6 +29,7 @@ import { AppShell } from "@/components/site/app-shell";
 import { Button } from "@/components/ui/button";
 import {
   getSavedPlaces,
+  placeHrefSlug,
   removeSavedPlace,
   getSavedRoutes,
   removeSavedRoute,
@@ -115,11 +116,13 @@ function SavedPlacesPage() {
     window.addEventListener("etn_saved_places_updated", handlePlacesUpdate);
     window.addEventListener("etn_saved_routes_updated", handleRoutesUpdate);
     window.addEventListener("etn_saved_events_updated", handleEventsUpdate);
+    window.addEventListener("etn_auth_updated", loadData);
 
     return () => {
       window.removeEventListener("etn_saved_places_updated", handlePlacesUpdate);
       window.removeEventListener("etn_saved_routes_updated", handleRoutesUpdate);
       window.removeEventListener("etn_saved_events_updated", handleEventsUpdate);
+      window.removeEventListener("etn_auth_updated", loadData);
     };
   }, []);
 
@@ -134,7 +137,7 @@ function SavedPlacesPage() {
   };
 
   const handleSharePlace = async (place: SavedPlaceItem) => {
-    const slug = place.id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const slug = placeHrefSlug(place);
     const shareUrl = `${window.location.origin}/place/${slug}`;
     if (navigator.clipboard) {
       await navigator.clipboard.writeText(shareUrl);
@@ -202,6 +205,7 @@ function SavedPlacesPage() {
               <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900">
                 {t("Your Saved Places & Trails")}
               </h1>
+              <h2 className="sr-only">{t("Saved collection overview")}</h2>
               <p className="mt-2 max-w-xl text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
                 {t("Access your bookmarked Tamil Nadu destinations, hill viewpoints, temples, and custom road trip itineraries in one unified place.")}
               </p>
@@ -401,7 +405,7 @@ function SavedPlacesPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredPlaces.map((place) => {
-                  const slug = place.id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                  const slug = placeHrefSlug(place);
                   return (
                     <motion.div
                       key={place.id}
@@ -415,6 +419,7 @@ function SavedPlacesPage() {
                       <div className="relative h-44 w-full overflow-hidden bg-slate-100">
                         <SafeImage
                           src={place.imageUrl}
+                          category={place.category}
                           alt={t(place.name)}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"

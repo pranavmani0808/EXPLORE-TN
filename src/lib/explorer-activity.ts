@@ -162,8 +162,8 @@ export function submitCommunityContribution(
     placeName,
     title,
     content,
-    mediaUrl,
-    rating,
+    ...(mediaUrl !== undefined ? { mediaUrl } : {}),
+    ...(rating !== undefined ? { rating } : {}),
     status: "PENDING_MODERATION",
     submittedAt: timeStr,
   };
@@ -257,7 +257,7 @@ export function recordAnalyticsEvent(eventType: AnalyticsEvent["eventType"], det
     eventType,
     userId: user?.id || "guest",
     userName: user?.name || "Guest Explorer",
-    details,
+    ...(details !== undefined ? { details } : {}),
     timestamp: timeStr,
   };
 

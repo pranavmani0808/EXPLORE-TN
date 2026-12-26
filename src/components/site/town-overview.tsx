@@ -68,7 +68,7 @@ export function TownOverview({
           <div className="isolate mt-4 h-96 overflow-hidden rounded-2xl border border-sky-100 bg-sky-50">
             <DistrictExplorerMap
               spots={inMap}
-              outline={outline}
+              {...(outline ? { outline } : {})}
               centerCoords={coords}
               defaultZoom={10}
               selectedCategory="all"

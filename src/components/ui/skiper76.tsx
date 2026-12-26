@@ -42,7 +42,7 @@ export function Skiper76Showcase({ items, districtName = "Tamil Nadu", onFocusSp
     setActiveIndex((prev) => (prev - 1 + items.length) % items.length);
   };
 
-  if (!items || items.length === 0) return null;
+  if (!items || items.length === 0 || !activeItem) return null;
 
   const activeSwatch = activeItem.swatches?.[selectedSwatchIndex] || {
     label: "Default View",

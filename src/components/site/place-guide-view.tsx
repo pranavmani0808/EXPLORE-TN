@@ -4,6 +4,8 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   ArrowUpRight,
+  Bookmark,
+  BookmarkCheck,
   Check,
   Clock,
   CloudSun,
@@ -36,6 +38,8 @@ import type {
   PlaceGuide,
 } from "@/lib/data/place-guides/types";
 import { getUserVisits, recordPlaceVisit } from "@/lib/explorer-activity";
+import { isPlaceSaved, toggleSavedPlace } from "@/lib/explorer-gamification";
+import { toast } from "sonner";
 import type { HillPage } from "@/lib/hill-page";
 import { haversine } from "@/lib/live-navigation";
 import { useContent, type TaTexts } from "@/lib/localize";
@@ -87,7 +91,9 @@ export function PlaceGuideView({
 }) {
   const { lang } = useLang();
   const t = useT();
+  const { user } = useAuthGuard();
   const [imageFailed, setImageFailed] = useState(false);
+  const [saved, setSaved] = useState(false);
   const inLang = useContent(ta);
   const guide = inLang(source);
   const name = (lang === "ta" && place.nameTa) || t(guide?.name ?? place.name);
@@ -102,6 +108,31 @@ export function PlaceGuideView({
       ? `${place.latitude},${place.longitude}`
       : `${place.name}, ${place.district}, Tamil Nadu`;
 
+  useEffect(() => {
+    const syncSaved = () => setSaved(isPlaceSaved(place.slug));
+    syncSaved();
+    window.addEventListener("etn_saved_places_updated", syncSaved);
+    window.addEventListener("etn_auth_updated", syncSaved);
+    return () => {
+      window.removeEventListener("etn_saved_places_updated", syncSaved);
+      window.removeEventListener("etn_auth_updated", syncSaved);
+    };
+  }, [place.slug, user?.id]);
+
+  const handleToggleSave = () => {
+    const nowSaved = toggleSavedPlace({
+      id: place.slug,
+      slug: place.slug,
+      name: guide?.name ?? place.name,
+      category: place.kind ?? place.category,
+      district: place.district,
+      imageUrl: photo?.url || place.image,
+      savedAt: new Date().toISOString(),
+    });
+    setSaved(nowSaved);
+    toast.success(nowSaved ? t("Saved to your places") : t("Removed from saved places"));
+  };
+
   if (guide?.kind === "hill" && hill)
     return (
       <HillStationView
@@ -110,6 +141,8 @@ export function PlaceGuideView({
         photo={photo}
         name={name}
         distance={<DistanceFromChennai place={place} roadKm={roadKm} />}
+        saved={saved}
+        onToggleSave={handleToggleSave}
       >
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={name} />
@@ -156,6 +189,23 @@ export function PlaceGuideView({
                 >
                   {t("Plan a trip here")}
                 </Link>
+                <button
+                  type="button"
+                  onClick={handleToggleSave}
+                  aria-pressed={saved}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 text-button font-semibold transition-colors ${
+                    saved
+                      ? "border-sky-500 bg-sky-100 text-[#0670B8]"
+                      : "border-sky-200 bg-white text-[#0670B8] hover:bg-sky-50"
+                  } ${FOCUS}`}
+                >
+                  {saved ? (
+                    <BookmarkCheck className="size-4" aria-hidden />
+                  ) : (
+                    <Bookmark className="size-4" aria-hidden />
+                  )}
+                  {saved ? t("Saved") : t("Save")}
+                </button>
               </div>
             </div>
             <figure>
@@ -435,14 +485,15 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
 /** Visit log and visitor notes. Both are kept for the signed-in user, as on the other place pages. */
 function BeenHere({ place, name }: { place: Place; name: string }) {
   const t = useT();
-  const { requireAuth } = useAuthGuard();
+  const { requireAuth, user } = useAuthGuard();
+  const userId = user?.id;
   const [visited, setVisited] = useState(false);
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    setVisited(getUserVisits().some((v) => v.placeSlug === place.slug));
+    setVisited(userId ? getUserVisits(userId).some((v) => v.placeSlug === place.slug) : false);
     setStatus("");
-  }, [place.slug]);
+  }, [place.slug, userId]);
 
   const logVisit = () =>
     requireAuth(() => {

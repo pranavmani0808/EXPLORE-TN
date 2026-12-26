@@ -71,7 +71,7 @@ export function MediaLibraryModule() {
         }));
 
       setMediaList(assets);
-      if (assets.length > 0) setSelectedAsset(assets[0]);
+      if (assets[0]) setSelectedAsset(assets[0]);
     }
     loadMediaFromDB();
   }, []);

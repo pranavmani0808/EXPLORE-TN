@@ -12,7 +12,8 @@ export function generateMfaSecret(): string {
   const base32Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
   let secret = "";
   for (let i = 0; i < bytes.length; i++) {
-    secret += base32Chars[bytes[i] % 32];
+    const byte = bytes[i] ?? 0;
+    secret += base32Chars[byte % 32] ?? "";
   }
   return secret;
 }

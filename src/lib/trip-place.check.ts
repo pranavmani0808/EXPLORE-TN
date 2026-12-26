@@ -8,6 +8,6 @@ for (const [title, place] of [
   ["Ooty & Coonoor 4-day tour", "Ooty & Coonoor"],
   ["Munnar", "Munnar"],
   ["3 days trip", "3 days trip"],
-])
+] as const)
   assert.equal(tripPlace(title), place);
 console.log("ok");

@@ -1,7 +1,7 @@
 export interface TNGeoNode {
-  id: str;
-  nameEn: str;
-  nameTa: str;
+  id: string;
+  nameEn: string;
+  nameTa: string;
   level: 'DISTRICT' | 'CORPORATION' | 'MUNICIPALITY' | 'TOWN_PANCHAYAT' | 'BLOCK' | 'VILLAGE_PANCHAYAT' | 'HABITATION';
   adminType: 'STATE' | 'DISTRICT' | 'URBAN' | 'RURAL';
   parentId?: string;

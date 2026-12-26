@@ -14,7 +14,7 @@ export function AnimatedNumber({
   return (
     <NumberFlow
       value={value}
-      format={format}
+      {...(format !== undefined ? { format } : {})}
       className={cn("font-semibold tracking-tight text-slate-900 dark:text-slate-100", className)}
       {...props}
     />

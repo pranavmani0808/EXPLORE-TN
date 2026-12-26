@@ -121,7 +121,7 @@ export function optimizeItineraryTimeline(
         distanceFromPrevKm: legKm,
         type: "poi",
         parking: poi.parkingInfo?.statusText || "Not known",
-        safetyNote: poi.difficulty === "Hard" ? "⚠️ Steep walking steps; exercise caution." : undefined,
+        ...(poi.difficulty === "Hard" ? { safetyNote: "⚠️ Steep walking steps; exercise caution." } : {}),
         whyThisPlace: poi.reason || `Selected for ${poi.category} matching your preferences.`,
         costEstimate: poi.numericEntryFee * request.travelers.groupSize
       });
@@ -141,7 +141,7 @@ export function optimizeItineraryTimeline(
         ? `Conclude ${destinationName} trip and return back to ${originName}.`
         : `Evening free for local markets or resting.`,
       durationMinutes: 30,
-      type: "end"
+      type: isLastDay ? "travel" : "rest"
     });
 
     itineraries.push({

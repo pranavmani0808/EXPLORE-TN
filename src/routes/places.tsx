@@ -11,7 +11,8 @@ import {
 } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
+import { ArrowRight, Bookmark, BookmarkCheck, Check, LocateFixed, MapPin, Navigation, Plus, Search } from "lucide-react";
+import { getSavedPlaces, toggleSavedPlace } from "@/lib/explorer-gamification";
 import { toast } from "sonner";
 import { StateTag } from "@/components/site/state-tag";
 import { WorshipChips } from "@/components/site/worship-chips";
@@ -470,6 +471,7 @@ function PlacesPage() {
                 </h3>
                 <PlaceGrid
                   places={g.places}
+                  headingLevel="h4"
                   fill={byDistance(
                     nearbyFill(
                       g.places,
@@ -499,6 +501,7 @@ function PlacesPage() {
                 </h3>
                 <PlaceGrid
                   places={byDistance(spots!, destination.centre).slice(0, 6)}
+                  headingLevel="h4"
                   from={destination.name}
                   to={{ name: destination.name, centre: destination.centre }}
                 />
@@ -967,6 +970,7 @@ function PlaceGrid({
   fill = [],
   from,
   to,
+  headingLevel = "h3",
 }: {
   places: (SpotWithPage & { distanceKm: number })[];
   /** Places further out that complete a short row on wide screens. */
@@ -974,10 +978,28 @@ function PlaceGrid({
   from?: string | undefined;
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre } | undefined;
+  headingLevel?: "h3" | "h4";
 }) {
   const t = useT();
   const { lang } = useLang();
   const planned = new Set(usePlan()?.stops.map((s) => s.id));
+  const [savedSlugs, setSavedSlugs] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const refresh = () =>
+      setSavedSlugs(
+        new Set(
+          getSavedPlaces().map((p) => (p.slug || p.id).toLowerCase())
+        )
+      );
+    refresh();
+    window.addEventListener("etn_saved_places_updated", refresh);
+    window.addEventListener("etn_auth_updated", refresh);
+    return () => {
+      window.removeEventListener("etn_saved_places_updated", refresh);
+      window.removeEventListener("etn_auth_updated", refresh);
+    };
+  }, []);
+  const CardHeading = headingLevel;
   return (
     <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {[...places, ...fill].map((p, i) => {
@@ -1019,7 +1041,7 @@ function PlaceGrid({
               )}
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <h4 className="font-display text-lg font-bold leading-snug text-slate-900">
+              <CardHeading className="font-display text-lg font-bold leading-snug text-slate-900">
                 <Link
                   to="/place/$slug"
                   params={{ slug: p.pageSlug }}
@@ -1028,14 +1050,14 @@ function PlaceGrid({
                 >
                   {(lang === "ta" && p.nameTa) || t(p.name)}
                 </Link>
-              </h4>
+              </CardHeading>
               <StateTag state={p.state} className="mt-2" />
               {p.description && (
                 <p className="mt-2 line-clamp-2 text-sm text-slate-600">
                   {(lang === "ta" && p.descriptionTa) || t(p.description)}
                 </p>
               )}
-              <div className="relative z-10 mt-auto flex w-fit items-center justify-between gap-3 pt-4">
+              <div className="relative z-10 mt-auto flex w-full items-center justify-between gap-2 pt-4">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${
                     p.latitude && p.longitude
@@ -1049,26 +1071,58 @@ function PlaceGrid({
                 >
                   <Navigation className="size-4" aria-hidden /> {t("Directions")}
                 </a>
-                {planned.has(stopId(p)) ? (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => removeStopFromTrip(stopId(p))}
-                    aria-label={t("Remove {name} from plan", { name: p.name })}
-                    className="rounded-full border-sky-200 bg-sky-50 font-bold text-sky-800 hover:bg-sky-100"
-                  >
-                    <Check className="size-4" aria-hidden /> {t("In plan")}
-                  </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    onClick={() => addToPlan(p, to)}
-                    aria-label={t("Add {name} to plan", { name: p.name })}
-                    className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
-                  >
-                    <Plus className="size-4" aria-hidden /> {t("Add to plan")}
-                  </Button>
-                )}
+                <div className="flex items-center gap-2">
+                  {(() => {
+                    const isSaved = savedSlugs.has(p.pageSlug.toLowerCase());
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const nowSaved = toggleSavedPlace({
+                            id: p.pageSlug,
+                            slug: p.pageSlug,
+                            name: p.name,
+                            category: p.dbCategory ?? p.category,
+                            district: p.district ?? "",
+                            imageUrl: p.image,
+                            savedAt: new Date().toISOString(),
+                          });
+                          toast.success(nowSaved ? t("Saved to your places") : t("Removed from saved places"));
+                        }}
+                        aria-pressed={isSaved}
+                        aria-label={t(isSaved ? "Remove {name} from saved" : "Save {name}", { name: p.name })}
+                        title={t(isSaved ? "Saved" : "Save")}
+                        className={`grid size-9 place-items-center rounded-full border transition cursor-pointer ${
+                          isSaved
+                            ? "border-sky-300 bg-sky-50 text-sky-700"
+                            : "border-slate-200 bg-white text-slate-500 hover:border-sky-300 hover:text-sky-700"
+                        }`}
+                      >
+                        {isSaved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
+                      </button>
+                    );
+                  })()}
+                  {planned.has(stopId(p)) ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => removeStopFromTrip(stopId(p))}
+                      aria-label={t("Remove {name} from plan", { name: p.name })}
+                      className="rounded-full border-sky-200 bg-sky-50 font-bold text-sky-800 hover:bg-sky-100"
+                    >
+                      <Check className="size-4" aria-hidden /> {t("In plan")}
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      onClick={() => addToPlan(p, to)}
+                      aria-label={t("Add {name} to plan", { name: p.name })}
+                      className="rounded-full bg-primary font-bold text-primary-foreground hover:bg-primary/90"
+                    >
+                      <Plus className="size-4" aria-hidden /> {t("Add to plan")}
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           </li>

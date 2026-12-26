@@ -1057,7 +1057,6 @@ export const CHENNAI_EXPANDED_PLACES: Record<string, ExplorerPlace> = {
       "Naidu Hall & Retail Outlets"
     ],
     placeType: "neighborhood",
-    parentRegion: "p-t-nagar-shopping",
     metadata: {
       bestTime: "10:30 AM - 9:30 PM",
       duration: "2 hours",
@@ -1214,7 +1213,6 @@ export const CHENNAI_EXPANDED_PLACES: Record<string, ExplorerPlace> = {
       "High-Energy Street Bazaar Atmosphere"
     ],
     placeType: "neighborhood",
-    parentRegion: "p-t-nagar-shopping",
     metadata: {
       bestTime: "10:00 AM - 9:00 PM",
       duration: "1.5 hours",

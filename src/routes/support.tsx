@@ -108,13 +108,13 @@ function SupportPage() {
 
         {/* FAQs */}
         <div className="space-y-4 mb-14">
-          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
             <HelpCircle className="size-5 text-sky-600" /> {t("Frequently Asked Questions")}
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredFaqs.map((faq, idx) => (
               <div key={idx} className="bg-white border border-sky-100 rounded-xl p-5 space-y-2 shadow-sm">
-                <h4 className="font-semibold text-sm text-slate-900">{t(faq.q)}</h4>
+                <h3 className="font-semibold text-sm text-slate-900">{t(faq.q)}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{t(faq.a)}</p>
               </div>
             ))}
@@ -124,9 +124,9 @@ function SupportPage() {
         {/* Emergency Contacts Banner */}
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-12 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <h4 className="font-bold text-amber-900 flex items-center gap-2 text-sm">
+            <h2 className="font-bold text-amber-900 flex items-center gap-2 text-sm">
               <PhoneCall className="size-4 text-amber-600" /> {t("Tamil Nadu Traveler Emergency Helplines")}
-            </h4>
+            </h2>
             <p className="text-xs text-amber-800">
               {t("State Tourist Helpline:")} <strong>1800-425-31111</strong> {t("• Forest Department:")} <strong>1800 425 4409</strong> {t("• All emergencies:")} <strong>112</strong>
             </p>
@@ -135,15 +135,15 @@ function SupportPage() {
 
         {/* Support Ticket Submission Form */}
         <div className="bg-white border border-sky-100 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2 mb-2">
             <MessageSquare className="size-5 text-sky-600" /> {t("Write to us")}
-          </h3>
+          </h2>
           <p className="text-xs text-slate-500 mb-6">{t("If a reply is needed, it goes to your email address.")}</p>
 
           {ticketSubmitted ? (
             <div className="p-6 rounded-xl bg-sky-50 border border-sky-200 text-center space-y-3">
               <Check className="size-8 text-sky-600 mx-auto" />
-              <h4 className="font-bold text-slate-900">{t("Message sent")}</h4>
+              <h3 className="font-bold text-slate-900">{t("Message sent")}</h3>
               <p className="text-xs text-slate-600">{t("If a reply is needed, it goes to")} {ticket.email}.</p>
               <Button onClick={() => { setTicket({ subject: "", email: "", message: "", location: "Tamil Nadu" }); setTicketSubmitted(false); }} size="sm" variant="outline" className="border-slate-200 text-xs">
                 {t("Write another message")}

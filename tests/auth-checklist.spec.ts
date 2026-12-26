@@ -1,118 +1,69 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("THE CHECKLIST — Authentication & Account Lifecycle", () => {
+test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/login", { waitUntil: "networkidle" });
-    await page.waitForTimeout(300);
-    await page.evaluate(() => localStorage.clear());
+    await page.addInitScript(() => {
+      localStorage.setItem("etn_onboarding_completed", "true");
+      localStorage.setItem("etn_cookie_consent", "true");
+    });
   });
 
-  test("1. CHECKLIST — Login Flow (Sign In with Valid Credentials)", async ({ page }) => {
-    // Select Sign In tab
-    const signInTab = page.locator("#btn-tab-signin");
-    await expect(signInTab).toBeVisible({ timeout: 10000 });
-    await signInTab.click();
-
-    // Fill in credentials
-    await page.fill("#input-signin-email", "explorer@explorertn.com");
-    await page.fill("#input-signin-password", "secretPassword123");
-
-    // Click Sign In
-    await page.click("#btn-submit-signin");
-
-    // Verify session stored in localStorage
-    await page.waitForFunction(() => !!localStorage.getItem("etn_auth_user"), { timeout: 10000 });
-    const session = await page.evaluate(() => localStorage.getItem("etn_auth_user"));
-    expect(session).toBeTruthy();
-    expect(session).toContain("explorer@explorertn.com");
+  test("1. /login redirects legacy links to Clerk /sign-in", async ({ page }) => {
+    await page.goto("/login", { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/\/sign-in/, { timeout: 10000 });
+    expect(page.url()).toContain("/sign-in");
+    await expect(page.locator("body")).not.toContainText("System Signal Interrupted (500)");
   });
 
-  test("2. CHECKLIST — Register Flow (Create New Account)", async ({ page }) => {
-    // Switch to Create Account tab
-    const signUpTab = page.locator("#btn-tab-signup");
-    await expect(signUpTab).toBeVisible({ timeout: 10000 });
-    await signUpTab.click();
-
-    // Fill in registration form
-    const fullNameInput = page.locator("#input-signup-fullname");
-    await expect(fullNameInput).toBeVisible({ timeout: 10000 });
-    await fullNameInput.fill("Anitha Subramanian");
-    await page.fill("#input-signup-email", "anitha@explorertn.com");
-    await page.fill("#input-signup-password", "newSecurePass2026");
-
-    // Submit registration
-    await page.click("#btn-submit-signup");
-
-    // Verify transition to Email Verification step
-    const verificationNotice = page.locator("text=Email Verification Required");
-    await expect(verificationNotice).toBeVisible({ timeout: 10000 });
+  test("2. /sign-up renders Clerk registration page cleanly", async ({ page }) => {
+    const res = await page.goto("/sign-up", { waitUntil: "domcontentloaded" });
+    expect(res?.status()).toBeLessThan(400);
+    await expect(page.locator("body")).not.toContainText("System Signal Interrupted (500)");
   });
 
-  test("3. CHECKLIST — Email Verification Flow (6-Digit OTP Verification)", async ({ page }) => {
-    // Register first to reach Email Verification step
-    const signUpTab = page.locator("#btn-tab-signup");
-    await expect(signUpTab).toBeVisible({ timeout: 10000 });
-    await signUpTab.click();
-
-    const fullNameInput = page.locator("#input-signup-fullname");
-    await expect(fullNameInput).toBeVisible({ timeout: 10000 });
-    await fullNameInput.fill("Ramesh Kumar");
-    await page.fill("#input-signup-email", "ramesh@explorertn.com");
-    await page.fill("#input-signup-password", "pass123456");
-    await page.click("#btn-submit-signup");
-
-    // Fill 6-digit OTP code
-    const otpInput = page.locator("#input-otp-code");
-    await expect(otpInput).toBeVisible({ timeout: 10000 });
-    await otpInput.fill("849201");
-
-    // Click Verify Email
-    await page.click("#btn-submit-verify-email");
-
-    // Verify Email Verified status
-    const verifiedNotice = page.locator("text=Email Verified!");
-    await expect(verifiedNotice).toBeVisible({ timeout: 10000 });
+  test("3. Signed-out /settings protects account & password controls behind Clerk sign-in", async ({ page }) => {
+    await page.goto("/settings", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole("heading", { name: /Sign in to manage your Explorer profile & password/i })).toBeVisible();
+    await expect(page.getByText(/Current \(Old\) Password/i)).toHaveCount(0);
   });
 
-  test("4. CHECKLIST — Forgot Password Flow (Send Reset Email Instructions)", async ({ page }) => {
-    // Click Forgot Password link
-    const forgotLink = page.locator("#link-forgot-password");
-    await expect(forgotLink).toBeVisible({ timeout: 10000 });
-    await forgotLink.click();
-
-    // Verify Forgot Password view
-    const forgotEmail = page.locator("#input-forgot-email");
-    await expect(forgotEmail).toBeVisible({ timeout: 10000 });
-
-    // Fill in registered email
-    await forgotEmail.fill("explorer@explorertn.com");
-
-    // Click Send Reset Link
-    await page.click("#btn-submit-forgot-password");
-
-    // Verify Reset Link Sent confirmation
-    const resetSentNotice = page.locator("text=Reset Link Sent!");
-    await expect(resetSentNotice).toBeVisible({ timeout: 10000 });
+  test("4. Signed-out /profile protects passport data behind Clerk sign-in", async ({ page }) => {
+    await page.goto("/profile", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: /Sign in to view your Explorer Passport/i })).toBeVisible({
+      timeout: 10000,
+    });
   });
 
-  test("5. CHECKLIST — Reset Password Flow (Update Credentials)", async ({ page }) => {
-    // Trigger Forgot Password flow first
-    const forgotLink = page.locator("#link-forgot-password");
-    await expect(forgotLink).toBeVisible({ timeout: 10000 });
-    await forgotLink.click();
+  test("5. Admin API endpoints reject unauthenticated requests with 401", async ({ page }) => {
+    const securityRes = await page.request.get("/api/v1/security/status");
+    expect(securityRes.status()).toBe(401);
 
-    const forgotEmail = page.locator("#input-forgot-email");
-    await expect(forgotEmail).toBeVisible({ timeout: 10000 });
-    await forgotEmail.fill("explorer@explorertn.com");
-    await page.click("#btn-submit-forgot-password");
+    const auditRes = await page.request.get("/api/v1/places/audit/data-quality");
+    expect(auditRes.status()).toBe(401);
+  });
 
-    // Click Return to Sign In
-    const returnBtn = page.locator("text=Return to Sign In");
-    await expect(returnBtn).toBeVisible({ timeout: 10000 });
-    await returnBtn.click();
+  test("6. Forged localStorage role cannot unlock /ops or /admin without Clerk session", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        "etn_auth_user",
+        JSON.stringify({
+          id: "spoof-user",
+          name: "Spoofed Admin",
+          email: "spoof@example.com",
+          avatar: "SA",
+          role: "super_admin",
+          status: "active",
+          rank: "Fake",
+          districtCount: 38,
+        })
+      );
+    });
 
-    // Verify return back to Sign In
-    const signInTab = page.locator("#btn-tab-signin");
-    await expect(signInTab).toBeVisible({ timeout: 5000 });
+    await page.goto("/ops", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText(/403 Access Denied/i)).toBeVisible({ timeout: 10000 });
+
+    await page.goto("/admin", { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/\/(login|sign-in)/, { timeout: 10000 });
   });
 });

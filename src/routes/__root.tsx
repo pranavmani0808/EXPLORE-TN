@@ -178,6 +178,14 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient, lang } = Route.useRouteContext();
 
+  useEffect(() => {
+    if (!import.meta.env.PROD || typeof window === "undefined") return;
+    if (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)) return;
+    import("@vercel/analytics")
+      .then(({ inject }) => inject({ framework: "react" }))
+      .catch(() => {});
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <LangProvider lang={lang}>

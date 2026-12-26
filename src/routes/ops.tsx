@@ -31,7 +31,9 @@ import {
 } from "lucide-react";
 import { AppShell } from "@/components/site/app-shell";
 import { Button } from "@/components/ui/button";
-import { UserRole, UserProfile, getCurrentAuthUser, clearAuthSession } from "@/lib/auth-rbac";
+import { UserRole, UserProfile, getCurrentAuthUser } from "@/lib/auth-rbac";
+import { useAuthGuard } from "@/lib/auth-guard-context";
+import { syncUserWithServer } from "@/lib/user-sync";
 import { ExecutiveSaaSCommandCenter } from "@/components/admin/executive-saas-command-center";
 import { PlacesManagementModule } from "@/components/admin/places-management-module";
 import { RoutesManagementModule } from "@/components/admin/routes-management-module";
@@ -99,7 +101,16 @@ const SAAS_OPERATIONS_GROUPS: SidebarGroup[] = [
   },
 ];
 
+const OPS_ALLOWED_ROLES = new Set<UserRole>([
+  "super_admin",
+  "admin",
+  "place_manager",
+  "route_manager",
+  "community_manager",
+]);
+
 function OperationsWorkspacePage() {
+  const { logout } = useAuthGuard();
   const searchParams: any = useSearch({ strict: false });
   const initialTab = searchParams?.tab || "overview";
 
@@ -109,23 +120,43 @@ function OperationsWorkspacePage() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    const sessionUser = getCurrentAuthUser();
-    setCurrentUser(sessionUser);
-    getLiveDashboardMetrics().then((res) => {
-      setMetrics(res.metrics);
+    let cancelled = false;
+    (async () => {
+      const cached = getCurrentAuthUser();
+      if (!cached || !OPS_ALLOWED_ROLES.has(cached.role)) {
+        setCurrentUser(cached);
+        setIsLoaded(true);
+        return;
+      }
+      // Re-verify the role against the Clerk session server-side so spoofed localStorage
+      // cannot grant access to Operations modules.
+      const result = await syncUserWithServer(cached, false);
+      const serverRole = result?.user?.role as UserRole | undefined;
+      if (cancelled) return;
+      if (!serverRole || !OPS_ALLOWED_ROLES.has(serverRole)) {
+        setCurrentUser({ ...cached, role: serverRole ?? "explorer" });
+        setIsLoaded(true);
+        return;
+      }
+      setCurrentUser({ ...cached, role: serverRole });
+      const res = await getLiveDashboardMetrics().catch(() => null);
+      if (cancelled) return;
+      if (res) setMetrics(res.metrics);
       setIsLoaded(true);
-    });
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const handleSignOut = () => {
-    clearAuthSession();
-    window.location.href = "/login";
+  const handleSignOut = async () => {
+    await logout();
+    window.location.replace("/sign-in");
   };
 
   // RBAC ACCESS GUARD:
   const isUnauthorized =
-    isLoaded &&
-    (!currentUser || currentUser.role === "explorer" || currentUser.role === "beta_tester");
+    isLoaded && (!currentUser || !OPS_ALLOWED_ROLES.has(currentUser.role));
 
   if (!isLoaded) {
     return (

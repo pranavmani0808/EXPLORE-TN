@@ -26,11 +26,14 @@ from backend.app.api.v1.integrations import router as integrations_router
 from backend.app.api.v1.tn_geo import router as geo_router
 from backend.app.api.v1.ai_travel import router as ai_travel_router
 
+is_prod = settings.ENVIRONMENT.lower() in ("prod", "production")
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None if is_prod else "/docs",
+    redoc_url=None if is_prod else "/redoc",
+    openapi_url=None if is_prod else "/openapi.json",
 )
 
 # Hardened CORS Middleware Setup

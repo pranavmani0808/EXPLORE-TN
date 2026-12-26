@@ -77,7 +77,9 @@ function getPreferencesStorageKey(): string {
     if (user && user.id) {
       return `etn_user_preferences_${user.id}`;
     }
-  } catch {}
+  } catch {
+    /* ignore */
+  }
   return "etn_user_preferences_guest";
 }
 
@@ -152,7 +154,7 @@ export function ExplorerOnboardingModal({
       setCurrentUser(u);
 
       setName(stored.name || (u?.name ?? ""));
-      setUsername(stored.username || (u?.email ? u.email.split("@")[0] : ""));
+      setUsername(stored.username || (u?.email ? (u.email.split("@")[0] ?? "") : ""));
       setEmail(stored.email || (u?.email ?? ""));
       setPhone(stored.phone || "");
       setHomeLocation(stored.homeLocation || "");
@@ -216,7 +218,7 @@ export function ExplorerOnboardingModal({
   const handleFinish = () => {
     const finalPrefs: UserTravelPreferences = {
       name: name.trim() || "Explorer",
-      username: username.trim() || (email ? email.split("@")[0] : "explorer_tn"),
+      username: username.trim() || (email ? (email.split("@")[0] ?? "explorer_tn") : "explorer_tn"),
       email: email.trim(),
       phone: phone.trim(),
       homeLocation: homeLocation.trim(),

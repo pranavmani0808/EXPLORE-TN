@@ -13,7 +13,9 @@ async function dismissModalsIfPresent(page: any) {
       await closeBtn.click();
       await page.waitForTimeout(300);
     }
-  } catch {}
+  } catch (err) {
+    console.warn("Onboarding modal dismissal skipped:", err);
+  }
 }
 
 test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
@@ -25,12 +27,13 @@ test.describe("ExploreTN Exhaustive Interactive & Navigation Audit", () => {
       localStorage.setItem("etn_cookie_consent", "accepted");
     });
 
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page.waitForTimeout(1000);
+    await page.goto("/", { waitUntil: "load" });
+    await page.waitForTimeout(800);
     await dismissModalsIfPresent(page);
 
     // Check attraction cards
     const attractionCards = page.locator("a[href^='/place/']");
+    await expect(attractionCards.first()).toBeVisible({ timeout: 15000 });
     const count = await attractionCards.count();
     console.log(`[AUDIT] Found ${count} place links on the Home Page.`);
     expect(count).toBeGreaterThan(0);

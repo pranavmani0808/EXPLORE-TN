@@ -160,6 +160,7 @@ const TYPO_DICTIONARY: Record<string, string> = {
   "sriperumbudur": "Sriperumbudur (Heritage, Temples & Industrial Hub)",
   "vgp snow kingdom": "VGP Snow Kingdom (East Coast Road)",
   "vgp snowkingdom": "VGP Snow Kingdom (East Coast Road)",
+  "vgp snowkingdom ecr": "VGP Snow Kingdom (East Coast Road)",
   "snowkingdom ecr": "VGP Snow Kingdom (East Coast Road)",
   "glow garden mahabalipuram": "Mahab's Glow Garden (Mahabalipuram)",
   "glow garden": "Mahab's Glow Garden (Mahabalipuram)",
@@ -234,12 +235,13 @@ export function resolveDestination(rawInput: string): ResolvedDestinationResult 
 
   const clean = rawInput.trim();
   const lower = clean.toLowerCase();
+  const normalized = lower.replace(/[.,!?]+/g, " ").replace(/\s+/g, " ").trim();
 
   // 0. Extract explicit target destination from "to <dest>" patterns if full prompt was passed
-  const toMatch = lower.match(/(?:to|in|around)\s+([a-z\s]+?)(?=\s+(starting|from|focused|via|with|for|\d+|$))/i);
+  const toMatch = normalized.match(/(?:to|in|around)\s+([a-z\s]+?)(?=\s+(starting|from|focused|via|with|for|\d+|$))/i);
   if (toMatch?.[1]?.trim()) {
     const target = toMatch[1].trim();
-    if (target.length > 2 && target !== lower) {
+    if (target.length > 2 && target !== normalized) {
       if (TYPO_DICTIONARY[target]) return buildResolvedResult(TYPO_DICTIONARY[target], clean);
       if (TAMIL_DESTINATION_MAP[target]) return buildResolvedResult(TAMIL_DESTINATION_MAP[target], clean);
       const canonicalTarget = CANONICAL_PLACES.find(p => p.name.toLowerCase() === target || p.canonicalName.toLowerCase() === target || p.slug.toLowerCase() === target);
@@ -253,8 +255,9 @@ export function resolveDestination(rawInput: string): ResolvedDestinationResult 
   }
 
   // 2. Check Typo Dictionary
-  if (TYPO_DICTIONARY[lower]) {
-    return buildResolvedResult(TYPO_DICTIONARY[lower], clean);
+  const dictHit = TYPO_DICTIONARY[lower] ?? TYPO_DICTIONARY[normalized];
+  if (dictHit) {
+    return buildResolvedResult(dictHit, clean);
   }
 
   // 3. Exact match against Canonical Places

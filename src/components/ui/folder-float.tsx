@@ -156,8 +156,8 @@ export function FolderFloat({
     live: false
   });
   const latest = useRef<{
-    onSelect?: (value: string, index: number) => void;
-    onOpenChange?: (open: boolean) => void;
+    onSelect?: ((value: string, index: number) => void) | undefined;
+    onOpenChange?: ((open: boolean) => void) | undefined;
     drift: number;
     reduce: boolean;
   }>({ onSelect, onOpenChange, drift, reduce: false });
@@ -193,7 +193,7 @@ export function FolderFloat({
         const el = pillRefs.current[i];
         if (!el) return;
         el.style.setProperty('--x', `${b.position.x.toFixed(1)}px`);
-        el.style.setProperty('--y', `${(b.position.y - w.sizes[i].h / 2).toFixed(1)}px`);
+        el.style.setProperty('--y', `${(b.position.y - (w.sizes[i]?.h ?? 0) / 2).toFixed(1)}px`);
       });
       Composite.clear(w.engine.world, false, true);
       Engine.clear(w.engine);
@@ -223,8 +223,9 @@ export function FolderFloat({
     };
     w.zone = zone;
     w.bodies = els.map((el, i) => {
-      const { w: bw, h: bh } = w.sizes[i];
-      const b = Bodies.rectangle(pos[i].x, pos[i].y + bh / 2, bw, bh, {
+      const { w: bw, h: bh } = w.sizes[i] ?? { w: 80, h: 32 };
+      const p = pos[i] ?? { x: 0, y: 0, r: 0 };
+      const b = Bodies.rectangle(p.x, p.y + bh / 2, bw, bh, {
         chamfer: { radius: Math.min(bh / 2 - 1, 16) },
         restitution: 0.55,
         friction: 0,
@@ -274,7 +275,7 @@ export function FolderFloat({
         const el = pillRefs.current[i];
         if (!el) return;
         el.style.setProperty('--x', `${b.position.x.toFixed(1)}px`);
-        el.style.setProperty('--y', `${(b.position.y - s.sizes[i].h / 2).toFixed(1)}px`);
+        el.style.setProperty('--y', `${(b.position.y - (s.sizes[i]?.h ?? 0) / 2).toFixed(1)}px`);
       });
       s.raf = requestAnimationFrame(tick);
     };
@@ -351,7 +352,9 @@ export function FolderFloat({
     };
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      /* ignore */
+    }
   };
   const move = (e: React.PointerEvent<HTMLButtonElement>, i: number) => {
     const w = world.current;
@@ -363,9 +366,10 @@ export function FolderFloat({
     }
     if (!d.moved) return;
     const b = w.bodies[i];
-    const { w: bw, h: bh } = w.sizes[i];
+    const sz = w.sizes[i];
     const z = w.zone;
-    if (!z) return;
+    if (!b || !sz || !z) return;
+    const { w: bw, h: bh } = sz;
     const p = pointerAt(e);
     const x = Math.min(z.right - bw / 2, Math.max(z.left + bw / 2, p.x + d.dx));
     const y = Math.min(z.bottom - bh / 2, Math.max(z.top + bh / 2, p.y + d.dy));
@@ -380,7 +384,9 @@ export function FolderFloat({
     e.currentTarget.removeAttribute('data-drag');
     try {
       e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {}
+    } catch {
+      /* ignore */
+    }
     if (!d.moved && e.type === 'pointerup') pick(item, i);
   };
 

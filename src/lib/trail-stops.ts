@@ -11,9 +11,9 @@ export async function loadTrailStops(trail: RoadTrail) {
       // A stop only the database knows is left out while the database is down.
       const p = await findPlace(slug).catch(() => undefined);
       if (!p) return undefined;
-      const { name, nameTa, district, state, latitude, longitude, tagline } = p;
+      const { name, nameTa, district, state, latitude, longitude, tagline, kind } = p;
       const image = (await photoOf(p, getPlaceGuide(slug)))?.url ?? "";
-      return { slug, label, name, nameTa, district, state, latitude, longitude, tagline, image };
+      return { slug, label, category: kind, name, nameTa, district, state, latitude, longitude, tagline, image };
     }),
   );
   const stops = found.filter((s) => !!s).map((s) => ({ ...s, lat: s.latitude, lng: s.longitude }));

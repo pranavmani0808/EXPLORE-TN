@@ -77,7 +77,9 @@ export function CommunityModerationModule() {
       if (storedRev) {
         try {
           localReviews = JSON.parse(storedRev);
-        } catch {}
+        } catch (err) {
+          console.warn("Invalid stored community reviews", err);
+        }
       }
 
       // Combine unique reviews
@@ -90,7 +92,9 @@ export function CommunityModerationModule() {
       if (storedRep) {
         try {
           setReportList(JSON.parse(storedRep));
-        } catch {}
+        } catch (err) {
+          console.warn("Invalid stored community reports", err);
+        }
       }
     }
   }, []);
@@ -107,7 +111,9 @@ export function CommunityModerationModule() {
           c.id === id ? { ...c, status: "APPROVED" as const } : c
         );
         localStorage.setItem("etn_community_contributions_v3", JSON.stringify(updatedContribs));
-      } catch {}
+      } catch (err) {
+        console.warn("Failed to sync contribution status", err);
+      }
     }
   };
 

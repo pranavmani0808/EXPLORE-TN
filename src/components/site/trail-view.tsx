@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 export interface TrailViewStop {
   slug: string | undefined;
   label?: string | undefined;
+  category?: string | undefined;
   name: string;
   nameTa?: string | undefined;
   district: string;
@@ -186,7 +187,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
               className="relative flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white focus-within:ring-2 focus-within:ring-sky-700 hover:border-sky-400"
             >
               {road && (
-                <SafeImage src={s.image} alt={nameOf(s)} className="h-48 w-full object-cover" />
+                <SafeImage src={s.image} category={s.category} alt={nameOf(s)} className="h-48 w-full object-cover" />
               )}
               <div className="flex-1 space-y-1.5 p-5">
                 <p className="text-sm font-semibold text-sky-800">

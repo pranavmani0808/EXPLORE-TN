@@ -104,7 +104,7 @@ export function PlacesManagementModule() {
   const itemsPerPage = 6;
 
   const currentUser = getCurrentAuthUser();
-  const [inspectPlace, setInspectPlace] = useState<ExtendedPlace | null>(placesList[0]);
+  const [inspectPlace, setInspectPlace] = useState<ExtendedPlace | null>(placesList[0] ?? null);
   const [activeInspectorTab, setActiveInspectorTab] = useState<"details" | "nearby" | "timeline" | "comments">("details");
 
   const [wizardOpen, setWizardOpen] = useState(false);
@@ -243,6 +243,9 @@ export function PlacesManagementModule() {
       updatedAt: "Just now",
       lat: wizardData.lat,
       lng: wizardData.lng,
+      latitude: wizardData.lat,
+      longitude: wizardData.lng,
+      coords: [wizardData.lat, wizardData.lng],
       elevation: wizardData.elevation,
       taluk: wizardData.taluk,
       village: wizardData.village,

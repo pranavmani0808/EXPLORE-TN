@@ -51,7 +51,7 @@ export function registerRecordVersion(
   const dataHash = computeCanonicalRecordHash(data);
   const versions = recordVersionsMap.get(recordId) || [];
   const versionNumber = versions.length + 1;
-  const previousHash = versions.length > 0 ? versions[versions.length - 1].dataHash : "0".repeat(64);
+  const previousHash = versions[versions.length - 1]?.dataHash ?? "0".repeat(64);
 
   const entry: RecordVersionEntry = {
     versionId: `ver-${recordId}-${versionNumber}`,

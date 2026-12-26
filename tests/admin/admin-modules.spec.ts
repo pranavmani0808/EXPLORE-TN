@@ -1,10 +1,22 @@
 import { test, expect } from "@playwright/test";
-import { authenticateAsAdmin } from "./admin-fixtures";
+import { authenticateAsAdmin, TEST_ADMIN_USER } from "./admin-fixtures";
 
 test.describe("Admin Panel — Core Modules & Navigation Audit", () => {
   test.beforeEach(async ({ page }) => {
     await authenticateAsAdmin(page);
-    await page.goto("/admin", { waitUntil: "networkidle" });
+    await page.route("**/api/v1/user/sync", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          success: true,
+          exists: true,
+          profileComplete: true,
+          user: TEST_ADMIN_USER,
+        }),
+      })
+    );
+    await page.goto("/admin", { waitUntil: "domcontentloaded" });
   });
 
   test("1. Overview: Executive Dashboard loads telemetry, service health, and backup actions", async ({ page }) => {

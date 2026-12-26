@@ -115,14 +115,14 @@ export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan 
     id: savedItem.id,
     user_id: userId,
     title: savedItem.title,
-    summary: savedItem.summary,
+    ...(savedItem.summary !== undefined ? { summary: savedItem.summary } : {}),
     origin: savedItem.origin,
     destination: savedItem.destination,
     days: savedItem.days,
     stops: savedItem.stops,
     total_distance_km: savedItem.totalDistanceKm,
     total_duration_mins: savedItem.totalDurationMins,
-    route_polyline_points: savedItem.routePolylinePoints,
+    ...(savedItem.routePolylinePoints !== undefined ? { route_polyline_points: savedItem.routePolylinePoints } : {}),
     saved_at: savedItem.savedAt,
   };
   SupabaseDatabaseRepository.saveTripRecord(dbRecord);

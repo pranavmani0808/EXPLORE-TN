@@ -183,7 +183,7 @@ export function generateVerifiedItinerary(
       totalDrivingMinutes: routeInfo.durationMinutes * 2,
       stopsCount: selectedPois.length,
       ghatSectionDetected: routeInfo.ghatSectionDetected,
-      hairpinBendsInfo: routeInfo.hairpinBendsInfo
+      ...(routeInfo.hairpinBendsInfo !== undefined ? { hairpinBendsInfo: routeInfo.hairpinBendsInfo } : {}),
     },
     costBreakdown,
     dailyItineraries,

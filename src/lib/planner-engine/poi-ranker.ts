@@ -137,7 +137,7 @@ export function rankAndFilterPOIs(
         car: !p.parking.toLowerCase().includes("narrow"),
         statusText: p.parking || "Not known"
       },
-      difficulty: p.difficulty || "Easy",
+      difficulty: p.difficulty === "Moderate" || p.difficulty === "Hard" ? p.difficulty : "Easy",
       accessibility: {
         wheelchair: p.difficulty === "Easy",
         reducedWalking: p.difficulty === "Easy"

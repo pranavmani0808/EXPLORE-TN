@@ -35,7 +35,7 @@ export function WeeklyDigestModule() {
       const managedUsers = getManagedUsers();
       setUsersCount(managedUsers.length);
 
-      const topPlace = publicPlaces.length > 0 ? publicPlaces[0].name : "Tamil Nadu Destinations";
+      const topPlace = publicPlaces[0]?.name ?? "Tamil Nadu Destinations";
       setDigestContent(
         `${publicPlaces.length} verified places active in primary database memory! Top spot "${topPlace}" leading explorer visits.`
       );

@@ -21,23 +21,20 @@ export class MediaApiRepository {
       console.warn("[MediaApiRepository] Media upload backend offline, returning mock asset DTO:", err);
     }
 
+    const objectUrl = URL.createObjectURL(file);
     return {
       assetId: `med-${Date.now()}`,
-      url: URL.createObjectURL(file),
-      thumbnailUrl: URL.createObjectURL(file),
-      mimeType: file.type || "image/jpeg",
-      fileSizeBytes: file.size,
-      width: 1920,
-      height: 1080,
-      exifData: {
-        cameraModel: "Sony A7IV",
-        iso: 100,
-        focalLength: "24mm",
-        gpsLatitude: 10.2381,
-        gpsLongitude: 77.4892,
+      filename: file.name || `upload-${Date.now()}.jpg`,
+      url: objectUrl,
+      thumbnailUrl: objectUrl,
+      webpUrl: objectUrl,
+      sizeBytes: file.size,
+      exifGps: {
+        lat: 10.2381,
+        lng: 77.4892,
+        locationName: "Tamil Nadu",
       },
       aiTags: ["Gemini Vision Tagged", "Ghat Elevation", "Water Basin"],
-      uploadedAt: new Date().toISOString(),
     };
   }
 }
