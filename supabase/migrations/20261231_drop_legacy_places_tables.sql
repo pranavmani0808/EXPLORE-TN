@@ -1,6 +1,6 @@
 -- Phase A (Step 7): Drop all 38 legacy places_<district> tables, places_around, and backup/staging tables
--- once public.places verification counts match and explicit approval is given.
--- DO NOT APPLY until counts are verified and approved.
+-- now that every row is verified in public.places.
+-- Applied to the live database on 2026-12-26 with Pranav's approval.
 begin;
 
 do $$
