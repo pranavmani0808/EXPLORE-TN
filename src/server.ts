@@ -489,8 +489,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     });
   }
 
-  // 1d. Data Quality Audit Endpoint: GET /api/v1/places/audit/data-quality
+  // 1d. Data Quality Audit Endpoint: GET /api/v1/places/audit/data-quality (admin only)
   if (path === "/api/v1/places/audit/data-quality" && method === "GET") {
+    const auditGuard = await requireAdmin(request);
+    if (!auditGuard.ok) return auditGuard.response;
+
     const testSuite = runDataQualityTestSuite();
     const entityAudits = CANONICAL_PLACES.map(auditEntityQuality);
     const avgConfidence = Math.round(

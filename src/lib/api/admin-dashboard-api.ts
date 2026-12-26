@@ -242,7 +242,9 @@ export class AdminDashboardApiRepository {
           };
         }
       }
-    } catch {}
+    } catch (err) {
+      console.warn("Failed to read admin auth header state", err);
+    }
     return {
       'Content-Type': 'application/json'
     };

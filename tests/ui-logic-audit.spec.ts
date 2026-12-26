@@ -25,7 +25,7 @@ test.describe("ExploreTN UI Alignment & Logic Audit", () => {
         pageErrors.push(err.message);
       });
 
-      await page.goto(route.path, { waitUntil: "networkidle" });
+      await page.goto(route.path, { waitUntil: "load" });
       await page.waitForTimeout(1000);
 
       // Check Navbar alignment

@@ -163,7 +163,7 @@ class WebCrawlService:
             "crawlJobId": crawl_summary["jobId"],
             "targetUrl": target_url,
             "extractedUrlsCount": len(urls),
-            "evidence": [u.dict() for u in urls]
+            "evidence": [u.model_dump() for u in urls]
         }
 
 web_crawl_service = WebCrawlService()

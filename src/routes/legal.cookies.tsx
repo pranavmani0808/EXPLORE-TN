@@ -43,7 +43,9 @@ function CookiePolicyPage() {
     if (saved) {
       try {
         setSettings(JSON.parse(saved));
-      } catch (e) {}
+      } catch (e) {
+        console.warn("Failed to parse saved cookie preferences", e);
+      }
     }
   }, []);
 
