@@ -437,7 +437,7 @@
 "Security Policy & Responsible Disclosure": "பாதுகாப்புக் கொள்கையும் பொறுப்பான அறிவிப்பும்",
 "How we protect your data and how to report a security problem.": "உங்கள் தரவை எப்படிப் பாதுகாக்கிறோம், பாதுகாப்புச் சிக்கலை எப்படித் தெரிவிப்பது.",
 "1. Security Architecture & Encryption": "1. பாதுகாப்பு அமைப்பும் குறியாக்கமும்",
-"The site is served over HTTPS. Accounts are handled by Clerk and data is stored in Supabase, with row level security on user tables.": "தளம் HTTPS வழியாக வழங்கப்படுகிறது. கணக்குகளை Clerk கையாளுகிறது; தரவு Supabase-இல் சேமிக்கப்படுகிறது; பயனர் அட்டவணைகளில் வரிசை நிலைப் பாதுகாப்பு உள்ளது.",
+"The site is served over HTTPS. Accounts are handled by Supabase Auth and data is stored in Supabase, with row level security on user tables.": "தளம் HTTPS வழியாக வழங்கப்படுகிறது. கணக்குகளை Supabase Auth கையாளுகிறது; தரவு Supabase-இல் சேமிக்கப்படுகிறது; பயனர் அட்டவணைகளில் வரிசை நிலைப் பாதுகாப்பு உள்ளது.",
 "2. Report a security problem": "2. பாதுகாப்புச் சிக்கலைத் தெரிவிக்க",
 "We welcome security researchers to inspect our platform. If you discover a security vulnerability, please tell us through": "எங்கள் தளத்தை ஆராயும் பாதுகாப்பு ஆய்வாளர்களை வரவேற்கிறோம். பாதுகாப்புக் குறை ஏதேனும் கண்டால் எங்களுக்குத் தெரிவிக்கும் இடம்:",
 "Disclaimer": "பொறுப்புத் துறப்பு",

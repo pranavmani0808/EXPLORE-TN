@@ -252,7 +252,7 @@ function AdminOperationsCenter() {
     }
 
     // The cached profile lives in localStorage, where anyone can edit their role.
-    // Ask the server (which checks the Clerk session token) for the real role
+    // Ask the server (which checks the Supabase Auth session) for the real role
     // before showing any admin screen.
     let cancelled = false;
     (async () => {

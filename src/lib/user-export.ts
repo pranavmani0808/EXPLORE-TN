@@ -1,4 +1,4 @@
-import { getClerkSessionToken } from "./supabase-client";
+import { getSupabaseAccessToken } from "./supabase-client";
 
 /** What this browser keeps for one user. Other people's keys on a shared device are left out. */
 export function browserData(userId: string): Record<string, unknown> {
@@ -18,7 +18,7 @@ export function browserData(userId: string): Record<string, unknown> {
 
 /** Download the account records and this browser's saved items as one JSON file. */
 export async function downloadMyData(userId: string): Promise<void> {
-  const token = await getClerkSessionToken();
+  const token = await getSupabaseAccessToken();
   const res = await fetch("/api/v1/user/export", {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
     credentials: "include",

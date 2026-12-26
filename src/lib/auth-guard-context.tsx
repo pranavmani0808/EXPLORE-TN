@@ -1,11 +1,16 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
-import { useClerk, useUser } from "@clerk/tanstack-react-start";
+import type { User } from "@supabase/supabase-js";
+import { X } from "lucide-react";
+import { supabase } from "./supabase-client";
 import { getCurrentAuthUser, subscribeToAuthChanges, setAuthSession, clearAuthSession, UserProfile } from "./auth-rbac";
 import { syncUserWithServer } from "./user-sync";
+import { SupabaseAuthCard } from "@/components/site/supabase-auth-card";
 import { toast } from "sonner";
 
 interface AuthGuardContextType {
   user: UserProfile | null;
+  authUser: User | null;
+  isLoaded: boolean;
   isAuthenticated: boolean;
   requireAuth: (action: () => void | Promise<void>, promptMessage?: string) => void;
   openAuthModal: (promptMessage?: string, mode?: "signIn" | "signUp") => void;
@@ -16,9 +21,13 @@ interface AuthGuardContextType {
 const AuthGuardContext = createContext<AuthGuardContextType | undefined>(undefined);
 
 export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
-  const { isLoaded, isSignedIn, user: clerkUser } = useUser();
-  const clerk = useClerk();
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<"signIn" | "signUp">("signIn");
+  const [modalPrompt, setModalPrompt] = useState<string | null>(null);
+
   const syncedId = useRef<string | null>(null);
   const pendingAction = useRef<(() => void | Promise<void>) | null>(null);
 
@@ -27,61 +36,9 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     return subscribeToAuthChanges(setUser);
   }, []);
 
-  // Clerk is the source of truth for who is signed in; mirror it into the local
-  // profile session the rest of the site reads (auth-rbac).
-  useEffect(() => {
-    if (!isLoaded) return;
-    if (!isSignedIn || !clerkUser) {
-      syncedId.current = null;
-      if (getCurrentAuthUser()) clearAuthSession();
-      setUser(null);
-      return;
-    }
-    const email = (clerkUser.primaryEmailAddress?.emailAddress || "").toLowerCase();
-    const existing = getCurrentAuthUser();
-    if (syncedId.current === clerkUser.id) return;
-    syncedId.current = clerkUser.id;
-    const returning = existing?.id === clerkUser.id ? existing : null;
-
-    const name = clerkUser.fullName || clerkUser.firstName || email.split("@")[0] || "Explorer";
-    const profile: UserProfile = {
-      id: clerkUser.id,
-      name,
-      email,
-      avatar: name.slice(0, 2).toUpperCase(),
-      // Privileged roles come only from the server-side users table (sync reply below).
-      role: "explorer",
-      status: "active",
-      rank: "Explorer",
-      districtCount: 1,
-    };
-    (async () => {
-      const syncResult = await syncUserWithServer({ ...profile, avatar: clerkUser.imageUrl }, true);
-      if (syncResult?.valid === false) {
-        toast.error(syncResult.message || "This account is suspended.");
-        clearAuthSession();
-        setUser(null);
-        await clerk.signOut().catch(() => null);
-        return;
-      }
-      const serverRole = syncResult?.user?.role;
-      if (serverRole) {
-        profile.role = serverRole as UserProfile["role"];
-        if (serverRole === "super_admin") {
-          profile.rank = "Super Admin";
-          profile.districtCount = 38;
-        }
-      }
-      // A failed sync must not downgrade a returning user's saved role.
-      const next = returning && !serverRole ? returning : profile;
-      setAuthSession(next);
-      setUser(next);
-      await handleAuthSuccess(next);
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoaded, isSignedIn, clerkUser?.id]);
-
   const handleAuthSuccess = async (signedIn: UserProfile) => {
+    setModalOpen(false);
+    setModalPrompt(null);
     try {
       const { syncGuestDraftToUserAccount } = await import("./user-saved-trips");
       const synced = syncGuestDraftToUserAccount(signedIn.id);
@@ -103,14 +60,129 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const applySupabaseUser = async (sbUser: User | null) => {
+    setAuthUser(sbUser);
+    if (!sbUser) {
+      syncedId.current = null;
+      if (getCurrentAuthUser()) clearAuthSession();
+      setUser(null);
+      return;
+    }
+
+    const email = (sbUser.email || "").toLowerCase();
+    const existing = getCurrentAuthUser();
+    if (syncedId.current === sbUser.id) return;
+    syncedId.current = sbUser.id;
+    const returning = existing?.id === sbUser.id ? existing : null;
+
+    const meta = (sbUser.user_metadata || {}) as Record<string, unknown>;
+    const rawName =
+      (typeof meta["full_name"] === "string" && meta["full_name"]) ||
+      (typeof meta["name"] === "string" && meta["name"]) ||
+      email.split("@")[0] ||
+      "Explorer";
+    const avatarUrl = typeof meta["avatar_url"] === "string" ? meta["avatar_url"] : undefined;
+    const provider = sbUser.app_metadata?.provider === "google" ? "google" : "email";
+
+    const profile: UserProfile = {
+      id: sbUser.id,
+      name: rawName,
+      email,
+      avatar: rawName.slice(0, 2).toUpperCase(),
+      // Privileged roles come only from the server-side users table (sync reply below).
+      role: "explorer",
+      status: "active",
+      rank: "Explorer",
+      districtCount: 1,
+      authProvider: provider,
+    };
+
+    const syncResult = await syncUserWithServer({ ...profile, ...(avatarUrl && { avatar: avatarUrl }) }, true);
+    if (syncResult?.valid === false) {
+      toast.error(syncResult.message || "This account is suspended.");
+      clearAuthSession();
+      setUser(null);
+      setAuthUser(null);
+      await supabase.auth.signOut().catch(() => null);
+      return;
+    }
+    const serverRole = syncResult?.user?.role;
+    if (serverRole) {
+      profile.role = serverRole as UserProfile["role"];
+      if (serverRole === "super_admin") {
+        profile.rank = "Super Admin";
+        profile.districtCount = 38;
+      }
+    }
+    const next = returning && !serverRole ? returning : profile;
+    setAuthSession(next);
+    setUser(next);
+    await handleAuthSuccess(next);
+  };
+
+  useEffect(() => {
+    let active = true;
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return;
+        setIsLoaded(true);
+        if (data.session?.user) {
+          void applySupabaseUser(data.session.user);
+        } else {
+          // Only clear local profile if there's an unbacked session when auth explicitly settles on non-admin routes.
+          const current = getCurrentAuthUser();
+          const pathname = typeof window !== "undefined" ? window.location.pathname : "";
+          if (current && pathname !== "/admin" && pathname !== "/ops") {
+            clearAuthSession();
+            setUser(null);
+          }
+        }
+      })
+      .catch(() => {
+        if (active) setIsLoaded(true);
+      });
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      setIsLoaded(true);
+      if (event === "SIGNED_OUT") {
+        syncedId.current = null;
+        clearAuthSession();
+        setAuthUser(null);
+        setUser(null);
+        return;
+      }
+      if (session?.user) {
+        if (event === "USER_UPDATED") syncedId.current = null;
+        void applySupabaseUser(session.user);
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.subscription.unsubscribe();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeAuthModal();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modalOpen]);
+
   const openAuthModal = (customPromptMessage?: string, mode: "signIn" | "signUp" = "signIn") => {
-    if (customPromptMessage) toast.info(customPromptMessage);
-    if (mode === "signUp") clerk.openSignUp();
-    else clerk.openSignIn();
+    setModalMode(mode);
+    setModalPrompt(customPromptMessage || null);
+    setModalOpen(true);
   };
 
   const requireAuth = (action: () => void | Promise<void>, customPromptMessage?: string) => {
-    if (getCurrentAuthUser()) {
+    if (authUser || getCurrentAuthUser()) {
       Promise.resolve(action()).catch((err) => {
         console.error("[AuthGuard] Action execution error:", err);
       });
@@ -122,13 +194,16 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
 
   const closeAuthModal = () => {
     pendingAction.current = null;
-    clerk.closeSignIn();
+    setModalOpen(false);
+    setModalPrompt(null);
   };
 
   const logout = async () => {
+    syncedId.current = null;
     clearAuthSession();
+    setAuthUser(null);
     setUser(null);
-    await clerk.signOut().catch(() => null);
+    await supabase.auth.signOut().catch(() => null);
     toast.info("Signed out of ExploreTN");
   };
 
@@ -136,7 +211,9 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     <AuthGuardContext.Provider
       value={{
         user,
-        isAuthenticated: !!user,
+        authUser,
+        isLoaded,
+        isAuthenticated: !!(authUser || user),
         requireAuth,
         openAuthModal,
         closeAuthModal,
@@ -144,11 +221,40 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      {modalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="ExploreTN Authentication"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeAuthModal();
+          }}
+        >
+          <div className="relative w-full max-w-md">
+            <button
+              type="button"
+              onClick={closeAuthModal}
+              aria-label="Close sign-in dialog"
+              className="absolute right-4 top-4 z-10 rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            >
+              <X className="size-4" />
+            </button>
+            <SupabaseAuthCard
+              initialMode={modalMode}
+              headingLevel="h2"
+              promptMessage={modalPrompt}
+              redirectPath={typeof window !== "undefined" ? window.location.pathname + window.location.search : "/"}
+              onSuccess={() => setModalOpen(false)}
+            />
+          </div>
+        </div>
+      )}
     </AuthGuardContext.Provider>
   );
 }
 
-export function useAuthGuard(): AuthGuardContextType {
+export function useAuthGuard() {
   const context = useContext(AuthGuardContext);
   if (!context) {
     throw new Error("useAuthGuard must be used within an AuthGuardProvider");

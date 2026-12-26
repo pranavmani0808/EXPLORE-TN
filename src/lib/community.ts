@@ -1,7 +1,7 @@
 // Stories, place reviews, festival suggestions and event interest. Sending goes through the site's
 // own server, which checks the sign-in; everything waits for a check in Admin before it is public.
 // Database side: supabase/migrations/20261222_community_posts.sql.
-import { getClerkSessionToken, supabase } from "@/lib/supabase-client";
+import { getSupabaseAccessToken, supabase } from "@/lib/supabase-client";
 
 export const COMMUNITY_PATH = "/api/v1/community/posts";
 
@@ -47,7 +47,7 @@ export async function fetchCommunityPosts(
 
 /** Saves a post for checking. Throws an error whose message can be shown to the visitor. */
 export async function sendCommunityPost(post: NewCommunityPost): Promise<void> {
-  const token = await getClerkSessionToken();
+  const token = await getSupabaseAccessToken();
   const res = await fetch(COMMUNITY_PATH, {
     method: "POST",
     headers: {

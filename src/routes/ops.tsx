@@ -128,7 +128,7 @@ function OperationsWorkspacePage() {
         setIsLoaded(true);
         return;
       }
-      // Re-verify the role against the Clerk session server-side so spoofed localStorage
+      // Re-verify the role against the Supabase Auth session server-side so spoofed localStorage
       // cannot grant access to Operations modules.
       const result = await syncUserWithServer(cached, false);
       const serverRole = result?.user?.role as UserRole | undefined;

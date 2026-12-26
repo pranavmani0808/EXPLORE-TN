@@ -1,4 +1,3 @@
-import { clerkClient } from "@clerk/tanstack-react-start/server";
 import { roadKmFromChennai } from "./lib/road-distance.server";
 import { SITE_COUNTS_PATH } from "./lib/site-counts";
 import { loadSiteCounts } from "./lib/site-counts.server";
@@ -34,6 +33,8 @@ import { COMMUNITY_PATH } from "./lib/community";
 import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
 import { isBlocked } from "./lib/security/account-rows";
 import { buildUserExport } from "./lib/user-export.server";
+import { createRequestSupabaseClient } from "./lib/supabase-server";
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
@@ -85,6 +86,26 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
+  }
+
+  // 1-auth. SSR Supabase Auth callback for OAuth PKCE (?code=...) and email OTP (?token_hash=...).
+  if ((path === "/auth/callback" || path === "/auth/confirm") && method === "GET") {
+    const rawNext = url.searchParams.get("next") || "/";
+    const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
+    const code = url.searchParams.get("code");
+    const tokenHash = url.searchParams.get("token_hash");
+    const otpType = url.searchParams.get("type") as EmailOtpType | null;
+    if (code || (tokenHash && otpType)) {
+      const redirectHeaders = new Headers();
+      const sb = createRequestSupabaseClient(request, redirectHeaders);
+      const result = code
+        ? await sb.auth.exchangeCodeForSession(code)
+        : await sb.auth.verifyOtp({ token_hash: tokenHash!, type: otpType! });
+      const target = new URL(result.error ? `/sign-in?error=${encodeURIComponent(result.error.message)}` : safeNext, url.origin);
+      redirectHeaders.set("Location", target.toString());
+      return new Response(null, { status: 302, headers: redirectHeaders });
+    }
+    return null;
   }
 
   // 1a-1e. CAIN Security Endpoints — administrator-only. Every route below the
@@ -199,8 +220,8 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       );
     }
 
-    // Writes require a verified Clerk session; identity is derived from the
-    // token, never from the request body.
+    // Writes require a verified Supabase session; identity is derived from the
+    // token/cookies, never from the request body.
     const verified = await verifySession(request);
 
     let supabaseAdmin;
@@ -265,8 +286,8 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
           );
         }
 
-        // Row level security matches rows on the Clerk user id, so move an older row
-        // to it. The database refuses while other rows still point at the old id
+        // Row level security matches rows on auth.uid()::text, so move an older row
+        // to the Supabase user id. The database refuses while other rows still point at the old id
         // (until the ON UPDATE CASCADE migration is applied); then keep the old id.
         let targetId: string = existingUser?.id || verified.userId;
         if (targetId !== verified.userId) {
@@ -764,7 +785,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     }
 
     // 1f. Account deletion: a signed-in user deletes their own account.
-    // The identity comes from the verified Clerk session, never the request.
+    // The identity comes from the verified Supabase session, never the request.
     if (path === "/api/v1/user/delete" && method === "DELETE") {
       const session = await verifySession(request)
       if (!session) return unauthorized()
@@ -807,11 +828,10 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
 
-      try {
-        await clerkClient().users.deleteUser(userId)
-      } catch (err) {
-        console.error("[user:delete] Clerk", err instanceof Error ? err.message : err)
-        reportServerError(err, "user:delete")
+      const { error: authDeleteError } = await supabase.auth.admin.deleteUser(userId)
+      if (authDeleteError && authDeleteError.status !== 404) {
+        console.error("[user:delete] Supabase Auth", authDeleteError.message)
+        reportServerError(authDeleteError, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete sign-in" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
 
@@ -850,23 +870,9 @@ function isH3SwallowedErrorBody(body: string): boolean {
 }
 
 // 'unsafe-eval' is only needed by Vite's dev runtime (HMR/module transforms);
-// production builds never receive it. Clerk (sign-in) loads its script from the
-// instance's Frontend API host and uses Cloudflare Turnstile for bot protection.
-function clerkFrontendApiHost(): string | null {
-  const key = process.env["VITE_CLERK_PUBLISHABLE_KEY"] || process.env["CLERK_PUBLISHABLE_KEY"] || "";
-  const encoded = key.split("_")[2];
-  if (!encoded) return null;
-  try {
-    return Buffer.from(encoded, "base64").toString("utf8").replace(/\$$/, "") || null;
-  } catch {
-    return null;
-  }
-}
-
+// production builds never receive it.
 function buildContentSecurityPolicy(nonce: string): string {
   const isDev = process.env["NODE_ENV"] !== "production";
-  const clerkHost = clerkFrontendApiHost();
-  const clerkSrc = [...(clerkHost ? [`https://${clerkHost}`] : []), "https://challenges.cloudflare.com", "https://*.protect.clerk.com"];
   const scriptSrc = [
     "'self'",
     `'nonce-${nonce}'`,
@@ -874,7 +880,6 @@ function buildContentSecurityPolicy(nonce: string): string {
     "https://apis.google.com",
     "https://maps.googleapis.com",
     "https://unpkg.com",
-    ...clerkSrc,
   ].join(" ");
   return [
     "default-src 'self'",
@@ -883,7 +888,7 @@ function buildContentSecurityPolicy(nonce: string): string {
     "img-src 'self' data: blob: https:",
     "font-src 'self' https://fonts.gstatic.com",
     "connect-src 'self' https: wss:",
-    "frame-src 'self' https://apis.google.com https://*.google.com https://challenges.cloudflare.com",
+    "frame-src 'self' https://apis.google.com https://*.google.com",
     "worker-src 'self' blob:",
   ].join("; ");
 }

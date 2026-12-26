@@ -41,10 +41,9 @@ import { Button } from "@/components/ui/button";
 import { Skiper96, TabItemOrSeparator } from "@/components/ui/skiper96";
 import { getCurrentAuthUser, UserProfile, updateProfileUser } from "@/lib/auth-rbac";
 import { useAuthGuard } from "@/lib/auth-guard-context";
-import { getClerkSessionToken } from "@/lib/supabase-client";
+import { getSupabaseAccessToken, supabase } from "@/lib/supabase-client";
 import { syncUserWithServer } from "@/lib/user-sync";
 import { getStoredPreferences, saveStoredPreferences } from "@/components/site/explorer-onboarding-modal";
-import { useClerk, useUser } from "@clerk/tanstack-react-start";
 import {
   getSavedPlaces,
   placeHrefSlug,
@@ -77,14 +76,14 @@ export interface ExplorerSettingsModalProps {
 
 export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" }: ExplorerSettingsModalProps) {
   const t = useT();
-  const { logout, openAuthModal } = useAuthGuard();
+  const { user: guardUser, authUser, logout, openAuthModal } = useAuthGuard();
   const [deletingAccount, setDeletingAccount] = useState(false);
 
   const handleDeleteAccount = async () => {
     if (!window.confirm("Delete your ExploreTN account permanently? This cannot be undone.")) return;
     setDeletingAccount(true);
     try {
-      const token = await getClerkSessionToken();
+      const token = await getSupabaseAccessToken();
       const res = await fetch("/api/v1/user/delete", {
         method: "DELETE",
         headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -100,20 +99,18 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     }
   };
   const [activeTab, setActiveTab] = useState(defaultTab);
-  const { user: clerkUser } = useUser();
   const [exporting, setExporting] = useState(false);
   const handleExport = async () => {
-    if (!clerkUser) return;
+    if (!authUser) return;
     setExporting(true);
     try {
-      await downloadMyData(clerkUser.id);
+      await downloadMyData(authUser.id);
     } catch {
       toast.error(t("Could not download your data. Please try again or contact support."));
     } finally {
       setExporting(false);
     }
   };
-  const clerk = useClerk();
   const { lang, toggleLang } = useLang();
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
 
@@ -244,14 +241,20 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
     setIsUpdatingPassword(true);
     try {
-      const emailToUse = email || currentUser?.email;
+      const emailToUse = email || currentUser?.email || authUser?.email;
       if (emailToUse) {
-        if (!clerkUser) throw new Error("Please sign in again.");
+        if (!authUser) throw new Error("Please sign in again.");
         try {
-          await clerkUser.updatePassword({ currentPassword: oldPassword, newPassword });
+          const { error: verifyErr } = await supabase.auth.signInWithPassword({
+            email: emailToUse,
+            password: oldPassword,
+          });
+          if (verifyErr) throw verifyErr;
+          const { error: updateErr } = await supabase.auth.updateUser({ password: newPassword });
+          if (updateErr) throw updateErr;
         } catch (err: any) {
           setIsUpdatingPassword(false);
-          setPasswordStatusMsg({ type: "error", text: err?.errors?.[0]?.longMessage || err?.message || "Failed to update password." });
+          setPasswordStatusMsg({ type: "error", text: err?.message || "Failed to update password." });
           return;
         }
 
@@ -269,20 +272,28 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
   };
 
   const handleSendForgotPasswordEmail = async () => {
-    const emailToUse = email || currentUser?.email;
+    const emailToUse = email || currentUser?.email || authUser?.email;
     if (!emailToUse) return;
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
-    // Clerk resets a forgotten password from its sign-in screen; signed-in users
-    // set a new one from the account window's Security tab.
-    clerk.openUserProfile();
+    const { error } = await supabase.auth.resetPasswordForEmail(emailToUse, {
+      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/settings?tab=security")}`,
+    });
     setIsSendingResetEmail(false);
-    setResetEmailStatus("Open the Security tab in the account window to set a new password.");
+    setResetEmailStatus(
+      error
+        ? error.message
+        : `Password reset link sent to ${emailToUse}. Check your inbox to set a new password.`,
+    );
   };
 
   useEffect(() => {
+    setCurrentUser(guardUser);
+  }, [guardUser]);
+
+  useEffect(() => {
     if (!isOpen) return;
-    const u = getCurrentAuthUser();
+    const u = guardUser || getCurrentAuthUser();
     const stored = getStoredPreferences();
     setCurrentUser(u);
 
@@ -362,16 +373,16 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       preferOptions: aiPreferOptions,
     });
     if (currentUser) {
-      // Personal details live in the Clerk user's metadata.
-      const emailChanged = !!email && email !== currentUser.email;
-      const [firstName, ...rest] = name.trim().split(/\s+/);
-      const userNameValue = name.trim();
+      // Personal details live in Supabase Auth user metadata.
+      const trimmedEmail = email.trim().toLowerCase();
+      const emailChanged = !!trimmedEmail && trimmedEmail !== currentUser.email.toLowerCase();
       try {
-        await clerkUser?.update({
-          ...(firstName ? { firstName } : {}),
-          ...(rest.length ? { lastName: rest.join(" ") } : {}),
-          unsafeMetadata: {
-            ...clerkUser.unsafeMetadata,
+        const { error: metaErr } = await supabase.auth.updateUser({
+          ...(emailChanged ? { email: trimmedEmail } : {}),
+          data: {
+            ...(authUser?.user_metadata || {}),
+            full_name: name.trim(),
+            name: name.trim(),
             username,
             phone,
             age,
@@ -383,17 +394,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
             pincode,
           },
         });
+        if (metaErr) throw metaErr;
       } catch (err: unknown) {
-        const clerkErr = err as { errors?: { longMessage?: string }[]; message?: string };
-        toast.error(t("Couldn't update your account: {message}", { message: clerkErr?.errors?.[0]?.longMessage || clerkErr?.message || String(err) }));
+        toast.error(t("Couldn't update your account: {message}", { message: err instanceof Error ? err.message : String(err) }));
         return;
       }
-      void userNameValue;
-      // Clerk verifies a new email with a code, which its account window handles.
       if (emailChanged) {
         setEmail(currentUser.email);
-        toast.info(t("To change your email, add and verify it in the account window that just opened."));
-        clerk.openUserProfile();
+        toast.info(t("Confirmation links sent to confirm your new email address."));
       }
       updateProfileUser({ name });
 
@@ -557,8 +565,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               </div>
               <button
                 onClick={async () => {
-                  // Sign out of Clerk too; clearing only the local profile left the
-                  // Clerk session alive, so the next page load signed the user back in.
+                  // Sign out of Supabase Auth too so the SSR session cookie is cleared.
                   await logout();
                   onClose();
                   window.location.href = "/";
@@ -933,17 +940,21 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     </div>
 
                     {/* SECTION A: CHANGE PASSWORD WITH OLD PASSWORD */}
-                    {activePasswordTab === "change" && clerkUser && !clerkUser.passwordEnabled ? (
+                    {activePasswordTab === "change" &&
+                    authUser &&
+                    !((authUser.app_metadata?.["providers"] as string[] | undefined)?.includes("email") ||
+                      authUser.identities?.some((id) => id.provider === "email")) ? (
                       <div className="space-y-3 pt-1">
                         <p className="text-xs text-slate-600">
-                          {t("You signed in with an external account. Use your account window to set or manage a password.")}
+                          {t("You signed in with an external account. Use Forgot Password to receive a link and set a password.")}
                         </p>
                         <Button
                           type="button"
-                          onClick={() => clerk.openUserProfile()}
+                          onClick={handleSendForgotPasswordEmail}
+                          disabled={isSendingResetEmail}
                           className="h-10 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs rounded-xl cursor-pointer"
                         >
-                          {t("Open Account Security")}
+                          {t("Send Password Setup Link")}
                         </Button>
                       </div>
                     ) : activePasswordTab === "change" && (
@@ -1514,7 +1525,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     <p className="mt-2 text-slate-500">{t("We can't list your other devices here yet.")}</p>
                   </div>
 
-                  {clerkUser && <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100">
+                  {authUser && <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100">
                     <h3 className="text-sm font-bold text-slate-900">{t("Your data")}</h3>
                     <p className="text-slate-600 text-xs mt-1">
                       {t("Download your account records and what this device has saved, as one file.")}
@@ -1530,7 +1541,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     </button>
                   </div>}
 
-                  {clerkUser && <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
+                  {authUser && <div className="p-4 rounded-2xl border border-rose-200 bg-rose-50">
                     <h3 className="text-sm font-bold text-rose-700">{t("Delete account")}</h3>
                     <p className="text-slate-600 text-xs mt-1">
                       {t("Permanently deletes your ExploreTN sign-in and profile. This cannot be undone.")}
@@ -1609,10 +1620,9 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                     {/* Google Account */}
                     {(() => {
                       const isGoogleConnected = Boolean(
-                        clerkUser?.externalAccounts.some((a) => a.provider === "google")
+                        authUser?.identities?.some((a) => a.provider === "google") ||
+                          currentUser?.authProvider === "google",
                       );
-                      // Google sign-in is turned off in Clerk, so only show an account that's already linked.
-                      if (!isGoogleConnected) return null;
 
                       return (
                         <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100 flex justify-between items-center">
@@ -1634,7 +1644,12 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           ) : (
                             <button
                               type="button"
-                              onClick={() => clerk.openUserProfile()}
+                              onClick={() =>
+                                supabase.auth.linkIdentity({
+                                  provider: "google",
+                                  options: { redirectTo: `${window.location.origin}/auth/callback?next=/settings` },
+                                })
+                              }
                               className="px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-slate-900 font-bold text-xs hover:bg-white hover:text-black transition cursor-pointer"
                             >
                               {t("Connect Google")}

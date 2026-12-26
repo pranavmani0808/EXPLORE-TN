@@ -8,27 +8,29 @@ test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
     });
   });
 
-  test("1. /login redirects legacy links to Clerk /sign-in", async ({ page }) => {
+  test("1. /login redirects legacy links to Supabase Auth /sign-in", async ({ page }) => {
     await page.goto("/login", { waitUntil: "domcontentloaded" });
     await page.waitForURL(/\/sign-in/, { timeout: 10000 });
     expect(page.url()).toContain("/sign-in");
+    await expect(page.getByRole("heading", { level: 1, name: /Sign in to ExploreTN/i })).toBeVisible();
     await expect(page.locator("body")).not.toContainText("System Signal Interrupted (500)");
   });
 
-  test("2. /sign-up renders Clerk registration page cleanly", async ({ page }) => {
+  test("2. /sign-up renders Supabase Auth registration page cleanly", async ({ page }) => {
     const res = await page.goto("/sign-up", { waitUntil: "domcontentloaded" });
     expect(res?.status()).toBeLessThan(400);
+    await expect(page.getByRole("heading", { level: 1, name: /Create your ExploreTN account/i })).toBeVisible();
     await expect(page.locator("body")).not.toContainText("System Signal Interrupted (500)");
   });
 
-  test("3. Signed-out /settings protects account & password controls behind Clerk sign-in", async ({ page }) => {
+  test("3. Signed-out /settings protects account & password controls behind sign-in", async ({ page }) => {
     await page.goto("/settings", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible({ timeout: 10000 });
     await expect(page.getByRole("heading", { name: /Sign in to manage your Explorer profile & password/i })).toBeVisible();
     await expect(page.getByText(/Current \(Old\) Password/i)).toHaveCount(0);
   });
 
-  test("4. Signed-out /profile protects passport data behind Clerk sign-in", async ({ page }) => {
+  test("4. Signed-out /profile protects passport data behind sign-in", async ({ page }) => {
     await page.goto("/profile", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1, name: /Sign in to view your Explorer Passport/i })).toBeVisible({
       timeout: 10000,
@@ -43,7 +45,7 @@ test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
     expect(auditRes.status()).toBe(401);
   });
 
-  test("6. Forged localStorage role cannot unlock /ops or /admin without Clerk session", async ({ page }) => {
+  test("6. Forged localStorage role cannot unlock /ops or /admin without Supabase session", async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem(
         "etn_auth_user",

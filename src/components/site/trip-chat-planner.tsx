@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { useUser } from "@clerk/tanstack-react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import {
@@ -102,7 +101,7 @@ const FIRST_IDEAS = [
 /** Chat on one side, the day by day plan and its map on the other. Plans use only places in our catalogue. */
 export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
   const queryClient = useQueryClient();
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isAuthenticated: isSignedIn } = useAuthGuard();
   const { openAuthModal } = useAuthGuard();
   const t = useT();
   const { lang } = useLang(); /** The free plans of the day are used up; signing in lifts this. */

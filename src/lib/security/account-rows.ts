@@ -1,4 +1,4 @@
-/** Rules for matching a signed-in Clerk account to its rows in public.users. */
+/** Rules for matching a signed-in account to its rows in public.users. */
 
 export interface AccountRow {
   id: string;

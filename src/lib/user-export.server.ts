@@ -1,6 +1,6 @@
 /**
  * GET /api/v1/user/export: everything the database holds about the signed-in user.
- * Identity comes only from the verified Clerk session. Rows are matched on that user id,
+ * Identity comes only from the verified Supabase session. Rows are matched on that user id,
  * and on the verified email for the account row (older rows have a different id).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
