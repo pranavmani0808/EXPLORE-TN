@@ -16,8 +16,8 @@ export interface DistrictSpot {
   highlights: string[];
   mustTry?: string[] | undefined; // for food spots & thrift markets
   regionGroup?: string;
-  dbCategory?: string | undefined; // raw places_<district>.category
-  district?: string; // slug of the table the row came from
+  dbCategory?: string | undefined; // raw public.places.category
+  district?: string; // public.places.district; "around" when the row has none
   entryFee?: string | undefined;
   bestSeason?: string | undefined;
   bestSeasonTa?: string | undefined;

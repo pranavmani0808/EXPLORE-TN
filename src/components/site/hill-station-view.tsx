@@ -137,15 +137,20 @@ export function HillStationView({
             )}
           </div>
         </div>
-        {photo && (
-          <p className="mt-2 text-caption text-slate-600">
-            {t("Photo")}:{" "}
-            <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
-              {photo.author || t("Wikimedia Commons")}
-            </a>
-            {photo.license && `, ${photo.license}`}
-          </p>
-        )}
+        {photo &&
+          (photo.isAiIllustration ? (
+            <p className="mt-2 text-caption text-slate-500">
+              {t("AI-generated illustration · Not a real photo")}
+            </p>
+          ) : (
+            <p className="mt-2 text-caption text-slate-600">
+              {t("Photo")}:{" "}
+              <a href={photo.source} target="_blank" rel="noreferrer" className={LINK}>
+                {photo.author || t("Wikimedia Commons")}
+              </a>
+              {photo.license && `, ${photo.license}`}
+            </p>
+          ))}
       </header>
 
       <nav aria-label={t("On this page")} className="mx-auto mt-5 max-w-7xl px-4 sm:px-6">

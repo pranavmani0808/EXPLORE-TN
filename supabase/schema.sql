@@ -1,6 +1,6 @@
 -- ============================================================
 -- ExploreTN — Full Database Schema
--- Users (multi-table, FK-linked) + 38 District Place Tables
+-- Users (multi-table, FK-linked) + the public.places catalogue
 -- ============================================================
 
 -- Enable UUID generation
@@ -178,442 +178,46 @@ CREATE TABLE IF NOT EXISTS safety_alerts (
 );
 
 -- ============================================================
--- SECTION 2: 38 DISTRICT PLACE TABLES
--- Each district has its own table for fine-grained management
+-- SECTION 2: PLACES
+-- One table for every place. `district` is the district key (chennai, nilgiris, ...) and is
+-- null for places outside Tamil Nadu or without a stored district.
 -- ============================================================
 
--- Common columns macro (applied to all 38 district tables):
---   id, name, slug, category, sub_category, description, address,
---   latitude, longitude, rating, review_count, entry_fee, timings,
---   best_season, tags, image_url, is_verified, is_featured,
---   created_at, updated_at
-
--- 1. ARIYALUR
-CREATE TABLE IF NOT EXISTS places_ariyalur (
-  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  name            TEXT NOT NULL,
-  slug            TEXT UNIQUE,
-  category        TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category    TEXT,
-  description     TEXT,
-  address         TEXT,
-  latitude        DECIMAL(9,6),
-  longitude       DECIMAL(9,6),
-  rating          DECIMAL(2,1) DEFAULT 0 CHECK (rating >= 0 AND rating <= 5),
-  review_count    INTEGER DEFAULT 0,
-  entry_fee       TEXT DEFAULT 'Free',
-  timings         TEXT DEFAULT '6:00 AM – 6:00 PM',
-  best_season     TEXT DEFAULT 'October – March',
-  tags            TEXT[],
-  image_url       TEXT,
-  is_verified     BOOLEAN DEFAULT FALSE,
-  is_featured     BOOLEAN DEFAULT FALSE,
-  created_at      TIMESTAMPTZ DEFAULT NOW(),
-  updated_at      TIMESTAMPTZ DEFAULT NOW()
+CREATE TABLE IF NOT EXISTS places (
+  id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name             TEXT NOT NULL,
+  slug             TEXT,
+  category         TEXT,
+  sub_category     TEXT,
+  description      TEXT,
+  address          TEXT,
+  latitude         DECIMAL(9,6),
+  longitude        DECIMAL(9,6),
+  rating           DECIMAL(2,1) DEFAULT 0,
+  review_count     INTEGER DEFAULT 0,
+  entry_fee        TEXT DEFAULT 'Free',
+  timings          TEXT DEFAULT '6:00 AM – 6:00 PM',
+  best_season      TEXT DEFAULT 'October – March',
+  tags             TEXT[],
+  image_url        TEXT,
+  is_verified      BOOLEAN DEFAULT FALSE,
+  is_featured      BOOLEAN DEFAULT FALSE,
+  created_at       TIMESTAMPTZ DEFAULT NOW(),
+  updated_at       TIMESTAMPTZ DEFAULT NOW(),
+  state            TEXT NOT NULL DEFAULT 'Tamil Nadu',
+  name_ta          TEXT,
+  description_ta   TEXT,
+  facts_checked_at DATE,
+  facts_source_url TEXT,
+  image_author     TEXT,
+  image_license    TEXT,
+  image_source_url TEXT,
+  best_season_ta   TEXT,
+  how_to_reach     TEXT,
+  how_to_reach_ta  TEXT,
+  district         TEXT,
+  source_table     TEXT NOT NULL DEFAULT 'places' -- the retired table a row was merged from, or 'places'
 );
-
--- 2. CHENGALPATTU
-CREATE TABLE IF NOT EXISTS places_chengalpattu (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 3. CHENNAI
-CREATE TABLE IF NOT EXISTS places_chennai (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 4. COIMBATORE
-CREATE TABLE IF NOT EXISTS places_coimbatore (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 5. CUDDALORE
-CREATE TABLE IF NOT EXISTS places_cuddalore (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 6. DHARMAPURI
-CREATE TABLE IF NOT EXISTS places_dharmapuri (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 7. DINDIGUL
-CREATE TABLE IF NOT EXISTS places_dindigul (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 8. ERODE
-CREATE TABLE IF NOT EXISTS places_erode (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 9. KALLAKURICHI
-CREATE TABLE IF NOT EXISTS places_kallakurichi (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 10. KANCHEEPURAM
-CREATE TABLE IF NOT EXISTS places_kancheepuram (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 11. KARUR
-CREATE TABLE IF NOT EXISTS places_karur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 12. KRISHNAGIRI
-CREATE TABLE IF NOT EXISTS places_krishnagiri (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 13. MADURAI
-CREATE TABLE IF NOT EXISTS places_madurai (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 14. MAYILADUTHURAI
-CREATE TABLE IF NOT EXISTS places_mayiladuthurai (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 15. NAGAPATTINAM
-CREATE TABLE IF NOT EXISTS places_nagapattinam (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 16. NAMAKKAL
-CREATE TABLE IF NOT EXISTS places_namakkal (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 17. NILGIRIS (Ooty)
-CREATE TABLE IF NOT EXISTS places_nilgiris (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 18. PERAMBALUR
-CREATE TABLE IF NOT EXISTS places_perambalur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 19. PUDUKKOTTAI
-CREATE TABLE IF NOT EXISTS places_pudukkottai (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 20. RAMANATHAPURAM
-CREATE TABLE IF NOT EXISTS places_ramanathapuram (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 21. RANIPET
-CREATE TABLE IF NOT EXISTS places_ranipet (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 22. SALEM
-CREATE TABLE IF NOT EXISTS places_salem (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 23. SIVAGANGA
-CREATE TABLE IF NOT EXISTS places_sivaganga (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 24. TENKASI
-CREATE TABLE IF NOT EXISTS places_tenkasi (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 25. THANJAVUR
-CREATE TABLE IF NOT EXISTS places_thanjavur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 26. THENI
-CREATE TABLE IF NOT EXISTS places_theni (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 27. TIRUCHIRAPPALLI (Trichy)
-CREATE TABLE IF NOT EXISTS places_tiruchirappalli (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 28. TIRUNELVELI
-CREATE TABLE IF NOT EXISTS places_tirunelveli (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 29. TIRUPATTUR
-CREATE TABLE IF NOT EXISTS places_tirupattur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 30. TIRUPPUR
-CREATE TABLE IF NOT EXISTS places_tiruppur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 31. TIRUVANNAMALAI
-CREATE TABLE IF NOT EXISTS places_tiruvannamalai (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 32. TIRUVARUR
-CREATE TABLE IF NOT EXISTS places_tiruvarur (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 33. THOOTHUKUDI (Tuticorin)
-CREATE TABLE IF NOT EXISTS places_thoothukudi (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 34. VELLORE
-CREATE TABLE IF NOT EXISTS places_vellore (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 35. VILUPPURAM
-CREATE TABLE IF NOT EXISTS places_viluppuram (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 36. VIRUDHUNAGAR
-CREATE TABLE IF NOT EXISTS places_virudhunagar (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 37. KANNIYAKUMARI
-CREATE TABLE IF NOT EXISTS places_kanniyakumari (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(), name TEXT NOT NULL, slug TEXT UNIQUE,
-  category TEXT CHECK (category IN ('temple','fort','museum','park','lake','falls','beach','hill','cave','wildlife','heritage','market','viewpoint','adventure','other')),
-  sub_category TEXT, description TEXT, address TEXT, latitude DECIMAL(9,6), longitude DECIMAL(9,6),
-  rating DECIMAL(2,1) DEFAULT 0, review_count INTEGER DEFAULT 0, entry_fee TEXT DEFAULT 'Free',
-  timings TEXT DEFAULT '6:00 AM – 6:00 PM', best_season TEXT DEFAULT 'October – March',
-  tags TEXT[], image_url TEXT, is_verified BOOLEAN DEFAULT FALSE, is_featured BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- 38. TENKASI (Courtallam area)
--- Note: Tenkasi is already created above as #24
--- 38th district: SIVAGANGAI (alternate spelling check)
--- The 38th distinct district of TN is: TIRUPATTUR (confirmed new district)
--- Additional: KALLAKURICHI (#9 above)
--- Completing the full 38 with ROUTES & TRIPS master table
 
 -- ============================================================
 -- SECTION 3: INDEXES FOR PERFORMANCE
@@ -632,12 +236,8 @@ CREATE INDEX IF NOT EXISTS idx_place_suggestions_status ON place_suggestions(sta
 CREATE INDEX IF NOT EXISTS idx_audit_logs_actor ON audit_logs(actor_id);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_created ON audit_logs(created_at DESC);
 
--- District tables indexes
-CREATE INDEX IF NOT EXISTS idx_places_chennai_category ON places_chennai(category);
-CREATE INDEX IF NOT EXISTS idx_places_madurai_category ON places_madurai(category);
-CREATE INDEX IF NOT EXISTS idx_places_coimbatore_category ON places_coimbatore(category);
-CREATE INDEX IF NOT EXISTS idx_places_tiruchirappalli_category ON places_tiruchirappalli(category);
-CREATE INDEX IF NOT EXISTS idx_places_nilgiris_category ON places_nilgiris(category);
+CREATE UNIQUE INDEX IF NOT EXISTS places_slug_uidx ON places(slug);
+CREATE INDEX IF NOT EXISTS places_district_idx ON places(district);
 
 -- ============================================================
 -- SECTION 4: ROW LEVEL SECURITY (RLS)
@@ -652,65 +252,11 @@ ALTER TABLE user_queries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE place_suggestions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
 
--- Public read on all district place tables
-ALTER TABLE places_ariyalur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_chengalpattu ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_chennai ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_coimbatore ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_cuddalore ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_dharmapuri ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_dindigul ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_erode ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_kallakurichi ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_kancheepuram ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_karur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_krishnagiri ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_madurai ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_mayiladuthurai ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_nagapattinam ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_namakkal ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_nilgiris ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_perambalur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_pudukkottai ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_ramanathapuram ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_ranipet ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_salem ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_sivaganga ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tenkasi ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_thanjavur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_theni ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tiruchirappalli ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tirunelveli ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tirupattur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tiruppur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tiruvannamalai ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_tiruvarur ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_thoothukudi ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_vellore ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_viluppuram ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_virudhunagar ENABLE ROW LEVEL SECURITY;
-ALTER TABLE places_kanniyakumari ENABLE ROW LEVEL SECURITY;
-
--- RLS POLICIES: Anyone can read places (public data)
-DO $$ 
-DECLARE tbl TEXT; 
-BEGIN
-  FOREACH tbl IN ARRAY ARRAY[
-    'places_ariyalur','places_chengalpattu','places_chennai','places_coimbatore',
-    'places_cuddalore','places_dharmapuri','places_dindigul','places_erode',
-    'places_kallakurichi','places_kancheepuram','places_karur','places_krishnagiri',
-    'places_madurai','places_mayiladuthurai','places_nagapattinam','places_namakkal',
-    'places_nilgiris','places_perambalur','places_pudukkottai','places_ramanathapuram',
-    'places_ranipet','places_salem','places_sivaganga','places_tenkasi',
-    'places_thanjavur','places_theni','places_tiruchirappalli','places_tirunelveli',
-    'places_tirupattur','places_tiruppur','places_tiruvannamalai','places_tiruvarur',
-    'places_thoothukudi','places_vellore','places_viluppuram','places_virudhunagar',
-    'places_kanniyakumari'
-  ] LOOP
-    EXECUTE format('DROP POLICY IF EXISTS "public_read_%s" ON %I', tbl, tbl);
-    EXECUTE format('CREATE POLICY "public_read_%s" ON %I FOR SELECT USING (true)', tbl, tbl);
-  END LOOP;
-END $$;
+-- Anyone can read places; only the service role writes them
+ALTER TABLE places ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS places_public_read ON places;
+CREATE POLICY places_public_read ON places FOR SELECT TO anon, authenticated USING (true);
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON places FROM anon, authenticated;
 
 -- Drop and recreate User policies cleanly
 DROP POLICY IF EXISTS "users_read_own" ON users;
@@ -741,4 +287,4 @@ CREATE POLICY "users_insert_own_reviews" ON user_reviews FOR INSERT WITH CHECK (
 -- ============================================================
 SELECT 'ExploreTN schema created successfully — ' || count(*)::text || ' tables' AS result
 FROM information_schema.tables
-WHERE table_schema = 'public' AND table_name LIKE 'places_%' OR table_name IN ('users','user_profiles','user_stats','user_district_visits','saved_trips','user_reviews','user_queries','place_suggestions','audit_logs','safety_alerts');
+WHERE table_schema = 'public' AND table_name IN ('places','users','user_profiles','user_stats','user_district_visits','saved_trips','user_reviews','user_queries','place_suggestions','audit_logs','safety_alerts');

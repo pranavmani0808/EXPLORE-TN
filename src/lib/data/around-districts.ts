@@ -1,5 +1,5 @@
 /**
- * The table places_around stores no district. These are its Tamil Nadu rows by district, from each
+ * Some public.places rows have no district. These are the Tamil Nadu ones by district, from each
  * pin and the district boundaries (OpenStreetMap), checked against the address.
  */
 const BY_DISTRICT: Record<string, string> = {

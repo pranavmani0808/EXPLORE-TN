@@ -270,6 +270,8 @@ export const TA: Record<string, string> = {
   "Get directions": "வழியைக் காட்டு",
   "Plan a trip here": "இங்கே பயணம் திட்டமிடுங்கள்",
   Photo: "புகைப்படம்",
+  "AI-generated illustration · Not a real photo": "AI உருவாக்கிய ஓவியம் · இது உண்மையான புகைப்படம் அல்ல",
+  "AI-generated illustration of {name}": "{name} — AI உருவாக்கிய ஓவியம்",
   "On this page": "இந்தப் பக்கத்தில்",
   "Facts checked on {date}": "விவரங்கள் சரிபார்க்கப்பட்ட நாள்: {date}",
   "{km} km from Chennai by road": "சென்னையிலிருந்து சாலை வழியாக {km} கி.மீ.",

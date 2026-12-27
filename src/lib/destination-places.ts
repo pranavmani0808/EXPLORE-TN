@@ -1,6 +1,6 @@
 import { haversineKm } from "./geo-radius";
 
-// Values allowed by the category CHECK on every places_<district> table, in display order.
+// The public.places.category values the Admin console accepts, in display order.
 export const PLACE_GROUPS: [category: string, label: string][] = [
   ["falls", "Waterfalls"],
   ["viewpoint", "Viewpoints"],

@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useT } from "@/hooks/use-lang";
 import { PHOTO_CREDITS } from "@/lib/data/photo-credits";
-import { photoUrl } from "@/lib/place-photos";
+import { isAiIllustration, photoUrl } from "@/lib/place-photos";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 
 export const Route = createFileRoute("/legal/photo-credits")({
@@ -21,7 +21,7 @@ function PhotoCreditsPage() {
   const t = useT();
   const catalogue = useQuery(placesCatalogue);
   const stored = (catalogue.data ?? []).flatMap((s) =>
-    s.photoCredit && s.image
+    s.photoCredit && s.image && !isAiIllustration(s.image)
       ? [{ ...s.photoCredit, subject: s.name, url: photoUrl(s.image), licenseUrl: undefined }]
       : [],
   );
