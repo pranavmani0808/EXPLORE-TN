@@ -1,5 +1,6 @@
 -- Saved places and planner trips follow the account to every device.
 -- Adds one table and two columns. Changes and deletes no existing rows.
+-- Applied to the live database on 2026-12-27.
 begin;
 
 -- 1. Saved places: one row per user and place. `item` is what the site shows on the Saved page.

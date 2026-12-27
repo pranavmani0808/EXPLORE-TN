@@ -34,6 +34,7 @@ import { COMMUNITY_PATH } from "./lib/community";
 import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
 import { isBlocked } from "./lib/security/account-rows";
 import { buildUserExport } from "./lib/user-export.server";
+import { deleteUserData } from "./lib/user-delete.server";
 import { CreatePlaceSchema, UserSyncPayloadSchema, PlannerChatPayloadSchema } from "./lib/security/api-schemas";
 import {
   getSupabaseAdminClient,
@@ -253,10 +254,8 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         }
 
         // Role is owned by the database record — this API never mints
-        // privileged roles from caller-supplied emails, and resets deleted accounts
-        // to the base explorer role if they re-register later.
-        const role =
-          existingUser?.status === "deleted" ? "explorer" : existingUser?.role || "explorer";
+        // privileged roles from caller-supplied emails.
+        const role = existingUser?.role || "explorer";
 
         if (!isSignUp && !existingUser) {
           return new Response(
@@ -770,41 +769,11 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       if (!session) return unauthorized()
 
       const userId = session.userId
-      const supabase = getSupabaseAdminClient()
-      const { data: rows, error: findError } = await supabase.from("users").select("id").eq("email", session.email)
-      if (findError) {
-        console.error("[user:delete]", findError.message)
-        reportServerError(findError, "user:delete")
-        return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
-      }
-      const ids = [...new Set([userId, ...(rows ?? []).map((row) => String(row.id))])]
-      // Remove user-owned rows before scrubbing users so GDPR/DPDP deletion leaves no orphan records.
-      const ownedCleanups: { table: string; column: string; emailColumn?: string }[] = [
-        { table: "user_district_visits", column: "user_id" },
-        { table: "saved_places", column: "user_id" },
-        { table: "saved_trips", column: "user_id" },
-        { table: "user_reviews", column: "user_id" },
-        { table: "user_queries", column: "user_id", emailColumn: "user_email" },
-        { table: "place_suggestions", column: "user_id", emailColumn: "user_email" },
-        { table: "community_posts", column: "author_id" },
-        { table: "network_reports", column: "author_id" },
-        { table: "client_trips", column: "created_by" },
-        { table: "user_profiles", column: "user_id" },
-        { table: "user_stats", column: "user_id" },
-      ]
-      for (const target of ownedCleanups) {
-        await supabase.from(target.table).delete().in(target.column, ids)
-        if (target.emailColumn) {
-          await supabase.from(target.table).delete().is(target.column, null).eq(target.emailColumn, session.email)
-        }
-      }
-      const { error } = await supabase
-        .from("users")
-        .update({ status: "deleted", name: "Deleted User", avatar_url: "" })
-        .in("id", ids)
-      if (error) {
-        console.error("[user:delete]", error.message)
-        reportServerError(error, "user:delete")
+      try {
+        await deleteUserData(getSupabaseAdminClient(), userId, session.email)
+      } catch (err) {
+        console.error("[user:delete]", err instanceof Error ? err.message : err)
+        reportServerError(err, "user:delete")
         return new Response(JSON.stringify({ error: "Could not delete account" }), { status: 500, headers: { "Content-Type": "application/json" } })
       }
 
