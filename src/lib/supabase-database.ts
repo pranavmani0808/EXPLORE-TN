@@ -108,22 +108,6 @@ export interface SupabaseHotelRecord {
   is_verified: boolean;
 }
 
-export interface SupabaseSavedTripRecord {
-  id: string;
-  user_id: string;
-  title: string;
-  summary?: string;
-  origin: string;
-  destination: string;
-  days: number;
-  stops: any[];
-  total_distance_km: number;
-  total_duration_mins: number;
-  route_polyline_points?: Array<[number, number]>;
-  saved_at: string;
-  created_at?: string;
-}
-
 export interface SupabaseAuditLogRecord {
   id: string;
   user_email: string;
@@ -597,50 +581,6 @@ export class SupabaseDatabaseRepository {
         console.warn(`[Supabase DB] Notice deleting place ${id}:`, error.message);
       }
       memoryPlacesCache = memoryPlacesCache.filter(p => p.id !== id);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  // --- SAVED TRIPS MODULE (SUPABASE PRIMARY MEMORY) ---
-
-  static async saveTripRecord(trip: SupabaseSavedTripRecord): Promise<boolean> {
-    try {
-      const { error } = await supabase.from('saved_trips').upsert([trip], { onConflict: 'id' });
-      if (error) {
-        console.warn("[Supabase Primary Memory] saved_trips upsert notice:", error.message);
-      }
-      return true;
-    } catch (err) {
-      console.warn("[Supabase Primary Memory] Error saving trip record:", err);
-      return false;
-    }
-  }
-
-  static async getUserTripsRecord(userId: string): Promise<SupabaseSavedTripRecord[]> {
-    try {
-      const { data, error } = await supabase
-        .from('saved_trips')
-        .select('*')
-        .eq('user_id', userId)
-        .order('saved_at', { ascending: false });
-
-      if (!error && data) {
-        return data as SupabaseSavedTripRecord[];
-      }
-      return [];
-    } catch {
-      return [];
-    }
-  }
-
-  static async deleteTripRecord(tripId: string): Promise<boolean> {
-    try {
-      const { error } = await supabase.from('saved_trips').delete().eq('id', tripId);
-      if (error) {
-        console.warn("[Supabase DB] Notice deleting saved trip:", error.message);
-      }
       return true;
     } catch {
       return false;

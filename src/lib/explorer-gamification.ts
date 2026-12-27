@@ -33,6 +33,7 @@ export interface ExplorerStats {
   rankTitle: string;
 }
 
+import { queueChange, syncKey } from "./account-sync";
 import { getCurrentAuthUser } from "./auth-rbac";
 
 function getUserStorageKey(baseKey: string): string {
@@ -66,6 +67,7 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   if (current.some((p) => p.id === item.id || (item.slug && p.slug === item.slug))) return;
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
+  queueChange("places", getCurrentAuthUser()?.id, syncKey("places", item), "save");
   window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
 }
 
@@ -100,6 +102,9 @@ export function removeSavedPlace(id: string) {
   const current = getSavedPlaces();
   const updated = current.filter((p) => p.id !== id);
   localStorage.setItem(key, JSON.stringify(updated));
+  for (const place of current.filter((p) => p.id === id)) {
+    queueChange("places", getCurrentAuthUser()?.id, syncKey("places", place), "remove");
+  }
   window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
 }
 
