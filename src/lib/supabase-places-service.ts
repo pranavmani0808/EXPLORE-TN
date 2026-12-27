@@ -5,7 +5,7 @@ import type { DistrictSpot } from "./data/districts";
 import { getKindLabel } from "./categoryLabels";
 import { CATEGORY_FIX, DISTRICT_FIX } from "./data/category-fixes";
 import { AROUND_DISTRICT } from "./data/around-districts";
-import { isUsablePhoto } from "./place-photos";
+import { hasRealPhoto, isUsablePhoto } from "./place-photos";
 import { worshipKind } from "./worship";
 
 /**
@@ -164,7 +164,9 @@ function onePerPage(spots: DistrictSpot[]): DistrictSpot[] {
     }
     const [best, other] =
       spot.description.length > twin.description.length ? [spot, twin] : [twin, spot];
-    if (!best.image) Object.assign(best, { image: other.image, photoCredit: other.photoCredit });
+    if (!best.image || (!hasRealPhoto(best.image) && hasRealPhoto(other.image))) {
+      Object.assign(best, { image: other.image, photoCredit: other.photoCredit });
+    }
     byId.set(spot.id, best);
   }
   return [...byId.values()];
