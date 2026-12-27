@@ -6,14 +6,23 @@ const PLACEHOLDER = "photo-coming-soon";
 /** Stock photo sites: their pictures are never of the place itself. */
 const STOCK = /unsplash\.com|picsum\.photos|pexels\.com|loremflickr/;
 
+/** True when the image is an ExploreTN bespoke AI illustration rather than a real photograph. */
+export function isAiIllustration(image?: string | null): image is string {
+  return (
+    !!image &&
+    (/\/storage\/v1\/object\/public\/place-illustrations\//i.test(image) ||
+      /^\/illustrations\/places\//i.test(image))
+  );
+}
+
 /** False for missing values, the placeholder card and stock pictures. */
 export function isUsablePhoto(image?: string | null): image is string {
   return !!image && !image.includes(PLACEHOLDER) && !STOCK.test(image);
 }
 
-/** True when the image is a hosted photo of the place, not a stock picture or a missing value. */
+/** True when the image is a hosted photo of the place, not a stock picture, AI illustration, or missing value. */
 export function hasRealPhoto(image?: string | null): image is string {
-  return isUsablePhoto(image) && /^(https?:)?\/\//.test(image);
+  return isUsablePhoto(image) && /^(https?:)?\/\//.test(image) && !isAiIllustration(image);
 }
 
 /** Wikimedia photos in the catalogue are of the place itself, unless their note says otherwise. */

@@ -212,7 +212,11 @@ export function PlaceGuideView({
               <SafeImage
                 src={photo?.url}
                 category={place.kind ?? place.category}
-                alt={t(photoShows(photo?.url)) ?? name}
+                alt={
+                  photo?.isAiIllustration
+                    ? t("AI-generated illustration of {name}", { name })
+                    : (t(photoShows(photo?.url)) ?? name)
+                }
                 width={1280}
                 height={853}
                 loading="eager"
@@ -220,7 +224,11 @@ export function PlaceGuideView({
                 onError={() => setImageFailed(true)}
                 className="aspect-[4/3] w-full rounded-2xl bg-sky-100 object-cover sm:aspect-[3/2]"
               />
-              {photo && !imageFailed && (photo.source || photo.author || photo.license) ? (
+              {photo && !imageFailed && photo.isAiIllustration ? (
+                <figcaption className="mt-2 text-caption text-slate-500">
+                  {t("AI-generated illustration · Not a real photo")}
+                </figcaption>
+              ) : photo && !imageFailed && (photo.source || photo.author || photo.license) ? (
                 <figcaption className="mt-2 text-caption text-slate-600">
                   {photoShows(photo.url) && `${t(photoShows(photo.url))}. `}
                   {t("Photo")}:{" "}

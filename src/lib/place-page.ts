@@ -5,7 +5,7 @@ import { getPlaceGuide, PLACE_GUIDES } from "@/lib/data/place-guides";
 import { PHOTOS } from "@/lib/data/place-guides/photos";
 import type { PlaceGuide } from "@/lib/data/place-guides/types";
 import { haversine } from "@/lib/live-navigation";
-import { isUsablePhoto, photoUrl, samePlace } from "@/lib/place-photos";
+import { isAiIllustration, isUsablePhoto, photoUrl, samePlace } from "@/lib/place-photos";
 import { currentSlug } from "@/lib/place-redirects";
 import { loadCatalogue } from "@/lib/supabase-places-service";
 
@@ -237,9 +237,10 @@ export interface PagePhoto {
   author?: string | undefined;
   license?: string | undefined;
   source: string;
+  isAiIllustration?: boolean | undefined;
 }
 
-/** The place's own photo with its credit. A photo whose source is unknown is not shown. */
+/** The place's own photo with its credit, or its bespoke AI illustration. Unknown sources are hidden. */
 export async function photoOf(
   place: Pick<Place, "image" | "photoCredit">,
   guide?: PlaceGuide,
@@ -248,6 +249,13 @@ export async function photoOf(
   if (guidePhoto) return guidePhoto;
   if (!isUsablePhoto(place.image)) return undefined;
   const url = photoUrl(place.image);
+  if (isAiIllustration(url)) {
+    return {
+      url,
+      source: "",
+      isAiIllustration: true,
+    };
+  }
   const file = commonsFile(url);
   if (place.photoCredit) {
     return {
