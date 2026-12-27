@@ -216,17 +216,11 @@ export function getCurrentAuthUser(): UserProfile | null {
   }
 }
 
+/** This browser's copy only. The account row is written by the server (/api/v1/user/sync). */
 export function setAuthSession(user: UserProfile) {
   if (typeof window !== "undefined") {
     localStorage.setItem("etn_auth_user", JSON.stringify(user));
     window.dispatchEvent(new CustomEvent("etn_auth_updated", { detail: user }));
-  }
-  try {
-    import("./supabase-database").then(({ SupabaseDatabaseRepository }) => {
-      SupabaseDatabaseRepository.upsertUserRecord(user);
-    });
-  } catch {
-    // Graceful silent database sync
   }
 }
 
