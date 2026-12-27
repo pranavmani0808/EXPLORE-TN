@@ -624,28 +624,6 @@ export class SupabaseDatabaseRepository {
   }
 
   // --- USER TABLE & RBAC MODULE (SUPABASE PRIMARY MEMORY) ---
-  static async upsertUserRecord(user: { id: string; name: string; email: string; avatar?: string; role: string; status?: string; rank?: string; districtCount?: number; xp?: number }): Promise<boolean> {
-    try {
-      const record = {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        avatar_url: user.avatar || "",
-        role: user.role,
-        status: user.status || "active",
-        updated_at: new Date().toISOString()
-      };
-      const { error } = await supabase.from('users').upsert([record], { onConflict: 'email' });
-      if (error) {
-        console.warn("[Supabase Primary Memory] user record upsert notice:", error.message);
-      }
-      return true;
-    } catch (err) {
-      console.warn("[Supabase Primary Memory] Error saving user record:", err);
-      return false;
-    }
-  }
-
   static async getUserRecord(idOrEmail: string): Promise<SupabaseUserRecord | null> {
     try {
       const { data, error } = await supabase
