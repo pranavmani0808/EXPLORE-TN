@@ -1,11 +1,15 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import React, { Suspense, createContext, lazy, useContext, useState, useEffect, useRef } from "react";
 import type { User } from "@supabase/supabase-js";
 import { X } from "lucide-react";
 import { supabase } from "./supabase-client";
 import { getCurrentAuthUser, subscribeToAuthChanges, setAuthSession, clearAuthSession, UserProfile } from "./auth-rbac";
 import { syncUserWithServer } from "./user-sync";
-import { SupabaseAuthCard } from "@/components/site/supabase-auth-card";
+import { hydrateExplorerActivity } from "./explorer-sync";
 import { toast } from "sonner";
+
+const SupabaseAuthCard = lazy(() =>
+  import("@/components/site/supabase-auth-card").then((m) => ({ default: m.SupabaseAuthCard })),
+);
 
 interface AuthGuardContextType {
   user: UserProfile | null;
@@ -117,6 +121,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     const next = returning && !serverRole ? returning : profile;
     setAuthSession(next);
     setUser(next);
+    void hydrateExplorerActivity(next.id);
     await handleAuthSuccess(next);
   };
 
@@ -240,13 +245,15 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
             >
               <X className="size-4" />
             </button>
-            <SupabaseAuthCard
-              initialMode={modalMode}
-              headingLevel="h2"
-              promptMessage={modalPrompt}
-              redirectPath={typeof window !== "undefined" ? window.location.pathname + window.location.search : "/"}
-              onSuccess={() => setModalOpen(false)}
-            />
+            <Suspense fallback={<div className="h-64 rounded-2xl bg-white p-6 text-center text-sm text-slate-500">Loading sign-in…</div>}>
+              <SupabaseAuthCard
+                initialMode={modalMode}
+                headingLevel="h2"
+                promptMessage={modalPrompt}
+                redirectPath={typeof window !== "undefined" ? window.location.pathname + window.location.search : "/"}
+                onSuccess={() => setModalOpen(false)}
+              />
+            </Suspense>
           </div>
         </div>
       )}

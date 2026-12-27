@@ -34,6 +34,12 @@ export interface ExplorerStats {
 }
 
 import { getCurrentAuthUser } from "./auth-rbac";
+import {
+  SAVED_PLACES_UPDATED_EVENT,
+  deleteSavedPlaceFromSupabase,
+  getSyncedDistrictVisits,
+  syncSavedPlaceToSupabase,
+} from "./explorer-sync";
 
 function getUserStorageKey(baseKey: string): string {
   if (typeof window === "undefined") return baseKey;
@@ -66,7 +72,11 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   if (current.some((p) => p.id === item.id || (item.slug && p.slug === item.slug))) return;
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
+  const user = getCurrentAuthUser();
+  if (user?.id) {
+    void syncSavedPlaceToSupabase(user.id, item);
+  }
 }
 
 export function isPlaceSaved(idOrSlug: string): boolean {
@@ -98,9 +108,14 @@ export function removeSavedPlace(id: string) {
   if (typeof window === "undefined") return;
   const key = getUserStorageKey("etn_saved_places");
   const current = getSavedPlaces();
-  const updated = current.filter((p) => p.id !== id);
+  const target = current.find((p) => p.id === id || p.slug === id);
+  const updated = current.filter((p) => p.id !== id && p.slug !== id);
   localStorage.setItem(key, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
+  const user = getCurrentAuthUser();
+  if (user?.id) {
+    void deleteSavedPlaceFromSupabase(user.id, target ? placeHrefSlug(target) : id);
+  }
 }
 
 export function getSavedRoutes(): SavedRouteItem[] {
@@ -136,10 +151,11 @@ export function removeSavedRoute(id: string) {
 export function getExplorerGamificationStats(): ExplorerStats {
   const savedPlaces = getSavedPlaces();
   const savedRoutes = getSavedRoutes();
+  const user = getCurrentAuthUser();
 
   const placesVisited = savedPlaces.length;
-  
-  const districtsSet = new Set<string>();
+
+  const districtsSet = new Set<string>(getSyncedDistrictVisits(user?.id));
   savedPlaces.forEach((p) => {
     if (p.district) districtsSet.add(p.district.trim().toLowerCase());
   });

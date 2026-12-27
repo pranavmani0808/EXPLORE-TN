@@ -48,7 +48,19 @@ export default defineConfig({
         build: {
           // Sentry reads these to show our own code in error reports. The repository is public, so they reveal nothing new.
           sourcemap: true,
-          rolldownOptions: { output: { codeSplitting: true } },
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [
+                  { name: "vendor-react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
+                  { name: "vendor-tanstack", test: /[\\/]node_modules[\\/]@tanstack[\\/]/, priority: 25 },
+                  { name: "vendor-supabase", test: /[\\/]node_modules[\\/]@supabase[\\/]/, priority: 20 },
+                  { name: "vendor-motion", test: /[\\/]node_modules[\\/](motion|framer-motion|gsap|lenis)[\\/]/, priority: 15 },
+                  { name: "vendor-radix", test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)[\\/]/, priority: 10 },
+                ],
+              },
+            },
+          },
           rollupOptions: { output: { inlineDynamicImports: false } },
         },
       },

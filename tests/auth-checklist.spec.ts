@@ -68,4 +68,37 @@ test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
     await page.goto("/admin", { waitUntil: "domcontentloaded" });
     await page.waitForURL(/\/(login|sign-in)/, { timeout: 10000 });
   });
+
+  test("7. /auth/callback blocks external next URLs and handles auth error state cleanly", async ({
+    page,
+  }) => {
+    await page.goto("/auth/callback?next=//evil.example.com", { waitUntil: "domcontentloaded" });
+    await page.waitForURL(/^https?:\/\/[^/]+\/$/, { timeout: 10000 });
+    expect(page.url()).not.toContain("evil.example.com");
+
+    await page.goto("/auth/callback?error_description=Access%20denied", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.getByRole("heading", { name: /Sign-in link failed/i })).toBeVisible({
+      timeout: 10000,
+    });
+    await expect(page.getByRole("link", { name: /Back to Sign In/i })).toHaveAttribute(
+      "href",
+      "/sign-in",
+    );
+  });
+
+  test("8. BeenHere check-in on place pages prompts Supabase Auth modal when signed out", async ({
+    page,
+  }) => {
+    await page.goto("/place/meenakshi-temple", { waitUntil: "load" });
+    const beenHereBtn = page.getByRole("button", { name: /I have been here/i });
+    const authDialog = page.getByRole("dialog", { name: /ExploreTN Authentication/i });
+    await expect(beenHereBtn).toBeVisible({ timeout: 10000 });
+    await expect(async () => {
+      await beenHereBtn.click();
+      await expect(authDialog).toBeVisible({ timeout: 1500 });
+    }).toPass({ timeout: 10000 });
+    await expect(authDialog.getByText(/Sign in to log your visit/i)).toBeVisible({ timeout: 10000 });
+  });
 });

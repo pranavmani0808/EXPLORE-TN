@@ -1,9 +1,14 @@
 import { useT } from "@/hooks/use-lang";
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import { WifiOff, AlertTriangle, CheckCircle2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
-import { ExplorerOnboardingModal } from "@/components/site/explorer-onboarding-modal";
 import { getCurrentAuthUser, subscribeToAuthChanges } from "@/lib/auth-rbac";
+
+const ExplorerOnboardingModal = lazy(() =>
+  import("@/components/site/explorer-onboarding-modal").then((m) => ({
+    default: m.ExplorerOnboardingModal,
+  })),
+);
 
 export function UxStateListeners() {
   const t = useT();
@@ -61,13 +66,17 @@ export function UxStateListeners() {
 
   return (
     <>
-      <ExplorerOnboardingModal
-        isOpen={onboardingOpen}
-        onClose={() => {
-          localStorage.setItem("etn_onboarding_completed", "true");
-          setOnboardingOpen(false);
-        }}
-      />
+      {onboardingOpen && (
+        <Suspense>
+          <ExplorerOnboardingModal
+            isOpen={onboardingOpen}
+            onClose={() => {
+              localStorage.setItem("etn_onboarding_completed", "true");
+              setOnboardingOpen(false);
+            }}
+          />
+        </Suspense>
+      )}
 
       {isOffline && (
         <div className="fixed top-0 left-0 right-0 z-[100] bg-amber-600 text-white text-xs py-1.5 px-4 font-medium flex items-center justify-center gap-2 shadow-md font-sans">

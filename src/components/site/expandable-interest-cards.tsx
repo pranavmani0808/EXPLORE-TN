@@ -2,13 +2,11 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Sparkles } from "lucide-react";
 import { SafeImage } from "@/components/ui/safe-image";
-import { getPlace } from "@/data/places";
 import { useT } from "@/hooks/use-lang";
 import { titleCase } from "@/lib/find-destination";
-import { isUsablePhoto } from "@/lib/place-photos";
-import type { RoadTrail, TrailStop } from "@/lib/data/trails";
+import type { RoadTrail, TrailStop } from "@/lib/data/road-trails";
 
-const stopName = (s: TrailStop) => getPlace(s.slug)?.name ?? titleCase(s.slug.replace(/-/g, " "));
+const stopName = (s: TrailStop) => s.name ?? titleCase(s.slug.replace(/-/g, " "));
 
 export function ExpandableTrailCard({ trail }: { trail: RoadTrail }) {
   const t = useT();
@@ -26,7 +24,7 @@ export function ExpandableTrailCard({ trail }: { trail: RoadTrail }) {
       {/* Top Image Card */}
       <div className="relative w-full aspect-[16/11] rounded-[20px] overflow-hidden bg-slate-900 shadow-sm">
         <SafeImage
-          src={trail.stops.map((s) => getPlace(s.slug)?.image).find((url) => isUsablePhoto(url))}
+          src={trail.coverImage}
           alt={t(trail.title)}
           category="routes"
           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

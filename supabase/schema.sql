@@ -75,6 +75,31 @@ CREATE TABLE IF NOT EXISTS user_district_visits (
   UNIQUE (user_id, district)
 );
 
+-- 1d-2. user_saved_places — user bookmarked places
+CREATE TABLE IF NOT EXISTS user_saved_places (
+  user_id      UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  slug         TEXT NOT NULL,
+  name         TEXT NOT NULL,
+  category     TEXT,
+  district     TEXT,
+  image_url    TEXT,
+  saved_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, slug)
+);
+
+-- 1d-3. user_place_visits — per-place Explorer Passport check-ins
+CREATE TABLE IF NOT EXISTS user_place_visits (
+  id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id             UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  place_slug          TEXT NOT NULL,
+  place_name          TEXT NOT NULL,
+  district            TEXT NOT NULL,
+  verification_method TEXT NOT NULL DEFAULT 'Manual Explorer Log'
+                        CHECK (verification_method IN ('GPS Check-in', 'Manual Explorer Log')),
+  visited_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, place_slug)
+);
+
 -- 1e. saved_trips — user saved itineraries
 CREATE TABLE IF NOT EXISTS saved_trips (
   id            UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -247,6 +272,9 @@ ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_stats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE saved_trips ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_district_visits ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_saved_places ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_place_visits ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_queries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE place_suggestions ENABLE ROW LEVEL SECURITY;
@@ -287,4 +315,4 @@ CREATE POLICY "users_insert_own_reviews" ON user_reviews FOR INSERT WITH CHECK (
 -- ============================================================
 SELECT 'ExploreTN schema created successfully — ' || count(*)::text || ' tables' AS result
 FROM information_schema.tables
-WHERE table_schema = 'public' AND table_name IN ('places','users','user_profiles','user_stats','user_district_visits','saved_trips','user_reviews','user_queries','place_suggestions','audit_logs','safety_alerts');
+WHERE table_schema = 'public' AND table_name IN ('places','users','user_profiles','user_stats','user_district_visits','user_saved_places','user_place_visits','saved_trips','user_reviews','user_queries','place_suggestions','audit_logs','safety_alerts');

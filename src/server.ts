@@ -801,6 +801,8 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       const ids = [...new Set([userId, ...(rows ?? []).map((row) => String(row.id))])]
       // Remove user-owned rows before scrubbing users so GDPR/DPDP deletion leaves no orphan records.
       const ownedCleanups: { table: string; column: string; emailColumn?: string }[] = [
+        { table: "user_saved_places", column: "user_id" },
+        { table: "user_place_visits", column: "user_id" },
         { table: "user_district_visits", column: "user_id" },
         { table: "saved_trips", column: "user_id" },
         { table: "user_reviews", column: "user_id" },

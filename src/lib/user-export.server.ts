@@ -19,6 +19,8 @@ interface OwnedTable {
 export const OWNED_TABLES: OwnedTable[] = [
   { table: "user_profiles", column: "user_id" },
   { table: "user_stats", column: "user_id" },
+  { table: "user_saved_places", column: "user_id" },
+  { table: "user_place_visits", column: "user_id" },
   { table: "user_district_visits", column: "user_id" },
   { table: "saved_trips", column: "user_id" },
   { table: "user_reviews", column: "user_id" },
@@ -41,6 +43,11 @@ async function readAll(query: () => any): Promise<Row[]> {
   }
 }
 
+const ORDER_COLUMN: Record<string, string> = {
+  network_reports: "reported_at",
+  user_saved_places: "slug",
+};
+
 export async function buildUserExport(db: SupabaseClient, userId: string, email: string) {
   const byId = await readAll(() => db.from("users").select("*").eq("id", userId).order("id"));
   const byEmail = await readAll(() => db.from("users").select("*").eq("email", email).order("id"));
@@ -49,7 +56,7 @@ export async function buildUserExport(db: SupabaseClient, userId: string, email:
 
   const tables: Record<string, Row[]> = { users: account };
   for (const { table, column, emailColumn, drop = [] } of OWNED_TABLES) {
-    const order = table === "network_reports" ? "reported_at" : "id";
+    const order = ORDER_COLUMN[table] ?? "id";
     const rows = await readAll(() => db.from(table).select("*").in(column, ids).order(order));
     if (emailColumn) {
       // Only rows nobody else owns: another signed-in user could have typed this email.

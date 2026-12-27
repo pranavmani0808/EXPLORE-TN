@@ -499,8 +499,12 @@ function BeenHere({ place, name }: { place: Place; name: string }) {
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    setVisited(userId ? getUserVisits(userId).some((v) => v.placeSlug === place.slug) : false);
+    const syncVisited = () =>
+      setVisited(userId ? getUserVisits(userId).some((v) => v.placeSlug === place.slug) : false);
+    syncVisited();
     setStatus("");
+    window.addEventListener("etn-user-visits-updated", syncVisited);
+    return () => window.removeEventListener("etn-user-visits-updated", syncVisited);
   }, [place.slug, userId]);
 
   const logVisit = () =>

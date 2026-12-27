@@ -1,11 +1,22 @@
 import assert from "node:assert/strict";
 import { pleasantMonths } from "../pleasant-months";
 import { DISTRICT_FACTS } from "./district-facts";
+import { DISTRICT_META } from "./district-hqs";
 import outlines from "./district-outlines.json";
 import { DISTRICT_DETAILS } from "./districts";
+import { ROAD_TRAILS } from "./road-trails";
+import { TRAILS } from "./trails";
 
 const slugs = DISTRICT_DETAILS.map((d) => d.slug).sort();
 assert.equal(slugs.length, 38);
+assert.deepEqual(
+  DISTRICT_META.map((d) => ({ slug: d.slug, hq: d.hq })).sort((a, b) => a.slug.localeCompare(b.slug)),
+  DISTRICT_DETAILS.map((d) => ({ slug: d.slug, hq: d.hq })).sort((a, b) => a.slug.localeCompare(b.slug)),
+);
+assert.equal(
+  ROAD_TRAILS.length,
+  TRAILS.filter((t) => t.kind === "road").length,
+);
 assert.deepEqual(Object.keys(DISTRICT_FACTS).sort(), slugs);
 assert.deepEqual(Object.keys(outlines).sort(), slugs);
 

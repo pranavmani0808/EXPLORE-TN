@@ -1,5 +1,6 @@
 import { addNotification, recordAuditLog } from "./audit-trail-store";
 import { getCurrentAuthUser } from "./auth-rbac";
+import { USER_VISITS_UPDATED_EVENT, syncPlaceVisitToSupabase } from "./explorer-sync";
 
 export interface PlaceVisit {
   id: string;
@@ -93,20 +94,20 @@ export function recordPlaceVisit(
   }
 
   const now = new Date();
-  const timeStr = `Today, ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-
   const newVisit: PlaceVisit = {
     id: `vst-${Date.now()}`,
     userId: user.id,
     placeSlug,
     placeName,
     district,
-    visitedAt: timeStr,
+    visitedAt: now.toISOString(),
     verificationMethod,
   };
 
   const updatedVisits = [newVisit, ...existingVisits];
   localStorage.setItem(STORAGE_KEYS.VISITS, JSON.stringify(updatedVisits));
+  window.dispatchEvent(new CustomEvent(USER_VISITS_UPDATED_EVENT, { detail: updatedVisits }));
+  void syncPlaceVisitToSupabase(user.id, newVisit);
 
   // Record analytics event
   recordAnalyticsEvent("VISIT_RECORDED", `Visited ${placeName} (${district})`);
