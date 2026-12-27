@@ -1,4 +1,4 @@
-import { SupabaseDatabaseRepository, SupabaseSavedTripRecord } from "./supabase-database";
+import { queueChange } from "./account-sync";
 
 export interface SavedTripPlan {
   id: string;
@@ -79,7 +79,7 @@ export function getGuestTripDraft(): SavedTripPlan | null {
 }
 
 /**
- * Saves a trip directly into user's account saved trips in Supabase Primary Database Memory
+ * Saves a trip to the signed-in user's account
  */
 export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan {
   const existingTrips = getUserSavedTrips(userId);
@@ -110,22 +110,7 @@ export function saveTripToUserAccount(plan: any, userId: string): SavedTripPlan 
     window.dispatchEvent(new CustomEvent(TRIPS_UPDATED_EVENT));
   }
 
-  // Write directly to Supabase Primary Database Memory
-  const dbRecord: SupabaseSavedTripRecord = {
-    id: savedItem.id,
-    user_id: userId,
-    title: savedItem.title,
-    ...(savedItem.summary !== undefined ? { summary: savedItem.summary } : {}),
-    origin: savedItem.origin,
-    destination: savedItem.destination,
-    days: savedItem.days,
-    stops: savedItem.stops,
-    total_distance_km: savedItem.totalDistanceKm,
-    total_duration_mins: savedItem.totalDurationMins,
-    ...(savedItem.routePolylinePoints !== undefined ? { route_polyline_points: savedItem.routePolylinePoints } : {}),
-    saved_at: savedItem.savedAt,
-  };
-  SupabaseDatabaseRepository.saveTripRecord(dbRecord);
+  queueChange("trips", userId, tripId, "save");
 
   return savedItem;
 }
@@ -141,7 +126,7 @@ export function syncGuestDraftToUserAccount(userId: string): SavedTripPlan | nul
 }
 
 /**
- * Returns saved trips list for a given user ID from Supabase Primary Database Memory
+ * This browser's copy of the user's trips; account-sync keeps it matching the account
  */
 export function getUserSavedTrips(userId: string): SavedTripPlan[] {
   if (typeof window === "undefined" || !userId) return [];
@@ -164,11 +149,13 @@ function writeUserTrips(userId: string, trips: SavedTripPlan[]) {
 export function updateUserTrip(userId: string, tripId: string, patch: Partial<SavedTripPlan>): SavedTripPlan[] {
   const trips = getUserSavedTrips(userId).map((t) => (t.id === tripId ? { ...t, ...patch } : t));
   writeUserTrips(userId, trips);
+  queueChange("trips", userId, tripId, "save");
   return trips;
 }
 
 export function deleteUserTrip(userId: string, tripId: string): SavedTripPlan[] {
   const trips = getUserSavedTrips(userId).filter((t) => t.id !== tripId);
   writeUserTrips(userId, trips);
+  queueChange("trips", userId, tripId, "remove");
   return trips;
 }

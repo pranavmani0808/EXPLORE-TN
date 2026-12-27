@@ -20,6 +20,7 @@ export const OWNED_TABLES: OwnedTable[] = [
   { table: "user_profiles", column: "user_id" },
   { table: "user_stats", column: "user_id" },
   { table: "user_district_visits", column: "user_id" },
+  { table: "saved_places", column: "user_id" },
   { table: "saved_trips", column: "user_id" },
   { table: "user_reviews", column: "user_id" },
   { table: "user_queries", column: "user_id", emailColumn: "user_email", drop: ["resolved_by"] },
@@ -35,6 +36,8 @@ async function readAll(query: () => any): Promise<Row[]> {
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await query().range(from, from + PAGE - 1);
     // A partial export would look complete, so any failure fails the whole request.
+    // PGRST205: the table does not exist yet (its migration has not run), so it holds nothing.
+    if (error?.code === "PGRST205") return rows;
     if (error) throw new Error(error.message);
     rows.push(...(data as Row[]));
     if (data.length < PAGE) return rows;
@@ -49,7 +52,8 @@ export async function buildUserExport(db: SupabaseClient, userId: string, email:
 
   const tables: Record<string, Row[]> = { users: account };
   for (const { table, column, emailColumn, drop = [] } of OWNED_TABLES) {
-    const order = table === "network_reports" ? "reported_at" : "id";
+    const order =
+      table === "network_reports" ? "reported_at" : table === "saved_places" ? "place_key" : "id";
     const rows = await readAll(() => db.from(table).select("*").in(column, ids).order(order));
     if (emailColumn) {
       // Only rows nobody else owns: another signed-in user could have typed this email.

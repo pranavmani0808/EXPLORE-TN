@@ -90,8 +90,21 @@ CREATE TABLE IF NOT EXISTS saved_trips (
   notes         TEXT,
   budget        TEXT,
   is_public     BOOLEAN DEFAULT FALSE,
+  plan_id       TEXT,   -- the site's own trip id
+  plan          JSONB,  -- the whole planner trip
   created_at    TIMESTAMPTZ DEFAULT NOW(),
-  updated_at    TIMESTAMPTZ DEFAULT NOW()
+  updated_at    TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE (user_id, plan_id)
+);
+
+-- 1e2. saved_places: places a user bookmarked
+CREATE TABLE IF NOT EXISTS saved_places (
+  user_id       UUID NOT NULL REFERENCES users(id) ON UPDATE CASCADE ON DELETE CASCADE,
+  place_key     TEXT NOT NULL,
+  item          JSONB NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, place_key)
 );
 
 -- 1f. user_reviews — reviews written by users
@@ -247,6 +260,7 @@ ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_stats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE saved_trips ENABLE ROW LEVEL SECURITY;
+ALTER TABLE saved_places ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_reviews ENABLE ROW LEVEL SECURITY;
 ALTER TABLE user_queries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE place_suggestions ENABLE ROW LEVEL SECURITY;
@@ -273,6 +287,13 @@ CREATE POLICY "users_read_own_trips" ON saved_trips FOR SELECT USING (auth.uid()
 
 DROP POLICY IF EXISTS "users_insert_own_trips" ON saved_trips;
 CREATE POLICY "users_insert_own_trips" ON saved_trips FOR INSERT WITH CHECK (auth.uid()::text = user_id::text);
+
+DROP POLICY IF EXISTS users_manage_own_saved_places ON saved_places;
+CREATE POLICY users_manage_own_saved_places ON saved_places FOR ALL TO authenticated
+  USING (((SELECT auth.jwt()) ->> 'sub') = user_id::text)
+  WITH CHECK (((SELECT auth.jwt()) ->> 'sub') = user_id::text);
+REVOKE ALL ON saved_places FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON saved_places TO authenticated;
 
 DROP POLICY IF EXISTS "users_read_own_reviews" ON user_reviews;
 CREATE POLICY "users_read_own_reviews" ON user_reviews FOR SELECT USING (auth.uid()::text = user_id::text);
