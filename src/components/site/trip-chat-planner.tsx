@@ -41,7 +41,8 @@ import {
   type UnderstandResult,
 } from "@/lib/ai/trip-planner-ai-browser";
 import { GUEST_PLANS_PER_DAY } from "@/lib/ai/trip-planner-ai.shared";
-import { useDayText, useLang, useT } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
+import { useDayText } from "@/hooks/use-day-text";
 import {
   getUserSavedTrips,
   saveGuestTripDraft,

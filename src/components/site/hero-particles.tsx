@@ -9,12 +9,17 @@ export function HeroParticles({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     const host = hostRef.current;
-    if (!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    if (!host || saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let disposed = false;
     let cleanup = () => {};
+    let idleId: number | undefined;
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
 
-    import("three").then((THREE) => {
+    const startParticles = () => {
+      if (disposed) return;
+      import("three").then((THREE) => {
       if (disposed) return;
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -114,10 +119,21 @@ export function HeroParticles({ className = "" }: { className?: string }) {
         renderer.dispose();
         renderer.domElement.remove();
       };
-    });
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(startParticles, { timeout: 600 });
+    } else {
+      fallbackTimer = setTimeout(startParticles, 200);
+    }
 
     return () => {
       disposed = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
       cleanup();
     };
   }, []);

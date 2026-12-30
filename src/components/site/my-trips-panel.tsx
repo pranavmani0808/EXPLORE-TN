@@ -1,4 +1,5 @@
-import { useDayText, useT } from "@/hooks/use-lang";
+import { useT } from "@/hooks/use-lang";
+import { useDayText } from "@/hooks/use-day-text";
 import { useEffect, useState } from "react";
 import { Trash2, CheckCircle2, CalendarDays, Route as RouteIcon, Sparkles } from "lucide-react";
 import { toast } from "sonner";

@@ -33,6 +33,11 @@ import { places } from "@/data/places";
 import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { getCurrentAuthUser, subscribeToAuthChanges, UserProfile, isAdminUser } from "@/lib/auth-rbac";
+import {
+  SAVED_PLACES_UPDATED_EVENT,
+  USER_VISITS_UPDATED_EVENT,
+  getSyncedDistrictVisits,
+} from "@/lib/explorer-sync";
 import { getUserVisits, getCommunityContributions, PlaceVisit } from "@/lib/explorer-activity";
 import {
   getSavedPlaces,
@@ -162,14 +167,22 @@ function ProfilePage() {
     const handleSavedPlacesUpdate = () => {
       setSavedPlaces(getSavedPlaces());
     };
-    window.addEventListener("etn-saved-places-updated", handleSavedPlacesUpdate);
+    const handleVisitsUpdate = () => {
+      if (activeUser) {
+        setVisits(getUserVisits(activeUser.id));
+      }
+    };
+    window.addEventListener(SAVED_PLACES_UPDATED_EVENT, handleSavedPlacesUpdate);
+    window.addEventListener(USER_VISITS_UPDATED_EVENT, handleVisitsUpdate);
 
     const unsubscribe = subscribeToAuthChanges((updatedUser) => {
       setCurrentUser(updatedUser);
       setSavedPlaces(getSavedPlaces());
+      setVisits(updatedUser ? getUserVisits(updatedUser.id) : []);
     });
     return () => {
-      window.removeEventListener("etn-saved-places-updated", handleSavedPlacesUpdate);
+      window.removeEventListener(SAVED_PLACES_UPDATED_EVENT, handleSavedPlacesUpdate);
+      window.removeEventListener(USER_VISITS_UPDATED_EVENT, handleVisitsUpdate);
       unsubscribe();
     };
   }, []);
@@ -205,7 +218,10 @@ function ProfilePage() {
 
   // Dynamic user stats derived ONLY from real user activity
   const placesVisited = visits.length;
-  const districtsExploredSet = new Set(visits.map((v) => v.district));
+  const districtsExploredSet = new Set([
+    ...visits.map((v) => v.district.trim().toLowerCase()),
+    ...getSyncedDistrictVisits(user.id),
+  ]);
   const districtsExploredCount = districtsExploredSet.size;
 
   const xpEarned = placesVisited * 50 + contributionsCount.photos * 30 + contributionsCount.reviews * 20;

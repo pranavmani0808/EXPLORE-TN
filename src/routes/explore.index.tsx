@@ -23,11 +23,10 @@ import { ExploreSpotCard } from "@/components/site/explore-spot-card";
 import { ExploreTripPanel } from "@/components/site/explore-trip-panel";
 import { Button } from "@/components/ui/button";
 import { useLang, useT } from "@/hooks/use-lang";
-import { getTrail, type RoadTrail } from "@/lib/data/trails";
+import { getRoadTrail, type RoadTrail } from "@/lib/data/road-trails";
 import { areasOf, filterSpots, useExploreSpots, type ExploreSpot } from "@/lib/explore-spots";
 import { exploreTarget, INTERESTS, type InterestKey } from "@/lib/interests";
 import { encodeStops } from "@/lib/live-navigation";
-import { loadTrailStops } from "@/lib/trail-stops";
 import { cn } from "@/lib/utils";
 
 const TRAILS = ["arupadai-veedu", "pancha-bhoota"] as const;
@@ -69,25 +68,31 @@ export const Route = createFileRoute("/explore/")({
       .join(",");
     return { ...(category && { category }), ...(trip && { trip }) };
   },
-  loader: async () => ({
-    trails: await Promise.all(
-      TRAILS.map(async (slug) => {
-        const stops = await loadTrailStops(getTrail(slug) as RoadTrail);
-        return stops.map((s): ExploreSpot => ({
-          slug: s.slug,
-          name: s.name,
-          nameTa: s.nameTa,
-          text: s.tagline ?? "",
-          image: s.image,
-          latitude: s.latitude,
-          longitude: s.longitude,
-          area: s.district,
-          state: s.state,
-          category: "temple",
-        }));
-      }),
-    ),
-  }),
+  loader: async () => {
+    const [{ getRoadTrail }, { loadTrailStops }] = await Promise.all([
+      import("@/lib/data/road-trails"),
+      import("@/lib/trail-stops"),
+    ]);
+    return {
+      trails: await Promise.all(
+        TRAILS.map(async (slug) => {
+          const stops = await loadTrailStops(getRoadTrail(slug) as RoadTrail);
+          return stops.map((s): ExploreSpot => ({
+            slug: s.slug,
+            name: s.name,
+            nameTa: s.nameTa,
+            text: s.tagline ?? "",
+            image: s.image,
+            latitude: s.latitude,
+            longitude: s.longitude,
+            area: s.district,
+            state: s.state,
+            category: "temple",
+          }));
+        }),
+      ),
+    };
+  },
   staleTime: 10 * 60_000,
   head: () => {
     const title = "Map Explorer: Tamil Nadu places by theme — ExploreTN";
@@ -117,7 +122,7 @@ function MapExplorerPage() {
   const [shown, setShown] = useState(PAGE);
 
   const trailIndex = TRAILS.findIndex((slug) => slug === category);
-  const trail = trailIndex >= 0 ? (getTrail(category) as RoadTrail) : undefined;
+  const trail = trailIndex >= 0 ? getRoadTrail(category) : undefined;
   const inCategory = useMemo(
     () =>
       trailIndex >= 0 ? trails[trailIndex] : spots && filterSpots(spots, { interest: category }),

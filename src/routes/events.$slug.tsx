@@ -21,7 +21,8 @@ import { breadcrumbs, eventLd } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/events/$slug")({
   loader: async ({ params }) => {
-    const event = await findEvent(params.slug);
+    const { findEvent: lookupEvent } = await import("@/lib/data/events-data");
+    const event = await lookupEvent(params.slug);
     if (!event) throw notFound();
     return { event };
   },

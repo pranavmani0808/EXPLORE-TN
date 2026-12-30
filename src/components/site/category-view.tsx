@@ -6,7 +6,7 @@ import { PlaceTile } from "@/components/site/place-tile";
 import { WorshipChips } from "@/components/site/worship-chips";
 import { useT } from "@/hooks/use-lang";
 import { CATEGORY_PAGES, groupByRegion, type CategoryPage } from "@/lib/category-pages";
-import { getDistrictBySlug, shortDistrictName } from "@/lib/data/districts";
+import { findDistrictMeta, shortDistrictName } from "@/lib/data/district-hqs";
 import type { Tile } from "@/lib/place-tiles";
 import { findWorship, type WorshipKey } from "@/lib/worship";
 
@@ -14,7 +14,7 @@ import { findWorship, type WorshipKey } from "@/lib/worship";
 const FEW = 9;
 
 const districtName = (slug: string) =>
-  shortDistrictName(getDistrictBySlug(slug)?.name ?? slug.replace(/-/g, " "));
+  shortDistrictName(findDistrictMeta(slug)?.name ?? slug.replace(/-/g, " "));
 
 /** The category page: a district filter at the side and the places under region headings, north to south. */
 export function CategoryView({
