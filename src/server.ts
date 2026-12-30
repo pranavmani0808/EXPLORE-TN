@@ -103,7 +103,13 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       const result = code
         ? await sb.auth.exchangeCodeForSession(code)
         : await sb.auth.verifyOtp({ token_hash: tokenHash!, type: otpType! });
-      const target = new URL(result.error ? `/sign-in?error=${encodeURIComponent(result.error.message)}` : safeNext, url.origin);
+      // The email was opened in another browser or on another phone, which has no key to finish with.
+      // Supabase has already confirmed the address by then.
+      const message =
+        result.error?.code === "pkce_code_verifier_not_found"
+          ? "This link was opened in a different browser. If you just signed up, your email is now confirmed: sign in with your password. Otherwise, ask for a new link here."
+          : result.error?.message;
+      const target = new URL(message ? `/sign-in?error=${encodeURIComponent(message)}` : safeNext, url.origin);
       redirectHeaders.set("Location", target.toString());
       return new Response(null, { status: 302, headers: redirectHeaders });
     }
