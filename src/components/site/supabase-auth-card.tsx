@@ -150,7 +150,14 @@ export function SupabaseAuthCard({
       setBusy(false);
     } catch (err: unknown) {
       setBusy(false);
-      setErrorMsg(err instanceof Error ? err.message : "Authentication failed. Please try again.");
+      const code = (err as { code?: string } | null)?.code;
+      setErrorMsg(
+        code === "user_banned"
+          ? "This account is suspended. Contact support if you think this is a mistake."
+          : err instanceof Error
+            ? err.message
+            : "Authentication failed. Please try again.",
+      );
     }
   };
 
