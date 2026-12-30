@@ -148,7 +148,7 @@ function ProfilePage() {
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
     const { error } = await supabase.auth.resetPasswordForEmail(emailToUse, {
-      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/settings?tab=security")}`,
+      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
     });
     setIsSendingResetEmail(false);
     setResetEmailStatus(
