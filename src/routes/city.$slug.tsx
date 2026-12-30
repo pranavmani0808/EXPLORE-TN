@@ -2,12 +2,12 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { CityGuideView } from "@/components/site/city-guide-view";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
-import { findCity } from "@/lib/data/city-guides";
 import { SITE_URL } from "@/lib/site-url";
 import { breadcrumbs, ldJson } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/city/$slug")({
   loader: async ({ params }) => {
+    const { findCity } = await import("@/lib/data/city-guides");
     const guide = findCity(params.slug);
     if (!guide) throw notFound();
     if (guide.slug !== params.slug)

@@ -3,7 +3,7 @@ import { AppShell } from "@/components/site/app-shell";
 import { CategoryView } from "@/components/site/category-view";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { findCategoryPage } from "@/lib/category-pages";
-import { getDistrictBySlug, shortDistrictName } from "@/lib/data/districts";
+import { findDistrictMeta, shortDistrictName } from "@/lib/data/district-hqs";
 import { breadcrumbs, itemList } from "@/lib/structured-data";
 import { findWorship, type WorshipKey } from "@/lib/worship";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/category/$slug")({
   validateSearch: (
     search: Record<string, unknown>,
   ): { district?: string | undefined; worship?: WorshipKey | undefined } => {
-    const district = getDistrictBySlug(String(search["district"] ?? ""))?.slug;
+    const district = findDistrictMeta(String(search["district"] ?? ""))?.slug;
     const worship = findWorship(String(search["worship"] ?? ""))?.key;
     return { ...(district && { district }), ...(worship && { worship }) };
   },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/category/$slug")({
   head: ({ loaderData, match }) => {
     if (!loaderData) return notFoundHead("Page not found");
     const page = findCategoryPage(loaderData.slug)!;
-    const district = getDistrictBySlug(match.search.district ?? "");
+    const district = findDistrictMeta(match.search.district ?? "");
     const where = district ? shortDistrictName(district.name) : "Tamil Nadu";
     const title = `${page.title} in ${where}`;
     const tiles = loaderData.tiles.filter((t) => !district || t.district === district.slug);

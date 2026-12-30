@@ -5,8 +5,6 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { format } from "date-fns";
-import { ta } from "date-fns/locale/ta";
 import { loadTamil, taText } from "@/lib/ta-dict";
 
 export type Lang = "en" | "ta";
@@ -69,11 +67,4 @@ export function useT() {
     },
     [lang],
   );
-}
-
-/** Writes a date with a date-fns pattern, with Tamil day and month names in Tamil mode. */
-export function useDayText() {
-  const { lang } = useLang();
-  return (date: Date, pattern: string) =>
-    lang === "ta" ? format(date, pattern, { locale: ta }) : format(date, pattern);
 }

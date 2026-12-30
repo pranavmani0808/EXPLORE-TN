@@ -1,4 +1,4 @@
-import type { FormEvent, ReactNode } from "react";
+import { lazy, Suspense, type FormEvent, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import {
@@ -20,17 +20,18 @@ import { AppShell } from "@/components/site/app-shell";
 import { ExpandableTrailCard } from "@/components/site/expandable-interest-cards";
 import { FaqSection } from "@/components/site/faq-section";
 import { HeroParticles } from "@/components/site/hero-particles";
-import { HomeMap } from "@/components/site/home-map";
+const HomeMap = lazy(() =>
+  import("@/components/site/home-map").then((m) => ({ default: m.HomeMap })),
+);
 import { PeakTravelGuide } from "@/components/site/peak-travel-guide";
 import {
   AttractionsYouCantMissSection,
   ThingsToDoSection,
 } from "@/components/site/things-to-do-section";
 import { SafeImage } from "@/components/ui/safe-image";
-import { getPlace } from "@/data/places";
 import { useLang, useT } from "@/hooks/use-lang";
-import { DISTRICT_DETAILS } from "@/lib/data/districts";
-import { getTrail, type RoadTrail } from "@/lib/data/trails";
+import { DISTRICT_HQS } from "@/lib/data/district-hqs";
+import { getRoadTrail, type RoadTrail } from "@/lib/data/road-trails";
 import { encodeStops } from "@/lib/live-navigation";
 import { findInterest, type InterestKey } from "@/lib/interests";
 import { FAQS } from "@/lib/faqs";
@@ -124,6 +125,8 @@ const FEATURED = [
     slug: "meenakshi-amman-temple",
     text: "The temple of Goddess Meenakshi and Lord Sundareswarar at the centre of Madurai. The old city grew around it.",
     name: "Meenakshi Amman Temple",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/1280px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     area: "Madurai",
     kind: "Temples",
     size: "md:col-span-8 md:row-span-2 min-h-[460px]",
@@ -132,6 +135,8 @@ const FEATURED = [
     slug: "kodaikanal-lake",
     text: "Star-shaped artificial lake with shola forest around it.",
     name: "Kodaikanal Lake",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kodaikanal_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     area: "Dindigul",
     kind: "Hills",
     size: "md:col-span-4 min-h-[220px]",
@@ -140,6 +145,8 @@ const FEATURED = [
     slug: "hogenakkal-falls",
     text: "Kaveri river waterfalls on the Karnataka border, known for coracle boat rides.",
     name: "Hogenakkal Falls",
+    image:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Hogenakkal_Falls_Close.jpg/1280px-Hogenakkal_Falls_Close.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     area: "Dharmapuri",
     kind: "Waterfalls",
     size: "md:col-span-4 min-h-[220px]",
@@ -216,7 +223,7 @@ const HOME_TRAILS = [
   "pancha-bhoota",
   "kolli-hills-70-hairpins",
   "coromandel-coastal",
-].map((slug) => getTrail(slug) as RoadTrail);
+].map((slug) => getRoadTrail(slug) as RoadTrail);
 
 const SECTION = "mx-auto max-w-6xl px-4 py-8 sm:px-6";
 const MORE =
@@ -312,8 +319,8 @@ function Hero() {
               className="h-11 w-full min-w-0 bg-transparent px-2 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none"
             />
             <datalist id="hero-towns">
-              {DISTRICT_DETAILS.map((d) => (
-                <option key={d.slug} value={t(d.hq)} />
+              {DISTRICT_HQS.map((hq) => (
+                <option key={hq} value={t(hq)} />
               ))}
             </datalist>
             <button
@@ -425,7 +432,7 @@ function Featured() {
             className={`group relative flex flex-col justify-between card-depth overflow-hidden rounded-3xl border border-slate-700/60 p-6 text-white hover:border-sky-400/80 ${f.size}`}
           >
             <SafeImage
-              src={f.image ?? getPlace(f.slug)?.image}
+              src={f.image}
               alt=""
               width={1280}
               height={800}
@@ -553,7 +560,16 @@ function MapPreview() {
           </Link>
         }
       />
-      <HomeMap />
+      <Suspense
+        fallback={
+          <div
+            className="h-[580px] sm:h-[660px] w-full rounded-4xl border border-slate-800 bg-slate-950"
+            aria-hidden
+          />
+        }
+      >
+        <HomeMap />
+      </Suspense>
     </section>
   );
 }

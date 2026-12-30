@@ -66,4 +66,17 @@ test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
     await page.goto("/admin", { waitUntil: "domcontentloaded" });
     await page.waitForURL(/\/(login|sign-in)/, { timeout: 10000 });
   });
+
+  test("7. BeenHere check-in on place pages asks for sign-in when signed out", async ({
+    page,
+  }) => {
+    await page.goto("/place/meenakshi-temple", { waitUntil: "load" });
+    const beenHereBtn = page.getByRole("button", { name: /I have been here/i });
+    const prompt = page.getByText(/Sign in to log your visit/i).first();
+    await expect(beenHereBtn).toBeVisible({ timeout: 10000 });
+    await expect(async () => {
+      await beenHereBtn.click();
+      await expect(prompt).toBeVisible({ timeout: 1500 });
+    }).toPass({ timeout: 10000 });
+  });
 });

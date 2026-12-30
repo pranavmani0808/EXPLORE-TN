@@ -1,4 +1,5 @@
-import { useDayText, useLang, useT } from "@/hooks/use-lang";
+import { useLang, useT } from "@/hooks/use-lang";
+import { useDayText } from "@/hooks/use-day-text";
 import { useQuery } from "@tanstack/react-query";
 import { addDays, format } from "date-fns";
 import { Droplets, Navigation, Wind } from "lucide-react";

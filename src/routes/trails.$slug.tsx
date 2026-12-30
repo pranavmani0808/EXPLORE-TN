@@ -2,14 +2,17 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
 import { TrailView } from "@/components/site/trail-view";
-import { getTrail, MOVED_TRAILS } from "@/lib/data/trails";
-import { loadTrailStops } from "@/lib/trail-stops";
+import { MOVED_TRAILS } from "@/lib/data/road-trails";
 import { breadcrumbs, itemList } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/trails/$slug")({
   loader: async ({ params }) => {
     const moved = MOVED_TRAILS[params.slug];
     if (moved) throw redirect({ to: "/trails/$slug", params: { slug: moved }, statusCode: 301 });
+    const [{ getTrail }, { loadTrailStops }] = await Promise.all([
+      import("@/lib/data/trails"),
+      import("@/lib/trail-stops"),
+    ]);
     const trail = getTrail(params.slug);
     if (!trail) throw notFound();
     if (trail.kind === "rail") {

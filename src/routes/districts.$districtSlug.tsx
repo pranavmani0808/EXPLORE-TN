@@ -2,8 +2,6 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { DistrictView } from "@/components/site/district-view";
 import { NotFoundPage, notFoundHead } from "@/components/site/not-found-page";
-import { getDistrictBySlug } from "@/lib/data/districts";
-import { cityOfDistrict } from "@/lib/data/city-guides";
 import { taFor } from "@/lib/localize";
 import { hasRealPhoto } from "@/lib/place-photos";
 import { SITE_URL } from "@/lib/site-url";
@@ -20,6 +18,10 @@ export const Route = createFileRoute("/districts/$districtSlug")({
     return tab ? { tab } : {};
   },
   loader: async ({ params }) => {
+    const [{ getDistrictBySlug }, { cityOfDistrict }] = await Promise.all([
+      import("@/lib/data/districts"),
+      import("@/lib/data/city-guides"),
+    ]);
     const district = getDistrictBySlug(params.districtSlug);
     if (!district) throw notFound();
     // One address per district: /districts/trichy goes to /districts/tiruchirappalli.
@@ -78,6 +80,8 @@ export const Route = createFileRoute("/districts/$districtSlug")({
       guides,
       slug: district.slug,
       name: district.name,
+      district: { ...district, spots },
+      city: cityOfDistrict(district.slug),
       spots,
     };
   },
@@ -125,19 +129,19 @@ export const Route = createFileRoute("/districts/$districtSlug")({
 });
 
 function DistrictPage() {
-  const { slug, spots, fill, guides, facts, intro, outline, photo, ta } = Route.useLoaderData();
+  const { slug, district, city, fill, guides, facts, intro, outline, photo, ta } = Route.useLoaderData();
   const { tab } = Route.useSearch();
   return (
     <AppShell>
       <DistrictView
         key={slug}
-        district={{ ...getDistrictBySlug(slug)!, spots }}
+        district={district}
         guides={guides}
         facts={facts}
         intro={intro}
         fill={fill}
         ta={ta}
-        city={cityOfDistrict(slug)}
+        city={city}
         outline={outline}
         photo={photo}
         scrollTo={tab}

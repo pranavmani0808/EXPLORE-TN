@@ -35,6 +35,7 @@ export interface ExplorerStats {
 
 import { queueChange, syncKey } from "./account-sync";
 import { getCurrentAuthUser } from "./auth-rbac";
+import { SAVED_PLACES_UPDATED_EVENT, getSyncedDistrictVisits } from "./explorer-sync";
 
 function getUserStorageKey(baseKey: string): string {
   if (typeof window === "undefined") return baseKey;
@@ -68,7 +69,7 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
   queueChange("places", getCurrentAuthUser()?.id, syncKey("places", item), "save");
-  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
 }
 
 export function isPlaceSaved(idOrSlug: string): boolean {
@@ -100,12 +101,12 @@ export function removeSavedPlace(id: string) {
   if (typeof window === "undefined") return;
   const key = getUserStorageKey("etn_saved_places");
   const current = getSavedPlaces();
-  const updated = current.filter((p) => p.id !== id);
+  const updated = current.filter((p) => p.id !== id && p.slug !== id);
   localStorage.setItem(key, JSON.stringify(updated));
-  for (const place of current.filter((p) => p.id === id)) {
+  for (const place of current.filter((p) => p.id === id || p.slug === id)) {
     queueChange("places", getCurrentAuthUser()?.id, syncKey("places", place), "remove");
   }
-  window.dispatchEvent(new CustomEvent("etn-saved-places-updated", { detail: updated }));
+  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
 }
 
 export function getSavedRoutes(): SavedRouteItem[] {
@@ -141,10 +142,11 @@ export function removeSavedRoute(id: string) {
 export function getExplorerGamificationStats(): ExplorerStats {
   const savedPlaces = getSavedPlaces();
   const savedRoutes = getSavedRoutes();
+  const user = getCurrentAuthUser();
 
   const placesVisited = savedPlaces.length;
-  
-  const districtsSet = new Set<string>();
+
+  const districtsSet = new Set<string>(getSyncedDistrictVisits(user?.id));
   savedPlaces.forEach((p) => {
     if (p.district) districtsSet.add(p.district.trim().toLowerCase());
   });

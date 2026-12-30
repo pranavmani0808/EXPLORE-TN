@@ -19,6 +19,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit checks
+        run: |
+          for f in $(find src -name "*.check.ts" | sort); do
+            echo "Running $f"
+            npx tsx "$f"
+          done
       - name: Build
         run: npm run build
         env:
@@ -28,6 +36,27 @@ jobs:
           VITE_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
       - name: Dependency audit (fails on high or critical)
         run: npm audit --audit-level=high --omit=dev
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Playwright E2E smoke & auth checks
+        run: npx playwright test tests/auth-checklist.spec.ts tests/settings-password.spec.ts tests/admin/admin-rbac.spec.ts tests/user-audit-fixes.spec.ts tests/illustrations-and-credits.spec.ts tests/saved-sync.spec.ts tests/settings-tab.spec.ts
+        env:
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_ANON_KEY: ci-placeholder
+          # A made-up live-style key: a test key would redirect every page to Clerk.
+          VITE_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
+          CLERK_SECRET_KEY: ci-placeholder
 
   api:
     runs-on: ubuntu-latest

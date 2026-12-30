@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, useRef } from "r
 import { useClerk, useUser } from "@clerk/tanstack-react-start";
 import { getCurrentAuthUser, subscribeToAuthChanges, setAuthSession, clearAuthSession, UserProfile } from "./auth-rbac";
 import { syncUserWithServer } from "./user-sync";
+import { hydrateExplorerActivity } from "./explorer-sync";
 import { syncAccount, watchAccountSync } from "./account-sync";
 import { toast } from "sonner";
 
@@ -79,6 +80,7 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       const next = returning && !serverRole ? returning : profile;
       setAuthSession(next);
       setUser(next);
+      void hydrateExplorerActivity(next.id);
       await handleAuthSuccess(next);
       // Last, so a "save" that asked for sign-in is not undone by a copy already on the account.
       void syncAccount();

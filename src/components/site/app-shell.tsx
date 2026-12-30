@@ -1,11 +1,13 @@
-import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useScrollAnimations } from "@/components/site/gsap-provider";
 import { FloatingNav, MobileTabBar } from "@/components/site/floating-nav";
-import { SearchPanel } from "@/components/site/search-panel";
 import { cn } from "@/lib/utils";
 
 import { SiteFooter } from "@/components/site/site-footer";
 
+const SearchPanel = lazy(() =>
+  import("@/components/site/search-panel").then((m) => ({ default: m.SearchPanel })),
+);
 const SpotsWindow = lazy(() => import("@/components/site/spots-window"));
 
 export function AppShell({
@@ -21,6 +23,18 @@ export function AppShell({
   const [spotsOpen, setSpotsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollAnimations(rootRef);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
     <div
       ref={rootRef}
@@ -32,7 +46,11 @@ export function AppShell({
       )}
     >
       <FloatingNav onSearch={() => setSearchOpen(true)} onSpots={() => setSpotsOpen(true)} />
-      <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
+      {searchOpen && (
+        <Suspense>
+          <SearchPanel open={searchOpen} onOpenChange={setSearchOpen} />
+        </Suspense>
+      )}
       {spotsOpen && (
         <Suspense>
           <SpotsWindow onClose={() => setSpotsOpen(false)} />

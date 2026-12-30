@@ -2,6 +2,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const OWNED: { table: string; column: string; emailColumn?: string }[] = [
+  { table: "user_place_visits", column: "user_id" },
   { table: "user_district_visits", column: "user_id" },
   { table: "saved_places", column: "user_id" },
   { table: "saved_trips", column: "user_id" },
@@ -23,6 +24,8 @@ export async function deleteUserData(db: SupabaseClient, userId: string, email: 
 
   for (const { table, column, emailColumn } of OWNED) {
     const owned = await db.from(table).delete().in(column, ids);
+    // PGRST205: the table's migration has not run yet, so it holds nothing.
+    if (owned.error?.code === "PGRST205") continue;
     if (owned.error) throw new Error(`${table}: ${owned.error.message}`);
     if (emailColumn) {
       // Sent while signed out, with the same email address.
