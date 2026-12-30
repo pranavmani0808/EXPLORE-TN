@@ -1,7 +1,7 @@
 import React, { Suspense, createContext, lazy, useContext, useState, useEffect, useRef } from "react";
 import type { User } from "@supabase/supabase-js";
 import { X } from "lucide-react";
-import { supabase } from "./supabase-client";
+import { isLoginGone, supabase } from "./supabase-client";
 import { getCurrentAuthUser, subscribeToAuthChanges, setAuthSession, clearAuthSession, UserProfile } from "./auth-rbac";
 import { syncUserWithServer } from "./user-sync";
 import { hydrateExplorerActivity } from "./explorer-sync";
@@ -67,6 +67,16 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  // Forgets this browser's copy of a login that was deleted or ended elsewhere.
+  const dropDeadLogin = async () => {
+    syncedId.current = null;
+    clearAuthSession();
+    setUser(null);
+    setAuthUser(null);
+    await supabase.auth.signOut({ scope: "local" }).catch(() => null);
+    toast.info("You have been signed out. This login is no longer active.");
+  };
+
   const applySupabaseUser = async (sbUser: User | null) => {
     setAuthUser(sbUser);
     if (!sbUser) {
@@ -111,6 +121,10 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
       setUser(null);
       setAuthUser(null);
       await supabase.auth.signOut().catch(() => null);
+      return;
+    }
+    if (syncResult?.error && (await isLoginGone())) {
+      await dropDeadLogin();
       return;
     }
     const serverRole = syncResult?.user?.role;
@@ -175,6 +189,19 @@ export function AuthGuardProvider({ children }: { children: React.ReactNode }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // An open tab finds out when the visitor comes back to it.
+  const signedInId = authUser?.id;
+  useEffect(() => {
+    if (!signedInId) return;
+    const onVisible = async () => {
+      if (document.visibilityState !== "visible") return;
+      // Checked again after the wait: they may have signed out or switched account meanwhile.
+      if ((await isLoginGone()) && syncedId.current === signedInId) await dropDeadLogin();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [signedInId]);
 
   useEffect(() => {
     if (!modalOpen) return;

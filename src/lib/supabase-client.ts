@@ -41,6 +41,20 @@ export async function getSupabaseAccessToken(): Promise<string | null> {
 }
 
 /**
+ * True when Supabase Auth says this browser's login no longer exists: the account was deleted or its
+ * session was ended. The browser keeps its own copy for up to an hour, so it has to ask.
+ * A network or server fault is not an answer, so it returns false.
+ */
+export async function isLoginGone(): Promise<boolean> {
+  try {
+    const { error } = await supabase.auth.getUser();
+    return error?.name === "AuthSessionMissingError" || error?.status === 401 || error?.status === 403;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Create a Supabase client that uses the service-role key.
  * Only call this on the server (e.g., in API routes).
  */
