@@ -101,4 +101,29 @@ test.describe("ExploreTN Authentication & Account Lifecycle Checklist", () => {
     }).toPass({ timeout: 10000 });
     await expect(authDialog.getByText(/Sign in to log your visit/i)).toBeVisible({ timeout: 10000 });
   });
+
+  test("9. An email link opened in another browser explains what to do", async ({ page }) => {
+    await page.goto("/auth/callback?code=made-up&next=%2F", { waitUntil: "load" });
+    await page.waitForURL(/\/sign-in\?error=/, { timeout: 10000 });
+    await expect(page.getByText(/your email is now confirmed/i)).toBeVisible({ timeout: 10000 });
+  });
+
+  test("10. Google is offered only when Supabase has it switched on", async ({ page }) => {
+    let google = false;
+    await page.route("**/auth/v1/settings", (route) =>
+      route.fulfill({
+        headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
+        json: { external: { google } },
+      }),
+    );
+    const button = page.getByRole("button", { name: /Continue with Google/i });
+    const settled = page.waitForResponse("**/auth/v1/settings");
+    await page.goto("/sign-in", { waitUntil: "load" });
+    await settled;
+    await expect(page.getByLabel(/email/i).first()).toBeVisible();
+    await expect(button).toHaveCount(0);
+    google = true;
+    await page.reload({ waitUntil: "load" });
+    await expect(button).toBeVisible({ timeout: 10000 });
+  });
 });

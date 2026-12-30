@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Mail, Lock, Sparkles, ArrowRight, CheckCircle2, KeyRound, User as UserIcon } from "lucide-react";
-import { supabase } from "@/lib/supabase-client";
+import { supabase, supabaseAnonKey, supabaseUrl } from "@/lib/supabase-client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -33,6 +33,21 @@ export function SupabaseAuthCard({
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
+  const [googleOn, setGoogleOn] = useState(false);
+
+  // Offer Google only while it is switched on in Supabase; otherwise the button leads to an error page.
+  useEffect(() => {
+    let active = true;
+    fetch(`${supabaseUrl}/auth/v1/settings`, { headers: { apikey: supabaseAnonKey } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((settings: { external?: { google?: boolean } } | null) => {
+        if (active) setGoogleOn(settings?.external?.google === true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const origin = typeof window !== "undefined" ? window.location.origin : "https://explore-tn-ochre.vercel.app";
   const nextPath = getSafeNextPath(
@@ -59,7 +74,7 @@ export function SupabaseAuthCard({
         ? "We'll email you a one-click sign-in link — no password needed."
         : mode === "forgot"
           ? "Enter your account email to receive a password reset link."
-          : "Welcome back. Continue with Google, password, or a magic email link.";
+          : `Welcome back. Continue with ${googleOn ? "Google, " : ""}password, or a magic email link.`;
 
   const handleGoogleLogin = async () => {
     setErrorMsg(null);
@@ -179,7 +194,7 @@ export function SupabaseAuthCard({
         )}
       </div>
 
-      {(mode === "signIn" || mode === "signUp") && (
+      {googleOn && (mode === "signIn" || mode === "signUp") && (
         <>
           <button
             type="button"
