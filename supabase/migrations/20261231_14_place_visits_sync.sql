@@ -1,5 +1,5 @@
 -- Sync Explorer Passport visits across devices to Supabase
--- with strict per-user RLS ((select auth.uid())::text = user_id).
+-- with strict per-user RLS (((select auth.jwt()) ->> 'sub') = user_id).
 -- Saved places already sync through public.saved_places (20261231_13_account_saved_places_trips.sql).
 -- DO NOT APPLY automatically: review and apply only after explicit approval.
 
@@ -34,44 +34,44 @@ ALTER TABLE public.user_district_visits ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS users_read_own_place_visits ON public.user_place_visits;
 CREATE POLICY users_read_own_place_visits ON public.user_place_visits
   FOR SELECT TO authenticated
-  USING ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_insert_own_place_visits ON public.user_place_visits;
 CREATE POLICY users_insert_own_place_visits ON public.user_place_visits
   FOR INSERT TO authenticated
-  WITH CHECK ((select auth.uid())::text = user_id);
+  WITH CHECK (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_update_own_place_visits ON public.user_place_visits;
 CREATE POLICY users_update_own_place_visits ON public.user_place_visits
   FOR UPDATE TO authenticated
-  USING ((select auth.uid())::text = user_id)
-  WITH CHECK ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id)
+  WITH CHECK (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_delete_own_place_visits ON public.user_place_visits;
 CREATE POLICY users_delete_own_place_visits ON public.user_place_visits
   FOR DELETE TO authenticated
-  USING ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id);
 
 -- 2. user_district_visits RLS
 DROP POLICY IF EXISTS users_read_own_district_visits ON public.user_district_visits;
 CREATE POLICY users_read_own_district_visits ON public.user_district_visits
   FOR SELECT TO authenticated
-  USING ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_insert_own_district_visits ON public.user_district_visits;
 CREATE POLICY users_insert_own_district_visits ON public.user_district_visits
   FOR INSERT TO authenticated
-  WITH CHECK ((select auth.uid())::text = user_id);
+  WITH CHECK (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_update_own_district_visits ON public.user_district_visits;
 CREATE POLICY users_update_own_district_visits ON public.user_district_visits
   FOR UPDATE TO authenticated
-  USING ((select auth.uid())::text = user_id)
-  WITH CHECK ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id)
+  WITH CHECK (((select auth.jwt()) ->> 'sub') = user_id);
 
 DROP POLICY IF EXISTS users_delete_own_district_visits ON public.user_district_visits;
 CREATE POLICY users_delete_own_district_visits ON public.user_district_visits
   FOR DELETE TO authenticated
-  USING ((select auth.uid())::text = user_id);
+  USING (((select auth.jwt()) ->> 'sub') = user_id);
 
 COMMIT;
