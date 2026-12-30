@@ -1,5 +1,6 @@
 /** Removes everything the database holds about one account, then the account row itself. */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { LOGIN_ENTITY } from "./login-log.server";
 
 const OWNED: { table: string; column: string; emailColumn?: string }[] = [
   { table: "user_place_visits", column: "user_id" },
@@ -33,6 +34,10 @@ export async function deleteUserData(db: SupabaseClient, userId: string, email: 
       if (byEmail.error) throw new Error(`${table}: ${byEmail.error.message}`);
     }
   }
+
+  // Sign-in notes. Staff actions in the same table stay.
+  const logins = await db.from("audit_logs").delete().eq("entity_type", LOGIN_ENTITY).eq("entity_name", email);
+  if (logins.error) throw new Error(`audit_logs: ${logins.error.message}`);
 
   const account = await db.from("users").delete().in("id", ids);
   if (account.error) throw new Error(`users: ${account.error.message}`);

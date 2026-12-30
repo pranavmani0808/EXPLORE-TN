@@ -40,6 +40,8 @@ export function getSupabaseAdminClient(): SupabaseClient {
 export interface VerifiedSession {
   userId: string;
   email: string;
+  /** When this user last signed in (not refreshed), from Supabase Auth. */
+  signedInAt?: string;
 }
 
 export function getBearerToken(request: Request): string | null {
@@ -69,7 +71,7 @@ export async function verifySession(request: Request): Promise<VerifiedSession |
     const email = (user.email || "").toLowerCase();
     // Accounts can match older rows by email, so require a confirmed email.
     if (!email || (!user.email_confirmed_at && !user.confirmed_at)) return null;
-    return { userId: user.id, email };
+    return { userId: user.id, email, ...(user.last_sign_in_at && { signedInAt: user.last_sign_in_at }) };
   } catch {
     return null;
   }

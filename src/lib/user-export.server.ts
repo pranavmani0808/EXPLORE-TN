@@ -4,6 +4,7 @@
  * and on the verified email for the account row (older rows have a different id).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { LOGIN_ENTITY } from "./login-log.server";
 
 const PAGE = 1000;
 
@@ -74,5 +75,13 @@ export async function buildUserExport(db: SupabaseClient, userId: string, email:
       return copy;
     });
   }
+  tables["logins"] = await readAll(() =>
+    db
+      .from("audit_logs")
+      .select("action, entity_name, created_at")
+      .eq("entity_type", LOGIN_ENTITY)
+      .eq("entity_name", email)
+      .order("created_at"),
+  );
   return { exportedAt: new Date().toISOString(), userId, email, tables };
 }

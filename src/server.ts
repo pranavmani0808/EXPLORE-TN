@@ -32,6 +32,7 @@ import { handleCommunityPost } from "./lib/community.server";
 import { COMMUNITY_PATH } from "./lib/community";
 import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
 import { isBlocked } from "./lib/security/account-rows";
+import { recordLogin } from "./lib/login-log.server";
 import { buildUserExport } from "./lib/user-export.server";
 import { createRequestSupabaseClient } from "./lib/supabase-server";
 import type { EmailOtpType } from "@supabase/supabase-js";
@@ -263,7 +264,20 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         // Going on without the row would rewrite its role to "explorer".
         if (lookupError) throw new Error(lookupError.message);
 
-        if (existingUser && isBlocked(existingUser)) {
+        const refused = Boolean(existingUser && isBlocked(existingUser));
+        if (verified.signedInAt) {
+          // A failed note must not keep anyone out.
+          await recordLogin(supabaseAdmin, {
+            userId: verified.userId,
+            email,
+            signedInAt: verified.signedInAt,
+            role: existingUser?.role || "explorer",
+            firstLogin: !existingUser,
+            refused,
+          }).catch((err) => reportServerError(err, "user:login-log"));
+        }
+
+        if (refused) {
           return new Response(
             JSON.stringify({
               exists: true,

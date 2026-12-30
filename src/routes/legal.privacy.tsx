@@ -57,7 +57,7 @@ function PrivacyPolicyPage() {
             </h2>
             <p>{t("We collect minimal required information to deliver personalized trip itineraries and maps across Tamil Nadu:")}</p>
             <ul className="list-disc pl-5 space-y-2 mt-2 text-slate-600">
-              <li><strong className="font-medium text-slate-800">{t("Account Data:")}</strong> {t("Name, email address, profile picture (from your sign-in provider).")}</li>
+              <li><strong className="font-medium text-slate-800">{t("Account Data:")}</strong> {t("Name, email address, profile picture (from your sign-in provider), and the times you sign in.")}</li>
               <li><strong className="font-medium text-slate-800">{t("Location & Route Data:")}</strong> {t("Precise GPS location when using live navigation (only with explicit permission).")}</li>
               <li><strong className="font-medium text-slate-800">{t("Local Storage & Drafts:")}</strong> {t("Unsaved trip drafts stored on your device via cookies and localStorage.")}</li>
             </ul>

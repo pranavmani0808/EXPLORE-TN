@@ -34,6 +34,11 @@ const seed = () => ({
     { id: "user_b", email: "b@x.in" },
   ],
   saved_places: [{ user_id: "user_a" }, { user_id: "user_b" }],
+  audit_logs: [
+    { entity_type: "login", entity_name: "a@x.in" },
+    { entity_type: "login", entity_name: "b@x.in" },
+    { entity_type: "user", entity_name: "a@x.in" },
+  ],
   user_queries: [
     { user_id: "user_a", user_email: "a@x.in" },
     { user_id: null, user_email: "a@x.in" },
@@ -47,6 +52,11 @@ await deleteUserData(fakeDb(t), "user_a", "a@x.in");
 assert.deepEqual(t.users, [{ id: "user_b", email: "b@x.in" }]);
 assert.deepEqual(t.saved_places, [{ user_id: "user_b" }]);
 assert.deepEqual(t.user_queries, [{ user_id: "user_b", user_email: "a@x.in" }]);
+
+assert.deepEqual(t.audit_logs, [
+  { entity_type: "login", entity_name: "b@x.in" },
+  { entity_type: "user", entity_name: "a@x.in" },
+]);
 
 // An older row with another id is found by email.
 const old = { users: [{ id: "old-id", email: "a@x.in" }], user_stats: [{ user_id: "old-id" }] };
