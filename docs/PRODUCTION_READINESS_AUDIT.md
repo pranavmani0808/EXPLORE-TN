@@ -32,11 +32,11 @@
 - [x] **Performance advisors resolved:** Applied `20261229_security_perf_hardening.sql`; `unindexed_foreign_keys` (`0`), `auth_rls_initplan` (`0`, down from `9` WARN).
 - [x] **Data & schema integrity:** Deleted duplicate Kerala `mukurthi-national-park`, added unique index `places_slug_uidx`, backfilled verified Wikimedia Commons attribution on `7` places, and switched `periyakanal-waterfalls` to `/illustrations/falls.webp` (`public.places`: `1,511` rows, `0` unattributed Commons images).
 - [x] **Function search paths locked:** Set `search_path = ''` on `count_guest_plan`, `live_share_get`, `live_share_start`, `live_share_stop`, `live_share_update`, and `submit_community_post`.
-- [!] **External Supabase checks:** Verify Supabase **Authentication -> Third-Party Auth -> Clerk**, enable **Leaked Password Protection**, consider adding manual GPS surveys for the `6` rural places lacking Wikipedia/OSM coordinates, and run a backup/restore drill.
+- [!] **External Supabase checks:** Configure **Authentication -> Email confirmation, Leaked Password Protection, Google OAuth, Redirect URLs**, and custom SMTP (Brevo/Resend), consider adding manual GPS surveys for the `6` rural places lacking Wikipedia/OSM coordinates, and run a backup/restore drill.
 
 ## 5. DevOps, Security & Analytics
 
 - [x] **Vercel Web Analytics enabled:** Turned on `webAnalytics` for project `explore-tn` (`prj_jN4kkHCouDlfpaRmOCPA2qzRSWsJ`) via Vercel API and wired lazy `@vercel/analytics` `inject()` for production hostnames in `src/routes/__root.tsx`.
 - [!] **Production Vercel Environment Variables Required (Owner Dashboard):**
-  - Switch `VITE_CLERK_PUBLISHABLE_KEY` / `CLERK_SECRET_KEY` from Clerk dev instance to `pk_live_` / `sk_live_`.
+  - Configure Supabase Auth redirect URLs and custom SMTP in the Supabase Dashboard.
   - Optionally configure `VITE_SITE_URL`, `VITE_CONTACT_EMAIL`, `EXPLORETN_ADMIN_SIGNING_KEY`, `EXPLORETN_SECURITY_SECRET`, `NVIDIA_API_KEY`, `NVIDIA_MODEL`, and `UPSTASH_REDIS_REST_*`.

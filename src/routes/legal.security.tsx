@@ -51,7 +51,7 @@ function SecurityPolicyPage() {
         <div className="prose prose-invert max-w-none space-y-8 text-slate-700 text-sm leading-relaxed">
           <section className="bg-white p-6 rounded-xl border border-sky-100">
             <h2 className="text-xl font-bold text-slate-900 mb-3">{t("1. Security Architecture & Encryption")}</h2>
-            <p>{t("The site is served over HTTPS. Accounts are handled by Clerk and data is stored in Supabase, with row level security on user tables.")}</p>
+            <p>{t("The site is served over HTTPS. Accounts are handled by Supabase Auth and data is stored in Supabase, with row level security on user tables.")}</p>
           </section>
 
           <section className="bg-white p-6 rounded-xl border border-sky-100">

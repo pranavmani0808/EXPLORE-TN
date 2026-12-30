@@ -5,13 +5,13 @@
  * database answers. Each change is also queued here, sent to Supabase, and the account's
  * list is read back. Row level security limits every request to the signed-in user's rows.
  */
-import { getClerkSessionToken, supabase } from "./supabase-client";
+import { supabase } from "./supabase-client";
 
 export type SyncKind = "places" | "trips";
 type Item = Record<string, unknown>;
 
 export interface SyncRemote {
-  /** The signed-in Clerk user, or null when there is no usable session. */
+  /** The signed-in user, or null when there is no usable session. */
   userId(): Promise<string | null>;
   /** These throw on failure. */
   upsert(kind: SyncKind, userId: string, items: Item[]): Promise<void>;
@@ -121,10 +121,8 @@ async function syncKind(kind: SyncKind, userId: string, remote: SyncRemote) {
 
 const supabaseRemote: SyncRemote = {
   async userId() {
-    // Without a token Supabase would answer as an anonymous visitor.
-    if (!(await getClerkSessionToken())) return null;
-    const clerkWindow = window as unknown as { Clerk?: { user?: { id: string } | null } };
-    return clerkWindow.Clerk?.user?.id ?? null;
+    const { data } = await supabase.auth.getSession();
+    return data.session?.user.id ?? null;
   },
   async upsert(kind, userId, items) {
     const updated_at = new Date().toISOString();

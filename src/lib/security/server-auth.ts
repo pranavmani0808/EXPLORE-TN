@@ -1,18 +1,20 @@
 /**
  * Server-only authentication helpers for the ExploreTN API layer.
- * Verifies Clerk sessions presented by clients and resolves platform roles.
+ * Verifies Supabase Auth sessions (Authorization Bearer token or SSR session cookies)
+ * and resolves platform roles from public.users.
  *
- * NEVER import this module from client components: it requires the
- * Supabase service key and must stay in the server bundle only.
+ * NEVER import this module from client components: it uses the Supabase
+ * service-role key when performing admin lookups/mutations.
  */
-import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import { clerkClient } from "@clerk/tanstack-react-start/server";
+import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
+import { supabaseAnonKey, supabaseUrl } from "../supabase-client";
+import { createRequestSupabaseClient } from "../supabase-server";
 import { isBlocked } from "./account-rows";
 
 let adminClient: SupabaseClient | null = null;
 
 function getSupabaseUrl(): string | null {
-  return process.env["SUPABASE_URL"] || process.env["VITE_SUPABASE_URL"] || null;
+  return process.env["SUPABASE_URL"] || process.env["VITE_SUPABASE_URL"] || supabaseUrl || null;
 }
 
 /**
@@ -25,15 +27,14 @@ export function getSupabaseAdminClient(): SupabaseClient {
   const serviceKey = process.env["SUPABASE_SECRET_KEY"];
   if (!url || !serviceKey) {
     throw new Error(
-      "Supabase admin configuration missing. Set SUPABASE_URL and SUPABASE_SECRET_KEY in the server environment."
+      "Supabase admin configuration missing. Set SUPABASE_URL and SUPABASE_SECRET_KEY in the server environment.",
     );
   }
   if (adminClient) return adminClient;
   adminClient = createClient(url, serviceKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
-  const client: SupabaseClient = adminClient;
-  return client;
+  return adminClient;
 }
 
 export interface VerifiedSession {
@@ -47,43 +48,63 @@ export function getBearerToken(request: Request): string | null {
   return match?.[1]?.trim() || null;
 }
 
+async function resolveAuthenticatedUser(request: Request): Promise<User | null> {
+  const token = getBearerToken(request);
+  const client = createRequestSupabaseClient(request);
+  const { data, error } = token
+    ? await client.auth.getUser(token)
+    : await client.auth.getUser();
+  if (error || !data.user) return null;
+  return data.user;
+}
+
 /**
- * Validate the caller's Clerk session (Bearer token, or the Clerk session cookie).
- * The returned identity always comes from the verified token, never from the request body.
+ * Validate the caller's Supabase Auth session (Bearer token or SSR session cookies).
+ * The returned identity always comes from Supabase Auth, never from the request body.
  */
 export async function verifySession(request: Request): Promise<VerifiedSession | null> {
   try {
-    const client = clerkClient();
-    const state = await client.authenticateRequest(request);
-    const userId = state.toAuth()?.userId;
-    if (!state.isAuthenticated || !userId) return null;
-    const user = await client.users.getUser(userId);
-    // Accounts are matched to older rows by email, so only a verified address counts.
-    const primary = user.primaryEmailAddress;
-    if (primary?.verification?.status !== "verified") return null;
-    const email = primary.emailAddress.toLowerCase();
-    return { userId, email };
+    const user = await resolveAuthenticatedUser(request);
+    if (!user) return null;
+    const email = (user.email || "").toLowerCase();
+    // Accounts can match older rows by email, so require a confirmed email.
+    if (!email || (!user.email_confirmed_at && !user.confirmed_at)) return null;
+    return { userId: user.id, email };
   } catch {
     return null;
   }
 }
 
 /**
- * The signed-in Clerk user id (Bearer token or session cookie), or null. Lighter than
- * verifySession: no user lookup, for endpoints that only need someone to be signed in.
+ * The signed-in Supabase user id (Bearer token or SSR cookie), or null.
  */
 export async function verifySignedIn(request: Request): Promise<string | null> {
   try {
-    const state = await clerkClient().authenticateRequest(request);
-    return (state.isAuthenticated && state.toAuth()?.userId) || null;
+    const user = await resolveAuthenticatedUser(request);
+    return user?.id || null;
   } catch {
     return null;
   }
+}
+
+/**
+ * Create a caller-scoped Supabase client using either the request Bearer token
+ * or SSR session cookies so PostgREST/RPC sees auth.uid().
+ */
+export function getUserScopedSupabaseClient(request: Request, responseHeaders?: Headers): SupabaseClient {
+  const token = getBearerToken(request);
+  if (token) {
+    return createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+      global: { headers: { Authorization: `Bearer ${token}` } },
+    });
+  }
+  return createRequestSupabaseClient(request, responseHeaders);
 }
 
 /**
  * Resolve the platform role for a user from public.users.
- * Matches on the Clerk user id first, then falls back to email for legacy rows
+ * Matches on user id first, then falls back to email for legacy rows
  * that were created with other ids. A suspended account has no role.
  */
 export async function getUserRole(userId: string, email?: string): Promise<string | null> {
@@ -104,9 +125,9 @@ export async function getUserRole(userId: string, email?: string): Promise<strin
 export function unauthorized(): Response {
   return new Response(
     JSON.stringify({
-      error: "Authentication required. Sign in and send the Clerk session token as a Bearer header.",
+      error: "Authentication required. Sign in to continue.",
     }),
-    { status: 401, headers: { "Content-Type": "application/json", "WWW-Authenticate": "Bearer" } }
+    { status: 401, headers: { "Content-Type": "application/json", "WWW-Authenticate": "Bearer" } },
   );
 }
 
@@ -122,7 +143,7 @@ export type AdminGuardResult =
   | { ok: false; response: Response };
 
 /**
- * Guard for administrator-only endpoints: verifies the caller's Clerk
+ * Guard for administrator-only endpoints: verifies the caller's Supabase Auth
  * session and confirms their role in public.users.
  */
 export async function requireAdmin(request: Request): Promise<AdminGuardResult> {

@@ -2,7 +2,6 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { reportServerError } from "./lib/sentry.server";
-import { clerkMiddleware } from "@clerk/tanstack-react-start/server";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -28,5 +27,5 @@ const csrfMiddleware = createCsrfMiddleware({
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [errorMiddleware, csrfMiddleware, clerkMiddleware()],
+  requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

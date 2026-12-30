@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { authenticateAsExplorer } from "./admin/admin-fixtures";
 
-test.describe("Account Settings — Signed-Out & Clerk Guard Tests", () => {
+test.describe("Account Settings — Signed-Out & Auth Guard Tests", () => {
   test.beforeEach(async ({ page }) => {
     await authenticateAsExplorer(page);
   });
 
-  test("loads /settings and gates credential management when signed out of Clerk", async ({ page }) => {
+  test("loads /settings and gates credential management when signed out of Supabase Auth", async ({ page }) => {
     await page.goto("/settings", { waitUntil: "domcontentloaded" });
 
     await expect(page.getByRole("heading", { level: 1, name: "Settings" })).toBeVisible({ timeout: 10000 });

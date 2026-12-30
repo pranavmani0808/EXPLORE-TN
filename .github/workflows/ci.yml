@@ -33,7 +33,6 @@ jobs:
           # Placeholder public values so the build can run; real ones live in Vercel.
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder
-          VITE_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
       - name: Dependency audit (fails on high or critical)
         run: npm audit --audit-level=high --omit=dev
 
@@ -54,9 +53,6 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder
-          # A made-up live-style key: a test key would redirect every page to Clerk.
-          VITE_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS5jb20k
-          CLERK_SECRET_KEY: ci-placeholder
 
   api:
     runs-on: ubuntu-latest

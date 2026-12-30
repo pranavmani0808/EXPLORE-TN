@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// Two browsers signed in to one account, with Clerk and the Supabase tables faked.
+// Two browsers signed in to one account, with the Supabase session and tables faked.
 const USER = "user_sync_test";
 type Row = { place_key: string; item: unknown };
 
@@ -16,17 +16,28 @@ async function signedInBrowser(page: Page, rows: Map<string, Row>) {
       "etn_auth_user",
       JSON.stringify({ id, name: "Sync", email: "sync@example.com", role: "explorer" }),
     );
-    Object.defineProperty(window, "Clerk", {
-      get: () => ({ user: { id }, session: { getToken: async () => "test-token" } }),
-      set: () => {},
-    });
   }, USER);
-  await page.route(/clerk/, (route) =>
-    new URL(route.request().url()).hostname === "localhost" ||
-    new URL(route.request().url()).hostname === "127.0.0.1"
-      ? route.fallback()
-      : route.abort(),
-  );
+  // The Supabase Auth cookie, named after the project in the site's Supabase URL.
+  const session = {
+    access_token: "test-token",
+    refresh_token: "test-refresh",
+    token_type: "bearer",
+    expires_in: 36000,
+    expires_at: Math.floor(Date.now() / 1000) + 36000,
+    user: { id: USER, email: "sync@example.com", app_metadata: {}, user_metadata: {}, aud: "" },
+  };
+  const project = new URL(
+    process.env["VITE_SUPABASE_URL"] || "https://ajxnljrhueiiuwavbrra.supabase.co",
+  ).hostname.split(".")[0];
+  await page.context().addCookies([
+    {
+      name: `sb-${project}-auth-token`,
+      value: `base64-${Buffer.from(JSON.stringify(session)).toString("base64url")}`,
+      domain: "localhost",
+      path: "/",
+    },
+  ]);
+  await page.route("**/api/v1/user/sync", (route) => route.fulfill({ json: { valid: true } }));
   await page.route(/\/rest\/v1\/saved_trips/, (route) => route.fulfill({ json: [] }));
   await page.route(/\/rest\/v1\/saved_places/, async (route) => {
     const req = route.request();

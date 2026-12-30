@@ -1,4 +1,5 @@
 /** Browser side of the AI planner. Every call returns null when the AI is not available, so the caller falls back. */
+import { getSupabaseAccessToken } from "@/lib/supabase-client";
 import type { DistrictSpot } from "@/lib/data/districts";
 import { categoryOf, realHours } from "@/lib/day-plan";
 import {
@@ -35,10 +36,7 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
   if (disabled || Date.now() < pausedUntil) return null;
   let res: Response;
   try {
-    const token: string | null =
-      (await (
-        globalThis as { Clerk?: { session?: { getToken: () => Promise<string | null> } } }
-      ).Clerk?.session?.getToken()) ?? null;
+    const token = await getSupabaseAccessToken();
     res = await fetch(PLANNER_AI_PATH, {
       method: "POST",
       headers: {

@@ -10,7 +10,12 @@ const CALLS_PER_TICKET = 12;
 
 const fallbackSecret = randomBytes(32).toString("hex");
 const sign = (text: string) =>
-  createHmac("sha256", process.env["CLERK_SECRET_KEY"] || fallbackSecret)
+  createHmac(
+    "sha256",
+    process.env["EXPLORETN_SECURITY_SECRET"] ||
+      process.env["SUPABASE_SECRET_KEY"] ||
+      fallbackSecret,
+  )
     .update(`guest-plan:${text}`)
     .digest("hex");
 

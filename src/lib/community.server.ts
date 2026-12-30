@@ -1,9 +1,7 @@
-import { createClient } from "@supabase/supabase-js";
 import { reportServerError } from "./sentry.server";
 import { z } from "zod";
-import { supabaseAnonKey, supabaseUrl } from "./supabase-client";
 import { checkRateLimit, getClientIp } from "./security/rate-limiter";
-import { getBearerToken, verifySignedIn } from "./security/server-auth";
+import { getUserScopedSupabaseClient, verifySignedIn } from "./security/server-auth";
 
 const PostInput = z.object({
   kind: z.enum(["story", "review", "festival", "event_interest"]),
@@ -46,13 +44,10 @@ export async function handleCommunityPost(request: Request): Promise<Response> {
   if (!input.success) return json({ error: "Invalid post" }, 400);
   const post = input.data;
 
-  // The sender comes from the checked session above, never from the request body.
-  // The visitor's own token goes to the database, which takes the author from it.
-  const token = getBearerToken(request);
-  const asVisitor = createClient(supabaseUrl, supabaseAnonKey, {
-    auth: { persistSession: false },
-    ...(token && { accessToken: async () => token }),
-  });
+  // The sender comes from the verified Supabase session above, never from the request body.
+  // Forward the caller's token/cookies so RLS / SECURITY DEFINER checks see auth.uid().
+  const responseHeaders = new Headers();
+  const asVisitor = getUserScopedSupabaseClient(request, responseHeaders);
   const args = {
     p_kind: post.kind,
     p_author_id: userId,
@@ -64,13 +59,7 @@ export async function handleCommunityPost(request: Request): Promise<Response> {
     p_body: post.body,
     p_photo: post.photo ?? null,
   };
-  let { error } = await asVisitor.rpc("submit_community_post", args);
-  // PGRST3xx: the database did not accept the token. Until the Phase 2 migration the
-  // function is still open without one, so posting keeps working.
-  if (error?.code?.startsWith("PGRST3")) {
-    const anon = createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false } });
-    ({ error } = await anon.rpc("submit_community_post", args));
-  }
+  const { error } = await asVisitor.rpc("submit_community_post", args);
   if (!error) return json({ status: "pending" }, 201);
   if (error.message.includes("too_many")) return json({ error: "Too many posts" }, 429);
   console.error("[community]", error.message);

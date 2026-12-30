@@ -1,5 +1,4 @@
 import { useT } from "@/hooks/use-lang";
-import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -158,18 +157,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   const { lang } = Route.useRouteContext();
-  // Set on the server only; the browser already has the scripts Clerk added with it.
-  const nonce = useRouter().options.ssr?.nonce;
   return (
     <html lang={lang}>
       <head>
         <HeadContent />
       </head>
       <body>
-        <ClerkProvider {...(nonce && { nonce })}>
-          {children}
-          <Scripts />
-        </ClerkProvider>
+        {children}
+        <Scripts />
       </body>
     </html>
   );
