@@ -185,7 +185,10 @@ const HUBS: Hub[] = [
   },
 ];
 
-/** Towns on the right; the nearest places to the picked one, from the database, on the left. */
+/**
+ * The nearest places to the picked town, from the database. Wide screens have the towns on the right;
+ * below that they are a swipe row above the places, so both stay in view.
+ */
 export function ThingsToDoSection() {
   const t = useT();
   const { lang } = useLang();
@@ -221,8 +224,35 @@ export function ThingsToDoSection() {
         </span>
       </div>
 
+      <div
+        role="group"
+        aria-label={t("Towns (tap to switch)")}
+        className="relative -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden"
+      >
+        {HUBS.map(({ id, title, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === hubId}
+            onClick={(e) => {
+              setHubId(id);
+              const chip = e.currentTarget;
+              const row = chip.parentElement!;
+              row.scrollTo({
+                left: chip.offsetLeft - (row.clientWidth - chip.clientWidth) / 2,
+                behavior: "smooth",
+              });
+            }}
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-sky-200 bg-white px-4 text-sm font-bold text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 aria-pressed:border-sky-800 aria-pressed:bg-sky-800 aria-pressed:text-white"
+          >
+            <Icon className="size-4" aria-hidden />
+            {t(title)}
+          </button>
+        ))}
+      </div>
+
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="rounded-3xl border border-sky-100 bg-white/80 p-5 shadow-sm sm:p-6 lg:col-span-7">
+        <div className="min-w-0 rounded-3xl border border-sky-100 bg-white/80 p-5 shadow-sm sm:p-6 lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
             <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900 sm:text-lg">
               <span className="grid size-6 place-items-center rounded-lg bg-sky-100 text-sky-600">
@@ -246,7 +276,7 @@ export function ThingsToDoSection() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.05 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="grid min-h-64 grid-cols-1 content-start gap-3.5 sm:grid-cols-2"
+              className="-mx-5 flex min-h-64 snap-x scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:content-start sm:overflow-visible sm:p-0"
             >
               {!catalogue && <p role="status">{t("Loading…")}</p>}
               {places.map((p) => (
@@ -254,7 +284,7 @@ export function ThingsToDoSection() {
                   key={p.slug}
                   to="/place/$slug"
                   params={{ slug: currentSlug(p.slug) }}
-                  className="group rounded-2xl border border-slate-200/90 bg-white p-3 transition-all duration-300 hover:border-sky-300 hover:shadow-md"
+                  className="group w-[75%] shrink-0 snap-start rounded-2xl border border-slate-200/90 bg-white p-3 transition-all duration-300 hover:border-sky-300 hover:shadow-md sm:w-auto"
                 >
                   <div className="mb-2.5 aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-100">
                     <SafeImage
@@ -277,7 +307,7 @@ export function ThingsToDoSection() {
           </AnimatePresence>
         </div>
 
-        <div className="lg:col-span-5">
+        <div className="hidden lg:col-span-5 lg:block">
           <div className="mb-2 flex justify-between px-2 text-xs font-bold text-slate-600">
             <span>{t("Towns (tap to switch)")}</span>
             <span className="text-sky-700">{t("{n} towns", { n: HUBS.length })}</span>

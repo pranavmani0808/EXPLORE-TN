@@ -9,6 +9,7 @@ import {
   Check,
   Clock,
   CloudSun,
+  Footprints,
   MapPin,
   Navigation,
   Ticket,
@@ -143,10 +144,10 @@ export function PlaceGuideView({
         distance={<DistanceFromChennai place={place} roadKm={roadKm} />}
         saved={saved}
         onToggleSave={handleToggleSave}
+        visitButton={<VisitButton place={place} name={name} className="rounded-full px-5 font-bold" />}
       >
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={name} />
-        <BeenHere place={place} name={name} />
         <Sources guide={guide} />
       </HillStationView>
     );
@@ -206,6 +207,7 @@ export function PlaceGuideView({
                   )}
                   {saved ? t("Saved") : t("Save")}
                 </button>
+                <VisitButton place={place} name={name} className="rounded-xl px-4 font-semibold" />
               </div>
             </div>
             <figure>
@@ -281,7 +283,6 @@ export function PlaceGuideView({
         {!guide && <StoredFacts place={place} />}
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={name} />
-        <BeenHere place={place} name={name} />
         {text && (
           <p className="text-sm text-slate-600">
             {t("Source")}:{" "}
@@ -490,19 +491,25 @@ function NearbyPlaces({ nearby }: { nearby: NearbyPlace[] }) {
   );
 }
 
-/** Visit log and visitor notes. Both are kept for the signed-in user, as on the other place pages. */
-function BeenHere({ place, name }: { place: Place; name: string }) {
+/** Logs a visit for the signed-in user. It sits beside Save, at the top of the page. */
+function VisitButton({
+  place,
+  name,
+  className,
+}: {
+  place: Place;
+  name: string;
+  className: string;
+}) {
   const t = useT();
   const { requireAuth, user } = useAuthGuard();
   const userId = user?.id;
   const [visited, setVisited] = useState(false);
-  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const syncVisited = () =>
       setVisited(userId ? getUserVisits(userId).some((v) => v.placeSlug === place.slug) : false);
     syncVisited();
-    setStatus("");
     window.addEventListener("etn-user-visits-updated", syncVisited);
     return () => window.removeEventListener("etn-user-visits-updated", syncVisited);
   }, [place.slug, userId]);
@@ -511,28 +518,24 @@ function BeenHere({ place, name }: { place: Place; name: string }) {
     requireAuth(() => {
       const res = recordPlaceVisit(place.slug, name, place.district);
       if (res.success || res.isDuplicate) setVisited(true);
-      setStatus(res.message);
+      if (res.success) toast.success(res.message);
+      else toast.info(res.message);
     }, `Sign in to log your visit to ${name}.`);
 
   return (
-    <GuideSection
-      id="been-here"
-      title={t("Been here?")}
-      intro={t("Log your visit to keep it in your profile.")}
+    <button
+      type="button"
+      onClick={logVisit}
+      disabled={visited}
+      className={`inline-flex min-h-11 items-center gap-2 border border-sky-200 bg-white text-button text-[#0670B8] transition-colors enabled:hover:bg-sky-50 disabled:border-sky-500 disabled:bg-sky-100 ${className} ${FOCUS}`}
     >
-      <button
-        type="button"
-        onClick={logVisit}
-        disabled={visited}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-200 px-5 text-button font-semibold text-[#0670B8] transition-colors enabled:hover:bg-sky-50 disabled:bg-sky-50 ${FOCUS}`}
-      >
-        {visited && <Check className="size-4" aria-hidden />}
-        {visited ? t("Visit logged") : t("I have been here")}
-      </button>
-      <p role="status" className="mt-3 text-sm text-slate-700">
-        {status}
-      </p>
-    </GuideSection>
+      {visited ? (
+        <Check className="size-4" aria-hidden />
+      ) : (
+        <Footprints className="size-4" aria-hidden />
+      )}
+      {visited ? t("Visit logged") : t("I have been here")}
+    </button>
   );
 }
 

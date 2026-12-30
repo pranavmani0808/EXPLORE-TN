@@ -226,6 +226,9 @@ const HOME_TRAILS = [
 ].map((slug) => getRoadTrail(slug) as RoadTrail);
 
 const SECTION = "mx-auto max-w-6xl px-4 py-8 sm:px-6";
+/** Phones: one row to swipe, with the next card showing at the edge. Each list sets its own grid above that. */
+const SWIPE_ROW =
+  "-mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [&>*]:w-[80%] [&>*]:shrink-0 [&>*]:snap-start";
 const MORE =
   "inline-flex min-h-11 items-center gap-1 text-sm font-bold text-sky-700 hover:text-sky-800";
 
@@ -423,13 +426,13 @@ function Featured() {
           </Link>
         }
       />
-      <div className="grid auto-rows-[minmax(190px,auto)] grid-cols-1 gap-5 md:grid-cols-12">
+      <div className={`${SWIPE_ROW} sm:-mx-6 sm:scroll-px-6 sm:px-6 sm:[&>*]:w-[45%] md:mx-0 md:grid md:auto-rows-[minmax(190px,auto)] md:grid-cols-12 md:gap-5 md:overflow-visible md:p-0 md:[&>*]:w-auto`}>
         {FEATURED.map((f) => (
           <Link
             key={f.slug}
             to="/place/$slug"
             params={{ slug: f.slug }}
-            className={`group relative flex flex-col justify-between card-depth overflow-hidden rounded-3xl border border-slate-700/60 p-6 text-white hover:border-sky-400/80 ${f.size}`}
+            className={`group relative flex flex-col justify-between card-depth overflow-hidden max-md:min-h-72 rounded-3xl border border-slate-700/60 p-6 text-white hover:border-sky-400/80 ${f.size}`}
           >
             <SafeImage
               src={f.image}
@@ -487,7 +490,7 @@ function Districts() {
       />
       <AnimatedGroup
         preset="blur-slide"
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        className={`${SWIPE_ROW} sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 sm:[&>*]:w-auto lg:grid-cols-3`}
       >
         {DISTRICTS.map((d) => (
           <Link

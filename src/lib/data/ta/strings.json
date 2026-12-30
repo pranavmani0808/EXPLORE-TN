@@ -1947,5 +1947,11 @@
 "Solakarai": "சோளக்கரை",
 "Muthanga": "முத்தங்கா",
 "Category illustration · No verified photo yet": "வகை விளக்கப்படம் · இந்த இடத்தின் புகைப்படம் இன்னும் சேர்க்கப்படவில்லை",
-"Category illustration — no photo yet": "வகை விளக்கப்படம் — புகைப்படம் இன்னும் இல்லை"
+"Category illustration — no photo yet": "வகை விளக்கப்படம் — புகைப்படம் இன்னும் இல்லை",
+"See all": "அனைத்தும்",
+"See all {n}": "அனைத்தும் ({n})",
+"See all: {topic}": "அனைத்தையும் காண்க: {topic}",
+"See all {n}: {topic}": "அனைத்தையும் காண்க ({n}): {topic}",
+"Show fewer": "குறைவாகக் காட்டு",
+"Show fewer: {topic}": "குறைவாகக் காட்டு: {topic}"
 }
