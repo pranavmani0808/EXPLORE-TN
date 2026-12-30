@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type FormEvent,
   type ReactNode,
 } from "react";
@@ -42,7 +43,7 @@ import { placesCatalogue } from "@/lib/supabase-places-service";
 import { findCategoryPage } from "@/lib/category-pages";
 import { fillClass, nearbyFill } from "@/lib/row-fill";
 import { foldName } from "@/lib/tn-places";
-import { findWorship, type WorshipKey } from "@/lib/worship";
+import { WORSHIP, findWorship, type WorshipKey } from "@/lib/worship";
 import { matchTown, withPages, type SpotWithPage } from "@/lib/town-places";
 import {
   addStopToTrip,
@@ -243,6 +244,24 @@ const DESTINATIONS = [
 
 const PAGE_SIZE = 12;
 
+/** Cards in a swipe row on a phone; the rest of the topic opens with "See all". */
+const ROW_LIMIT = 10;
+
+const PHONE = "(max-width: 639px)";
+
+/** Below Tailwind's `sm`, where topics become swipe rows. */
+function useIsPhone() {
+  return useSyncExternalStore(
+    (changed) => {
+      const query = window.matchMedia(PHONE);
+      query.addEventListener("change", changed);
+      return () => query.removeEventListener("change", changed);
+    },
+    () => window.matchMedia(PHONE).matches,
+    () => false,
+  );
+}
+
 const GROUP_LABEL = new Map(PLACE_GROUPS);
 
 function PlacesPage() {
@@ -402,8 +421,11 @@ function PlacesPage() {
             <NearbySuggestions
               spots={spots!}
               mood={interestKey}
-              onMood={(key) =>
-                navigate({ search: key ? { interest: key } : {}, resetScroll: false })
+              onMood={(key, kind) =>
+                navigate({
+                  search: key ? { interest: key, ...(kind && { worship: kind }) } : {},
+                  resetScroll: false,
+                })
               }
               worship={worship}
               onWorship={pickWorship}
@@ -460,38 +482,13 @@ function PlacesPage() {
               </nav>
             )}
             {groups.map((g) => (
-              <section
-                key={g.key}
-                id={g.key}
-                aria-labelledby={`${g.key}-title`}
-                className="scroll-mt-28 pt-10"
-              >
-                <h3 id={`${g.key}-title`} className="font-display text-h2 font-bold text-slate-900">
-                  {t(g.label)}
-                </h3>
-                <PlaceGrid
-                  places={g.places}
-                  headingLevel="h4"
-                  fill={byDistance(
-                    nearbyFill(
-                      g.places,
-                      spots!,
-                      (p) => p.pageSlug,
-                      (p) => p.dbCategory ?? "other",
-                    ),
-                    destination.centre ?? {
-                      lat: g.places[0]!.latitude,
-                      lng: g.places[0]!.longitude,
-                    },
-                  )}
-                  from={destination.centre ? destination.name : undefined}
-                  to={
-                    destination.centre
-                      ? { name: destination.name, centre: destination.centre }
-                      : undefined
-                  }
-                />
-              </section>
+              <TownTopic
+                key={`${destination.name}-${g.key}`}
+                group={g}
+                asRow={groups.length > 1}
+                spots={spots!}
+                destination={destination}
+              />
             ))}
 
             {!total && destination.centre && (
@@ -688,6 +685,34 @@ const MOOD_PHOTOS: Record<InterestKey, string> = {
   food: commons("5/5f/Meal_BananaLeaf.JPG", 500),
 };
 
+/** One swipe row each on a phone: every interest, with worship split into temples, churches and mosques. */
+interface Topic {
+  key: string;
+  en: string;
+  ta: string;
+  cats: readonly string[];
+  interest: InterestKey;
+  worship?: WorshipKey;
+}
+const TOPICS = INTERESTS.flatMap<Topic>((i) =>
+  i.key === "temples"
+    ? WORSHIP.map(({ key, kind, en, ta }) => ({
+        key,
+        en,
+        ta,
+        cats: [kind],
+        interest: i.key,
+        worship: key,
+      }))
+    : [{ ...i, interest: i.key }],
+);
+
+const nearbyTopics = (places: (SpotWithPage & { distanceKm: number })[]) =>
+  TOPICS.map((topic) => ({
+    ...topic,
+    places: places.filter((p) => topic.cats.includes(p.dbCategory ?? "")).slice(0, ROW_LIMIT),
+  })).filter((topic) => topic.places.length);
+
 /** Suggestions near the saved GPS location, else the home town from settings, else Chennai. */
 function NearbySuggestions({
   spots,
@@ -698,7 +723,7 @@ function NearbySuggestions({
 }: {
   spots: SpotWithPage[];
   mood?: InterestKey | undefined;
-  onMood: (key?: InterestKey) => void;
+  onMood: (key?: InterestKey, worship?: WorshipKey) => void;
   worship?: WorshipKey | undefined;
   onWorship: (key?: WorshipKey) => void;
 }) {
@@ -750,8 +775,14 @@ function NearbySuggestions({
     [spots, picked, worship, near.centre],
   );
 
-  const pickMood = (key: InterestKey) => {
-    onMood(mood === key ? undefined : key);
+  const isPhone = useIsPhone();
+  const topics = useMemo(
+    () => (isPhone && !picked ? nearbyTopics(places) : []),
+    [isPhone, picked, places],
+  );
+
+  const pickMood = (key: InterestKey, kind?: WorshipKey) => {
+    onMood(mood === key ? undefined : key, kind);
     document.getElementById("suggestions")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -843,7 +874,31 @@ function NearbySuggestions({
         </Button>
       </div>
       {mood === "temples" && <WorshipChips value={worship} onChange={onWorship} className="mt-5" />}
-      {places.length ? (
+      {topics.length ? (
+        topics.map((g) => {
+          const label = g[lang];
+          return (
+            <section key={g.key} aria-labelledby={`near-${g.key}`} className="pt-8">
+              <TopicHeading
+                id={`near-${g.key}`}
+                label={label}
+                action={{
+                  text: t("See all"),
+                  name: t("See all: {topic}", { topic: label }),
+                  onClick: () => pickMood(g.interest, g.worship),
+                }}
+              />
+              <PlaceGrid
+                places={g.places}
+                headingLevel="h4"
+                row
+                from={near.name}
+                to={near.name === "you" ? undefined : near}
+              />
+            </section>
+          );
+        })
+      ) : places.length ? (
         <>
           <PlaceGrid
             places={places.slice(0, shown)}
@@ -880,6 +935,91 @@ function NearbySuggestions({
       {moods}
       {list}
     </>
+  );
+}
+
+/** Topic heading with, on phones, a button that opens the whole topic. */
+function TopicHeading({
+  id,
+  label,
+  action,
+}: {
+  id: string;
+  label: string;
+  action?: { text: string; name: string; expanded?: boolean; onClick: () => void } | undefined;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <h3 id={id} className="font-display text-h2 font-bold text-slate-900">
+        {label}
+      </h3>
+      {action && (
+        <button
+          type="button"
+          onClick={action.onClick}
+          aria-label={action.name}
+          aria-expanded={action.expanded}
+          className="min-h-11 shrink-0 rounded-full px-2 text-sm font-semibold text-sky-700 hover:underline focus-visible:outline-2 focus-visible:outline-sky-700 sm:hidden"
+        >
+          {action.text}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** One kind of place around a town: a swipe row on phones, a grid on wider screens. */
+function TownTopic({
+  group,
+  asRow,
+  spots,
+  destination,
+}: {
+  group: { key: string; label: string; places: (SpotWithPage & { distanceKm: number })[] };
+  asRow: boolean;
+  spots: SpotWithPage[];
+  destination: Destination;
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const { key, places } = group;
+  const { name, centre } = destination;
+  const label = t(group.label);
+  return (
+    <section id={key} aria-labelledby={`${key}-title`} className="scroll-mt-28 pt-10">
+      <TopicHeading
+        id={`${key}-title`}
+        label={label}
+        action={
+          asRow && places.length > 1
+            ? {
+                text: open ? t("Show fewer") : t("See all {n}", { n: places.length }),
+                name: open
+                  ? t("Show fewer: {topic}", { topic: label })
+                  : t("See all {n}: {topic}", { n: places.length, topic: label }),
+                expanded: open,
+                onClick: () => setOpen(!open),
+              }
+            : undefined
+        }
+      />
+      <PlaceGrid
+        places={places}
+        headingLevel="h4"
+        row={asRow && !open}
+        fill={byDistance(
+          nearbyFill(
+            places,
+            spots,
+            (p) => p.pageSlug,
+            (p) => p.dbCategory ?? "other",
+          ),
+          centre ?? { lat: places[0]!.latitude, lng: places[0]!.longitude },
+        )}
+        from={centre ? name : undefined}
+        to={centre ? { name, centre } : undefined}
+      />
+    </section>
   );
 }
 
@@ -971,6 +1111,7 @@ function PlaceGrid({
   from,
   to,
   headingLevel = "h3",
+  row = false,
 }: {
   places: (SpotWithPage & { distanceKm: number })[];
   /** Places further out that complete a short row on wide screens. */
@@ -979,6 +1120,8 @@ function PlaceGrid({
   /** Destination for a plan started from this list. */
   to?: { name: string; centre: Centre } | undefined;
   headingLevel?: "h3" | "h4";
+  /** On phones, one row to swipe with at most ROW_LIMIT cards. Wider screens keep the grid. */
+  row?: boolean;
 }) {
   const t = useT();
   const { lang } = useLang();
@@ -1001,16 +1144,26 @@ function PlaceGrid({
   }, []);
   const CardHeading = headingLevel;
   return (
-    <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul
+      className={
+        row
+          ? "-mx-4 mt-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:p-0 lg:grid-cols-3"
+          : "mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      }
+    >
       {[...places, ...fill].map((p, i) => {
         const extra = i >= places.length;
         const label = GROUP_LABEL.get(p.dbCategory ?? "") ?? p.categoryLabel;
         return (
           <li
             key={`${p.district}-${p.id}`}
-            className={`group relative ${extra ? fillClass(i) : "flex"} flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
+            className={`group relative ${extra ? fillClass(i) : row && i >= ROW_LIMIT ? "hidden sm:flex" : "flex"} ${
+              row ? (places.length > 1 ? "w-[82%] shrink-0 snap-start sm:w-auto" : "w-full sm:w-auto") : ""
+            } flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+            <div
+              className={`relative overflow-hidden bg-slate-100 ${row ? "aspect-[16/10] sm:aspect-[4/3]" : "aspect-[4/3]"}`}
+            >
               <SafeImage
                 src={p.image}
                 alt=""
@@ -1067,9 +1220,10 @@ function PlaceGrid({
                   target="_blank"
                   rel="noreferrer"
                   aria-label={t("Directions to {name} (opens Google Maps)", { name: p.name })}
-                  className="flex w-fit items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-sky-700"
+                  className="flex size-9 shrink-0 items-center justify-center gap-1.5 rounded-full border border-slate-200 text-sm font-semibold text-slate-600 hover:text-sky-700 md:h-auto md:w-fit md:border-0"
                 >
-                  <Navigation className="size-4" aria-hidden /> {t("Directions")}
+                  <Navigation className="size-4" aria-hidden />
+                  <span className="hidden md:inline">{t("Directions")}</span>
                 </a>
                 <div className="flex items-center gap-2">
                   {(() => {

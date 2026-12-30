@@ -45,6 +45,7 @@ export function HillStationView({
   distance,
   saved = false,
   onToggleSave,
+  visitButton,
   children,
 }: {
   guide: HillGuide;
@@ -54,6 +55,7 @@ export function HillStationView({
   distance: ReactNode;
   saved?: boolean;
   onToggleSave?: () => void;
+  visitButton?: ReactNode;
   children: ReactNode;
 }) {
   const t = useT();
@@ -125,6 +127,7 @@ export function HillStationView({
                     {saved ? t("Saved") : t("Save")}
                   </button>
                 )}
+                {visitButton}
               </div>
             </div>
             {height && (

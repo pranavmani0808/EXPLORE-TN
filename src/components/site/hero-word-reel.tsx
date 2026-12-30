@@ -43,17 +43,6 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
     }
   };
 
-  // Wheel listener over the pill dock
-  const handleWheel = (e: React.WheelEvent) => {
-    if (Math.abs(e.deltaY) > 20) {
-      if (e.deltaY > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-  };
-
   if (!current) return null;
 
   // Clean short display title for the giant cutout word effect
@@ -168,41 +157,6 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
             </AnimatePresence>
           </div>
 
-          {/* FLOATING VERTICAL THUMBNAIL PILL DOCK - Positioned on the Right Side */}
-          <div
-            onWheel={handleWheel}
-            className="absolute right-5 sm:right-8 z-30 flex flex-col items-center gap-2 p-1.5 sm:p-2 rounded-3xl sm:rounded-[28px] bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] cursor-pointer"
-          >
-            {attractions.map((attraction, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <button
-                  key={attraction.id}
-                  onClick={() => goToIndex(idx)}
-                  aria-label={t("Select {title}", { title: attraction.title })}
-                  className={`group relative size-10 sm:size-12 md:size-14 rounded-2xl sm:rounded-[20px] overflow-hidden transition-all duration-300 focus:outline-none ${
-                    isActive
-                      ? "ring-2 ring-white scale-110 shadow-2xl z-10"
-                      : "opacity-45 hover:opacity-85 hover:scale-105"
-                  }`}
-                >
-                  <SafeImage
-                    src={attraction.image}
-                    alt={t(attraction.title)}
-                    className="size-full object-cover"
-                    loading="lazy"
-                  />
-                  {/* Subtle hover gradient */}
-                  <div
-                    className={`absolute inset-0 transition-opacity ${
-                      isActive ? "bg-transparent" : "bg-slate-950/30 group-hover:bg-transparent"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
           {/* Bottom Card Caption & Title Bar */}
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 z-20 flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent pointer-events-none">
             <div className="pointer-events-auto">
@@ -222,6 +176,41 @@ export function HeroWordReelSection({ attractions }: HeroWordReelProps) {
               </span>
             </div>
           </div>
+        </div>
+
+        {/* The places to pick from, in one row below the picture */}
+        <div className="mt-4 grid grid-cols-6 gap-2 sm:mt-5 sm:gap-4">
+          {attractions.map((attraction, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={attraction.id}
+                type="button"
+                onClick={() => goToIndex(idx)}
+                aria-label={t("Select {title}", { title: t(attraction.title) })}
+                aria-pressed={isActive}
+                className="group rounded-xl text-center outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 sm:rounded-2xl"
+              >
+                <SafeImage
+                  src={attraction.image}
+                  alt=""
+                  loading="lazy"
+                  className={`aspect-square w-full rounded-xl object-cover transition sm:aspect-[16/10] sm:rounded-2xl ${
+                    isActive
+                      ? "ring-2 ring-sky-600 ring-offset-2"
+                      : "opacity-70 group-hover:opacity-100"
+                  }`}
+                />
+                <span
+                  className={`mt-2 hidden text-sm sm:block ${
+                    isActive ? "font-bold text-sky-800" : "font-medium text-slate-600"
+                  }`}
+                >
+                  {t(getShortTitle(attraction.title, attraction.district))}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

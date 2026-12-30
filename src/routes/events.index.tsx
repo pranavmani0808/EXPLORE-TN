@@ -207,7 +207,7 @@ function EventsPage() {
               </div>
 
               {/* Location Dropdown */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div className="relative shrink-0">
                   <MapPin className="size-3.5 text-sky-600 absolute left-3 top-3 pointer-events-none" />
                   <select
