@@ -115,7 +115,7 @@ export async function getUserRole(userId: string, email?: string): Promise<strin
     if (!data && email) {
       ({ data } = await admin.from("users").select(columns).eq("email", email).maybeSingle());
     }
-    if (!data || isBlocked(data) || data.status === "deleted") return null;
+    if (!data || isBlocked(data)) return null;
     return data.role ?? null;
   } catch {
     return null;

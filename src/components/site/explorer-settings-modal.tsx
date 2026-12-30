@@ -91,6 +91,12 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
       });
       if (!res.ok) throw new Error("delete failed");
       await logout();
+      // This browser's copies of the account's saved places, trips and drives go too.
+      if (authUser) {
+        for (const key of Object.keys(localStorage)) {
+          if (key.endsWith(`_${authUser.id}`)) localStorage.removeItem(key);
+        }
+      }
       onClose();
       window.location.href = "/";
     } catch {

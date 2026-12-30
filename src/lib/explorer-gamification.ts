@@ -33,13 +33,9 @@ export interface ExplorerStats {
   rankTitle: string;
 }
 
+import { queueChange, syncKey } from "./account-sync";
 import { getCurrentAuthUser } from "./auth-rbac";
-import {
-  SAVED_PLACES_UPDATED_EVENT,
-  deleteSavedPlaceFromSupabase,
-  getSyncedDistrictVisits,
-  syncSavedPlaceToSupabase,
-} from "./explorer-sync";
+import { SAVED_PLACES_UPDATED_EVENT, getSyncedDistrictVisits } from "./explorer-sync";
 
 function getUserStorageKey(baseKey: string): string {
   if (typeof window === "undefined") return baseKey;
@@ -72,11 +68,8 @@ export function savePlaceToCollection(item: SavedPlaceItem) {
   if (current.some((p) => p.id === item.id || (item.slug && p.slug === item.slug))) return;
   const updated = [item, ...current];
   localStorage.setItem(key, JSON.stringify(updated));
+  queueChange("places", getCurrentAuthUser()?.id, syncKey("places", item), "save");
   window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
-  const user = getCurrentAuthUser();
-  if (user?.id) {
-    void syncSavedPlaceToSupabase(user.id, item);
-  }
 }
 
 export function isPlaceSaved(idOrSlug: string): boolean {
@@ -108,14 +101,12 @@ export function removeSavedPlace(id: string) {
   if (typeof window === "undefined") return;
   const key = getUserStorageKey("etn_saved_places");
   const current = getSavedPlaces();
-  const target = current.find((p) => p.id === id || p.slug === id);
   const updated = current.filter((p) => p.id !== id && p.slug !== id);
   localStorage.setItem(key, JSON.stringify(updated));
-  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
-  const user = getCurrentAuthUser();
-  if (user?.id) {
-    void deleteSavedPlaceFromSupabase(user.id, target ? placeHrefSlug(target) : id);
+  for (const place of current.filter((p) => p.id === id || p.slug === id)) {
+    queueChange("places", getCurrentAuthUser()?.id, syncKey("places", place), "remove");
   }
+  window.dispatchEvent(new CustomEvent(SAVED_PLACES_UPDATED_EVENT, { detail: updated }));
 }
 
 export function getSavedRoutes(): SavedRouteItem[] {
