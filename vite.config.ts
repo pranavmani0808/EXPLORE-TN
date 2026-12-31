@@ -10,6 +10,8 @@ export default defineConfig({
   nitro: ({
     preset: "vercel",
     inlineDynamicImports: true,
+    // The AI planner can take 45 seconds to answer.
+    vercel: { functions: { maxDuration: 60 } },
     // Deployment is configured here, not in vercel.json: the Nitro "vercel" preset
     // writes .vercel/output (Build Output API), and these rules end up in its config.json.
     routeRules: {

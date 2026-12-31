@@ -14,7 +14,8 @@ import { worshipKind } from "./worship";
  * Example: 'the-nilgiris' -> 'nilgiris', 'kanchipuram' -> 'kancheepuram', 'trichy' -> 'tiruchirappalli'
  */
 export function normalizeDistrictSlug(slug: string): string {
-  const s = (slug || "").toLowerCase().trim();
+  // "Tirupati (Chittoor)" is listed under Tirupati.
+  const s = (slug || "").toLowerCase().replace(/[\s-]*\(.*$/, "").trim();
   if (s.includes("chennai")) return "chennai";
   if (s.includes("coimbatore")) return "coimbatore";
   if (s.includes("dindigul") || s.includes("kodai")) return "dindigul";
@@ -35,7 +36,7 @@ export function normalizeDistrictSlug(slug: string): string {
   if (s.includes("tiruppur") || s.includes("tirupur")) return "tiruppur";
   if (s.includes("tirupathur") || s.includes("tirupattur") || s.includes("yelagiri")) return "tirupattur";
   if (s.includes("tiruvallur")) return "tiruvallur";
-  if (s.includes("tiruvarur")) return "tiruvarur";
+  if (s.includes("tiruvarur") || s.includes("thiruvarur")) return "tiruvarur";
   if (s.includes("vellore")) return "vellore";
   if (s.includes("viluppuram") || s.includes("villupuram") || s.includes("auroville") || s.includes("gingee")) return "viluppuram";
   if (s.includes("virudhunagar")) return "virudhunagar";

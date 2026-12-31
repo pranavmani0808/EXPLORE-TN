@@ -30,6 +30,7 @@ import { PlannerAiInput, runPlannerAi } from "./lib/ai/trip-planner-ai.server";
 import { countGuestPlan, guestTicket, spendGuestTicket } from "./lib/ai/guest-plans.server";
 import { handleCommunityPost } from "./lib/community.server";
 import { COMMUNITY_PATH } from "./lib/community";
+import { isSignInProblem } from "./lib/sign-in-problems";
 import { PLANNER_AI_PATH, type UnderstandResult } from "./lib/ai/trip-planner-ai.shared";
 import { isBlocked } from "./lib/security/account-rows";
 import { recordLogin } from "./lib/login-log.server";
@@ -107,20 +108,17 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       const result = code
         ? await sb.auth.exchangeCodeForSession(code)
         : await sb.auth.verifyOtp({ token_hash: tokenHash!, type: otpType! });
-      // The email was opened in another browser or on another phone, which has no key to finish with.
-      // Supabase has already confirmed the address by then.
-      const message =
-        result.error?.code === "pkce_code_verifier_not_found"
-          ? "This link was opened in a different browser. If you just signed up, your email is now confirmed: sign in with your password. Otherwise, ask for a new link here."
-          : result.error?.message;
+      // Only a short code goes in the link; the sign-in page has the words for it.
+      const problem =
+        result.error && (isSignInProblem(result.error.code) ? result.error.code : "link_failed");
       const recovery =
         otpType === "recovery" ||
         ("redirectType" in result.data && result.data.redirectType === "recovery");
       // Someone who came from a "forgot password" email can't type their current password in Settings.
-      if (recovery && !message) redirectHeaders.append("Set-Cookie", PASSWORD_RESET_COOKIE);
+      if (recovery && !problem) redirectHeaders.append("Set-Cookie", PASSWORD_RESET_COOKIE);
       const target = new URL(
-        message
-          ? `/sign-in?error=${encodeURIComponent(message)}`
+        problem
+          ? `/sign-in?error=${problem}`
           : recovery
             ? "/reset-password"
             : safeNext,
@@ -609,7 +607,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
     try {
       if (!guestIp) return json({ data: await runPlannerAi(parsed.data) }, 200);
       if (parsed.data.step === "plan") {
-        if (!(await spendGuestTicket(request.headers.get("x-plan-ticket") ?? undefined, guestIp)))
+        if (!(await spendGuestTicket(request.headers.get("x-plan-ticket") ?? undefined)))
           return limitReached();
         return json({ data: await runPlannerAi(parsed.data) }, 200);
       }
@@ -617,7 +615,7 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
       // Only a message that leads to a plan counts, not the questions before it.
       if (read.action === "plan" && read.destination && read.days) {
         if (!(await countGuestPlan(guestIp))) return limitReached();
-        read.ticket = guestTicket(guestIp);
+        read.ticket = guestTicket();
       }
       return json({ data: read }, 200);
     } catch (err) {

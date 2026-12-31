@@ -28,6 +28,22 @@ const PATTERNS: [string, string][] = [
   ["We have no places listed for {x} yet.", "{x}: இன்னும் எங்களிடம் இடங்கள் இல்லை."],
   ["Here is your {n} day plan for {x}.", "{x}: இதோ உங்கள் {n} நாள் திட்டம்."],
   [
+    "The AI planner is busy right now, so I picked these places from our own list.",
+    "AI திட்டமிடுபவர் இப்போது பிஸியாக உள்ளது, எனவே எங்கள் பட்டியலிலிருந்து இந்த இடங்களைத் தேர்ந்தெடுத்தேன்.",
+  ],
+  ["You can ask again in a few minutes.", "சில நிமிடங்களில் மீண்டும் கேட்கலாம்."],
+  ["Sign in to review {x}.", "{x} பற்றி மதிப்புரை எழுத உள்நுழையுங்கள்."],
+  ["Sign in to log your visit to {x}.", "{x} சென்றதைப் பதிவு செய்ய உள்நுழையுங்கள்."],
+  [
+    "Magic sign-in link sent to {x}. Check your inbox (and spam folder).",
+    "{x} முகவரிக்கு உள்நுழைவு இணைப்பு அனுப்பப்பட்டது. இன்பாக்ஸையும் ஸ்பேம் கோப்புறையையும் பாருங்கள்.",
+  ],
+  ["Password reset link sent to {x}.", "{x} முகவரிக்குக் கடவுச்சொல் மீட்டமைப்பு இணைப்பு அனுப்பப்பட்டது."],
+  [
+    "Confirmation link sent to {x}. Please verify your email before signing in.",
+    "{x} முகவரிக்கு உறுதிப்படுத்தும் இணைப்பு அனுப்பப்பட்டது. உள்நுழையும் முன் மின்னஞ்சலை உறுதி செய்யுங்கள்.",
+  ],
+  [
     "We have no places listed for {x} yet, so I left it out.",
     "{x}: இன்னும் எங்களிடம் இடங்கள் இல்லை, எனவே அதை விட்டுவிட்டேன்.",
   ],

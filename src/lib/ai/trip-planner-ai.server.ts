@@ -209,7 +209,7 @@ Build a day by day plan using ONLY the places in the list, by their id. Rules:
 - Put what the traveller asked for first, and suit the mood (for example sunset viewpoints or lakes in the evening for a romantic trip, easy places for children or elders).
 - Do not put a place that closes before 5 PM in the evening slot. Avoid "market" places unless they asked for food or shopping, and then at most one a day.
 - title: a short theme for the day, like "Lakes and a sunset viewpoint".
-- note: one short sentence on why this stop fits this traveller, using only facts in the list.
+- note: one sentence of at most 12 words on why this stop fits this traveller, using only facts in the list.
 - If the request asks for a different, new or other plan, choose places that are not in "Previous plan" wherever the list allows.
 - If the request says a place is closed or unavailable, leave it out and say so in the summary.
 - "Days" counts only the days at the destination; the app adds any drive to and from it.
@@ -226,6 +226,8 @@ Places (JSON lines):
 ${input.places.map((p) => JSON.stringify(p)).join("\n")}`,
     schema: PLAN_SCHEMA,
     temperature: 0.5,
+    // Plans of 2 or 3 days are long answers and often need more than the usual 25 seconds.
+    timeoutMs: 45_000,
   });
   const known = new Set(input.places.map((p) => p.id));
   const used = new Set<string>();
