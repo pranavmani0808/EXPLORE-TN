@@ -82,6 +82,12 @@ function namesOf(row: Row): string[] {
   return names;
 }
 
+/** The place whose name, or another spelling of it, is exactly this one: "Udumalpet" is Udumalapettai. */
+export function placeNamed(list: TnPlaceList | null, name: string): Row | undefined {
+  const typed = foldName(name);
+  return typed ? list?.places.find((row) => namesOf(row).includes(typed)) : undefined;
+}
+
 const title = (s: string) => (s[0] ? s[0].toUpperCase() + s.slice(1) : "");
 
 /**

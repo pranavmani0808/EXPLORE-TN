@@ -1,14 +1,21 @@
 import { CANONICAL_PLACES } from "./data/canonical-places";
 import { DISTRICT_DETAILS, type DistrictSpot } from "./data/districts";
 import { byDistance, type Centre } from "./destination-places";
-import { findDestination, findExactDestination, titleCase } from "./find-destination";
+import { readPlanRequest } from "./day-plan";
+import {
+  findDestination,
+  findExactDestination,
+  titleCase,
+  type Destination,
+} from "./find-destination";
 import { findNearbyTown } from "./nearby-towns";
 import { findPincode, readPincode } from "./pincodes";
 import { hasRealPhoto, photoUrl } from "./place-photos";
-import { foldName, loadTnPlaces, suggestPlaces } from "./tn-places";
+import { foldName, loadTnPlaces, placeNamed, suggestPlaces } from "./tn-places";
 
 export type Town = { name: string; centre: Centre };
-export type TownMatch = { town: Town } | { town: null; suggestions: string[] };
+/** `guessed`: no place has this name, so this is only one that looks like it. */
+export type TownMatch = { town: Town; guessed?: boolean } | { town: null; suggestions: string[] };
 
 export type TownPlace = {
   name: string;
@@ -50,6 +57,8 @@ export async function matchTown(typed: string): Promise<TownMatch> {
   const near = suggestPlaces(typed, [], list, 8);
   const same = near.find((p) => foldName(p.name) === foldName(typed));
   if (same) return { town: { name: same.name, centre: { lat: same.lat, lng: same.lng } } };
+  const other = placeNamed(list, typed);
+  if (other) return { town: { name: other[0], centre: { lat: other[1], lng: other[2] } } };
   // A Tamil name matches through the list's other names; the first letter check below can't see that.
   if (/[\u0B80-\u0BFF]/.test(typed) && near[0])
     return { town: { name: near[0].name, centre: { lat: near[0].lat, lng: near[0].lng } } };
@@ -58,8 +67,23 @@ export async function matchTown(typed: string): Promise<TownMatch> {
   // guess has to start with the same letter.
   const guess = findDestination(typed);
   if (guess.centre && guess.name[0]?.toLowerCase() === typed[0]?.toLowerCase())
-    return { town: { name: guess.name, centre: guess.centre } };
+    return { town: { name: guess.name, centre: guess.centre }, guessed: true };
   return { town: null, suggestions: [...new Set(near.map((p) => titleCase(p.name)))].slice(0, 4) };
+}
+
+/**
+ * The town a trip starts from, stops at or goes to. Looks in the full Tamil Nadu list too, so
+ * "Kodaikanal" and "Kumbakonam" are found and "Hosur" is not taken for Karur.
+ */
+export async function findTripTown(typed: string): Promise<Destination | undefined> {
+  const read = readPlanRequest(typed).destination;
+  if (read) return read;
+  const match = await matchTown(typed);
+  if (!match.town) return undefined;
+  const town = { ...match.town, name: match.town.name.replace(/ \(.*| corporation$/i, "") };
+  // A typo keeps the start of the name ("Madurrai"); Tirukoilur is not Tiruvallur.
+  const start = (s: string) => foldName(s).slice(0, 5);
+  return match.guessed && start(town.name) !== start(typed) ? undefined : town;
 }
 
 const GENERIC = new Set(

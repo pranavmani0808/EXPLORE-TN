@@ -128,3 +128,31 @@ for (const [name, answer] of [
     await expect(page.getByText(/The AI planner is busy right now/)).toBeVisible();
     await expect(page.getByText(/You have made 3 plans today/)).toHaveCount(0);
   });
+
+test("The planner knows Kodaikanal, one of its own suggestions", async ({ page }) => {
+  await page.route("**/api/v1/catalogue", (route) =>
+    route.fulfill({
+      json: [1, 2, 3, 4, 5, 6].map((n) =>
+        place(`kodai-${n}`, `Kodai Spot ${n}`, {
+          latitude: 10.23 + n / 500,
+          longitude: 77.489,
+          district: "dindigul",
+        }),
+      ),
+    }),
+  );
+  // Without the AI the site's own rules read the message, and the town is looked up the same way.
+  await page.route("**/api/v1/planner/ai", (route) =>
+    route.fulfill({ status: 503, json: { reason: "nvidia_timeout" } }),
+  );
+  await page.goto("/planner", { waitUntil: "load" });
+  await expect(async () => {
+    await page.getByRole("button", { name: "Weekend in Kodaikanal" }).click({ timeout: 2000 });
+    await expect(page.getByText(/^Planning\.\.\.$|Here is your|I do not know/).first()).toBeVisible(
+      { timeout: 1500 },
+    );
+  }).toPass({ timeout: 20000 });
+  await expect(page.getByText(/Here is your 2 day plan for Kodaikanal/)).toBeVisible({
+    timeout: 20000,
+  });
+});
