@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Building2, Car } from "lucide-react";
-import { FOCUS, LINK } from "@/components/site/guide-parts";
+import { FOCUS, LINK, PHONE_ROW } from "@/components/site/guide-parts";
 import { PlaceTile } from "@/components/site/place-tile";
 import { useT } from "@/hooks/use-lang";
 import type { CityPage, CityTile } from "@/lib/city-page";
@@ -188,7 +188,9 @@ function Area({ n, area, tiles }: { n: number; area: CityArea | undefined; tiles
         )}
       </div>
       <div className="min-w-0">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <ul
+          className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${all ? "" : PHONE_ROW}`}
+        >
           {(all ? tiles : tiles.slice(0, FEW)).map((p) => (
             <PlaceTile key={p.slug} tile={p} />
           ))}

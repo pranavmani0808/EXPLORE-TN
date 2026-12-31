@@ -5,6 +5,7 @@ import { TAMIL_NADU_DISTRICTS } from "./data/districts";
 import { AROUND_DISTRICT } from "./data/around-districts";
 import { DISTRICT_FIX } from "./data/category-fixes";
 import { isUsablePhoto, photoUrl } from "./place-photos";
+import { snippet } from "./snippet";
 
 function formatUnifiedDistrict(slug: string, dbDistrict: unknown): string {
   const fixed = DISTRICT_FIX[slug] ?? AROUND_DISTRICT[slug];
@@ -34,7 +35,7 @@ function mapUnifiedRowToPlaceRecord(row: Record<string, unknown>): SupabasePlace
     ...(typeof row["state"] === "string" && row["state"] ? { state: row["state"] } : {}),
     ...(typeof row["name_ta"] === "string" && row["name_ta"] ? { tamil_name: row["name_ta"] } : {}),
     ...(typeof row["description_ta"] === "string" && row["description_ta"] ? { tamil_description: row["description_ta"] } : {}),
-    ...(description ? { tagline: description.slice(0, 140) } : {}),
+    ...(description ? { tagline: snippet(description, 140) } : {}),
     ...(typeof row["address"] === "string" && row["address"] ? { address: row["address"] } : {}),
     ...(typeof row["timings"] === "string" && row["timings"] ? { opening_hours: row["timings"] } : {}),
     ...(typeof row["best_season"] === "string" && row["best_season"] ? { best_time_to_visit: row["best_season"] } : {}),
