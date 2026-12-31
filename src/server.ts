@@ -63,6 +63,10 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
+/** Lets /reset-password ask for a new password without the old one, for 15 minutes after the email link. */
+const PASSWORD_RESET_COOKIE =
+  "etn_password_reset=1; Path=/reset-password; Max-Age=900; SameSite=Lax; Secure";
+
 interface PlannerSession {
   conversationId: string;
   origin: string;
@@ -109,7 +113,19 @@ async function handleApiRequest(request: Request): Promise<Response | null> {
         result.error?.code === "pkce_code_verifier_not_found"
           ? "This link was opened in a different browser. If you just signed up, your email is now confirmed: sign in with your password. Otherwise, ask for a new link here."
           : result.error?.message;
-      const target = new URL(message ? `/sign-in?error=${encodeURIComponent(message)}` : safeNext, url.origin);
+      const recovery =
+        otpType === "recovery" ||
+        ("redirectType" in result.data && result.data.redirectType === "recovery");
+      // Someone who came from a "forgot password" email can't type their current password in Settings.
+      if (recovery && !message) redirectHeaders.append("Set-Cookie", PASSWORD_RESET_COOKIE);
+      const target = new URL(
+        message
+          ? `/sign-in?error=${encodeURIComponent(message)}`
+          : recovery
+            ? "/reset-password"
+            : safeNext,
+        url.origin,
+      );
       redirectHeaders.set("Location", target.toString());
       return new Response(null, { status: 302, headers: redirectHeaders });
     }

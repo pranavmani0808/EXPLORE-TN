@@ -116,7 +116,7 @@ export function SupabaseAuthCard({
       }
 
       if (mode === "forgot") {
-        const resetUrl = `${origin}/auth/callback?next=${encodeURIComponent("/settings?tab=security")}`;
+        const resetUrl = `${origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`;
         const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
           redirectTo: resetUrl,
         });
