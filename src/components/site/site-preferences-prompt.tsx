@@ -70,10 +70,10 @@ export function CookieBanner() {
   return (
     <>
       {/* Cookie Banner */}
-      {showBanner && (
-        <div className="fixed bottom-20 lg:bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 p-5 rounded-2xl bg-white/95 border border-sky-100 shadow-2xl backdrop-blur-xl text-slate-800 animate-in fade-in slide-in-from-bottom-5">
+      {showBanner && !showModal && (
+        <div className="fixed bottom-20 lg:bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-lg z-50 p-3.5 sm:p-5 rounded-2xl bg-white/95 border border-sky-100 shadow-2xl backdrop-blur-xl text-slate-800 animate-in fade-in slide-in-from-bottom-5">
           <div className="flex items-start gap-3">
-            <div className="p-2.5 rounded-xl bg-sky-50 text-sky-600 border border-sky-200 shrink-0">
+            <div className="hidden sm:block p-2.5 rounded-xl bg-sky-50 text-sky-600 border border-sky-200 shrink-0">
               <Cookie className="size-5 text-sky-600" />
             </div>
             <div className="space-y-1.5 flex-1 text-sm">
@@ -86,14 +86,14 @@ export function CookieBanner() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+          <div className="mt-2 sm:mt-4 flex flex-wrap items-center justify-between gap-2 pt-2 sm:pt-3 border-t border-slate-100">
             <button
               onClick={() => setShowModal(true)}
               className="text-xs text-sky-600 hover:text-sky-700 font-bold underline flex items-center gap-1 cursor-pointer"
             >
               <Settings2 className="size-3.5" /> {t("Customize")}
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"

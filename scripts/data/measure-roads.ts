@@ -1,12 +1,13 @@
 /**
- * Measures the road distance from Chennai Central to every place, 90 at a time, with the public OSRM service,
- * and writes src/lib/data/road-km.json: slug -> [km, latitude, longitude]. Places already measured are kept.
+ * Measures the road distance from Chennai Central to every place with the public OSRM service, one a second,
+ * and writes src/lib/data/road-km.json: slug -> [km, latitude, longitude]. Places already measured are kept;
+ * set ALL=1 to measure every place again (about half an hour).
  */
 import { readFileSync, writeFileSync } from "node:fs";
-import { haversine } from "@/lib/live-navigation";
 import { currentSlug } from "@/lib/place-redirects";
 import { CHENNAI } from "@/lib/road-route";
 import { loadRows } from "./load-places";
+import { roadKmTo } from "./road-km-to";
 
 const FILE = "src/lib/data/road-km.json";
 const known: Record<string, [number, number, number]> = JSON.parse(readFileSync(FILE, "utf8"));
@@ -18,25 +19,17 @@ const places = new Map(
     .map((r) => [currentSlug(r.slug), r]),
 );
 const todo = [...places].filter(
-  ([slug, p]) => p.lat && !(known[slug]?.[1] === p.lat && known[slug]?.[2] === p.lng),
+  ([slug, p]) =>
+    p.lat && (process.env["ALL"] || !(known[slug]?.[1] === p.lat && known[slug]?.[2] === p.lng)),
 );
 const failed: string[] = [];
-for (let i = 0; i < todo.length; i += 90) {
-  const group = todo.slice(i, i + 90);
-  const points = [[CHENNAI[0], CHENNAI[1]], ...group.map(([, p]) => [p.lat, p.lng])];
-  const res = await fetch(
-    `https://router.project-osrm.org/table/v1/driving/${points.map(([a, b]) => `${b},${a}`).join(";")}?sources=0&annotations=distance`,
-  );
-  if (!res.ok) throw new Error(`OSRM answered ${res.status}`);
-  const json = await res.json();
-  group.forEach(([slug, p], n) => {
-    const metres = json.distances[0][n + 1];
-    const [lng, lat] = json.destinations[n + 1].location;
-    // The service snaps to the nearest road; a road more than 5 km off is not the way to this place.
-    if (metres == null || haversine([lat, lng], [p.lat, p.lng]) > 5000) failed.push(slug);
-    else known[slug] = [Math.round(metres / 1000), p.lat, p.lng];
-  });
-  await new Promise((done) => setTimeout(done, 1500));
+for (const [slug, p] of todo) {
+  const km = await roadKmTo(CHENNAI, [p.lat, p.lng]);
+  if (km) known[slug] = [km, p.lat, p.lng];
+  else {
+    delete known[slug];
+    failed.push(slug);
+  }
 }
 const lines = Object.keys(known)
   .filter((slug) => places.has(slug))

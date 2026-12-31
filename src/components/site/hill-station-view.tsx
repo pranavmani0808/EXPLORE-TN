@@ -13,7 +13,7 @@ import {
   Plane,
   TrainFront,
 } from "lucide-react";
-import { BulletList, FOCUS, LINK, mapsSearch } from "@/components/site/guide-parts";
+import { BulletList, FOCUS, LINK, mapsSearch, PHONE_ROW } from "@/components/site/guide-parts";
 import { AirNow, Notices, WeatherNow } from "@/components/site/live-conditions";
 import { PlaceTile } from "@/components/site/place-tile";
 import { useLang, useT } from "@/hooks/use-lang";
@@ -573,7 +573,7 @@ function See({ cards, town }: { cards: SeeCard[]; town: string }) {
           .map((g) => (
             <div key={g.key}>
               <h3 className="text-h3 font-bold">{t(g.label)}</h3>
-              <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className={`mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 ${PHONE_ROW}`}>
                 {g.cards.map((c) =>
                   c.tile ? (
                     <PlaceTile

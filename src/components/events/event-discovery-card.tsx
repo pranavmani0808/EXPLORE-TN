@@ -117,17 +117,17 @@ export const EventDiscoveryCard: React.FC<EventDiscoveryCardProps> = ({
         <div className="p-4 sm:p-5 space-y-3">
           {/* Title and verification */}
           <div>
-            <div className="flex items-center gap-1.5 mb-1 text-xs text-slate-500">
-              <MapPin className="size-3.5 text-sky-600 shrink-0" />
-              <span className="font-semibold text-slate-800">{t(event.locationName)}</span>
-              {event.district && (
-                <>
-                  <span>•</span>
-                  <span className="text-slate-500">
+            <div className="mb-1 flex items-start gap-1.5 text-xs text-slate-500">
+              <MapPin className="size-3.5 shrink-0 text-sky-600" />
+              <p>
+                <span className="font-semibold text-slate-800">{t(event.locationName)}</span>
+                {event.district && (
+                  <>
+                    {" • "}
                     {t("{district} District", { district: t(event.district) })}
-                  </span>
-                </>
-              )}
+                  </>
+                )}
+              </p>
             </div>
 
             <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 group-hover:text-sky-600 transition-colors line-clamp-1">

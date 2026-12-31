@@ -366,7 +366,7 @@ function SavedPlacesPage() {
             {/* Results Grid / Empty State */}
             {filteredPlaces.length === 0 ? (
               <div className="rounded-3xl border border-sky-100 bg-white p-12 text-center shadow-sm space-y-4">
-                <div className="inline-flex size-16 place-items-center rounded-3xl bg-sky-50 text-sky-600 border border-sky-100">
+                <div className="inline-grid size-16 place-items-center rounded-3xl bg-sky-50 text-sky-600 border border-sky-100">
                   <Bookmark className="size-8" />
                 </div>
                 <div className="max-w-md mx-auto">
@@ -560,7 +560,7 @@ function SavedPlacesPage() {
             )}
             {savedRoutes.length === 0 && savedDrives.length > 0 ? null : savedRoutes.length === 0 ? (
               <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#121821] p-12 text-center shadow-sm space-y-4">
-                <div className="inline-flex size-16 place-items-center rounded-3xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
+                <div className="inline-grid size-16 place-items-center rounded-3xl bg-sky-500/10 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
                   <RouteIcon className="size-8" />
                 </div>
                 <div className="max-w-md mx-auto">

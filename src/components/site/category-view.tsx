@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Compass } from "lucide-react";
-import { FOCUS } from "@/components/site/guide-parts";
+import { FOCUS, PHONE_ROW } from "@/components/site/guide-parts";
 import { PlaceTile } from "@/components/site/place-tile";
 import { WorshipChips } from "@/components/site/worship-chips";
 import { useT } from "@/hooks/use-lang";
@@ -178,7 +178,7 @@ function RegionSection({ region, tiles }: { region: string; tiles: Tile[] }) {
         {t(region)}{" "}
         <span className="text-body font-semibold tabular-nums text-slate-500">{tiles.length}</span>
       </h2>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ul className={`mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 ${all ? "" : PHONE_ROW}`}>
         {(all ? tiles : tiles.slice(0, FEW)).map((p) => (
           <PlaceTile key={p.slug} tile={p} note={t(p.state ?? districtName(p.district))} />
         ))}

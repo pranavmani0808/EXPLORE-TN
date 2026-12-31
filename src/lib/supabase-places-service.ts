@@ -6,6 +6,7 @@ import { getKindLabel } from "./categoryLabels";
 import { CATEGORY_FIX, DISTRICT_FIX } from "./data/category-fixes";
 import { AROUND_DISTRICT } from "./data/around-districts";
 import { hasRealPhoto, isUsablePhoto } from "./place-photos";
+import { snippet } from "./snippet";
 import { worshipKind } from "./worship";
 
 /**
@@ -123,7 +124,7 @@ export function mapSupabaseRowToDistrictSpot(row: SupabasePlaceRow): DistrictSpo
     name: row.name,
     category: mapDbCategoryToSpotCategory(category ?? ""),
     categoryLabel: getKindLabel(category),
-    tagline: row.description?.slice(0, 100) || "",
+    tagline: snippet(row.description ?? "", 140),
     description: row.description || "",
     latitude: Number(row.latitude) || 0,
     longitude: Number(row.longitude) || 0,

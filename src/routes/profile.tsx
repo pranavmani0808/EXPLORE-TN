@@ -148,7 +148,7 @@ function ProfilePage() {
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
     const { error } = await supabase.auth.resetPasswordForEmail(emailToUse, {
-      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/settings?tab=security")}`,
+      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
     });
     setIsSendingResetEmail(false);
     setResetEmailStatus(
@@ -203,7 +203,7 @@ function ProfilePage() {
       <AppShell className="bg-slate-50">
         <div className="mx-auto max-w-2xl px-4 py-36 text-center font-sans">
           <div className="bg-white border border-sky-100 rounded-3xl p-8 shadow-xl text-slate-800">
-            <div className="inline-flex size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black mb-4 shadow-lg shadow-sky-500/20">
+            <div className="inline-grid size-16 place-items-center rounded-2xl bg-primary text-primary-foreground font-black mb-4 shadow-lg shadow-sky-500/20">
               <Compass className="size-8 text-white" />
             </div>
             <h1 className="text-2xl font-black text-slate-900">{t("Sign in to view your Explorer Passport")}</h1>
@@ -433,7 +433,7 @@ function ProfilePage() {
 
               {savedPlaces.length === 0 ? (
                 <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl text-center space-y-3">
-                  <div className="inline-flex size-12 place-items-center rounded-2xl bg-sky-50 text-sky-600 border border-sky-100">
+                  <div className="inline-grid size-12 place-items-center rounded-2xl bg-sky-50 text-sky-600 border border-sky-100">
                     <Bookmark className="size-6" />
                   </div>
                   <div>

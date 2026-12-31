@@ -283,7 +283,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
     setIsSendingResetEmail(true);
     setResetEmailStatus(null);
     const { error } = await supabase.auth.resetPasswordForEmail(emailToUse, {
-      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/settings?tab=security")}`,
+      redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset-password")}`,
     });
     setIsSendingResetEmail(false);
     setResetEmailStatus(
@@ -588,7 +588,24 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
           <div className="flex-1 flex flex-col justify-between overflow-hidden bg-white">
             {/* Top Modal Navigation Header */}
             <div className="flex items-center justify-between border-b border-slate-200 px-4 sm:px-6 py-3 gap-3">
-              <div className="flex items-center gap-3 overflow-x-auto scrollbar-none py-0.5">
+              {/* Phones have no side list, so this menu is the way to every section. */}
+              <select
+                aria-label={t("Settings")}
+                value={activeTab}
+                onChange={(e) => setActiveTab(e.target.value)}
+                className="h-10 min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-3 text-sm font-bold text-slate-900 md:hidden"
+              >
+                {sidebarGroups.map((group) => (
+                  <optgroup key={group.title} label={t(group.title)}>
+                    {group.items.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {t(item.label)}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+              <div className="hidden md:flex items-center gap-3 overflow-x-auto scrollbar-none py-0.5">
                 {/* Skiper96 Expandable Tabs Navigation Component */}
                 <Skiper96
                   tabs={sidebarGroups.map((g) => ({
@@ -617,14 +634,14 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
+                  aria-label={t("Interactive Setup Wizard")}
                   onClick={() => {
                     window.dispatchEvent(new CustomEvent("etn_open_onboarding"));
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 hover:bg-sky-500 hover:text-black transition text-xs font-bold"
+                  className="flex h-8 items-center gap-1.5 px-2.5 sm:px-3 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-600 hover:bg-sky-500 hover:text-black transition text-xs font-bold"
                 >
                   <Sparkles className="size-3.5" />
                   <span className="hidden sm:inline">{t("Interactive Setup Wizard")}</span>
-                  <span className="sm:hidden">{t("Wizard")}</span>
                 </button>
                 <button
                   type="button"
@@ -655,18 +672,18 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
                           </span>
                         </div>
                         <div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                             <h3 className="text-xl font-black text-slate-900">{name || t(currentUser?.name) || t("Guest Explorer")}</h3>
                             <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 border border-sky-500/30 text-xs font-mono font-bold">
                               {t("Tamil Nadu Explorer")}
                             </span>
                           </div>
                           <p className="text-xs text-slate-500 mt-0.5">@{username || t("guest")} • {homeLocation || t("Tamil Nadu")}</p>
-                          <p className="text-xs text-slate-500 mt-1 italic">"{bio}"</p>
+                          {bio && <p className="text-xs text-slate-500 mt-1 italic">"{bio}"</p>}
                         </div>
                       </div>
 
-                      <div className="text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
+                      <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-slate-200 pt-3 sm:pt-0 sm:pl-4">
                         <div className="text-xs font-mono text-slate-500">{t("EXPLORER LEVEL")}</div>
                         <div className="text-xl font-black text-amber-700 font-mono">
                           {t("Level")} {stats.level} {t(stats.rankTitle)}
@@ -699,7 +716,7 @@ export function ExplorerSettingsModal({ isOpen, onClose, defaultTab = "profile" 
 
                     {/* SAVED PLACES QUICK PREVIEW */}
                     <div className="pt-2 border-t border-slate-200/80">
-                      <div className="flex items-center justify-between mb-2.5">
+                      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <div className="flex items-center gap-2">
                           <Bookmark className="size-3.5 text-sky-600" />
                           <span className="text-xs font-bold text-slate-900">{t("Saved Destinations")}</span>
