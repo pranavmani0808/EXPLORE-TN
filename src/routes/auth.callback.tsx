@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { AppShell } from "@/components/site/app-shell";
+import { signInProblem } from "@/lib/sign-in-problems";
+import { useT } from "@/hooks/use-lang";
 import { supabase } from "@/lib/supabase-client";
 
 export const Route = createFileRoute("/auth/callback")({
@@ -10,6 +12,7 @@ export const Route = createFileRoute("/auth/callback")({
 });
 
 function AuthCallbackPage() {
+  const t = useT();
   const navigate = useNavigate();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -19,9 +22,8 @@ function AuthCallbackPage() {
       const params = new URLSearchParams(window.location.search);
       const rawNext = params.get("next") || "/";
       const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
-      const errorDesc = params.get("error_description") || params.get("error");
-      if (errorDesc) {
-        if (!cancelled) setErrorMsg(errorDesc);
+      if (params.get("error_description") || params.get("error")) {
+        if (!cancelled) setErrorMsg(signInProblem(params.get("error_code") ?? "link_failed"));
         return;
       }
 
@@ -32,13 +34,13 @@ function AuthCallbackPage() {
       if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error) {
-          if (!cancelled) setErrorMsg(error.message);
+          if (!cancelled) setErrorMsg(signInProblem(error.code ?? "link_failed"));
           return;
         }
       } else if (tokenHash && type) {
         const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
         if (error) {
-          if (!cancelled) setErrorMsg(error.message);
+          if (!cancelled) setErrorMsg(signInProblem(error.code ?? "link_failed"));
           return;
         }
       } else {
@@ -62,19 +64,19 @@ function AuthCallbackPage() {
         <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
           {errorMsg ? (
             <>
-              <h1 className="text-lg font-bold text-rose-700">Sign-in link failed</h1>
-              <p className="mt-2 text-sm text-slate-600">{errorMsg}</p>
+              <h1 className="text-lg font-bold text-rose-700">{t("Sign-in link failed")}</h1>
+              <p className="mt-2 text-sm text-slate-600">{t(errorMsg)}</p>
               <a
                 href="/sign-in"
                 className="mt-4 inline-block rounded-full bg-sky-600 px-5 py-2 text-xs font-bold text-white hover:bg-sky-700"
               >
-                Back to Sign In
+                {t("Back to Sign In")}
               </a>
             </>
           ) : (
             <>
-              <h1 className="text-lg font-bold text-slate-900">Completing sign-in…</h1>
-              <p className="mt-2 text-sm text-slate-600">Hold on while we verify your ExploreTN session.</p>
+              <h1 className="text-lg font-bold text-slate-900">{t("Completing sign-in…")}</h1>
+              <p className="mt-2 text-sm text-slate-600">{t("Hold on while we verify your ExploreTN session.")}</p>
             </>
           )}
         </div>

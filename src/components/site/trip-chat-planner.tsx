@@ -92,6 +92,10 @@ function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>
   const i = Math.min(SLOTS.length - 1, stops.slice(0, n).filter((p) => !times?.[p.id]).length);
   return { label: SLOTS[i]!, Icon: SLOT_ICONS[i]! };
 }
+/** Said when any part of a plan came from our own rules instead of the AI. */
+const AI_BUSY =
+  "The AI planner is busy right now, so I picked these places from our own list. You can ask again in a few minutes.";
+
 const FIRST_IDEAS = [
   "3 days in Ooty",
   "2 days in Thanjavur",
@@ -266,6 +270,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
         Math.floor(placeDays / towns.length) +
         (i >= towns.length - (placeDays % towns.length) ? 1 : 0),
     );
+    let withoutAi = false;
     const planTown = async (town: Destination, days: number) => {
       const spots = catalogue.filter((p) => towns.length < 2 || nearestTown(p) === town);
       // The plan on screen, when it is for the same place, so "a different plan" can change it.
@@ -284,6 +289,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
         previous,
         candidates: aiCandidates(tripStops(spots, town), next.interests),
       });
+      if (!made) withoutAi = true;
       return (
         made ??
         planByRules({
@@ -322,6 +328,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
     return {
       say: [
         made.summary || `Here is your ${next.days} day plan for ${tripName}.`,
+        withoutAi && AI_BUSY,
         drive?.say,
         skipped.length
           ? `We have no places listed for ${skipped.map((t) => t.name).join(" or ")} yet, so I left it out.`

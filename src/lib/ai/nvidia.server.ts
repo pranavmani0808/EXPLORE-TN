@@ -6,7 +6,7 @@
 import { AiUnavailableError } from "./ai-error.server";
 
 const DEFAULT_MODEL = "thinkingmachines/inkling-2-mini";
-// Longer than this and the traveller is better off with the rule-based plan.
+// Longer than this and the traveller is better off with the rule-based plan. A caller can allow more.
 const TIMEOUT_MS = 25_000;
 
 export const nvidiaConfigured = () => Boolean(process.env["NVIDIA_API_KEY"]);
@@ -83,7 +83,9 @@ export async function generateJsonWithNvidia<T>(opts: {
   prompt: string;
   schema: Record<string, unknown>;
   temperature?: number;
+  timeoutMs?: number;
 }): Promise<T> {
+  const timeoutMs = opts.timeoutMs ?? TIMEOUT_MS;
   const key = process.env["NVIDIA_API_KEY"];
   if (!key) throw new AiUnavailableError("NVIDIA_API_KEY is not set", "not_configured");
   const model = process.env["NVIDIA_MODEL"]?.trim() || DEFAULT_MODEL;
@@ -116,7 +118,7 @@ ${JSON.stringify(shapeOf(opts.schema as Schema))}`;
         // A hint only; the chat needs quick answers more than deep reasoning.
         ...(lowEffort && { reasoning_effort: "low" }),
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
   type Reply = {
@@ -135,7 +137,7 @@ ${JSON.stringify(shapeOf(opts.schema as Schema))}`;
       const timedOut = err instanceof Error && /timeout|abort/i.test(`${err.name} ${err.message}`);
       throw new AiUnavailableError(
         timedOut
-          ? `NVIDIA model did not answer within ${TIMEOUT_MS / 1000}s`
+          ? `NVIDIA model did not answer within ${timeoutMs / 1000}s`
           : `Could not reach NVIDIA: ${err}`,
         timedOut ? "nvidia_timeout" : "nvidia_network",
       );

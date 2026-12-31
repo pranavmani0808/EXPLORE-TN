@@ -45,7 +45,9 @@ export function useExploreSpots(enabled = true) {
         longitude: s.longitude,
         area:
           DISTRICT_BY_SLUG.get(normalizeDistrictSlug(district)) ??
-          (district === "around" ? (s.state ?? "Tamil Nadu") : titleCase(district)),
+          (district === "around"
+            ? (s.state ?? "Tamil Nadu")
+            : titleCase(normalizeDistrictSlug(district))),
         state: s.state,
         category: s.dbCategory ?? "",
       });

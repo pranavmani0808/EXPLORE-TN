@@ -31,9 +31,9 @@ export interface ExploreModuleWizardProps {
 }
 
 export function ExploreModuleWizard({
-  moduleCategory = "EXPLORER REGISTRATION",
-  moduleTitle = "Create Your Explorer Profile",
-  moduleSubtitle = "Use the progress menu on the left to track your trail setup progress",
+  moduleCategory,
+  moduleTitle,
+  moduleSubtitle,
   steps,
   currentStepIndex,
   onSelectStep,
@@ -69,7 +69,7 @@ export function ExploreModuleWizard({
               className="flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition-colors"
             >
               <ArrowLeft className="size-3.5" />
-              <span>{backLabel}</span>
+              <span>{t(backLabel)}</span>
             </Link>
 
             <Link
@@ -77,7 +77,7 @@ export function ExploreModuleWizard({
               className="flex items-center gap-1.5 text-slate-600 hover:text-red-700 transition-colors border-l border-sky-100 pl-4"
             >
               <LogOut className="size-3.5" />
-              <span>{t("Exit Wizard")}</span>
+              <span>{t("Exit")}</span>
             </Link>
           </div>
         </div>
@@ -92,13 +92,13 @@ export function ExploreModuleWizard({
             className="border-sky-500/40 bg-sky-500/10 text-sky-700 uppercase tracking-widest text-xs font-extrabold px-3.5 py-1 backdrop-blur-md"
           >
             <Sparkles className="mr-1.5 size-3.5 text-sky-700 inline" />
-            {moduleCategory}
+            {t(moduleCategory)}
           </Badge>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight font-display">
-            {moduleTitle}
+            {t(moduleTitle)}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            {moduleSubtitle}
+            {t(moduleSubtitle)}
           </p>
         </div>
       </div>
@@ -115,10 +115,10 @@ export function ExploreModuleWizard({
               {/* Progress Header */}
               <div className="space-y-2 pb-5 border-b border-sky-100">
                 <span className="text-xs uppercase tracking-widest font-extrabold text-slate-600">
-                  {t("Application Progress")}
+                  {t("Your progress")}
                 </span>
                 <h2 className="text-lg font-bold text-slate-900 tracking-tight">
-                  {moduleCategory}
+                  {t(moduleCategory)}
                 </h2>
                 
                 <div className="pt-2 flex items-center justify-between text-xs font-medium">
@@ -195,7 +195,7 @@ export function ExploreModuleWizard({
               {/* Bottom Trust Badge */}
               <div className="mt-6 pt-4 border-t border-sky-100 flex items-center gap-2 text-xs text-slate-600">
                 <Shield className="size-4 text-sky-700 shrink-0" />
-                <span>{t("Your data is encrypted end-to-end")}</span>
+                <span>{t("Your answers are sent over a secure connection")}</span>
               </div>
             </div>
           </aside>
@@ -244,7 +244,7 @@ export function ExploreModuleWizard({
                     disabled={isNextDisabled}
                     className="bg-gradient-to-r from-sky-600 to-sky-700 text-white font-bold hover:brightness-110 rounded-xl text-xs px-6 shadow-lg shadow-sky-500/20"
                   >
-                    <span>{t("Complete Registration")}</span>
+                    <span>{t("Finish")}</span>
                     <Sparkles className="ml-2 size-4" />
                   </Button>
                 ) : (

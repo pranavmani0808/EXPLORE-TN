@@ -15,6 +15,7 @@ export async function generateJson<T>(opts: {
   prompt: string;
   schema: Record<string, unknown>;
   temperature?: number;
+  timeoutMs?: number;
 }): Promise<T> {
   if (!nvidiaConfigured()) {
     throw new AiUnavailableError("NVIDIA_API_KEY is not set", "not_configured");

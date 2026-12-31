@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { AppShell } from "@/components/site/app-shell";
 import { SupabaseAuthCard } from "@/components/site/supabase-auth-card";
+import { signInProblem } from "@/lib/sign-in-problems";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 
 export const Route = createFileRoute("/sign-in/$")({
@@ -13,8 +14,9 @@ function Page() {
   const navigate = useNavigate();
   const { isAuthenticated, isLoaded } = useAuthGuard();
 
-  const error =
-    typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("error") : null;
+  // Read from the router, so the server and the browser render the same message.
+  const search: { error?: unknown } = useSearch({ strict: false });
+  const error = signInProblem(search.error);
   const rawNext =
     typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("redirect_url") : null;
   const safeNext = rawNext && rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";

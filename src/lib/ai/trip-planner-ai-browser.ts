@@ -32,7 +32,7 @@ export class GuestLimitError extends Error {
   }
 }
 
-async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
+async function call<T>(body: unknown, ticket?: string, waitLong = false): Promise<T | null> {
   if (disabled || Date.now() < pausedUntil) return null;
   let res: Response;
   try {
@@ -45,15 +45,16 @@ async function call<T>(body: unknown, ticket?: string): Promise<T | null> {
         ...(ticket && { "X-Plan-Ticket": ticket }),
       },
       body: JSON.stringify(body),
-      // The server gives a model 25 seconds; past this the rule-based plan is quicker.
-      signal: AbortSignal.timeout(35_000),
+      // Longer than the server waits for the model; past this the rule-based plan is quicker.
+      signal: AbortSignal.timeout(waitLong ? 60_000 : 35_000),
     });
   } catch {
     return pause();
   }
   if (res.status === 429) {
     const { reason } = await res.json().catch(() => ({}) as { reason?: string });
-    if (reason === "guest_limit") throw new GuestLimitError();
+    // This plan was already counted, so make it without the AI rather than turn the visitor away.
+    if (reason === "guest_limit" && !ticket) throw new GuestLimitError();
     return null;
   }
   try {
@@ -147,6 +148,7 @@ export async function planTripWithAi(input: {
       })),
     },
     input.ticket,
+    true,
   );
   if (!out?.days) return null;
 

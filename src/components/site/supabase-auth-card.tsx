@@ -3,6 +3,7 @@ import { Mail, Lock, Sparkles, ArrowRight, CheckCircle2, KeyRound, User as UserI
 import { supabase, supabaseAnonKey, supabaseUrl } from "@/lib/supabase-client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useT } from "@/hooks/use-lang";
 
 export type AuthMode = "signIn" | "signUp" | "magicLink" | "forgot";
 
@@ -26,6 +27,7 @@ export function SupabaseAuthCard({
   redirectPath,
   onSuccess,
 }: SupabaseAuthCardProps) {
+  const t = useT();
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -147,7 +149,7 @@ export function SupabaseAuthCard({
           setBusy(false);
           return;
         }
-        toast.success("Account created! Welcome to ExploreTN.");
+        toast.success(t("Account created! Welcome to ExploreTN."));
         onSuccess?.();
         setBusy(false);
         return;
@@ -159,7 +161,7 @@ export function SupabaseAuthCard({
       });
       if (error) throw error;
       if (data.session) {
-        toast.success("Signed in to ExploreTN");
+        toast.success(t("Signed in to ExploreTN"));
         onSuccess?.();
       }
       setBusy(false);
@@ -181,15 +183,15 @@ export function SupabaseAuthCard({
       <div className="mb-6">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 mb-3">
           <Sparkles className="size-3.5" />
-          <span>ExploreTN Account</span>
+          <span>{t("ExploreTN Account")}</span>
         </div>
         <HeadingTag className="text-2xl font-extrabold tracking-tight text-slate-900">
-          {title}
+          {t(title)}
         </HeadingTag>
-        <p className="mt-1.5 text-sm text-slate-600">{subtitle}</p>
+        <p className="mt-1.5 text-sm text-slate-600">{t(subtitle)}</p>
         {promptMessage && (
           <p className="mt-3 rounded-xl border border-sky-200 bg-sky-50/70 px-3.5 py-2 text-xs font-medium text-sky-900">
-            {promptMessage}
+            {t(promptMessage)}
           </p>
         )}
       </div>
@@ -220,12 +222,12 @@ export function SupabaseAuthCard({
                 d="M12 4.75c1.79 0 3.4.62 4.66 1.82l3.49-3.49C18.07 1.19 15.3 0 12 0 7.21 0 3.03 2.82.99 6.87l4.01 3.14C5.99 6.94 8.75 4.75 12 4.75Z"
               />
             </svg>
-            <span>Continue with Google</span>
+            <span>{t("Continue with Google")}</span>
           </button>
 
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-slate-200" />
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">or with email</span>
+            <span className="text-xs font-medium uppercase tracking-wider text-slate-400">{t("or with email")}</span>
             <div className="h-px flex-1 bg-slate-200" />
           </div>
         </>
@@ -235,7 +237,7 @@ export function SupabaseAuthCard({
         {mode === "signUp" && (
           <div>
             <label htmlFor="auth-fullname" className="mb-1.5 block text-xs font-bold text-slate-700">
-              Full Name
+              {t("Full Name")}
             </label>
             <div className="relative">
               <UserIcon className="pointer-events-none absolute left-3.5 top-3 size-4 text-slate-400" />
@@ -245,7 +247,7 @@ export function SupabaseAuthCard({
                 autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Your name"
+                placeholder={t("Your name")}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white"
               />
             </div>
@@ -254,7 +256,7 @@ export function SupabaseAuthCard({
 
         <div>
           <label htmlFor="auth-email" className="mb-1.5 block text-xs font-bold text-slate-700">
-            Email Address
+            {t("Email Address")}
           </label>
           <div className="relative">
             <Mail className="pointer-events-none absolute left-3.5 top-3 size-4 text-slate-400" />
@@ -275,7 +277,7 @@ export function SupabaseAuthCard({
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <label htmlFor="auth-password" className="text-xs font-bold text-slate-700">
-                Password
+                {t("Password")}
               </label>
               {mode === "signIn" && (
                 <button
@@ -287,7 +289,7 @@ export function SupabaseAuthCard({
                   }}
                   className="text-xs font-semibold text-sky-700 hover:underline cursor-pointer"
                 >
-                  Forgot password?
+                  {t("Forgot password?")}
                 </button>
               )}
             </div>
@@ -301,7 +303,7 @@ export function SupabaseAuthCard({
                 autoComplete={mode === "signUp" ? "new-password" : "current-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 8 characters"
+                placeholder={t("Min 8 characters")}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white"
               />
             </div>
@@ -310,14 +312,14 @@ export function SupabaseAuthCard({
 
         {errorMsg && (
           <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
-            {errorMsg}
+            {t(errorMsg)}
           </div>
         )}
 
         {infoMsg && (
           <div role="status" className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
             <CheckCircle2 className="size-4 shrink-0 text-emerald-600 mt-0.5" />
-            <span>{infoMsg}</span>
+            <span>{t(infoMsg)}</span>
           </div>
         )}
 
@@ -327,7 +329,8 @@ export function SupabaseAuthCard({
           className="h-11 w-full rounded-xl bg-sky-600 font-bold text-white hover:bg-sky-700 cursor-pointer"
         >
           <span>
-            {busy
+            {t(
+              busy
               ? "Please wait…"
               : mode === "signUp"
                 ? "Create account"
@@ -335,7 +338,7 @@ export function SupabaseAuthCard({
                   ? "Send magic sign-in link"
                   : mode === "forgot"
                     ? "Send password reset email"
-                    : "Sign in"}
+                    : "Sign in")}
           </span>
           {!busy && <ArrowRight className="ml-2 size-4" />}
         </Button>
@@ -353,7 +356,7 @@ export function SupabaseAuthCard({
             className="inline-flex items-center justify-center gap-1.5 font-semibold text-sky-700 hover:underline cursor-pointer"
           >
             <KeyRound className="size-3.5" />
-            <span>Sign in with a passwordless magic email link</span>
+            <span>{t("Sign in with a passwordless magic email link")}</span>
           </button>
         ) : (
           <button
@@ -365,13 +368,13 @@ export function SupabaseAuthCard({
             }}
             className="font-semibold text-sky-700 hover:underline cursor-pointer"
           >
-            Use email & password instead
+            {t("Use email & password instead")}
           </button>
         )}
 
         {mode === "signUp" ? (
           <p>
-            Already have an account?{" "}
+            {t("Already have an account?")}{" "}
             <button
               type="button"
               onClick={() => {
@@ -381,12 +384,12 @@ export function SupabaseAuthCard({
               }}
               className="font-bold text-slate-900 hover:underline cursor-pointer"
             >
-              Sign in
+              {t("Sign in")}
             </button>
           </p>
         ) : (
           <p>
-            New to ExploreTN?{" "}
+            {t("New to ExploreTN?")}{" "}
             <button
               type="button"
               onClick={() => {
@@ -396,7 +399,7 @@ export function SupabaseAuthCard({
               }}
               className="font-bold text-slate-900 hover:underline cursor-pointer"
             >
-              Create an account
+              {t("Create an account")}
             </button>
           </p>
         )}

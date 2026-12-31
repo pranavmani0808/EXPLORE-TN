@@ -14,11 +14,11 @@ export const Route = createFileRoute("/onboarding")({
 });
 
 const WIZARD_STEPS: WizardStep[] = [
-  { id: "identity", number: 1, title: "Explorer Identity", subtitle: "Handle, Profile Photo & Base Location" },
-  { id: "styles", number: 2, title: "Travel Preferences", subtitle: "Trekking, Heritage & Food Interests" },
-  { id: "districts", number: 3, title: "Target Destinations", subtitle: "Districts & Regions of Interest" },
-  { id: "tier", number: 4, title: "Travel Tier & Transit", subtitle: "Budget Tier & Vehicle Preference" },
-  { id: "declarations", number: 5, title: "Consent & Safety", subtitle: "Trail Safety Rules & Pass Issuance" },
+  { id: "identity", number: 1, title: "About you", subtitle: "Your name and home town" },
+  { id: "styles", number: 2, title: "What you enjoy", subtitle: "Treks, temples, beaches and food" },
+  { id: "districts", number: 3, title: "Where you want to go", subtitle: "Districts and towns" },
+  { id: "tier", number: 4, title: "How you travel", subtitle: "Your vehicle and budget" },
+  { id: "declarations", number: 5, title: "Travel safely", subtitle: "A few rules to agree to" },
 ];
 
 const TRAVEL_STYLES = [
@@ -107,15 +107,15 @@ function OnboardingPage() {
     } catch (err) {
       console.warn("Storage operation skipped in onboarding:", err);
     }
-    toast.success(t("Explorer Registration Complete! Welcome to ExploreTN."));
+    toast.success(t("All set! Welcome to ExploreTN."));
     navigate({ to: "/planner" });
   };
 
   return (
     <ExploreModuleWizard
-      moduleCategory="EXPLORER REGISTRATION MODULE"
+      moduleCategory="Your travel profile"
       moduleTitle="Tell us what you like"
-      moduleSubtitle="Use the progress menu on the left to track your trail onboarding setup"
+      moduleSubtitle="Five short steps, so we can suggest places you will like."
       steps={WIZARD_STEPS}
       currentStepIndex={currentStepIndex}
       onSelectStep={(idx) => setCurrentStepIndex(idx)}
@@ -156,7 +156,7 @@ function OnboardingPage() {
             <div className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  {t("Explorer Handle / Full Name")} <span className="text-red-700">*</span>
+                  {t("Your name")} <span className="text-red-700">*</span>
                 </label>
                 <input
                   type="text"
@@ -169,7 +169,7 @@ function OnboardingPage() {
 
               <div className="space-y-1.5">
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
-                  {t("Home Base City")} <span className="text-red-700">*</span>
+                  {t("Home town")} <span className="text-red-700">*</span>
                 </label>
                 <input
                   type="text"
@@ -233,7 +233,7 @@ function OnboardingPage() {
                   }`}
                 >
                   <MapPin className="size-3.5" />
-                  {district}
+                  {t(district)}
                 </button>
               );
             })}
@@ -296,7 +296,7 @@ function OnboardingPage() {
               >
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-sm text-slate-900">{t(tier.label)}</h4>
-                  <span className="text-xs font-mono text-sky-700">{tier.price}</span>
+                  <span className="text-xs font-mono text-sky-700">{t(tier.price)}</span>
                 </div>
                 <p className="text-xs text-slate-600 mt-1">{t(tier.desc)}</p>
               </div>
@@ -315,7 +315,7 @@ function OnboardingPage() {
               <span>{t("Ghat Trail Safety & Eco-Travel Commitment")}</span>
             </h4>
             <p className="text-xs text-slate-700 leading-relaxed">
-              {t("By completing your Explorer Registration, you agree to comply with Forest Department guidelines in Western Ghats reserve areas, respect local heritage customs at Dravidian temple sites, and maintain non-polluting travel habits.")}
+              {t("By finishing, you agree to follow Forest Department rules in the Western Ghats reserves, respect local customs at temples, and take your litter home.")}
             </p>
 
             <label className="flex items-center gap-2.5 pt-2 cursor-pointer">

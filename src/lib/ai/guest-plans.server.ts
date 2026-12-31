@@ -41,22 +41,25 @@ export async function countGuestPlan(ip: string): Promise<boolean> {
   return allowed;
 }
 
-/** Lets the browser ask for the days of a plan that was already counted. */
-export function guestTicket(ip: string, now = Date.now()): string {
+/**
+ * Lets the browser ask for the days of a plan that was already counted. Not tied to the address: phones
+ * often change address between two requests, and the ticket is short-lived and good for a few calls only.
+ */
+export function guestTicket(now = Date.now()): string {
   const body = `${now + TICKET_MS}.${randomBytes(8).toString("hex")}`;
-  return `${body}.${sign(`${ip}.${body}`)}`;
+  return `${body}.${sign(body)}`;
 }
 
-export function isTicketValid(ticket: string, ip: string, now = Date.now()): boolean {
+export function isTicketValid(ticket: string, now = Date.now()): boolean {
   const [until, id, signature] = ticket.split(".");
   if (!until || !id || !signature || !(Number(until) > now)) return false;
   const given = Buffer.from(signature);
-  const expected = Buffer.from(sign(`${ip}.${until}.${id}`));
+  const expected = Buffer.from(sign(`${until}.${id}`));
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-export async function spendGuestTicket(ticket: string | undefined, ip: string): Promise<boolean> {
-  if (!ticket || !isTicketValid(ticket, ip)) return false;
+export async function spendGuestTicket(ticket: string | undefined): Promise<boolean> {
+  if (!ticket || !isTicketValid(ticket)) return false;
   const { allowed } = await checkRateLimit(`guest-ticket:${ticket}`, {
     limit: CALLS_PER_TICKET,
     windowMs: TICKET_MS,
