@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 import type { Place } from "@/data/places";
 import type { ExploreTNEvent } from "@/lib/types/events";
 import { SITE_URL } from "@/lib/site-url";
+import { snippet } from "@/lib/snippet";
 
 /**
  * schema.org data for search engines. Put the result in a route's `head().meta` as
@@ -14,12 +15,7 @@ const abs = (path: string) => (/^https?:/.test(path) ? path : SITE_URL + path);
 export const ldJson = (data: Record<string, unknown>) =>
   ({ "script:ld+json": { "@context": "https://schema.org", ...data } }) as ComponentProps<"meta">;
 
-/** Cuts a text for a search result at a whole word. */
-export function snippet(text: string, max = 158): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).replace(/[\s,;:.–—-]+\S*$/, "")}…`;
-}
+export { snippet };
 
 export const breadcrumbs = (items: [name: string, path: string][]) =>
   ldJson({

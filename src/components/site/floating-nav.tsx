@@ -310,7 +310,7 @@ export function FloatingNav({ onSearch, onSpots }: { onSearch?: () => void; onSp
             className="flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-white/50 bg-white/50 px-3 text-sm font-semibold text-sky-800 shadow-sm transition-colors hover:border-primary hover:text-primary"
           >
             <Languages className="size-4" aria-hidden />
-            {ta ? t("English") : "தமிழ்"}
+            {ta ? "English" : "தமிழ்"}
           </button>
           <Link
             to="/planner"

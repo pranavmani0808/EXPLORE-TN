@@ -161,11 +161,18 @@ export function Season({
             }`}
           >
             <span className="block text-sm font-bold">{month(i, "short")}</span>
-            <span className="mt-1 block text-sm">
-              <span className="sr-only">{t("Day")} </span>
-              {high}°
+            {/* One line only where a month is wide enough; otherwise every month stacks, so the bars line up. */}
+            <span
+              className={`mt-1 flex justify-center text-sm leading-tight max-sm:flex-col ${narrow ? "flex-col" : ""}`}
+            >
+              <span>
+                <span className="sr-only">{t("Day")} </span>
+                {high}°
+              </span>
               <span className="text-slate-600">
-                {" / "}
+                <span aria-hidden className={`max-sm:hidden ${narrow ? "hidden" : ""}`}>
+                  {" / "}
+                </span>
                 <span className="sr-only">{t("Night")} </span>
                 {low}°
               </span>

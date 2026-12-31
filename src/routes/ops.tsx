@@ -173,7 +173,7 @@ function OperationsWorkspacePage() {
       <AppShell>
         <div className="mx-auto max-w-md px-4 pt-36 pb-24 font-sans">
           <div className="bg-white dark:bg-[#121821] border border-rose-500/30 rounded-3xl p-8 shadow-xl text-center space-y-5 text-slate-900 dark:text-white relative overflow-hidden">
-            <div className="inline-flex size-16 place-items-center rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-500">
+            <div className="inline-grid size-16 place-items-center rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-500">
               <Lock className="size-8 text-rose-500" />
             </div>
 

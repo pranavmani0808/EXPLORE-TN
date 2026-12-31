@@ -2,6 +2,9 @@ import { useT } from "@/hooks/use-lang";
 import type { ReactNode } from "react";
 import type { GuidePoint, GuideRow } from "@/lib/data/place-guides/types";
 
+/** On phones a list of cards is one row to swipe, so a long page stays short. Wider screens keep the grid. */
+export const PHONE_ROW =
+  "max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-3 max-sm:*:w-[72%] max-sm:*:shrink-0 max-sm:*:snap-start max-sm:*:only:w-full";
 export const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0670B8]";
 export const LINK = `text-[#0670B8] underline-offset-4 hover:underline rounded-sm ${FOCUS}`;
