@@ -50,11 +50,12 @@ import {
 } from "@/lib/user-saved-trips";
 import { useAuthGuard } from "@/lib/auth-guard-context";
 import { groupByCategory, placesForDestination } from "@/lib/destination-places";
-import { findDestination, type Destination } from "@/lib/find-destination";
+import type { Destination } from "@/lib/find-destination";
 import { haversineKm } from "@/lib/geo-radius";
 import { planByRules, understandByRules } from "@/lib/rule-planner";
 import { placesCatalogue } from "@/lib/supabase-places-service";
 import { requestInEnglish } from "@/lib/tamil-request";
+import { findTripTown } from "@/lib/town-places";
 import { formatDuration } from "@/lib/trip-store";
 
 export type Plan = {
@@ -155,21 +156,24 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
     if (ai.action === "chat" && ai.reply) return { say: ai.reply, ideas };
     let destination = wanted.destination;
     if (ai.destination && ai.destination.toLowerCase() !== destination?.name.toLowerCase()) {
-      const read = readPlanRequest(ai.destination).destination;
-      const found = read ?? findDestination(ai.destination);
-      if (!read && !found.centre) {
+      const found = await findTripTown(ai.destination);
+      if (!found) {
         setWanted({ ...wanted, days: ai.days ?? wanted.days, destination: undefined });
         return {
           say: `I do not know "${ai.destination}" yet. I can plan trips in Tamil Nadu and nearby places in Kerala, Karnataka, Puducherry and Andhra Pradesh.`,
           ideas: FIRST_IDEAS,
         };
       }
-      destination = read ?? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") };
+      destination = found;
     }
     // A start or stop we cannot place on the map is left out, and the reply says so.
-    const origin = ai.origin ? findTown(ai.origin) : undefined;
-    const stops = ai.stops.map((n) => [n, findTown(n)] as const);
-    const places = (ai.places ?? []).map((n) => [n, findTown(n)] as const);
+    const located = (names: string[]) =>
+      Promise.all(names.map(async (n) => [n, await findTown(n)] as const));
+    const [origin, stops, places] = await Promise.all([
+      ai.origin ? findTown(ai.origin) : undefined,
+      located(ai.stops),
+      located(ai.places ?? []),
+    ]);
     const unplaced = [
       ...(ai.origin && !origin ? [ai.origin] : []),
       ...stops.filter(([, d]) => !d).map(([n]) => n),
@@ -516,13 +520,9 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
 }
 
 /** A town or place we can put on the map, or undefined. */
-function findTown(name: string): Destination | undefined {
-  const read = readPlanRequest(name).destination;
-  if (read?.centre) return read;
-  const found = findDestination(name);
-  return found.centre
-    ? { ...found, name: found.name.replace(/ \(.*| corporation$/i, "") }
-    : undefined;
+async function findTown(name: string): Promise<Destination | undefined> {
+  const found = await findTripTown(name);
+  return found?.centre ? found : undefined;
 }
 
 type Leg = { km: number; minutes: number };
