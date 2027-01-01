@@ -17,6 +17,7 @@ import { AuthGuardProvider } from "../lib/auth-guard-context";
 import { Toaster } from "sonner";
 // Not named "cookie-banner": Safari content blockers block that path, which stops the whole app in dev.
 import { CookieBanner } from "../components/site/site-preferences-prompt";
+import { registerServiceWorker } from "../lib/offline";
 import { UxStateListeners } from "../components/site/ux-state-listeners";
 import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { GsapGlobalProvider } from "../components/site/gsap-provider";
@@ -145,6 +146,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icon-192.png" },
       { rel: "alternate icon", href: "/favicon.ico" },
     ],
     };
@@ -172,6 +175,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient, lang } = Route.useRouteContext();
+
+  useEffect(registerServiceWorker, []);
 
   useEffect(() => {
     if (!import.meta.env.PROD || typeof window === "undefined") return;

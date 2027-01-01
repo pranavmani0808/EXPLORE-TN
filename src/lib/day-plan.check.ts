@@ -1,7 +1,13 @@
 // Self-check (the place lists import images, so bundle first):
 // npx esbuild src/lib/day-plan.check.ts --bundle --platform=node --format=esm --loader:.jpg=empty --alias:@=./src | node --input-type=module
 import assert from "node:assert";
-import { foodAndMarkets, planDays, readPlanRequest } from "./day-plan";
+import {
+  arrivalEvening,
+  foodAndMarkets,
+  planDays,
+  readPlanRequest,
+  wantsDaytimeDrive,
+} from "./day-plan";
 
 const read = (s: string) => {
   const r = readPlanRequest(s);
@@ -67,4 +73,30 @@ assert.deepEqual(
   eat.markets.map((x) => x.name),
   ["Silk Bazaar"],
 );
+
+// Evening sights on the day of the drive: open, close by, none once it is dark.
+const evening = (arrive: number, planned: string[] = []) =>
+  arrivalEvening(
+    [
+      { ...p("Temple", "temple", 11.412, 76.702), id: "temple" },
+      { ...p("Garden", "park", 11.4172, 76.7118), id: "garden" },
+      { ...p("Falls", "falls", 11.41, 76.71), id: "falls" },
+      { ...p("Far temple", "temple", 11.6, 76.7), id: "far" },
+    ],
+    ooty,
+    arrive,
+    ["temple"],
+    planned,
+  ).map((x) => [x.place.name, x.at]);
+assert.deepEqual(evening(14 * 60), [
+  ["Temple", 990],
+  ["Garden", 1095],
+]);
+assert.deepEqual(evening(16 * 60 + 30), [["Temple", 1050]]);
+assert.deepEqual(evening(14 * 60, ["temple"]), [["Garden", 990]]);
+assert.deepEqual(evening(18 * 60), []);
+
+assert(wantsDaytimeDrive("2 days in Madurai with my parents"));
+assert(wantsDaytimeDrive("குடும்பத்துடன் மதுரை"));
+assert(!wantsDaytimeDrive("Madurai temples, weekend"));
 console.log("ok");

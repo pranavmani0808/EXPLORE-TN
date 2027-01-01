@@ -30,8 +30,8 @@ const FAQS = [
     a: "Many forest treks need permission from the Tamil Nadu Forest Department. Check with the department before you go.",
   },
   {
-    q: "How do I download offline maps?",
-    a: "Offline maps are not available yet. Open your route before you lose signal, or use Google Maps offline areas.",
+    q: "Does the site work without signal?",
+    a: "Yes, for pages you save. Press Save for offline on a place or trail page while you have signal, and it opens later without it. Maps still need signal: for those, use Google Maps offline areas.",
   },
   {
     q: "Can I request a custom food or temple trail route?",

@@ -2,7 +2,10 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { MapPin, RotateCcw, Route as RouteIcon } from "lucide-react";
+import { OpenBadge } from "@/components/site/open-badge";
+import { SaveOffline } from "@/components/site/save-offline";
 import { StateTag } from "@/components/site/state-tag";
+import { TrailDayPlan } from "@/components/site/trail-day-plan";
 import { Button } from "@/components/ui/button";
 import {
   Map,
@@ -14,8 +17,11 @@ import {
 } from "@/components/ui/map";
 import { SafeImage } from "@/components/ui/safe-image";
 import { useLang, useT } from "@/hooks/use-lang";
+import type { GuideRow } from "@/lib/data/place-guides/types";
+import { TEMPLE_TRAILS } from "@/lib/data/road-trails";
 import type { Trail } from "@/lib/data/trails";
 import { encodeStops } from "@/lib/live-navigation";
+import type { NearStation } from "@/lib/rail-station";
 import { CHENNAI } from "@/lib/road-route";
 import { fetchTrailRoadRoute } from "@/lib/trail-road-route";
 import { cn } from "@/lib/utils";
@@ -32,6 +38,9 @@ export interface TrailViewStop {
   longitude: number;
   tagline?: string | undefined;
   image: string;
+  /** Published opening hours; empty or missing when we found none. */
+  hours?: GuideRow[] | undefined;
+  station?: NearStation | undefined;
 }
 
 /** One layout for every trail: stops in the order you travel, on the map and as a list. */
@@ -84,6 +93,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
             </Link>
           </Button>
         )}
+        <SaveOffline className="ml-0 sm:ml-3" />
       </header>
 
       {points.length > 0 && (
@@ -171,6 +181,10 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
         </section>
       )}
 
+      {TEMPLE_TRAILS.some((x) => x.slug === trail.slug) && (
+        <TrailDayPlan slug={trail.slug} stops={stops} />
+      )}
+
       <section aria-labelledby="trail-stops">
         <h2 id="trail-stops" className="font-display text-2xl font-bold">
           {road ? t("Road order") : t("Stations in order")}
@@ -213,6 +227,7 @@ export function TrailView({ trail, stops }: { trail: Trail; stops: TrailViewStop
                     <MapPin className="size-4" aria-hidden /> {t(s.district)}
                   </p>
                 )}
+                {s.hours && <OpenBadge rows={s.hours} />}
                 {s.tagline && <p className="line-clamp-2 text-sm text-slate-700">{t(s.tagline)}</p>}
               </div>
             </li>

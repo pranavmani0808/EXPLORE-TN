@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>No signal — ExploreTN</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 1rem/1.6 system-ui, sans-serif; background: #f0f9ff; color: #0b1b33; }
+      main { max-width: 32rem; padding: 2rem 1.25rem; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.25; }
+      ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+      a { display: block; padding: 0.75rem 0; color: #0670b8; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>No signal here</h1>
+      <p>This page is not saved on your phone. Pages you saved are listed below.</p>
+      <p lang="ta">இணைப்பு இல்லை. இந்தப் பக்கம் உங்கள் கைபேசியில் சேமிக்கப்படவில்லை. சேமித்த பக்கங்கள் கீழே உள்ளன.</p>
+      <ul id="saved"></ul>
+    </main>
+    <script>
+      caches
+        .open("etn-pages-v1")
+        .then((c) => c.keys())
+        .then((keys) => {
+          for (const k of keys) {
+            const path = new URL(k.url).pathname;
+            const a = document.createElement("a");
+            a.href = path;
+            a.textContent = decodeURIComponent(path.split("/").pop()).replace(/-/g, " ");
+            const li = document.createElement("li");
+            li.append(a);
+            document.getElementById("saved").append(li);
+          }
+        });
+    </script>
+  </body>
+</html>

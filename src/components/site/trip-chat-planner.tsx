@@ -12,6 +12,7 @@ import {
   LogIn,
   Map as MapIcon,
   MapPin,
+  Mic,
   Moon,
   Navigation,
   Send,
@@ -26,12 +27,14 @@ import type { DistrictSpot } from "@/lib/data/districts";
 import {
   MAX_DAYS,
   SLOTS,
+  arrivalEvening,
   categoryLabel,
   categoryOf,
   foodAndMarkets,
   readPlanRequest,
   realHours,
   tripStops,
+  wantsDaytimeDrive,
 } from "@/lib/day-plan";
 import {
   GuestLimitError,
@@ -41,6 +44,7 @@ import {
 } from "@/lib/ai/trip-planner-ai-browser";
 import { GUEST_PLANS_PER_DAY } from "@/lib/ai/trip-planner-ai.shared";
 import { useLang, useT } from "@/hooks/use-lang";
+import { useSpeechInput } from "@/hooks/use-speech-input";
 import { useDayText } from "@/hooks/use-day-text";
 import {
   getUserSavedTrips,
@@ -79,6 +83,8 @@ type Wanted = {
   stops?: Destination[];
   /** Multi-city trips: towns to spend days in before the destination, in visiting order. */
   places?: Destination[];
+  /** Nobody drives through the night: the way home is by day. */
+  daytime?: boolean;
 };
 type Answer = { say: string; ideas: string[]; plan?: Plan };
 type Message = { from: "user" | "planner"; text: string; plan?: boolean };
@@ -89,13 +95,15 @@ const SLOT_ICONS = [Sunrise, CloudSun, Moon];
 /** The label and icon of a stop: its clock time on a drive, else morning, afternoon or evening. */
 function slotOf(stops: DistrictSpot[], n: number, times?: Record<string, string>) {
   const time = times?.[stops[n]!.id];
-  if (time) return { label: time, Icon: Car };
+  if (time) return { label: time, Icon: stops[n]!.id.startsWith("trip:") ? Car : Moon };
   const i = Math.min(SLOTS.length - 1, stops.slice(0, n).filter((p) => !times?.[p.id]).length);
   return { label: SLOTS[i]!, Icon: SLOT_ICONS[i]! };
 }
 /** Said when any part of a plan came from our own rules instead of the AI. */
 const AI_BUSY =
   "The AI planner is busy right now, so I picked these places from our own list. You can ask again in a few minutes.";
+
+const DAYTIME_DRIVE = "Drive home in the daytime";
 
 const FIRST_IDEAS = [
   "3 days in Ooty",
@@ -123,6 +131,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
   const [busy, setBusy] = useState(false);
   const [wanted, setWanted] = useState<Wanted>({ interests: [] });
   const [plan, setPlan] = useState<Plan | null>(null);
+  const speech = useSpeechInput(lang, setInput);
   const log = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLElement>(null);
 
@@ -196,6 +205,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
           ? [d]
           : [],
       ),
+      daytime: wanted.daytime || wantsDaytimeDrive(`${text} ${ai.wishes}`),
     };
     setWanted(next);
     if (!next.destination)
@@ -343,6 +353,7 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
         .join(" "),
       ideas: [
         "A different plan",
+        ...(drive?.overnight ? [DAYTIME_DRIVE] : []),
         ...(next.days < MAX_DAYS ? [`${next.days + 1} days`] : []),
         ...groups
           .filter((g) => g.key !== "other" && !next.interests.includes(g.key))
@@ -497,6 +508,19 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
                 placeholder={t("3 days in Ooty, waterfalls")}
                 className="h-11 min-w-0 flex-1 rounded-full border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
               />
+              {speech.supported && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={speech.toggle}
+                  aria-pressed={speech.listening}
+                  aria-label={t(speech.listening ? "Stop listening" : "Speak your trip")}
+                  className="size-11 shrink-0 rounded-full p-0 aria-pressed:bg-sky-700 aria-pressed:text-white"
+                >
+                  <Mic className="size-4" aria-hidden />
+                </Button>
+              )}
               <Button
                 type="submit"
                 disabled={busy || !input.trim()}
@@ -506,6 +530,15 @@ export function TripChatPlanner({ ask }: { ask?: string | undefined }) {
                 <Send className="size-4" aria-hidden />
               </Button>
             </form>
+            {(speech.listening || speech.failed) && (
+              <p role="status" className="mt-2 px-2 text-sm text-slate-600">
+                {t(
+                  speech.failed
+                    ? "I could not hear you. Allow the microphone, or type instead."
+                    : "Listening. Your browser turns your voice into text.",
+                )}
+              </p>
+            )}
           </div>
         </section>
 
@@ -619,6 +652,8 @@ const LEAVE_SHORT = 7 * 60;
 const LEAVE_BACK_SHORT = 18 * 60;
 
 const LEAVE_TOWN = 8 * 60;
+/** The drive home by day, on a last day that still has a morning of sights. */
+const LEAVE_BACK_NOON = 13 * 60;
 
 type TownPlan = {
   days: DistrictSpot[][];
@@ -719,13 +754,16 @@ async function roadTrip(
 ) {
   const { start, via, returning, homeDay, short, early } = shape;
   const leave = short && !early ? LEAVE_SHORT : LEAVE;
-  const leaveBack = short ? LEAVE_BACK_SHORT : LEAVE_BACK;
   const dest = next.destination;
   const [out, backLegs] = await Promise.all([
     driveLegs([start, ...via, dest]),
     returning ? driveLegs([lastTown, start]) : Promise.resolve([]),
   ]);
   const back = backLegs[0];
+  const eveningBack = short ? LEAVE_BACK_SHORT : LEAVE_BACK;
+  // By day when asked for, and only when leaving in the evening would mean driving past 11 PM.
+  const daytime = !!next.daytime && !!back && !early && eveningBack + back.minutes > 23 * 60;
+  const leaveBack = !daytime ? eveningBack : homeDay ? LEAVE_TOWN : LEAVE_BACK_NOON;
   const outKm = out.reduce((n, l) => n + l.km, 0);
   const outMin = out.reduce((n, l) => n + l.minutes, 0);
   const times: Record<string, string> = {};
@@ -761,6 +799,15 @@ async function roadTrip(
     t += REST;
   });
   t += out.at(-1)!.minutes;
+  const evening = short
+    ? []
+    : arrivalEvening(
+        catalogue,
+        dest,
+        t,
+        next.interests,
+        atPlace.flat().map((p) => p.id),
+      );
   times["trip:arrive"] = `Around ${clock(t)}`;
   drive.push(
     drivePoint(
@@ -769,9 +816,17 @@ async function roadTrip(
       dest,
       short
         ? `Arrive around ${clock(t)} and start sightseeing straight away.`
-        : `Arrive around ${clock(t)}${t >= 24 * 60 ? " (after midnight)" : ""}. Check in and rest; sightseeing starts the next day.`,
+        : `Arrive around ${clock(t)}${t >= 24 * 60 ? " (after midnight)" : ""}. ${
+            evening.length
+              ? "Check in and rest before the evening."
+              : "Check in and rest; sightseeing starts the next day."
+          }`,
     ),
   );
+  for (const { place, at } of evening) {
+    times[place.id] = `Around ${clock(at)}`;
+    drive.push(place);
+  }
 
   const driveTitle = `Drive ${start.name} to ${dest.name}${via.length ? ` via ${viaNames}` : ""}, about ${outKm} km`;
   // A short drive shares day 1 with the first day of sightseeing.
@@ -789,27 +844,40 @@ async function roadTrip(
     const nextDay = arrive >= 24 * 60;
     times["trip:back"] = `Leave around ${clock(leaveBack)}`;
     const last = placeDays.length - 1;
-    placeDays[last] = [
-      ...placeDays[last]!,
+    // A last day that ends at noon has time for two sights.
+    if (daytime && !home) placeDays[last] = placeDays[last]!.slice(0, 2);
+    if (daytime && !home)
+      placeDays[last]!.forEach((p, i) => (times[p.id] = `Around ${clock(LEAVE_TOWN + i * 150)}`));
+    const backDay = daytime && home ? home : placeDays[last]!;
+    backDay.push(
       drivePoint(
         "back",
         `Drive back to ${start.name}`,
         start,
-        `Leave ${lastTown.name} ${short ? "in the early evening" : "after an early dinner"}. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
+        `Leave ${lastTown.name} ${
+          daytime
+            ? home
+              ? "after breakfast"
+              : "after lunch"
+            : short
+              ? "in the early evening"
+              : "after an early dinner"
+        }. About ${back.km} km, around ${formatDuration(back.minutes)} of driving${
           nextDay ? " overnight" : ""
         }. You reach ${start.name} around ${clock(arrive)}${nextDay ? " the next morning" : ""}.`,
       ),
-    ];
-    titles[last + first] = [
-      titles[last + first],
-      `${short ? "Evening" : "Night"} drive back to ${start.name}`,
-    ]
-      .filter(Boolean)
-      .join(". ");
+    );
+    if (!(daytime && home))
+      titles[last + first] = [
+        titles[last + first],
+        `${daytime ? "Afternoon" : short ? "Evening" : "Night"} drive back to ${start.name}`,
+      ]
+        .filter(Boolean)
+        .join(". ");
     if (home) {
       times["trip:home"] = `Around ${clock(arrive)}`;
       home.push(drivePoint("home", `Back in ${start.name}`, start, "Home again. End of the trip."));
-      titles.push(`Back in ${start.name}`);
+      titles.push(daytime ? `Drive back to ${start.name}` : `Back in ${start.name}`);
     }
   }
   return {
@@ -817,9 +885,13 @@ async function roadTrip(
     titles,
     times,
     notes: {} as Record<string, string>,
+    /** The drive home runs past 11 PM. */
+    overnight: !!back && !daytime && leaveBack + back.minutes > 23 * 60,
     say: `Day 1 ${short ? "starts with" : "is"} the drive from ${start.name}${via.length ? ` with a rest stop in ${viaNames}` : ""}, reaching ${dest.name} around ${clock(t)}.${
       back
-        ? ` On the evening of day ${placeDays.length + first} you drive back to ${start.name}.`
+        ? daytime
+          ? ` You drive back to ${start.name} by day, on day ${placeDays.length + first + (home ? 1 : 0)}.`
+          : ` On the evening of day ${placeDays.length + first} you drive back to ${start.name}.`
         : ""
     }`,
   };

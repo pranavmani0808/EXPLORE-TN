@@ -417,6 +417,14 @@ function PlacesPage() {
           </div>
         ) : !destination ? (
           <>
+            {interestKey === "temples" && (
+              <Link
+                to="/trails"
+                className="mt-8 inline-flex min-h-11 items-center font-semibold text-sky-700 hover:underline"
+              >
+                {t("Temple trails: Navagraha, Arupadai Veedu, Pancha Bhoota")}
+              </Link>
+            )}
             {!interest && <Destinations onPick={go} />}
             <NearbySuggestions
               spots={spots!}
