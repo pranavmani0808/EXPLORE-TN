@@ -905,7 +905,7 @@ function applySecurityHeaders(res: Response, nonce: string): Response {
   newHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
   newHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
   newHeaders.set("Content-Security-Policy", buildContentSecurityPolicy(nonce));
-  newHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()");
+  newHeaders.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=(self), payment=()");
   newHeaders.set("X-CAIN-Security-Layer", "Active; SHA256-Chained-Audit");
 
   return new Response(res.body, {

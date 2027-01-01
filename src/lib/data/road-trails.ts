@@ -13,7 +13,7 @@ export interface RoadTrail {
   description: string;
   coverImage?: string;
   stops: TrailStop[];
-  /** Round trip from Chennai in road order, driving only. OSRM on OpenStreetMap roads, 23 Dec 2026. */
+  /** Round trip from Chennai in road order, driving only. OSRM on OpenStreetMap roads, 23 Dec 2026 (Navagraha: 1 Jan 2027). */
   road?: { km: number; hours: number };
   order?: { title: string; text: string };
 }
@@ -61,6 +61,30 @@ export const ROAD_TRAILS: RoadTrail[] = [
     order: {
       title: "Order of the abodes",
       text: "The traditional order of the six abodes, from first to sixth.",
+    },
+  },
+  {
+    kind: "road",
+    slug: "navagraha",
+    road: { km: 769, hours: 11 },
+    title: "Navagraha: nine temples, nine planets",
+    badge: "Temple trail",
+    description:
+      "Nine temples around Kumbakonam and Mayiladuthurai, each linked to one of the nine planets. Eight are in Tamil Nadu. Thirunallar is across the border in Karaikal, Puducherry.",
+    stops: [
+      { slug: "suryanar-kovil", label: "Sun (Suriyan)", name: "Suryanar Kovil" },
+      { slug: "kailasanthar-temple-thingalur", label: "Moon (Chandran)", name: "Kailasanathar Temple, Thingalur" },
+      { slug: "vaitheeswaran-koil", label: "Mars (Sevvai)", name: "Vaitheeswaran Koil" },
+      { slug: "swetharanyeswarar-temple", label: "Mercury (Budhan)", name: "Swetharanyeswarar Temple, Thiruvenkadu" },
+      { slug: "apatsahayesvarar-temple-alangudi", label: "Jupiter (Guru)", name: "Apatsahayesvarar Temple, Alangudi" },
+      { slug: "agniswarar-temple-kanjanur", label: "Venus (Sukran)", name: "Agniswarar Temple, Kanjanur" },
+      { slug: "tirunallar-saniswaran-temple", label: "Saturn (Sani)", name: "Thirunallar Saniswaran Temple" },
+      { slug: "rahu-stalam", label: "Rahu", name: "Naganathar Temple, Thirunageswaram" },
+      { slug: "nagannathaswamy-temple-keezhaperumpallam", label: "Ketu", name: "Naganathar Temple, Keezhaperumpallam" },
+    ],
+    order: {
+      title: "Order of the planets",
+      text: "The list from Sun to Ketu. Driving in that order means going back and forth.",
     },
   },
   {
@@ -117,5 +141,12 @@ export const ROAD_TRAILS: RoadTrail[] = [
 export const MOVED_TRAILS: Record<string, string> = {
   "western-ghats-70-hairpin": "kolli-hills-70-hairpins",
 };
+
+/** Trails that can be planned around temple hours. */
+export const TEMPLE_TRAILS = ROAD_TRAILS.filter((t) => t.badge === "Temple trail");
+
+/** The trails a place is a stop on, by any of its slugs. */
+export const trailsWith = (slugs: string[]) =>
+  ROAD_TRAILS.filter((t) => t.stops.some((s) => slugs.includes(s.slug)));
 
 export const getRoadTrail = (slug: string) => ROAD_TRAILS.find((t) => t.slug === slug);

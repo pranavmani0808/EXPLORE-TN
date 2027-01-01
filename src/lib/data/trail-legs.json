@@ -1,0 +1,94 @@
+{
+ "chennai>srikalahasteeswara-temple": [
+  121,
+  100
+ ],
+ "srikalahasteeswara-temple>ekambareswarar-temple": [
+  124,
+  99
+ ],
+ "ekambareswarar-temple>arunachaleswarar-temple": [
+  135,
+  108
+ ],
+ "arunachaleswarar-temple>jambukeswarar-temple": [
+  179,
+  147
+ ],
+ "jambukeswarar-temple>chidambaram-nataraja-temple": [
+  141,
+  107
+ ],
+ "chidambaram-nataraja-temple>chennai": [
+  234,
+  193
+ ],
+ "chennai>thiruttani-murugan-temple": [
+  90,
+  72
+ ],
+ "thiruttani-murugan-temple>palani-murugan-temple": [
+  467,
+  378
+ ],
+ "palani-murugan-temple>tiruchendur-murugan-temple": [
+  297,
+  246
+ ],
+ "tiruchendur-murugan-temple>thirupparankundram-murugan-temple": [
+  179,
+  144
+ ],
+ "thirupparankundram-murugan-temple>pazhamudircholai-murugan-temple": [
+  34,
+  36
+ ],
+ "pazhamudircholai-murugan-temple>swamimalai-murugan-temple": [
+  192,
+  155
+ ],
+ "swamimalai-murugan-temple>chennai": [
+  308,
+  251
+ ],
+ "chennai>vaitheeswaran-koil": [
+  261,
+  224
+ ],
+ "vaitheeswaran-koil>swetharanyeswarar-temple": [
+  13,
+  15
+ ],
+ "swetharanyeswarar-temple>nagannathaswamy-temple-keezhaperumpallam": [
+  8,
+  9
+ ],
+ "nagannathaswamy-temple-keezhaperumpallam>tirunallar-saniswaran-temple": [
+  40,
+  39
+ ],
+ "tirunallar-saniswaran-temple>agniswarar-temple-kanjanur": [
+  46,
+  51
+ ],
+ "agniswarar-temple-kanjanur>suryanar-kovil": [
+  6,
+  8
+ ],
+ "suryanar-kovil>rahu-stalam": [
+  11,
+  11
+ ],
+ "rahu-stalam>apatsahayesvarar-temple-alangudi": [
+  21,
+  21
+ ],
+ "apatsahayesvarar-temple-alangudi>kailasanthar-temple-thingalur": [
+  43,
+  43
+ ],
+ "kailasanthar-temple-thingalur>chennai": [
+  320,
+  257
+ ]
+}

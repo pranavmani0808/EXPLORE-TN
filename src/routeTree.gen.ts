@@ -60,6 +60,7 @@ import { Route as PlaceSlugRouteImport } from './routes/place.$slug'
 import { Route as SettingsSecurityRouteImport } from './routes/settings_.security'
 import { Route as SignInSplatRouteImport } from './routes/sign-in.$'
 import { Route as SignUpSplatRouteImport } from './routes/sign-up.$'
+import { Route as TrailsIndexRouteImport } from './routes/trails.index'
 import { Route as TrailsSlugRouteImport } from './routes/trails.$slug'
 import { Route as TripIdRouteImport } from './routes/trip.$id'
 
@@ -319,6 +320,11 @@ const SignUpSplatRoute = SignUpSplatRouteImport.update({
   path: '/sign-up/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrailsIndexRoute = TrailsIndexRouteImport.update({
+  id: '/trails/',
+  path: '/trails/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrailsSlugRoute = TrailsSlugRouteImport.update({
   id: '/trails/$slug',
   path: '/trails/$slug',
@@ -384,6 +390,7 @@ export interface FileRoutesByFullPath {
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
   '/explore/': typeof ExploreIndexRoute
+  '/trails/': typeof TrailsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -439,6 +446,7 @@ export interface FileRoutesByTo {
   '/districts': typeof DistrictsIndexRoute
   '/events': typeof EventsIndexRoute
   '/explore': typeof ExploreIndexRoute
+  '/trails': typeof TrailsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -495,6 +503,7 @@ export interface FileRoutesById {
   '/districts/': typeof DistrictsIndexRoute
   '/events/': typeof EventsIndexRoute
   '/explore/': typeof ExploreIndexRoute
+  '/trails/': typeof TrailsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -552,6 +561,7 @@ export interface FileRouteTypes {
     | '/districts/'
     | '/events/'
     | '/explore/'
+    | '/trails/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -607,6 +617,7 @@ export interface FileRouteTypes {
     | '/districts'
     | '/events'
     | '/explore'
+    | '/trails'
   id:
     | '__root__'
     | '/'
@@ -662,6 +673,7 @@ export interface FileRouteTypes {
     | '/districts/'
     | '/events/'
     | '/explore/'
+    | '/trails/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -718,6 +730,7 @@ export interface RootRouteChildren {
   DistrictsIndexRoute: typeof DistrictsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
   ExploreIndexRoute: typeof ExploreIndexRoute
+  TrailsIndexRoute: typeof TrailsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1079,6 +1092,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignUpSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trails/': {
+      id: '/trails/'
+      path: '/trails'
+      fullPath: '/trails/'
+      preLoaderRoute: typeof TrailsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trails/$slug': {
       id: '/trails/$slug'
       path: '/trails/$slug'
@@ -1150,6 +1170,7 @@ const rootRouteChildren: RootRouteChildren = {
   DistrictsIndexRoute: DistrictsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
   ExploreIndexRoute: ExploreIndexRoute,
+  TrailsIndexRoute: TrailsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

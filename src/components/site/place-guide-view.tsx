@@ -22,7 +22,9 @@ import {
   PointList,
   RowList,
 } from "@/components/site/guide-parts";
+import { GettingThere, type VisitFacts } from "@/components/site/getting-there";
 import { HillStationView } from "@/components/site/hill-station-view";
+import { OpenBadge } from "@/components/site/open-badge";
 import { PlaceReviews } from "@/components/site/place-reviews";
 import { StateTag } from "@/components/site/state-tag";
 import { PhotoNote } from "@/components/ui/photo-note";
@@ -75,6 +77,7 @@ export function PlaceGuideView({
   roadKm,
   hill,
   ta,
+  visit,
 }: {
   place: Place;
   /** Sourced long-form guide. Places without one show only what is stored about them. */
@@ -89,6 +92,8 @@ export function PlaceGuideView({
   hill: HillPage | undefined;
   /** Tamil for the guide. */
   ta: TaTexts;
+  /** Opening hours, nearest station and trails that pass here. */
+  visit: VisitFacts;
 }) {
   const { lang } = useLang();
   const t = useT();
@@ -146,6 +151,7 @@ export function PlaceGuideView({
         onToggleSave={handleToggleSave}
         visitButton={<VisitButton place={place} name={name} className="rounded-full px-5 font-bold" />}
       >
+        <GettingThere place={place} visit={visit} />
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={name} />
         <Sources guide={guide} />
@@ -174,6 +180,7 @@ export function PlaceGuideView({
                 {overview ?? translated ?? t(guide?.summary) ?? place.story}
               </p>
               <DistanceFromChennai place={place} roadKm={roadKm} />
+              {visit.hours && <OpenBadge rows={visit.hours.rows} className="mt-3" />}
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`}
@@ -281,6 +288,8 @@ export function PlaceGuideView({
           </GuideSection>
         )}
         {!guide && <StoredFacts place={place} />}
+        {!guide && !place.timings && visit.hours?.source && <PublishedHours hours={visit.hours} />}
+        {located && <GettingThere place={place} visit={visit} />}
         <NearbyPlaces nearby={nearby} />
         <PlaceReviews slug={place.slug} name={name} />
         {text && (
@@ -385,6 +394,29 @@ function StoredFacts({ place }: { place: Place }) {
       >
         {t("Source")} <ArrowUpRight className="size-3.5" aria-hidden />
       </a>
+    </GuideSection>
+  );
+}
+
+/** Hours found in a directory rather than from the temple, with a link to where they came from. */
+function PublishedHours({ hours }: { hours: NonNullable<VisitFacts["hours"]> }) {
+  const { lang } = useLang();
+  const t = useT();
+  return (
+    <GuideSection
+      id="hours"
+      title={t("Timings")}
+      intro={t("From a temple directory, not from the temple itself. Hours change on festival days.")}
+    >
+      <RowList rows={hours.rows} />
+      {hours.note && <p className="mt-3 text-sm text-slate-600">{t(hours.note)}</p>}
+      <p className="mt-3 text-sm text-slate-600">
+        <a href={hours.source} target="_blank" rel="noreferrer" className={LINK}>
+          {t("Source")}
+        </a>
+        {hours.checked &&
+          ` · ${t("Facts checked on {date}", { date: longDate(hours.checked, lang) })}`}
+      </p>
     </GuideSection>
   );
 }

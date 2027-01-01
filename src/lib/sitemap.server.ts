@@ -17,6 +17,7 @@ const PAGES = [
   "/planner",
   "/events",
   "/districts",
+  "/trails",
   "/support",
   "/legal/photo-credits",
 ];

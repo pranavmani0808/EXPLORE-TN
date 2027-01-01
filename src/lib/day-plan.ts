@@ -187,3 +187,42 @@ export function planDays<T extends PlanPlace>(
 
 export const categoryLabel = (key: string) =>
   PLACE_GROUPS.find(([k]) => k === key)?.[1].toLowerCase() ?? key;
+
+/** Travellers who should not be on the road through the night, and anyone who asks for that. */
+export const wantsDaytimeDrive = (text: string) =>
+  /\b(famil(y|ies)|kids?|child(ren)?|bab(y|ies)|toddlers?|parents?|grand(ma|pa|parents?|mother|father)|elder(s|ly)?|senior citizens?|daytime|no night|not at night)\b|குடும்ப|குழந்தை|பெற்றோர்|அம்மா|அப்பா|பாட்டி|தாத்தா|முதியவர்|பெரியவர்|பகலில்/i.test(
+    text,
+  );
+
+/** Latest arrival that still leaves an evening for sights. */
+const EVENING_FROM = 16 * 60 + 30;
+
+/**
+ * Sights for the evening of a day that was spent driving: close to the town, not in the plan yet, the kinds
+ * asked for first. Two when there is an hour to rest first, one when they arrive later, none at night.
+ */
+export function arrivalEvening<T extends PlanPlace>(
+  catalogue: T[],
+  destination: Destination,
+  arrive: number,
+  interests: string[],
+  planned: (string | undefined)[],
+): { place: T; at: number }[] {
+  const first = Math.max(EVENING_FROM, arrive + 60);
+  if (first > 18 * 60) return [];
+  const count = first <= EVENING_FROM + 15 ? 2 : 1;
+  const score = (p: T & { distanceKm: number }) =>
+    (interests.includes(categoryOf(p)) ? 100 : 0) + worthSeeing(p) - p.distanceKm;
+  return tripStops(catalogue, destination)
+    .filter(
+      (p) =>
+        p.distanceKm <= 8 &&
+        !planned.includes(p.id) &&
+        !closesEarly(p) &&
+        // Forest sights and falls shut or get dark early.
+        !["market", "falls", "wildlife", "hill", "cave", "adventure"].includes(categoryOf(p)),
+    )
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, count)
+    .map((place, i) => ({ place, at: first + i * 105 }));
+}

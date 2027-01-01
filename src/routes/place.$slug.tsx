@@ -32,6 +32,21 @@ export const Route = createFileRoute("/place/$slug")({
     const place = text ? { ...found, story: text.en[0]! } : found;
     if (place.slug !== params.slug && !named) throw move(place.slug);
     const guide = named ?? getPlaceGuide(place.slug);
+    const [{ publishedHours }, { nearestStation }, { trailsWith }] = await Promise.all([
+      import("@/lib/published-hours"),
+      import("@/lib/rail-station"),
+      import("@/lib/data/road-trails"),
+    ]);
+    const visit = {
+      hours: publishedHours(place.slug),
+      station:
+        place.latitude && place.longitude
+          ? nearestStation(place.latitude, place.longitude)
+          : undefined,
+      trails: trailsWith([place.slug, ...(guide ? [guide.slug, ...(guide.aliases ?? [])] : [])]).map(
+        ({ slug, title }) => ({ slug, title }),
+      ),
+    };
     const [nearby, photo, { storedRoadKm }, hill, ta] = await Promise.all([
       nearbyPlaces(place),
       photoOf(place, guide),
@@ -44,7 +59,7 @@ export const Route = createFileRoute("/place/$slug")({
           : import("@/lib/data/ta/place-guides").then((m) => taFor(guide, m.PLACE_GUIDE_TA)),
     ]);
     const roadKm = storedRoadKm(place.slug, place.latitude, place.longitude);
-    return { place, guide, text: guide ? undefined : text, nearby, photo, roadKm, hill, ta };
+    return { place, guide, text: guide ? undefined : text, nearby, photo, roadKm, hill, ta, visit };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return notFoundHead("Place not found");
@@ -81,7 +96,7 @@ export const Route = createFileRoute("/place/$slug")({
 });
 
 function PlacePage() {
-  const { place, guide, text, nearby, photo, roadKm, hill, ta } = Route.useLoaderData();
+  const { place, guide, text, nearby, photo, roadKm, hill, ta, visit } = Route.useLoaderData();
   return (
     <AppShell>
       <PlaceGuideView
@@ -94,6 +109,7 @@ function PlacePage() {
         roadKm={roadKm}
         hill={hill}
         ta={ta}
+        visit={visit}
       />
     </AppShell>
   );
